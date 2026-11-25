@@ -39,16 +39,19 @@ def test_claim_requires_head_bound_unambiguous_json_including_serialized_wrapper
     assert mod.parse_claim(json.dumps({**claim, 'status': 'SUCCESS'})) is None
 
 
-def test_catalog_requires_fresh_explicit_free_variant_and_every_price_zero(tmp_path):
+def test_catalog_never_selects_first_free_and_requires_fresh_explicit_zero_price_model(tmp_path):
     rows = [
         {'provider': 'openrouter', 'id': 'paid:free', 'pricing_classification': 'paid', 'pricing': {'prompt': '0', 'completion': '0'}},
         {'provider': 'openrouter', 'id': 'vendor/ok:free', 'pricing_classification': 'free_zero_price', 'pricing': {'prompt': '0', 'completion': '0'}},
+        {'provider': 'openrouter', 'id': 'vendor/also-ok:free', 'pricing_classification': 'free_zero_price', 'pricing': {'prompt': '0', 'completion': '0'}},
         {'provider': 'openrouter', 'id': 'fee:free', 'pricing_classification': 'free_zero_price', 'pricing': {'prompt': '0', 'completion': '0', 'request': '1'}},
         {'provider': 'openrouter', 'id': 'not-free', 'pricing_classification': 'free_zero_price', 'pricing': {'prompt': '0', 'completion': '0'}},
     ]
     path = tmp_path / 'catalog.json'
     mod.write_json(path, {'observed_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'models': rows})
-    assert mod.get_free_catalog(path) == 'openrouter/vendor/ok:free'
+    with pytest.raises(mod.LiveBlocked, match='doe_tournament_model_required'):
+        mod.get_free_catalog(path)
+    assert mod.get_free_catalog(path, 'vendor/ok:free') == 'openrouter/vendor/ok:free'
     for model in ('paid:free', 'fee:free', 'not-free'):
         with pytest.raises(ValueError):
             mod.get_free_catalog(path, model)
@@ -70,6 +73,41 @@ def test_private_github_source_is_rejected_before_file_metadata_or_inference(mon
     assert not mod.valid_pr_url('https://github.com.evil.test/x/y/pull/1')
 
 
+@pytest.mark.parametrize("changed_revision", ["head", "base"])
+def test_snapshot_rejects_head_or_base_revision_race(monkeypatch, changed_revision):
+    head, base = "a" * 40, "b" * 40
+    initial = {"base": {"repo": {"private": False}, "sha": base},
+               "head": {"sha": head}, "title": "fixture", "state": "open",
+               "merged_at": None, "draft": False, "changed_files": 1}
+    confirmed = json.loads(json.dumps(initial))
+    confirmed["head"]["sha"] = "c" * 40 if changed_revision == "head" else head
+    confirmed["base"]["sha"] = "d" * 40 if changed_revision == "base" else base
+    responses = [initial, [{"filename": "src/fixture.py"}], confirmed]
+    calls = []
+
+    def read(_command, endpoint):
+        calls.append(endpoint)
+        return responses.pop(0)
+
+    monkeypatch.setattr(mod, "gh_json", read)
+    with pytest.raises(ValueError, match="source_snapshot_changed_during_collection"):
+        mod.safe_snapshot("https://github.com/example/repo/pull/12", "gh")
+    assert len(calls) == 3
+
+
+def test_stable_snapshot_records_head_and_base_revisions(monkeypatch):
+    head, base = "a" * 40, "b" * 40
+    pr = {"base": {"repo": {"private": False}, "sha": base},
+          "head": {"sha": head}, "title": "fixture", "state": "open",
+          "merged_at": None, "draft": False, "changed_files": 1}
+    responses = [pr, [{"filename": "src/fixture.py"}], pr]
+    monkeypatch.setattr(mod, "gh_json", lambda *_: responses.pop(0))
+
+    facts = mod.safe_snapshot("https://github.com/example/repo/pull/12", "gh")
+
+    assert facts["head_sha"] == head and facts["base_sha"] == base
+
+
 def test_canonical_publication_uses_real_schema_and_drops_account_payload(tmp_path):
     private = tmp_path / 'private'
     private.mkdir()
@@ -86,27 +124,27 @@ def test_canonical_publication_uses_real_schema_and_drops_account_payload(tmp_pa
     assert path.stat().st_mode & 0o777 == 0o600
 
 
-def test_missing_secret_blocks_actual_runner_before_provider_or_hub_calls(tmp_path, monkeypatch):
+def test_runner_blocks_without_shared_doe_cohort_before_collection_or_provider_calls(tmp_path, monkeypatch):
     monkeypatch.delenv('OPENROUTER_API_KEY', raising=False)
-    tasks = []
-    for index, context in enumerate(mod.CONTEXTS):
-        facts = {'url': f'https://github.com/example/repo/pull/{index + 1}', 'head_sha': 'a' * 40,
-                 'state': 'open', 'merged': False, 'draft': False, 'filepaths': ['src/a.py'], 'files_truncated': False}
-        tasks.append({'context': context, 'facts': facts, 'snapshot_sha256': mod.digest(facts)})
-    monkeypatch.setattr(mod, 'collect_tasks', lambda *a: (tasks, []))
-    monkeypatch.setattr(mod, 'get_free_catalog', lambda *a: 'openrouter/fake:free')
     def forbidden(*a, **k):
-        raise AssertionError('No provider or hub request allowed without credentials')
+        raise AssertionError('No task/provider/hub work allowed without a shared DoE cohort')
+    monkeypatch.setattr(mod, 'collect_tasks', forbidden)
+    monkeypatch.setattr(mod, 'fetch_counter', forbidden)
     monkeypatch.setattr(mod.urllib.request, 'build_opener', forbidden)
     monkeypatch.setattr(mod, 'execute_pilot', forbidden)
     catalog = tmp_path / 'catalog.json'
-    catalog.write_text('{}')
+    catalog.write_text(json.dumps({
+        'observed_at': dt.datetime.now(dt.timezone.utc).isoformat(),
+        'models': [{'provider': 'openrouter', 'id': 'fixture:free',
+                    'pricing_classification': 'free_zero_price',
+                    'pricing': {'prompt': '0', 'completion': '0'}}],
+    }))
     args = Namespace(output=str(tmp_path / 'out'), gh_command='gh', pairs_per_context=1,
-                     exclude_pr='1541', mode='pilot', catalog=str(catalog), model=None)
+                     exclude_pr='1541', mode='pilot', catalog=str(catalog), model='fixture:free')
     assert mod.run(args) == 0
     result = json.loads((tmp_path / 'out/evaluation.json').read_text())
     assert result['status'] == 'BLOCKED'
-    assert result['reason'] == 'provider_credential_missing'
+    assert result['reason'] == 'shared_doe_eligible_cohort_unavailable'
     assert result['inference_requests_dispatched'] == 0
 
 
@@ -153,6 +191,9 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     monkeypatch.setenv('OPENROUTER_API_KEY', 'fake-fixture-key-never-used-upstream')
     monkeypatch.setenv('LLM_API_HUB_KEY', 'outer-fixture-key-restored-by-monkeypatch')
     monkeypatch.setattr(mod, 'collect_tasks', lambda *args: (tasks, []))
+    # Test-only bypass: exercise downstream hub/quota/research/accounting safety
+    # with a synthetic model; this does not establish live DoE eligibility.
+    monkeypatch.setattr(mod, '_require_shared_doe_cohort', lambda: None)
     real_check_output = mod.subprocess.check_output
     def fixture_revision(command, **kwargs):
         if command == ['git', 'rev-parse', 'HEAD']:
@@ -163,11 +204,21 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     monkeypatch.setattr(mod, 'throttle', lambda private: None)
     # Only replace the actual provider boundary. Keep the app, HTTP client/socket,
     # admission controller, reservation SQLite, and pinned child runtime real.
+    observed_models = []
     def fake_completion(provider, request):
+        observed_models.append(request.model)
+        assert request.model == model
         system = str(request.messages[0].content)
+        user = str(request.messages[-1].content)
         if system.startswith('Director'):
             answer = json.dumps({'queries': ['synthetic bounded fixture query']})
+        elif system == mod.CONTRACT:
+            assert 'head_sha' in user and 'src/synthetic_fixture.py' in user
+            answer = json.dumps({'head_sha': 'a' * 40, 'status': 'OPEN_PATCH', 'next_action': 'review'})
         else:
+            assert 'Frozen task contract:\n' + mod.CONTRACT in system
+            assert user.startswith('synthetic bounded fixture query\nEvidence:\n')
+            assert 'src/synthetic_fixture.py' in user
             answer = json.dumps({'head_sha': 'a' * 40, 'status': 'OPEN_PATCH', 'next_action': 'review'})
         return hub.completion_response(request.model, answer, {'total_tokens': 7})
     monkeypatch.setattr(hub.runtime, 'complete_upstream', fake_completion)
@@ -190,11 +241,12 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     monkeypatch.setenv('TERMUX_TELEMETRY_LOG', str(output / 'legacy-events.jsonl'))
     monkeypatch.setenv('GITHUB_RUN_ID', 'synthetic-offline-run')
     args = Namespace(output=str(output), gh_command='unused-never-called', pairs_per_context=1,
-                     exclude_pr='1541', mode='pilot', catalog=str(catalog), model=None)
+                     exclude_pr='1541', mode='pilot', catalog=str(catalog), model='fixture-public-model:free')
     assert mod.run(args) == 0
 
     result = json.loads((output / 'evaluation.json').read_text())
     assert result['status'] == 'SCREENING_COMPLETE'
+    assert observed_models and set(observed_models) == {model}
     assert result['research_source_revision'] == PIN
     assert [item['outcome'] for item in result['attempts']] == ['PASS'] * 4
     assert {item['arm'] for item in result['attempts']} == {'control', 'candidate'}
@@ -246,6 +298,8 @@ def test_pilot_reservation_metrics_survive_execution_exception(tmp_path, monkeyp
         facts = {'url': f'https://github.com/fixture/repo/pull/{index + 1}', 'head_sha': 'a' * 40}
         tasks.append({'context': context, 'facts': facts, 'snapshot_sha256': mod.digest(facts)})
     monkeypatch.setattr(mod, 'collect_tasks', lambda *args: (tasks, []))
+    # Fixture-only downstream exception coverage; no cohort or eligibility claim.
+    monkeypatch.setattr(mod, '_require_shared_doe_cohort', lambda: None)
     monkeypatch.setattr(mod, 'get_free_catalog', lambda *args: 'openrouter/fake:free')
     monkeypatch.setattr(mod, 'fetch_counter', lambda key: ({}, {'remaining': 100}))
     monkeypatch.setattr(mod, 'publish_counter', lambda *args: None)

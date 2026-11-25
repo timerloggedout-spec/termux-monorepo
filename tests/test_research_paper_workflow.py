@@ -28,7 +28,7 @@ def test_workflow_tests_candidate_with_read_only_fixed_inputs():
         if "uses" in step:
             assert re.fullmatch(r"[\w/-]+@[0-9a-f]{40}", step["uses"])
     for expected in ("test_advanced_research_runtime.py", "test_research_admission.py",
-                     "test_research_telemetry.py", "test_paper_accounting.py",
+                     "test_research_telemetry.py", "test_paper_accounting*.py",
                      "repo_gate.py", "termux_smoke.py", "research_paper_receipt.py"):
         assert expected in text
     assert "scripts/telemetry/research_evidence.py" in text

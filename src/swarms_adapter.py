@@ -16,6 +16,10 @@ _EXECUTION_LOCK = threading.Lock()
 SOURCE_REVISION = "8ec7948ce6e8ab28c4454d6c2c3187a735672067"
 
 
+def _route_provider(model: str) -> str:
+    return model.split("/", 1)[0] if "/" in model else "openrouter"
+
+
 def validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
     if not isinstance(config, Mapping):
         raise TypeError("config must be a mapping")
@@ -28,6 +32,12 @@ def validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
     model = config.get("model")
     if model is not None and (not isinstance(model, str) or not model.strip()):
         raise ValueError("model must be a nonblank string when supplied")
+    provider = config.get("provider")
+    if provider is not None:
+        if not isinstance(provider, str) or not provider.strip():
+            raise ValueError("provider must be a nonblank string when supplied")
+        if model is None or provider.strip() != _route_provider(model.strip()):
+            raise ValueError("provider must match the canonical hub route for model")
     loops = config.get("max_loops", 1)
     agents = config.get("number_agents", 2)
     for name, value, upper in (("max_loops", loops, 3), ("number_agents", agents, 2)):
@@ -42,7 +52,7 @@ def validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
             "max_loops": loops, "number_agents": agents, "execute": execute, "run_id": config.get("run_id"), "job_id": config.get("job_id"),
             "request_id": config.get("request_id"), "attempt_id": config.get("attempt_id"),
             "parent_id": config.get("parent_id"), "source_revision": config.get("source_revision"),
-            "provider": config.get("provider")}
+            "provider": provider.strip() if provider else None}
 
 
 class _HubLLM:
@@ -54,7 +64,7 @@ class _HubLLM:
         self.correlation.setdefault("job_id", self.correlation["run_id"])
         self.correlation.setdefault("adapter", "swarms")
         self.correlation.setdefault("source_revision", SOURCE_REVISION)
-        self.correlation.setdefault("provider", model.split("/", 1)[0])
+        self.correlation["provider"] = _route_provider(model)
         self.correlation["model"] = model
 
     def run(self, task: str | None = None, **kwargs: Any) -> str:

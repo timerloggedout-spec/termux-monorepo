@@ -57,6 +57,15 @@ class HubError(Exception):
         self.headers = headers or {}
 
 
+def _safe_retry_after(headers: Any) -> str:
+    value = headers.get("Retry-After") if hasattr(headers, "get") else None
+    if type(value) is int:
+        value = str(value)
+    if not isinstance(value, str) or not value.isascii() or not value.isdigit() or len(value) > 6:
+        return "60"
+    return str(min(max(int(value), 1), 86400))
+
+
 class ChatMessage(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -104,6 +113,17 @@ class HubRuntime:
                 ) from exc
         return self._dispatcher
 
+    @staticmethod
+    def preflight_upstream(provider: str) -> None:
+        key_names = {
+            "openrouter": "OPENROUTER_API_KEY",
+            "openai": "OPENAI_API_KEY",
+            "anthropic": "ANTHROPIC_API_KEY",
+        }
+        key_name = key_names.get(provider)
+        if key_name and not os.environ.get(key_name):
+            raise HubError(503, f"{provider} is not configured; set {key_name}", code="provider_unconfigured")
+
     def complete_wrapper(self, provider: str, request: ChatCompletionRequest) -> str:
         if request.session_id:
             sid = str(request.session_id)
@@ -116,9 +136,20 @@ class HubRuntime:
                 return str(dispatcher.send(provider, prompt, request.session_id))
             backend = dispatcher.get_backend(provider)
             return str(backend.send_message(prompt, []))
-        except HubError:
+        except HubError as exc:
+            if exc.status_code == 429:
+                raise HubError(429, "wrapper provider rate limited request", code="upstream_rate_limited",
+                               headers={"Retry-After": _safe_retry_after(exc.headers)}) from None
             raise
         except Exception as exc:
+            response = getattr(exc, "response", None)
+            status = getattr(exc, "status_code", getattr(exc, "status", None))
+            if status is None and response is not None:
+                status = getattr(response, "status_code", None)
+            if status == 429:
+                headers = getattr(exc, "headers", None) or getattr(response, "headers", None)
+                raise HubError(429, "wrapper provider rate limited request", code="upstream_rate_limited",
+                               headers={"Retry-After": _safe_retry_after(headers)}) from None
             raise HubError(
                 503,
                 f"wrapper backend '{provider}' failed",
@@ -126,6 +157,7 @@ class HubRuntime:
             ) from None
 
     def complete_upstream(self, provider: str, request: ChatCompletionRequest) -> Dict[str, Any]:
+        self.preflight_upstream(provider)
         if provider == "anthropic":
             return self._complete_anthropic(request)
 
@@ -171,8 +203,7 @@ class HubRuntime:
 
     def _complete_anthropic(self, request: ChatCompletionRequest) -> Dict[str, Any]:
         api_key = os.environ.get("ANTHROPIC_API_KEY")
-        if not api_key:
-            raise HubError(503, "anthropic is not configured; set ANTHROPIC_API_KEY", code="provider_unconfigured")
+        self.preflight_upstream("anthropic")
 
         model = request.model.split("/", 1)[1] if "/" in request.model else request.model
         system_parts = [content_to_text(message.content) for message in request.messages if message.role == "system"]
@@ -498,6 +529,9 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             code="unknown_model",
         )
 
+    if provider in {"openrouter", "openai", "anthropic"}:
+        runtime.preflight_upstream(provider)
+
     def emit(event: str, outcome: str = "UNKNOWN") -> None:
         from src.telemetry import TermuxTelemetryLogger
         TermuxTelemetryLogger.notify("INFO", "llm_api_hub", "bounded hub execution event",
@@ -505,7 +539,8 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
 
     try:
         reservation = admission.reserve(provider, model, attempt_id=correlation["attempt_id"],
-                                        token_budget=quota_token_budget(request))
+                                        token_budget=quota_token_budget(request),
+                                        token_output_bound=not model.startswith("wrapper/"))
     except AdmissionDenied:
         emit("admission_denied", "DENIED")
         raise HubError(429, "provider quota admission denied", code="quota_denied") from None

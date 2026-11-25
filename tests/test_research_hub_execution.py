@@ -25,9 +25,15 @@ SOURCE = ROOT / "integrations/swarms/advanced-research"
 @pytest.fixture
 def boundary(tmp_path, monkeypatch):
     monkeypatch.delenv("LLM_API_HUB_KEY", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "offline-fixture-key-never-used-upstream")
     log = tmp_path / "telemetry.jsonl"
     monkeypatch.setattr(telemetry, "TELEMETRY_LOG", str(log))
     manager = seed_quota(tmp_path / "quota.json", ["wrapper/deepseek"], remaining=20)
+    records = json.loads(manager.records_path.read_text())
+    for row in records["records"]:
+        row.pop("remaining_tokens", None)
+    manager.records_path.write_text(json.dumps(records))
+    manager = QuotaAdmission(manager.records_path, manager.db_path)
     monkeypatch.setattr(hub, "admission", manager)
     def forbidden(*args, **kwargs):
         raise AssertionError("live provider access forbidden")
@@ -44,7 +50,12 @@ def body(attempt="attempt-1", **extra):
 
 
 def states(manager):
+    if not manager.db_path.exists():
+        return []
     with sqlite3.connect(manager.db_path) as db:
+        exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reservations'").fetchone()
+        if not exists:
+            return []
         return db.execute("SELECT state,sent,amount,actual_tokens FROM reservations ORDER BY created").fetchall()
 
 
@@ -73,20 +84,68 @@ def test_deny_causes_no_inference_then_admit_reconcile_and_retry_no_dispatch(bou
 
 def test_prompt_cost_prevents_known_token_quota_overspend(boundary, tmp_path, monkeypatch):
     client, manager, log = boundary
-    records = json.loads(manager.records_path.read_text())
+    bounded = seed_quota(manager.records_path, ["openrouter/fixture"], remaining=20)
+    records = json.loads(bounded.records_path.read_text())
     records["records"][0]["remaining_tokens"] = 100
-    manager.records_path.write_text(json.dumps(records))
-    bounded = QuotaAdmission(manager.records_path, tmp_path / "prompt-cost.sqlite")
+    bounded.records_path.write_text(json.dumps(records))
+    bounded = QuotaAdmission(bounded.records_path, tmp_path / "prompt-cost.sqlite")
     monkeypatch.setattr(hub, "admission", bounded)
     calls = []
-    monkeypatch.setattr(hub.runtime, "complete_wrapper", lambda *a: calls.append(1) or "ok")
-    request = body()
+    monkeypatch.setattr(hub.runtime, "complete_upstream", lambda *a: calls.append(1) or hub.completion_response("openrouter/fixture", "ok"))
+    request = body(model="openrouter/fixture")
     assert hub.quota_token_budget(hub.ChatCompletionRequest(**request)) > 100
     response = client.post("/v1/chat/completions", json=request)
     assert response.status_code == 429
     assert calls == []
     assert states(bounded) == []
     assert events(log)[-1]["outcome"] == "DENIED"
+
+
+def test_wrapper_with_shared_token_quota_is_rejected_without_enforceable_output_bound(boundary, tmp_path, monkeypatch):
+    client, manager, _ = boundary
+    records = json.loads(manager.records_path.read_text())
+    records["records"][0]["remaining_tokens"] = 10000
+    manager.records_path.write_text(json.dumps(records))
+    bounded = QuotaAdmission(manager.records_path, tmp_path / "wrapper-token-bound.sqlite")
+    monkeypatch.setattr(hub, "admission", bounded)
+    calls = []
+    monkeypatch.setattr(hub.runtime, "complete_wrapper", lambda *a: calls.append(1) or "ok")
+
+    response = client.post("/v1/chat/completions", json=body())
+
+    assert response.status_code == 429
+    assert calls == [] and states(bounded) == []
+
+
+def test_missing_explicit_upstream_key_is_rejected_before_reservation(boundary, monkeypatch):
+    client, manager, _ = boundary
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setattr(hub, "admission", seed_quota(manager.records_path, ["openai/fixture"], remaining=10))
+    monkeypatch.setattr(hub.runtime, "complete_upstream", lambda *_: pytest.fail("must not dispatch"))
+
+    response = client.post("/v1/chat/completions", json=body(model="openai/fixture"))
+
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "provider_unconfigured"
+    assert states(hub.admission) == []
+
+
+def test_upstream_with_enforceable_output_bound_can_reserve_shared_token_quota(boundary, tmp_path, monkeypatch):
+    client, base_manager, _ = boundary
+    monkeypatch.setenv("OPENAI_API_KEY", "offline-fixture-key")
+    manager = seed_quota(base_manager.records_path, ["openai/fixture"], remaining=10)
+    records = json.loads(manager.records_path.read_text())
+    records["records"][0]["remaining_tokens"] = 10000
+    manager.records_path.write_text(json.dumps(records))
+    manager = QuotaAdmission(manager.records_path, tmp_path / "openai-token-bound.sqlite")
+    monkeypatch.setattr(hub, "admission", manager)
+    monkeypatch.setattr(hub.runtime, "complete_upstream", lambda provider, request: hub.completion_response(
+        request.model, "ok", {"total_tokens": 7}))
+
+    response = client.post("/v1/chat/completions", json=body(model="openai/fixture"))
+
+    assert response.status_code == 200
+    assert states(manager) == [("charged", 1, 1, 7)]
 
 
 def test_429_persists_cooldown_and_unknown_usage_across_restart(boundary, monkeypatch):
@@ -107,6 +166,43 @@ def test_429_persists_cooldown_and_unknown_usage_across_restart(boundary, monkey
     assert "execution_failed" in {e["event"] for e in events(log)}
 
 
+def test_wrapper_429_preserves_sanitized_retry_after_and_persists_cooldown(boundary, monkeypatch):
+    from types import SimpleNamespace
+
+    client, base_manager, _ = boundary
+    manager = seed_quota(base_manager.records_path, ["wrapper/deepseek"], remaining=10)
+    records = json.loads(manager.records_path.read_text())
+    records["records"][0].pop("remaining_tokens", None)
+    manager.records_path.write_text(json.dumps(records))
+    manager = QuotaAdmission(manager.records_path, manager.db_path)
+    monkeypatch.setattr(hub, "admission", manager)
+    calls = []
+
+    class RateLimitError(Exception):
+        status_code = 429
+        response = SimpleNamespace(headers={"Retry-After": "90"})
+
+    class Backend:
+        def send_message(self, *_args):
+            calls.append(1)
+            raise RateLimitError("sensitive provider body")
+
+    class Dispatcher:
+        def get_backend(self, _provider):
+            return Backend()
+
+    monkeypatch.setattr(hub.runtime, "_get_dispatcher", lambda: Dispatcher())
+
+    first = client.post("/v1/chat/completions", json=body("wrapper-429-one"))
+    second = client.post("/v1/chat/completions", json=body("wrapper-429-two"))
+
+    assert first.status_code == 429 and first.headers["retry-after"] == "90"
+    assert second.status_code == 429 and calls == [1]
+    assert first.json()["error"]["message"] == "wrapper provider rate limited request"
+    assert "sensitive provider body" not in first.text
+    assert states(manager) == [("charged", 1, 1, None)]
+
+
 def test_actual_usage_is_reconciled_and_cancel_keeps_ambiguous_charge(boundary, monkeypatch):
     client, manager, log = boundary
     def fake_upstream(provider, request):
@@ -117,7 +213,13 @@ def test_actual_usage_is_reconciled_and_cancel_keeps_ambiguous_charge(boundary, 
     request = body(model="openrouter/fixture")
     assert client.post("/v1/chat/completions", json=request).status_code == 200
     assert states(manager)[0][3] == 7
-    monkeypatch.setattr(hub, "admission", seed_quota(manager.records_path, ["wrapper/deepseek", "openrouter/fixture"]))
+    mixed_manager = seed_quota(manager.records_path, ["wrapper/deepseek", "openrouter/fixture"])
+    records = json.loads(mixed_manager.records_path.read_text())
+    for row in records["records"]:
+        if row["model"].startswith("wrapper/"):
+            row.pop("remaining_tokens", None)
+    mixed_manager.records_path.write_text(json.dumps(records))
+    monkeypatch.setattr(hub, "admission", QuotaAdmission(mixed_manager.records_path, mixed_manager.db_path))
     def cancelled(*args):
         raise InterruptedError("cancelled with private upstream text")
     monkeypatch.setattr(hub.runtime, "complete_wrapper", cancelled)
@@ -159,7 +261,8 @@ def test_malformed_provider_usage_keeps_success_unknown_usage_and_budget_account
     records["records"][0]["remaining_tokens"] = token_budget + 1
     manager.records_path.write_text(json.dumps(records))
     with pytest.raises(AdmissionDenied, match="token_quota_exhausted"):
-        manager.reserve("openrouter", "openrouter/fixture", attempt_id="after-unknown-usage", token_budget=2)
+        manager.reserve("openrouter", "openrouter/fixture", attempt_id="after-unknown-usage", token_budget=2,
+                        token_output_bound=True)
 
 
 @pytest.mark.parametrize("usage, expected", [
@@ -196,7 +299,11 @@ def test_non_object_provider_response_is_rejected_and_kept_ambiguous(boundary, m
 
 def test_concurrent_hub_callers_do_not_overspend(boundary, monkeypatch):
     client, manager, log = boundary
-    monkeypatch.setattr(hub, "admission", seed_quota(manager.records_path, ["wrapper/deepseek"], remaining=1))
+    limited = seed_quota(manager.records_path, ["wrapper/deepseek"], remaining=1)
+    records = json.loads(limited.records_path.read_text())
+    records["records"][0].pop("remaining_tokens", None)
+    limited.records_path.write_text(json.dumps(records))
+    monkeypatch.setattr(hub, "admission", QuotaAdmission(limited.records_path, limited.db_path))
     calls = []
     monkeypatch.setattr(hub.runtime, "complete_wrapper", lambda *a: calls.append(1) or "ok")
     with ThreadPoolExecutor(max_workers=6) as pool:

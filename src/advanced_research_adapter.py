@@ -57,7 +57,7 @@ def validate(*, query: str, enabled: bool, agents: int, tokens: int,
         raise ValueError("only injected search tool is permitted")
 
 
-def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, model, out):
+def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, model, worker_contract, out):
     import sys
     import types
     import concurrent.futures
@@ -129,9 +129,12 @@ def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, m
                 counts["inference"] += 1
             agent_name = str(self.kwargs.get("agent_name", "worker-1"))
             index = int(agent_name.rsplit("-", 1)[-1]) + 1
+            system_prompt = str(self.kwargs.get("system_prompt", ""))[:1000]
+            if worker_contract:
+                system_prompt += "\n\nFrozen task contract:\n" + worker_contract
             return inference(
                 model,
-                [{"role": "system", "content": str(self.kwargs.get("system_prompt", ""))[:1000]},
+                [{"role": "system", "content": system_prompt},
                  {"role": "user", "content": str(task)[:MAX_QUERY] + "\nEvidence:\n" + str(evidence)[:2000]}],
                 per,
                 correlation=request_correlation(index),
@@ -206,6 +209,7 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
             tools: tuple[str, ...] = ("search",), source_root: Path,
             inference: Callable[..., Any], search: Callable[..., Any],
             correlation_id: str, model: str | None = None,
+            worker_contract: str | None = None,
             research_class: type | None = None,
             cancel: threading.Event | None = None, run_id: str | None = None,
             job_id: str | None = None, parent_id: str | None = None) -> dict[str, Any]:
@@ -215,6 +219,10 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
         raise ValueError("inference and search callbacks must be callable")
     if not isinstance(model, str) or not model.strip():
         raise ValueError("an explicit model is required")
+    if worker_contract is not None and (
+            not isinstance(worker_contract, str) or not worker_contract.strip() or len(worker_contract) > MAX_QUERY * 4):
+        raise ValueError("worker_contract must contain at most 2000 characters")
+    worker_contract = worker_contract.strip() if worker_contract is not None else None
     if not isinstance(correlation_id, str) or not correlation_id or len(correlation_id) > 100:
         raise ValueError("valid correlation_id required")
     if research_class is not None:
@@ -230,7 +238,7 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
         process = ctx.Process(
             target=_worker,
             args=(str(root), workdir, query, agents, tokens, (search, inference),
-                  correlation_id, (run_id, job_id, parent_id), model, queue),
+                  correlation_id, (run_id, job_id, parent_id), model, worker_contract, queue),
             daemon=True,
         )
         try:

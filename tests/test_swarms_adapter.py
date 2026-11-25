@@ -35,6 +35,7 @@ def test_dry_run_does_not_import_or_call_swarms(monkeypatch):
     {"task": "x", "number_agents": 3}, {"task": " "},
     {"task": "x", "model": " "}, {"task": "x", "execute": "yes"},
     {"task": "x", "execute": True},
+    {"task": "x", "model": "fixture-model", "provider": "anthropic"},
 ])
 def test_invalid_configs(config):
     with pytest.raises((TypeError, ValueError)):
@@ -111,6 +112,23 @@ def test_sdk_conversation_messages_are_forwarded_not_null_task(monkeypatch):
     monkeypatch.setattr(hub, "chat_completions", chat)
     assert adapter._HubLLM("hub/route").run(task=None, messages=messages) == "reviewed"
     assert seen == [messages]
+
+
+def test_unprefixed_model_uses_canonical_openrouter_telemetry_identity(monkeypatch):
+    import llm_api_hub.clients.openai_compat as hub
+    captured = []
+
+    def chat(_messages, model, **kwargs):
+        captured.append((model, kwargs["correlation"]))
+        return {"choices": [{"message": {"content": "fixture response"}}]}
+
+    monkeypatch.setattr(hub, "chat_completions", chat)
+    assert adapter._HubLLM("free-model:free").run("offline fixture") == "fixture response"
+
+    model, correlation = captured[0]
+    assert model == "free-model:free"
+    assert correlation["provider"] == "openrouter"
+    assert correlation["model"] == model
 
 
 @pytest.mark.parametrize("kwargs", [{}, {"messages": []}, {"messages": "text"},

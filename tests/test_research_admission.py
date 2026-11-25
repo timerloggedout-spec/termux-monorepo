@@ -109,14 +109,14 @@ def test_reset_requires_fresh_canonical_window(tmp_path):
 def test_actual_tokens_partial_and_unknown_usage_hold_reservation(tmp_path):
     records, db = evidence(tmp_path, remaining=3, remaining_tokens=100), tmp_path / "q.sqlite"
     mgr = QuotaAdmission(records, db)
-    first = mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=60)
+    first = mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=60, token_output_bound=True)
     mgr.mark_sent(first)
     assert mgr.reconcile(first, actual=1, actual_tokens=17) == "charged"
-    second = mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=80)
+    second = mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=80, token_output_bound=True)
     mgr.mark_sent(second)
     assert mgr.reconcile(second, actual=None, actual_tokens=None, ambiguous=True) == "charged"
     with pytest.raises(AdmissionDenied, match="token_quota"):
-        mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=5)
+        mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=5, token_output_bound=True)
 
 
 def test_shared_scope_across_models_and_binding_checks():
@@ -206,3 +206,32 @@ def test_expired_window_requires_observation_after_that_window(tmp_path):
         manager.reserve('openrouter', 'openrouter/model-fixture')
     evidence(tmp_path, remaining=2)
     assert manager.reserve('openrouter', 'openrouter/model-fixture')
+
+
+def test_expired_sibling_window_does_not_cap_new_observation(tmp_path):
+    now = dt.datetime.now(dt.timezone.utc)
+    current = {"account": "acct-fixture", "provider": "openrouter", "model": "openrouter/model-fixture",
+               "evidence_status": "confirmed", "horizon": "H0", "free_account_verified": True,
+               "scope": "shared-account", "observed_at": (now-dt.timedelta(minutes=2)).isoformat(),
+               "reset_at": (now+dt.timedelta(hours=1)).isoformat(), "remaining": 3}
+    expired_sibling = dict(current, model="openrouter/old-model", observed_at=(now-dt.timedelta(minutes=3)).isoformat(),
+                           reset_at=(now-dt.timedelta(minutes=1)).isoformat(), remaining=0)
+    path = tmp_path / "records.json"
+    path.write_text(json.dumps({"schema_version": 1, "records": [current, expired_sibling]}))
+
+    assert QuotaAdmission(path, tmp_path / "quota.sqlite").reserve("openrouter", current["model"])
+
+
+def test_active_sibling_model_cooldown_is_shared_across_scope(tmp_path):
+    now = dt.datetime.now(dt.timezone.utc)
+    current = {"account": "acct-fixture", "provider": "openrouter", "model": "openrouter/model-fixture",
+               "evidence_status": "confirmed", "horizon": "H0", "free_account_verified": True,
+               "scope": "shared-account", "observed_at": now.isoformat(),
+               "reset_at": (now+dt.timedelta(hours=1)).isoformat(), "remaining": 3}
+    sibling = dict(current, model="openrouter/other-model",
+                   cooldown_until=(now+dt.timedelta(minutes=2)).isoformat())
+    path = tmp_path / "records.json"
+    path.write_text(json.dumps({"schema_version": 1, "records": [current, sibling]}))
+
+    with pytest.raises(AdmissionDenied, match="cooldown_active"):
+        QuotaAdmission(path, tmp_path / "cooldown.sqlite").reserve("openrouter", current["model"])

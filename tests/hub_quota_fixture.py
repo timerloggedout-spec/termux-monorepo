@@ -7,16 +7,21 @@ from fastapi.testclient import TestClient
 from llm_api_hub.server.admission import QuotaAdmission
 
 
-def seed_quota(path: Path, models, *, remaining=1000):
+def seed_quota(path: Path, models, *, remaining=1000, remaining_tokens=1000000,
+               token_quota_models=None):
     now = datetime.now(timezone.utc)
     # Stable reset window allows refresh/in-flight accounting to be exercised.
     reset = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-    rows = [{"account": "fixture-free-account", "provider": model.split("/", 1)[0],
-             "model": model, "scope": "fixture-account-requests",
-             "free_account_verified": True, "evidence_status": "confirmed", "horizon": "H0",
-             "observed_at": now.isoformat(), "reset_at": reset.isoformat(),
-             "remaining": remaining, "remaining_tokens": 1000000}
-            for model in sorted(set(models))]
+    rows = []
+    for model in sorted(set(models)):
+        row = {"account": "fixture-free-account", "provider": model.split("/", 1)[0],
+               "model": model, "scope": "fixture-account-requests",
+               "free_account_verified": True, "evidence_status": "confirmed", "horizon": "H0",
+               "observed_at": now.isoformat(), "reset_at": reset.isoformat(),
+               "remaining": remaining}
+        if remaining_tokens is not None and (token_quota_models is None or model in token_quota_models):
+            row["remaining_tokens"] = remaining_tokens
+        rows.append(row)
     path.write_text(json.dumps({"schema_version": 1, "records": rows}), encoding="utf-8")
     return QuotaAdmission(records_path=path, db_path=path.with_suffix(".sqlite"))
 
@@ -35,5 +40,6 @@ class SeededQuotaClient(TestClient):
             model = body.get("model")
             if isinstance(model, str):
                 self.models.add(model)
-                seed_quota(self.quota_path, self.models)
+                token_quota_models = {item for item in self.models if not item.startswith("wrapper/")}
+                seed_quota(self.quota_path, self.models, token_quota_models=token_quota_models)
         return super().request(method, url, **kwargs)

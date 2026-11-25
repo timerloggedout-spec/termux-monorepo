@@ -138,8 +138,6 @@ class QuotaAdmission:
                 raise AdmissionDenied("quota_stale")
             if reset <= now:
                 raise AdmissionDenied("quota_reset_refresh_required")
-            if r.get("cooldown_until") and _timestamp(r["cooldown_until"]) > now:
-                raise AdmissionDenied("cooldown_active")
             remaining = r.get("remaining")
             if isinstance(remaining, bool) or not isinstance(remaining, int) or remaining < 0:
                 raise AdmissionDenied("quota_exhausted_or_unknown")
@@ -147,8 +145,22 @@ class QuotaAdmission:
             if not isinstance(scope, str) or not scope.strip():
                 raise ValueError("scope missing")
             r = dict(r)
+            active_cooldown = None
             for peer in doc["records"]:
                 if not isinstance(peer, dict) or any(peer.get(key) != r.get(key) for key in ("provider", "account", "scope")):
+                    continue
+                if (peer.get("evidence_status") != "confirmed" or peer.get("horizon") != "H0"
+                        or peer.get("free_account_verified") is not True):
+                    continue
+                peer_reset = _timestamp(peer.get("reset_at"))
+                cooldown_value = peer.get("cooldown_until")
+                if cooldown_value:
+                    peer_cooldown = _timestamp(cooldown_value)
+                    if peer_cooldown > now and (active_cooldown is None or peer_cooldown > active_cooldown):
+                        active_cooldown = peer_cooldown
+                # A sibling quota row from a prior window must not cap a newly
+                # observed window; live-window siblings still share the minimum.
+                if peer_reset <= now:
                     continue
                 count = peer.get("remaining")
                 if type(count) is not int or count < 0:
@@ -159,16 +171,22 @@ class QuotaAdmission:
                     if type(count_tokens) is not int or count_tokens < 0:
                         raise ValueError("malformed shared-account token quota")
                     r["remaining_tokens"] = min(r.get("remaining_tokens", count_tokens), count_tokens)
+            if active_cooldown is not None:
+                r["cooldown_until"] = active_cooldown.isoformat()
+                raise AdmissionDenied("cooldown_active")
+            r.pop("cooldown_until", None)
             return r, obs, reset, remaining, scope.strip()
         except AdmissionDenied:
             raise
         except Exception as exc:
             raise AdmissionDenied("quota_unknown_or_malformed") from exc
 
-    def reserve(self, provider, model, amount=1, attempt_id=None, token_budget=0):
+    def reserve(self, provider, model, amount=1, attempt_id=None, token_budget=0, *, token_output_bound=False):
         for name, value, allow_zero in (("amount", amount, False), ("token_budget", token_budget, True)):
             if type(value) is not int or not 0 <= value <= 2**31 - 1 or (not allow_zero and value == 0):
                 raise AdmissionDenied("invalid_" + name)
+        if type(token_output_bound) is not bool:
+            raise AdmissionDenied("invalid_token_output_bound")
         if attempt_id is not None and (not isinstance(attempt_id, str) or not attempt_id.strip()):
             raise AdmissionDenied("invalid_attempt_id")
         r, obs, reset, remaining, scope = self._record(provider, model)
@@ -186,6 +204,8 @@ class QuotaAdmission:
             token_cap = r.get("remaining_tokens")
             if token_cap is not None and (type(token_cap) is not int or token_cap < 0):
                 raise AdmissionDenied("token_quota_unknown_or_malformed")
+            if token_cap is not None and not token_output_bound:
+                raise AdmissionDenied("token_output_bound_unsupported")
             window = db.execute("SELECT reset_at,request_cap,token_cap FROM quota_windows WHERE account=? AND provider=? AND bucket=?", (account, provider, bucket)).fetchone()
             if window and window[0] > now:
                 # Relative-reset headers and separately refreshed model rows may

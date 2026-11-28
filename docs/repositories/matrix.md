@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-11-27T14:01:39.145934Z`
+Observed: `2026-11-28T13:01:53.921038Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-11-27T14:01:39.145934Z`
 
 ## Changes since previous snapshot
 
-- **Added (17):** `James-QiuHaoran/simple-compilers`, `Rainbow-Dreamer/musicpy`, `TheRealMJP/BakingLab`, `TheRealMJP/Shadows`, `Vialibrex/FlClash`, `X-LANCE/SLAM-LLM`, `alda-lang/alda`, `antoniolg/Bandhook-Kotlin`, `bpolat/Music-Player`, `ccrma/chuck`, `dstier-git/music-clipboard-ai`, `dwin-gharibi/runpod-bark`, `eritislami/evobot`, `gabotechs/MusicGPT`, `grame-cncm/guidolib`, `simon-fredrich/musicality`, `timerloggedout-spec/Shadows_fork`
-- **Removed (9):** `chen08209/FlClash`, `shinobi-coder701/GitHub-Achievements-Manager`, `shinobi-coder701/GolfScoresKMM`, `shinobi-coder701/PowerShell-Scripts`, `shinobi-coder701/Shell3er`, `shinobi-coder701/android-openslmediaplayer`, `shinobi-coder701/lookyloo`, `shinobi-coder701/shinobi-coder701`, `steveprovip/he_thong_da_tac_tu`
-- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred → issue, owned, starred)
+- **Added (23):** `Picovoice/rhino`, `RhinoSecurityLabs/cloudgoat`, `jingcheng-chen/rhinomcp`, `mcneel/RhinoAI`, `mcneel/compute.rhino3d`, `mcneel/compute.rhino3d.appserver`, `mcneel/rhino-developer-samples`, `mcneel/rhino.inside`, `mcneel/rhino3dm`, `mozilla/rhino`, `success00029/CelestiaBlob`, `success00029/NFTBridge`, `success00029/Space-Frontier`, `success00029/crypto-ai-trading-bot`, `success00029/ggez`, `success00029/golang-study`, `success00029/language-tools`, `success00029/power-assert-monorepo`, `success00029/shinobi-coder701`, `success00029/vim-woke`, `success00029/woke`, `timerloggedout-spec/cell-the-living-machine`, `timerloggedout-spec/cloudgoat_fork`
+- **Removed (11):** `takumi-sato0209/CelestiaBlob`, `takumi-sato0209/NFTBridge`, `takumi-sato0209/Space-Frontier`, `takumi-sato0209/crypto-ai-trading-bot`, `takumi-sato0209/ggez`, `takumi-sato0209/golang-study`, `takumi-sato0209/language-tools`, `takumi-sato0209/power-assert-monorepo`, `takumi-sato0209/shinobi-coder701`, `takumi-sato0209/vim-woke`, `takumi-sato0209/woke`
+- **Provenance changed (3):** `frappe/gantt` (issue, starred → starred), `gravitee-io/gravitee-api-management` (issue, starred → starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred → owned, starred)
 
 ## Owned
 
@@ -496,10 +496,11 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [timerloggedout-spec/opencode-research-papers_fork](https://github.com/timerloggedout-spec/opencode-research-papers_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/Xbox2Windows_fork](https://github.com/timerloggedout-spec/Xbox2Windows_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/portals](https://github.com/timerloggedout-spec/portals) | owned | research, platform | high | upstream-comparison |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/Acode2_fork](https://github.com/timerloggedout-spec/Acode2_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/Aegis_fork](https://github.com/timerloggedout-spec/Aegis_fork) | owned, starred | termux | medium | upstream-comparison |
@@ -584,6 +585,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [timerloggedout-spec/CangjieTransSkills_fork](https://github.com/timerloggedout-spec/CangjieTransSkills_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/catala_fork](https://github.com/timerloggedout-spec/catala_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/ccmsuite_fork](https://github.com/timerloggedout-spec/ccmsuite_fork) | owned, starred | unclassified | medium | upstream-comparison |
+| [timerloggedout-spec/cell-the-living-machine](https://github.com/timerloggedout-spec/cell-the-living-machine) | owned | unclassified | medium | — |
 | [timerloggedout-spec/Chapito](https://github.com/timerloggedout-spec/Chapito) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/chezmoi_fork](https://github.com/timerloggedout-spec/chezmoi_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/claro-lang_fork](https://github.com/timerloggedout-spec/claro-lang_fork) | owned | unclassified | medium | upstream-comparison |
@@ -1103,6 +1105,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [MartianInGreen/OpenWebUI-Tools](https://github.com/MartianInGreen/OpenWebUI-Tools) | starred | agent, ai | medium | — |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | starred | agent, ai | medium | — |
 | [mayooear/ai-pdf-chatbot-langchain](https://github.com/mayooear/ai-pdf-chatbot-langchain) | starred | agent, ai | medium | — |
+| [mcneel/RhinoAI](https://github.com/mcneel/RhinoAI) | starred | agent, ai | medium | — |
 | [mesa/mesa-llm](https://github.com/mesa/mesa-llm) | starred | agent, ai | medium | — |
 | [microsoft/agentic-factory-hack](https://github.com/microsoft/agentic-factory-hack) | starred | agent, ai | medium | workflow-candidate |
 | [microsoft/FrontierWeekHack](https://github.com/microsoft/FrontierWeekHack) | starred | agent, ai | medium | dependency-candidate, workflow-candidate |
@@ -1249,6 +1252,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [habeneyasu/afrigate](https://github.com/habeneyasu/afrigate) | starred | agent, ai, context | high | — |
 | [HelixDB/helix-foundry](https://github.com/HelixDB/helix-foundry) | starred | agent, ai, context | high | — |
 | [jaimasih05-commits/swarm-foraging-qlearn](https://github.com/jaimasih05-commits/swarm-foraging-qlearn) | starred | agent, ai, context | high | — |
+| [jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) | starred | agent, ai, context | high | — |
 | [JuliusBrussee/cavemem](https://github.com/JuliusBrussee/cavemem) | starred | agent, ai, context | high | — |
 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | starred | agent, ai, context | high | dependency-candidate |
 | [LGDiMaggio/predictive-maintenance-mcp](https://github.com/LGDiMaggio/predictive-maintenance-mcp) | starred | agent, ai, context | high | — |
@@ -1951,6 +1955,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [StephanAkkerman/bitcoin-rainbow-chart](https://github.com/StephanAkkerman/bitcoin-rainbow-chart) | starred | ai | medium | — |
 | [stereolabs/zed-sdk](https://github.com/stereolabs/zed-sdk) | starred | ai | medium | dependency-candidate |
 | [studydefi/money-legos](https://github.com/studydefi/money-legos) | starred | ai | medium | — |
+| [success00029/crypto-ai-trading-bot](https://github.com/success00029/crypto-ai-trading-bot) | starred | ai | medium | — |
 | [sunsided/pddl-rs](https://github.com/sunsided/pddl-rs) | starred | ai | medium | — |
 | [suntodai/AIND-Planning](https://github.com/suntodai/AIND-Planning) | starred | ai | medium | — |
 | [Suryanarayan00/RainbowChart](https://github.com/Suryanarayan00/RainbowChart) | starred | ai | medium | — |
@@ -1960,7 +1965,6 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [taigaio/taiga-back](https://github.com/taigaio/taiga-back) | starred, watching | ai | medium | — |
 | [taigaio/taiga-events](https://github.com/taigaio/taiga-events) | starred | ai | medium | — |
 | [taigaio/taiga-html-editor](https://github.com/taigaio/taiga-html-editor) | starred | ai | medium | — |
-| [takumi-sato0209/crypto-ai-trading-bot](https://github.com/takumi-sato0209/crypto-ai-trading-bot) | starred | ai | medium | — |
 | [tanh1c/stake-originals-clone](https://github.com/tanh1c/stake-originals-clone) | starred | ai | medium | — |
 | [Tarrasch/pddl.vim](https://github.com/Tarrasch/pddl.vim) | starred | ai | medium | — |
 | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) | starred | ai | medium | — |
@@ -2372,6 +2376,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [awslabs/aws-api-gateway-developer-portal](https://github.com/awslabs/aws-api-gateway-developer-portal) | starred | api-management, platform | high | — |
 | [gravitee-io/gravitee-management-webui](https://github.com/gravitee-io/gravitee-management-webui) | starred | api-management, platform | high | — |
 | [jpjacobpadilla/Google-Colab-Selenium](https://github.com/jpjacobpadilla/Google-Colab-Selenium) | starred | browser | medium | — |
+| [mcneel/compute.rhino3d](https://github.com/mcneel/compute.rhino3d) | starred | browser | medium | — |
 | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | starred | browser | medium | — |
 | [Raccoon254/Aviator-Automated-Betika-Bot](https://github.com/Raccoon254/Aviator-Automated-Betika-Bot) | starred | browser | medium | — |
 | [santhikrishnanp/awesomeqa-selenium-framework](https://github.com/santhikrishnanp/awesomeqa-selenium-framework) | starred | browser | medium | dependency-candidate, workflow-candidate |
@@ -2761,7 +2766,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [alechilczenko/kimi](https://github.com/alechilczenko/kimi) | starred | security | medium | — |
@@ -2779,12 +2784,14 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [nsacyber/GRASSMARLIN](https://github.com/nsacyber/GRASSMARLIN) | starred | security | medium | — |
 | [octo-sts/app](https://github.com/octo-sts/app) | starred | security | medium | — |
 | [q/dedrop](https://github.com/q/dedrop) | starred | security | medium | upstream-comparison |
+| [RhinoSecurityLabs/cloudgoat](https://github.com/RhinoSecurityLabs/cloudgoat) | starred | security | medium | — |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | starred | security | medium | — |
 | [thekozugroup/Entanglement](https://github.com/thekozugroup/Entanglement) | starred, watching | security | medium | — |
+| [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
 | [tokyoneon/Chimera](https://github.com/tokyoneon/Chimera) | starred | security | medium | — |
 | [twpayne/chezmoi](https://github.com/twpayne/chezmoi) | starred | security | medium | — |
 | [Vishisht16/awesome-workflows](https://github.com/Vishisht16/awesome-workflows) | starred | security | medium | workflow-candidate |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [Wbaker7702/nova-wallet-android](https://github.com/Wbaker7702/nova-wallet-android) | starred | security, termux | medium | upstream-comparison |
@@ -3266,7 +3273,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [frankier/awesome-institutional-hpc](https://github.com/frankier/awesome-institutional-hpc) | starred | unclassified | medium | — |
 | [frankiethull/tabfm](https://github.com/frankiethull/tabfm) | starred | unclassified | medium | — |
 | [frankwswang/Quiqbox.jl](https://github.com/frankwswang/Quiqbox.jl) | starred | unclassified | medium | — |
-| [frappe/gantt](https://github.com/frappe/gantt) | issue, starred | unclassified | medium | — |
+| [frappe/gantt](https://github.com/frappe/gantt) | starred | unclassified | medium | — |
 | [fred4jupiter/fredbet](https://github.com/fred4jupiter/fredbet) | starred | unclassified | medium | — |
 | [FreeLanguageTools/vocabsieve](https://github.com/FreeLanguageTools/vocabsieve) | starred | unclassified | medium | — |
 | [freuk/awesome-nix-hpc](https://github.com/freuk/awesome-nix-hpc) | starred | unclassified | medium | — |
@@ -3593,6 +3600,10 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [MatthewSabia1/n8n-nodes-openrouter](https://github.com/MatthewSabia1/n8n-nodes-openrouter) | starred | unclassified | medium | — |
 | [mauricegift/free-spotify-token](https://github.com/mauricegift/free-spotify-token) | starred | unclassified | medium | — |
 | [MAZHARMIK/Interview_DS_Algo](https://github.com/MAZHARMIK/Interview_DS_Algo) | starred | unclassified | medium | — |
+| [mcneel/compute.rhino3d.appserver](https://github.com/mcneel/compute.rhino3d.appserver) | starred | unclassified | medium | — |
+| [mcneel/rhino-developer-samples](https://github.com/mcneel/rhino-developer-samples) | starred | unclassified | medium | dependency-candidate |
+| [mcneel/rhino.inside](https://github.com/mcneel/rhino.inside) | starred | unclassified | medium | — |
+| [mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) | starred | unclassified | medium | dependency-candidate |
 | [md-5/SpecialSource](https://github.com/md-5/SpecialSource) | starred | unclassified | medium | — |
 | [md-abu-kayser/advanced-typescript-mastery](https://github.com/md-abu-kayser/advanced-typescript-mastery) | starred | unclassified | medium | — |
 | [md-abu-kayser/drive-mad](https://github.com/md-abu-kayser/drive-mad) | starred | unclassified | medium | — |
@@ -3649,6 +3660,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [moonrepo/moon](https://github.com/moonrepo/moon) | starred | unclassified | medium | — |
 | [MoonsatProtocol/Polymarket-Weather-Bot](https://github.com/MoonsatProtocol/Polymarket-Weather-Bot) | starred | unclassified | medium | — |
 | [moridinamael/headtohead](https://github.com/moridinamael/headtohead) | starred | unclassified | medium | — |
+| [mozilla/rhino](https://github.com/mozilla/rhino) | starred | unclassified | medium | — |
 | [mpdavis/319-project](https://github.com/mpdavis/319-project) | starred | unclassified | medium | — |
 | [mrphrazer/obfuscation_analysis](https://github.com/mrphrazer/obfuscation_analysis) | starred | unclassified | medium | — |
 | [mrphrazer/obfuscation_detection](https://github.com/mrphrazer/obfuscation_detection) | starred | unclassified | medium | — |
@@ -3776,6 +3788,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [philihp/openskill.ex](https://github.com/philihp/openskill.ex) | starred | unclassified | medium | — |
 | [philihp/openskill.js](https://github.com/philihp/openskill.js) | starred | unclassified | medium | — |
 | [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | starred | unclassified | medium | — |
+| [Picovoice/rhino](https://github.com/Picovoice/rhino) | starred | unclassified | medium | — |
 | [pingidentity/pingidentity-devops-getting-started](https://github.com/pingidentity/pingidentity-devops-getting-started) | starred | unclassified | medium | — |
 | [pinojs/pino](https://github.com/pinojs/pino) | starred, watching | unclassified | medium | — |
 | [pjf/anki-deck-scraper](https://github.com/pjf/anki-deck-scraper) | starred | unclassified | medium | — |
@@ -3970,6 +3983,16 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [stefanSchinkel/gantt](https://github.com/stefanSchinkel/gantt) | starred | unclassified | medium | — |
 | [steveloughran/speculate](https://github.com/steveloughran/speculate) | starred | unclassified | medium | — |
 | [subconcept-labs/ulangi](https://github.com/subconcept-labs/ulangi) | starred | unclassified | medium | — |
+| [success00029/CelestiaBlob](https://github.com/success00029/CelestiaBlob) | starred | unclassified | medium | — |
+| [success00029/ggez](https://github.com/success00029/ggez) | starred | unclassified | medium | — |
+| [success00029/golang-study](https://github.com/success00029/golang-study) | starred | unclassified | medium | — |
+| [success00029/language-tools](https://github.com/success00029/language-tools) | starred | unclassified | medium | — |
+| [success00029/NFTBridge](https://github.com/success00029/NFTBridge) | starred | unclassified | medium | — |
+| [success00029/power-assert-monorepo](https://github.com/success00029/power-assert-monorepo) | starred | unclassified | medium | — |
+| [success00029/shinobi-coder701](https://github.com/success00029/shinobi-coder701) | starred | unclassified | medium | upstream-comparison |
+| [success00029/Space-Frontier](https://github.com/success00029/Space-Frontier) | starred | unclassified | medium | — |
+| [success00029/vim-woke](https://github.com/success00029/vim-woke) | starred | unclassified | medium | — |
+| [success00029/woke](https://github.com/success00029/woke) | starred | unclassified | medium | — |
 | [summernote/summernote](https://github.com/summernote/summernote) | starred | unclassified | medium | — |
 | [sunitparekh/data-anonymization](https://github.com/sunitparekh/data-anonymization) | starred | unclassified | medium | — |
 | [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) | starred | unclassified | medium | — |
@@ -3986,16 +4009,6 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [ta-data-pt-rmt/project-fifa-moneyball](https://github.com/ta-data-pt-rmt/project-fifa-moneyball) | starred | unclassified | medium | — |
 | [TabbycatDebate/tabbycat](https://github.com/TabbycatDebate/tabbycat) | starred | unclassified | medium | — |
 | [Tai7sy/vs-obfuscation](https://github.com/Tai7sy/vs-obfuscation) | starred | unclassified | medium | — |
-| [takumi-sato0209/CelestiaBlob](https://github.com/takumi-sato0209/CelestiaBlob) | starred | unclassified | medium | — |
-| [takumi-sato0209/ggez](https://github.com/takumi-sato0209/ggez) | starred | unclassified | medium | — |
-| [takumi-sato0209/golang-study](https://github.com/takumi-sato0209/golang-study) | starred | unclassified | medium | — |
-| [takumi-sato0209/language-tools](https://github.com/takumi-sato0209/language-tools) | starred | unclassified | medium | — |
-| [takumi-sato0209/NFTBridge](https://github.com/takumi-sato0209/NFTBridge) | starred | unclassified | medium | — |
-| [takumi-sato0209/power-assert-monorepo](https://github.com/takumi-sato0209/power-assert-monorepo) | starred | unclassified | medium | — |
-| [takumi-sato0209/shinobi-coder701](https://github.com/takumi-sato0209/shinobi-coder701) | starred | unclassified | medium | upstream-comparison |
-| [takumi-sato0209/Space-Frontier](https://github.com/takumi-sato0209/Space-Frontier) | starred | unclassified | medium | — |
-| [takumi-sato0209/vim-woke](https://github.com/takumi-sato0209/vim-woke) | starred | unclassified | medium | — |
-| [takumi-sato0209/woke](https://github.com/takumi-sato0209/woke) | starred | unclassified | medium | — |
 | [TarkWight/TSU.ReverseGantt](https://github.com/TarkWight/TSU.ReverseGantt) | starred | unclassified | medium | — |
 | [tcstewar/ccmsuite](https://github.com/tcstewar/ccmsuite) | starred | unclassified | medium | — |
 | [tcstewar/nengo_assignments](https://github.com/tcstewar/nengo_assignments) | starred | unclassified | medium | — |
@@ -5017,6 +5030,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [timerloggedout-spec/portals](https://github.com/timerloggedout-spec/portals) | owned | research, platform | high | upstream-comparison |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/Acode2_fork](https://github.com/timerloggedout-spec/Acode2_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/Aegis_fork](https://github.com/timerloggedout-spec/Aegis_fork) | owned, starred | termux | medium | upstream-comparison |
@@ -5369,6 +5383,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [habeneyasu/afrigate](https://github.com/habeneyasu/afrigate) | starred | agent, ai, context | high | — |
 | [HelixDB/helix-foundry](https://github.com/HelixDB/helix-foundry) | starred | agent, ai, context | high | — |
 | [jaimasih05-commits/swarm-foraging-qlearn](https://github.com/jaimasih05-commits/swarm-foraging-qlearn) | starred | agent, ai, context | high | — |
+| [jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) | starred | agent, ai, context | high | — |
 | [JuliusBrussee/cavemem](https://github.com/JuliusBrussee/cavemem) | starred | agent, ai, context | high | — |
 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | starred | agent, ai, context | high | dependency-candidate |
 | [LGDiMaggio/predictive-maintenance-mcp](https://github.com/LGDiMaggio/predictive-maintenance-mcp) | starred | agent, ai, context | high | — |
@@ -6012,9 +6027,9 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [alphaSeclab/awesome-reverse-engineering](https://github.com/alphaSeclab/awesome-reverse-engineering) | starred | security, termux, platform | high | — |
@@ -6852,6 +6867,7 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [q/dedrop](https://github.com/q/dedrop) | starred | security | medium | upstream-comparison |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [Vishisht16/awesome-workflows](https://github.com/Vishisht16/awesome-workflows) | starred | security | medium | workflow-candidate |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
@@ -6993,6 +7009,8 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) | starred | unclassified | medium | dependency-candidate |
 | [m0mft/Torrent-downloader-Awesome](https://github.com/m0mft/Torrent-downloader-Awesome) | starred | unclassified | medium | workflow-candidate |
 | [matanby/python-monorepo-template](https://github.com/matanby/python-monorepo-template) | starred | unclassified | medium | workflow-candidate |
+| [mcneel/rhino-developer-samples](https://github.com/mcneel/rhino-developer-samples) | starred | unclassified | medium | dependency-candidate |
+| [mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) | starred | unclassified | medium | dependency-candidate |
 | [md-abu-kayser/js-solution-vault](https://github.com/md-abu-kayser/js-solution-vault) | starred | unclassified | medium | dependency-candidate |
 | [meta-models/muse-code-sdk](https://github.com/meta-models/muse-code-sdk) | starred | unclassified | medium | dependency-candidate |
 | [Michael4d45/tourney](https://github.com/Michael4d45/tourney) | starred | unclassified | medium | dependency-candidate |
@@ -7042,8 +7060,8 @@ Observed: `2026-11-27T14:01:39.145934Z`
 | [skfolio/skfolio](https://github.com/skfolio/skfolio) | starred | unclassified | medium | dependency-candidate |
 | [soasis/text](https://github.com/soasis/text) | starred | unclassified | medium | dependency-candidate |
 | [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | starred, watching | unclassified | medium | dependency-candidate |
+| [success00029/shinobi-coder701](https://github.com/success00029/shinobi-coder701) | starred | unclassified | medium | upstream-comparison |
 | [SuperClaude-Org/SuperClaude_Framework](https://github.com/SuperClaude-Org/SuperClaude_Framework) | starred | unclassified | medium | dependency-candidate |
-| [takumi-sato0209/shinobi-coder701](https://github.com/takumi-sato0209/shinobi-coder701) | starred | unclassified | medium | upstream-comparison |
 | [tcstewar/pytry](https://github.com/tcstewar/pytry) | starred | unclassified | medium | dependency-candidate |
 | [teijo/jquery-bracket](https://github.com/teijo/jquery-bracket) | starred | unclassified | medium | dependency-candidate |
 | [tembo/sdk](https://github.com/tembo/sdk) | starred | unclassified | medium | dependency-candidate |
@@ -7507,14 +7525,4 @@ Observed: `2026-11-27T14:01:39.145934Z`
 
 | Issue | Kind | Target | Declared signal | Seed |
 |---|---|---|---|---|
-| #2059 | service | gravitee-io/gravitee-api-management | starred | `github:research-seed:gravitee-io/gravitee-api-management` |
-| #2125 | provider | https://acme.example/docs | none | `research-seed:provider:acme-ai-proof` |
-| #2130 | service | frappe/gantt | none | `github:research-seed:frappe/gantt` |
-| #2131 | provider | https://quickchart.io | none | `research-seed:provider:quickchart` |
-| #2135 | provider | https://example.com/alpha2132 | none | `research-seed:provider:alpha2132` |
-| #2136 | provider | https://example.com/beta2132 | none | `research-seed:provider:beta2132` |
-| #2138 | provider | https://example.com/gamma2137 | none | `research-seed:provider:gamma2137` |
-| #2139 | provider | https://example.com/delta2137 | none | `research-seed:provider:delta2137` |
-| #2146 | service | timerloggedout-spec/termux-monorepo | owned | `github:research-seed:timerloggedout-spec/termux-monorepo` |
-| #2206 | service | MoneyBall — decision engine and cross-domain schema expansion | none | `research-seed:service:moneyball-decision-engine` |
 

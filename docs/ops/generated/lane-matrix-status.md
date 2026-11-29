@@ -1,7 +1,7 @@
-# Lane matrix status (2026-11-29T20:42:54Z)
+# Lane matrix status (2026-11-29T20:44:07Z)
 
-- Master: `a42665ee76791d2dbe2f5803acd9763400c6c0f3`
-- Open PRs: **585**
+- Master: `51e31ac3816973ba843117e0299ac20528e08e9d`
+- Open PRs: **586**
 - Oldest: #47 (116.21d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
 | Lane | Count |
@@ -9,12 +9,12 @@
 | CANDIDATE | 218 |
 | EXTRACT | 9 |
 | NEED_EVIDENCE | 168 |
-| SUPERSEDE | 190 |
+| SUPERSEDE | 191 |
 
 | Age bucket | Count |
 |------------|------:|
 | ancient | 29 |
-| fresh | 64 |
+| fresh | 65 |
 | mid | 194 |
 | stale | 298 |
 
@@ -24,7 +24,7 @@
 |---:|-----:|------|---------|-------|
 | #1436 | 39.59 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 29.19 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
-| #4069 | 26.68 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
+| #4069 | 26.69 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 26.0 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 25.34 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 23.24 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |

@@ -1,26 +1,26 @@
 {
   "schema": "lane-matrix-sweep/v2",
-  "observed_at": "2026-11-29T20:42:54Z",
+  "observed_at": "2026-11-29T20:44:07Z",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "master_sha": "a42665ee76791d2dbe2f5803acd9763400c6c0f3",
+  "master_sha": "51e31ac3816973ba843117e0299ac20528e08e9d",
   "freshness": {
     "trigger": "pull_request_target",
     "semantics": "event-driven snapshot; age buckets are informational at observed_at",
     "polling": false
   },
   "counts": {
-    "open_prs": 585,
+    "open_prs": 586,
     "by_lane": {
       "CANDIDATE": 218,
       "NEED_EVIDENCE": 168,
-      "SUPERSEDE": 190,
+      "SUPERSEDE": 191,
       "EXTRACT": 9
     },
     "by_age": {
       "ancient": 29,
       "stale": 298,
       "mid": 194,
-      "fresh": 64
+      "fresh": 65
     }
   },
   "oldest": {
@@ -440,7 +440,7 @@
       "changed_files": -1,
       "created_at": "2026-09-23T03:33:34Z",
       "updated_at": "2026-09-23T09:26:30Z",
-      "days_open": 67.71,
+      "days_open": 67.72,
       "age_bucket": "ancient",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -1013,7 +1013,7 @@
       "changed_files": -1,
       "created_at": "2026-10-22T09:04:40Z",
       "updated_at": "2026-10-22T09:07:25Z",
-      "days_open": 38.48,
+      "days_open": 38.49,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -1211,7 +1211,7 @@
       "changed_files": -1,
       "created_at": "2026-10-23T17:14:33Z",
       "updated_at": "2026-10-23T17:14:48Z",
-      "days_open": 37.14,
+      "days_open": 37.15,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -1233,7 +1233,7 @@
       "changed_files": -1,
       "created_at": "2026-10-23T22:32:05Z",
       "updated_at": "2026-10-23T22:37:54Z",
-      "days_open": 36.92,
+      "days_open": 36.93,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -1277,7 +1277,7 @@
       "changed_files": -1,
       "created_at": "2026-10-24T01:09:43Z",
       "updated_at": "2026-10-25T02:39:40Z",
-      "days_open": 36.81,
+      "days_open": 36.82,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -1387,7 +1387,7 @@
       "changed_files": -1,
       "created_at": "2026-10-24T06:55:09Z",
       "updated_at": "2026-10-24T06:55:51Z",
-      "days_open": 36.57,
+      "days_open": 36.58,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -1607,7 +1607,7 @@
       "changed_files": -1,
       "created_at": "2026-10-26T23:43:50Z",
       "updated_at": "2026-10-26T23:44:27Z",
-      "days_open": 33.87,
+      "days_open": 33.88,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -1695,7 +1695,7 @@
       "changed_files": -1,
       "created_at": "2026-10-27T08:07:14Z",
       "updated_at": "2026-10-27T08:11:49Z",
-      "days_open": 33.52,
+      "days_open": 33.53,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -2106,13 +2106,13 @@
       "bot": true,
       "draft": false,
       "base_ref": "master",
-      "base_sha": "a42665ee7679",
+      "base_sha": "51e31ac38169",
       "head_ref": "delphi-ledger-feed/refresh",
-      "head_sha": "16c880c5e59c",
+      "head_sha": "6ddef78c4577",
       "mergeable_state": "unknown",
       "changed_files": -1,
       "created_at": "2026-10-28T22:37:18Z",
-      "updated_at": "2026-11-29T20:38:02Z",
+      "updated_at": "2026-11-29T20:43:30Z",
       "days_open": 31.92,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
@@ -2150,13 +2150,13 @@
       "bot": true,
       "draft": false,
       "base_ref": "master",
-      "base_sha": "a42665ee7679",
+      "base_sha": "51e31ac38169",
       "head_ref": "delphi-rfp-feed/refresh",
-      "head_sha": "d280f977accc",
+      "head_sha": "98889762eac6",
       "mergeable_state": "unknown",
       "changed_files": -1,
       "created_at": "2026-10-29T05:02:25Z",
-      "updated_at": "2026-11-29T20:40:36Z",
+      "updated_at": "2026-11-29T20:43:38Z",
       "days_open": 31.65,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
@@ -2179,7 +2179,7 @@
       "changed_files": -1,
       "created_at": "2026-10-29T07:24:26Z",
       "updated_at": "2026-10-29T07:26:09Z",
-      "days_open": 31.55,
+      "days_open": 31.56,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -2311,7 +2311,7 @@
       "changed_files": -1,
       "created_at": "2026-10-30T02:07:43Z",
       "updated_at": "2026-10-30T02:08:01Z",
-      "days_open": 30.77,
+      "days_open": 30.78,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3015,7 +3015,7 @@
       "changed_files": -1,
       "created_at": "2026-10-31T05:00:34Z",
       "updated_at": "2026-10-31T05:01:04Z",
-      "days_open": 29.65,
+      "days_open": 29.66,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3456,7 +3456,7 @@
       "changed_files": -1,
       "created_at": "2026-11-01T11:00:38Z",
       "updated_at": "2026-11-01T11:01:04Z",
-      "days_open": 28.4,
+      "days_open": 28.41,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3588,7 +3588,7 @@
       "changed_files": -1,
       "created_at": "2026-11-01T23:43:06Z",
       "updated_at": "2026-11-01T23:44:38Z",
-      "days_open": 27.87,
+      "days_open": 27.88,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3654,7 +3654,7 @@
       "changed_files": -1,
       "created_at": "2026-11-02T04:31:46Z",
       "updated_at": "2026-11-02T04:32:03Z",
-      "days_open": 27.67,
+      "days_open": 27.68,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3803,12 +3803,12 @@
       "base_ref": "master",
       "base_sha": "a42665ee7679",
       "head_ref": "telemetry-ingest/refresh",
-      "head_sha": "9f717504b7db",
+      "head_sha": "855333c47b32",
       "mergeable_state": "unknown",
       "changed_files": -1,
       "created_at": "2026-11-02T13:39:06Z",
-      "updated_at": "2026-11-29T20:38:09Z",
-      "days_open": 27.29,
+      "updated_at": "2026-11-29T20:42:56Z",
+      "days_open": 27.3,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -3940,7 +3940,7 @@
       "changed_files": -1,
       "created_at": "2026-11-02T23:43:35Z",
       "updated_at": "2026-11-03T01:35:09Z",
-      "days_open": 26.87,
+      "days_open": 26.88,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -4204,7 +4204,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T04:16:54Z",
       "updated_at": "2026-11-28T11:48:41Z",
-      "days_open": 26.68,
+      "days_open": 26.69,
       "age_bucket": "stale",
       "lane": "EXTRACT",
       "reasons": [
@@ -4425,7 +4425,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T14:22:30Z",
       "updated_at": "2026-11-03T14:23:58Z",
-      "days_open": 26.26,
+      "days_open": 26.27,
       "age_bucket": "stale",
       "lane": "CANDIDATE",
       "reasons": [
@@ -4711,7 +4711,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T17:29:32Z",
       "updated_at": "2026-11-03T17:52:12Z",
-      "days_open": 26.13,
+      "days_open": 26.14,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -4865,7 +4865,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T17:58:04Z",
       "updated_at": "2026-11-04T22:55:53Z",
-      "days_open": 26.11,
+      "days_open": 26.12,
       "age_bucket": "stale",
       "lane": "CANDIDATE",
       "reasons": [
@@ -5085,7 +5085,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T19:09:20Z",
       "updated_at": "2026-11-03T19:46:50Z",
-      "days_open": 26.06,
+      "days_open": 26.07,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -5570,7 +5570,7 @@
       "changed_files": -1,
       "created_at": "2026-11-03T22:46:12Z",
       "updated_at": "2026-11-03T22:50:52Z",
-      "days_open": 25.91,
+      "days_open": 25.92,
       "age_bucket": "stale",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -6297,7 +6297,7 @@
       "changed_files": -1,
       "created_at": "2026-11-05T11:00:36Z",
       "updated_at": "2026-11-05T11:14:32Z",
-      "days_open": 24.4,
+      "days_open": 24.41,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -6341,7 +6341,7 @@
       "changed_files": -1,
       "created_at": "2026-11-05T17:00:06Z",
       "updated_at": "2026-11-05T17:01:10Z",
-      "days_open": 24.15,
+      "days_open": 24.16,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -6385,7 +6385,7 @@
       "changed_files": -1,
       "created_at": "2026-11-05T17:58:21Z",
       "updated_at": "2026-11-05T18:37:57Z",
-      "days_open": 24.11,
+      "days_open": 24.12,
       "age_bucket": "stale",
       "lane": "CANDIDATE",
       "reasons": [
@@ -6605,7 +6605,7 @@
       "changed_files": -1,
       "created_at": "2026-11-06T05:29:27Z",
       "updated_at": "2026-11-06T05:30:36Z",
-      "days_open": 23.63,
+      "days_open": 23.64,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -6672,7 +6672,7 @@
       "changed_files": -1,
       "created_at": "2026-11-06T15:19:18Z",
       "updated_at": "2026-11-06T15:42:38Z",
-      "days_open": 23.22,
+      "days_open": 23.23,
       "age_bucket": "stale",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -7222,7 +7222,7 @@
       "changed_files": -1,
       "created_at": "2026-11-09T14:21:31Z",
       "updated_at": "2026-11-09T14:40:45Z",
-      "days_open": 20.26,
+      "days_open": 20.27,
       "age_bucket": "stale",
       "lane": "CANDIDATE",
       "reasons": [
@@ -7530,7 +7530,7 @@
       "changed_files": -1,
       "created_at": "2026-11-11T13:53:08Z",
       "updated_at": "2026-11-11T13:55:53Z",
-      "days_open": 18.28,
+      "days_open": 18.29,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -7772,7 +7772,7 @@
       "changed_files": -1,
       "created_at": "2026-11-12T07:39:17Z",
       "updated_at": "2026-11-12T09:48:51Z",
-      "days_open": 17.54,
+      "days_open": 17.55,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -7794,7 +7794,7 @@
       "changed_files": -1,
       "created_at": "2026-11-12T09:48:31Z",
       "updated_at": "2026-11-12T09:56:54Z",
-      "days_open": 17.45,
+      "days_open": 17.46,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -7992,7 +7992,7 @@
       "changed_files": -1,
       "created_at": "2026-11-13T09:19:55Z",
       "updated_at": "2026-11-13T19:10:37Z",
-      "days_open": 16.47,
+      "days_open": 16.48,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -8102,7 +8102,7 @@
       "changed_files": -1,
       "created_at": "2026-11-13T11:14:22Z",
       "updated_at": "2026-11-13T19:27:26Z",
-      "days_open": 16.39,
+      "days_open": 16.4,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -8278,7 +8278,7 @@
       "changed_files": -1,
       "created_at": "2026-11-13T19:09:37Z",
       "updated_at": "2026-11-13T19:31:19Z",
-      "days_open": 16.06,
+      "days_open": 16.07,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -8300,7 +8300,7 @@
       "changed_files": -1,
       "created_at": "2026-11-13T19:10:20Z",
       "updated_at": "2026-11-13T19:31:21Z",
-      "days_open": 16.06,
+      "days_open": 16.07,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -9004,7 +9004,7 @@
       "changed_files": -1,
       "created_at": "2026-11-15T10:17:20Z",
       "updated_at": "2026-11-15T10:21:43Z",
-      "days_open": 14.43,
+      "days_open": 14.44,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -9334,7 +9334,7 @@
       "changed_files": -1,
       "created_at": "2026-11-15T22:46:23Z",
       "updated_at": "2026-11-15T22:54:22Z",
-      "days_open": 13.91,
+      "days_open": 13.92,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -9598,7 +9598,7 @@
       "changed_files": -1,
       "created_at": "2026-11-16T10:31:34Z",
       "updated_at": "2026-11-16T11:06:28Z",
-      "days_open": 13.42,
+      "days_open": 13.43,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -9620,7 +9620,7 @@
       "changed_files": -1,
       "created_at": "2026-11-16T11:14:44Z",
       "updated_at": "2026-11-16T11:42:00Z",
-      "days_open": 13.39,
+      "days_open": 13.4,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -9708,7 +9708,7 @@
       "changed_files": -1,
       "created_at": "2026-11-16T12:41:42Z",
       "updated_at": "2026-11-16T13:01:51Z",
-      "days_open": 13.33,
+      "days_open": 13.34,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -9840,7 +9840,7 @@
       "changed_files": -1,
       "created_at": "2026-11-17T00:12:15Z",
       "updated_at": "2026-11-17T00:16:09Z",
-      "days_open": 12.85,
+      "days_open": 12.86,
       "age_bucket": "mid",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -10236,7 +10236,7 @@
       "changed_files": -1,
       "created_at": "2026-11-19T14:36:04Z",
       "updated_at": "2026-11-19T14:47:15Z",
-      "days_open": 10.25,
+      "days_open": 10.26,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -10478,7 +10478,7 @@
       "changed_files": -1,
       "created_at": "2026-11-20T05:57:27Z",
       "updated_at": "2026-11-20T06:16:40Z",
-      "days_open": 9.61,
+      "days_open": 9.62,
       "age_bucket": "mid",
       "lane": "CANDIDATE",
       "reasons": [
@@ -10855,7 +10855,7 @@
       "changed_files": -1,
       "created_at": "2026-11-21T12:55:03Z",
       "updated_at": "2026-11-21T13:04:32Z",
-      "days_open": 8.32,
+      "days_open": 8.33,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -11163,7 +11163,7 @@
       "changed_files": -1,
       "created_at": "2026-11-22T10:17:37Z",
       "updated_at": "2026-11-22T10:22:53Z",
-      "days_open": 7.43,
+      "days_open": 7.44,
       "age_bucket": "mid",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -11317,7 +11317,7 @@
       "changed_files": -1,
       "created_at": "2026-11-22T11:57:27Z",
       "updated_at": "2026-11-22T11:57:56Z",
-      "days_open": 7.36,
+      "days_open": 7.37,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -11493,7 +11493,7 @@
       "changed_files": -1,
       "created_at": "2026-11-22T16:59:49Z",
       "updated_at": "2026-11-22T17:14:24Z",
-      "days_open": 7.15,
+      "days_open": 7.16,
       "age_bucket": "mid",
       "lane": "NEED_EVIDENCE",
       "reasons": [
@@ -11691,7 +11691,7 @@
       "changed_files": -1,
       "created_at": "2026-11-23T11:14:59Z",
       "updated_at": "2026-11-23T11:29:28Z",
-      "days_open": 6.39,
+      "days_open": 6.4,
       "age_bucket": "fresh",
       "lane": "CANDIDATE",
       "reasons": [
@@ -11779,7 +11779,7 @@
       "changed_files": -1,
       "created_at": "2026-11-23T12:41:31Z",
       "updated_at": "2026-11-23T12:57:15Z",
-      "days_open": 6.33,
+      "days_open": 6.34,
       "age_bucket": "fresh",
       "lane": "CANDIDATE",
       "reasons": [
@@ -11933,7 +11933,7 @@
       "changed_files": -1,
       "created_at": "2026-11-24T02:50:51Z",
       "updated_at": "2026-11-24T02:55:12Z",
-      "days_open": 5.74,
+      "days_open": 5.75,
       "age_bucket": "fresh",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -12109,7 +12109,7 @@
       "changed_files": -1,
       "created_at": "2026-11-24T12:41:19Z",
       "updated_at": "2026-11-28T08:50:57Z",
-      "days_open": 5.33,
+      "days_open": 5.34,
       "age_bucket": "fresh",
       "lane": "CANDIDATE",
       "reasons": [
@@ -12615,7 +12615,7 @@
       "changed_files": -1,
       "created_at": "2026-11-26T20:07:36Z",
       "updated_at": "2026-11-26T20:10:15Z",
-      "days_open": 3.02,
+      "days_open": 3.03,
       "age_bucket": "fresh",
       "lane": "SUPERSEDE",
       "reasons": [
@@ -12835,7 +12835,7 @@
       "changed_files": -1,
       "created_at": "2026-11-28T08:36:09Z",
       "updated_at": "2026-11-28T09:00:07Z",
-      "days_open": 1.5,
+      "days_open": 1.51,
       "age_bucket": "fresh",
       "lane": "CANDIDATE",
       "reasons": [
@@ -12900,7 +12900,7 @@
       "mergeable_state": "unknown",
       "changed_files": -1,
       "created_at": "2026-11-29T20:41:10Z",
-      "updated_at": "2026-11-29T20:42:53Z",
+      "updated_at": "2026-11-29T20:43:24Z",
       "days_open": 0.0,
       "age_bucket": "fresh",
       "lane": "CANDIDATE",
@@ -12908,6 +12908,28 @@
         "state:unknown"
       ],
       "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5964"
+    },
+    {
+      "number": 5965,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "user": "github-actions[bot]",
+      "bot": true,
+      "draft": false,
+      "base_ref": "master",
+      "base_sha": "51e31ac38169",
+      "head_ref": "q/provider-recon-3e4e39aa218492813c97",
+      "head_sha": "1be534269924",
+      "mergeable_state": "unknown",
+      "changed_files": -1,
+      "created_at": "2026-11-29T20:43:32Z",
+      "updated_at": "2026-11-29T20:43:42Z",
+      "days_open": 0.0,
+      "age_bucket": "fresh",
+      "lane": "SUPERSEDE",
+      "reasons": [
+        "bot-no-auto-promote"
+      ],
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5965"
     }
   ],
   "rules": {

@@ -1,0 +1,43 @@
+{
+  "schema_version": "compression-doe/v1",
+  "campaign_id": "wikipedia-compression-mvt-001",
+  "dataset_id": "enwik8-prefix-100m",
+  "dataset": {
+    "bytes": 100000000,
+    "source": "https://www.mattmahoney.net/dc/text.html",
+    "role": "screening-only",
+    "sha256": null
+  },
+  "confirmatory_dataset_id": "enwik9",
+  "replicates": 1,
+  "candidates": ["internal-xml-codec"],
+  "factors": {
+    "xml_preprocessing": ["raw", "reversible-structural"],
+    "predictor": ["ppm-family", "transformer-context-mixing"],
+    "semantic_cache": ["off", "on"],
+    "online_adaptation": ["off", "on"]
+  },
+  "design": {
+    "type": "2^4 full factorial screening design",
+    "blocks": ["dataset-slice", "hardware-profile"],
+    "unit_of_observation": "one candidate × factor cell × dataset hash × environment",
+    "planned_runs": 16,
+    "randomization": "fixed published cell order; randomized seeds are recorded only for stochastic model training"
+  },
+  "hypothesis": {
+    "statement": "A reversible XML structural transform combined with a context-mixing predictor and bounded semantic retrieval reduces total coded bytes while preserving exact source reconstruction within the declared resource envelope.",
+    "primary_outcome": "ltcb_total_bytes",
+    "quality_gate": "byte-exact SHA-256 round-trip",
+    "secondary_outcomes": ["compression_seconds", "decompression_seconds", "peak_child_rss_bytes", "temporary_disk_bytes", "hutter_s_bytes"]
+  },
+  "admission": {
+    "dataset_sha256_required_before_execution": true,
+    "source_commit_required": true,
+    "license_review_required": true,
+    "independent_decode_required": true,
+    "full_enwik9_required_for_competition_claim": true,
+    "resource_profile_required": true
+  },
+  "status": "pre_registered",
+  "execution_status": "unobserved"
+}

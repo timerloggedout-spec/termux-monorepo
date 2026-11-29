@@ -127,6 +127,7 @@ Start with **one** of these routes. Use [architecture.md](architecture.md) for r
 | **Agent / operator entry (primary)** | [`CLAUDE.md`](CLAUDE.md) | Governance, hard rules, dual gates, adaptive WAIT, skills inventory pointer. **Load this first.** |
 | Task routing (one verified card) | [`docs/icm/CLAUDE.md`](docs/icm/CLAUDE.md) | Repository-native ICM system map, objects, processes, and impact routes. |
 | Linguist / CedrLang surface only | [`CLAUDE.hum.md`](CLAUDE.hum.md) | Root `AGENTS.md` is deleted (deprecated as primary entry, owner order 2026-10-27); the retained guidance copy is `CLAUDE.hum.md` — Linguist compression target + tooling compatibility only. |
+| Wikipedia compression challenge | [`docs/research/wikipedia-compression/README.md`](docs/research/wikipedia-compression/README.md) | LTCB/Hutter scorecards, pinned compressor competitors, Reverse Engineering, DoE/MVT, Research Astute evidence. |
 | Maintain the ICM map itself | [`docs/icm/maintenance/CLAUDE.md`](docs/icm/maintenance/CLAUDE.md) | Inventory → human design review → verification → promotion procedure. |
 | Operate or inspect the ArchWiz surface | [`archwiz/TOOL_INDEX.md`](archwiz/TOOL_INDEX.md) | Named cockpit, forensic, autonomous, verification, and knowledge tools. |
 | Review open proposal governance | [`docs/proposals/`](docs/proposals/) | Registered active proposals, operator policy notes, and validation structure. |

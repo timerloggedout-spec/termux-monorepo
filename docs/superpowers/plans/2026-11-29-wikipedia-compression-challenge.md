@@ -66,7 +66,7 @@ Turn the TufaZip source video into a reproducible Wikipedia lossless-compression
 
 ## Verification
 
-- Focused tests: 9 unit tests covering factorial plan determinism, verified round-trip, corrupted decode, external decoder accounting, Hutter accounting, timeout, fresh workdir, and placeholder validation.
+- Focused tests: 10 unit tests covering factorial plan determinism, verified round-trip, corrupted decode, external decoder accounting, Hutter accounting, timeout, fresh workdir, and placeholder validation.
 - JSON: parse competitor registry, evidence schema, MVT design, plan, and summary.
 - Python: compile runner and tests.
 - Git: inspect .gitmodules and all 12 Gitlink SHAs.

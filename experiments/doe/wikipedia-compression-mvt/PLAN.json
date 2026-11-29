@@ -1,0 +1,27 @@
+{
+  "campaign_id": "wikipedia-compression-mvt-001",
+  "candidates": 1,
+  "dataset_id": "enwik8-prefix-100m",
+  "factor_cells": 16,
+  "planned_runs": 16,
+  "replicates": 1,
+  "rows": [
+    {"candidate_id":"internal-xml-codec","cell_id":"c01","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"ppm-family","semantic_cache":"off","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c01-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c02","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"ppm-family","semantic_cache":"off","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c02-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c03","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"ppm-family","semantic_cache":"on","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c03-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c04","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"ppm-family","semantic_cache":"on","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c04-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c05","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"transformer-context-mixing","semantic_cache":"off","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c05-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c06","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"transformer-context-mixing","semantic_cache":"off","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c06-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c07","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"transformer-context-mixing","semantic_cache":"on","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c07-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c08","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"transformer-context-mixing","semantic_cache":"on","xml_preprocessing":"raw"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c08-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c09","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"ppm-family","semantic_cache":"off","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c09-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c10","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"ppm-family","semantic_cache":"off","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c10-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c11","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"ppm-family","semantic_cache":"on","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c11-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c12","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"ppm-family","semantic_cache":"on","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c12-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c13","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"transformer-context-mixing","semantic_cache":"off","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c13-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c14","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"transformer-context-mixing","semantic_cache":"off","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c14-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c15","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"off","predictor":"transformer-context-mixing","semantic_cache":"on","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c15-r01"},
+    {"candidate_id":"internal-xml-codec","cell_id":"c16","dataset_id":"enwik8-prefix-100m","factors":{"online_adaptation":"on","predictor":"transformer-context-mixing","semantic_cache":"on","xml_preprocessing":"reversible-structural"},"replicate":1,"run_id":"wikipedia-compression-mvt-001-internal-xml-codec-c16-r01"}
+  ],
+  "schema_version": "compression-doe-plan/v1"
+}

@@ -58,3 +58,4 @@ Integrate the TufaZip video and current Wikipedia compression competition into a
 - Source: ./source.md
 - Research index: `docs/research/wikipedia-compression/README.md`
 - MVT campaign: `experiments/doe/wikipedia-compression-mvt/README.md`
+- Implementation plan: `docs/superpowers/plans/2026-11-29-wikipedia-compression-challenge.md`

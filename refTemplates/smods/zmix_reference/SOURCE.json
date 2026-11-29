@@ -62,12 +62,16 @@
     "dictionary": "derived from enwik9 during compression"
   },
   "reproduction": {
-    "toolchain": ["Zig 0.15.1", "UPX 5.2.0"],
+    "toolchain": [
+      "Zig 0.15.1",
+      "UPX 5.2.0"
+    ],
     "install_command": "sudo ./install.sh",
     "build_command": "./build.sh",
     "compress_command": "./comp9",
     "decompress_command": "./archive9.exe",
     "cross_vendor_gate": "tools/recip_gate.sh",
     "build_recipe": "SHIP_RECIPE.env"
-  }
+  },
+  "hutter_prize_s_bytes": 99312424
 }

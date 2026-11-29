@@ -75,7 +75,7 @@ jobs:
           tree = subprocess.check_output(["git", "ls-tree", "-r", "HEAD"], text=True)
           gitlinks = {}
           for line in tree.splitlines():
-              meta, path = line.split("\\t", 1)
+              meta, path = line.split("\t", 1)
               mode, kind, sha = meta.split()
               if mode == "160000":
                   gitlinks[path] = sha

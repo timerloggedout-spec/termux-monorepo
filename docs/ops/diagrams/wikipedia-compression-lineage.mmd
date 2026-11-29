@@ -2,9 +2,12 @@ flowchart TD
   A[enwik9 / enwik8 dataset] --> B[Benchmark runner]
   B --> C[Candidate source + pinned commit]
   C --> D[Compressor execution]
-  D --> E[Archive + decoder package]
+  D --> T[Quantized seed model → 12-layer expansion]
+  T --> U[Online adaptation during compression]
+  U --> E[Archive + decoder package]
   E --> F[Fresh decoder execution]
-  F --> G{Byte-exact SHA-256?}
+  F --> V[Decoder deterministically replays updates]
+  V --> G{Byte-exact SHA-256?}
   G -->|Pass| H[Compression evidence receipt]
   G -->|Fail| I[Failure receipt + diagnosis]
   H --> J[LTCB scorecard]

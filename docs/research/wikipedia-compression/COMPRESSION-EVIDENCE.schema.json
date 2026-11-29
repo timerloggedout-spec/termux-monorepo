@@ -5,72 +5,291 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schema_version", "observed_at", "suite_id", "dataset_id", "candidate_id",
-    "candidate_version", "candidate_commit", "resource_profile", "config_sha256",
-    "input_bytes", "input_sha256", "expected_input_sha256", "archive_bytes",
-    "decoder_mode", "decoder_package_bytes", "ltcb_total_bytes", "compressor_binary_bytes",
-    "options_bytes", "hutter_s_bytes", "compression", "decompression", "output_bytes",
-    "output_sha256", "roundtrip_verified", "status", "failure_reason", "command_sha256",
-    "environment", "resource_observation"
+    "schema_version",
+    "observed_at",
+    "suite_id",
+    "dataset_id",
+    "candidate_id",
+    "candidate_version",
+    "candidate_commit",
+    "resource_profile",
+    "config_sha256",
+    "input_bytes",
+    "input_sha256",
+    "expected_input_sha256",
+    "archive_bytes",
+    "decoder_mode",
+    "decoder_package_bytes",
+    "ltcb_total_bytes",
+    "compressor_binary_bytes",
+    "options_bytes",
+    "hutter_s_bytes",
+    "compression",
+    "decompression",
+    "output_bytes",
+    "output_sha256",
+    "roundtrip_verified",
+    "status",
+    "failure_reason",
+    "command_sha256",
+    "environment",
+    "resource_observation"
   ],
   "properties": {
-    "schema_version": {"const": "compression-evidence/v1"},
-    "observed_at": {"type": "string", "format": "date-time"},
-    "suite_id": {"type": "string", "minLength": 1},
-    "dataset_id": {"type": "string", "minLength": 1},
-    "candidate_id": {"type": "string", "minLength": 1},
-    "candidate_version": {"type": "string", "minLength": 1},
-    "candidate_commit": {"type": ["string", "null"]},
-    "resource_profile": {"type": "string"},
-    "config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "input_bytes": {"type": "integer", "minimum": 0},
-    "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "expected_input_sha256": {"type": ["string", "null"]},
-    "archive_bytes": {"type": ["integer", "null"], "minimum": 0},
-    "decoder_mode": {"enum": ["self_extracting", "external_package"]},
-    "decoder_package_bytes": {"type": "integer", "minimum": 0},
-    "ltcb_total_bytes": {"type": ["integer", "null"], "minimum": 0},
-    "compressor_binary_bytes": {"type": ["integer", "null"], "minimum": 0},
-    "options_bytes": {"type": "integer", "minimum": 0},
-    "hutter_s_bytes": {"type": ["integer", "null"], "minimum": 0},
-    "compression": {"$ref": "#/$defs/command"},
-    "decompression": {"oneOf": [{"$ref": "#/$defs/command"}, {"type": "null"}]},
-    "output_bytes": {"type": ["integer", "null"], "minimum": 0},
-    "output_sha256": {"type": ["string", "null"]},
-    "roundtrip_verified": {"type": "boolean"},
-    "status": {"enum": ["verified", "failed", "timed_out"]},
-    "failure_reason": {"type": ["string", "null"]},
+    "schema_version": {
+      "const": "compression-evidence/v1"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "suite_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resource_profile": {
+      "type": "string"
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_input_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "archive_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "decoder_mode": {
+      "enum": [
+        "self_extracting",
+        "external_package"
+      ]
+    },
+    "decoder_package_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ltcb_total_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "compressor_binary_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "options_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hutter_s_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "compression": {
+      "$ref": "#/$defs/command"
+    },
+    "decompression": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/command"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "roundtrip_verified": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "failed",
+        "timed_out"
+      ]
+    },
+    "failure_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "command_sha256": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["compress", "decompress"],
+      "required": [
+        "compress",
+        "decompress"
+      ],
       "properties": {
-        "compress": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "decompress": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "compress": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decompress": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
     "environment": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["python", "system", "release", "machine", "processor", "cpu_count"],
+      "required": [
+        "python",
+        "system",
+        "release",
+        "machine",
+        "processor",
+        "cpu_count"
+      ],
       "properties": {
-        "python": {"type": "string"},
-        "system": {"type": "string"},
-        "release": {"type": "string"},
-        "machine": {"type": "string"},
-        "processor": {"type": "string"},
-        "cpu_count": {"type": ["integer", "null"], "minimum": 1}
+        "python": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        },
+        "machine": {
+          "type": "string"
+        },
+        "processor": {
+          "type": "string"
+        },
+        "cpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
       }
     },
     "resource_observation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["observer", "peak_child_rss_bytes", "child_user_seconds", "child_system_seconds"],
+      "required": [
+        "observer",
+        "peak_child_rss_bytes",
+        "child_user_seconds",
+        "child_system_seconds",
+        "final_workdir_bytes",
+        "gpu_model",
+        "gpu_count",
+        "energy_joules",
+        "declared_metadata_source"
+      ],
       "properties": {
-        "observer": {"type": "string"},
-        "peak_child_rss_bytes": {"type": ["integer", "null"], "minimum": 0},
-        "child_user_seconds": {"type": ["number", "null"], "minimum": 0},
-        "child_system_seconds": {"type": ["number", "null"], "minimum": 0}
+        "observer": {
+          "type": "string"
+        },
+        "peak_child_rss_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "child_user_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "child_system_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "final_workdir_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpu_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "energy_joules": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "declared_metadata_source": {
+          "type": "string"
+        }
       }
     }
   },
@@ -78,17 +297,53 @@
     "command": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["return_code", "timed_out", "duration_seconds", "stdout_log", "stdout_bytes", "stdout_sha256", "stderr_log", "stderr_bytes", "stderr_sha256"],
+      "required": [
+        "return_code",
+        "timed_out",
+        "duration_seconds",
+        "stdout_log",
+        "stdout_bytes",
+        "stdout_sha256",
+        "stderr_log",
+        "stderr_bytes",
+        "stderr_sha256"
+      ],
       "properties": {
-        "return_code": {"type": ["integer", "null"]},
-        "timed_out": {"type": "boolean"},
-        "duration_seconds": {"type": "number", "minimum": 0},
-        "stdout_log": {"type": "string"},
-        "stdout_bytes": {"type": "integer", "minimum": 0},
-        "stdout_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "stderr_log": {"type": "string"},
-        "stderr_bytes": {"type": "integer", "minimum": 0},
-        "stderr_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "return_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "timed_out": {
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stdout_log": {
+          "type": "string"
+        },
+        "stdout_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stdout_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "stderr_log": {
+          "type": "string"
+        },
+        "stderr_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stderr_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     }
   }

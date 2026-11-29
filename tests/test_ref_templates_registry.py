@@ -75,6 +75,16 @@ class RefTemplatesRegistryTests(unittest.TestCase):
         registry["statuses"].remove("blocked")
         self.assertTrue(any("statuses must match" in error for error in validator.validate_registry(registry)))
 
+    def test_invalid_capture_timestamp_is_rejected(self):
+        record = self.source_record()
+        record["provenance"]["captured_at"] = "yesterday"
+        self.assertTrue(any("ISO-8601 date-time" in error for error in validator.validate_record(record, self.registry)))
+
+    def test_metadata_hash_must_be_sha256(self):
+        record = self.source_record()
+        record["metadata"]["source_hash"] = "short"
+        self.assertTrue(any("metadata.source_hash" in error for error in validator.validate_record(record, self.registry)))
+
     def test_valid_source_record_passes(self):
         self.assertEqual([], validator.validate_record(self.source_record(), self.registry, {"SRC-000001"}))
 
@@ -105,11 +115,23 @@ class RefTemplatesRegistryTests(unittest.TestCase):
         record["relationships"] = [{"target_ref": "EXP-404", "relation": "included_in", "confidence": "high", "evidence_state": "candidate", "target_state": "internal"}]
         self.assertTrue(any("internal target does not resolve" in error for error in validator.validate_record(record, self.registry, {"SRC-000001"})))
 
+    def test_verified_relationship_accepts_verified_evidence_record(self):
+        source = self.source_record()
+        source["relationships"] = [{"target_ref": "EVD-000001", "relation": "supported_by", "confidence": "high", "evidence_state": "verified", "target_state": "internal", "evidence_ref": "EVD-000001"}]
+        evidence = {
+            "schema": "refTemplates/v1", "ref_id": "EVD-000001", "ref_type": "evidence", "title": "Verified evidence", "status": "active",
+            "provenance": {"origin_type": "manual_review", "origin_uri": "review://fixture", "captured_at": "2026-11-29T00:00:00Z"},
+            "relationships": [], "classification": {"evidence_state": "verified", "sensitivity": "public", "collection_scope": "hy-mt3-pilot"},
+            "version": {"template_version": "1.0.0", "record_version": 1},
+            "metadata": {"evidence_kind": "review", "observation": "Direct reviewer confirmation", "source_ref": "SRC-000001", "observed_at": "2026-11-29T00:00:00Z", "evidence_location": "review://fixture", "confidence": "high"}
+        }
+        self.assertEqual([], validator.validate_records([source, evidence], self.registry))
+
     def test_verified_relationship_requires_evidence_record(self):
         record = self.source_record()
         record["relationships"] = [{"target_ref": "EXP-000001", "relation": "included_in", "confidence": "high", "evidence_state": "verified", "target_state": "internal", "evidence_ref": "EVD-404"}]
         errors = validator.validate_records([record], self.registry)
-        self.assertTrue(any("evidence_ref must resolve to an evidence record" in error for error in errors))
+        self.assertTrue(any("evidence_ref must resolve to verified evidence" in error for error in errors))
 
     def test_sensitive_field_keys_are_rejected(self):
         record = self.source_record()

@@ -13,7 +13,7 @@
 
 - Registry: 21 typed templates; schema version refTemplates/v1.
 - Initial record set: 0 records; registry validator reports a clean empty-set state.
-- Focused unittest suite: 16 tests passed.
+- Focused unittest suite: 19 tests passed.
 - Regression coverage: duplicate IDs and prefixes, malformed template entries and JSON values, type/prefix mismatch, required metadata, internal relationship resolution, verified evidence references, boolean record versions, and snake_case/camelCase sensitive keys.
 - JSON syntax: registry and schema parsed successfully.
 - Python syntax: validator and focused tests compiled successfully.

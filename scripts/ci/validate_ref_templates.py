@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
 import sys
 from pathlib import Path
 from typing import Any
@@ -161,6 +162,9 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
             missing_metadata = sorted(set(template["required_metadata"]) - set(metadata))
             if missing_metadata:
                 errors.append(f"missing metadata fields: {', '.join(missing_metadata)}")
+            for hash_key in ("source_hash", "configuration_hash", "input_hash", "output_hash", "content_hash"):
+                if hash_key in metadata and (not isinstance(metadata[hash_key], str) or not SHA256.fullmatch(metadata[hash_key])):
+                    errors.append(f"metadata.{hash_key} must be a lowercase SHA-256 digest")
     if not isinstance(record.get("title"), str) or not record["title"].strip():
         errors.append("title must be a non-empty string")
     if not isinstance(record.get("status"), str) or record["status"] not in STATUSES:
@@ -172,6 +176,14 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
         for key in ("origin_type", "origin_uri", "captured_at"):
             if not isinstance(provenance.get(key), str) or not provenance[key].strip():
                 errors.append(f"provenance.{key} must be a non-empty string")
+        captured_at = provenance.get("captured_at")
+        if isinstance(captured_at, str):
+            try:
+                parsed_time = datetime.fromisoformat(captured_at.replace("Z", "+00:00"))
+                if parsed_time.tzinfo is None:
+                    errors.append("provenance.captured_at must include a timezone")
+            except ValueError:
+                errors.append("provenance.captured_at must be ISO-8601 date-time")
         if not isinstance(provenance.get("origin_type"), str) or provenance["origin_type"] not in ORIGIN_TYPES:
             errors.append("provenance.origin_type is invalid")
         content_hash = provenance.get("content_hash")
@@ -247,8 +259,9 @@ def validate_records(records: list[Any], registry: dict[str, Any]) -> list[str]:
                 continue
             evidence_ref = relation.get("evidence_ref")
             evidence = next((item for item in records if isinstance(item, dict) and item.get("ref_id") == evidence_ref), None)
-            if evidence is None or evidence.get("ref_type") != "evidence":
-                errors.append(f"{record.get('ref_id')}: verified relationship evidence_ref must resolve to an evidence record")
+            evidence_state = evidence.get("classification", {}).get("evidence_state") if isinstance(evidence, dict) and isinstance(evidence.get("classification"), dict) else None
+            if evidence is None or evidence.get("ref_type") != "evidence" or evidence_state != "verified":
+                errors.append(f"{record.get('ref_id')}: verified relationship evidence_ref must resolve to verified evidence")
     return errors
 
 

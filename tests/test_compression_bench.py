@@ -111,7 +111,28 @@ class BenchmarkRunTests(unittest.TestCase):
             self.assertTrue(receipt["decoder_package_integrity_verified"])
             self.assertEqual(receipt["archive_sha256"], bench.sha256_file(source))
             self.assertEqual(receipt["ltcb_total_bytes"], receipt["archive_bytes"] + 7)
-            self.assertEqual(receipt["hutter_s_bytes"], receipt["archive_bytes"] + compressor.stat().st_size + options.stat().st_size)
+            self.assertIsNone(receipt["hutter_s_bytes"])
+
+    def test_hutter_s_counts_self_extracting_compressor_and_archive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config, source, data = self._config(root)
+            compressor = root / "compressor"
+            options = root / "options.txt"
+            compressor.write_bytes(b"compressor-binary")
+            options.write_bytes(b"-9")
+            data.update({
+                "decoder_mode": "self_extracting",
+                "compressor_binary_path": "compressor",
+                "options_file_path": "options.txt",
+            })
+            config.write_text(json.dumps(data))
+            receipt = bench.run_benchmark(config, source, root / "run", root / "receipt.json")
+            self.assertEqual(receipt["status"], "verified")
+            self.assertEqual(
+                receipt["hutter_s_bytes"],
+                receipt["archive_bytes"] + compressor.stat().st_size + options.stat().st_size,
+            )
 
     def test_declared_archive_hash_mismatch_fails_integrity(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -14,7 +14,8 @@ reviewers:
     role: author-executor
     status: executing
 related_issues: []
-related_prs: []
+related_prs:
+  - 5959
 related_branches:
   - feat/wikipedia-compression-challenge
 gates_required: [repo-gate, termux-smoke]
@@ -45,7 +46,7 @@ Integrate the TufaZip video and current Wikipedia compression competition into a
 - [x] Registered in `docs/proposals/registry.yaml`
 - [x] ITEMS.md itemized
 - [x] Operator authorization recorded in the review log
-- [ ] Focused benchmark tests and JSON validation pass in CI
+- [ ] Focused benchmark tests and JSON validation pass in CI via compression-benchmark-quality
 - [ ] repo-gate and termux-smoke pass on the final PR head
 - [ ] Full enwik9 reproduction has an independent decode receipt
 - [ ] Research Astute organization-side repository publication is connected

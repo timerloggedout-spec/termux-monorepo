@@ -107,7 +107,7 @@ Run deterministic checks for:
 - structured-data keys and parseability;
 - Siglary operator and notation inventories.
 
-Literal symbol preservation and semantic preservation are separate checks. A matching Unicode token does not prove that its meaning or relation survived translation.
+Literal symbol preservation and semantic preservation are separate checks. A matching Unicode token alone leaves semantic integrity unproven.
 
 ## 7. Evaluation protocol
 
@@ -183,7 +183,7 @@ Capture:
 
 Keep model performance separate from manager/orchestration performance. A model experiment compares outputs under fixed conditions. A manager experiment compares orchestration policies against the same task cohort.
 
-Use the existing Agent Evaluation Framework and Agent Team Orchestration as measurement authorities. The graph supplies provenance and relationships; it does not decide which treatment wins.
+Use the existing Agent Evaluation Framework and Agent Team Orchestration as measurement authorities. The graph supplies provenance and relationships; treatment selection remains with the evidence-backed decision process.
 
 ## 9. refTemplates registry
 
@@ -213,6 +213,27 @@ Store raw prompts, completions, session context, cookies, credentials, and priva
 Distinguish provider, model, agent, GitHub actor, workflow actor, and commit author. Attribute a model only from invocation evidence.
 
 Keep generated context-relationship artifacts under their existing trusted publisher and schema. Treat stale graph manifests as stale evidence and preserve verified/candidate distinctions.
+
+### Bounded execution loop
+
+Use the six-stage feedback cycle from the supplied Loopy skill:
+
+1. Observe fresh source and workflow state.
+2. Choose the highest-value in-scope action.
+3. Act through one bounded, reversible change or candidate output.
+4. Verify with the recorded acceptance check.
+5. Record action, evidence, outcome, and remaining work.
+6. Repeat while progress is measurable, then enter a named terminal state.
+
+Terminal states: success, clean_noop, blocked, approval_required, exhausted, and stagnated. Require explicit approval for destructive, irreversible, production, privacy-sensitive, and external-message actions. Re-read current state before consequential operations.
+
+### GitLab synchronization boundary
+
+Treat GitLab synchronization as a separate integration lane. Record canonical GitHub/GitLab branch-pair identity, keep credential names distinct from platform roles, verify authentication at the invocation point, and enforce one active writer per repository/PR/revision key. Use idempotent reconciliation and provenance-aware conflict classification. Keep credential values in approved secret storage and outside registry records.
+
+### Jules and remote execution boundary
+
+Use Jules through the repository's established issue and GitHub Actions workflow paths. Record the task, environment, source SHA, action result, artifact, and review state. Treat a remote agent run as a bounded specialist execution; retain manager ownership of scope, admission, review, and promotion.
 
 ## 11. Delivery and gates
 

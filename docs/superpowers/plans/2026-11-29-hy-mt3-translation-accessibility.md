@@ -102,7 +102,7 @@
 **Files:** future proposal items and versioned corpus artifacts.
 
 - [ ] Inventory candidate documentation sources and select target languages.
-- [ ] Create SRC, TERM, and NOT records with source hashes.
+- [ ] Create source, terminology, and notation records with source hashes.
 - [ ] Define baseline, Hy-MT3 default, and Hy-MT3 constrained conditions.
 - [ ] Record model/runtime availability and exact version before execution.
 - [ ] Execute bounded runs and preserve immutable outputs.

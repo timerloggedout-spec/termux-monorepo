@@ -47,7 +47,7 @@ Proposed initial weights: notation 30%, accessibility 30%, semantic fidelity 20%
 
 - Python standard library for the validator and Termux path.
 - JSON Schema draft 2020-12 for the shared record envelope.
-- No provider keys or raw prompt/completion bodies in registry records.
+- Keep provider keys and raw prompt/completion bodies in approved secret storage or execution systems outside registry records.
 - Preserve source and artifact hashes and immutable lineage.
 - Keep verified and candidate graph relationships distinct.
 - Require proposal lifecycle, repo-gate, Siglary, and Termux smoke evidence on the same candidate SHA.

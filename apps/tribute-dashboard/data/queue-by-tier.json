@@ -1,23 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-29T14:33:18Z",
+ "generated_at": "2026-11-29T14:48:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 2,
+   "queued": 3,
+   "in_progress": 0,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "Orchestration Regression Guard": 1,
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-11-29T14:47:07Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -28,19 +32,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 10,
+   "queued": 12,
+   "in_progress": 15,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
+    "Gemini review after peers": 1,
+    "que-cadence-kick": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "graph-matrix-probe": 1,
-    "Quota Dispatch Tree": 1,
-    "termux smoke": 1
+    "Agent Readability Source Contract": 1,
+    "termux smoke": 3,
+    "PR production ledger": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "Workflow Surface Policy": 1,
+    "RECON INTEL discovery": 1
    }
   }
  },
  "totals": {
-  "queued": 4,
-  "in_progress": 14
+  "queued": 17,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -97,12 +108,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 3,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 13,
+  "explicit_total": 6,
+  "default_t4": 27,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

@@ -189,16 +189,29 @@ def _run_command(argv: Sequence[str], cwd: Path, timeout: Optional[int],
     }
 
 
-def _resource_observation() -> Dict[str, Any]:
+def _directory_size(path: Path) -> int:
+    return sum(item.stat().st_size for item in path.rglob("*") if item.is_file())
+
+
+def _resource_observation(workdir: Path, config: Mapping[str, Any]) -> Dict[str, Any]:
     if resource is None:
-        return {"observer": "unavailable", "peak_child_rss_bytes": None,
-                "child_user_seconds": None, "child_system_seconds": None}
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-    multiplier = 1 if sys.platform == "darwin" else 1024
-    return {"observer": "getrusage(RUSAGE_CHILDREN)",
-            "peak_child_rss_bytes": int(usage.ru_maxrss * multiplier),
-            "child_user_seconds": round(usage.ru_utime, 6),
-            "child_system_seconds": round(usage.ru_stime, 6)}
+        usage_data = {"observer": "unavailable", "peak_child_rss_bytes": None,
+                      "child_user_seconds": None, "child_system_seconds": None}
+    else:
+        usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        multiplier = 1 if sys.platform == "darwin" else 1024
+        usage_data = {"observer": "getrusage(RUSAGE_CHILDREN)",
+                      "peak_child_rss_bytes": int(usage.ru_maxrss * multiplier),
+                      "child_user_seconds": round(usage.ru_utime, 6),
+                      "child_system_seconds": round(usage.ru_stime, 6)}
+    usage_data.update({
+        "final_workdir_bytes": _directory_size(workdir),
+        "gpu_model": config.get("gpu_model"),
+        "gpu_count": config.get("gpu_count"),
+        "energy_joules": config.get("energy_joules"),
+        "declared_metadata_source": "candidate-config",
+    })
+    return usage_data
 
 
 def _environment() -> Dict[str, Any]:
@@ -349,7 +362,7 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
             "decompress": decompress_hash,
         },
         "environment": _environment(),
-        "resource_observation": _resource_observation(),
+        "resource_observation": _resource_observation(workdir, config),
     }
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")

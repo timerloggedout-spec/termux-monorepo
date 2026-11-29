@@ -10,6 +10,7 @@
 
 | ID | Priority | Status | Path |
 |----|----------|--------|------|
+| master-staging-reconciliation | P0 | executing | [active/master-staging-reconciliation/](active/master-staging-reconciliation/) |
 | chatgpt-critical-eval | P0 | executing | [active/chatgpt-critical-eval/](active/chatgpt-critical-eval/) |
 | kimi-cloud-offload | P1 | posted | [active/kimi-cloud-offload/](active/kimi-cloud-offload/) |
 | chatgpt-initial | P2 | posted | [active/chatgpt-initial/](active/chatgpt-initial/) |

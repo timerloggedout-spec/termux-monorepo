@@ -76,7 +76,7 @@
 
 ```bash
 python -m unittest discover -s tests -p "test_compression_bench.py" -v
-# Expected: 10 tests pass
+# Expected: 12 tests pass
 
 python -m py_compile scripts/compression/bench.py tests/test_compression_bench.py
 # Expected: exit 0
@@ -136,7 +136,7 @@ python scripts/compression/bench.py plan \
 **Interfaces:** Final PR #5962 carries the implementation; GitHub Actions and Devin Review provide independent validation surfaces.
 
 - [x] Open final production-validation PR #5962.
-- [x] Complete local focused tests, compile checks, JSON parsing, JSON Schema validation, and 16-row plan generation.
+- [x] Complete local 12-test focused suite, compile checks, JSON parsing, JSON Schema validation, and 16-row plan generation.
 - [x] Complete a RED→GREEN regression proof for archive integrity and a separate RED→GREEN proof for Hutter accounting eligibility.
 - [x] Complete author self-review of the full PR patch; Devin Review status reports SUCCESS.
 - [ ] Observe all required Actions checks reach terminal states on the final head.

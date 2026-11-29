@@ -86,7 +86,7 @@ Snapshot basis: LTCB leaderboard observed 2026-11-29; leaderboard's displayed up
 ## 11. fx2-cmix-transformer
 
 - Current Hutter Prize record: 100,424,672 bytes, credited to Vladimir Ivanov on 2026-07-24.
-- Official record: <https://www.hutter1.net/prize/>.
+- Source: <https://github.com/astOwOlfo/fx2-cmix-transformer-v1> · GPL-3.0 · commit `83f2603f3f7751da5f429fd32669807eb8510494`.\n- Official record: <https://www.hutter1.net/prize/>.
 - Research target: use the official record as the Hutter score baseline and preserve its one-core resource profile.
 
 ## 12. FractalZip

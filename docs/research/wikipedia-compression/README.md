@@ -30,7 +30,7 @@ keywords: [Wikipedia, enwik9, enwik8, lossless compression, LTCB, Hutter Prize, 
 ## Competition targets
 
 1. **LTCB:** open enwik9 benchmark. Rank by compressed archive plus separately packaged decoder bytes. Report resource use and exact reconstruction.
-2. **Hutter Prize:** separate eligibility profile. The official score is compressor bytes plus self-extracting archive bytes. The current published record is 100,424,672 bytes; the official envelope is one CPU core, under 10 GB RAM, under 100 GB disk, and approximately 50 hours.
+2. **Hutter Prize:** separate eligibility profile. The official score is compressor executable bytes plus self-extracting archive bytes and any required options bytes. External decoder packages remain an LTCB measurement; Hutter S is recorded as null for those profiles. The current published record is 100,424,672 bytes; the official envelope is one CPU core, under 10 GB RAM, under 100 GB disk, and approximately 50 hours.
 
 The video introduces TufaZip v2 and describes its initial placement as second. The current LTCB snapshot lists TufaZip v2 at rank 13. The registry preserves the live snapshot and the video claim as separate time-bound observations.
 

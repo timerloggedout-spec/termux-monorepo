@@ -14,7 +14,7 @@ reviewers:
     role: author-executor
     status: executing
 related_issues: []
-related_prs: []
+related_prs: [5961]
 related_branches:
   - feat/hy-mt3-ref-templates-20261129
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]

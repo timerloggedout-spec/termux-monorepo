@@ -4,7 +4,7 @@
   "leaderboard": {
     "name": "Large Text Compression Benchmark",
     "url": "https://www.mattmahoney.net/dc/text.html",
-    "displayed_update_date": "2026-11-19",
+    "displayed_update_date": "2026-11-28",
     "dataset_id": "enwik9",
     "dataset_bytes": 1000000000,
     "dataset_sha256_reported": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
@@ -135,11 +135,34 @@
       "decoder_package_bytes": 0,
       "total_bytes": 96096261,
       "algorithm_label": "Tr",
-      "source_url": null,
+      "source_url": "https://zmix.frostbyrne.io/v1.0/README.md",
       "source_commit": null,
-      "license": "GPL-3.0 lineage reported by the Makimono source",
-      "ref_template_path": null,
-      "hutter_status": "source-and-resource-review-pending"
+      "license": "GPL-3.0-or-later",
+      "ref_template_path": "refTemplates/smods/zmix_reference",
+      "hutter_status": "pending_committee_verification",
+      "writeup_url": "https://zmix.frostbyrne.io/v1.0/writeup.md",
+      "source_version": "1.0",
+      "source_published_date": "2026-09-14",
+      "source_type": "versioned-static-source-package",
+      "pin_type": "version-plus-artifact-hashes",
+      "compressor_binary_name": "comp9",
+      "compressor_binary_bytes": 3216163,
+      "compressor_binary_sha256": "0fbc9cd2f4414785d21457d9e2cc2f844e2132f9e5693cbc0288039911eda9c3",
+      "archive_name": "archive9.exe",
+      "archive_sha256": null,
+      "source_dataset_sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+      "leaderboard_metrics": {
+        "compression_ns_per_byte": 131364,
+        "decompression_ns_per_byte": 131184,
+        "memory_mb": 9370
+      },
+      "source_readme_metrics": {
+        "compression_hours": 36.49,
+        "decompression_status": "pending",
+        "peak_rss_kb": 9782592,
+        "machine": "AMD Ryzen 9 5900X; 128 GB RAM; Linux x86-64; Geekbench 5 single-core T=1724"
+      },
+      "architecture_summary": "Zig port of cmix/fx2-cmix model stack; retrained 6M Transformer; 4-bit weights and 8-bit activations; PPMD byte distribution; 205-value byte alphabet; arithmetic coding; dictionary derived from enwik9 during compression."
     },
     {
       "rank": 9,

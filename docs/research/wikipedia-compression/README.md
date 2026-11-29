@@ -2,7 +2,7 @@
 type: research-index
 lane_id: wikipedia-compression
 status: active
-keywords: [Wikipedia, enwik9, enwik8, lossless compression, LTCB, Hutter Prize, TufaZip, cmix, Transformer, context mixing, DoE, MVT, Siglary, MaxC]
+keywords: [Wikipedia, enwik9, enwik8, lossless compression, LTCB, Hutter Prize, TufaZip, zmix, ex-girlfriend, cmix-neif, cmix-views, cmix-wolf, makimono, RATA-CMIX, FractalZip, Transformer, context mixing, DoE, MVT, Siglary, MaxC]
 ---
 
 # Wikipedia Compression Research
@@ -23,6 +23,7 @@ keywords: [Wikipedia, enwik9, enwik8, lossless compression, LTCB, Hutter Prize, 
 | Evidence receipt format | [`COMPRESSION-EVIDENCE.schema.json`](COMPRESSION-EVIDENCE.schema.json) |
 | Run the benchmark harness | [`scripts/compression/bench.py`](../../../scripts/compression/bench.py) |
 | Reproduce TufaZip v2 decoder | [`tufazip-v2-decoder-reproduction.json`](../../../experiments/candidates/tufazip-v2-decoder-reproduction.json) |
+| Inspect zmix 1.0 source and build contract | [`refTemplates/smods/zmix_reference/README.md`](../../../refTemplates/smods/zmix_reference/README.md) |
 | Pre-registered campaign | [`experiments/doe/wikipedia-compression-mvt/`](../../../experiments/doe/wikipedia-compression-mvt/README.md) |
 | Architecture lineage | [`../../ops/diagrams/wikipedia-compression-lineage.mmd`](../../ops/diagrams/wikipedia-compression-lineage.mmd) |
 

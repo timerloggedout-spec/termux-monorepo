@@ -1,0 +1,73 @@
+{
+  "schema_version": "compression-static-source-reference/v1",
+  "name": "zmix",
+  "version": "1.0",
+  "source_type": "versioned-static-source-package",
+  "canonical_readme": "https://zmix.frostbyrne.io/v1.0/README.md",
+  "writeup": "https://zmix.frostbyrne.io/v1.0/writeup.md",
+  "source_commit": null,
+  "pin_type": "version-plus-published-artifact-hashes",
+  "license": "GPL-3-or-later",
+  "author": "James Byrne",
+  "published": "2026-09-14",
+  "artifacts": {
+    "compressor": {
+      "name": "comp9",
+      "bytes": 3216163,
+      "sha256": "0fbc9cd2f4414785d21457d9e2cc2f844e2132f9e5693cbc0288039911eda9c3"
+    },
+    "archive": {
+      "name": "archive9.exe",
+      "bytes": 96096261,
+      "sha256": null,
+      "self_extracting": true
+    },
+    "source_dataset": {
+      "name": "enwik9",
+      "bytes": 1000000000,
+      "sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc"
+    },
+    "decoded_output": {
+      "name": "data9",
+      "bytes": 1000000000,
+      "sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc"
+    }
+  },
+  "leaderboard": {
+    "name": "Large Text Compression Benchmark",
+    "observed_at": "2026-11-29",
+    "displayed_update_date": "2026-11-28",
+    "rank": 8,
+    "archive_bytes": 96096261,
+    "decoder_package_bytes": 0,
+    "total_bytes": 96096261,
+    "compression_ns_per_byte": 131364,
+    "decompression_ns_per_byte": 131184,
+    "memory_mb": 9370
+  },
+  "source_readme_observation": {
+    "compression_hours": 36.49,
+    "decompression_status": "pending",
+    "peak_rss_kb": 9782592,
+    "machine": "AMD Ryzen 9 5900X; 128 GB RAM; Linux x86-64; Geekbench 5 single-core T=1724"
+  },
+  "hutter_prize_status": "pending_committee_verification",
+  "architecture": {
+    "model_parameters": 6000000,
+    "weight_quantization": "4-bit weights; 8-bit activations",
+    "byte_alphabet": 205,
+    "context_model": "PPMD",
+    "entropy_coder": "arithmetic",
+    "implementation": "Zig model stack; upstream AVX2 C++ Transformer inference kernels",
+    "dictionary": "derived from enwik9 during compression"
+  },
+  "reproduction": {
+    "toolchain": ["Zig 0.15.1", "UPX 5.2.0"],
+    "install_command": "sudo ./install.sh",
+    "build_command": "./build.sh",
+    "compress_command": "./comp9",
+    "decompress_command": "./archive9.exe",
+    "cross_vendor_gate": "tools/recip_gate.sh",
+    "build_recipe": "SHIP_RECIPE.env"
+  }
+}

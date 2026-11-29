@@ -432,5 +432,26 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decoder_mode": {
+            "const": "external_package"
+          }
+        },
+        "required": [
+          "decoder_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "hutter_s_bytes": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
 }

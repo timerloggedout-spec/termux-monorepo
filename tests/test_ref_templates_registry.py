@@ -41,6 +41,9 @@ class RefTemplatesRegistryTests(unittest.TestCase):
             },
         }
 
+    def test_non_object_registry_is_rejected_without_crashing(self):
+        self.assertTrue(any("registry root must be an object" in error for error in validator.validate_record(self.source_record(), [])))
+
     def test_repository_registry_and_schema_are_valid_json(self):
         schema = json.loads((ROOT / "docs/schemas/REF-TEMPLATES.schema.json").read_text(encoding="utf-8"))
         self.assertEqual([], validator.validate_registry(self.registry))

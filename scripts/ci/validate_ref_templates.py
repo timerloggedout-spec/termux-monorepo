@@ -104,6 +104,8 @@ def _template_map(registry: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] | None = None) -> list[str]:
     errors: list[str] = []
+    if not isinstance(registry, dict):
+        return ["registry root must be an object"]
     if not isinstance(record, dict):
         return ["record root must be an object"]
     required_top = {"schema", "ref_id", "ref_type", "title", "status", "provenance", "relationships", "classification", "version", "metadata"}

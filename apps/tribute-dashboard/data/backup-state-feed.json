@@ -1,6 +1,6 @@
 {
  "schema": "backup-state/v1",
- "generated_at": "2026-11-29T07:21:35Z",
+ "generated_at": "2026-11-29T07:24:08Z",
  "generated_by": "scripts/tracking/backup_state.py via repo-tracking-collect.yml (single-writer)",
  "spec": {
   "doc": "docs/ops/BACKUP-STATE.md",
@@ -10,21 +10,33 @@
   {
    "id": "relays",
    "path": "ops/tracking/backup-relays.jsonl",
-   "records": 1631
+   "records": 1632
   },
   {
    "id": "snapshot",
    "path": "scripts/tracking/backup_snapshot.json",
    "status": "error:HTTPError: HTTP Error 404: Not Found",
-   "read_at": "2026-11-29T07:21:35Z"
+   "read_at": "2026-11-29T07:24:08Z"
   }
  ],
  "marker": {
-  "state_hash": "8851d20b23dff6b0875ea274ab982fb72417d410c1102b7c7a05f66402a5860b",
-  "export_id": "exp-20261129T051353Z-50185c",
+  "state_hash": "3964d787f3129f831f1dcaf857c1db7f8b0e42367b8a5b91ab90a45dba1398b4",
+  "export_id": "exp-20261129T071351Z-1ef42f",
   "source": "relay"
  },
  "exports": [
+  {
+   "id": "exp-20261129T071351Z-1ef42f",
+   "at": "2026-11-29T07:22:10Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "06895004709162f456cab90d5663893afc37e16c",
+   "state_hash": "3964d787f3129f831f1dcaf857c1db7f8b0e42367b8a5b91ab90a45dba1398b4"
+  },
   {
    "id": "exp-20261129T051353Z-50185c",
    "at": "2026-11-29T05:20:50Z",
@@ -19254,14 +19266,14 @@
   }
  ],
  "summary": {
-  "exports": 1573,
+  "exports": 1574,
   "drills": 1,
   "failed_attempts": 55,
-  "last_export_at": "2026-11-29T05:20:50Z",
-  "last_export_id": "exp-20261129T051353Z-50185c",
+  "last_export_at": "2026-11-29T07:22:10Z",
+  "last_export_id": "exp-20261129T071351Z-1ef42f",
   "last_drill_verdict": "fail"
  },
  "gaps": [
-  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-11-29T07:21:35Z): data may be stale; relays remain live"
+  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-11-29T07:24:08Z): data may be stale; relays remain live"
  ]
 }

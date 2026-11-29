@@ -112,7 +112,8 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
         errors.append(f"missing envelope fields: {', '.join(missing)}")
     if record.get("schema") != registry.get("schema_version"):
         errors.append("record schema does not match registry schema_version")
-    template = _template_map(registry).get(record.get("ref_type"))
+    ref_type = record.get("ref_type")
+    template = _template_map(registry).get(ref_type) if isinstance(ref_type, str) else None
     if template is None:
         errors.append(f"unknown ref_type: {record.get('ref_type')!r}")
     else:
@@ -129,7 +130,7 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
                 errors.append(f"missing metadata fields: {', '.join(missing_metadata)}")
     if not isinstance(record.get("title"), str) or not record["title"].strip():
         errors.append("title must be a non-empty string")
-    if record.get("status") not in STATUSES:
+    if not isinstance(record.get("status"), str) or record["status"] not in STATUSES:
         errors.append(f"invalid status: {record.get('status')!r}")
     provenance = record.get("provenance")
     if not isinstance(provenance, dict):
@@ -138,7 +139,7 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
         for key in ("origin_type", "origin_uri", "captured_at"):
             if not isinstance(provenance.get(key), str) or not provenance[key].strip():
                 errors.append(f"provenance.{key} must be a non-empty string")
-        if provenance.get("origin_type") not in ORIGIN_TYPES:
+        if not isinstance(provenance.get("origin_type"), str) or provenance["origin_type"] not in ORIGIN_TYPES:
             errors.append("provenance.origin_type is invalid")
         content_hash = provenance.get("content_hash")
         if content_hash is not None and (not isinstance(content_hash, str) or not SHA256.fullmatch(content_hash)):
@@ -147,9 +148,9 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
     if not isinstance(classification, dict):
         errors.append("classification must be an object")
     else:
-        if classification.get("evidence_state") not in EVIDENCE_STATES:
+        if not isinstance(classification.get("evidence_state"), str) or classification["evidence_state"] not in EVIDENCE_STATES:
             errors.append("classification.evidence_state is invalid")
-        if classification.get("sensitivity") not in SENSITIVITY:
+        if not isinstance(classification.get("sensitivity"), str) or classification["sensitivity"] not in SENSITIVITY:
             errors.append("classification.sensitivity is invalid")
         if not isinstance(classification.get("collection_scope"), str) or not classification["collection_scope"].strip():
             errors.append("classification.collection_scope must be a non-empty string")
@@ -171,9 +172,9 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
             for key in ("target_ref", "relation"):
                 if key in relation and (not isinstance(relation[key], str) or not relation[key].strip()):
                     errors.append(f"{label}.{key} must be a non-empty string")
-            if relation.get("confidence") not in CONFIDENCE:
+            if not isinstance(relation.get("confidence"), str) or relation["confidence"] not in CONFIDENCE:
                 errors.append(f"{label}.confidence is invalid")
-            if relation.get("evidence_state") not in EVIDENCE_STATES:
+            if not isinstance(relation.get("evidence_state"), str) or relation["evidence_state"] not in EVIDENCE_STATES:
                 errors.append(f"{label}.evidence_state is invalid")
             target_state = relation.get("target_state")
             if target_state == "internal" and known_refs is not None and relation.get("target_ref") not in known_refs:
@@ -184,7 +185,7 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
             elif target_state == "unresolved":
                 if not isinstance(relation.get("resolution_note"), str) or not relation["resolution_note"].strip():
                     errors.append(f"{label} unresolved target requires resolution_note")
-            elif target_state not in {"internal", "external", "unresolved"}:
+            elif not isinstance(target_state, str) or target_state not in {"internal", "external", "unresolved"}:
                 errors.append(f"{label}.target_state is invalid")
             if relation.get("evidence_state") == "verified" and not isinstance(relation.get("evidence_ref"), str):
                 errors.append(f"{label} verified relationship requires evidence_ref")
@@ -226,7 +227,7 @@ def main() -> int:
         print(f"FAIL: registry input error: {exc}", file=sys.stderr)
         return 2
     errors = validate_registry(registry)
-    if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+    if not isinstance(schema, dict) or schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         errors.append("record schema must declare JSON Schema draft 2020-12")
     records: list[Any] = []
     if RECORDS_PATH.exists():

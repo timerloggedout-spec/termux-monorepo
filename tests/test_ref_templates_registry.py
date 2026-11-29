@@ -47,6 +47,21 @@ class RefTemplatesRegistryTests(unittest.TestCase):
         self.assertEqual("https://json-schema.org/draft/2020-12/schema", schema["$schema"])
         self.assertIn("ref_id", schema["required"])
 
+    def test_malformed_json_values_return_errors_without_crashing(self):
+        record = self.source_record()
+        record["ref_type"] = {"unexpected": "object"}
+        record["status"] = ["active"]
+        record["relationships"] = [{"target_ref": "SRC-000001", "relation": "links", "confidence": [], "evidence_state": {}, "target_state": []}]
+        errors = validator.validate_record(record, self.registry, {"SRC-000001"})
+        self.assertTrue(any("unknown ref_type" in error for error in errors))
+        self.assertTrue(any("invalid status" in error for error in errors))
+        self.assertTrue(any("confidence is invalid" in error for error in errors))
+
+    def test_boolean_record_version_is_rejected(self):
+        record = self.source_record()
+        record["version"]["record_version"] = True
+        self.assertTrue(any("positive integer record_version" in error for error in validator.validate_record(record, self.registry)))
+
     def test_valid_source_record_passes(self):
         self.assertEqual([], validator.validate_record(self.source_record(), self.registry, {"SRC-000001"}))
 

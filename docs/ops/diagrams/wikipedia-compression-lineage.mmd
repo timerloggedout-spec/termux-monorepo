@@ -1,0 +1,22 @@
+flowchart TD
+  A[enwik9 / enwik8 dataset] --> B[Benchmark runner]
+  B --> C[Candidate source + pinned commit]
+  C --> D[Compressor execution]
+  D --> E[Archive + decoder package]
+  E --> F[Fresh decoder execution]
+  F --> G{Byte-exact SHA-256?}
+  G -->|Pass| H[Compression evidence receipt]
+  G -->|Fail| I[Failure receipt + diagnosis]
+  H --> J[LTCB scorecard]
+  H --> K[Hutter eligibility scorecard]
+  H --> L[DoE / MVT matrix]
+  L --> M[Research Astute evidence feed]
+  subgraph Representation research
+    N[Siglary: token + semantic score]
+    O[MaxC: structured markup codec]
+    P[CedrLang: source-grounded context]
+  end
+  N --> Q[Separate measurement contracts]
+  O --> Q
+  P --> Q
+  Q --> L

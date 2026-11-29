@@ -22,6 +22,7 @@ keywords: [Wikipedia, enwik9, enwik8, lossless compression, LTCB, Hutter Prize, 
 | Lane and organization publication contract | [`RESEARCH-ASTUTE-CONTRACT.yaml`](RESEARCH-ASTUTE-CONTRACT.yaml) |
 | Evidence receipt format | [`COMPRESSION-EVIDENCE.schema.json`](COMPRESSION-EVIDENCE.schema.json) |
 | Run the benchmark harness | [`scripts/compression/bench.py`](../../../scripts/compression/bench.py) |
+| Reproduce TufaZip v2 decoder | [`tufazip-v2-decoder-reproduction.json`](../../../experiments/candidates/tufazip-v2-decoder-reproduction.json) |
 | Pre-registered campaign | [`experiments/doe/wikipedia-compression-mvt/`](../../../experiments/doe/wikipedia-compression-mvt/README.md) |
 | Architecture lineage | [`../../ops/diagrams/wikipedia-compression-lineage.mmd`](../../ops/diagrams/wikipedia-compression-lineage.mmd) |
 
@@ -45,7 +46,7 @@ MUST verify byte-exact reconstruction before a candidate receives a lossless-com
 
 ## Existing internal evidence
 
-- Siglary token-cost findings: [`notation-sets/SIGLARY-TOKEN-COST.md`](../../../proposals/active/notation-sets/SIGLARY-TOKEN-COST.md).
+- Siglary token-cost findings: [`notation-sets/SIGLARY-TOKEN-COST.md`](../../proposals/active/notation-sets/SIGLARY-TOKEN-COST.md).
 - Siglary standard: [`notation-sets/SIGLARY-STANDARD.md`](../../../proposals/active/notation-sets/SIGLARY-STANDARD.md).
 - MaxC micro-bytecode emitter: [`workspace/maxc/src/emitter_micro.rs`](../../../workspace/maxc/src/emitter_micro.rs).
 - MaxC release notes: [`appliedSxi/maxc/CHANGELOG.md`](../../../appliedSxi/maxc/CHANGELOG.md).

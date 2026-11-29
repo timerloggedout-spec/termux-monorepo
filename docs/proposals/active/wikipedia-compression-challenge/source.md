@@ -9,6 +9,7 @@
 
 ## Pinned competitor sources
 
+- zmix 1.0: <https://zmix.frostbyrne.io/v1.0/README.md> — write-up <https://zmix.frostbyrne.io/v1.0/writeup.md>; GPL-3-or-later; versioned static source package; comp9 3,216,163 bytes / SHA-256 `0fbc9cd2f4414785d21457d9e2cc2f844e2132f9e5693cbc0288039911eda9c3`; archive9.exe 96,096,261 bytes; Hutter committee verification pending.
 - TufaZip v2: <https://github.com/Tufalabs/tufazip> — pinned commit `51e3f68b2df4977fdb61d08af129899f49f1153e`; archive 100,958,324 bytes / SHA-256 `198451a21f64386b487b8ea97e141562db355eec9cc9af34e7bbb6a022bcce77`; decoder ZIP 4,430,029 bytes; `weights.bin` 4,334,741 bytes / SHA-256 `e94c089f8eb985a87307dca3a7702385fcaccd14d95743811f8788f7da24448d`; enwik9 SHA-256 `159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc`.
 - Ex-Girlfriend 2.0: <https://github.com/rlanday/ex-girlfriend>
 - cmix-neif 2.0: <https://github.com/marwoelk/cmix-neif-2.0>

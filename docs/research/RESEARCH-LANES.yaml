@@ -46,3 +46,11 @@ lanes:
   - lane_id: edge-inference-evidence
     orgs: [termux-monorepo, Research-Astute]
     inputs: [ARM64, Android, Termux, llama.cpp, llama.cpp-Vulkan-deferred, Needle, quantization, memory, thermal, energy]
+
+  - lane_id: wikipedia-compression
+    orgs: [timerloggedout-spec, Research-Astute]
+    inputs: [LTCB, Hutter-Prize, enwik8, enwik9, TufaZip, cmix-neif, Ex-Girlfriend, FractalZip]
+    contributors: [linguist, matrices, reverse-engineering, research-astute]
+    evidence_feed: docs/research/wikipedia-compression/evidence/
+    schema_version: compression-evidence/v1
+    integration_status: hub_registered_org_repository_pending

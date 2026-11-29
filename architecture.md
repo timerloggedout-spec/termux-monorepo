@@ -195,6 +195,10 @@ This is a navigation taxonomy of major ownership zones, not a recursive inventor
 | `workspace/` | Work-in-progress and generated indexes; each child has its own promotion boundary |
 | `research/`, `guides/` | Research artifacts, investigation inputs, user and operator guides |
 | `refTemplates/` | Reference material and shallow gitlink pins; input material rather than runtime control plane |
+| `refTemplates/smods/*_upstream` | Pinned, read-only compressor source references with upstream license boundaries |
+| `docs/research/wikipedia-compression/` | LTCB/Hutter competitor intelligence, reverse engineering, Research Astute contract, and evidence schema |
+| `experiments/doe/wikipedia-compression-mvt/` | Pre-registered 2⁴ compression screening design and run records |
+| `scripts/compression/` | Standard-library lossless benchmark planner, runner, and receipt generation |
 | `sandbox/` | Experiments and isolated exploration |
 | `workspace/llm_map/` | Generated repository maps, distinct from the hand-maintained ICM map |
 | `docs/ops/archive/`, `docs/ops/generated/` | Dated records and generated projections; canonical sources retain semantic ownership |
@@ -215,6 +219,7 @@ This is a navigation taxonomy of major ownership zones, not a recursive inventor
 | Integration mesh | [docs/integrations/README.md](docs/integrations/README.md) |
 | Provider capabilities | [provider-capabilities.md](docs/schemas/provider-capabilities.md) |
 | ICM map | [docs/icm/CLAUDE.md](docs/icm/CLAUDE.md) |
+| Wikipedia compression research | [docs/research/wikipedia-compression/README.md](docs/research/wikipedia-compression/README.md) |
 
 ## 6. Change-impact routing
 

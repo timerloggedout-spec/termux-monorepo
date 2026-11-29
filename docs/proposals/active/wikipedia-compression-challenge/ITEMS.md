@@ -28,7 +28,7 @@
 
 ## WCC-005 — Research Astute lane
 
-**Acceptance:** lane appears in `docs/research/RESEARCH-LANES.yaml`; contract names the evidence feed and schema; hub publication works from this repository; organization-side repository integration records its current access state.
+**Acceptance:** lane appears in `docs/research/RESEARCH-LANES.yaml`; contract names the evidence feed and schema; hub publication works from this repository; approved Research Astute private-repository request revision 4 is staged for the fail-closed provisioner; final organization publication follows a verified provisioning receipt.
 
 ## WCC-006 — Linguist, Matrices, ICM, and search
 

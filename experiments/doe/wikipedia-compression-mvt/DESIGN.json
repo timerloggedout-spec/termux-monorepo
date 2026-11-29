@@ -11,38 +11,38 @@
   "confirmatory_dataset_id": "enwik9",
   "replicates": 1,
   "candidates": [
-    "internal-xml-codec"
+    "tufazip-inspired-online-transformer"
   ],
   "factors": {
-    "xml_preprocessing": [
-      "raw",
-      "reversible-structural"
+    "seed_model_layout": [
+      "two-trained-layer-shared",
+      "two-to-twelve-independent-expansion"
     ],
-    "predictor": [
-      "ppm-family",
-      "transformer-context-mixing"
-    ],
-    "semantic_cache": [
-      "off",
-      "on"
+    "predictor_context": [
+      "transformer-only",
+      "transformer-plus-ppm-prior"
     ],
     "online_adaptation": [
       "off",
-      "on"
+      "deterministic-replay"
+    ],
+    "entropy_coder": [
+      "arithmetic",
+      "range"
     ]
   },
   "design": {
-    "type": "2^4 full factorial screening design",
+    "type": "2^4 full factorial screening design inspired by TufaZip v2 architecture claims",
     "blocks": [
       "dataset-slice",
       "hardware-profile"
     ],
     "unit_of_observation": "one candidate × factor cell × dataset hash × environment",
     "planned_runs": 16,
-    "randomization": "fixed published cell order; randomized seeds are recorded only for stochastic model training"
+    "randomization": "fixed published cell order; publish model-training seed and weight hash for every stochastic build"
   },
   "hypothesis": {
-    "statement": "A reversible XML structural transform combined with a context-mixing predictor and bounded semantic retrieval reduces total coded bytes while preserving exact source reconstruction within the declared resource envelope.",
+    "statement": "A compact Transformer seed with deterministic layer expansion and online update replay, paired with an arithmetic-family entropy coder, reduces total coded bytes while preserving exact source reconstruction within the declared resource envelope.",
     "primary_outcome": "ltcb_total_bytes",
     "quality_gate": "byte-exact SHA-256 round-trip",
     "secondary_outcomes": [
@@ -60,7 +60,8 @@
     "license_review_required": true,
     "independent_decode_required": true,
     "full_enwik9_required_for_competition_claim": true,
-    "resource_profile_required": true
+    "resource_profile_required": true,
+    "decoder_update_replay_required": true
   },
   "status": "pre_registered",
   "execution_status": "unobserved"

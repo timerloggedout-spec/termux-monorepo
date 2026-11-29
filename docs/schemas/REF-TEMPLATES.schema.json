@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/schemas/REF-TEMPLATES.schema.json",
+  "title": "Typed refTemplates Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "ref_id", "ref_type", "title", "status", "provenance", "relationships", "classification", "version", "metadata"],
+  "properties": {
+    "schema": {"const": "refTemplates/v1"},
+    "ref_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-[A-Z0-9][A-Z0-9._-]*$"},
+    "ref_type": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "status": {"enum": ["draft", "active", "superseded", "archived", "pending", "blocked"]},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin_type", "origin_uri", "captured_at"],
+      "properties": {
+        "origin_type": {"enum": ["repository_file", "github_issue", "github_pr", "workflow_run", "external_source", "manual_review", "generated_artifact"]},
+        "origin_uri": {"type": "string", "minLength": 1},
+        "repository": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "content_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "captured_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_ref", "relation", "confidence", "evidence_state", "target_state"],
+        "properties": {
+          "rel_id": {"type": "string"},
+          "target_ref": {"type": "string", "minLength": 1},
+          "relation": {"type": "string", "minLength": 1},
+          "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+          "evidence_state": {"enum": ["verified", "candidate", "disputed", "unverified"]},
+          "target_state": {"enum": ["internal", "external", "unresolved"]},
+          "evidence_ref": {"type": "string"},
+          "external_uri": {"type": "string", "format": "uri"},
+          "resolution_note": {"type": "string"}
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_state", "sensitivity", "collection_scope"],
+      "properties": {
+        "evidence_state": {"enum": ["verified", "candidate", "disputed", "unverified"]},
+        "sensitivity": {"enum": ["public", "internal", "restricted"]},
+        "collection_scope": {"type": "string", "minLength": 1}
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template_version", "record_version"],
+      "properties": {
+        "template_version": {"type": "string", "minLength": 1},
+        "record_version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "metadata": {"type": "object"}
+  }
+}

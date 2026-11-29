@@ -1418,3 +1418,25 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+
+  - id: hy-mt3-translation-accessibility
+    title: "Hy-MT3 controlled translation, accessibility, and notation-preservation pilot"
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/hy-mt3-translation-accessibility/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author-executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - feat/hy-mt3-ref-templates-20261129
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

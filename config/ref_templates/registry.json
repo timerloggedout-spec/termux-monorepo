@@ -1,0 +1,33 @@
+{
+  "schema_version": "refTemplates/v1",
+  "schema_path": "docs/schemas/REF-TEMPLATES.schema.json",
+  "record_directory": "config/ref_templates/records",
+  "id_format": "<PREFIX>-<STABLE-ID>",
+  "hash_algorithm": "sha256",
+  "statuses": ["draft", "active", "superseded", "archived", "pending", "blocked"],
+  "evidence_states": ["verified", "candidate", "disputed", "unverified"],
+  "relationship_target_states": ["internal", "external", "unresolved"],
+  "templates": [
+    {"template_id":"RT-SRC-001","ref_type":"source","prefix":"SRC","description":"Canonical input or corpus item.","required_metadata":["source_language","target_languages","content_format","corpus_class","source_path","source_revision","source_hash"]},
+    {"template_id":"RT-REQ-001","ref_type":"requirement","prefix":"REQ","description":"Requirement with a verifiable acceptance method.","required_metadata":["requirement_text","requirement_class","priority","acceptance_method"]},
+    {"template_id":"RT-CLAIM-001","ref_type":"claim","prefix":"CLAIM","description":"Evidence-backed or explicitly pending statement.","required_metadata":["statement","claim_class","evidence_refs","confidence","scope_ref"]},
+    {"template_id":"RT-EVD-001","ref_type":"evidence","prefix":"EVD","description":"Verifiable observation or measurement.","required_metadata":["evidence_kind","observation","source_ref","observed_at","evidence_location","confidence"]},
+    {"template_id":"RT-COND-001","ref_type":"condition","prefix":"COND","description":"Versioned experimental treatment configuration.","required_metadata":["model_ref","style_profile","context_mode","notation_policy","configuration_hash"]},
+    {"template_id":"RT-EXP-001","ref_type":"experiment","prefix":"EXP","description":"Experiment definition and comparison scope.","required_metadata":["experiment_name","objective","source_refs","condition_refs","rubric_ref","primary_metrics","secondary_metrics"]},
+    {"template_id":"RT-RUN-001","ref_type":"run","prefix":"RUN","description":"Individual execution and provenance receipt.","required_metadata":["experiment_ref","condition_ref","source_ref","model_ref","workflow_ref","input_hash","output_hash","started_at","execution_state","validation_state"]},
+    {"template_id":"RT-ART-001","ref_type":"artifact","prefix":"ART","description":"Immutable output or derived artifact.","required_metadata":["artifact_kind","run_ref","source_ref","format","storage_location","content_hash","immutable"]},
+    {"template_id":"RT-EVAL-001","ref_type":"evaluation","prefix":"EVAL","description":"Human or automated assessment of an artifact.","required_metadata":["run_ref","artifact_ref","rubric_ref","evaluator_type","scores","critical_failures","evaluation_state"]},
+    {"template_id":"RT-RUB-001","ref_type":"rubric","prefix":"RUB","description":"Versioned scoring definitions and review criteria.","required_metadata":["rubric_name","rubric_version","dimensions","scoring_range","critical_failure_policy"]},
+    {"template_id":"RT-TERM-001","ref_type":"terminology","prefix":"TERM","description":"Controlled multilingual glossary and usage guidance.","required_metadata":["terminology_set_name","terminology_version","language_pairs","entries","approval_state"]},
+    {"template_id":"RT-NOT-001","ref_type":"notation","prefix":"NOT","description":"Symbol, operator, and semantic-preservation entry.","required_metadata":["notation_registry","notation_version","entries","validation_method"]},
+    {"template_id":"RT-REL-001","ref_type":"relationship","prefix":"REL","description":"Typed, evidence-classified relationship between references.","required_metadata":["source_ref","target_ref","relation_type","evidence_state","evidence_refs","confidence"]},
+    {"template_id":"RT-DEC-001","ref_type":"decision","prefix":"DEC","description":"Decision with explicit options, evidence, and rationale.","required_metadata":["decision_title","decision_state","decision_owner_role","experiment_refs","evidence_refs","evaluation_refs","options","rationale"]},
+    {"template_id":"RT-PR-001","ref_type":"pull_request","prefix":"PR","description":"Repository pull-request and review reference.","required_metadata":["repository","number","url","head_sha","base_ref","status"]},
+    {"template_id":"RT-ISSUE-001","ref_type":"issue","prefix":"ISSUE","description":"Repository issue or tracked work reference.","required_metadata":["repository","number","url","status","labels","related_refs"]},
+    {"template_id":"RT-COMMIT-001","ref_type":"commit","prefix":"COMMIT","description":"Source-control revision and commit reference.","required_metadata":["repository","sha","url","message"]},
+    {"template_id":"RT-WF-001","ref_type":"workflow","prefix":"WF","description":"Workflow definition or execution family.","required_metadata":["repository","path","workflow_name","status","run_refs"]},
+    {"template_id":"RT-AGENT-001","ref_type":"agent","prefix":"AGENT","description":"Agent identity distinct from GitHub actor identity.","required_metadata":["provider","agent_id","identity_evidence","attribution_confidence"]},
+    {"template_id":"RT-MODEL-001","ref_type":"model","prefix":"MODEL","description":"Model provider, name, and version identity.","required_metadata":["provider","model_name","model_version"]},
+    {"template_id":"RT-SCOPE-001","ref_type":"scope","prefix":"SCOPE","description":"Collection and execution boundary.","required_metadata":["scope_name","repositories","included_paths","excluded_paths","api_access","execution_permissions"]}
+  ]
+}

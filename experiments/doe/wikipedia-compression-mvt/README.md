@@ -1,6 +1,6 @@
 # Wikipedia Compression MVT-001
 
-Pre-registered 2⁴ screening design for an internal reversible XML codec prototype. The design produces 16 deterministic factor cells. `PLAN.json` is a generated plan artifact; `SUMMARY.json` records the current execution state.
+Pre-registered 2⁴ screening design for an TufaZip-inspired online Transformer byte-codec prototype. The design produces 16 deterministic factor cells. `PLAN.json` is a generated plan artifact; `SUMMARY.json` records the current execution state.
 
 ```bash
 python3 scripts/compression/bench.py plan \

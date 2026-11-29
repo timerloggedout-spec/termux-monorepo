@@ -10,16 +10,33 @@
   },
   "confirmatory_dataset_id": "enwik9",
   "replicates": 1,
-  "candidates": ["internal-xml-codec"],
+  "candidates": [
+    "internal-xml-codec"
+  ],
   "factors": {
-    "xml_preprocessing": ["raw", "reversible-structural"],
-    "predictor": ["ppm-family", "transformer-context-mixing"],
-    "semantic_cache": ["off", "on"],
-    "online_adaptation": ["off", "on"]
+    "xml_preprocessing": [
+      "raw",
+      "reversible-structural"
+    ],
+    "predictor": [
+      "ppm-family",
+      "transformer-context-mixing"
+    ],
+    "semantic_cache": [
+      "off",
+      "on"
+    ],
+    "online_adaptation": [
+      "off",
+      "on"
+    ]
   },
   "design": {
     "type": "2^4 full factorial screening design",
-    "blocks": ["dataset-slice", "hardware-profile"],
+    "blocks": [
+      "dataset-slice",
+      "hardware-profile"
+    ],
     "unit_of_observation": "one candidate × factor cell × dataset hash × environment",
     "planned_runs": 16,
     "randomization": "fixed published cell order; randomized seeds are recorded only for stochastic model training"
@@ -28,7 +45,14 @@
     "statement": "A reversible XML structural transform combined with a context-mixing predictor and bounded semantic retrieval reduces total coded bytes while preserving exact source reconstruction within the declared resource envelope.",
     "primary_outcome": "ltcb_total_bytes",
     "quality_gate": "byte-exact SHA-256 round-trip",
-    "secondary_outcomes": ["compression_seconds", "decompression_seconds", "peak_child_rss_bytes", "temporary_disk_bytes", "hutter_s_bytes"]
+    "secondary_outcomes": [
+      "compression_seconds",
+      "decompression_seconds",
+      "peak_child_rss_bytes",
+      "final_workdir_bytes",
+      "energy_joules",
+      "hutter_s_bytes"
+    ]
   },
   "admission": {
     "dataset_sha256_required_before_execution": true,

@@ -16,7 +16,8 @@ STATUSES = {"draft", "active", "superseded", "archived", "pending", "blocked"}
 EVIDENCE_STATES = {"verified", "candidate", "disputed", "unverified"}
 SENSITIVITY = {"public", "internal", "restricted"}
 CONFIDENCE = {"high", "medium", "low", "unknown"}
-SECRET_KEY = re.compile(r"^(?:token|access_token|refresh_token|api_key|secret|secret_value|password|authorization|cookie|private_key|session_store)$", re.I)
+ORIGIN_TYPES = {"repository_file", "github_issue", "github_pr", "workflow_run", "external_source", "manual_review", "generated_artifact"}
+SECRET_KEYS = {"token", "accesstoken", "refreshtoken", "apikey", "secret", "secretvalue", "password", "authorization", "cookie", "privatekey", "sessionstore", "credential", "credentialvalue", "clientsecret"}
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -30,7 +31,8 @@ def _walk_secret_keys(value: Any, path: str = "") -> list[str]:
     if isinstance(value, dict):
         for key, child in value.items():
             child_path = f"{path}.{key}" if path else key
-            if SECRET_KEY.fullmatch(str(key)):
+            normalized_key = re.sub(r"[^a-z0-9]", "", str(key).lower())
+            if normalized_key in SECRET_KEYS:
                 findings.append(child_path)
             findings.extend(_walk_secret_keys(child, child_path))
     elif isinstance(value, list):
@@ -93,7 +95,10 @@ def _template_map(registry: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         item["ref_type"]: item
         for item in registry.get("templates", [])
-        if isinstance(item, dict) and isinstance(item.get("ref_type"), str)
+        if isinstance(item, dict)
+        and isinstance(item.get("ref_type"), str)
+        and isinstance(item.get("prefix"), str)
+        and isinstance(item.get("required_metadata"), list)
     }
 
 
@@ -122,6 +127,8 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
             missing_metadata = sorted(set(template["required_metadata"]) - set(metadata))
             if missing_metadata:
                 errors.append(f"missing metadata fields: {', '.join(missing_metadata)}")
+    if not isinstance(record.get("title"), str) or not record["title"].strip():
+        errors.append("title must be a non-empty string")
     if record.get("status") not in STATUSES:
         errors.append(f"invalid status: {record.get('status')!r}")
     provenance = record.get("provenance")
@@ -131,6 +138,8 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
         for key in ("origin_type", "origin_uri", "captured_at"):
             if not isinstance(provenance.get(key), str) or not provenance[key].strip():
                 errors.append(f"provenance.{key} must be a non-empty string")
+        if provenance.get("origin_type") not in ORIGIN_TYPES:
+            errors.append("provenance.origin_type is invalid")
         content_hash = provenance.get("content_hash")
         if content_hash is not None and (not isinstance(content_hash, str) or not SHA256.fullmatch(content_hash)):
             errors.append("provenance.content_hash must be a lowercase SHA-256 digest or null")
@@ -145,7 +154,7 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
         if not isinstance(classification.get("collection_scope"), str) or not classification["collection_scope"].strip():
             errors.append("classification.collection_scope must be a non-empty string")
     version = record.get("version")
-    if not isinstance(version, dict) or not isinstance(version.get("template_version"), str) or not isinstance(version.get("record_version"), int) or version.get("record_version", 0) < 1:
+    if not isinstance(version, dict) or not isinstance(version.get("template_version"), str) or not isinstance(version.get("record_version"), int) or isinstance(version.get("record_version"), bool) or version.get("record_version", 0) < 1:
         errors.append("version requires template_version and positive integer record_version")
     relationships = record.get("relationships")
     if not isinstance(relationships, list):
@@ -159,6 +168,9 @@ def validate_record(record: Any, registry: dict[str, Any], known_refs: set[str] 
             for key in ("target_ref", "relation", "confidence", "evidence_state", "target_state"):
                 if key not in relation:
                     errors.append(f"{label}.{key} is required")
+            for key in ("target_ref", "relation"):
+                if key in relation and (not isinstance(relation[key], str) or not relation[key].strip()):
+                    errors.append(f"{label}.{key} must be a non-empty string")
             if relation.get("confidence") not in CONFIDENCE:
                 errors.append(f"{label}.confidence is invalid")
             if relation.get("evidence_state") not in EVIDENCE_STATES:

@@ -50,6 +50,13 @@ class RefTemplatesRegistryTests(unittest.TestCase):
     def test_valid_source_record_passes(self):
         self.assertEqual([], validator.validate_record(self.source_record(), self.registry, {"SRC-000001"}))
 
+    def test_malformed_template_prefix_returns_validation_error(self):
+        registry = json.loads(json.dumps(self.registry))
+        del registry["templates"][0]["prefix"]
+        errors = validator.validate_registry(registry)
+        self.assertTrue(any("prefix" in error for error in errors))
+        self.assertTrue(any("unknown ref_type" in error for error in validator.validate_record(self.source_record(), registry)))
+
     def test_duplicate_prefix_is_rejected(self):
         registry = json.loads(json.dumps(self.registry))
         registry["templates"][1]["prefix"] = registry["templates"][0]["prefix"]
@@ -79,6 +86,11 @@ class RefTemplatesRegistryTests(unittest.TestCase):
     def test_sensitive_field_keys_are_rejected(self):
         record = self.source_record()
         record["metadata"]["api_key"] = "fixture-secret"
+        self.assertTrue(any("sensitive field key excluded" in error for error in validator.validate_record(record, self.registry)))
+
+    def test_camel_case_secret_keys_are_rejected(self):
+        record = self.source_record()
+        record["metadata"]["apiKey"] = "fixture-secret"
         self.assertTrue(any("sensitive field key excluded" in error for error in validator.validate_record(record, self.registry)))
 
     def test_duplicate_record_ids_are_rejected(self):

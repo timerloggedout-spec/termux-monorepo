@@ -36,7 +36,7 @@ Source references:
 6. Create a reusable refTemplates registry for future DoE/MVT and 3L0/SHE experiments.
 7. Publish a decision supported by raw observations and review evidence.
 
-### Non-goals for this increment
+### Scope exclusions for this increment
 
 - Production adoption of Hy-MT3.
 - Automatic publication of translated documentation.

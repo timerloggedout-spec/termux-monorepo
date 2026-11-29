@@ -198,6 +198,7 @@ This is a navigation taxonomy of major ownership zones, not a recursive inventor
 | `refTemplates/smods/*_upstream` | Pinned, read-only compressor source references with upstream license boundaries |
 | `docs/research/wikipedia-compression/` | LTCB/Hutter competitor intelligence, reverse engineering, Research Astute contract, and evidence schema |
 | `experiments/doe/wikipedia-compression-mvt/` | Pre-registered 2⁴ compression screening design and run records |
+| `experiments/candidates/` | Pinned candidate execution profiles and external artifact staging contracts |
 | `scripts/compression/` | Standard-library lossless benchmark planner, runner, and receipt generation |
 | `sandbox/` | Experiments and isolated exploration |
 | `workspace/llm_map/` | Generated repository maps, distinct from the hand-maintained ICM map |

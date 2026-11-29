@@ -69,7 +69,8 @@ Snapshot basis: LTCB leaderboard observed 2026-11-29; leaderboard's displayed up
 - Model-weight objective: the training objective adds compressed weight size because the weights contribute to both compressor and archive accounting. The weight container reduces tensor overhead and codes 4-bit planes more tightly.
 - Build: pinned Zig 0.15.1 and UPX 5.2.0; `./install.sh`, then offline `./build.sh`. The source README reports a byte-identical `comp9` build at 3,216,163 bytes, SHA-256 `0fbc9cd2f4414785d21457d9e2cc2f844e2132f9e5693cbc0288039911eda9c3`.
 - Portability gate: preserve `SHIP_RECIPE.env`; `tools/recip_gate.sh` checks reciprocal-approximation instructions whose results can diverge across CPU vendors.
-- Verification distinction: the source README marks decompression pending; the current LTCB table reports 131,184 ns/byte. The Hutter Prize entry remains pending committee verification.
+- Hutter accounting: `comp9` 3,216,163 bytes plus self-extracting `archive9.exe` 96,096,261 bytes gives a candidate S of 99,312,424 bytes, below the published 100,424,672-byte record. Committee verification remains pending.
+- Verification distinction: the source README marks decompression pending; the current LTCB table reports 131,184 ns/byte. Preserve both source observations until the committee result is published.
 - Research target: reproduce the offline build, verify the submitted compressor hash, run cross-vendor decode tests, and compare weight-description cost against fx2-cmix-transformer.
 
 ## 9. RATA-CMIX

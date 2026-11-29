@@ -397,7 +397,7 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
         "options_bytes": options_bytes,
         "options_sha256": options_sha,
         "hutter_s_bytes": compressor_bytes + archive_bytes + options_bytes
-            if compressor_bytes is not None and archive_bytes is not None else None,
+            if decoder_mode == "self_extracting" and compressor_bytes is not None and archive_bytes is not None else None,
         "compression": compression,
         "decompression": decompression,
         "output_bytes": output_bytes,

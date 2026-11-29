@@ -1,0 +1,15 @@
+schema_version: "1.0"
+lane_id: wikipedia-compression
+organization: Research-Astute
+hub_repository: timerloggedout-spec/termux-monorepo
+organization_repository: pending_operator_provisioning
+maintainer: pending_assignment
+evidence_feed: docs/research/wikipedia-compression/evidence/
+evidence_schema: compression-evidence/v1
+synchronization_policy:
+  - publish normalized receipts, source records, hashes, and summaries
+  - keep enwik8/enwik9 datasets and large binary artifacts in external artifact storage
+  - preserve upstream licenses and source notices for each pinned compressor
+  - keep BYTE, STRUCTURE, LANGUAGE, and NOTATION measurements separate
+integration_status: hub_registered_org_repository_pending
+observed_at: 2026-11-29

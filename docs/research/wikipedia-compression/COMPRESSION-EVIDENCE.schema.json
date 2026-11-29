@@ -452,6 +452,44 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_role": {
+            "const": "decoder_reproduction"
+          }
+        },
+        "required": [
+          "run_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "compression_measurement": {
+            "const": "archive_staging_only"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_role": {
+            "const": "full_compression"
+          }
+        },
+        "required": [
+          "run_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "compression_measurement": {
+            "const": "measured"
+          }
+        }
+      }
     }
   ]
 }

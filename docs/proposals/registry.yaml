@@ -1,5 +1,5 @@
 version: 1
-updated_at: '2026-11-28T00:00:00Z'
+updated_at: '2026-11-29T00:00:00Z'
 updated_by: ChatGPT
 proposals:
   - id: cell-the-living-machine
@@ -1417,4 +1417,26 @@ proposals:
       - feat/repository-provisioner-workflow
     gates_required:
       - repo-gate
+      - termux-smoke
+
+  - id: wikipedia-compression-challenge
+    title: "Wikipedia Lossless Compression Challenge — research, benchmark, and production lane"
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/wikipedia-compression-challenge/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author-executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - feat/wikipedia-compression-challenge
+    gates_required:
+      - repo-gate
+      - proposal-lifecycle
       - termux-smoke

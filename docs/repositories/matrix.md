@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-11-28T13:01:53.921038Z`
+Observed: `2026-11-29T13:27:02.411570Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-11-28T13:01:53.921038Z`
 
 ## Changes since previous snapshot
 
-- **Added (23):** `Picovoice/rhino`, `RhinoSecurityLabs/cloudgoat`, `jingcheng-chen/rhinomcp`, `mcneel/RhinoAI`, `mcneel/compute.rhino3d`, `mcneel/compute.rhino3d.appserver`, `mcneel/rhino-developer-samples`, `mcneel/rhino.inside`, `mcneel/rhino3dm`, `mozilla/rhino`, `success00029/CelestiaBlob`, `success00029/NFTBridge`, `success00029/Space-Frontier`, `success00029/crypto-ai-trading-bot`, `success00029/ggez`, `success00029/golang-study`, `success00029/language-tools`, `success00029/power-assert-monorepo`, `success00029/shinobi-coder701`, `success00029/vim-woke`, `success00029/woke`, `timerloggedout-spec/cell-the-living-machine`, `timerloggedout-spec/cloudgoat_fork`
-- **Removed (11):** `takumi-sato0209/CelestiaBlob`, `takumi-sato0209/NFTBridge`, `takumi-sato0209/Space-Frontier`, `takumi-sato0209/crypto-ai-trading-bot`, `takumi-sato0209/ggez`, `takumi-sato0209/golang-study`, `takumi-sato0209/language-tools`, `takumi-sato0209/power-assert-monorepo`, `takumi-sato0209/shinobi-coder701`, `takumi-sato0209/vim-woke`, `takumi-sato0209/woke`
-- **Provenance changed (3):** `frappe/gantt` (issue, starred → starred), `gravitee-io/gravitee-api-management` (issue, starred → starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred → owned, starred)
+- **Added (1):** `concord-net/FlClash`
+- **Removed (1):** `Vialibrex/FlClash`
+- **Provenance changed (0):** —
 
 ## Owned
 
@@ -2599,10 +2599,10 @@ Observed: `2026-11-28T13:01:53.921038Z`
 | [chromedp/chromedp](https://github.com/chromedp/chromedp) | starred | developer-tools, browser | medium | — |
 | [php-webdriver/php-webdriver](https://github.com/php-webdriver/php-webdriver) | starred | developer-tools, browser | medium | — |
 | [Wbaker7702/nethermind](https://github.com/Wbaker7702/nethermind) | starred | developer-tools, kubernetes | high | upstream-comparison |
+| [concord-net/FlClash](https://github.com/concord-net/FlClash) | starred | developer-tools, platform | high | — |
 | [google-github-actions/setup-gcloud](https://github.com/google-github-actions/setup-gcloud) | starred | developer-tools, platform | high | dependency-candidate, workflow-candidate |
 | [Psychronic-Games/RPGReactor](https://github.com/Psychronic-Games/RPGReactor) | starred | developer-tools, platform | high | — |
 | [Slackadays/Clipboard](https://github.com/Slackadays/Clipboard) | starred | developer-tools, platform | high | dependency-candidate |
-| [Vialibrex/FlClash](https://github.com/Vialibrex/FlClash) | starred | developer-tools, platform | high | — |
 | [Wbaker7702/sora](https://github.com/Wbaker7702/sora) | starred | developer-tools, platform | high | upstream-comparison |
 | [AboveColin/tuya-mobile](https://github.com/AboveColin/tuya-mobile) | starred | developer-tools, security | medium | — |
 | [codebutler/android-websockets](https://github.com/codebutler/android-websockets) | starred | developer-tools, termux | medium | — |
@@ -5858,10 +5858,10 @@ Observed: `2026-11-28T13:01:53.921038Z`
 | [timerloggedout-spec/fleet-logs](https://github.com/timerloggedout-spec/fleet-logs) | owned | context, termux | high | — |
 | [schemathesis/schemathesis](https://github.com/schemathesis/schemathesis) | starred | developer-tools, api-management | high | — |
 | [Wbaker7702/nethermind](https://github.com/Wbaker7702/nethermind) | starred | developer-tools, kubernetes | high | upstream-comparison |
+| [concord-net/FlClash](https://github.com/concord-net/FlClash) | starred | developer-tools, platform | high | — |
 | [google-github-actions/setup-gcloud](https://github.com/google-github-actions/setup-gcloud) | starred | developer-tools, platform | high | dependency-candidate, workflow-candidate |
 | [Psychronic-Games/RPGReactor](https://github.com/Psychronic-Games/RPGReactor) | starred | developer-tools, platform | high | — |
 | [Slackadays/Clipboard](https://github.com/Slackadays/Clipboard) | starred | developer-tools, platform | high | dependency-candidate |
-| [Vialibrex/FlClash](https://github.com/Vialibrex/FlClash) | starred | developer-tools, platform | high | — |
 | [Wbaker7702/sora](https://github.com/Wbaker7702/sora) | starred | developer-tools, platform | high | upstream-comparison |
 | [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | starred | developer-tools, termux, platform | high | — |
 | [jarun/nnn](https://github.com/jarun/nnn) | starred | developer-tools, termux, platform | high | — |

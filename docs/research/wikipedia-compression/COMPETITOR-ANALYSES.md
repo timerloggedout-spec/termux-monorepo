@@ -102,7 +102,8 @@ Snapshot basis: LTCB leaderboard observed 2026-11-29; leaderboard's displayed up
 - Source: <https://github.com/Tufalabs/tufazip> · MIT · commit `51e3f68b2df4977fdb61d08af129899f49f1153e`.
 - Architecture: online Transformer initialized from a compact offline-trained seed, with arithmetic coding and a deterministic decoder package. The source video describes a 34-million-parameter seed quantized to 4.33 MB; two trained layers expand into 12 independent layers (163 million parameters); the expanded model adapts while compressing, and the decoder deterministically replays the same updates so the expanded weights are reconstructed rather than serialized.
 - Video claim: second place at initial submission; the observed LTCB snapshot currently lists rank 13.
-- Documented reproduction envelope: two NVIDIA B200 GPUs and approximately 73.7 GB memory.
+- Reproduction CLI: `uv sync --frozen --python 3.12.3`, then `uv run --frozen --python 3.12.3 ./tufazip <archive> <output> <state>`. The pinned archive is 100,958,324 bytes with SHA-256 `198451a21f64386b487b8ea97e141562db355eec9cc9af34e7bbb6a022bcce77`; the decoder ZIP is 4,430,029 bytes; `weights.bin` is 4,334,741 bytes with SHA-256 `e94c089f8eb985a87307dca3a7702385fcaccd14d95743811f8788f7da24448d`; the expected enwik9 SHA-256 is `159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc`.
+- Documented reproduction envelope: two NVIDIA B200 GPUs, Linux x86-64, CUDA 13.0, cuDNN 9.20, Python 3.12.3, and approximately 73.7 GB memory. Reported compression/decompression times are approximately 631,548 / 645,748 seconds. The benchmark candidate stages the published archive and validates the decoder; its copy duration is explicitly marked `archive_staging_only`.
 - Research target: separate offline prior construction, online adaptation, decoder packaging, and the model-to-coder interface.
 
 ## Internal representation candidates

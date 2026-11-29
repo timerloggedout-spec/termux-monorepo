@@ -16,4 +16,4 @@ reason: explicit operator instruction to integrate the source video, competitor 
 2. Exact byte reconstruction gates every BYTE-class result.
 3. Siglary, MaxC, and CedrLang remain separate representation/structure experiments until each codec satisfies its own reversible contract.
 4. Upstream compressors enter `refTemplates/smods/` as read-only pinned references; source licenses and notices remain attached.
-5. Research Astute receives normalized receipts and source intelligence; the monorepo remains the currently reachable evidence hub.
+5. Research Astute receives normalized receipts and source intelligence; the monorepo remains the current evidence hub. The existing approved private-repository request is advanced to revision 4 so its fail-closed provisioner runs after promotion.

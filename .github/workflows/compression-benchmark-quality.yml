@@ -7,6 +7,7 @@ on:
       - ".gitmodules"
       - "docs/research/RESEARCH-LANES.yaml"
       - "docs/research/wikipedia-compression/**"
+      - "experiments/candidates/**"
       - "experiments/doe/wikipedia-compression-mvt/**"
       - "refTemplates/smods/**"
       - "scripts/compression/**"
@@ -61,15 +62,21 @@ jobs:
               root / "docs/research/wikipedia-compression/COMPRESSION-EVIDENCE.schema.json",
               root / "experiments/doe/wikipedia-compression-mvt/DESIGN.json",
               root / "experiments/doe/wikipedia-compression-mvt/SUMMARY.json",
+              root / "experiments/candidates/tufazip-v2-decoder-reproduction.json",
               Path(os.environ["RUNNER_TEMP"]) / "PLAN.json",
           ]
           records = [json.loads(path.read_text()) for path in paths]
-          competitors, schema, design, summary, plan = records
+          competitors, schema, design, summary, candidate, plan = records
           ranks = [entry["rank"] for entry in competitors["entries"]]
           assert ranks == list(range(1, 14)), ranks
           for entry in competitors["entries"]:
               assert entry["total_bytes"] == entry["archive_bytes"] + entry["decoder_package_bytes"]
           assert schema["additionalProperties"] is False
+          assert candidate["run_role"] == "decoder_reproduction"
+          assert candidate["compression_measurement"] == "archive_staging_only"
+          assert candidate["expected_input_bytes"] == 1_000_000_000
+          assert candidate["expected_archive_bytes"] == 100_958_324
+          assert candidate["expected_decoder_package_bytes"] == 4_430_029
           assert design["status"] == "pre_registered"
           assert summary["execution_status"] == "unobserved"
           assert plan["planned_runs"] == 16

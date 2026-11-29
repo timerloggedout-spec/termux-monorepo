@@ -33,7 +33,19 @@
     "failure_reason",
     "command_sha256",
     "environment",
-    "resource_observation"
+    "resource_observation",
+    "run_role",
+    "compression_measurement",
+    "archive_sha256",
+    "expected_archive_bytes",
+    "expected_archive_sha256",
+    "archive_integrity_verified",
+    "decoder_package_sha256",
+    "expected_decoder_package_bytes",
+    "expected_decoder_package_sha256",
+    "decoder_package_integrity_verified",
+    "compressor_binary_sha256",
+    "options_sha256"
   ],
   "properties": {
     "schema_version": {
@@ -291,6 +303,80 @@
           "type": "string"
         }
       }
+    },
+    "run_role": {
+      "enum": [
+        "full_compression",
+        "decoder_reproduction"
+      ]
+    },
+    "compression_measurement": {
+      "enum": [
+        "measured",
+        "archive_staging_only"
+      ]
+    },
+    "archive_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_archive_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "expected_archive_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "archive_integrity_verified": {
+      "type": "boolean"
+    },
+    "decoder_package_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_decoder_package_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "expected_decoder_package_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decoder_package_integrity_verified": {
+      "type": "boolean"
+    },
+    "compressor_binary_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "options_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
     }
   },
   "$defs": {

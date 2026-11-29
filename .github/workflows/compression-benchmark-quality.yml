@@ -54,6 +54,7 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import subprocess
           from pathlib import Path
 
           root = Path(".")
@@ -71,6 +72,21 @@ jobs:
           assert ranks == list(range(1, 14)), ranks
           for entry in competitors["entries"]:
               assert entry["total_bytes"] == entry["archive_bytes"] + entry["decoder_package_bytes"]
+          tree = subprocess.check_output(["git", "ls-tree", "-r", "HEAD"], text=True)
+          gitlinks = {}
+          for line in tree.splitlines():
+              meta, path = line.split("\\t", 1)
+              mode, kind, sha = meta.split()
+              if mode == "160000":
+                  gitlinks[path] = sha
+          for entry in competitors["entries"]:
+              ref_path = entry["ref_template_path"]
+              if ref_path == "refTemplates/smods/zmix_reference":
+                  assert entry["source_commit"] is None
+                  assert (root / ref_path / "README.md").is_file()
+                  assert (root / ref_path / "SOURCE.json").is_file()
+              else:
+                  assert gitlinks.get(ref_path) == entry["source_commit"], (ref_path, entry["source_commit"], gitlinks.get(ref_path))
           assert schema["additionalProperties"] is False
           assert candidate["run_role"] == "decoder_reproduction"
           assert candidate["compression_measurement"] == "archive_staging_only"

@@ -34,14 +34,14 @@ A result from one class stays in its class. A token reduction contributes to the
 
 ### MVT-2 — internal DoE screening
 
-Pre-register the 2⁴ factorial in `DESIGN.json`:
+Pre-register the TufaZip-inspired 2⁴ factorial in `DESIGN.json`. The video describes a 34M-parameter seed quantized to 4.33 MB, expanded from two trained layers into 12 independent layers (163M parameters), with decoder-side replay of the online updates:
 
 | Factor | Low | High |
 |---|---|---|
-| XML preprocessing | raw stream | reversible structural transform |
-| Predictor | PPM-family baseline | Transformer/context-mixing prototype |
-| Semantic cache | off | on |
-| Online adaptation | off | on |
+| Seed model layout | two trained layers shared | two-to-twelve independent-layer expansion |
+| Predictor context | Transformer only | Transformer plus PPM prior |
+| Online adaptation | off | deterministic update replay |
+| Entropy coder | arithmetic | range coder |
 
 - One observation per cell for the first screen; use fixed seeds and pinned code/weights.
 - Screen on enwik8; retain raw features and per-cell receipts.

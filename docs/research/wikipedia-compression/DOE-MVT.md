@@ -29,7 +29,7 @@ A result from one class stays in its class. A token reduction contributes to the
 - Dataset: official enwik8 (100,000,000-byte prefix) and a fixed 1 MiB/10 MiB development slice.
 - Candidates: zstd, xz, zpaq/PAQ-family baseline where installed, and source-pinned research candidates with a runnable build.
 - One candidate/version per run; fixed dataset hash; clean work directory; one compression and one independent decode.
-- Record wall time, CPU time, peak memory observer, archive bytes, decoder bytes, executable bytes, options bytes, and environment fingerprint.
+- Record wall time, CPU time, child-process RSS observer, final work-directory bytes, declared GPU metadata, optional energy observations, archive bytes, decoder bytes, executable bytes, options bytes, and environment fingerprint.
 - Treat enwik8 results as screening evidence. Full enwik9 decides competition standings.
 
 ### MVT-2 — internal DoE screening
@@ -62,7 +62,7 @@ Pre-register the 2⁴ factorial in `DESIGN.json`:
 
 **Hutter:** `compressor_bytes + self_extracting_archive_bytes + options_bytes` where the official submission format counts the options artifact. Report the exact official rule interpretation and the test-machine resource profile with every candidate.
 
-**Efficiency:** report compression time, decompression time, CPU time, peak RSS, temporary disk, GPU model/count, energy where observable, and reproducible build fingerprint.
+**Efficiency:** report compression time, decompression time, CPU time, child-process RSS, final work-directory bytes, GPU model/count, energy where observable, and reproducible build fingerprint. Treat getrusage RSS as a child-process observation; use an external process-tree observer for official resource validation.
 
 ## Reproducibility gates
 

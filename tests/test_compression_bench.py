@@ -145,6 +145,33 @@ class BenchmarkRunTests(unittest.TestCase):
             self.assertTrue(receipt["roundtrip_verified"])
             self.assertFalse(receipt["archive_integrity_verified"])
 
+    def test_run_role_and_measurement_pair_is_enforced(self):
+        invalid_pairs = [
+            ("decoder_reproduction", "measured"),
+            ("full_compression", "archive_staging_only"),
+        ]
+        for run_role, measurement in invalid_pairs:
+            with self.subTest(run_role=run_role, measurement=measurement):
+                with tempfile.TemporaryDirectory() as temp:
+                    root = Path(temp)
+                    config, source, data = self._config(root)
+                    data["run_role"] = run_role
+                    data["compression_measurement"] = measurement
+                    config.write_text(json.dumps(data))
+                    with self.assertRaises(bench.BenchmarkError):
+                        bench.run_benchmark(config, source, root / "run", root / "receipt.json")
+
+    def test_schema_enforces_measurement_role_and_hutter_boundary(self):
+        schema_path = ROOT / "docs" / "research" / "wikipedia-compression" / "COMPRESSION-EVIDENCE.schema.json"
+        schema = json.loads(schema_path.read_text())
+        rules = {}
+        for rule in schema["allOf"]:
+            key, condition = next(iter(rule["if"]["properties"].items()))
+            rules[(key, condition["const"])] = rule["then"]["properties"]
+        self.assertEqual(rules[("run_role", "decoder_reproduction")]["compression_measurement"]["const"], "archive_staging_only")
+        self.assertEqual(rules[("run_role", "full_compression")]["compression_measurement"]["const"], "measured")
+        self.assertEqual(rules[("decoder_mode", "external_package")]["hutter_s_bytes"]["type"], "null")
+
     def test_mismatched_decode_fails_roundtrip(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

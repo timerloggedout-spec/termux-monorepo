@@ -1,0 +1,86 @@
+name: Compression Benchmark Quality
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/compression-benchmark-quality.yml"
+      - ".gitmodules"
+      - "docs/research/RESEARCH-LANES.yaml"
+      - "docs/research/wikipedia-compression/**"
+      - "experiments/doe/wikipedia-compression-mvt/**"
+      - "refTemplates/smods/**"
+      - "scripts/compression/**"
+      - "tests/test_compression_bench.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compression-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Compression benchmark tests and DoE plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run focused benchmark tests
+        run: python -m unittest discover -s tests -p "test_compression_bench.py" -v
+
+      - name: Compile benchmark source
+        run: python -m py_compile scripts/compression/bench.py tests/test_compression_bench.py
+
+      - name: Generate deterministic MVT plan
+        run: |
+          python scripts/compression/bench.py plan \
+            --design experiments/doe/wikipedia-compression-mvt/DESIGN.json \
+            --output "$RUNNER_TEMP/PLAN.json"
+
+      - name: Validate research registry and plan
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(".")
+          paths = [
+              root / "docs/research/wikipedia-compression/COMPETITORS.json",
+              root / "docs/research/wikipedia-compression/COMPRESSION-EVIDENCE.schema.json",
+              root / "experiments/doe/wikipedia-compression-mvt/DESIGN.json",
+              root / "experiments/doe/wikipedia-compression-mvt/SUMMARY.json",
+              Path(os.environ["RUNNER_TEMP"]) / "PLAN.json",
+          ]
+          records = [json.loads(path.read_text()) for path in paths]
+          competitors, schema, design, summary, plan = records
+          ranks = [entry["rank"] for entry in competitors["entries"]]
+          assert ranks == list(range(1, 14)), ranks
+          for entry in competitors["entries"]:
+              assert entry["total_bytes"] == entry["archive_bytes"] + entry["decoder_package_bytes"]
+          assert schema["additionalProperties"] is False
+          assert design["status"] == "pre_registered"
+          assert summary["execution_status"] == "unobserved"
+          assert plan["planned_runs"] == 16
+          assert len(plan["rows"]) == 16
+          print("Research registry and 16-cell MVT plan validated.")
+          PY
+
+      - name: Publish MVT plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wikipedia-compression-mvt-plan
+          path: ${{ runner.temp }}/PLAN.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,21 +1,21 @@
 {
   "schema": "que.opportunity-priority/v1",
-  "generated_at": "2026-11-29T08:49:33Z",
+  "generated_at": "2026-11-29T21:20:06Z",
   "stale_after_hours": 12.0,
-  "fresh_until": "2026-11-29T20:49:33Z",
-  "stale": true,
+  "fresh_until": "2026-11-30T09:20:06Z",
+  "stale": false,
   "sources": {
     "coordinator": "ops/challenge/coordinator.json",
     "terminal_records": "ops/challenge/terminal-records.json",
     "desk_feed": {
       "path": "ops/challenge/desk-feed.json",
       "generated_at": "2026-11-17T14:36:00Z",
-      "age_hours": 282.2,
+      "age_hours": 294.7,
       "stale": true,
       "role": "deprecated: verbatim priority_timebox walls only; live state = this feed"
     }
   },
-  "run_id": "46244357417",
+  "run_id": "46311421679",
   "rank_method": "que-task-rank/v1",
   "opportunities": [
     {
@@ -30,7 +30,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-11-21T11:59:00Z",
-      "days_to_gate": -7.87,
+      "days_to_gate": -8.39,
       "priority_timebox": {
         "wall": "2026-11-21T11:59:00Z",
         "landing": "2026-11-20T11:59:00Z",
@@ -79,7 +79,7 @@
         "dp.skipso.com"
       ],
       "state": "candidate \u2014 VIABLE, eligibility CONFIRMED (as-if-competed screen completed 2026-11-03); awaiting Manager/owner slate call",
-      "nearest_wall_hours": -188.88,
+      "nearest_wall_hours": -201.36,
       "wall_48h": true,
       "sub_gates": 1,
       "rank_method": "que-task-rank/v1",
@@ -97,7 +97,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-11-21T07:59:00Z",
-      "days_to_gate": -8.03,
+      "days_to_gate": -8.56,
       "priority_timebox": {
         "wall": "2026-11-21T07:59:00Z",
         "landing": "2026-11-20T07:59:00Z",
@@ -129,7 +129,7 @@
         "forms"
       ],
       "state": "HOLD / parked (watch) per opportunity evaluation via Manager 2026-11-03 \u2014 no action; revisit only on an evaluation change",
-      "nearest_wall_hours": -192.83,
+      "nearest_wall_hours": -205.44,
       "wall_48h": true,
       "sub_gates": 1,
       "rank_method": "que-task-rank/v1",
@@ -147,7 +147,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-11-20T19:30:00Z",
-      "days_to_gate": -8.55,
+      "days_to_gate": -9.08,
       "priority_timebox": {
         "wall": "2026-11-19T20:00:00Z",
         "landing": "2026-11-18T20:00:00Z",
@@ -222,16 +222,60 @@
         "aha-io"
       ],
       "state": "registering - SPOT DECLINED 2026-11-17 (Aha! cancellation, Gmail 1a1e770287389fb9); Manager ruling ISSUED 2026-11-17: claim OFF unless Aha! support reinstates pre-wall (appeal fired by D5 seat); construction proceeds claim-free; concept frozen C1 IdeaInbox; moniker Understudy issued (PR #5560)",
-      "nearest_wall_hours": -279.82,
+      "nearest_wall_hours": -292.33,
       "wall_48h": true,
       "sub_gates": 5,
       "rank_method": "que-task-rank/v1",
       "active": true
     },
     {
+      "id": "C11",
+      "slug": "c11",
+      "rank": 4,
+      "tier": 3,
+      "score": 110.0,
+      "basis": [
+        "next_gate 2026-12-01T19:00:00Z via deadline -> gate_term 0.9",
+        "prep incomplete -> prep_term 0.2",
+        "tier 3 (default build class)"
+      ],
+      "next_gate": "2026-12-01T19:00:00Z",
+      "days_to_gate": 1.9,
+      "priority_timebox": {
+        "wall": "2026-12-01T19:00:00Z",
+        "landing": "2026-11-30T19:00:00Z",
+        "cushion": "2026-11-28T19:00:00Z",
+        "escalation": "2026-12-01T07:00:00Z",
+        "final": "2026-12-01T18:30:00Z",
+        "source": "derived offsets {landing wall-24h, cushion wall-72h, escalation wall-12h, final wall-30m}",
+        "verbatim": null,
+        "wall_source": "deadline"
+      },
+      "prep_state": "PREP_INCOMPLETE",
+      "verdict": "PREP_INCOMPLETE",
+      "name": "AMD AI League",
+      "host": "AMD x lablab.ai",
+      "aliases": [
+        "AMD AI League",
+        "AMD x lablab.ai",
+        "lablab.ai"
+      ],
+      "search_terms": [
+        "amd",
+        "league",
+        "lablab.ai"
+      ],
+      "state": "active",
+      "nearest_wall_hours": 45.599999999999994,
+      "wall_48h": true,
+      "sub_gates": 1,
+      "rank_method": "que-task-rank/v1",
+      "active": true
+    },
+    {
       "id": "C12",
       "slug": "c12-receipts-vault",
-      "rank": 4,
+      "rank": 5,
       "tier": 3,
       "score": 110.0,
       "basis": [
@@ -240,7 +284,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-12-01T07:45:00Z",
-      "days_to_gate": 1.96,
+      "days_to_gate": 1.43,
       "priority_timebox": {
         "wall": "2026-11-16T07:45:00Z",
         "landing": "2026-11-14T00:00:00Z",
@@ -301,7 +345,7 @@
         "ugreenhackathon.devpost.com"
       ],
       "state": "graduated \u2014 ON SLATE (Manager, 2026-11-03); Round 1 in execution prep",
-      "nearest_wall_hours": -920.82,
+      "nearest_wall_hours": -933.33,
       "wall_48h": true,
       "sub_gates": 5,
       "rank_method": "que-task-rank/v1",
@@ -310,7 +354,7 @@
     {
       "id": "D4",
       "slug": "d4",
-      "rank": 5,
+      "rank": 6,
       "tier": 3,
       "score": 35.0,
       "basis": [
@@ -319,7 +363,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2027-01-29T21:00:00Z",
-      "days_to_gate": 61.51,
+      "days_to_gate": 60.99,
       "priority_timebox": {
         "wall": "2026-12-04T22:00:00Z",
         "landing": "2026-12-03T22:00:00Z",
@@ -407,53 +451,9 @@
         "kiro"
       ],
       "state": "registering",
-      "nearest_wall_hours": -1121.32,
+      "nearest_wall_hours": -1133.83,
       "wall_48h": true,
       "sub_gates": 8,
-      "rank_method": "que-task-rank/v1",
-      "active": true
-    },
-    {
-      "id": "C11",
-      "slug": "c11",
-      "rank": 6,
-      "tier": 3,
-      "score": 110.0,
-      "basis": [
-        "next_gate 2026-12-01T19:00:00Z via deadline -> gate_term 0.9",
-        "prep incomplete -> prep_term 0.2",
-        "tier 3 (default build class)"
-      ],
-      "next_gate": "2026-12-01T19:00:00Z",
-      "days_to_gate": 2.42,
-      "priority_timebox": {
-        "wall": "2026-12-01T19:00:00Z",
-        "landing": "2026-11-30T19:00:00Z",
-        "cushion": "2026-11-28T19:00:00Z",
-        "escalation": "2026-12-01T07:00:00Z",
-        "final": "2026-12-01T18:30:00Z",
-        "source": "derived offsets {landing wall-24h, cushion wall-72h, escalation wall-12h, final wall-30m}",
-        "verbatim": null,
-        "wall_source": "deadline"
-      },
-      "prep_state": "PREP_INCOMPLETE",
-      "verdict": "PREP_INCOMPLETE",
-      "name": "AMD AI League",
-      "host": "AMD x lablab.ai",
-      "aliases": [
-        "AMD AI League",
-        "AMD x lablab.ai",
-        "lablab.ai"
-      ],
-      "search_terms": [
-        "amd",
-        "league",
-        "lablab.ai"
-      ],
-      "state": "active",
-      "nearest_wall_hours": 58.08,
-      "wall_48h": false,
-      "sub_gates": 1,
       "rank_method": "que-task-rank/v1",
       "active": true
     },
@@ -505,7 +505,7 @@
         "tier 2 (dispatch-tiers chain entry)"
       ],
       "next_gate": "2026-11-05T07:59:00Z",
-      "days_to_gate": -24.03,
+      "days_to_gate": -24.56,
       "priority_timebox": {
         "wall": "2026-11-05T07:59:00Z",
         "landing": "2026-11-04T07:59:00Z",
@@ -599,7 +599,7 @@
         "evidence": "ops/challenge/coordinator.json events[D1].status; docs/ops/CHALLENGE-ENTRIES-LOG.md \u00a74 D1"
       },
       "state": "complete \u2014 submitted (published 2026-11-03); edit-window freeze 2026-11-04T23:59:00-08:00 passed",
-      "nearest_wall_hours": -769.82,
+      "nearest_wall_hours": -782.33,
       "wall_48h": true,
       "sub_gates": 4,
       "rank_method": "que-task-rank/v1",
@@ -617,7 +617,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-11-08T23:00:00Z",
-      "days_to_gate": -20.41,
+      "days_to_gate": -20.93,
       "priority_timebox": {
         "wall": "2026-11-08T23:00:00Z",
         "landing": "2026-11-07T23:00:00Z",
@@ -708,7 +708,7 @@
         "evidence": "ops/challenge/coordinator.json events[D2] (pick B Quarantine Browser Clerk, build started 2026-11-03); docs/ops/CHALLENGE-ENTRIES-LOG.md \u00a74 D2"
       },
       "state": "closed \u2014 wall 2026-11-08T15:00:00-08:00 passed",
-      "nearest_wall_hours": -617.82,
+      "nearest_wall_hours": -630.33,
       "wall_48h": true,
       "sub_gates": 3,
       "rank_method": "que-task-rank/v1",
@@ -726,7 +726,7 @@
         "tier 3 (default build class)"
       ],
       "next_gate": "2026-11-13T00:00:00Z",
-      "days_to_gate": -16.37,
+      "days_to_gate": -16.89,
       "priority_timebox": {
         "wall": "2026-11-10T07:59:00Z",
         "landing": "2026-11-09T07:59:00Z",
@@ -805,7 +805,7 @@
         "builder-io"
       ],
       "state": "closed - wall 2026-11-09 passed unsubmitted; Clips demo published post-wall 2026-11-12; late-submit rejected by the closed form (terminal record 2026-11-12)",
-      "nearest_wall_hours": -793.82,
+      "nearest_wall_hours": -806.33,
       "wall_48h": true,
       "sub_gates": 5,
       "rank_method": "que-task-rank/v1",
@@ -1179,233 +1179,232 @@
       "id": "D4",
       "gate": "dates.reg_open",
       "at": "2026-10-13T15:30:00Z",
-      "hours_to": -1121.32,
+      "hours_to": -1133.83,
       "rank": 1
     },
     {
       "id": "C12",
       "gate": "dates.register_build",
       "at": "2026-10-22T00:00:00Z",
-      "hours_to": -920.82,
+      "hours_to": -933.33,
       "rank": 2
     },
     {
       "id": "D3",
       "gate": "dates.build_start",
       "at": "2026-10-27T07:00:00Z",
-      "hours_to": -793.82,
+      "hours_to": -806.33,
       "rank": 3
     },
     {
       "id": "D3",
       "gate": "dates.submissions_open",
       "at": "2026-10-27T07:00:00Z",
-      "hours_to": -793.82,
+      "hours_to": -806.33,
       "rank": 4
     },
     {
       "id": "D1",
       "gate": "dates.build_start",
       "at": "2026-10-28T07:00:00Z",
-      "hours_to": -769.82,
+      "hours_to": -782.33,
       "rank": 5
     },
     {
       "id": "D1",
       "gate": "dates.submissions_open",
       "at": "2026-10-28T07:00:00Z",
-      "hours_to": -769.82,
+      "hours_to": -782.33,
       "rank": 6
     },
     {
       "id": "D4",
       "gate": "dates.build_start",
       "at": "2026-10-30T16:00:00Z",
-      "hours_to": -712.82,
+      "hours_to": -725.33,
       "rank": 7
     },
     {
       "id": "D4",
       "gate": "dates.submissions_open",
       "at": "2026-10-30T16:00:00Z",
-      "hours_to": -712.82,
+      "hours_to": -725.33,
       "rank": 8
     },
     {
       "id": "D2",
       "gate": "dates.build_start",
       "at": "2026-11-03T15:00:00Z",
-      "hours_to": -617.82,
+      "hours_to": -630.33,
       "rank": 9
     },
     {
       "id": "D1",
       "gate": "dates.build_end",
       "at": "2026-11-05T07:59:00Z",
-      "hours_to": -576.83,
+      "hours_to": -589.34,
       "rank": 10
     },
     {
       "id": "D1",
       "gate": "dates.deadline",
       "at": "2026-11-05T07:59:00Z",
-      "hours_to": -576.83,
+      "hours_to": -589.34,
       "rank": 11
     },
     {
       "id": "D2",
       "gate": "dates.build_end",
       "at": "2026-11-08T22:00:00Z",
-      "hours_to": -490.82,
+      "hours_to": -503.33,
       "rank": 12
     },
     {
       "id": "D2",
       "gate": "dates.deadline",
       "at": "2026-11-08T23:00:00Z",
-      "hours_to": -489.82,
+      "hours_to": -502.33,
       "rank": 13
     },
     {
       "id": "D3",
       "gate": "dates.build_end",
       "at": "2026-11-10T07:59:00Z",
-      "hours_to": -456.83,
+      "hours_to": -469.34,
       "rank": 14
     },
     {
       "id": "D3",
       "gate": "dates.deadline",
       "at": "2026-11-10T07:59:00Z",
-      "hours_to": -456.83,
+      "hours_to": -469.34,
       "rank": 15
     },
     {
       "id": "D3",
       "gate": "dates.winners_at",
       "at": "2026-11-13T00:00:00Z",
-      "hours_to": -392.82,
+      "hours_to": -405.33,
       "rank": 16
     },
     {
       "id": "C12",
       "gate": "dates.preliminary_due",
       "at": "2026-11-16T07:45:00Z",
-      "hours_to": -313.07,
+      "hours_to": -325.58,
       "rank": 17
     },
     {
       "id": "D5",
       "gate": "dates.build_start",
       "at": "2026-11-17T17:00:00Z",
-      "hours_to": -279.82,
+      "hours_to": -292.33,
       "rank": 18
     },
     {
       "id": "D5",
       "gate": "dates.submissions_open",
       "at": "2026-11-17T17:00:00Z",
-      "hours_to": -279.82,
+      "hours_to": -292.33,
       "rank": 19
     },
     {
       "id": "D5",
       "gate": "dates.build_end",
       "at": "2026-11-19T20:00:00Z",
-      "hours_to": -228.82,
+      "hours_to": -241.33,
       "rank": 20
     },
     {
       "id": "D5",
       "gate": "dates.deadline",
       "at": "2026-11-19T20:00:00Z",
-      "hours_to": -228.82,
+      "hours_to": -241.33,
       "rank": 21
     },
     {
       "id": "D5",
       "gate": "dates.winners_at",
       "at": "2026-11-20T19:30:00Z",
-      "hours_to": -205.32,
+      "hours_to": -217.83,
       "rank": 22
     },
     {
       "id": "C12",
       "gate": "dates.finalists_announced",
       "at": "2026-11-21T00:00:00Z",
-      "hours_to": -200.82,
+      "hours_to": -213.33,
       "rank": 23
     },
     {
       "id": "C14",
       "gate": "dates.initial_proposal_due",
       "at": "2026-11-21T07:59:00Z",
-      "hours_to": -192.83,
+      "hours_to": -205.34,
       "rank": 24
     },
     {
       "id": "C13",
       "gate": "dates.proposal_due",
       "at": "2026-11-21T11:59:00Z",
-      "hours_to": -188.83,
+      "hours_to": -201.34,
       "rank": 25
     },
     {
       "id": "C12",
       "gate": "dates.final_due",
       "at": "2026-12-01T07:45:00Z",
-      "hours_to": 46.93,
+      "hours_to": 34.42,
       "rank": 26
     },
     {
       "id": "C11",
       "gate": "deadline",
       "at": "2026-12-01T19:00:00Z",
-      "hours_to": 58.18,
+      "hours_to": 45.67,
       "rank": 27
     },
     {
       "id": "D4",
       "gate": "dates.build_end",
       "at": "2026-12-04T22:00:00Z",
-      "hours_to": 133.18,
+      "hours_to": 120.67,
       "rank": 28
     },
     {
       "id": "D4",
       "gate": "dates.deadline",
       "at": "2026-12-04T22:00:00Z",
-      "hours_to": 133.18,
+      "hours_to": 120.67,
       "rank": 29
     },
     {
       "id": "D4",
       "gate": "dates.reg_close",
       "at": "2026-12-04T22:00:00Z",
-      "hours_to": 133.18,
+      "hours_to": 120.67,
       "rank": 30
     },
     {
       "id": "C12",
       "gate": "dates.winners",
       "at": "2026-12-06T00:00:00Z",
-      "hours_to": 159.18,
+      "hours_to": 146.67,
       "rank": 31
     },
     {
       "id": "D4",
       "gate": "dates.judging_end",
       "at": "2027-01-29T21:00:00Z",
-      "hours_to": 1476.18,
+      "hours_to": 1463.67,
       "rank": 32
     },
     {
       "id": "D4",
       "gate": "dates.winners_at",
       "at": "2027-02-03T17:00:00Z",
-      "hours_to": 1592.18,
+      "hours_to": 1579.67,
       "rank": 33
     }
-  ],
-  "stale_checked_at": "2026-11-29T21:08:23Z"
+  ]
 }

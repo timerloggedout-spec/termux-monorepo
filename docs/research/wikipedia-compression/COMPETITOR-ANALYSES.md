@@ -61,12 +61,16 @@ Snapshot basis: LTCB leaderboard observed 2026-11-29; leaderboard's displayed up
 - Reported resources: 9.77 GB peak RSS and approximately 55.4 hours compression.
 - Research target: inspect the transformer/context-mixing integration and reproduce the independent clean-room decode.
 
-## 8. zmix
+## 8. zmix 1.0
 
-- Result: 96,096,261 bytes.
-- Lineage: the Makimono source identifies zmix 1.0 as a Zig port of the cmix/fx2-cmix model stack with a transformer inference engine.
-- Source location: upstream repository identification remains in the source-discovery queue; Makimono is pinned as a downstream reference.
-- Research target: locate the canonical upstream repository and record its license and commit before adding a separate source pin.
+- Result: 96,096,261 bytes, self-extracting archive; LTCB rank 8 on the 2026-11-28 snapshot.
+- Source: <https://zmix.frostbyrne.io/v1.0/README.md> · write-up: <https://zmix.frostbyrne.io/v1.0/writeup.md> · GPL-3-or-later · versioned static source package in `refTemplates/smods/zmix_reference/`.
+- Lineage: Zig implementation of the cmix / fx2-cmix / fx2-cmix-transformer stack, with retrained 6M Transformer weights, 4-bit weights, 8-bit activations, a 205-value byte alphabet, PPMD probability input, and arithmetic coding.
+- Model-weight objective: the training objective adds compressed weight size because the weights contribute to both compressor and archive accounting. The weight container reduces tensor overhead and codes 4-bit planes more tightly.
+- Build: pinned Zig 0.15.1 and UPX 5.2.0; `./install.sh`, then offline `./build.sh`. The source README reports a byte-identical `comp9` build at 3,216,163 bytes, SHA-256 `0fbc9cd2f4414785d21457d9e2cc2f844e2132f9e5693cbc0288039911eda9c3`.
+- Portability gate: preserve `SHIP_RECIPE.env`; `tools/recip_gate.sh` checks reciprocal-approximation instructions whose results can diverge across CPU vendors.
+- Verification distinction: the source README marks decompression pending; the current LTCB table reports 131,184 ns/byte. The Hutter Prize entry remains pending committee verification.
+- Research target: reproduce the offline build, verify the submitted compressor hash, run cross-vendor decode tests, and compare weight-description cost against fx2-cmix-transformer.
 
 ## 9. RATA-CMIX
 

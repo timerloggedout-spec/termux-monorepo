@@ -99,13 +99,30 @@ class BenchmarkRunTests(unittest.TestCase):
                 "decoder_package_path": "decoder.zip",
                 "compressor_binary_path": "compressor",
                 "options_file_path": "options.txt",
+                "expected_archive_bytes": source.stat().st_size,
+                "expected_archive_sha256": bench.sha256_file(source),
+                "expected_decoder_package_bytes": 7,
             })
             config.write_text(json.dumps(data))
             receipt = bench.run_benchmark(config, source, root / "run", root / "receipt.json")
             self.assertEqual(receipt["status"], "verified")
             self.assertEqual(receipt["decoder_package_bytes"], 7)
+            self.assertTrue(receipt["archive_integrity_verified"])
+            self.assertTrue(receipt["decoder_package_integrity_verified"])
+            self.assertEqual(receipt["archive_sha256"], bench.sha256_file(source))
             self.assertEqual(receipt["ltcb_total_bytes"], receipt["archive_bytes"] + 7)
             self.assertEqual(receipt["hutter_s_bytes"], receipt["archive_bytes"] + compressor.stat().st_size + options.stat().st_size)
+
+    def test_declared_archive_hash_mismatch_fails_integrity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config, source, data = self._config(root)
+            data["expected_archive_sha256"] = "0" * 64
+            config.write_text(json.dumps(data))
+            receipt = bench.run_benchmark(config, source, root / "run", root / "receipt.json")
+            self.assertEqual(receipt["status"], "failed")
+            self.assertTrue(receipt["roundtrip_verified"])
+            self.assertFalse(receipt["archive_integrity_verified"])
 
     def test_mismatched_decode_fails_roundtrip(self):
         with tempfile.TemporaryDirectory() as temp:

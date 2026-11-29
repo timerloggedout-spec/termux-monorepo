@@ -245,6 +245,14 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
     decoder_mode = config.get("decoder_mode")
     if decoder_mode not in {"self_extracting", "external_package"}:
         raise BenchmarkError("decoder_mode must be self_extracting or external_package")
+    run_role = config.get("run_role", "full_compression")
+    compression_measurement = config.get("compression_measurement", "measured")
+    if run_role not in {"full_compression", "decoder_reproduction"}:
+        raise BenchmarkError("run_role must be full_compression or decoder_reproduction")
+    if compression_measurement not in {"measured", "archive_staging_only"}:
+        raise BenchmarkError("compression_measurement must be measured or archive_staging_only")
+    if (run_role == "full_compression") != (compression_measurement == "measured"):
+        raise BenchmarkError("run_role and compression_measurement must use a matching pair")
     decoder_package = _resolve_config_path(
         config_path, config.get("decoder_package_path"), "decoder_package_path")
     if decoder_mode == "external_package" and decoder_package is None:
@@ -269,8 +277,18 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
         not isinstance(expected_bytes, int) or isinstance(expected_bytes, bool) or expected_bytes < 0
     ):
         raise BenchmarkError("expected_input_bytes must be a non-negative integer or null")
-    if expected_sha is not None and (not isinstance(expected_sha, str) or len(expected_sha) != 64):
+    if expected_sha is not None and (not isinstance(expected_sha, str) or len(expected_sha) != 64 or any(c not in "0123456789abcdefABCDEF" for c in expected_sha)):
         raise BenchmarkError("expected_input_sha256 must be a 64-character hexadecimal string or null")
+    expected_archive_bytes = config.get("expected_archive_bytes")
+    expected_archive_sha = config.get("expected_archive_sha256")
+    expected_decoder_bytes = config.get("expected_decoder_package_bytes")
+    expected_decoder_sha = config.get("expected_decoder_package_sha256")
+    for key, value in (("expected_archive_bytes", expected_archive_bytes), ("expected_decoder_package_bytes", expected_decoder_bytes)):
+        if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < 0):
+            raise BenchmarkError("{} must be a non-negative integer or null".format(key))
+    for key, value in (("expected_archive_sha256", expected_archive_sha), ("expected_decoder_package_sha256", expected_decoder_sha)):
+        if value is not None and (not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdefABCDEF" for c in value)):
+            raise BenchmarkError("{} must be a 64-character hexadecimal string or null".format(key))
     input_bytes = file_size(input_path)
     input_sha = sha256_file(input_path)
     if expected_bytes is not None and input_bytes != expected_bytes:
@@ -304,15 +322,29 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
     output_bytes = file_size(output_path) if output_exists else None
     output_sha = sha256_file(output_path) if output_exists else None
     archive_bytes = file_size(archive_path) if archive_exists else None
+    archive_sha = sha256_file(archive_path) if archive_exists else None
     decoder_bytes = file_size(decoder_package) if decoder_package else 0
+    decoder_sha = sha256_file(decoder_package) if decoder_package else None
     compressor_bytes = file_size(compressor_binary) if compressor_binary else None
+    compressor_sha = sha256_file(compressor_binary) if compressor_binary else None
     options_bytes = file_size(options_file) if options_file else 0
+    options_sha = sha256_file(options_file) if options_file else None
+    archive_integrity = bool(archive_exists)
+    if expected_archive_bytes is not None:
+        archive_integrity = archive_integrity and archive_bytes == expected_archive_bytes
+    if expected_archive_sha is not None:
+        archive_integrity = archive_integrity and archive_sha == expected_archive_sha.lower()
+    decoder_integrity = bool(decoder_package) if decoder_mode == "external_package" else True
+    if expected_decoder_bytes is not None:
+        decoder_integrity = decoder_integrity and decoder_bytes == expected_decoder_bytes
+    if expected_decoder_sha is not None:
+        decoder_integrity = decoder_integrity and decoder_sha == expected_decoder_sha.lower()
     roundtrip = bool(
         decompression and decompression["return_code"] == 0
         and not decompression["timed_out"] and output_exists
         and output_bytes == input_bytes and output_sha == input_sha
     )
-    status = "verified" if roundtrip else "failed"
+    status = "verified" if roundtrip and archive_integrity and decoder_integrity else "failed"
     failure_reason = None
     if compression["timed_out"]:
         status, failure_reason = "timed_out", "compression command reached timeout"
@@ -320,6 +352,10 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
         failure_reason = "compression command returned a non-zero status"
     elif not archive_exists:
         failure_reason = "compression command produced no archive"
+    elif not archive_integrity:
+        failure_reason = "archive bytes or SHA-256 differ from the declared source artifact"
+    elif not decoder_integrity:
+        failure_reason = "decoder package bytes or SHA-256 differ from the declared source artifact"
     elif decompression and decompression["timed_out"]:
         status, failure_reason = "timed_out", "decompression command reached timeout"
     elif decompression and decompression["return_code"] != 0:
@@ -337,17 +373,29 @@ def run_benchmark(config_path: Path, input_path: Path, workdir: Path,
         "candidate_id": candidate_id,
         "candidate_version": candidate_version,
         "candidate_commit": config.get("candidate_commit"),
+        "run_role": run_role,
+        "compression_measurement": compression_measurement,
         "resource_profile": config.get("resource_profile", "unspecified"),
         "config_sha256": sha256_file(config_path),
         "input_bytes": input_bytes,
         "input_sha256": input_sha,
         "expected_input_sha256": expected_sha,
         "archive_bytes": archive_bytes,
+        "archive_sha256": archive_sha,
+        "expected_archive_bytes": expected_archive_bytes,
+        "expected_archive_sha256": expected_archive_sha,
+        "archive_integrity_verified": archive_integrity,
         "decoder_mode": decoder_mode,
         "decoder_package_bytes": decoder_bytes,
+        "decoder_package_sha256": decoder_sha,
+        "expected_decoder_package_bytes": expected_decoder_bytes,
+        "expected_decoder_package_sha256": expected_decoder_sha,
+        "decoder_package_integrity_verified": decoder_integrity,
         "ltcb_total_bytes": archive_bytes + decoder_bytes if archive_bytes is not None else None,
         "compressor_binary_bytes": compressor_bytes,
+        "compressor_binary_sha256": compressor_sha,
         "options_bytes": options_bytes,
+        "options_sha256": options_sha,
         "hutter_s_bytes": compressor_bytes + archive_bytes + options_bytes
             if compressor_bytes is not None and archive_bytes is not None else None,
         "compression": compression,

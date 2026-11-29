@@ -47,7 +47,7 @@ class RefTemplatesRegistryTests(unittest.TestCase):
     def test_repository_registry_and_schema_are_valid_json(self):
         schema = json.loads((ROOT / "docs/schemas/REF-TEMPLATES.schema.json").read_text(encoding="utf-8"))
         self.assertEqual([], validator.validate_registry(self.registry))
-        self.assertEqual("https://json-schema.org/draft/2020-12/schema", schema["$schema"])
+        self.assertEqual([], validator.validate_schema(schema))
         self.assertIn("ref_id", schema["required"])
 
     def test_malformed_json_values_return_errors_without_crashing(self):
@@ -64,6 +64,16 @@ class RefTemplatesRegistryTests(unittest.TestCase):
         record = self.source_record()
         record["version"]["record_version"] = True
         self.assertTrue(any("positive integer record_version" in error for error in validator.validate_record(record, self.registry)))
+
+    def test_schema_missing_envelope_field_is_rejected(self):
+        schema = json.loads((ROOT / "docs/schemas/REF-TEMPLATES.schema.json").read_text(encoding="utf-8"))
+        schema["required"].remove("metadata")
+        self.assertTrue(any("required fields must match" in error for error in validator.validate_schema(schema)))
+
+    def test_registry_vocabularies_match_validator(self):
+        registry = json.loads(json.dumps(self.registry))
+        registry["statuses"].remove("blocked")
+        self.assertTrue(any("statuses must match" in error for error in validator.validate_registry(registry)))
 
     def test_valid_source_record_passes(self):
         self.assertEqual([], validator.validate_record(self.source_record(), self.registry, {"SRC-000001"}))

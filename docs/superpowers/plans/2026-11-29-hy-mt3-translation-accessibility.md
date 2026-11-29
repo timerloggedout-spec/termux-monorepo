@@ -59,7 +59,7 @@
 
 - [ ] Implement standard-library validation for template uniqueness, typed prefixes, metadata requirements, provenance, relationship targets, evidence records, lifecycle states, and sensitive field keys.
 - [ ] Run: python3 -B -m unittest discover -s tests -p 'test_ref_templates_registry.py' -v
-- [ ] Expected: 14 focused tests pass.
+- [ ] Expected: 16 focused tests pass.
 - [ ] Run: python3 -B scripts/ci/validate_ref_templates.py
 - [ ] Expected: OK with 21 templates and zero initial records.
 

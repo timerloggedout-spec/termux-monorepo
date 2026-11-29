@@ -16,6 +16,8 @@ STATUSES = {"draft", "active", "superseded", "archived", "pending", "blocked"}
 EVIDENCE_STATES = {"verified", "candidate", "disputed", "unverified"}
 SENSITIVITY = {"public", "internal", "restricted"}
 CONFIDENCE = {"high", "medium", "low", "unknown"}
+ENVELOPE_FIELDS = {"schema", "ref_id", "ref_type", "title", "status", "provenance", "relationships", "classification", "version", "metadata"}
+RELATIONSHIP_TARGET_STATES = {"internal", "external", "unresolved"}
 ORIGIN_TYPES = {"repository_file", "github_issue", "github_pr", "workflow_run", "external_source", "manual_review", "generated_artifact"}
 SECRET_KEYS = {"token", "accesstoken", "refreshtoken", "apikey", "secret", "secretvalue", "password", "authorization", "cookie", "privatekey", "sessionstore", "credential", "credentialvalue", "clientsecret"}
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -51,6 +53,14 @@ def validate_registry(registry: Any) -> list[str]:
         errors.append("schema_path must point to the canonical record schema")
     if registry.get("record_directory") != "config/ref_templates/records":
         errors.append("record_directory must point to the canonical records directory")
+    if registry.get("id_format") != "<PREFIX>-<STABLE-ID>":
+        errors.append("id_format must use the canonical prefix and stable-ID form")
+    if registry.get("hash_algorithm") != "sha256":
+        errors.append("hash_algorithm must equal sha256")
+    for field, expected in (("statuses", STATUSES), ("evidence_states", EVIDENCE_STATES), ("relationship_target_states", RELATIONSHIP_TARGET_STATES)):
+        values = registry.get(field)
+        if not isinstance(values, list) or any(not isinstance(value, str) for value in values) or set(values) != expected:
+            errors.append(f"{field} must match the validator vocabulary")
     templates = registry.get("templates")
     if not isinstance(templates, list) or not templates:
         return errors + ["templates must be a non-empty array"]
@@ -66,8 +76,8 @@ def validate_registry(registry: Any) -> list[str]:
         ref_type = template.get("ref_type")
         prefix = template.get("prefix")
         required = template.get("required_metadata")
-        if not isinstance(template_id, str) or not template_id.startswith("RT-"):
-            errors.append(f"{label}.template_id must start with RT-")
+        if not isinstance(template_id, str) or not re.fullmatch(r"RT-[A-Z0-9]+-[0-9]{3}", template_id):
+            errors.append(f"{label}.template_id must match RT-<TYPE>-<3-digit-version>")
         elif template_id in seen_ids:
             errors.append(f"duplicate template_id: {template_id}")
         else:
@@ -88,6 +98,27 @@ def validate_registry(registry: Any) -> list[str]:
             errors.append(f"{label}.required_metadata must be an array of strings")
         elif len(required) != len(set(required)):
             errors.append(f"{label}.required_metadata contains duplicates")
+    return errors
+
+
+def validate_schema(schema: Any) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(schema, dict):
+        return ["record schema root must be an object"]
+    if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+        errors.append("record schema must declare JSON Schema draft 2020-12")
+    if schema.get("type") != "object":
+        errors.append("record schema root type must be object")
+    if schema.get("additionalProperties") is not False:
+        errors.append("record schema must close the top-level envelope")
+    required = schema.get("required")
+    if not isinstance(required, list) or set(required) != ENVELOPE_FIELDS or len(required) != len(ENVELOPE_FIELDS):
+        errors.append("record schema required fields must match the canonical envelope")
+    properties = schema.get("properties")
+    if not isinstance(properties, dict) or not ENVELOPE_FIELDS.issubset(properties):
+        errors.append("record schema properties must define every canonical envelope field")
+    elif not isinstance(properties.get("schema"), dict) or properties["schema"].get("const") != "refTemplates/v1":
+        errors.append("record schema must pin schema to refTemplates/v1")
     return errors
 
 
@@ -229,8 +260,7 @@ def main() -> int:
         print(f"FAIL: registry input error: {exc}", file=sys.stderr)
         return 2
     errors = validate_registry(registry)
-    if not isinstance(schema, dict) or schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
-        errors.append("record schema must declare JSON Schema draft 2020-12")
+    errors.extend(validate_schema(schema))
     records: list[Any] = []
     if RECORDS_PATH.exists():
         for path in sorted(RECORDS_PATH.glob("*.json")):

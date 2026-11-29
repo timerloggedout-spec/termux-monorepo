@@ -2,7 +2,6 @@ schema_version: "1.0"
 lane_id: wikipedia-compression
 organization: Research-Astute
 hub_repository: timerloggedout-spec/termux-monorepo
-organization_repository: pending_operator_provisioning
 maintainer: pending_assignment
 evidence_feed: docs/research/wikipedia-compression/evidence/
 evidence_schema: compression-evidence/v1
@@ -11,11 +10,25 @@ synchronization_policy:
   - keep enwik8/enwik9 datasets and large binary artifacts in external artifact storage
   - preserve upstream licenses and source notices for each pinned compressor
   - keep BYTE, STRUCTURE, LANGUAGE, and NOTATION measurements separate
-integration_status: hub_registered_org_repository_pending
 observed_at: 2026-11-29
-org_scope_observation:
   observed_at: 2026-11-29
   visible_org_memberships: 0
   repository_search_results: 0
   state: pending_org_access
-next_action: operator_connects_Research-Astute_org_scope_or_grants_repository_access
+organization_repository: Research-Astute/molecular-biology-research
+organization_repository_visibility: private
+provisioning_request_file: ops/requests/research-astute-private-repo.yaml
+provisioning_request_id: research-astute-molecular-biology-private-2026-11-28
+provisioning_request_revision: 4
+private_repo_allocation: one_private_repository_per_organization
+integration_status: provisioning_trigger_pending
+org_scope_observation:
+  observed_at: 2026-11-29
+  known_public_admin_repository: Research-Astute/manus-ui-research-hub
+  known_public_admin_permission: true
+  target_repository_lookup: 404
+  connector_org_membership_listing: empty
+  repository_listing: empty
+  state: target_repository_pending_creation
+provisioner_workflow: .github/workflows/research-astute-private-repo-provisioner.yml
+next_action: merge_request_revision_4_then_observe_provisioner_workflow

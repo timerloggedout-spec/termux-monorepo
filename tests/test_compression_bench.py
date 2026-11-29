@@ -79,6 +79,10 @@ class BenchmarkRunTests(unittest.TestCase):
             self.assertTrue(receipt_path.is_file())
             self.assertTrue((run_dir / "compress.stdout.log").is_file())
             self.assertIn("peak_child_rss_bytes", receipt["resource_observation"])
+            self.assertGreater(receipt["resource_observation"]["final_workdir_bytes"], 0)
+            schema_path = ROOT / "docs" / "research" / "wikipedia-compression" / "COMPRESSION-EVIDENCE.schema.json"
+            schema = json.loads(schema_path.read_text())
+            self.assertEqual(set(receipt), set(schema["required"]))
 
     def test_external_decoder_and_hutter_size_accounting(self):
         with tempfile.TemporaryDirectory() as temp:

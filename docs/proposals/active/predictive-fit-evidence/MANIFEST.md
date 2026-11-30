@@ -38,7 +38,7 @@ Operator directive received 2026-11-30: "Do it All". Scope covers the design, im
 - Keep `docs/ops/corpus/EXPERIMENT.schema.json` unchanged; link PFE evidence by stable ID.
 - Keep `3l0.moneyball.v1` and `moneyball-plane/v2` unchanged in the first release.
 - Keep MoneyBall and 3L0 separate functional planes and records.
-- Treat predictive fit as a measured model attribute, not a randomized treatment or correctness proxy.
+- Record predictive fit as a measured model attribute; assign randomized treatments to model, prompt, and manager factors, and verify correctness independently.
 - Keep the first consumer projection read-only; preserve existing weights and routing behavior.
 - Preserve corpus/tokenizer/protocol comparability, uncertainty, nulls, and unavailable/censored states.
 - Keep raw prompts, completions, corpus text, token strings, tool payloads, credentials, and private traces outside telemetry.

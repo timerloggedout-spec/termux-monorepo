@@ -76,8 +76,10 @@ def _validate_answers(answers: dict, questions: dict) -> dict:
     for name, question in questions.items():
         answer = answers[name]
         kind = question["type"]
-        if not isinstance(answer, dict) or answer.get("type") != kind:
-            raise ValueError(f"Gemini decision answer {name!r} has the wrong type")
+        expected_fields = {"type", kind}
+        if (not isinstance(answer, dict) or set(answer) != expected_fields
+                or answer.get("type") != kind):
+            raise ValueError(f"Gemini decision answer {name!r} has an invalid shape")
         if kind in ("score", "noul"):
             value = answer.get(kind)
             if isinstance(value, bool) or not isinstance(value, (int, float)):

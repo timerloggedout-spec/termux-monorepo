@@ -17,7 +17,7 @@ The tournament records these layers separately. Every candidate receives a stabl
 
 - Machine-readable catalog: `config/system_one_catalog.json`, schema `system-one-catalog/1`.
 - Census source: `docs/proposals/active/system-one-classifier-census/`.
-- The catalog currently reports 88 entries across four inventory layers: 61 model families, 16 adapters, 7 runtimes, and 4 directories. These entries span distinct model, adapter, runtime and directory layers.
+- The catalog currently reports 89 entries across four inventory layers: 61 model families, 17 adapters, 7 runtimes, and 4 directories. These entries span distinct model, adapter, runtime and directory layers.
 - Fleet states: `referenced` → `catalogued` → `trial_candidate` → `evaluated`. Each transition requires its own evidence.
 
 ## Name-collision register
@@ -30,6 +30,10 @@ The tournament records these layers separately. Every candidate receives a stabl
 | Laya | `laya.synthesize`: weighted rank of aligned artifact/Jev/Kev evidence | S1-03 Laya (ConvAI Innovations) | The local merger is a weighted reducer. External Laya is an encoder decision family. |
 
 **Important correction to the integration story:** `llm/adapters/systemone.py` implements typed `decide(state, questions)`. Its `ask(prompt)` method deliberately raises `NotImplementedError`. Therefore System One-compatible servers can enter the dedicated decision/evaluation lane through `observatory/decide.py`; generic text generation requires a dedicated adapter; Mev producer and Jev chat-judge roles require explicit capability and matched-trial evidence. The current `decide_check` path is a post-trial check of a text (or a decide-only check), not yet a candidate-ID-aligned per-artifact Kev replacement or an interchangeable Laya merger.
+
+### Steward-added adapter — S4-17
+
+**Gemini structured-output decision adapter** is registered as an adapter, not as a trained System One model. It maps caller-defined Choice / Score / Noul questions to Gemini `generateContent` JSON constrained by `responseJsonSchema`. Its scores are model estimates, not native System One probabilities. The adapter is mock-tested and dispatchable; live Gemini entitlement and decision execution remain unverified. See [the 2026-11-30 adapter delta](../proposals/active/system-one-classifier-census/ADAPTER-DELTA-2026-11-30.md) and [Google's structured-output contract](https://ai.google.dev/gemini-api/docs/structured-output).
 
 ## Evaluation lanes
 

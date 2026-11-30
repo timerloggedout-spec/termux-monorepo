@@ -1,6 +1,6 @@
 ---
 id: agent-lifecycle-control-plane
-title: "Agent Lifecycle Control Plane — normalized hooks, deterministic policy, and typed tool recovery"
+title: "Agent Lifecycle Control Plane — normalized hooks, deterministic policy, HOTL-first escalation, and typed tool recovery"
 author: ChatGPT
 posted_at: 2026-11-30
 source: "Operator request; Kiro Hooks, MCP tool error handling, Coding Agent Guide lifecycle policy"
@@ -26,8 +26,9 @@ Adapt three external patterns into the existing Agent Evidence Substrate:
 1. Event-driven lifecycle hooks across IDE, CLI, local, and cloud agent surfaces.
 2. Deterministic policy decisions before consequential tool actions, with bounded post-action verification.
 3. MCP-compatible typed tool failures that give agents explicit recovery guidance.
+4. HOTL-first oversight with a graduated escalation ladder; invoke HITL only for reserved authority, elevated risk, or unresolved uncertainty.
 
-The local architecture uses one normalized lifecycle contract and runtime-specific adapters. Existing repository JSONL/receipts, MCP admission evidence, Action→Effect records, ATES, provenance, and repository gates remain the owners of evidence, authorization, outcomes, and promotion.
+The local architecture uses one normalized lifecycle contract and runtime-specific adapters. Existing repository JSONL/receipts, MCP admission evidence, Action→Effect records, ATES, provenance, and repository gates remain the owners of evidence, authorization, outcomes, and promotion. Escalation is a projection over canonical receipts, not a parallel event store.
 
 ## Source record
 
@@ -48,6 +49,7 @@ Observed source dates: Kiro docs crawled 2026-11-30; CertSafari lesson published
 - `docs/ops/AGENT-TEAM-ORCHESTRATION.md`
 - `docs/ops/CONTINUOUS-IMPROVEMENT-POLICY.md`
 - `docs/proposals/PROCESS.md` and `docs/proposals/AGENTIC-PERMISSIONS.md`
+- Existing OPS-EVENT HITL control plane proposal: `docs/proposals/active/ops-hitl-control-plane/MANIFEST.md`
 
 ## Adoption boundary
 
@@ -55,6 +57,10 @@ This PR is proposal and contract design only. It registers the architecture and 
 
 ## Non-negotiable invariants
 
+- HOTL is the default oversight posture for routine pre-authorized work; HITL is a deliberate escalation/authorization gate.
+- E0 agent recovery, E1 specialist review, and E2 supervisor/queue escalation precede E3 HITL except where policy reserves the decision to a named human authority.
+- Human decisions are evaluated by authenticated role, scope, evidence, and decision rights; technical claims remain subject to reproducible validation.
+- Human preference and risk acceptance remain distinct from technical correctness and authorization.
 - Deterministic command hooks enforce hard policy; prompt hooks provide context and judgment.
 - Runtime adapters translate native event names and payloads into one versioned repository event contract.
 - Destructive and credential-bearing operations fail closed at the strongest available runtime/permission boundary.

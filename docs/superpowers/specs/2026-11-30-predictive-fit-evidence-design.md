@@ -8,7 +8,7 @@
 
 Add a model-level predictive-fit evidence lane to the existing DoE / MVT / ATES / 3L0 / MoneyBall ecosystem. The lane measures how well a configured model predicts a frozen held-out corpus, keeps predictive fit distinct from elicited agent capability and verified task outcomes, and tests whether the signal improves model/manager selection.
 
-The target is a better evidence-backed decision, not a new universal intelligence score. Existing experiment identity, configured-instance provenance, execution evidence, and promotion gates remain authoritative.
+The target is a better evidence-backed decision. Predictive-fit measurements augment the existing capability and outcome model; experiment identity, configured-instance provenance, execution evidence, and promotion gates remain authoritative.
 
 ## Naming and contract
 
@@ -36,7 +36,7 @@ The technical term *perplexity* remains part of the scientific literature and ma
 
 ## Existing architecture and touch points
 
-Repository reconnaissance confirms these are existing contracts, not proposed greenfield components:
+Repository reconnaissance confirms these existing contracts; this design extends their current boundaries:
 
 - `deepcli/deepcli/observatory/doe.py`: `full_factorial`, `taguchi_l9`, and `mvt_shuffle`.
 - `.agents/skills/multivariate-doe/SKILL.md`: factor provenance, randomized/rotated order, stable cohorts, repetition, negative/skipped/censored evidence, and sequential design.
@@ -46,10 +46,10 @@ Repository reconnaissance confirms these are existing contracts, not proposed gr
 - `docs/ops/MVT-DOE-ATES-SEPARATION.md`: MVT nested under DoE; ATES is the execution harness; each record has one primary home.
 - `docs/ops/HEX-MONEYBALL-INTEGRATION.md`: `3l0.moneyball.v1`, privacy-preserving evidence, five canonical dataset grains, and validation.
 - `docs/ops/MONEYBALL-PLANE.md`: MoneyBall and 3L0 remain separate functional planes and records.
-- `docs/ops/EVOLUTIONARY-REPLAY.md`: replay scores are experiment features, never intelligence claims; online outcomes remain authoritative.
+- `docs/ops/EVOLUTIONARY-REPLAY.md`: replay scores are experiment features and remain separate from intelligence claims; online outcomes remain authoritative.
 - `docs/ops/AGENT-OBSERVABILITY-RESEARCH-MATRIX.md`: JSONL/OTel evidence, ATES, complexity and external evaluators are separate measurement providers.
 
-PFE adds one evidence family and campaign. It does not create another experiment engine, telemetry authority, manager, or score ledger.
+PFE adds one evidence family and campaign while reusing the current experiment engine, telemetry authority, manager, and score ledger.
 
 ## Goals
 
@@ -99,9 +99,9 @@ qquad
 operatorname{bits_per_utf8_byte}=rac{H_{byte}}{ln 2}
 ]
 
-Byte-normalized loss supports more careful analysis across tokenizers, while preserving tokenizer, model, corpus, context-window, boundary, and scoring metadata. It does not erase differences in tokenization or likelihood protocols. Cross-model claims require identical corpus bytes and a compatible, documented scoring method.
+Byte-normalized loss supports more careful analysis across tokenizers while preserving tokenizer, model, corpus, context-window, boundary, and scoring metadata. Tokenization and likelihood protocols retain distinct effects. Cross-model claims require identical corpus bytes and a compatible, documented scoring method.
 
-Use natural logarithms and record `log_base = e`. Missing log probabilities, truncated samples, unsupported endpoints, and non-comparable scoring methods remain unavailable or censored; they are never imputed as zero.
+Use natural logarithms and record `log_base = e`. Preserve missing log probabilities, truncated samples, unsupported endpoints, and non-comparable scoring methods as unavailable or censored observations with explicit coverage.
 
 ### Generation-level likelihood
 
@@ -130,7 +130,7 @@ operatorname{ECE}=sum_{k=1}^{K}rac{|B_k|}{n}
 left|operatorname{accuracy}(B_k)-operatorname{confidence}(B_k)ight|
 ]
 
-Brier and ECE measure calibration against verified outcomes, not next-token fit. ECE depends on binning; report bin count and binning method, and pair it with Brier and reliability data. Confidence is evidence, not correctness.
+Brier and ECE measure calibration against verified outcomes and remain distinct from next-token fit. ECE depends on binning; report bin count and binning method, and pair it with Brier and reliability data. Treat confidence as evidence and verify correctness independently.
 
 ### Task outcomes and treatment effects
 
@@ -149,9 +149,9 @@ widehat{Delta}=rac{1}{T}sum_{t=1}^{T}
 left(Y_{t, treatment}-Y_{t, control}ight)
 ]
 
-Estimate uncertainty at the task/block level, not by treating tokens or repeated runs of one task as independent samples. Use paired/block bootstrap or an appropriate mixed-effects model. For binary correctness, a pre-registered logistic mixed-effects model may include model, prompt, manager, their interactions, and task-family/task random effects.
+Estimate uncertainty at the task/block level; treat tokens and repeated runs within one task as nested observations rather than independent samples. Use paired/block bootstrap or an appropriate mixed-effects model. For binary correctness, a pre-registered logistic mixed-effects model may include model, prompt, manager, their interactions, and task-family/task random effects.
 
-Predictive fit is a measured model attribute, not a randomized treatment. Its association with task success is observational unless the design separately identifies a causal intervention. With a small number of models, model identity and model-level fit are strongly confounded; report the association as exploratory and validate on held-out models before using it predictively.
+Predictive fit is a measured model attribute. Its association with task success remains observational unless the design separately identifies a causal intervention. With a small number of models, model identity and model-level fit are strongly confounded; report the association as exploratory and validate on held-out models before using it predictively.
 
 ## Compared DoE / MVT minimum viable experiment
 
@@ -184,13 +184,13 @@ This yields eight cells. Keep tool policy, task contract, benchmark version, env
 
 Block by task family and task instance. Randomize treatment order within each block where execution state permits. Use isolated worktrees or resettable snapshots for mutating tasks. Record one EXPERIMENT observation per cohort × task × arm × repetition using the existing schema and identity rules.
 
-Use `full_factorial` for the eight-cell design. Use `taguchi_l9` only for a later screening design whose interaction assumptions are explicit. `mvt_shuffle` supplies randomized assignment; it is not a design class.
+Use `full_factorial` for the eight-cell design. Use `taguchi_l9` only for a later screening design whose interaction assumptions are explicit. `mvt_shuffle` supplies randomized assignment as a mechanism, separate from design-class taxonomy.
 
 ### MVT invariants and outcomes
 
 Retain the existing ATES MVT hard-invariant cohort. Primary response: deterministic task correctness / acceptance under the frozen evaluator. Secondary responses: integration and regression, response completeness, boundary leakage, retries, conflicts, useful work, human intervention, time-to-integrated-result, token/resource cost, quota state, and attribution confidence.
 
-Keep execution status, task outcome, correctness, integration, regression, and resource cost separate. A skipped route is an admission observation, not a model failure. HTTP success is not task success.
+Keep execution status, task outcome, correctness, integration, regression, and resource cost separate. A skipped route is an admission observation; model performance begins with an executed treatment. HTTP success and task success remain separate outcomes.
 
 ### Sample size and decision rule
 
@@ -200,9 +200,9 @@ Use confidence intervals and Holm correction for the declared family of confirma
 
 ## MoneyBall / 3L0 integration
 
-PFE is a **measurement/evidence provider**, not a new authority plane.
+PFE is a **measurement/evidence provider** within the existing authority planes.
 
-Phase 1: emit append-only `model_fit` evidence and link it from existing EXPERIMENT records. Do not modify `3l0.moneyball.v1`, `moneyball-plane/v2`, 3L0 Elo/role scoring, or MoneyBall weights.
+Phase 1: emit append-only `model_fit` evidence and link it from existing EXPERIMENT records. Preserve `3l0.moneyball.v1`, `moneyball-plane/v2`, 3L0 Elo/role scoring, and MoneyBall weights.
 
 Phase 2: add a read-only adapter that exposes PFE as a candidate explanatory feature beside verified task outcomes, calibration, cost, and attribution confidence. Preserve raw values, provider/version, corpus/tokenizer identity, comparability group, calculation version, uncertainty, and evidence references.
 
@@ -279,7 +279,7 @@ Existing DoE / MVT ──► ATES execution ──► EXPERIMENT records
 - Metric tests cover hand-computed NLL, geometric mean, byte normalization, zero/one probability boundaries, missing logprobs, and tokenizer comparability.
 - Calibration tests cover Brier, ECE binning, empty bins, and missing labels.
 - DoE tests verify factor hashing, deterministic arm enumeration, randomized assignment reproducibility, block identity, and preservation of skipped/censored rows.
-- Reducer tests verify that PFE does not overwrite ATES/WTCV/TCV or MoneyBall/3L0 values.
+- Reducer tests verify that PFE preserves ATES/WTCV/TCV and MoneyBall/3L0 values.
 - Independent fixtures validate every derived formula; Wolfram symbolic checks confirmed the exponential/geometric-mean identity, derivative identities, and algebraic equivalence of the Wilson interval center expression.
 - Same-SHA repo-gate, Siglary validator, Termux smoke, and independent review remain required for promotion.
 

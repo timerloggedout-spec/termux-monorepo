@@ -3,7 +3,7 @@
 **Recorded:** 2026-11-30  
 **Proposal:** `system-one-classifier-census`  
 **Item:** SC-007 / S4-17  
-**Layer:** adapter (not model)
+**Layer:** adapter (separate from model families)
 
 ## Classification
 
@@ -28,7 +28,7 @@ https://ai.google.dev/gemini-api/docs/structured-output
 - **Offline contract:** covered by mocked tests; remote CI remains the execution authority.
 - **Provider credential:** previously provisioned name `GEMINI_API_KEY`; credential value remains in secret storage.
 - **Live entitlement:** **UNVERIFIED / BLOCKED**. The prior provider probe returned HTTP 404 for the observed Gemini 2.5 Flash and 2.0 Flash routes.
-- **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they are not native System One probabilities.
+- **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they remain separate from native System One probability outputs.
 - **Production authority:** none. The workflow is manual and the decision stage is an optional observation, not a merge gate.
 
 ## Admission path

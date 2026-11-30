@@ -203,6 +203,7 @@ def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
     assert len(records) == 3
     assert summary["matched_pairs"] == [shared["pair_id"]]
     assert summary["winner"] is None
+    assert summary["sample_ratio_mismatch"]["verdict"] == "PASS"
 
 
 def test_records_reject_worker_outside_scout_roster(fixture_repo):
@@ -320,3 +321,22 @@ def test_plan_rejects_pair_count_below_registered_minimum(fixture_repo):
     write_json(fixture_repo["design"], design)
     with pytest.raises(ValueError, match="planned_pairs_below_minimum"):
         build(fixture_repo)
+
+
+def test_records_report_sample_ratio_mismatch_for_incomplete_pair(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "manager_version": "incumbent-native", "invocation_id": "manager-1",
+        "invocation_role": "manager", "observed_order_index": 0,
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    _, summary = records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
+    assert summary["sample_ratio_mismatch"]["verdict"] == "FAIL"
+    assert summary["matched_pair_count"] == 0
+    assert summary["minimum_met"] is False

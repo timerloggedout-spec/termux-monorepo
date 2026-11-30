@@ -29,7 +29,7 @@ https://ai.google.dev/gemini-api/docs/structured-output
 - **Provider credential:** previously provisioned name `GEMINI_API_KEY`; credential value remains in secret storage.
 - **Live entitlement:** **UNVERIFIED / BLOCKED**. The prior provider probe returned HTTP 404 for the observed Gemini 2.5 Flash and 2.0 Flash routes.
 - **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they remain separate from native System One probability outputs.
-- **Production authority:** none. The workflow is manual and the decision stage is an optional observation, not a merge gate.
+- **Production authority:** zero. The workflow is manual; the decision stage contributes optional observation evidence and carries zero merge authority.
 
 ## Admission path
 

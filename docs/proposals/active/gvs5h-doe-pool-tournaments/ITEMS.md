@@ -1,0 +1,15 @@
+# ITEMS — gvs5h-doe-pool-tournaments
+
+| ID | Priority | Status | Scope | Acceptance criteria |
+|---|---:|---|---|---|
+| G5DPT-001 | P1 | done | Register the immutable GVS5H source under `refTemplates/smods/` as a metadata-only inspiration reference. | Exact commit, README, method source, NOTICE, and split license boundary recorded; source-specific results excluded from local standings. |
+| G5DPT-002 | P1 | done | Map GVS5H manager/worker/ledger mechanics onto the existing DoE pool, Scout, manager tournament, Mesh, and evidence contracts. | Managers request capability/task; Scout selects from live feed; worker calls use fresh contexts and one assigned task; team and member strata remain separate. |
+| G5DPT-003 | P1 | done | Create the candidate campaign design and pre-register factors, control, blocks, outcomes, identity, and admission prerequisites. | `DESIGN.json` captures the 2×2 policy/composition design, matched single-call control, source pin, evidence contracts, and held dispatch state. |
+| G5DPT-004 | P1 | queued | Implement a deterministic offline plan/record adapter over the existing pool feed and campaign design. | Plan generation validates feed freshness, eligible arms, specialty evidence, pool snapshot digest, manager/worker instance stamps, and emits selection requests without invoking providers; record mode emits schema-valid EXPERIMENT rows. |
+| G5DPT-005 | P1 | blocked | Run the first live tournament cohort through existing Scout → Mesh → dispatch machinery. | Fresh arm census, pool-cadence feed, published ledger snapshot, eligible pool, frozen task cohort/rubric/environment/budget, and per-stratum n/significance rules are evidenced before dispatch. |
+
+## Validation
+
+- JSON parse: `experiments/doe/gvs5h-ledger-pool-tournament/DESIGN.json`
+- Link/source check: campaign README ↔ integration contract ↔ inspiration register
+- Repository gates: `scripts/ci/repo_gate.py`, `scripts/ci/termux_smoke.py`, and `scripts/ci/validate_siglary_mandate.py`

@@ -312,7 +312,8 @@ def check_feeds(root):
             # Feed descriptions may combine paths or document glob patterns.
             # Only a single literal repository-relative file path is a pointer.
             if (cand.startswith(FEED_PREFIXES) and "/" in cand
-                    and re.fullmatch(r"[A-Za-z0-9._/-]+\.[A-Za-z0-9]{1,8}", cand)
+                    and " + " not in cand and "*" not in cand
+                    and re.search(r"\.[\w]{1,8}$", cand)
                     and not (root / cand).exists()):
                 findings.append(finding("dangling-feed-ref", rp, 0, cand,
                                         "feed"))

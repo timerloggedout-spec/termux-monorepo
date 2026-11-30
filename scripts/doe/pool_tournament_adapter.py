@@ -512,8 +512,24 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
                  ("task_family", "task_family"), ("difficulty_stratum", "difficulty_stratum"),
                  ("required_specialties", "required_specialties"))):
             raise ValueError(f"plan_task_identity_mismatch:{request.get('task_id')}")
+        expected_request_fields = {
+            "rubric_ref": cohort["rubric"]["ref"],
+            "rubric_sha256": cohort["rubric"]["sha256"],
+            "manager_inference_settings": cohort["manager_inference_settings"],
+            "manager_policy_artifacts": cohort["manager_policy_artifacts"],
+            "environment_fingerprint": cohort["environment_fingerprint"],
+            "tool_inventory_sha256": cohort["tool_inventory_sha256"],
+            "resource_ceiling": cohort["resource_ceiling"],
+        }
+        if any(request.get(key) != value for key, value in expected_request_fields.items()):
+            raise ValueError(f"plan_cohort_fields_mismatch:{request.get('pair_id')}")
         if request.get("manager_versions_order") not in [list(MANAGER_VERSIONS), list(reversed(MANAGER_VERSIONS))]:
             raise ValueError(f"plan_version_order_invalid:{request.get('pair_id')}")
+        expected_arms = {specialty: sorted(arm_id for arm_id in plan.get("worker_instance_keys", {})
+                          if plan.get("specialty_evidence", {}).get("assignments", {}).get(arm_id) == specialty)
+                         for specialty in request.get("required_specialties", [])}
+        if request.get("eligible_arms_by_specialty") != expected_arms:
+            raise ValueError(f"plan_specialty_candidates_mismatch:{request.get('pair_id')}")
     pair_rosters: dict[str, tuple[str, str]] = {}
     seen_ids = set()
     records = []

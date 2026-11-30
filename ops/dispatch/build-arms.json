@@ -12,12 +12,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 402,
      "verdict": "INVOKE FAILED",
      "error_class": "invoke_failed:HTTP 402 from mistral"
     },
-    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_run_invoke_failed"
+    }
    },
    "endpoint": {
     "protocol": "openai",
@@ -52,12 +58,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 403,
      "verdict": "INVOKE FAILED",
      "error_class": "invoke_failed:HTTP 403 from sealion"
     },
-    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_run_invoke_failed"
+    }
    },
    "endpoint": {
     "protocol": "openai",
@@ -92,12 +104,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 200,
      "verdict": "INVOKE OK",
-     "latency_ms": 280
+     "latency_ms": 318
     },
-    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": true,
+     "roundtrip_ok": true,
+     "error_class": null
+    }
    },
    "endpoint": {
     "protocol": "cohere-v2",
@@ -127,10 +145,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 200,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 216
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "agent_loop_failed:HTTP 400 from cohere"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934"
    },
    "endpoint": {
     "protocol": "cohere-v2",
@@ -160,10 +186,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 200,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 245
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "agent_loop_failed:HTTP 400 from cohere"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934"
    },
    "endpoint": {
     "protocol": "cohere-v2",
@@ -193,10 +227,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 200,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 501
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "no_tool_call_returned"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934"
    },
    "endpoint": {
     "protocol": "openai",
@@ -230,9 +272,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 Actions provider-invoke shards (2026-11-17): SambaNova free-tier capacity responses; fresh census required",
-     "verdict": "PRIOR CAPACITY-THROTTLED; fresh tool-roundtrip census pending"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "http": 410,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 410 from sambanova"
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_run_invoke_failed"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934"
    },
    "endpoint": {
     "protocol": "openai",
@@ -262,9 +313,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 Actions provider-invoke shards (2026-11-17): SambaNova free-tier capacity responses; fresh census required",
-     "verdict": "PRIOR CAPACITY-THROTTLED; fresh tool-roundtrip census pending"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "http": 410,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 410 from sambanova"
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_run_invoke_failed"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934"
    },
    "endpoint": {
     "protocol": "openai",
@@ -296,12 +356,18 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
      "http": 200,
      "verdict": "INVOKE OK",
-     "latency_ms": 256
+     "latency_ms": 280
     },
-    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": true,
+     "roundtrip_ok": true,
+     "error_class": null
+    }
    },
    "endpoint": {
     "protocol": "openai",
@@ -317,7 +383,7 @@
    "model_version": "openai/gpt-oss-120b",
    "notes": "Credit-funded, NOT free (census correction c.6786217937): a budget decision, not a free-tier rotation peer — selection orders it after every eligible free-tier arm and its build turns are capped.",
    "selectable": true,
-   "status": "candidate"
+   "status": "eligible"
   },
   {
    "arm_id": "gemini-cli",
@@ -366,8 +432,19 @@
     "unit": "sessions (provider-side quota not exposed)"
    },
    "census": {
-    "evidence_ref": "DoE escalation ruling 2026-11-11 (#5151 c.6799106430 term 2): Jules NOT ADMITTED — no dispatch until a probe session completes; escalation-level loop only, never a primary build arm.",
-    "method": "none"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "verdict": "INVOKE FAILED",
+     "error_class": "not_censusable"
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_censusable"
+    }
    },
    "endpoint": {
     "protocol": "jules-api",
@@ -395,8 +472,19 @@
     "unit": null
    },
    "census": {
-    "evidence_ref": "Registered by SHAPE only (#5151): census/eval only until a participant-identity session exists (Identity Plane); never an owner session. This build does NOT build a webWrapper arm.",
-    "method": "none"
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "verdict": "INVOKE FAILED",
+     "error_class": "not_censusable"
+    },
+    "agent_loop": {
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_censusable"
+    }
    },
    "class_shapes": [
     {
@@ -436,7 +524,9 @@
   "issue #5152 (Cadence AUTO QUOTA LEDGER — per-arm budgets are READ from the ledger design of record, never implemented here)",
   "GitHub Actions run 46435068705 arm-census artifact (2026-11-30T14:08:25Z)",
   "issue #3141 model-specific invoke receipts for Cohere Aya and SEA-LION Gemma; fresh tool-roundtrip proof pending",
-  "ops/quota/registry.json sambanova.free_tier; issue #3141 Actions capacity receipts; bounded model-specific tool census pending"
+  "ops/quota/registry.json sambanova.free_tier; issue #3141 Actions capacity receipts; bounded model-specific tool census pending",
+  "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46440122934",
+  "Fresh Actions census run 46440122934; exact tool round-trip admission evidence"
  ],
  "spec": "issue #5151 (QDesk ruling 2026-11-10 19:19 PT; amendments c.6786037199, c.6786076278; census corrections c.6786217937)"
 }

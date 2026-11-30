@@ -2,8 +2,8 @@
 
 The chat surface implements ask(prompt). The decision surface implements
 schema-constrained JSON decisions over caller-defined Choice / Score / Noul
-questions. It is a training-free provider adapter, not a native System One
-model; its numeric outputs remain uncalibrated until independently evaluated.
+questions. It is a training-free provider adapter over Gemini generative models;
+numeric outputs remain uncalibrated until independently evaluated.
 """
 from __future__ import annotations
 

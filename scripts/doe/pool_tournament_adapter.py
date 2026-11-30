@@ -176,3 +176,155 @@ def _validate_instance(stamp: dict, label: str) -> None:
         moniker=stamp["moniker"], context=stamp["context"])
     if stamp.get("instance_key") != expected:
         raise ValueError(f"instance_key_mismatch:{label}")
+
+
+def _specialties(repo_root: Path) -> tuple[dict[str, str], str]:
+    path = _repo_file(repo_root, SPECIALTY_LEDGER.as_posix(), "specialty_ledger")
+    content = path.read_text(encoding="utf-8")
+    assignments: dict[str, str] = {}
+    for line in content.splitlines():
+        if "| Build-arm set {" not in line or f"**{SPECIALTY_LABEL}**" not in line:
+            continue
+        match = re.search(r"Build-arm set \{([^}]+)\}", line)
+        if not match:
+            continue
+        for arm_id in match.group(1).split("·"):
+            normalized = arm_id.strip()
+            if normalized:
+                assignments[normalized] = SPECIALTY_LABEL
+    if not assignments:
+        raise ValueError("specialty_evidence_missing")
+    return assignments, _sha256(path)
+
+
+def _validate_pool(repo_root: Path, feed_path: Path, snapshot_path: Path,
+                   now: datetime) -> tuple[dict, dict, dict, dict, dict]:
+    feed = _read_json(feed_path)
+    if feed.get("schema") != POOL_SCHEMA:
+        raise ValueError("pool_schema_invalid")
+    _check_fresh(feed.get("generated_at"), now, FEED_MAX_AGE, "feed")
+    census = feed.get("census") or {}
+    if census.get("fresh") is not True:
+        raise ValueError("census_not_fresh")
+    _check_fresh(census.get("generated_at"), now, CENSUS_MAX_AGE, "census")
+    if census.get("availability_env") != "actions":
+        raise ValueError("census_environment_unproven")
+    if (feed.get("ledger_read") or {}).get("status") != "available":
+        raise ValueError("ledger_snapshot_unavailable")
+    sources = feed.get("sources") or {}
+    arms_path, arms_digest = _verify_source(repo_root, sources, "arms", "arms_sha256")
+    census_path, census_digest = _verify_source(repo_root, sources, "census", "census_sha256")
+    _registry_path, registry_digest = _verify_source(repo_root, sources, "registry", "registry_sha256")
+    snapshot_rel = sources.get("snapshot")
+    if not snapshot_rel:
+        raise ValueError("snapshot_source_missing")
+    expected_snapshot = _repo_file(repo_root, snapshot_rel, "snapshot")
+    supplied_snapshot = snapshot_path.resolve()
+    if expected_snapshot != supplied_snapshot:
+        raise ValueError("snapshot_path_mismatch")
+    if _sha256(expected_snapshot) != sources.get("snapshot_sha256"):
+        raise ValueError("snapshot_digest_mismatch")
+    snapshot = _read_json(expected_snapshot)
+    if snapshot.get("schema") != SNAPSHOT_SCHEMA:
+        raise ValueError("snapshot_schema_invalid")
+    _check_fresh(snapshot.get("generated_at"), now, SNAPSHOT_MAX_AGE, "snapshot")
+    coverage = snapshot.get("coverage") or {}
+    if coverage.get("complete") is not True:
+        raise ValueError("snapshot_coverage_incomplete")
+    _check_fresh(coverage.get("stamped_at"), now, SNAPSHOT_MAX_AGE, "snapshot_coverage")
+    if _parse_ts(coverage["stamped_at"], "snapshot_coverage") > _parse_ts(snapshot["generated_at"], "snapshot_generated_at"):
+        raise ValueError("snapshot_coverage_after_publication")
+
+    pool = feed.get("pool") or {}
+    eligible = pool.get("eligible")
+    if not isinstance(eligible, list) or any(not isinstance(item, str) or not item for item in eligible):
+        raise ValueError("pool_eligible_invalid")
+    if len(set(eligible)) != len(eligible):
+        raise ValueError("pool_eligible_invalid")
+    if pool.get("eligible_count") != len(eligible):
+        raise ValueError("pool_count_mismatch")
+    if not eligible:
+        raise ValueError("pool_empty")
+
+    feed_arm_rows = feed.get("arms", [])
+    if not isinstance(feed_arm_rows, list):
+        raise ValueError("feed_arms_invalid")
+    feed_ids = [row.get("arm_id") for row in feed_arm_rows if isinstance(row, dict)]
+    if len(feed_ids) != len(feed_arm_rows) or len(set(feed_ids)) != len(feed_ids):
+        raise ValueError("feed_arm_rows_duplicate_or_invalid")
+    feed_rows = {row["arm_id"]: row for row in feed_arm_rows}
+    arms_doc = _read_json(arms_path)
+    build_arm_rows = arms_doc.get("arms", [])
+    if arms_doc.get("schema") != "build-arms/v1" or not isinstance(build_arm_rows, list):
+        raise ValueError("build_arms_source_invalid")
+    build_ids = [row.get("arm_id") for row in build_arm_rows if isinstance(row, dict)]
+    if len(build_ids) != len(build_arm_rows) or len(set(build_ids)) != len(build_ids):
+        raise ValueError("build_arm_rows_duplicate_or_invalid")
+    arm_rows = {row["arm_id"]: row for row in build_arm_rows}
+    census_doc = _read_json(census_path)
+    if census_doc.get("schema") != "arm-census/v1":
+        raise ValueError("census_source_schema_invalid")
+    if not census_doc.get("run_id"):
+        raise ValueError("census_source_run_id_missing")
+    _check_fresh(census_doc.get("generated_at"), now, CENSUS_MAX_AGE, "census_source")
+    if census_doc.get("generated_at") != census.get("generated_at"):
+        raise ValueError("census_timestamp_mismatch")
+    census_arm_rows = census_doc.get("arms", [])
+    if not isinstance(census_arm_rows, list):
+        raise ValueError("census_arm_rows_invalid")
+    census_ids = [row.get("arm_id") for row in census_arm_rows if isinstance(row, dict)]
+    if len(census_ids) != len(census_arm_rows) or len(set(census_ids)) != len(census_ids):
+        raise ValueError("census_arm_rows_duplicate_or_invalid")
+    census_rows = {row["arm_id"]: row for row in census_arm_rows}
+    today = now.astimezone(timezone.utc).date().isoformat()
+    for arm_id in eligible:
+        feed_row = feed_rows.get(arm_id)
+        arm = arm_rows.get(arm_id)
+        census_row = census_rows.get(arm_id)
+        if not feed_row or feed_row.get("status") != "eligible":
+            raise ValueError(f"feed_arm_not_eligible:{arm_id}")
+        if not arm or arm.get("selectable") is not True:
+            raise ValueError(f"arm_not_selectable:{arm_id}")
+        if (arm.get("live_state") or {}).get("routing") == "deselected":
+            raise ValueError(f"arm_deselected:{arm_id}")
+        endpoint = arm.get("endpoint") or {}
+        if not endpoint.get("route_id") or not (endpoint.get("url") or
+                (arm.get("harness") and arm.get("harness_ref"))):
+            raise ValueError(f"arm_route_unproven:{arm_id}")
+        if not census_row or census_row.get("verdict") not in {"passed", "eligible"}:
+            raise ValueError(f"arm_census_unproven:{arm_id}")
+        day = ((snapshot.get("arms") or {}).get(arm_id) or {}).get(today)
+        budget = (snapshot.get("budgets") or {}).get(arm_id) or {}
+        if not isinstance(day, dict) or not isinstance(day.get("draws"), (int, float)):
+            raise ValueError(f"arm_quota_draws_unproven:{arm_id}")
+        if not budget.get("reset_window") or not budget.get("reset_tz"):
+            raise ValueError(f"arm_quota_reset_unproven:{arm_id}")
+
+    source_digests = {"arms": arms_digest, "census": census_digest,
+                      "registry": registry_digest, "snapshot": sources["snapshot_sha256"]}
+    return feed, snapshot, arms_doc, census_doc, source_digests
+
+
+def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
+               snapshot_path: Path, cohort_path: Path, now: datetime) -> dict:
+    repo_root = Path(repo_root).resolve()
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now_timezone_missing")
+    design = _read_json(Path(design_path))
+    campaign_id = design.get("campaign_id")
+    if campaign_id != "gvs5h-manager-version-arena":
+        raise ValueError("campaign_id_invalid")
+    levels = ((design.get("design") or {}).get("factor") or {}).get("levels")
+    if tuple(levels or ()) != MANAGER_VERSIONS:
+        raise ValueError("manager_versions_mismatch")
+    cohort = _load_cohort(repo_root, Path(cohort_path))
+    for version in MANAGER_VERSIONS:
+        _validate_instance(cohort["manager_instances"].get(version), f"manager:{version}")
+    feed, snapshot, arms_doc, census_doc, source_digests = _validate_pool(
+        repo_root, Path(feed_path), Path(snapshot_path), now)
+    specialty_by_arm, specialty_sha = _specialties(repo_root)
+    arm_rows = {row["arm_id"]: row for row in arms_doc["arms"]}
+    eligible = feed["pool"]["eligible"]
+    candidate_arms = [arm_id for arm_id in eligible if arm_id in specialty_by_arm]
+    excluded_arms = [{"arm_id": arm_id, "reason": "specialty_unestablished"}
+                     for arm_id in eligible if arm_id not in specialty_by_arm]

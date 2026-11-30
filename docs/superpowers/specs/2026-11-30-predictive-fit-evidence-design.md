@@ -260,6 +260,16 @@ Illustrative payload:
     "token": "<64-char-sha256>",
     "byte": "<64-char-sha256>"
   },
+  "uncertainty": {
+    "method": "document_block_bootstrap",
+    "confidence_level": 0.95,
+    "block_count": 12,
+    "resample_count": 1000,
+    "seed": 20261130,
+    "algorithm_version": "block-bootstrap/v1",
+    "mean_nll_lower": 0.75,
+    "mean_nll_upper": 0.85
+  },
   "status": "measured",
   "experiment_id": "model-fit-x-manager-v1",
   "cohort": "pfe-pilot-1",

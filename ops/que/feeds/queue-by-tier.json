@@ -1,14 +1,15 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-30T04:03:30Z",
+ "generated_at": "2026-11-30T04:34:49Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 3,
+   "queued": 2,
+   "in_progress": 2,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
     "repo gate": 1
    }
   },
@@ -28,26 +29,23 @@
   },
   "4": {
    "tier": 4,
-   "queued": 72,
-   "in_progress": 16,
+   "queued": 8,
+   "in_progress": 10,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "lane events recorder": 11,
-    "n8n SHE bridge": 1,
-    "Agent Throughput Evidence": 29,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "Action Effectiveness Ledger": 2,
-    "Sweep Accountability": 1,
-    "RECON INTEL discovery": 1,
-    "Issue Comment Router \u2014 modular fan-out reduction": 15,
-    "Context Relationship + Lead/Lag Audit": 9,
-    "termux smoke": 1
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "termux smoke": 2,
+    "graph-matrix-probe": 1,
+    "que-cadence-kick": 1,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 73,
-  "in_progress": 21
+  "queued": 10,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -109,7 +107,7 @@
    "4": 0
   },
   "explicit_total": 6,
-  "default_t4": 88,
+  "default_t4": 18,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

@@ -10,7 +10,7 @@ from collections import Counter
 from statistics import NormalDist
 from typing import Any, Iterable, Mapping
 
-from she.metrics.model_fit import comparability_group
+from she.metrics.model_fit import comparability_groups
 
 
 def _wilson_interval(
@@ -193,10 +193,7 @@ def project_model_fit_view(
                 "bits_per_utf8_byte": fit.get("bits_per_utf8_byte"),
                 "exp_mean_nll": fit.get("exp_mean_nll"),
             },
-            "comparability": {
-                "token": comparability_group(fit, normalization="token"),
-                "byte": comparability_group(fit, normalization="byte"),
-            },
+            "comparability": comparability_groups(fit),
             "calibration": dict(fit["calibration"])
             if isinstance(fit.get("calibration"), Mapping)
             else None,

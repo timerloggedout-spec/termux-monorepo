@@ -44,10 +44,10 @@
 - Consumes: campaign design; pool-cadence/v1 feed; source files referenced by feed; published ledger-snapshot/v1; record-stated specialty section in `ops/compute/diagnostic/LEDGER.md`; frozen cohort manifest.
 - Produces: a versioned cohort manifest contract with task references/hashes, manager version stamps, worker instance stamps, baseline/candidate SHAs, randomization seed, and repetition count.
 
-- [ ] Define JSON Schema for required cohort fields and configured-instance stamp shape.
-- [ ] Add an empty template with placeholders and explicit admission state.
-- [ ] Document CLI modes and positive execution boundary.
-- [ ] Validate schema JSON syntax and template shape.
+- [x] Define JSON Schema for required cohort fields and configured-instance stamp shape.
+- [x] Add an empty template with placeholders and explicit admission state.
+- [x] Document CLI modes and positive execution boundary.
+- [x] Validate schema JSON syntax and template shape.
 
 ### Task 2: Test deterministic planning and fail-closed admission
 
@@ -59,11 +59,11 @@
 - Consumes: Task 1 cohort contract; `deepcli.observatory.doe.mvt_shuffle`; `scripts/doe/instance_key.py`.
 - Produces: `build_plan(repo_root, design_path, feed_path, snapshot_path, cohort_path, now)` returning a deterministic `gvs5h-manager-plan/v1` object; CLI `plan` writes that object to the requested output path.
 
-- [ ] Test fresh-feed admission, digest checks, specialty extraction, stamp validation, stable pair IDs, and randomized two-order pair assignment.
-- [ ] Test stale/future feeds, zero eligibility, unavailable/incomplete snapshot, source digest mismatch, unknown specialty, and invalid instance keys.
-- [ ] Run each new test and confirm the expected failure before implementation.
-- [ ] Implement the smallest adapter functions to satisfy the tests.
-- [ ] Run focused tests and the repository DoE test module.
+- [x] Test fresh-feed admission, digest checks, specialty extraction, stamp validation, stable pair IDs, and randomized two-order pair assignment.
+- [x] Test stale/future feeds, zero eligibility, unavailable/incomplete snapshot, source digest mismatch, unknown specialty, and invalid instance keys.
+- [x] Run each new test and confirm the expected failure before implementation.
+- [x] Implement the smallest adapter functions to satisfy the tests.
+- [x] Run focused tests: 26 passed locally; repository DoE test module remains pending repository CI.
 
 ### Task 3: Test schema-valid EXPERIMENT record generation
 
@@ -75,10 +75,10 @@
 - Consumes: validated plan, frozen cohort manifest, results JSONL, `EXPERIMENT.schema.json`.
 - Produces: one schema-valid EXPERIMENT record per manager or worker invocation plus a descriptive pair-coverage summary; no winner or promotion verdict.
 
-- [ ] Test manager and worker instance resolution, one-record-per-invocation, paired joins, preserved failure states, duplicate/orphan result rejection, and schema validation.
-- [ ] Run the new record tests and confirm expected failures before implementation.
-- [ ] Implement record conversion and schema validation.
-- [ ] Run focused tests and repository DoE tests.
+- [x] Test manager and worker instance resolution, one-record-per-invocation, paired joins, preserved failure states, duplicate/orphan result rejection, and schema validation.
+- [x] Run the new record tests and confirm expected failures before implementation.
+- [x] Implement record conversion and schema validation.
+- [x] Run focused tests: 26 passed locally; repository DoE tests remain pending repository CI.
 
 ### Task 4: Integrate campaign documentation and proposal tracking
 
@@ -91,16 +91,16 @@
 - Consumes: CLI contract and test evidence from Tasks 1–3.
 - Produces: runnable offline usage examples, acceptance criteria, and accurate task status.
 
-- [ ] Document plan and record commands with fixture paths and explicit offline-only behavior.
-- [ ] Update G5DPT-004 status only after test evidence exists.
-- [ ] Validate JSON documents, run the focused suite, and inspect the complete diff.
+- [x] Document plan and record commands with fixture paths and explicit offline-only behavior.
+- [x] Update G5DPT-004 status only after test evidence exists.
+- [x] Validate JSON documents, run the focused suite, and inspect the complete diff.
 
 ## Verification
 
-- `pytest -q tests/test_gvs5h_pool_tournament_adapter.py`
-- `pytest -q tests/test_doe_family.py`
-- JSON parse for campaign DESIGN, COHORT schema, and COHORT template.
-- Repository `repo-gate`, `termux-smoke`, and Siglary gates on the exact PR head when available.
+- `pytest -q tests/test_gvs5h_pool_tournament_adapter.py` — 26 passed locally
+- `pytest -q tests/test_doe_family.py` — pending repository CI / full checkout
+- JSON parse and cohort template/schema validation — passed
+- Repository `repo-gate`, `termux-smoke`, and Siglary gates — pending exact PR-head CI.
 
 ## Review boundary
 

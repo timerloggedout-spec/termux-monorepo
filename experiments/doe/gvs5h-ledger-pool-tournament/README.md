@@ -38,3 +38,7 @@ The next implementation item is a deterministic plan/record adapter that consume
 The sibling campaign `gvs5h-manager-version-arena` runs a paired competition between `incumbent-native` and `gvs5h-ledger-v1`, holding the exact Scout-selected roster and operating conditions constant within each pair. It estimates the manager-version effect independently of this campaign's manager-policy × team-composition factorial.
 
 See [the manager version arena](../gvs5h-manager-version-arena/README.md) and its [pre-registered design](../gvs5h-manager-version-arena/DESIGN.json).
+
+## Factorial selection contract
+
+Each manager request carries the cell's allocated `team_composition` level. Scout validates the selected roster against source-recorded specialty assignments. A mismatch is recorded as an observation with the requested and observed composition and excluded from valid factorial-cell estimates.

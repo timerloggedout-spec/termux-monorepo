@@ -192,6 +192,9 @@ def project_model_fit_view(
                 "nll_nats_per_utf8_byte": fit.get("nll_nats_per_utf8_byte"),
                 "bits_per_utf8_byte": fit.get("bits_per_utf8_byte"),
                 "exp_mean_nll": fit.get("exp_mean_nll"),
+                "uncertainty": dict(fit["uncertainty"])
+                if isinstance(fit.get("uncertainty"), Mapping)
+                else None,
             },
             "comparability": comparability_groups(fit),
             "calibration": dict(fit["calibration"])

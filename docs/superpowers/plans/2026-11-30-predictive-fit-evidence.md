@@ -139,18 +139,18 @@
 - Modify: `docs/ops/MONEYBALL-PLANE.md`
 
 **Interfaces:**
-- Consumes: validated PFE evidence, EXPERIMENT references, existing score/decision records.
+- Consumes: validated PFE evidence, EXPERIMENT references, and existing 3L0 outcome/score records for read-only comparison.
 - Produces: a read-only 3L0 diagnostic view with fit estimate, comparability, uncertainty, calibration, and evidence lineage; MoneyBall remains downstream of 3L0 score artifacts.
 
 - [ ] **Step 1: Write projection boundary tests**
   - Existing MoneyBall and 3L0 records remain byte-for-byte unchanged.
   - Missing or incomparable fit remains null/NOT_ESTABLISHED.
-  - PFE projection cannot change weights, Elo, role score, ballot aggregate, or promotion state.
+  - The projection is read-only; weights, Elo, role score, ballot aggregate, and promotion state retain their existing values.
 - [ ] **Step 2: Run tests and verify failure**
   - Run: `python3 -m pytest tests/test_model_fit_projection.py -q`
   - Expected: projection module is absent.
 - [ ] **Step 3: Implement read-only projection**
-  - Expose PFE as an explanatory feature beside verified outcomes.
+  - Expose PFE as 3L0 diagnostic evidence alongside verified outcomes.
   - Preserve model, tokenizer, corpus, scoring protocol, calculation version, uncertainty, and evidence references.
   - Use Pareto analysis as the default; any scalar utility requires pass-fixed weights.
 - [ ] **Step 4: Run focused tests**
@@ -158,7 +158,7 @@
   - Expected: all isolation and null-semantics tests pass.
 - [ ] **Step 5: Commit**
   - `git add she/metrics/model_fit_projection.py tests/test_model_fit_projection.py docs/ops/HEX-MONEYBALL-INTEGRATION.md docs/ops/MONEYBALL-PLANE.md`
-  - `git commit -m "feat: expose model fit evidence to moneyball"`
+  - `git commit -m "feat: add 3l0 model fit diagnostic view"`
 
 ### Task 5: Wire validation and evidence artifacts
 
@@ -192,4 +192,4 @@
 
 ## Handoff
 
-The implementation is split into independently reviewable units. PFE schema and pure reducers can land before any live provider experiment. MoneyBall/3L0 projection remains read-only and follows metric validation. Live MVT execution follows only after the pre-registration and deterministic fixture checks pass.
+The implementation is split into independently reviewable units. PFE schema and pure reducers can land before any live provider experiment. The 3L0 diagnostic view remains read-only and follows metric validation; MoneyBall consumes 3L0 score artifacts through its existing seam. Live MVT execution follows only after the pre-registration and deterministic fixture checks pass.

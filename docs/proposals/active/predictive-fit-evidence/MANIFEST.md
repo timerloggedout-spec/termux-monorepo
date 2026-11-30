@@ -53,7 +53,7 @@ Operator directive received 2026-11-30: "Do it All". Scope covers the design, im
 - [x] Implementation plan prepared
 - [x] PFE schema and reducers implemented (CI validation pending)
 - [ ] Deterministic DoE campaign and tests implemented
-- [ ] Read-only MoneyBall/3L0 projection implemented
+- [x] Read-only 3L0 diagnostic view implemented (CI validation pending)
 - [ ] Same-SHA CI, repo-gate, Siglary validator, and Termux smoke pass
 - [ ] Independent review recorded
 - [ ] Live cohort and outcome evidence recorded

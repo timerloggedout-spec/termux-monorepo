@@ -18,13 +18,13 @@ NEGATIVE_FIRST = re.compile(
 )
 IMPERATIVE = {
     "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "build", "bump", "check", "clarify", "close",
-    "correct", "cover", "centralize", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
-    "parse", "pin", "recognize", "reject", "sort",
+    "correct", "cover", "centralize", "default", "export", "format", "generalize", "implement", "initialize", "invoke", "isolate", "link", "normalize",
+    "parse", "phrase", "pin", "recognize", "reject", "retain", "sort",
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
     "include", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
     "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
     "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",
-    "test", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
+    "test", "track", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
     "connect", "display", "distinguish", "exercise", "expose", "express", "index", "join", "map",
     "resolve", "scope", "specify", "state", "summarize", "version",
     "declare", "discover", "reference", "report",

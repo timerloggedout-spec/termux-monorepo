@@ -5,7 +5,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brain Operations · Termux Monorepo</title>
 <meta name="description" content="Live GitHub Actions health and source-grounded implementation coverage for the Termux Monorepo Brain.">
-<link rel="stylesheet" href="../dashboard.css">
+<link rel="stylesheet" href="../../tribute-dashboard/dashboard.css">
 <style>
 .hero{align-items:start}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.metric{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:1rem}.metric .value{font-size:1.7rem}.metric small{display:block;color:var(--muted)}.run{display:grid;grid-template-columns:minmax(180px,1.4fr) 1fr auto auto;gap:.7rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}.run small{color:var(--muted)}.status{font-size:.72rem;border:1px solid var(--line);padding:.18rem .5rem;border-radius:999px}.status.success{color:var(--ok)}.status.failure{color:var(--bad)}.status.queued,.status.in_progress{color:var(--gold)}.table-wrap{overflow-x:auto}.inventory{width:100%;border-collapse:collapse;font-size:.88rem}.inventory th,.inventory td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line)}.inventory th{color:var(--muted)}.tag{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:.12rem .45rem;font-size:.72rem}.callout{border-left:3px solid var(--gold);padding:.6rem .9rem;background:var(--panel)}.muted{color:var(--muted)}@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.run{grid-template-columns:1fr auto}.run .detail{grid-column:1/-1}}
 </style>
@@ -49,7 +49,7 @@
 <section><div class="head"><h2>Measurement boundary</h2></div><div class="card"><p><strong>Measured:</strong> GitHub Actions workflow state, completed-run pass rate and wall-clock duration from workflow start to update.</p><p><strong>Unmeasured:</strong> production invocation volume, end-to-end latency, model quality/calibration, token cost, specialist utilization, recommendation acceptance, host uptime and task-level verified completion.</p><p class="muted">This dashboard reads public GitHub metadata. It does not call the Brain runtime or claim private telemetry access. The inventory is a reconciliation view of the subsystem taxonomy and ownership proposal, not a claim that each row is a separate sub-brain.</p></div></section>
 <footer>Sources: <a href="https://github.com/timerloggedout-spec/termux-monorepo/blob/master/brain/README.md">Root Brain README</a> · <a href="https://github.com/timerloggedout-spec/termux-monorepo/issues/5501">Brain RFP #5501</a> · <a href="https://github.com/timerloggedout-spec/termux-monorepo/blob/feat/root-brain-rust-core-final/docs/architecture/TERMUX-MONOREPO-BRAIN-SUBSYSTEM-MAP.md">Subsystem map proposal</a> · <a href="https://github.com/timerloggedout-spec/termux-monorepo/blob/feat/root-brain-rust-core-final/docs/architecture/TERMUX-MONOREPO-BRAIN-OWNERSHIP-MAP.md">Ownership map proposal</a> · <a href="../">Project hub</a></footer>
 </main>
-<script src="../site-nav.js"></script>
+<script src="../../tribute-dashboard/site-nav.js"></script>
 <script>
 (function(){
 "use strict";

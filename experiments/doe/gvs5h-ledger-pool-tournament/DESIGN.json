@@ -55,13 +55,20 @@
   "selection": {
     "manager_request_fields": [
       "capability_class",
-      "task"
+      "task",
+      "team_composition"
     ],
     "arm_selection_owner": "Scout",
     "selection_source": "live DoE pool feed only",
-    "team_selection": "Scout selects or composes the requested team from feed-eligible arms",
+    "team_selection": "Scout selects or composes the requested team from feed-eligible arms using the explicit team_composition request field allocated by the factorial cell.",
     "specialty_composition_key": "specialty",
-    "manager_policy_role": "request capability and task; Scout owns provider-arm selection"
+    "manager_policy_role": "request capability and task; Scout owns provider-arm selection",
+    "team_composition_request_field": "team_composition",
+    "team_composition_validation": {
+      "homogeneous_specialty": "Every selected roster member has the same source-recorded specialty.",
+      "heterogeneous_specialty": "The selected roster contains at least two distinct source-recorded specialties.",
+      "mismatch": "Record the request, observed roster composition, roster digest, and mismatch as an EXPERIMENT observation; preserve it in attrition evidence and exclude it from valid factorial-cell estimates. Scout returns the mismatch to the manager as a selection outcome."
+    }
   },
   "ledger": {
     "workspace_items": [

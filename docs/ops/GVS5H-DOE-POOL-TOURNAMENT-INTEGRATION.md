@@ -169,7 +169,7 @@ The inspected `pool-cadence/v1` file was generated 2026-11-12, reports `eligible
 
 - Source: metadata-only inspiration reference, pinned to an immutable commit.
 - Campaign: candidate design under review.
-- Runtime adapter: implemented at `scripts/doe/pool_tournament_adapter.py`; 28 focused tests pass locally; repository CI pending.
+- Runtime adapter: implemented at `scripts/doe/pool_tournament_adapter.py`; 33 focused test cases pass locally; repository CI pending.
 - Pool admission: pending fresh census + published ledger snapshot.
 - Dispatch: held.
 - Tournament results / winner / standings: NOT_ESTABLISHED.

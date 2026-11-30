@@ -217,6 +217,8 @@ def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
     assert summary["winner"] is None
     assert records[0]["evidence_refs"] == ["https://example.invalid/artifacts/task-a"]
     assert summary["sample_ratio_mismatch"]["verdict"] == "PASS"
+    assert summary["minimum_met"] is True
+    assert summary["order_audit"][shared["pair_id"]]["order_matches_plan"] is True
 
 
 def test_records_reject_worker_outside_scout_roster(fixture_repo):

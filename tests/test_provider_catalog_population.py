@@ -29,15 +29,46 @@ def test_full_pool_layers_and_evidence_classes():
     assert b["g4f_working_catalog"]["reported_working_pairs"] == 1
     assert b["g4f_endpoint_universe"]["pairs_total"] == 2
     assert b["historical_actions_verified_endpoint_floor"]["count"] == 7341
-    assert p["pool_counts"]["distinct_model_candidates"] == 3
+    assert p["pool_counts"]["distinct_model_candidates"] == 4
     assert p["pool_counts"]["inference_admitted_candidates"] == 0
 
-def test_exact_pair_join_preserves_sources_and_closed_runtime_gate():
+def test_provider_model_candidates_keep_source_scoped_identity():
     p=compile_population(*sources())
-    row=next(x for x in p["model_candidates"] if x["model_id"]=="m1")
-    assert set(row["sources"]) == {"g4f-endpoint-universe","g4f-working-catalog","g4f-working-probe-summary"}
-    assert "ENUMERATED_CANDIDATE" in row["evidence_classes"]
-    assert row["runtime_eligible"] is False and row["inference_admitted"] is False
+    universe = next(x for x in p["model_candidates"]
+                    if x["model_id"] == "m1" and x["provider_id"] == "g4f-endpoint-universe:alpha")
+    catalog = next(x for x in p["model_candidates"]
+                   if x["model_id"] == "m1" and x["provider_id"] == "g4f-working-catalog:alpha")
+    assert universe["sources"] == ["g4f-endpoint-universe"]
+    assert catalog["sources"] == ["g4f-working-catalog", "g4f-working-probe-summary"]
+    assert universe["candidate_id"] != catalog["candidate_id"]
+    assert universe["source_provider_id"] == catalog["source_provider_id"] == "Alpha"
+    provider_ids = {x["provider_id"] for x in p["provider_candidates"]}
+    assert universe["provider_id"] in provider_ids
+    assert catalog["provider_id"] in provider_ids
+    assert "ENUMERATED_CANDIDATE" in universe["evidence_classes"]
+    assert catalog["runtime_eligible"] is False and catalog["inference_admitted"] is False
+
+
+def test_same_source_casefolded_provider_pairs_deduplicate():
+    desk, quota, catalog, universe = sources()
+    universe["pairs"].extend([
+        {"provider": "Alpha", "model": "m1", "source": "both"},
+        {"provider": "alpha", "model": "m1", "source": "upstream-g4f"},
+    ])
+    universe["pairs_total"] = len(universe["pairs"])
+    p = compile_population(desk, quota, catalog, universe)
+    matches = [x for x in p["model_candidates"]
+               if x["provider_id"] == "g4f-endpoint-universe:alpha" and x["model_id"] == "m1"]
+    assert len(matches) == 1
+    assert len(matches[0]["source_details"]) == 3
+
+
+def test_source_provider_candidates_preserve_original_ids():
+    p = compile_population(*sources())
+    row = next(x for x in p["provider_candidates"]
+               if x["provider_id"] == "g4f-working-catalog:alpha")
+    assert row["source_provider_id"] == "Alpha"
+    assert row["identity_key"] == "alpha"
 
 def test_rejects_universe_count_mismatch():
     desk, quota, catalog, universe=sources(); universe["pairs_total"]=99

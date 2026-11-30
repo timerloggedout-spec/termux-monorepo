@@ -48,8 +48,9 @@ def test_populate_full_pool_variants_from_population_v1(tmp_path):
     source.write_text(json.dumps({
         "schema": "provider-model-population/v1",
         "population_version": "1.0.0",
-        "provider_candidates": [{"provider_id": "g4f:Alpha"}],
-        "model_candidates": [{"candidate_id": "c1", "provider_id": "Alpha", "model_id": "m1",
+        "provider_candidates": [{"provider_id": "g4f-endpoint-universe:alpha", "source_provider_id": "Alpha"}],
+        "model_candidates": [{"candidate_id": "c1", "provider_id": "g4f-endpoint-universe:alpha",
+            "source_provider_id": "Alpha", "model_id": "m1",
             "sources": ["g4f-endpoint-universe"], "evidence_classes": ["ENUMERATED_CANDIDATE"],
             "source_details": [{"source": "g4f-endpoint-universe", "evidence_class": "ENUMERATED_CANDIDATE"}],
             "runtime_eligible": False, "inference_admitted": False}],
@@ -62,7 +63,25 @@ def test_populate_full_pool_variants_from_population_v1(tmp_path):
     assert incumbent == source.read_bytes()
     assert inspired["catalogue"] == "VultrInspired"
     assert inspired["models"][0]["id"] == "m1"
+    assert inspired["models"][0]["provider_id"] == "g4f-endpoint-universe:alpha"
+    assert inspired["models"][0]["identity"] == {
+        "candidate_id": "c1", "provider_id": "g4f-endpoint-universe:alpha",
+        "source_provider_id": "Alpha",
+    }
     assert inspired["models"][0]["lifecycle"]["inference_admitted"] is False
     assert manifest["variants"][0]["model_count"] == 1
     assert manifest["variants"][1]["model_count"] == 1
     assert manifest["execution"]["network_requests"] == 0
+
+
+def test_full_pool_projection_rejects_unresolved_provider_reference():
+    from scripts.provider_model_catalog_vultr_inspired import normalize_population
+
+    population = {
+        "schema": "provider-model-population/v1",
+        "provider_candidates": [{"provider_id": "g4f:alpha"}],
+        "model_candidates": [{"provider_id": "g4f:missing", "source_provider_id": "Missing",
+                             "model_id": "m1"}],
+    }
+    with pytest.raises(ValueError, match="unresolved_provider_candidate"):
+        normalize_population(population)

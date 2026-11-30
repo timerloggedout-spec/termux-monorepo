@@ -1,6 +1,6 @@
-# Lane matrix status (2026-11-30T14:05:00Z)
+# Lane matrix status (2026-11-30T14:08:19Z)
 
-- Master: `037328f40fe8ff084f50f13a0a93f818de52bfaf`
+- Master: `5d49c8306dd2e4f47eebb9f320364a270bbfcaed`
 - Open PRs: **592**
 - Oldest: #47 (116.93d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -27,18 +27,18 @@
 | #4069 | 27.41 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 26.72 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 26.06 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
-| #5034 | 23.96 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | 23.97 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 9.87 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 9.87 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 9.87 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 116.93 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 114.68 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
-| #103 | 113.54 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
+| #103 | 113.55 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 76.26 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 72.84 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 70.82 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 68.27 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
-| #969 | 60.17 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
+| #969 | 60.18 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 59.31 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 58.05 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 42.2 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
@@ -53,14 +53,14 @@
 | #1537 | 39.21 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 38.54 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 37.46 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
-| #1616 | 37.45 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
+| #1616 | 37.46 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 37.45 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 37.33 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 36.57 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
-| #1650 | 36.49 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
+| #1650 | 36.5 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 34.53 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 34.12 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
-| #1735 | 34.11 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
+| #1735 | 34.12 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 33.38 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

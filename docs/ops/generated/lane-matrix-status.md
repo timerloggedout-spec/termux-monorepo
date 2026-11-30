@@ -1,6 +1,6 @@
-# Lane matrix status (2026-11-30T12:44:37Z)
+# Lane matrix status (2026-11-30T12:46:58Z)
 
-- Master: `b338753bf34c2e57b32a4bd8d09309c801074294`
+- Master: `8efe15dc55998bc63fc9dccdb744bc4958da4727`
 - Open PRs: **590**
 - Oldest: #47 (116.88d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -26,7 +26,7 @@
 | #2702 | 29.85 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 27.35 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 26.66 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
-| #4898 | 26.0 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
+| #4898 | 26.01 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 23.91 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 9.81 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 9.81 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
@@ -36,26 +36,26 @@
 | #103 | 113.49 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 76.2 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 72.79 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
-| #684 | 70.76 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
-| #769 | 68.21 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
+| #684 | 70.77 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
+| #769 | 68.22 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 60.12 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 59.26 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
-| #1020 | 57.99 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
-| #1274 | 42.14 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
+| #1020 | 58.0 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
+| #1274 | 42.15 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
 | #1441 | 40.21 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 39.99 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1470 | 39.98 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
 | #1495 | 39.43 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 39.19 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
-| #1515 | 39.18 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
+| #1515 | 39.19 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 39.18 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.17 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.16 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 38.49 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
-| #1614 | 37.4 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
+| #1614 | 37.41 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 37.4 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 37.39 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
-| #1626 | 37.27 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
+| #1626 | 37.28 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 36.51 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 36.44 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 34.47 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |

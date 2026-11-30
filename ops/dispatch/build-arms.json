@@ -12,11 +12,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786100982 (stamped on #5151 c.6786208798)",
-     "http": 200,
-     "latency_ms": 1263,
-     "verdict": "INVOKE OK"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "http": 402,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 402 from mistral"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -33,9 +34,9 @@
    "selectable": false,
    "status": "candidate",
    "live_state": {
-    "as_of": "2026-11-18",
+    "as_of": "2026-11-30",
     "routing": "deselected",
-    "evidence": "QUOTA-TERMINAL in the 2026-11-11 census + 9-second builder death 2026-11-18 (run 44345390055). Deselected until quota state re-proves."
+    "evidence": "Actions census run 46435068705: HTTP 402; tool round-trip not run; retain candidate state pending funding/entitlement change."
    }
   },
   {
@@ -51,11 +52,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786106856 (stamped on #5151 c.6786208798)",
-     "http": 200,
-     "latency_ms": 5626,
-     "verdict": "INVOKE OK"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "http": 403,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 403 from sealion"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -72,9 +74,9 @@
    "selectable": false,
    "status": "candidate",
    "live_state": {
-    "as_of": "2026-11-18",
+    "as_of": "2026-11-30",
     "routing": "deselected",
-    "evidence": "BUILDER FAILURE x2 on 2026-11-18 (runs 44342607316 #5309 + 44345827255 #5588); agent-loop marker FAILED 2026-11-11. Deselected by live-state routing until a fresh agent-loop proof lands (DoE re-proof restores)."
+    "evidence": "Actions census run 46435068705: HTTP 403; tool round-trip not run; retain candidate state pending route/authorization repair."
    }
   },
   {
@@ -90,11 +92,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786110427 (stamped on #5151 c.6786208798)",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
      "http": 200,
-     "latency_ms": 27133,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 280
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "cohere-v2",
@@ -108,13 +111,8 @@
    "harness_ref": "scripts/ops/build_arm_harness.py",
    "model": "command-a-03-2025",
    "model_version": "command-a-03-2025",
-   "selectable": false,
-   "status": "candidate",
-   "live_state": {
-    "as_of": "2026-11-18",
-    "routing": "deselected",
-    "evidence": "EMPTY SUCCESS 2026-11-18 (run 44347631446: builder success with zero completion evidence, converted to FAILURE by the evidence gate); agent-loop marker FAILED 2026-11-11. Deselected until a fresh agent-loop proof lands."
-   }
+   "selectable": true,
+   "status": "eligible"
   },
   {
    "arm_id": "baseten-gpt-oss",
@@ -130,11 +128,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786104392 (stamped on #5151 c.6786208798)",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
      "http": 200,
-     "latency_ms": 2242,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 256
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -148,7 +147,7 @@
    "harness_ref": "scripts/ops/build_arm_harness.py",
    "model": "openai/gpt-oss-120b",
    "model_version": "openai/gpt-oss-120b",
-   "notes": "Credit-funded, NOT free (census correction c.6786217937): a budget decision, not a free-tier rotation peer \u2014 selection orders it after every eligible free-tier arm and its build turns are capped.",
+   "notes": "Credit-funded, NOT free (census correction c.6786217937): a budget decision, not a free-tier rotation peer — selection orders it after every eligible free-tier arm and its build turns are capped.",
    "selectable": true,
    "status": "candidate"
   },
@@ -199,7 +198,7 @@
     "unit": "sessions (provider-side quota not exposed)"
    },
    "census": {
-    "evidence_ref": "DoE escalation ruling 2026-11-11 (#5151 c.6799106430 term 2): Jules NOT ADMITTED \u2014 no dispatch until a probe session completes; escalation-level loop only, never a primary build arm.",
+    "evidence_ref": "DoE escalation ruling 2026-11-11 (#5151 c.6799106430 term 2): Jules NOT ADMITTED — no dispatch until a probe session completes; escalation-level loop only, never a primary build arm.",
     "method": "none"
    },
    "endpoint": {
@@ -266,7 +265,8 @@
   "ops/quota/registry.json (catalog of record)",
   "ops/quota/swarm-feed.json (catalog of record)",
   "ops/que/feeds/arm-census.json (eligibility census feed, this build)",
-  "issue #5152 (Cadence AUTO QUOTA LEDGER \u2014 per-arm budgets are READ from the ledger design of record, never implemented here)"
+  "issue #5152 (Cadence AUTO QUOTA LEDGER — per-arm budgets are READ from the ledger design of record, never implemented here)",
+  "GitHub Actions run 46435068705 arm-census artifact (2026-11-30T14:08:25Z)"
  ],
  "spec": "issue #5151 (QDesk ruling 2026-11-10 19:19 PT; amendments c.6786037199, c.6786076278; census corrections c.6786217937)"
 }

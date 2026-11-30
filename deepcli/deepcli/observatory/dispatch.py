@@ -24,6 +24,20 @@ from .decide import decide_check
 from .trial import run_trial
 
 FREE_PROVIDERS = {"gemini", "openrouter"}
+GEMINI_FREE_MODEL_CANDIDATES = {"gemini-2.5-flash", "gemini-2.0-flash"}
+
+
+def assert_decision_free_only(provider: str, model: str,
+                              allow_paid: bool) -> None:
+    if allow_paid or provider != "gemini":
+        return
+    selected = model or "gemini-2.5-flash"
+    if selected not in GEMINI_FREE_MODEL_CANDIDATES:
+        raise SystemExit(
+            f"free_only: Gemini decision model {selected!r} is outside "
+            f"the repository's free-tier candidate allowlist "
+            f"{sorted(GEMINI_FREE_MODEL_CANDIDATES)}; use --allow-paid only "
+            "with explicit owner approval")
 DEFAULT_RUBRIC = {
     "quality": "0..1 overall quality of the response",
     "grounding": "0..1 factual grounding; penalize fabrication",
@@ -88,6 +102,10 @@ def failure_annotations(record: dict) -> list[str]:
 
 async def _run(args) -> dict:
     rubric = json.loads(args.rubric) if args.rubric else DEFAULT_RUBRIC
+    if args.decide or args.decide_only:
+        assert_decision_free_only(
+            args.decide_provider, args.decide_model, args.allow_paid)
+
     if args.decide_only:
         dec = await decide_check(args.prompt, rubric,
                                  base_url=args.decide_url,

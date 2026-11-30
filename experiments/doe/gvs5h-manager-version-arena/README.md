@@ -63,7 +63,7 @@ The last inspected pool feed reports zero eligible arms and an unavailable ledge
 - `scripts/doe/pool_tournament_adapter.py plan` validates the pool feed, source digests, published snapshot, record-stated specialty assignments, and manager/worker instance keys. It emits versioned requests for Scout.
 - `scripts/doe/pool_tournament_adapter.py record` converts supplied manager/worker invocation outcomes into one existing EXPERIMENT record per invocation and a descriptive pair-coverage summary.
 
-Planning requires a pool feed no older than 48 hours, a census no older than 48 hours, and a complete published ledger snapshot no older than one hour. The adapter also verifies source-file digests and the source-recorded specialty table. Both manager versions must share provider, model, inference-settings ref/hash, tools manifest, role, moniker, and context; policy-specific prompt hashes and resulting instance keys may differ. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
+Planning requires a pool feed and census with age ≤48 hours, plus a complete published ledger snapshot with age ≤1 hour. The adapter also verifies source-file digests and the source-recorded specialty table. Both manager versions must share provider, model, inference-settings ref/hash, tools manifest, role, moniker, and context; policy-specific prompt hashes and resulting instance keys may differ. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
 
 The adapter runs offline. Its plan records `provider_dispatch=false` and `dispatch_calls=0`; Scout retains selection authority and execution remains on Mesh and existing dispatch workflows.
 
@@ -93,7 +93,7 @@ python scripts/doe/pool_tournament_adapter.py record \
   --out-dir artifacts/gvs5h-manager-version-arena/records
 ```
 
-The plan command requires the pool feed, arm census, and ledger snapshot to meet their freshness windows and verifies all source digests. Record rows carry the Scout roster, team key, roster digest, invocation identity, observed version order, status, provenance, confidence, and scalar outcome metrics. The record command validates every emitted record against the repository EXPERIMENT schema and reports pair coverage plus order audit; it does not calculate a winner.
+The plan command requires the pool feed, arm census, and ledger snapshot to meet their freshness windows and verifies all source digests. Record rows carry the Scout roster, team key, roster digest, invocation identity, observed version order, status, provenance, confidence, and scalar outcome metrics. The record command validates every emitted record against the repository EXPERIMENT schema and reports pair coverage plus order audit; winner and promotion decisions remain with the pre-registered evaluation gate.
 
 ### Invocation result JSONL contract
 

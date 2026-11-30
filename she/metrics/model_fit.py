@@ -12,26 +12,6 @@ from dataclasses import asdict, dataclass
 from typing import Any, Iterable, Mapping
 
 
-@dataclass(frozen=True)
-class ModelFitMetrics:
-    """Immutable summary of one predictive-fit measurement."""
-
-    token_count: int
-    expected_token_count: int | None
-    utf8_bytes: int | None
-    total_nll_nats: float | None
-    mean_nll_nats_per_token: float | None
-    nll_nats_per_utf8_byte: float | None
-    bits_per_utf8_byte: float | None
-    exp_mean_nll: float | None
-    logprob_coverage: float | None
-    status: str
-
-    def to_dict(self) -> dict[str, Any]:
-        """Return a JSON-compatible dictionary of the measurement."""
-        return asdict(self)
-
-
 def _finite_number(value: Any, label: str) -> float:
     """Convert a numeric input to a finite float or raise a clear error."""
     if isinstance(value, bool):

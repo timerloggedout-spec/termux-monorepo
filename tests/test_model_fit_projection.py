@@ -135,6 +135,17 @@ class ModelFitProjectionTest(unittest.TestCase):
         self.assertIsNone(view["comparability"]["byte"])
         self.assertEqual(view["task_outcomes"]["status"], "unavailable")
 
+    def test_projection_rejects_stale_comparability_hashes(self):
+        bad = dict(
+            self.pfe,
+            comparability={
+                "token": "f" * 64,
+                "byte": self.pfe["comparability"]["byte"],
+            },
+        )
+        with self.assertRaises(ValueError):
+            project_model_fit_view([bad], [])
+
     def test_projection_preserves_all_input_records(self):
         pfe_records = [self.pfe]
         experiment_records = [self.experiment("run-1", "passed")]

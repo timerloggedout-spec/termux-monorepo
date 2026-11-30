@@ -163,6 +163,16 @@ def project_model_fit_view(
         if not isinstance(instance_key, str) or not instance_key:
             raise ValueError("each Model Fit record requires instance_key")
 
+        computed_comparability = comparability_groups(fit)
+        recorded_comparability = fit.get("comparability")
+        if not isinstance(recorded_comparability, Mapping):
+            raise ValueError("each Model Fit record requires a comparability object")
+        if any(
+            recorded_comparability.get(key) != computed_comparability[key]
+            for key in ("token", "byte")
+        ):
+            raise ValueError("stored comparability groups differ from protocol metadata")
+
         matches = _matching_experiments(fit, experiments)
         refs = set(
             ref for ref in fit.get("evidence_refs", [])
@@ -196,7 +206,7 @@ def project_model_fit_view(
                 if isinstance(fit.get("uncertainty"), Mapping)
                 else None,
             },
-            "comparability": comparability_groups(fit),
+            "comparability": computed_comparability,
             "calibration": dict(fit["calibration"])
             if isinstance(fit.get("calibration"), Mapping)
             else None,

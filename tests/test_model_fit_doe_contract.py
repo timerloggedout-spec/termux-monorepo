@@ -1,4 +1,5 @@
 import json
+from importlib import import_module
 import sys
 import unittest
 from pathlib import Path
@@ -6,7 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "deepcli"))
 
-from deepcli.observatory.doe import full_factorial, randomized_block_order
+doe = import_module("deepcli.observatory.doe")
+full_factorial = doe.full_factorial
+randomized_block_order = doe.randomized_block_order
 
 
 class ModelFitDoEContractTest(unittest.TestCase):

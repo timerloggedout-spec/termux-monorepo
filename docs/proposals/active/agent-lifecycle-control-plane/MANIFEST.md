@@ -50,6 +50,7 @@ Observed source dates: Kiro docs crawled 2026-11-30; CertSafari lesson published
 - `docs/ops/CONTINUOUS-IMPROVEMENT-POLICY.md`
 - `docs/proposals/PROCESS.md` and `docs/proposals/AGENTIC-PERMISSIONS.md`
 - Existing OPS-EVENT HITL control plane proposal: `docs/proposals/active/ops-hitl-control-plane/MANIFEST.md`
+- Escalation record contract: `docs/proposals/active/agent-lifecycle-control-plane/agent.escalation.v1.schema.json`
 
 ## Adoption boundary
 

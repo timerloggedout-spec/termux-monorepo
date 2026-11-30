@@ -131,6 +131,36 @@ class CensusFixture(unittest.TestCase):
             [("dangling-feed-ref", "docs/missing research notes.md")],
         )
 
+    def test_published_brain_ops_assets_resolve_to_deploy_sources(self):
+        write(self.root, "apps/project-pages-hub/brain-ops/index.html",
+              '<link href="../dashboard.css"><script src="../site-nav.js"></script>\\n')
+        write(self.root, "apps/tribute-dashboard/dashboard.css", "body {}\\n")
+        write(self.root, "apps/tribute-dashboard/site-nav.js", "window.nav = true;\\n")
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/project-pages-hub/brain-ops/index.html"
+        ]
+        self.assertEqual(got, [])
+
+    def test_nested_workflow_script_paths_keep_parent_segments(self):
+        write(self.root, "experiments/doe/bf-1-backfill-methods/scripts/backfill_compare.py", "print(1)\\n")
+        write(self.root, ".github/workflows/nested-script.yml",
+              "name: nested script\\non:\\n  workflow_dispatch:\\njobs:\\n"
+              "  run:\\n    steps:\\n      - run: python3 experiments/doe/bf-1-backfill-methods/scripts/backfill_compare.py\\n")
+        got = [f for f in dc.check_workflows(self.root)
+               if f["kind"] == "dangling-run-script"]
+        self.assertEqual(got, [])
+
+    def test_future_exact_path_filters_are_valid(self):
+        write(self.root, ".github/workflows/future-paths.yml",
+              "name: future paths\\non:\\n  pull_request:\\n    paths:\\n"
+              "      - .actionlint.yaml\\n"
+              "      - scripts/doe/chronomancer_emitter.py\\n"
+              "      - tests/test_chronomancer_emitter.py\\n")
+        got = [f for f in dc.check_workflows(self.root)
+               if f["kind"] == "dangling-path-filter"]
+        self.assertEqual(got, [])
+
 
 class RenameFixture(unittest.TestCase):
     def setUp(self):

@@ -15,8 +15,12 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertIn("provision_missing", workflow)
         self.assertIn("default: false", workflow)
         self.assertIn("if: inputs.provision_missing", workflow)
-        self.assertIn("GH_PROVISION_TOKEN", workflow)
         self.assertIn("RESEARCH_ASTUTE_GITHUB_TOKEN", workflow)
+        self.assertIn("secrets.ARCHWIZ_GITHUB_TOKEN", workflow)
+        provision_step = workflow.split("      - name: Provision approved research collections", 1)[1].split("      - name: Publish bootstrap receipt", 1)[0]
+        self.assertIn("secrets.OPERATOR_GITHUB_TOKEN", provision_step)
+        self.assertNotIn("ARCHWIZ_GITHUB_TOKEN", provision_step)
+        self.assertNotIn("github.token", provision_step)
         self.assertIn("private: true", workflow)
         self.assertIn("bootstrap-results.tsv", workflow)
 

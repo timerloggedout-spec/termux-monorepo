@@ -98,6 +98,48 @@ def test_auto_claim_comment_parses_as_claim_with_lease():
     assert "stall-resolved:" in body
 
 
+def test_latest_lease_wins_and_three_release_cycles_hold_reclaim():
+    first_at = NOW - timedelta(minutes=500)
+    second_at = NOW - timedelta(minutes=100)
+    first = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=first_at, trigger="escalation")
+    second = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=second_at, trigger="escalation")
+    comments = [
+        {"body": first, "created_at": first_at.strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=first_at + timedelta(minutes=241)),
+         "created_at": (first_at + timedelta(minutes=241)).strftime(TS)},
+        {"body": second, "created_at": second_at.strftime(TS)},
+    ]
+    lease = ac.lease_of(comments)
+    assert lease[2] == second_at + timedelta(minutes=240)
+
+    comments.extend([
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=NOW - timedelta(minutes=60)),
+         "created_at": (NOW - timedelta(minutes=60)).strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=NOW - timedelta(minutes=30)),
+         "created_at": (NOW - timedelta(minutes=30)).strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=NOW - timedelta(minutes=10)),
+         "created_at": (NOW - timedelta(minutes=10)).strftime(TS)},
+    ])
+    assert ac.consecutive_lease_releases(comments) == 3
+    held = cand(body=SWARM_TASK, comments=comments,
+                state="escalated", action=None)
+    result = ac.plan([held], NOW)
+    assert not result["claims"]
+    assert result["exceptions"][0]["kind"] == "lease-cycle-limit"
+
+
 def test_lease_release_only_when_expired_and_idle():
     claimed_at = NOW - timedelta(minutes=300)
     claim_body = ac.auto_claim_comment(

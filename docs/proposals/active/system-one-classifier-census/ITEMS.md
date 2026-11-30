@@ -14,6 +14,7 @@ state changes only on firsthand verification (SC-006).
 | SC-004 | W2: hosted/paid entries (Jev/TypeSafe et al.) remain referenced until the owner allows a paid route | proposed | exit: owner ruling recorded; no paid call before it |
 | SC-005 | W3: track adapters/runtimes/directories as infrastructure options (Ollaya, simple-jev, laya.cpp, sys1, classifier.dev) | executing | exit: options recorded in the Tier-1 map with layer tags |
 | SC-006 | Verify directory-level entries firsthand before any state promotion beyond `referenced` | proposed | exit: per-entry firsthand check recorded in ITEMS.md |
+| SC-007 | Register and wire Gemini structured-output decision adapter as S4 infrastructure, separate from native System One model candidates | executing | exit: Choice/Score/Noul adapter, offline contract tests, manual dispatch, catalog + classifier-estate registration; live provider entitlement and calibration remain separate gates |
 
 ## S1 — Namesakes (the fleet's observatory names)
 
@@ -111,6 +112,12 @@ state changes only on firsthand verification (SC-006).
 | S4-14 | TypeAR / TypeLLM — Jev-inspired type-safe decoding; related approach, not a direct substitute | referenced | https://github.com/TypeLLM/TypeLLM |
 | S4-15 | daseinlabs/open-jev — MLX implementation with custom fine-tuning; checkpoint status unestablished | referenced | https://github.com/daseinlabs/open-jev |
 | S4-16 | JevForge — zwliJay — Data synthesis + training + candidate-branch scoring stack; toolchain | referenced | https://github.com/zwliJay/jev-forge |
+
+## Steward-added adapter delta — 2026-11-30
+
+| ID | Item | State | Source |
+|---|---|---|---|
+| S4-17 | Gemini structured-output decision adapter — training-free generateContent JSON-schema wrapper for Choice / Score / Noul; not a native model | catalogued (runtime unverified) | https://ai.google.dev/gemini-api/docs/structured-output |
 
 ## S5 — Runtimes, ports, and directories
 

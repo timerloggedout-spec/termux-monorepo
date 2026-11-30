@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-11-29T15:33:26Z` UTC  
+**Generated:** `2026-11-30T19:12:20Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 339 docs-lane branch(es)
+**Count:** 340 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -212,6 +212,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/n8n-mermaid-provenance-rebased`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/n8n-mermaid-provenance-rebased) | `2eb68422aebd` | — | — | orphan lane |
 | [`docs/naming-collision-map-recon-rows-2026-11-04`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/naming-collision-map-recon-rows-2026-11-04) | `92c77c28086f` | — | — | orphan lane |
 | [`docs/naming-collision-mapping-2026-11-04`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/naming-collision-mapping-2026-11-04) | `60a07b4380b4` | — | — | orphan lane |
+| [`docs/ncm-doe-ates-evaluation`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ncm-doe-ates-evaluation) | `84da8274f938` | — | — | orphan lane |
 | [`docs/notation-sets-evolution`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/notation-sets-evolution) | `25dbe5778683` | — | `timerloggedout-spec` | registered; no open PR |
 | [`docs/nse-021-owner-acceptance`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/nse-021-owner-acceptance) | `8ba641c444b5` | [#5749](https://github.com/timerloggedout-spec/termux-monorepo/pull/5749)→`master` | — | PR without registry link |
 | [`docs/nse-021-owner-accepted-20261121`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/nse-021-owner-accepted-20261121) | `615fee08f897` | — | — | orphan lane |

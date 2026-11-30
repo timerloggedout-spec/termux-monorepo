@@ -74,15 +74,22 @@ def fixture_repo(tmp_path):
         "sources": sources})
     design_path = write_json(tmp_path / "experiments/doe/gvs5h-manager-version-arena/DESIGN.json", {
         "campaign_id": "gvs5h-manager-version-arena",
-        "design": {"factor": {"levels": ["incumbent-native", "gvs5h-ledger-v1"]}},
+        "design": {"factor": {"levels": ["incumbent-native", "gvs5h-ledger-v1"]},
+                    "accumulation": {"minimum_completed_matched_pairs": 1}},
         "evidence": {"required_metrics": ["deterministic_score", "worker_turns"],
                      "primary_outcomes": [], "secondary_outcomes": []}})
     cohort = {
         "schema": "gvs5h-manager-cohort/v1", "cohort_state": "frozen", "cohort_id": "cohort-1",
         "baseline_sha": "a"*40, "candidate_sha": "b"*40,
         "randomization_seed": 17, "repetitions": 1,
-        "tasks": [{"task_id": "task-a", "capability_class": "code",
-                   "task_ref": "tasks/task-a.md", "task_sha256": "c"*64,
+        "rubric": {"ref": "rubrics/code-v1.json", "sha256": "d"*64},
+        "environment_fingerprint": "e"*64, "tool_inventory_sha256": "f"*64,
+        "manager_policy_artifacts": {"incumbent-native": {"ref": "policies/incumbent.json", "sha256": "1"*64},
+                                    "gvs5h-ledger-v1": {"ref": "policies/gvs5h.json", "sha256": "2"*64}},
+        "resource_ceiling": {"wall_clock_seconds": 600, "total_tokens": 50000, "tool_calls": 50,
+                             "cost": {"amount": 1.0, "currency": "USD"}},
+        "tasks": [{"task_id": "task-a", "capability_class": "code", "task_family": "code-generation",
+                   "difficulty_stratum": "medium", "task_ref": "tasks/task-a.md", "task_sha256": "c"*64,
                    "required_specialties": ["agent-loop build (code)"]}],
         "manager_instances": {"incumbent-native": stamp("manager", "incumbent"),
                               "gvs5h-ledger-v1": stamp("manager", "gvs5h")},
@@ -178,11 +185,14 @@ def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
         "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high"}
     rows = [
         dict(shared, manager_version="incumbent-native", invocation_id="inc-manager-1",
-             invocation_role="manager", metrics={"deterministic_score": 1.0}),
+             invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index("incumbent-native"),
+             metrics={"deterministic_score": 1.0}),
         dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="gvs-manager-1",
-             invocation_role="manager", metrics={"deterministic_score": 1.0}),
+             invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index("gvs5h-ledger-v1"),
+             metrics={"deterministic_score": 1.0}),
         dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="gvs-worker-1",
              invocation_role="worker", arm_id="arm-a", worker_index=0,
+             observed_order_index=plan["requests"][0]["manager_versions_order"].index("gvs5h-ledger-v1"),
              metrics={"worker_turns": 1}),
     ]
     records, summary = records_from_results(fixture_repo["root"], fixture_repo["design"],
@@ -204,7 +214,7 @@ def test_records_reject_worker_outside_scout_roster(fixture_repo):
                "specialty": "agent-loop build (code)"}]
     row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
         "manager_version": "gvs5h-ledger-v1", "invocation_id": "worker-1",
-        "invocation_role": "worker", "arm_id": "other-arm", "worker_index": 0,
+        "invocation_role": "worker", "arm_id": "other-arm", "worker_index": 0, "observed_order_index": 1,
         "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
         "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
         "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
@@ -232,7 +242,7 @@ def test_records_reject_reserved_metric_overrides(fixture_repo):
                "specialty": "agent-loop build (code)"}]
     row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
         "manager_version": "incumbent-native", "invocation_id": "manager-1",
-        "invocation_role": "manager", "team_key": "team-1", "roster": roster,
+        "invocation_role": "manager", "observed_order_index": 1, "team_key": "team-1", "roster": roster,
         "roster_digest": roster_digest(roster), "scout_id": "scout-1",
         "observed_at": fixture_repo["now"].isoformat(), "status": "passed",
         "outcome": "accepted", "provenance": "manual", "confidence": "high",
@@ -250,7 +260,7 @@ def test_records_reject_unsafe_invocation_ids(fixture_repo):
                "specialty": "agent-loop build (code)"}]
     row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
         "manager_version": "incumbent-native", "invocation_id": "../escape",
-        "invocation_role": "manager", "team_key": "team-1", "roster": roster,
+        "invocation_role": "manager", "observed_order_index": 1, "team_key": "team-1", "roster": roster,
         "roster_digest": roster_digest(roster), "scout_id": "scout-1",
         "observed_at": fixture_repo["now"].isoformat(), "status": "passed",
         "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
@@ -266,4 +276,47 @@ def test_plan_requires_fresh_snapshot_coverage_stamp(fixture_repo):
     feed["sources"]["snapshot_sha256"] = digest(fixture_repo["snapshot"])
     write_json(fixture_repo["feed"], feed)
     with pytest.raises(ValueError, match="timestamp_missing:snapshot_coverage"):
+        build(fixture_repo)
+
+
+def test_plan_excludes_eligible_arms_without_recorded_specialty(fixture_repo):
+    arms = json.loads(fixture_repo["arms"].read_text())
+    arms["arms"].append({"arm_id": "arm-b", "selectable": True,
+        "endpoint": {"route_id": "test::b", "provider": "other-provider", "url": "https://example.invalid/b"},
+        "model_version": "other-model@1", "status": "candidate"})
+    write_json(fixture_repo["arms"], arms)
+    census = json.loads(fixture_repo["census"].read_text())
+    census["arms"].append({"arm_id": "arm-b", "verdict": "eligible"})
+    write_json(fixture_repo["census"], census)
+    snapshot = json.loads(fixture_repo["snapshot"].read_text())
+    snapshot["arms"]["arm-b"] = {fixture_repo["now"].date().isoformat(): {"draws": 0}}
+    snapshot["budgets"]["arm-b"] = {"reset_window": "daily", "reset_tz": "UTC"}
+    write_json(fixture_repo["snapshot"], snapshot)
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["arms"].append({"arm_id": "arm-b", "status": "eligible", "defer_reasons": []})
+    feed["pool"]["eligible"].append("arm-b")
+    feed["pool"]["eligible_count"] = 2
+    feed["sources"]["arms_sha256"] = digest(fixture_repo["arms"])
+    feed["sources"]["census_sha256"] = digest(fixture_repo["census"])
+    feed["sources"]["snapshot_sha256"] = digest(fixture_repo["snapshot"])
+    write_json(fixture_repo["feed"], feed)
+    plan = build(fixture_repo)
+    assert plan["excluded_arms"] == [{"arm_id": "arm-b", "reason": "specialty_unestablished"}]
+    assert set(plan["worker_instance_keys"]) == {"arm-a"}
+
+
+def test_records_reject_cohort_changed_after_plan(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    cohort["manager_instances"]["incumbent-native"]["context"] = "changed-after-freeze"
+    with pytest.raises(ValueError, match="plan_cohort_digest_mismatch"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [])
+
+
+def test_plan_rejects_pair_count_below_registered_minimum(fixture_repo):
+    design = json.loads(fixture_repo["design"].read_text())
+    design["design"]["accumulation"]["minimum_completed_matched_pairs"] = 2
+    write_json(fixture_repo["design"], design)
+    with pytest.raises(ValueError, match="planned_pairs_below_minimum"):
         build(fixture_repo)

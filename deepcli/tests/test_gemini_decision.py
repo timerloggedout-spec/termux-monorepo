@@ -66,7 +66,8 @@ def test_gemini_decide_rejects_out_of_range_scores():
         )
 
 
-def test_decide_check_marks_gemini_scores_uncalibrated():
+def test_decide_check_marks_gemini_scores_uncalibrated(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     result = asyncio.run(decide_check(
         "candidate text", {"quality": "0..1 quality"},
         transport=_transport, provider="gemini"))

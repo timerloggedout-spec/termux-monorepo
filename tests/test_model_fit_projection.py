@@ -1,6 +1,7 @@
 import copy
 import unittest
 
+from she.metrics.model_fit import comparability_groups
 from she.metrics.model_fit_projection import project_model_fit_view
 
 
@@ -56,6 +57,7 @@ class ModelFitProjectionTest(unittest.TestCase):
                 "ece_method": "equal_width",
             },
         }
+        self.pfe["comparability"] = comparability_groups(self.pfe)
 
     def experiment(self, experiment_id, status, *, cohort="cohort-1", instance_key=None):
         return {

@@ -342,3 +342,18 @@ def test_records_report_sample_ratio_mismatch_for_incomplete_pair(fixture_repo):
     assert summary["sample_ratio_mismatch"]["verdict"] == "FAIL"
     assert summary["matched_pair_count"] == 0
     assert summary["minimum_met"] is False
+
+
+def test_plan_rejects_future_pool_feed(fixture_repo):
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["generated_at"] = (fixture_repo["now"] + timedelta(minutes=5)).isoformat()
+    write_json(fixture_repo["feed"], feed)
+    with pytest.raises(ValueError, match="timestamp_from_future:feed"):
+        build(fixture_repo)
+
+
+def test_plan_requires_timezone_aware_clock(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import build_plan
+    with pytest.raises(ValueError, match="now_timezone_missing"):
+        build_plan(fixture_repo["root"], fixture_repo["design"], fixture_repo["feed"],
+            fixture_repo["snapshot"], fixture_repo["cohort"], fixture_repo["now"].replace(tzinfo=None))

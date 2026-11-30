@@ -1418,3 +1418,26 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+
+  - id: gvs5h-doe-pool-tournaments
+    title: "GVS5H ledger orchestration adapted to DoE participant-pool tournaments"
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/gvs5h-doe-pool-tournaments/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+      - id: ChatGPT
+        role: author+executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - feat/gvs5h-doe-pool-tournaments-20261130
+    gates_required:
+      - repo-gate
+      - termux-smoke
+      - siglary-validation
+      - refTemplates-eval

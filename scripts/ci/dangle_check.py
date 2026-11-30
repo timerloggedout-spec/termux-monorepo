@@ -139,7 +139,7 @@ def workflow_surfaces(text):
             if key == "group" and "concurrency" in keys:
                 out.append(("concurrency.group", val, i))
             if key == "run":
-                for sm in re.finditer(r"(scripts/[\w./-]+)", val):
+                for sm in SCRIPT_PATH_RE.finditer(val):
                     out.append(("run.script", sm.group(1), i))
             stack.append((indent, key))
     return out

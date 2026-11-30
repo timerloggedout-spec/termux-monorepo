@@ -22,3 +22,5 @@
 - Workflow hooks: docs/ops/REFTEMPLATES-WORKFLOW-HOOKS.md
 
 All slots are continuous repopulate / upgrade / score targets — not a one-shot dump. Live gitlinks require a real custom fork, immutable reviewed pin, compatibility evidence, and passing gates.
+
+- Bra–Ket mathematical notation FOSS references: smods/INSPIRATION-SOURCES.md → “FOSS mathematical notation + quantum toolchain references” (metadata-only; no live pins).

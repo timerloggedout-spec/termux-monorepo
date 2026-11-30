@@ -61,4 +61,4 @@ PFE records link to the existing experiment/cohort and configured-instance ident
 
 ## MoneyBall / 3L0 boundary
 
-PFE is a read-only evidence provider. The first release leaves `3l0.moneyball.v1`, `moneyball-plane/v2`, Elo/role scores, manager weights, and routing behavior unchanged. Any later score axis requires out-of-sample incremental-value evidence and a separately versioned, intake-fixed decision rule.
+PFE is a 3L0-owned measurement input and read-only diagnostic view. The first release leaves `3l0.moneyball.v1`, `moneyball-plane/v2`, Elo/role score records, manager weights, and routing behavior unchanged. MoneyBall consumes 3L0 score artifacts through its existing in-repo seam. Any later PFE-derived score axis requires out-of-sample incremental-value evidence and a separately versioned, intake-fixed decision rule.

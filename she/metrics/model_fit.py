@@ -260,3 +260,11 @@ def comparability_group(
         separators=(",", ":"),
     ).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
+
+
+def comparability_groups(record: Mapping[str, Any]) -> dict[str, str | None]:
+    """Return both token-normalized and byte-normalized comparison groups."""
+    return {
+        "token": comparability_group(record, normalization="token"),
+        "byte": comparability_group(record, normalization="byte"),
+    }

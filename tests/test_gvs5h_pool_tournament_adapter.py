@@ -42,6 +42,13 @@ def stamp(role, context, prompt_variant=None):
 @pytest.fixture
 def fixture_repo(tmp_path):
     now = datetime(2026, 11, 30, 22, 0, tzinfo=timezone.utc)
+    task_path = tmp_path / "tasks/task-a.md"
+    task_path.parent.mkdir(parents=True, exist_ok=True)
+    task_path.write_text("Frozen test task content\n")
+    rubric_path = write_json(tmp_path / "rubrics/code-v1.json", {"rubric": "deterministic-v1"})
+    incumbent_policy_path = write_json(tmp_path / "policies/incumbent.json", {"policy": "incumbent"})
+    gvs5h_policy_path = write_json(tmp_path / "policies/gvs5h.json", {"policy": "gvs5h-ledger-v1"})
+    inference_path = write_json(tmp_path / "configs/manager-inference.json", {"temperature": 0, "top_p": 1})
     arms_path = write_json(tmp_path / "ops/dispatch/build-arms.json", {
         "schema": "build-arms/v1", "arms": [{"arm_id": "arm-a", "selectable": True,
             "endpoint": {"route_id": "test::model", "provider": "test-provider", "url": "https://example.invalid/invoke"},
@@ -82,17 +89,17 @@ def fixture_repo(tmp_path):
         "schema": "gvs5h-manager-cohort/v1", "cohort_state": "frozen", "cohort_id": "cohort-1",
         "baseline_sha": "a"*40, "candidate_sha": "b"*40,
         "randomization_seed": 17, "repetitions": 1,
-        "rubric": {"ref": "rubrics/code-v1.json", "sha256": "d"*64},
+        "rubric": {"ref": "rubrics/code-v1.json", "sha256": digest(rubric_path)},
         "environment_fingerprint": "e"*64, "tool_inventory_sha256": "f"*64,
-        "manager_policy_artifacts": {"incumbent-native": {"ref": "policies/incumbent.json", "sha256": "1"*64},
-                                    "gvs5h-ledger-v1": {"ref": "policies/gvs5h.json", "sha256": "2"*64}},
+        "manager_policy_artifacts": {"incumbent-native": {"ref": "policies/incumbent.json", "sha256": digest(incumbent_policy_path)},
+                                    "gvs5h-ledger-v1": {"ref": "policies/gvs5h.json", "sha256": digest(gvs5h_policy_path)}},
         "resource_ceiling": {"wall_clock_seconds": 600, "total_tokens": 50000, "tool_calls": 50,
                              "cost": {"amount": 1.0, "currency": "USD"}},
         "tasks": [{"task_id": "task-a", "capability_class": "code", "task_family": "code-generation",
-                   "difficulty_stratum": "medium", "task_ref": "tasks/task-a.md", "task_sha256": "c"*64,
+                   "difficulty_stratum": "medium", "task_ref": "tasks/task-a.md", "task_sha256": digest(task_path),
                    "required_specialties": ["agent-loop build (code)"]}],
         "manager_inference_settings": {"provider": "test-provider", "model": "test-model@1",
-            "ref": "configs/manager-inference.json", "sha256": "3"*64},
+            "ref": "configs/manager-inference.json", "sha256": digest(inference_path)},
         "manager_instances": {"incumbent-native": stamp("manager", "manager-shared", "incumbent"),
                               "gvs5h-ledger-v1": stamp("manager", "manager-shared", "gvs5h")},
         "worker_instances": {"arm-a": stamp("worker", "arm-a")},
@@ -103,7 +110,9 @@ def fixture_repo(tmp_path):
     schema_path = tmp_path / "docs/ops/corpus/EXPERIMENT.schema.json"
     schema_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "docs/ops/corpus/EXPERIMENT.schema.json", schema_path)
-    return {"root": tmp_path, "now": now, "arms": arms_path, "census": census_path,
+    return {"root": tmp_path, "now": now, "task_path": task_path, "rubric_path": rubric_path,
+            "incumbent_policy_path": incumbent_policy_path, "gvs5h_policy_path": gvs5h_policy_path,
+            "inference_path": inference_path, "arms": arms_path, "census": census_path,
             "registry": registry_path, "specialty": specialty_path, "snapshot": snapshot_path,
             "feed": feed_path, "design": design_path, "cohort": cohort_path}
 
@@ -500,4 +509,18 @@ def test_plan_rejects_manager_tools_confounded_pair(fixture_repo):
         role=stamp_value["role"], moniker=stamp_value["moniker"], context=stamp_value["context"])
     write_json(fixture_repo["cohort"], cohort)
     with pytest.raises(ValueError, match="manager_non_policy_config_mismatch:tools"):
+        build(fixture_repo)
+
+
+@pytest.mark.parametrize(("artifact_key", "label"), [
+    ("task_path", "task:task-a"),
+    ("rubric_path", "rubric"),
+    ("incumbent_policy_path", "manager_policy:incumbent-native"),
+    ("gvs5h_policy_path", "manager_policy:gvs5h-ledger-v1"),
+    ("inference_path", "manager_inference_settings"),
+])
+def test_plan_rejects_frozen_artifact_digest_mismatch(fixture_repo, artifact_key, label):
+    path = fixture_repo[artifact_key]
+    path.write_text(path.read_text() + "changed\n")
+    with pytest.raises(ValueError, match=f"cohort_artifact_digest_mismatch:{label}"):
         build(fixture_repo)

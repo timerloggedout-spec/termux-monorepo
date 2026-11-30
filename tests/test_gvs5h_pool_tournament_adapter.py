@@ -25,8 +25,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def stamp(role, context):
-    p = ik.sha256_text(f"prompt:{role}")
+def stamp(role, context, prompt_variant=None):
+    p = ik.sha256_text(f"prompt:{role}:{prompt_variant or context}")
     t = ik.tools_sha256(["ledger_read", "task_write"])
     return {
         "provider": "test-provider", "model": "test-model@1",
@@ -91,8 +91,10 @@ def fixture_repo(tmp_path):
         "tasks": [{"task_id": "task-a", "capability_class": "code", "task_family": "code-generation",
                    "difficulty_stratum": "medium", "task_ref": "tasks/task-a.md", "task_sha256": "c"*64,
                    "required_specialties": ["agent-loop build (code)"]}],
-        "manager_instances": {"incumbent-native": stamp("manager", "incumbent"),
-                              "gvs5h-ledger-v1": stamp("manager", "gvs5h")},
+        "manager_inference_settings": {"provider": "test-provider", "model": "test-model@1",
+            "ref": "configs/manager-inference.json", "sha256": "3"*64},
+        "manager_instances": {"incumbent-native": stamp("manager", "manager-shared", "incumbent"),
+                              "gvs5h-ledger-v1": stamp("manager", "manager-shared", "gvs5h")},
         "worker_instances": {"arm-a": stamp("worker", "arm-a")},
     }
     cohort_path = write_json(tmp_path / "experiments/doe/gvs5h-manager-version-arena/COHORT.json", cohort)
@@ -475,3 +477,27 @@ def test_cohort_template_validates_as_unfrozen_template():
     template = json.loads((ROOT / "experiments/doe/gvs5h-manager-version-arena/COHORT.template.json").read_text())
     jsonschema.Draft202012Validator(schema).validate(template)
     assert template["cohort_state"] == "template"
+
+
+def test_plan_rejects_manager_model_confounded_pair(fixture_repo):
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    stamp_value = cohort["manager_instances"]["gvs5h-ledger-v1"]
+    stamp_value["model"] = "other-model@1"
+    stamp_value["instance_key"] = ik.instance_key(provider=stamp_value["provider"], model=stamp_value["model"],
+        system_prompt_sha256=stamp_value["system_prompt"]["sha256"], tools_sha256_=stamp_value["tools"]["sha256"],
+        role=stamp_value["role"], moniker=stamp_value["moniker"], context=stamp_value["context"])
+    write_json(fixture_repo["cohort"], cohort)
+    with pytest.raises(ValueError, match="manager_provider_model_mismatch"):
+        build(fixture_repo)
+
+
+def test_plan_rejects_manager_tools_confounded_pair(fixture_repo):
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    stamp_value = cohort["manager_instances"]["gvs5h-ledger-v1"]
+    stamp_value["tools"]["sha256"] = "9"*64
+    stamp_value["instance_key"] = ik.instance_key(provider=stamp_value["provider"], model=stamp_value["model"],
+        system_prompt_sha256=stamp_value["system_prompt"]["sha256"], tools_sha256_=stamp_value["tools"]["sha256"],
+        role=stamp_value["role"], moniker=stamp_value["moniker"], context=stamp_value["context"])
+    write_json(fixture_repo["cohort"], cohort)
+    with pytest.raises(ValueError, match="manager_non_policy_config_mismatch:tools"):
+        build(fixture_repo)

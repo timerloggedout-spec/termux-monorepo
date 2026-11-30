@@ -54,6 +54,21 @@ class ModelFitMetrics:
         return asdict(self)
 
 
+@dataclass(frozen=True)
+class CalibrationMetrics:
+    """Immutable calibration summary with its binning protocol."""
+
+    sample_count: int
+    brier_score: float
+    ece: float
+    ece_bins: int
+    ece_method: str = "equal_width"
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-compatible dictionary of the calibration summary."""
+        return asdict(self)
+
+
 def predictive_fit(
     logprobs: Iterable[float],
     *,
@@ -185,6 +200,25 @@ def expected_calibration_error(
         accuracy = sum(bucket_outcomes) / len(bucket_outcomes)
         error += (len(bucket_confidence) / count) * abs(accuracy - confidence)
     return error
+
+
+def calibration_metrics(
+    probabilities: Iterable[float],
+    outcomes: Iterable[int | bool],
+    *,
+    bins: int = 10,
+) -> CalibrationMetrics | None:
+    """Return Brier and ECE together with sample count and binning method."""
+    probs, labels = _binary_pairs(probabilities, outcomes)
+    if not probs:
+        _count(bins, "bins", allow_zero=False)
+        return None
+    return CalibrationMetrics(
+        sample_count=len(probs),
+        brier_score=brier_score(probs, labels) or 0.0,
+        ece=expected_calibration_error(probs, labels, bins=bins) or 0.0,
+        ece_bins=bins,
+    )
 
 
 def comparability_group(

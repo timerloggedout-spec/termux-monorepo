@@ -18,7 +18,7 @@ NORMALIZE EVENT -> CLASSIFY OPERATION -> EVALUATE POLICY
     |                                  +--> DENY
     |                                  +--> ESCALATE
     v
-HOTL OVERSIGHT + ESCALATION LADDER
+AUTONOMOUS EXECUTION + POLICY-GATED ESCALATION
     |
     +--> E0 agent self-recovery
     +--> E1 specialist-agent / peer review
@@ -103,7 +103,7 @@ Policy tiers:
 | External network / MCP | Require admitted server, tool capability, and authorization scope |
 | Destructive mutation | DENY unless an explicit policy and runtime approval authorize it |
 | Credential access / secret mutation | ESCALATE to credential owner; HITL authorization required |
-| Workflow / branch-protection / governance mutation | ESCALATE to repository operator authority |
+| Workflow / branch-protection / governance mutation | ESCALATE to repository operator authority; HITL authorization required |
 | Unknown or unclassified | DENY for consequential operations |
 
 Enforcement precedence:
@@ -121,21 +121,21 @@ Failure defaults:
 - Review-capable runtimes: return ESCALATE and suspend the affected action until the approval reference is recorded.
 - Runtimes without an escalation result: DENY and surface the configured escalation path.
 
-## 4. HOTL-first escalation and HITL policy
+## 4. HOTL (Human-Out-of-the-Loop) autonomy model and HITL policy
 
-HOTL (human-on-the-loop) is the default oversight posture. The agent operates within a versioned, pre-authorized envelope; continuously records evidence; exposes health, risk, and exception signals; and supports human intervention. Oversight uses dashboards, event alerts, sampling, and threshold-based review. HOTL does not mean that a human must approve every tool call.
+HOTL means the human is outside the operational control loop. The agent executes routine work autonomously inside a versioned, pre-authorized envelope. Routine execution requires no human monitoring, approval, review, or intervention. The agent enforces policy, records evidence, validates postconditions, and resolves recoverable failures through bounded agent-side escalation. Humans define and authorize the policy envelope outside the run; they enter the operational loop only when a specific escalation requires a reserved human decision.
 
-HITL (human-in-the-loop) is a specific authorization gate. Invoke it only after the escalation policy has classified the issue and exhausted applicable agent-side recovery, or immediately when a policy reserves the decision to a human authority.
+HITL (human-in-the-loop) is the exceptional authorization gate. Invoke it after applicable agent-side recovery and escalation, except when policy reserves a decision to a named human authority; those actions route directly to HITL before execution. A human decision is bound to the exact action, resource, policy version, source SHA, scope, and expiry.
 
 ### Escalation ladder
 
 | Tier | Route | Agent behavior | Human involvement |
 |---|---|---|---|
-| E0 | Agent self-recovery | Diagnose, validate, bounded retry, or choose a safe alternative within current authorization | HOTL telemetry only |
-| E1 | Specialist agent / peer review | Delegate bounded analysis with least privilege; reconcile evidence and return a recommendation | HOTL alert on material findings |
-| E2 | Supervisor agent / designated operations queue | Re-evaluate policy, scope, evidence quality, and recovery budget; isolate the affected action | HOTL notification; safe independent work may continue |
+| E0 | Agent self-recovery | Diagnose, validate, bounded retry, or choose a safe alternative within current authorization | None; autonomous recovery |
+| E1 | Specialist agent / peer review | Delegate bounded analysis with least privilege; reconcile evidence and return a recommendation | None; agent-to-agent escalation |
+| E2 | Supervisor agent / automated operations queue | Re-evaluate policy, scope, evidence quality, and recovery budget; isolate the affected action | None; automated supervisory resolution |
 | E3 | HITL decision | Hold the affected action and present a decision packet to the required role | Explicit approval, rejection, or risk acceptance |
-| E4 | Deny / abort / safe hold | Preserve state, stop the affected path, record reason and recovery options | Human intervention only to authorize a new compliant path |
+| E4 | Deny / abort / safe hold | Preserve state, stop the affected path, record reason and recovery options | Human involvement only through a new, authorized HITL decision or policy change |
 
 ### Escalation triggers
 
@@ -162,13 +162,14 @@ Assess human input by authenticated role, scope, evidence, and decision rights�
 
 ### HOTL operating rules
 
-- Default to HOTL for routine authorized work; use sampled review and event-driven alerts proportionate to impact.
-- Show exception queues, unresolved escalations, policy drift, repeated failures, and intervention history.
-- Permit an operator to pause or stop an active run through the strongest available control boundary.
+- Execute routine authorized work autonomously; keep humans outside the run-time decision and execution loop.
+- Resolve routine failures through bounded E0/E1/E2 agent escalation without human paging or approval.
+- Route only policy-reserved decisions, exceptional residual risk, and unresolved high-impact cases to E3 HITL.
+- Preserve an out-of-band emergency stop capability as a safety boundary; emergency stop does not create permission to resume.
 - Require a durable receipt for every escalation, decision, override, and resumed action.
 - Bind approvals to action, resource, policy version, source SHA, scope, and expiry; invalidate approvals when those bindings change.
-- Treat silence, timeout, unavailable reviewers, and ambiguous approval as unresolved; preserve the safe hold.
-- Keep a human override distinct from a policy exception. An override may stop or narrow work immediately; a policy exception requires the designated policy owner and a recorded rationale.
+- Treat silence, timeout, unavailable approvers, and ambiguous approval as unresolved; preserve the safe hold.
+- Keep a human stop/override distinct from a policy exception. Resumption requires a new compliant authorization; a policy exception requires the designated policy owner and a recorded rationale.
 
 ## 5. MCP tool error contract
 
@@ -235,22 +236,22 @@ The first pilot should implement a local, offline adapter fixture and one select
 2. Unknown event types and malformed JSON fail with stable reason codes.
 3. Pre-tool DENY blocks invocation in every runtime claiming enforcement support.
 4. ESCALATE creates a durable hold; runtimes without escalation support deny and route to the configured queue.
-5. HOTL routine work proceeds within pre-authorized scope and produces sampled/threshold evidence.
-6. E0/E1/E2 recovery precedes HITL unless a reserved-authority trigger applies.
+5. HOTL routine work executes autonomously within pre-authorized scope, without routine human monitoring, approval, or intervention.
+6. E0/E1/E2 recovery precedes HITL unless a reserved-authority trigger requires direct HITL.
 7. E3 approvals bind to action, resource, policy hash, source SHA, scope, and expiry; stale approvals fail closed.
 8. The escalation schema validates closed records and rejects missing identity, malformed bindings, and unknown tiers/statuses.
 9. E4 timeout, absent authority, or hard-invariant conflict preserves the safe hold.
 10. Conflicting human assertions are checked against evidence and role authority; no authority is inferred from confidence or title alone.
-10. Hook timeout and malformed output follow the operation-class failure default.
-11. Duplicate hook delivery is idempotent by event ID.
-12. Post-tool records exit status, duration, outcome, and digest without raw payload retention.
-13. Changed-file validation runs only when a write event reports an actual change.
-14. JSON-RPC protocol errors and tool execution errors use distinct channels.
-15. Tool execution failures set `isError: true` and carry actionable content.
-16. Retryability is category-consistent and bounded; mutation retries require idempotency evidence.
-17. Empty successful query results remain distinct from permission failures.
-18. Prompt, completion, credential, header, argument, and file-content canaries are absent from all receipts/artifacts.
-19. Current-SHA repo-gate, termux-smoke, and proposal-lifecycle checks pass before promotion.
+11. Hook timeout and malformed output follow the operation-class failure default.
+12. Duplicate hook delivery is idempotent by event ID.
+13. Post-tool records exit status, duration, outcome, and digest without raw payload retention.
+14. Changed-file validation runs only when a write event reports an actual change.
+15. JSON-RPC protocol errors and tool execution errors use distinct channels.
+16. Tool execution failures set `isError: true` and carry actionable content.
+17. Retryability is category-consistent and bounded; mutation retries require idempotency evidence.
+18. Empty successful query results remain distinct from permission failures.
+19. Prompt, completion, credential, header, argument, and file-content canaries are absent from all receipts/artifacts.
+20. Current-SHA repo-gate, termux-smoke, and proposal-lifecycle checks pass before promotion.
 
 ## 9. Phasing
 
@@ -259,6 +260,6 @@ The first pilot should implement a local, offline adapter fixture and one select
 - Phase 2 — one local runtime pilot in observe mode, then enforcement for a narrow allowlist.
 - Phase 3 — MCP error adapters and retry policy, with idempotency tests.
 - Phase 4 — additional runtime adapters and GitHub Actions integration.
-- Phase 5 — longitudinal SHE/ATES projections, HOTL operations, and escalation calibration.
+- Phase 5 — longitudinal SHE/ATES projections, autonomous operations, and escalation calibration.
 
 Each phase retains a separate evidence record and promotion decision. A later phase does not inherit production authorization from an earlier phase.

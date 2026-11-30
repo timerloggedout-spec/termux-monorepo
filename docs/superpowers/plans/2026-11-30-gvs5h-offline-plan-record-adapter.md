@@ -63,7 +63,7 @@
 - [x] Test stale/future feeds, zero/duplicate eligibility, incomplete snapshot, source digest mismatch, unknown specialty, invalid instance keys, and manager provider/model/tools confounds.
 - [x] Run each new test and confirm the expected failure before implementation.
 - [x] Implement the smallest adapter functions to satisfy the tests.
-- [x] Run focused tests: 35 passed locally; repository DoE test module remains pending repository CI.
+- [x] Run focused tests: 36 passed locally; repository DoE test module remains pending repository CI.
 
 ### Task 3: Test schema-valid EXPERIMENT record generation
 

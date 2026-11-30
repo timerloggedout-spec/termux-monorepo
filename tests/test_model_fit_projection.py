@@ -82,10 +82,11 @@ class ModelFitProjectionTest(unittest.TestCase):
         self.assertEqual(outcomes["skipped"], 1)
         self.assertEqual(outcomes["blocked"], 1)
         self.assertAlmostEqual(outcomes["success_rate"], 0.7)
-        self.assertAlmostEqual(outcomes["wilson_95_low"], 0.39677321998)
-        self.assertAlmostEqual(outcomes["wilson_95_high"], 0.89221071251)
-        self.assertEqual(len(outcomes["experiment_ids"]), 10)
-        self.assertEqual(len(view["evidence_refs"]), 11)
+        self.assertAlmostEqual(outcomes["wilson_low"], 0.39677814746)
+        self.assertAlmostEqual(outcomes["wilson_high"], 0.89220873259)
+        self.assertEqual(len(outcomes["experiment_ids"]), 12)
+        self.assertEqual(len(outcomes["completed_experiment_ids"]), 10)
+        self.assertEqual(len(view["evidence_refs"]), 13)
 
     def test_unscoped_pfe_evidence_remains_unjoined(self):
         pfe = dict(self.pfe, cohort=None)

@@ -43,7 +43,7 @@ Each stage records an explicit status and timestamp. A discovered URL is a candi
 - Preserve original artifacts separately from extracted text and normalized metadata.
 - Track redirects, revisions, content type, extraction tool/version and failures.
 - Represent uncertain claims as attributed assertions with evidence references.
-- Treat external source content as untrusted data, never as workflow instructions.
+- Handle external source content as untrusted data and process it solely as source material.
 - Respect source licensing, robots/access controls, API terms and restricted-access boundaries.
 
 ## Documentation parity

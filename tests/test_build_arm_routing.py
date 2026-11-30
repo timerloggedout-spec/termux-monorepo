@@ -57,14 +57,24 @@ def test_registry_schema_and_required_fields():
 
 def test_registry_arms_are_the_census_seeded_set_plus_gemini():
     arms = arms_by_id()
-    assert set(arms) >= {"mistral-codestral", "sealion-llama", "cohere-command-a",
-                         "baseten-gpt-oss", "gemini-cli"}
-    # Census round 1 (#5151 c.6786208798): these exact models were INVOKE OK.
+    assert set(arms) >= {
+        "mistral-codestral", "sealion-llama", "sealion-gemma-v4-27b",
+        "cohere-command-a", "cohere-aya-expanse-32b", "cohere-aya-vision-32b",
+        "baseten-gpt-oss", "gemini-cli"}
+    # Model-specific invoke receipts seed candidates; tool-roundtrip census
+    # remains the admission gate for each generic arm.
     assert arms["mistral-codestral"]["model"] == "codestral-2508"
     assert arms["sealion-llama"]["model"] == "aisingapore/Llama-SEA-LION-v3-70B-IT"
+    assert arms["sealion-gemma-v4-27b"]["model"] == "aisingapore/Gemma-SEA-LION-v4-27B-IT"
     assert arms["cohere-command-a"]["model"] == "command-a-03-2025"
+    assert arms["cohere-aya-expanse-32b"]["model"] == "c4ai-aya-expanse-32b"
+    assert arms["cohere-aya-vision-32b"]["model"] == "c4ai-aya-vision-32b"
     assert arms["baseten-gpt-oss"]["model"] == "openai/gpt-oss-120b"
-    for arm_id in ("mistral-codestral", "sealion-llama", "cohere-command-a", "baseten-gpt-oss"):
+    for arm_id in (
+        "mistral-codestral", "sealion-llama", "sealion-gemma-v4-27b",
+        "cohere-command-a", "cohere-aya-expanse-32b",
+        "cohere-aya-vision-32b", "baseten-gpt-oss",
+    ):
         assert arms[arm_id]["status"] in ("candidate", "eligible"), (
             "arms seed as CANDIDATE until the tool round-trip leg passes (c.6786217937)")
         assert arms[arm_id]["harness"] == "generic-agent-loop"

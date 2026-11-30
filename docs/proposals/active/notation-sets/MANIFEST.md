@@ -137,4 +137,4 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Candidate Matrice crosswalk: [CAVEMAN-MICRO-DENSE-V2.md](./CAVEMAN-MICRO-DENSE-V2.md).
 - Nomenclature records and source evidence: [seed.json](./nomenclature-matrix/seed.json) · [RESEARCH-SOURCES.md](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - FOSS reference-only sources: [refTemplates/smods/INSPIRATION-SOURCES.md](../../../../refTemplates/smods/INSPIRATION-SOURCES.md).
-- All entries remain candidate pending Linguist class ruling and domain review; no external dependency or live gitlink is adopted.
+- Candidate status persists pending Linguist class ruling and domain review; external dependencies and live gitlinks remain unadopted.

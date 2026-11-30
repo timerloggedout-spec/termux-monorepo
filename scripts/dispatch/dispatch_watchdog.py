@@ -168,10 +168,20 @@ def queued_since(issue: dict, comments: list) -> datetime:
 
 def has_claim(issue: dict, comments: list) -> bool:
     labels = {l["name"] for l in issue.get("labels") or []}
-    if "dispatch-claimed" in labels:
-        return True
-    return any(CLAIM_MARKER in (c.get("body") or "")
-               for c in comments)
+    claim_positions = [
+        i for i, comment in enumerate(comments)
+        if CLAIM_MARKER in (comment.get("body") or "")
+    ]
+    release_positions = [
+        i for i, comment in enumerate(comments)
+        if auto_claim.LEASE_RELEASE_MARKER in (comment.get("body") or "")
+    ]
+    if claim_positions:
+        # Comments are returned oldest-first. A later lease-release
+        # event supersedes the previous claim, even if a stale label
+        # survived a partial API failure.
+        return max(claim_positions) > max(release_positions, default=-1)
+    return "dispatch-claimed" in labels
 
 
 def _posted(comments: list, marker: str) -> bool:
@@ -520,12 +530,18 @@ _FEED_STATES = {"claimed": "claimed", "escalated": "escalated"}
 
 
 def claim_of(comments: list) -> dict | None:
-    """The claim of record from the first PRODUCER CLAIM comment:
-    {by, at} -- by = the claiming role (header or `- role:` line, else
-    the `- producer:` line), at = the comment's `- claimed at:` stamp,
-    else the comment's own creation time. None when no claim comment
-    exists (a label-only claim carries no by/at of record)."""
-    for c in comments:
+    """The latest active PRODUCER CLAIM comment, or None after release."""
+    claim_positions = [
+        i for i, comment in enumerate(comments)
+        if CLAIM_MARKER in (comment.get("body") or "")
+    ]
+    release_positions = [
+        i for i, comment in enumerate(comments)
+        if auto_claim.LEASE_RELEASE_MARKER in (comment.get("body") or "")
+    ]
+    if not claim_positions or max(release_positions, default=-1) > max(claim_positions):
+        return None
+    for c in reversed(comments):
         body = c.get("body") or ""
         if CLAIM_MARKER not in body:
             continue

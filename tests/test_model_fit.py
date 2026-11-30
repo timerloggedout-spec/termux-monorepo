@@ -9,6 +9,7 @@ from she.metrics.model_fit import (
     CalibrationMetrics,
     calibration_metrics,
     comparability_group,
+    comparability_groups,
     expected_calibration_error,
     brier_score,
     predictive_fit,
@@ -130,6 +131,10 @@ class ModelFitReducerTest(unittest.TestCase):
 
     def test_comparability_is_unavailable_when_required_metadata_is_missing(self):
         self.assertIsNone(comparability_group({"corpus_sha256": "a" * 64}))
+        self.assertEqual(
+            comparability_groups({"corpus_sha256": "a" * 64}),
+            {"token": None, "byte": None},
+        )
 
 
 class ModelFitSchemaTest(unittest.TestCase):

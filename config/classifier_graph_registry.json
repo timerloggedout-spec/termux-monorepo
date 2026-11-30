@@ -1,7 +1,7 @@
 {
   "schema_version": "classifier.graph-registry.v1",
   "registry_id": "termux-monorepo-classifier-graph-tournament",
-  "registry_version": "0.9.0",
+  "registry_version": "0.9.1",
   "catalog": {
     "path": "config/system_one_catalog.json",
     "schema": "system-one-catalog/1"
@@ -1661,11 +1661,11 @@
   "classifier_estate": {
     "path": "ops/classifiers/classifiers-feed.json",
     "schema": "classifiers-feed/v1",
-    "snapshot_date": "2026-11-02",
-    "unit_count": 71,
+    "snapshot_date": "2026-11-30",
+    "unit_count": 72,
     "states": {
       "live": 43,
-      "dormant": 26,
+      "dormant": 27,
       "dead": 2
     },
     "groups": [
@@ -1678,9 +1678,9 @@
       },
       {
         "group_name": "deepcli observatory",
-        "units": 3,
+        "units": 4,
         "live": 3,
-        "dormant": 0,
+        "dormant": 1,
         "dead": 0
       },
       {
@@ -1944,6 +1944,13 @@
       "operational_state": "infrastructure_reference",
       "source_ref": "config/system_one_catalog.json#S5-11",
       "notes": "Infrastructure catalog entry; retained in its declared adapter/runtime/directory layer and excluded from model-candidate counts."
+    },
+    {
+      "catalog_entry_id": "S4-17",
+      "layer": "adapter",
+      "operational_state": "infrastructure_reference",
+      "source_ref": "config/system_one_catalog.json#S4-17",
+      "notes": "Gemini generateContent responseJsonSchema adapter for typed Choice/Score/Noul decisions; provider entitlement and live decision execution remain unverified. Adapter infrastructure only, excluded from native model-candidate counts."
     }
   ],
   "implementation_competition": {

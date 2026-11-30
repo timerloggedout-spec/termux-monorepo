@@ -388,6 +388,6 @@ SG007 invokes `⊩` and `≟` before registration, which conflicts with the mand
 | Tensor product | &#124;ψ⟩ ⊗ &#124;φ⟩ | composite vector | math-register use of existing ⊗; repository Siglary meaning remains scoped separately |
 | Rank-one projector | &#124;ψ⟩⟨ψ| | projector for normalized &#124;ψ⟩ | candidate symbolic expression |
 
-**Class boundary:** ⟨, |, and ⟩ function as structural delimiters. Keep them outside the pictographic GLYPH inventory and route their formal-class assignment to Linguist. This entry adds no glyph or chord and does not create a fourth Siglary class. The Nomenclature Matrix records the constructs as symbolic_notation labels; all new records remain candidate.
+**Class boundary:** ⟨, |, and ⟩ function as structural delimiters. Keep them outside the pictographic GLYPH inventory and route their formal-class assignment to Linguist. This entry preserves the current three-class Siglary taxonomy and requests Linguist ruling before any class expansion. The Nomenclature Matrix records the constructs as symbolic_notation labels; each new record remains candidate.
 
 **Register boundary:** ⊗ denotes tensor product in the mathematical register. The existing Siglary repository-register meaning “constrained combine” remains unchanged and separately scoped.

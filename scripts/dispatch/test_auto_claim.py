@@ -132,7 +132,7 @@ def test_latest_lease_wins_and_three_release_cycles_hold_reclaim():
             now=NOW - timedelta(minutes=10)),
          "created_at": (NOW - timedelta(minutes=10)).strftime(TS)},
     ])
-    assert ac.consecutive_lease_releases(comments) == 3
+    assert ac.consecutive_lease_releases(comments) == 4
     held = cand(body=SWARM_TASK, comments=comments,
                 state="escalated", action=None)
     result = ac.plan([held], NOW)

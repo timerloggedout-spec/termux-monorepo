@@ -49,7 +49,7 @@ Preserve missing values as JSON null with an explicit status; reserve zero for a
 
 ## Calibration separation
 
-The reducer also exposes Brier score and equal-width expected calibration error over labeled binary outcomes. These are calibration measures and stay distinct from predictive-fit metrics. ECE results must travel with their bin count and method; report Brier and reliability data alongside ECE.
+The reducer exposes a calibration summary over labeled binary outcomes: sample count, Brier score, equal-width ECE, bin count, and method. Store it in the optional calibration object and keep it analytically distinct from predictive-fit metrics.
 
 ## Privacy boundary
 

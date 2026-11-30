@@ -371,3 +371,23 @@ The proposed `zero precedence` statement needs an operator grammar and parenthes
 The frame reuses `⊗` and `▶` in roles that need explicit alignment with their registered meanings.
 
 SG007 invokes `⊩` and `≟` before registration, which conflicts with the mandate's registered-symbol requirement. Preserve the supplied row and defer resolution to Linguist.
+
+
+## Domain notation extension — Dirac Bra–Ket (NSE-025 candidate)
+
+**Domain:** quantum mechanics · quantum information · complex linear algebra. **Disposition:** candidate notation family; Linguist class ruling pending. Full source-backed semantics, Unicode/TeX representation, FOSS survey, and acceptance tests: [BRA-KET-RESEARCH.md](BRA-KET-RESEARCH.md).
+
+| Construct | Canonical form | Typed meaning | Matrice disposition |
+|---|---|---|---|
+| Ket | |ψ⟩ | vector in complex Hilbert space | candidate domain notation |
+| Bra | ⟨φ| | dual vector / adjoint-associated covector | candidate domain notation |
+| Inner product | ⟨φ|ψ⟩ | scalar pairing | candidate symbolic expression |
+| Outer product | |ψ⟩⟨φ| | linear operator | candidate symbolic expression |
+| Matrix element | ⟨φ|A|ψ⟩ | scalar operator matrix element | candidate symbolic expression |
+| Adjoint | A† | Hilbert-space adjoint | candidate formal operator; Linguist ruling pending |
+| Tensor product | |ψ⟩ ⊗ |φ⟩ | composite vector | math-register use of existing ⊗; repository Siglary meaning remains scoped separately |
+| Rank-one projector | |ψ⟩⟨ψ| | projector for normalized |ψ⟩ | candidate symbolic expression |
+
+**Class boundary:** ⟨, |, and ⟩ function as structural delimiters. Keep them outside the pictographic GLYPH inventory and route their formal-class assignment to Linguist. This entry adds no glyph or chord and does not create a fourth Siglary class. The Nomenclature Matrix records the constructs as symbolic_notation labels; all new records remain candidate.
+
+**Register boundary:** ⊗ denotes tensor product in the mathematical register. The existing Siglary repository-register meaning “constrained combine” remains unchanged and separately scoped.

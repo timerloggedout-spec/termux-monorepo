@@ -212,7 +212,7 @@ n_{blocks}=\left\lceil
 \right\rceil
 \]
 
-For (α=0.05), (1-β=0.80), and (m=7) confirmatory contrasts, Wolfram evaluation gives (z_{critical}=2.6901095272), (z_{power}=0.8416212336), and squared-sum coefficient (12.4731221663). The exact paired-proportion calculation and pilot-estimated (q) determine the locked confirmatory block count.
+For α=0.05, target power 1−β=0.80, and m=7 confirmatory contrasts, Wolfram evaluation gives `z_critical = 2.6901095272`, `z_power = 0.8416212336`, and squared-sum coefficient `12.4731221663`. The exact paired-proportion calculation and pilot-estimated (q) determine the locked confirmatory block count.
 
 ## MoneyBall / 3L0 integration
 

@@ -60,10 +60,10 @@
 - Produces: `build_plan(repo_root, design_path, feed_path, snapshot_path, cohort_path, now)` returning a deterministic `gvs5h-manager-plan/v1` object; CLI `plan` writes that object to the requested output path.
 
 - [x] Test fresh-feed admission, digest checks, specialty extraction, stamp validation, stable pair IDs, and randomized two-order pair assignment.
-- [x] Test stale/future feeds, zero eligibility, unavailable/incomplete snapshot, source digest mismatch, unknown specialty, and invalid instance keys.
+- [x] Test stale/future feeds, zero/duplicate eligibility, incomplete snapshot, source digest mismatch, unknown specialty, invalid instance keys, and manager provider/model/tools confounds.
 - [x] Run each new test and confirm the expected failure before implementation.
 - [x] Implement the smallest adapter functions to satisfy the tests.
-- [x] Run focused tests: 26 passed locally; repository DoE test module remains pending repository CI.
+- [x] Run focused tests: 28 passed locally; repository DoE test module remains pending repository CI.
 
 ### Task 3: Test schema-valid EXPERIMENT record generation
 
@@ -75,7 +75,7 @@
 - Consumes: validated plan, frozen cohort manifest, results JSONL, `EXPERIMENT.schema.json`.
 - Produces: one schema-valid EXPERIMENT record per manager or worker invocation plus a descriptive pair-coverage summary; no winner or promotion verdict.
 
-- [x] Test manager and worker instance resolution, one-record-per-invocation, paired joins, preserved failure states, duplicate/orphan result rejection, and schema validation.
+- [x] Test manager and worker instance resolution, one-record-per-invocation, paired joins, blocked/failed state preservation, duplicate/orphan results, roster/order integrity, sample-ratio mismatch, and schema validation.
 - [x] Run the new record tests and confirm expected failures before implementation.
 - [x] Implement record conversion and schema validation.
 - [x] Run focused tests: 26 passed locally; repository DoE tests remain pending repository CI.

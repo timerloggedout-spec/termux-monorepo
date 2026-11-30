@@ -191,8 +191,13 @@ HTML_REF = re.compile(r"(?:href|src)\s*=\s*\"([^\"]+)\"")
 HTML_ID = re.compile(r"id\s*=\s*\"([^\"]+)\"")
 
 def is_dynamic_reference(ref):
-    """Return true for HTML/JS template fragments rather than literal paths."""
-    return any(marker in ref for marker in (
+    """Return true when the target path is computed from an HTML/JS expression.
+
+    Query strings and fragments are separate from the local path: a dynamic
+    query or anchor must not hide a literal path that still needs checking.
+    """
+    path = ref.partition("#")[0].partition("?")[0]
+    return any(marker in path for marker in (
         "${", "'+", '"+', "esc(", "safeHref(", "+GH+", "+gh+", "+PR_URL"
     ))
 
@@ -239,7 +244,7 @@ def check_links(root):
             refs = [(m.group(1), text[:m.start()].count("\n") + 1)
                     for m in HTML_REF.finditer(text)]
         for refv, line in refs:
-            if is_dynamic_reference(refv):
+            if refv.startswith("#") and is_dynamic_reference(refv.partition("#")[2]):
                 continue
             if re.match(r"^(https?:|mailto:|tel:|data:|#)", refv):
                 if refv.startswith("#") and len(refv) > 1:
@@ -251,6 +256,8 @@ def check_links(root):
                 continue
             target, _, anchor = refv.partition("#")
             target = target.split("?")[0]
+            if is_dynamic_reference(target):
+                continue
             if not target:
                 continue
             tp = (p.parent / target).resolve()
@@ -261,7 +268,7 @@ def check_links(root):
             if not tp.exists():
                 findings.append(finding("dangling-link", rp, line, refv,
                                         "link"))
-            elif anchor:
+            elif anchor and not is_dynamic_reference(anchor):
                 anchors = None
                 if tp.suffix == ".html":
                     anchors = html_ids(tp)

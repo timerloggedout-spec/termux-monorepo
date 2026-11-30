@@ -28,4 +28,4 @@ Record execution status → task outcome → correctness → integration → reg
 
 ## Promotion
 
-The incumbent remains the default until an arm passes the pre-registered effect, uncertainty, invariant, resource, independent-validation, and repository-gate conditions. MoneyBall/3L0 receives a read-only PFE projection during the initial study.
+The incumbent remains the default until an arm passes the pre-registered effect, uncertainty, invariant, resource, independent-validation, and repository-gate conditions. 3L0 receives a read-only PFE diagnostic view during the initial study; MoneyBall continues to consume 3L0 score artifacts through its existing in-repo seam.

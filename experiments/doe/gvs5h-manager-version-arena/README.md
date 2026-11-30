@@ -63,13 +63,13 @@ The last inspected pool feed reports zero eligible arms and an unavailable ledge
 - `scripts/doe/pool_tournament_adapter.py plan` validates the pool feed, source digests, published snapshot, record-stated specialty assignments, and manager/worker instance keys. It emits versioned requests for Scout.
 - `scripts/doe/pool_tournament_adapter.py record` converts supplied manager/worker invocation outcomes into one existing EXPERIMENT record per invocation and a descriptive pair-coverage summary.
 
-Planning requires a pool feed no older than 48 hours, a census no older than 48 hours, and a complete published ledger snapshot no older than one hour. The adapter also verifies source-file digests and the source-recorded specialty table. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
+Planning requires a pool feed no older than 48 hours, a census no older than 48 hours, and a complete published ledger snapshot no older than one hour. The adapter also verifies source-file digests and the source-recorded specialty table. Both manager versions must share provider, model, inference-settings ref/hash, tools manifest, role, moniker, and context; policy-specific prompt hashes and resulting instance keys may differ. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
 
 The adapter runs offline. Its plan records `provider_dispatch=false` and `dispatch_calls=0`; Scout retains selection authority and execution remains on Mesh and existing dispatch workflows.
 
 ### Frozen cohort fields
 
-The cohort manifest freezes the baseline/candidate commit SHAs, manager policy artifact refs and SHA-256 values, task family and difficulty, task refs and content hashes, rubric ref/hash, environment fingerprint, tool-inventory hash, equal per-run resource ceilings, configured manager/worker stamps, randomization seed, and repetitions. A single shared resource-ceiling object applies to both versions in each pair.
+The cohort manifest freezes the baseline/candidate commit SHAs, manager policy artifact refs and SHA-256 values, shared manager provider/model and non-policy inference-settings ref/hash, task family and difficulty, task refs and content hashes, rubric ref/hash, environment fingerprint, tool-inventory hash, equal per-run resource ceilings, configured manager/worker stamps, randomization seed, and repetitions. A single shared resource-ceiling object applies to both versions in each pair.
 
 The cohort template carries `cohort_state: "template"`. Set `cohort_state: "frozen"` only after every required field and stamp has been populated and reviewed. The schema enforces the frozen contract.
 

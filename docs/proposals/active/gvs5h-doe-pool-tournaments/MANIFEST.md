@@ -42,7 +42,7 @@ Adapt the GVS5H fresh-context manager/worker shared-ledger method into the exist
 
 ## Boundary
 
-This increment delivers the source registration, architecture mapping, and candidate design. Runtime plan/record adapter work remains a follow-up item. Provider execution remains on Mesh and existing dispatch workflows. The campaign consumes existing registries, feeds, quota snapshots, and evidence schemas.
+This increment delivers the source registration, architecture mapping, two independent candidate designs, and the deterministic offline plan/record adapter. Live provider execution remains on Mesh and existing dispatch workflows and stays held pending fresh pool/quota admission evidence and a frozen cohort. The campaign consumes existing registries, feeds, quota snapshots, and evidence schemas.
 
 ## Process
 

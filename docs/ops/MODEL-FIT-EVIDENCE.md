@@ -26,7 +26,7 @@ nll_nats_per_utf8_byte = total_nll_nats / utf8_bytes
 bits_per_utf8_byte = nll_nats_per_utf8_byte / ln(2)
 ```
 
-Token-normalized values require a compatible tokenizer and scoring protocol. Byte-normalized values still require the same corpus hash, scoring, context, and boundary protocol. Preserve tokenizer identity and the derived comparability-group hash in every record.
+Token-normalized values require a compatible tokenizer and scoring protocol. Byte-normalized values still require the same corpus hash, scoring, context, and boundary protocol. Preserve tokenizer identity and separate token/byte comparability-group hashes in every record.
 
 ## Measurement kinds
 

@@ -1,6 +1,6 @@
-# Lane matrix status (2026-11-30T23:00:26Z)
+# Lane matrix status (2026-11-30T23:03:39Z)
 
-- Master: `f9414a6f13e61487db2d4431c1c783b83ff74157`
+- Master: `c5a36e3a63674ba8e1ada59ede56bc1ffa89a4b8`
 - Open PRs: **596**
 - Oldest: #47 (117.3d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -22,7 +22,7 @@
 
 | PR | Days | Lane | Reasons | Title |
 |---:|-----:|------|---------|-------|
-| #1436 | 40.68 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
+| #1436 | 40.69 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 30.28 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 27.78 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 27.09 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
@@ -39,19 +39,19 @@
 | #684 | 71.19 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 68.64 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 60.55 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
-| #990 | 59.68 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
+| #990 | 59.69 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 58.42 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 42.57 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
-| #1441 | 40.63 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
-| #1469 | 40.41 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
+| #1441 | 40.64 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
+| #1469 | 40.42 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1470 | 40.41 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
 | #1495 | 39.86 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
-| #1513 | 39.61 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
+| #1513 | 39.62 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 39.61 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 39.61 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.6 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
-| #1537 | 39.58 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
-| #1557 | 38.91 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
+| #1537 | 39.59 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
+| #1557 | 38.92 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 37.83 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 37.83 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 37.82 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |

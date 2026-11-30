@@ -50,6 +50,18 @@ on:
         description: "System One model id (server default when empty)"
         required: false
         default: ""
+      decision_provider:
+        description: "Optional typed-decision stage: none, native System One, or Gemini JSON adapter"
+        type: choice
+        options:
+          - none
+          - systemone
+          - gemini
+        default: none
+      decision_model:
+        description: "Gemini decision model id (used when decision_provider=gemini)"
+        required: false
+        default: "gemini-3.8-flash"
 
 permissions:
   contents: read
@@ -77,8 +89,23 @@ jobs:
           TRIAL_TASK: ${{ inputs.task }}
           SYSTEMONE_BASE_URL: ${{ inputs.systemone_url }}
           SYSTEMONE_MODEL: ${{ inputs.systemone_model }}
+          DECISION_PROVIDER: ${{ inputs.decision_provider }}
+          DECISION_MODEL: ${{ inputs.decision_model }}
         working-directory: deepcli
         run: |
+          DECIDE_ARGS=()
+          if [[ "$DECISION_PROVIDER" == "gemini" ]]; then
+            DECIDE_ARGS=(--decide --decide-provider gemini --decide-model "$DECISION_MODEL")
+          elif [[ "$DECISION_PROVIDER" == "systemone" || -n "$SYSTEMONE_BASE_URL" ]]; then
+            if [[ -z "$SYSTEMONE_BASE_URL" ]]; then
+              echo "::error::SYSTEMONE_BASE_URL is required for the System One decision stage"
+              exit 2
+            fi
+            DECIDE_ARGS=(--decide --decide-provider systemone --decide-url "$SYSTEMONE_BASE_URL")
+            if [[ -n "$SYSTEMONE_MODEL" ]]; then
+              DECIDE_ARGS+=(--decide-model "$SYSTEMONE_MODEL")
+            fi
+          fi
           python -m deepcli.observatory.dispatch \
             --prompt "$TRIAL_PROMPT" \
             --provider "$TRIAL_PROVIDER" \
@@ -88,7 +115,7 @@ jobs:
             --task "$TRIAL_TASK" \
             --out "$GITHUB_WORKSPACE/trial-record.json" \
             ${{ inputs.free_only && '' || '--allow-paid' }} \
-            ${{ inputs.systemone_url != '' && '--decide' || '' }}
+            "${DECIDE_ARGS[@]}"
       - name: Upload trial record
         if: always()
         uses: actions/upload-artifact@v4

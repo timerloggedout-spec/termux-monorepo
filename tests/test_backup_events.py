@@ -97,7 +97,7 @@ class TestJoinSidecar(unittest.TestCase):
             sha = path.rsplit("/", 1)[-1]
             return {"files": [{
                 "filename": be.RELAYS_PATH,
-                "patch": f'@@ -0,0 +1 @@\\n+{{"event":"{sha}"}}',
+                "patch": f'@@ -0,0 +1 @@\n+{{"event":"{sha}"}}',
             }]}
 
         with patch.object(be, "_api", side_effect=fake_api):

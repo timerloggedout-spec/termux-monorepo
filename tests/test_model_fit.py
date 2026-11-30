@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 
 from she.metrics.model_fit import (
+    CalibrationMetrics,
+    calibration_metrics,
     comparability_group,
     expected_calibration_error,
     brier_score,
@@ -64,6 +66,16 @@ class ModelFitReducerTest(unittest.TestCase):
     def test_brier_score_matches_hand_calculation(self):
         self.assertAlmostEqual(brier_score([0.8, 0.2], [1, 0]), 0.04)
         self.assertIsNone(brier_score([], []))
+
+    def test_calibration_summary_keeps_method_and_sample_count(self):
+        metrics = calibration_metrics([0.8, 0.2], [1, 0], bins=2)
+        self.assertIsInstance(metrics, CalibrationMetrics)
+        self.assertEqual(metrics.sample_count, 2)
+        self.assertEqual(metrics.ece_bins, 2)
+        self.assertEqual(metrics.ece_method, "equal_width")
+        self.assertAlmostEqual(metrics.brier_score, 0.04)
+        self.assertAlmostEqual(metrics.ece, 0.2)
+        self.assertIsNone(calibration_metrics([], [], bins=2))
 
     def test_brier_rejects_invalid_probabilities_and_lengths(self):
         with self.assertRaises(ValueError):

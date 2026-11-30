@@ -23,15 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      GH_READ_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN || secrets.ARCHWIZ_GITHUB_TOKEN || github.token }}
-      GH_PROVISION_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN }}
       TARGET_ORG: Research-Astute
       PROVISION_MISSING: ${{ inputs.provision_missing }}
     steps:
       - name: Verify organization access
         shell: bash
         env:
-          GH_TOKEN: ${{ env.GH_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN || secrets.ARCHWIZ_GITHUB_TOKEN || github.token }}
         run: |
           set -euo pipefail
           : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute read access}"
@@ -44,7 +42,7 @@ jobs:
         if: inputs.provision_missing
         shell: bash
         env:
-          GH_TOKEN: ${{ env.GH_PROVISION_TOKEN }}
+          GH_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           : "${GH_TOKEN:?Set RESEARCH_ASTUTE_GITHUB_TOKEN or OPERATOR_GITHUB_TOKEN with Research-Astute repository administration access}"

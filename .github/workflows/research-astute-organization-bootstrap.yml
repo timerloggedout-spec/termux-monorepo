@@ -27,16 +27,26 @@ jobs:
       PROVISION_MISSING: ${{ inputs.provision_missing }}
     steps:
       - name: Verify organization access
+        id: verify
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN || secrets.ARCHWIZ_GITHUB_TOKEN || github.token }}
+          ORG_READ_TOKEN: ${{ secrets.RESEARCH_ASTUTE_GITHUB_TOKEN || secrets.OPERATOR_GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute read access}"
+          : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute organization visibility}"
           gh api "/orgs/${TARGET_ORG}" --jq '"Organization: " + .login'
-          gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name' > "$RUNNER_TEMP/research-astute-visible-repositories.txt"
-          printf 'Visible repositories in %s: %s\n' "${TARGET_ORG}" "$(wc -l < "$RUNNER_TEMP/research-astute-visible-repositories.txt")"
-          printf 'Organization visibility verified for %s\n' "${TARGET_ORG}"
+          visible_file="$RUNNER_TEMP/research-astute-visible-repositories.txt"
+          : > "$visible_file"
+          if [[ -n "${ORG_READ_TOKEN:-}" ]]; then
+            GH_TOKEN="$ORG_READ_TOKEN" gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name' > "$visible_file"
+            echo "private_visibility=verified" >> "$GITHUB_OUTPUT"
+            printf 'Visible repositories in %s: %s\\n' "${TARGET_ORG}" "$(wc -l < "$visible_file")"
+            printf 'Private repository visibility verified for %s\\n' "${TARGET_ORG}"
+          else
+            echo "private_visibility=limited" >> "$GITHUB_OUTPUT"
+            echo "Organization identity verified; private repository inventory awaits an organization-scoped read credential."
+          fi
 
       - name: Provision approved research collections
         if: inputs.provision_missing
@@ -108,6 +118,7 @@ jobs:
             echo "## Research Astute organization bootstrap"
             echo
             echo "- Domain authority: ${TARGET_ORG}"
+            echo "- Private repository visibility: ${{ steps.verify.outputs.private_visibility }}"
             echo "- Provision missing repositories: ${PROVISION_MISSING}"
             echo "- Approved collections: space-systems, nasa-missions, tesla-mobility-energy, aerospace-energy-patents, foss-research"
             echo "- Credential values: withheld"

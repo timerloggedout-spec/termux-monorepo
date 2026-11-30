@@ -159,7 +159,7 @@ class ModelFitSchemaTest(unittest.TestCase):
             "bits_per_utf8_byte": 0.577078,
             "exp_mean_nll": 2.225541,
             "logprob_coverage": 1.0,
-            "comparability_group": "c" * 64,
+            "comparability": {"token": "c" * 64, "byte": "e" * 64},
             "status": "measured",
             "experiment_id": "model-fit-x-manager-v1",
             "cohort": "pfe-pilot-1",
@@ -218,7 +218,7 @@ class ModelFitSchemaTest(unittest.TestCase):
         self.assertIn("mean_nll_nats_per_token", schema["properties"])
         self.assertIn("exp_mean_nll", schema["properties"])
         self.assertIn("calibration", schema["properties"])
-        self.assertIn("comparability_group", schema["properties"])
+        self.assertIn("comparability", schema["properties"])
 
 
 if __name__ == "__main__":

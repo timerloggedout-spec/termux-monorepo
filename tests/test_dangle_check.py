@@ -83,6 +83,19 @@ class CensusFixture(unittest.TestCase):
             [("dangling-link", "missing-template-target.html")],
         )
 
+    def test_literal_target_with_dynamic_query_is_still_checked(self):
+        write(self.root, "apps/site/query-template.html",
+              '<a href="missing.html?version=${version}">dynamic query</a>\\n'
+              '<a href="ok.html?version=${version}">existing target</a>\\n')
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/query-template.html"
+        ]
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "missing.html?version=${version}")],
+        )
+
     def test_feed_descriptions_and_globs_are_ignored(self):
         write(self.root, "apps/site/data/feed.json", json.dumps({
             "composite": "docs/a.md + scripts/b.py",

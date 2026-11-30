@@ -102,9 +102,12 @@ def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
             continue
         if arm_is_quota_terminal(arm.get("arm_id"), census, today):
             continue
-        row = verdicts.get(arm.get("arm_id")) or {}
-        verdict = row.get("verdict")
-        if verdict == "eligible" or arm.get("status") == "eligible":
+        row = verdicts.get(arm.get("arm_id"))
+        if row is not None:
+            admitted = row.get("verdict") == "eligible"
+        else:
+            admitted = arm.get("status") == "eligible"
+        if admitted:
             out.append(arm)
 
     def rank(arm):

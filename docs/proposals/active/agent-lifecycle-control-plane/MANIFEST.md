@@ -1,6 +1,6 @@
 ---
 id: agent-lifecycle-control-plane
-title: "Agent Lifecycle Control Plane — normalized hooks, deterministic policy, HOTL-first escalation, and typed tool recovery"
+title: "Agent Lifecycle Control Plane — normalized hooks, deterministic policy, HOTL autonomous execution, and typed tool recovery"
 author: ChatGPT
 posted_at: 2026-11-30
 source: "Operator request; Kiro Hooks, MCP tool error handling, Coding Agent Guide lifecycle policy"
@@ -26,7 +26,7 @@ Adapt three external patterns into the existing Agent Evidence Substrate:
 1. Event-driven lifecycle hooks across IDE, CLI, local, and cloud agent surfaces.
 2. Deterministic policy decisions before consequential tool actions, with bounded post-action verification.
 3. MCP-compatible typed tool failures that give agents explicit recovery guidance.
-4. HOTL-first oversight with a graduated escalation ladder; invoke HITL only for reserved authority, elevated risk, or unresolved uncertainty.
+4. HOTL (Human-Out-of-the-Loop) autonomous execution with a graduated agent-only E0–E2 escalation ladder; invoke HITL at E3 only for reserved human authority or exceptional unresolved risk.
 
 The local architecture uses one normalized lifecycle contract and runtime-specific adapters. Existing repository JSONL/receipts, MCP admission evidence, Action→Effect records, ATES, provenance, and repository gates remain the owners of evidence, authorization, outcomes, and promotion. Escalation is a projection over canonical receipts, not a parallel event store.
 
@@ -58,8 +58,10 @@ This PR is proposal and contract design only. It registers the architecture and 
 
 ## Non-negotiable invariants
 
-- HOTL is the default oversight posture for routine pre-authorized work; HITL is a deliberate escalation/authorization gate.
-- E0 agent recovery, E1 specialist review, and E2 supervisor/queue escalation precede E3 HITL except where policy reserves the decision to a named human authority.
+- HOTL means humans remain outside routine run-time execution, monitoring, review, and approval; agents execute within a pre-authorized policy envelope.
+- E0 self-recovery, E1 specialist-agent review, and E2 supervisor-agent/automated-queue escalation are agent-only routes and precede E3 HITL unless policy reserves a decision to a named human authority.
+- E3 HITL is an exceptional authorization gate; E4 preserves deny/abort/safe hold when authority or safe resumption is unavailable.
+- Humans define policy and authority outside routine runs; an out-of-band emergency stop can halt execution but cannot authorize resumption.
 - Human decisions are evaluated by authenticated role, scope, evidence, and decision rights; technical claims remain subject to reproducible validation.
 - Human preference and risk acceptance remain distinct from technical correctness and authorization.
 - Deterministic command hooks enforce hard policy; prompt hooks provide context and judgment.

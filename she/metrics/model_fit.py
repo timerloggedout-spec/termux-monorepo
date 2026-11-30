@@ -1,7 +1,7 @@
 """Pure, privacy-safe reducers for model predictive-fit and calibration evidence.
 
-The module consumes scalar log probabilities and labeled confidence values only.
-It never reads model outputs, prompts, completions, corpus text, or provider APIs.
+The module consumes scalar log probabilities and labeled confidence values.
+Raw model outputs, prompts, completions, corpus text, and provider APIs stay outside this reducer.
 """
 from __future__ import annotations
 
@@ -77,9 +77,9 @@ def predictive_fit(
 ) -> ModelFitMetrics:
     """Reduce observed token log probabilities into loss and normalized metrics.
 
-    Log probabilities must be finite and <= 0. Partial coverage is marked
-    censored; an empty observation is unavailable. Partial values remain
-    visible for diagnosis and must not be treated as complete cohort scores.
+    Log probabilities are finite and <= 0. Partial coverage receives censored
+    status; empty evidence receives unavailable status. Partial values remain
+    visible for diagnosis; complete cohort scores require full coverage.
     """
     values = [_finite_number(value, "log probability") for value in logprobs]
     if any(value > 0 for value in values):
@@ -87,16 +87,14 @@ def predictive_fit(
     observed = len(values)
 
     if expected_token_count is not None:
-        expected_token_count = _count(expected_token_count, "expected_token_count")
+        expected_token_count = _count(expected_token_count, "expected_token_count", allow_zero=False)
         if expected_token_count < observed:
             raise ValueError("expected_token_count cannot be smaller than observed token count")
     if utf8_bytes is not None:
         utf8_bytes = _count(utf8_bytes, "utf8_bytes", allow_zero=False)
 
     coverage = (
-        observed / expected_token_count
-        if expected_token_count is not None and expected_token_count > 0
-        else (0.0 if expected_token_count == 0 else None)
+        observed / expected_token_count if expected_token_count is not None else None
     )
     if observed == 0:
         return ModelFitMetrics(
@@ -165,7 +163,10 @@ def brier_score(
     probs, labels = _binary_pairs(probabilities, outcomes)
     if not probs:
         return None
-    return sum((probability - outcome) ** 2 for probability, outcome in zip(probs, labels)) / len(probs)
+    return (
+        sum((probability - outcome) ** 2 for probability, outcome in zip(probs, labels))
+        / len(probs)
+    )
 
 
 def expected_calibration_error(
@@ -213,10 +214,13 @@ def calibration_metrics(
     if not probs:
         _count(bins, "bins", allow_zero=False)
         return None
+    brier = brier_score(probs, labels)
+    ece = expected_calibration_error(probs, labels, bins=bins)
+    assert brier is not None and ece is not None
     return CalibrationMetrics(
         sample_count=len(probs),
-        brier_score=brier_score(probs, labels) or 0.0,
-        ece=expected_calibration_error(probs, labels, bins=bins) or 0.0,
+        brier_score=brier,
+        ece=ece,
         ece_bins=bins,
     )
 

@@ -25,7 +25,7 @@ https://ai.google.dev/gemini-api/docs/structured-output
 ## Evidence and limits
 
 - **Code path:** implemented.
-- **Offline contract:** covered by mocked tests; remote CI remains the execution authority.
+- **Offline contract:** mocked tests are authored; remote CI execution remains pending.
 - **Provider credential:** previously provisioned name `GEMINI_API_KEY`; credential value remains in secret storage.
 - **Live entitlement:** **UNVERIFIED / BLOCKED**. The prior provider probe returned HTTP 404 for the observed Gemini 2.5 Flash and 2.0 Flash routes.
 - **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they remain separate from native System One probability outputs.

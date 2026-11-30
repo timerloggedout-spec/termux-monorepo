@@ -1,14 +1,15 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-30T13:45:28Z",
+ "generated_at": "2026-11-30T14:06:51Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-11-25T08:15:08Z",
+   "queued": 7,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-11-30T14:05:15Z",
    "by_workflow_queued": {
+    "PR scope guard": 5,
     "repo gate": 2
    }
   },
@@ -21,97 +22,68 @@
   },
   "3": {
    "tier": 3,
-   "queued": 0,
+   "queued": 1,
    "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-11-30T14:05:16Z",
+   "by_workflow_queued": {
+    "\ud83e\udded Build Arm Census (#5151)": 1
+   }
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-11-25T08:15:08Z",
+   "queued": 91,
+   "in_progress": 18,
+   "oldest_queued_at": "2026-11-30T14:03:46Z",
    "by_workflow_queued": {
-    "DO Statement Style": 1,
+    "repo-tracking-collect": 1,
     "Quota Dispatch Tree": 1,
-    "termux smoke": 1
+    "Agent Readability Source Contract": 1,
+    "Lane matrix event-driven inventory": 3,
+    "Repository development evaluation": 3,
+    "DO Statement Style": 5,
+    "CellCog review": 1,
+    "PR Change Effectiveness Ledger": 2,
+    "RECON INTEL discovery": 2,
+    "Agent PR Jules Handoff": 2,
+    "Sweep Accountability": 3,
+    "termux smoke": 2,
+    "n8n SHE bridge": 3,
+    "Context Relationship + Lead/Lag Audit": 3,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Action Effectiveness Ledger": 4,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "PR production ledger": 5,
+    "lane events recorder": 10,
+    "PR evidence evaluation": 2,
+    "Peer review orchestrator": 3,
+    "Agent Throughput Evidence": 25,
+    "Reviewer metrics collect": 1,
+    "delphi-ledger-feed-collect": 1,
+    "Issue Comment Router \u2014 modular fan-out reduction": 2,
+    "Advisory CodeQL analysis": 1,
+    "Gemini review after peers": 2
    }
   }
  },
  "totals": {
-  "queued": 5,
-  "in_progress": 16
+  "queued": 99,
+  "in_progress": 19
  },
- "wedged_ancient": [
-  {
-   "id": 44879580896,
-   "workflow": "Agent PR Jules Handoff",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580896"
-  },
-  {
-   "id": 44879580866,
-   "workflow": "PR Change Effectiveness Ledger",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580866"
-  },
-  {
-   "id": 44879580877,
-   "workflow": "PR scope guard",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580877"
-  },
-  {
-   "id": 44879580844,
-   "workflow": "Advisory GitHub Actions lint",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580844"
-  },
-  {
-   "id": 44697056321,
-   "workflow": "DO Statement Style",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056321"
-  },
-  {
-   "id": 44697056380,
-   "workflow": "PR scope guard",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056380"
-  },
-  {
-   "id": 36803855107,
-   "workflow": "PR production ledger",
-   "created_at": "2026-10-01T02:01:22Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803855107"
-  },
-  {
-   "id": 36803852632,
-   "workflow": "Peer review orchestrator",
-   "created_at": "2026-10-01T02:01:19Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803852632"
-  }
- ],
+ "wedged_ancient": [],
  "wedged_excluded_from_counts": true,
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
+   "1": 7,
    "2": 1,
-   "3": 0,
+   "3": 1,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 17,
+  "explicit_total": 9,
+  "default_t4": 109,
   "unmatched": 0,
-  "ancient_excluded": 8,
-  "operator_excluded": 1
+  "ancient_excluded": 0,
+  "operator_excluded": 0
  },
- "operator_excluded": [
-  {
-   "id": 37655538554,
-   "workflow": "Merge Promotion Queue",
-   "class": "ghost-never-queued"
-  }
- ]
+ "operator_excluded": []
 }

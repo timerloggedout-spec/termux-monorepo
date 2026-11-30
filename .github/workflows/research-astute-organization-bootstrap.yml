@@ -41,7 +41,7 @@ jobs:
           if [[ -n "${ORG_READ_TOKEN:-}" ]]; then
             GH_TOKEN="$ORG_READ_TOKEN" gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name' > "$visible_file"
             echo "private_visibility=verified" >> "$GITHUB_OUTPUT"
-            printf 'Visible repositories in %s: %s\\n' "${TARGET_ORG}" "$(wc -l < "$visible_file")"
+            printf 'Visible repositories in %s: %s\n' "${TARGET_ORG}" "$(wc -l < "$visible_file")"
             printf 'Private repository visibility verified for %s\\n' "${TARGET_ORG}"
           else
             echo "private_visibility=limited" >> "$GITHUB_OUTPUT"

@@ -30,12 +30,13 @@ jobs:
     steps:
       - name: Verify organization access
         shell: bash
+        env:
+          GH_TOKEN: ${{ env.GH_READ_TOKEN }}
         run: |
           set -euo pipefail
-          : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute repository administration access}"
+          : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute read access}"
           gh api "/orgs/${TARGET_ORG}" --jq '"Organization: " + .login'
-          gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name' > /tmp/existing-repos.txt
-          printf 'Existing repositories visible: %s\n' "$(wc -l < /tmp/existing-repos.txt)"
+          printf 'Organization visibility verified for %s\\n' "${TARGET_ORG}"
 
       - name: Provision approved research collections
         if: inputs.provision_missing
@@ -108,8 +109,7 @@ jobs:
             if [[ "${PROVISION_MISSING}" == "true" && -f "$RUNNER_TEMP/research-astute-bootstrap-results.tsv" ]]; then
               echo
               echo "### Repository outcomes"
-              while IFS=
-\\t' read -r name outcome; do
+              while IFS=$'\\t' read -r name outcome; do
                 [[ -n "$name" ]] && echo "- ${TARGET_ORG}/${name}: ${outcome}"
               done < "$RUNNER_TEMP/research-astute-bootstrap-results.tsv"
             elif [[ "${PROVISION_MISSING}" == "true" ]]; then

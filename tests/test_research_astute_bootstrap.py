@@ -104,6 +104,22 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validator.validate({**valid, "source_ids": [""]})
 
+    def test_private_repository_visibility_requires_an_org_scoped_read_credential(self) -> None:
+        workflow = (ROOT / ".github/workflows/research-astute-organization-bootstrap.yml").read_text(encoding="utf-8")
+        verify_step = workflow.split("      - name: Verify organization access", 1)[1].split("      - name: Provision approved research collections", 1)[0]
+        self.assertIn("ORG_READ_TOKEN", verify_step)
+        self.assertIn("private_visibility=verified", verify_step)
+        self.assertIn("private_visibility=limited", verify_step)
+        self.assertIn("steps.verify.outputs.private_visibility", workflow)
+
+    def test_bootstrap_actions_usage_uses_the_existing_provisioning_quota_slice(self) -> None:
+        allocations = json.loads((ROOT / "ops/quota/allocations.json").read_text(encoding="utf-8"))
+        github = next(pool for pool in allocations["pools"] if pool["id"] == "github")
+        provisioning = next(item for item in github["slices"] if item.get("lane") == "provisioning")
+        self.assertIn("github.actions.minutes", provisioning["primary_services"])
+        self.assertIn("research-astute-organization-bootstrap.yml", provisioning["reason"])
+        self.assertIn("workflow_dispatch only", provisioning["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

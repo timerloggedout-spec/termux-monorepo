@@ -1,6 +1,6 @@
 # model-fit-x-manager-v1
 
-**State:** DESIGN_ONLY · pre-registered 2026-11-30  
+**State:** DESIGN_ONLY · design frame pre-registered 2026-11-30 · treatment-level pins pending  
 **Design:** blocked 2×2×2 full factorial  
 **Factors:** model route × prompt policy × manager policy  
 **Measurement:** held-out Model Fit evidence as an observational covariate  

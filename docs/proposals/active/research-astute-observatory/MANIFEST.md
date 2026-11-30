@@ -10,6 +10,7 @@ reviewers:
   - id: timerloggedout-spec
     role: operator-authorizer
     status: accepted
+review_log: REVIEW.md
 related_prs:
   - 5872
 related_branches:
@@ -20,6 +21,10 @@ gates_required:
 ---
 
 # Research Astute Observatory
+
+## Review decision
+
+The P0 operator acceptance is recorded in [REVIEW.md](REVIEW.md), term `research-astute-observatory/acceptance/1`. Acceptance covers the proposal scope; implementation and provisioning remain subject to their own evidence gates.
 
 ## Summary
 

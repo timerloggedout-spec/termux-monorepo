@@ -73,7 +73,7 @@
 
 **Interfaces:**
 - Consumes: validated plan, frozen cohort manifest, results JSONL, `EXPERIMENT.schema.json`.
-- Produces: one schema-valid EXPERIMENT record per manager or worker invocation plus a descriptive pair-coverage summary; no winner or promotion verdict.
+- Produces: one schema-valid EXPERIMENT record per manager or worker invocation plus a descriptive pair-coverage summary; winner and promotion verdicts remain with the pre-registered significance gate.
 
 - [x] Test manager and worker instance resolution, one-record-per-invocation, paired joins, blocked/failed state preservation, duplicate/orphan results, roster/order integrity, sample-ratio mismatch, and schema validation.
 - [x] Run the new record tests and confirm expected failures before implementation.
@@ -104,4 +104,4 @@
 
 ## Review boundary
 
-The adapter emits offline Scout requests and records supplied outcomes. It does not invoke providers, create queues, refresh the pool, synthesize quota evidence, assign unverified specialties, or promote a manager version. Current pool admission remains held until fresh source evidence is published.
+The adapter emits offline Scout requests and records supplied outcomes. Provider execution, queue ownership, pool refresh, quota evidence, specialty authority, and manager promotion remain with their owning lanes. Current pool admission remains held until fresh source evidence is published.

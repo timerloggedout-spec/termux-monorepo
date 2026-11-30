@@ -221,6 +221,34 @@
           }
         }
       }
+    },
+    "manager_inference_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "ref",
+        "sha256"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     }
   },
   "$defs": {
@@ -310,7 +338,8 @@
           "environment_fingerprint",
           "tool_inventory_sha256",
           "manager_policy_artifacts",
-          "resource_ceiling"
+          "resource_ceiling",
+          "manager_inference_settings"
         ],
         "properties": {
           "tasks": {

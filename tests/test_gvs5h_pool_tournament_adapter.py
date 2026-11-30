@@ -357,3 +357,113 @@ def test_plan_requires_timezone_aware_clock(fixture_repo):
     with pytest.raises(ValueError, match="now_timezone_missing"):
         build_plan(fixture_repo["root"], fixture_repo["design"], fixture_repo["feed"],
             fixture_repo["snapshot"], fixture_repo["cohort"], fixture_repo["now"].replace(tzinfo=None))
+
+
+def test_plan_rejects_incomplete_snapshot_coverage(fixture_repo):
+    snapshot = json.loads(fixture_repo["snapshot"].read_text())
+    snapshot["coverage"]["complete"] = False
+    write_json(fixture_repo["snapshot"], snapshot)
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["sources"]["snapshot_sha256"] = digest(fixture_repo["snapshot"])
+    write_json(fixture_repo["feed"], feed)
+    with pytest.raises(ValueError, match="snapshot_coverage_incomplete"):
+        build(fixture_repo)
+
+
+def test_plan_rejects_duplicate_eligible_arm_ids(fixture_repo):
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["pool"]["eligible"] = ["arm-a", "arm-a"]
+    feed["pool"]["eligible_count"] = 2
+    write_json(fixture_repo["feed"], feed)
+    with pytest.raises(ValueError, match="pool_eligible_invalid"):
+        build(fixture_repo)
+
+
+def test_records_preserve_blocked_manager_and_failed_worker_statuses(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "outcome": "partial", "provenance": "manual", "confidence": "medium"}
+    rows = [
+        dict(shared, manager_version="incumbent-native", invocation_id="manager-blocked",
+             invocation_role="manager", observed_order_index=0, status="blocked", metrics={}),
+        dict(shared, manager_version="incumbent-native", invocation_id="worker-failed",
+             invocation_role="worker", observed_order_index=0, arm_id="arm-a", worker_index=0,
+             status="failed", metrics={}),
+    ]
+    records, summary = records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)
+    assert [record["status"] for record in records] == ["blocked", "failed"]
+    assert summary["results_state"] == "NOT_ESTABLISHED"
+
+
+def test_records_reject_duplicate_invocation_ids(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "manager_version": "incumbent-native", "invocation_id": "duplicate-1",
+        "invocation_role": "manager", "observed_order_index": 0,
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    with pytest.raises(ValueError, match="duplicate_invocation"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row, row])
+
+
+def test_records_reject_orphan_pair_ids(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    with pytest.raises(ValueError, match="result_pair_unknown"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [{"pair_id": "orphan"}])
+
+
+def test_records_reject_pair_roster_mismatch(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "roster": roster, "roster_digest": roster_digest(roster), "scout_id": "scout-1",
+        "observed_at": fixture_repo["now"].isoformat(), "status": "passed", "outcome": "accepted",
+        "provenance": "manual", "confidence": "high", "metrics": {}}
+    rows = [
+        dict(shared, manager_version="incumbent-native", invocation_id="manager-1",
+             invocation_role="manager", observed_order_index=0, team_key="team-1"),
+        dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="manager-2",
+             invocation_role="manager", observed_order_index=1, team_key="team-2"),
+    ]
+    with pytest.raises(ValueError, match="matched_roster_mismatch"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)
+
+
+def test_records_reject_observed_order_collision(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    rows = [
+        dict(shared, manager_version="incumbent-native", invocation_id="manager-1",
+             invocation_role="manager", observed_order_index=0),
+        dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="manager-2",
+             invocation_role="manager", observed_order_index=0),
+    ]
+    with pytest.raises(ValueError, match="observed_order_collision"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)

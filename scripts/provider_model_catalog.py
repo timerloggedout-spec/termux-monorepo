@@ -49,6 +49,7 @@ ENDPOINTS = {
     "modelscope": "https://api-inference.modelscope.ai/v1/models",
     "ovhcloud": "https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2",
     "sambanova": "https://api.sambanova.ai/v1/models",
+    "pokee": "https://api.pokee.ai/v1/models",
 }
 SECRETS = {
     "openrouter": "OPENROUTER_API_KEY",
@@ -68,6 +69,7 @@ SECRETS = {
     "kilo": "KILO_API_KEY",
     "ovhcloud": "OVHCLOUD_API_KEY",
     "sambanova": "SAMBANOVA_API_KEY",
+    "pokee": "POKEE_API_KEY",
 }
 ENDPOINTS.update(provider_catalog_protocols.ENDPOINTS)
 SECRETS.update({p: names[0] for p, names in provider_catalog_protocols.SECRET_ENV.items()})
@@ -324,7 +326,15 @@ def poll(provider: str, token: str) -> tuple[list[dict], dict]:
             "free_suffix": provider == "openrouter" and model_id.endswith(":free"),
             "context_length": ctx_len,
             "max_output_tokens": max_out,
-            "capabilities": item.get("capabilities") if provider == "mistral" and isinstance(item.get("capabilities"), dict) else item.get("supportedGenerationMethods") if provider == "gemini" and isinstance(item.get("supportedGenerationMethods"), list) else None,
+            "capabilities": (
+                item.get("supported_parameters")
+                if provider == "pokee" and isinstance(item.get("supported_parameters"), list)
+                else item.get("capabilities")
+                if provider == "mistral" and isinstance(item.get("capabilities"), dict)
+                else item.get("supportedGenerationMethods")
+                if provider == "gemini" and isinstance(item.get("supportedGenerationMethods"), list)
+                else None
+            ),
             "active": item.get("active") if provider == "groq" and isinstance(item.get("active"), bool) else None,
             "raw_source": raw_source,
         })

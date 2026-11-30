@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json",
+  "title": "3L0 Model Fit Evidence",
+  "description": "Privacy-safe predictive-fit and calibration measurement metadata. Raw text and model payloads are excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "event_type",
+    "evidence_id",
+    "measurement_kind",
+    "provider",
+    "model_id",
+    "instance_key",
+    "corpus_id",
+    "corpus_sha256",
+    "corpus_bytes",
+    "tokenizer_id",
+    "scoring_protocol",
+    "context_policy",
+    "boundary_policy",
+    "log_base",
+    "token_count",
+    "expected_token_count",
+    "utf8_bytes",
+    "total_nll_nats",
+    "mean_nll_nats_per_token",
+    "nll_nats_per_utf8_byte",
+    "bits_per_utf8_byte",
+    "exp_mean_nll",
+    "logprob_coverage",
+    "status",
+    "observed_at",
+    "source_sha",
+    "calculation_id",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "3l0.model_fit.v1"
+    },
+    "event_type": {
+      "const": "model_fit"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement_kind": {
+      "enum": [
+        "held_out_corpus",
+        "generation_logprobs"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instance_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "corpus_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "corpus_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(null|[0-9a-f]{64})$"
+    },
+    "corpus_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "tokenizer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scoring_protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundary_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "log_base": {
+      "const": "e"
+    },
+    "token_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expected_token_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "utf8_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "total_nll_nats": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "mean_nll_nats_per_token": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "nll_nats_per_utf8_byte": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "bits_per_utf8_byte": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "exp_mean_nll": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "logprob_coverage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": [
+        "measured",
+        "censored",
+        "unavailable",
+        "incomparable",
+        "failed"
+      ]
+    },
+    "experiment_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cohort": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "calculation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "measurement_kind": {
+            "const": "held_out_corpus"
+          }
+        },
+        "required": [
+          "measurement_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "corpus_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "corpus_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "corpus_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measurement_kind": {
+            "const": "generation_logprobs"
+          }
+        },
+        "required": [
+          "measurement_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "corpus_id": {
+            "type": "null"
+          },
+          "corpus_sha256": {
+            "type": "null"
+          },
+          "corpus_bytes": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unavailable"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "total_nll_nats": {
+            "type": "null"
+          },
+          "mean_nll_nats_per_token": {
+            "type": "null"
+          },
+          "nll_nats_per_utf8_byte": {
+            "type": "null"
+          },
+          "bits_per_utf8_byte": {
+            "type": "null"
+          },
+          "exp_mean_nll": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "measured"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "token_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total_nll_nats": {
+            "type": "number",
+            "minimum": 0
+          },
+          "mean_nll_nats_per_token": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}

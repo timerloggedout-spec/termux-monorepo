@@ -68,13 +68,19 @@ def test_registry_arms_are_the_census_seeded_set_plus_gemini():
         assert arms[arm_id]["status"] in ("candidate", "eligible"), (
             "arms seed as CANDIDATE until the tool round-trip leg passes (c.6786217937)")
         assert arms[arm_id]["harness"] == "generic-agent-loop"
-        assert arms[arm_id]["selectable"] is True
+        assert arms[arm_id]["selectable"] is (arm_id == "baseten-gpt-oss")
+    # PR #5924: Gemini remains outside automatic selection; an explicit
+    # operator request remains available through its dedicated builder.
+    assert arms["gemini-cli"]["selectable"] is False
+    assert arms["gemini-cli"]["explicit_requestable"] is True
 
 
 def test_gemini_arm_budget_is_the_ledger_record_of_record():
     gemini = arms_by_id()["gemini-cli"]
     assert gemini["harness"] == "run-gemini-cli"
     assert gemini["status"] == "eligible"
+    assert gemini["selectable"] is False
+    assert gemini["explicit_requestable"] is True
     budget = gemini["budget"]
     assert budget["daily_total"] == 20
     assert budget["reserved_escalation"] == 4
@@ -109,17 +115,19 @@ def test_funded_out_providers_are_never_arms():
 
 # ---------------------------------------------------------------- selection
 
-def test_selection_picks_gemini_as_first_eligible_free_tier_when_only_gemini_passes():
-    # #5160 clause 5: Gemini is selected as the first eligible free-tier
-    # arm in registry order -- never as a fallback-of-record.
+def test_auto_selection_skips_manual_only_gemini_even_with_eligible_census():
     harness = load_harness()
     reg = registry()
     census = {"schema": "arm-census/v1", "arms": [
-        {"arm_id": a["arm_id"], "verdict": "failed"} for a in reg["arms"]]}
-    arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
-    assert arm["arm_id"] == "gemini-cli"
-    assert "fallback-of-record" not in reason
-    assert "first eligible free-tier arm" in reason
+        {"arm_id": a["arm_id"],
+         "verdict": "eligible" if a["arm_id"] == "gemini-cli" else "failed"}
+        for a in reg["arms"]]}
+    try:
+        harness.select_arm(reg, census, "2026-11-30", "auto")
+    except harness.ArmFailure as exc:
+        assert "no eligible arm" in str(exc)
+    else:
+        raise AssertionError("auto routing must skip Gemini while its owner ruling keeps it deselected")
 
 
 def test_selection_prefers_registry_order_free_tier_over_gemini():
@@ -127,6 +135,9 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
     # the registry-order arm wins -- Gemini has no precedence.
     harness = load_harness()
     reg = registry()
+    # Synthetic admission isolates registry-order behavior from live
+    # deselection recorded for Mistral and Gemini.
+    next(a for a in reg["arms"] if a["arm_id"] == "mistral-codestral")["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": a["arm_id"],
          "verdict": "eligible" if a["arm_id"] in ("mistral-codestral", "gemini-cli")
@@ -139,6 +150,7 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
 def test_selection_prefers_eligible_generic_free_tier_over_credit_funded():
     harness = load_harness()
     reg = registry()
+    next(a for a in reg["arms"] if a["arm_id"] == "sealion-llama")["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "baseten-gpt-oss", "verdict": "eligible"},
         {"arm_id": "sealion-llama", "verdict": "eligible"}]}
@@ -146,16 +158,15 @@ def test_selection_prefers_eligible_generic_free_tier_over_credit_funded():
     assert arm["arm_id"] == "sealion-llama", "free-tier rotates before credit-funded Baseten"
 
 
-def test_eligible_free_tier_gemini_precedes_credit_funded_generic_arm():
+def test_auto_selection_uses_credit_funded_arm_when_gemini_is_manual_only():
     harness = load_harness()
     reg = registry()
     census = {"schema": "arm-census/v1", "arms": [
-        {"arm_id": "baseten-gpt-oss", "verdict": "eligible"}]}
-    arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
-    assert arm["arm_id"] == "gemini-cli"
-    # #5160 clause 5: free-tier before credit-funded, registry order --
-    # no Gemini-specific reason string anymore.
-    assert "first eligible free-tier arm" in reason
+        {"arm_id": "baseten-gpt-oss", "verdict": "eligible"},
+        {"arm_id": "gemini-cli", "verdict": "eligible"}]}
+    arm, reason = harness.select_arm(reg, census, "2026-11-30", "auto")
+    assert arm["arm_id"] == "baseten-gpt-oss"
+    assert "first eligible arm" in reason
 
 
 def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, monkeypatch):
@@ -166,7 +177,10 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
     stamp_path = tmp_path / "stamp.json"
     result_path = tmp_path / "result.json"
     output_path = tmp_path / "github-output"
-    reg_path.write_text(json.dumps(registry()), encoding="utf-8")
+    reg = registry()
+    for arm_id in ("mistral-codestral", "sealion-llama"):
+        next(a for a in reg["arms"] if a["arm_id"] == arm_id)["selectable"] = True
+    reg_path.write_text(json.dumps(reg), encoding="utf-8")
     feed_path.write_text(json.dumps({"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible"},
         {"arm_id": "sealion-llama", "verdict": "eligible"}]}), encoding="utf-8")
@@ -209,6 +223,8 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
 def test_selection_skips_quota_terminal_arm_day():
     harness = load_harness()
     reg = registry()
+    for arm_id in ("mistral-codestral", "sealion-llama"):
+        next(a for a in reg["arms"] if a["arm_id"] == arm_id)["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible",
          "quota_terminal": {"terminal": True, "date": "2026-11-11"}},
@@ -225,6 +241,7 @@ def test_selection_skips_quota_terminal_arm_day():
 def test_explicit_selection_rejects_arm_terminal_for_pt_day():
     harness = load_harness()
     reg = registry()
+    next(a for a in reg["arms"] if a["arm_id"] == "mistral-codestral")["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible",
          "quota_terminal": {"terminal": True, "date": "2026-11-11"}}]}
@@ -239,12 +256,22 @@ def test_explicit_selection_rejects_arm_terminal_for_pt_day():
 def test_selection_rejects_non_selectable_and_unknown_arms():
     harness = load_harness()
     reg = registry()
-    for bad in ("webwrapper-class", "jules", "no-such-arm"):
+    for bad in ("webwrapper-class", "jules", "mistral-codestral",
+                "sealion-llama", "cohere-command-a", "no-such-arm"):
         try:
             harness.select_arm(reg, {"arms": []}, "2026-11-11", bad)
         except harness.ArmFailure:
             continue
         raise AssertionError(f"selection must refuse {bad}")
+
+
+def test_explicit_request_honors_manual_only_gemini_arm():
+    harness = load_harness()
+    reg = registry()
+    arm, reason = harness.select_arm(reg, {"schema": "arm-census/v1", "arms": []},
+                                     "2026-11-30", "gemini-cli")
+    assert arm["arm_id"] == "gemini-cli"
+    assert reason == "explicit-request"
 
 
 # -------------------------------------------------------------------- stamp

@@ -22,4 +22,3 @@
 | ID | Priority | Status | Scope | Acceptance criteria |
 |---|---:|---|---|---|
 | QSR-LEASE-001 | P0 | executing | Make QUE auto-claim lease ownership, release effects, manual pickup, and stall-resolution history deterministic and idempotent. | Correlated release receipts close only their originating lease; delayed releases preserve newer manual claims; rate-limit deferrals retain evidence without comment storms; regression tests and runtime watcher evidence pass. |
-

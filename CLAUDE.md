@@ -59,4 +59,3 @@ The dispatch watchdog and auto-claim machinery use append-only GitHub issue comm
 - Keep release comments idempotent and preserve historical stall-resolution evidence separately from active ownership.
 
 The rate-limit boundary is the GitHub App installation bucket shared by workflows using that App. Preflight the core budget, preserve headroom, defer on primary/secondary rate limits, and record failure evidence in the Actions summary. Route watchdog diagnostics through the workflow summary; issue comments remain task-plane state transitions.
-

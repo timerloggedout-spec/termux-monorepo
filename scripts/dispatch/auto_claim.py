@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QUE auto-claim + auto-resolve (QUE #5286): close the escalation
-stall. Pure decision logic for the dispatch watchdog's claim leg;
-the watchdog performs the API effects.
+stall. QSR-LEASE-001: pure decision logic for the dispatch watchdog's
+claim leg; the watchdog performs the API effects.
 
 Timing decision of record (owner c.6843045932, QDesk decision
 c.6843060529, Cadence countersign c.6843070784 — binding on landing):

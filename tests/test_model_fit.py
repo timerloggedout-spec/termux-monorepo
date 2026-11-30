@@ -143,6 +143,7 @@ class ModelFitSchemaTest(unittest.TestCase):
         self.assertIn("mean_nll_nats_per_token", schema["properties"])
         self.assertIn("exp_mean_nll", schema["properties"])
         self.assertIn("calibration", schema["properties"])
+        self.assertIn("comparability_group", schema["properties"])
 
 
 if __name__ == "__main__":

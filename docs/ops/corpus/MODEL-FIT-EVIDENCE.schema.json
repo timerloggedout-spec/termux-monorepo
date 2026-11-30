@@ -30,6 +30,7 @@
     "bits_per_utf8_byte",
     "exp_mean_nll",
     "logprob_coverage",
+    "comparability_group",
     "status",
     "observed_at",
     "source_sha",
@@ -241,6 +242,13 @@
           "const": "equal_width"
         }
       }
+    },
+    "comparability_group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(null|[0-9a-f]{64})$"
     }
   },
   "allOf": [
@@ -292,6 +300,9 @@
             "type": "null"
           },
           "corpus_bytes": {
+            "type": "null"
+          },
+          "comparability_group": {
             "type": "null"
           }
         }

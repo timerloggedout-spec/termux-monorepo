@@ -20,7 +20,8 @@ permissions:
 
 concurrency:
   group: termux-smoke-${{ github.ref }}
-  cancel-in-progress: true
+  # Keep the validation cohort alive while automated master pushes continue.
+  cancel-in-progress: false
 
 jobs:
   smoke:

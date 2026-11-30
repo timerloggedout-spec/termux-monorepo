@@ -462,6 +462,16 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
     if len(request_ids) != len(request_rows) or len(set(request_ids)) != len(request_ids):
         raise ValueError("plan_pair_ids_invalid")
     requests = {row["pair_id"]: row for row in request_rows}
+    cohort_tasks = {task["task_id"]: task for task in cohort["tasks"]}
+    for request in request_rows:
+        task = cohort_tasks.get(request.get("task_id"))
+        if not task or any(request.get(field) != task.get(source) for field, source in
+                (("task_ref", "task_ref"), ("task_sha256", "task_sha256"),
+                 ("task_family", "task_family"), ("difficulty_stratum", "difficulty_stratum"),
+                 ("required_specialties", "required_specialties"))):
+            raise ValueError(f"plan_task_identity_mismatch:{request.get('task_id')}")
+        if request.get("manager_versions_order") not in [list(MANAGER_VERSIONS), list(reversed(MANAGER_VERSIONS))]:
+            raise ValueError(f"plan_version_order_invalid:{request.get('pair_id')}")
     pair_rosters: dict[str, tuple[str, str]] = {}
     seen_ids = set()
     records = []
@@ -508,6 +518,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             raise ValueError(f"matched_roster_mismatch:{pair_id}")
         pair_rosters[pair_id] = pair_roster
         required = set(request["required_specialties"])
+        allowed_arms = {arm_id for arm_ids in request["eligible_arms_by_specialty"].values() for arm_id in arm_ids}
         seen_specialties = set()
         roster_ids = set()
         for member in roster:
@@ -521,6 +532,8 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             expected_specialty = plan.get("specialty_evidence", {}).get("assignments", {}).get(arm_id)
             if not expected_key or arm_id not in plan.get("worker_instance_keys", {}):
                 raise ValueError(f"roster_arm_unknown:{arm_id}")
+            if arm_id not in allowed_arms:
+                raise ValueError(f"roster_arm_outside_task_pool:{arm_id}")
             if member.get("instance_key") != expected_key:
                 raise ValueError(f"roster_instance_mismatch:{arm_id}")
             if member.get("specialty") != expected_specialty:
@@ -533,12 +546,16 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         if not isinstance(observed_order_index, int) or isinstance(observed_order_index, bool) or observed_order_index not in {0, 1}:
             raise ValueError("observed_order_index_invalid")
         planned_order_index = request["manager_versions_order"].index(version)
+        prior_index = observed_order_by_pair.setdefault(pair_id, {}).get(version)
+        if prior_index is not None and prior_index != observed_order_index:
+            raise ValueError(f"observed_order_inconsistent:{pair_id}:{version}")
+        other_indices = {index for other_version, index in observed_order_by_pair[pair_id].items()
+                         if other_version != version}
+        if other_indices and observed_order_index in other_indices:
+            raise ValueError(f"observed_order_collision:{pair_id}")
+        observed_order_by_pair[pair_id][version] = observed_order_index
         if role == "manager":
             instance = cohort["manager_instances"][version]
-            prior_index = observed_order_by_pair.setdefault(pair_id, {}).get(version)
-            if prior_index is not None and prior_index != observed_order_index:
-                raise ValueError(f"observed_order_inconsistent:{pair_id}:{version}")
-            observed_order_by_pair[pair_id][version] = observed_order_index
             if row.get("status") != "running":
                 manager_seen.setdefault(pair_id, set()).add(version)
             arm_id = None
@@ -647,6 +664,11 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "observed_version_order": observed_order if len(observed_order) == 2 else None,
             "order_matches_plan": observed_order == requests[pair_id]["manager_versions_order"] if len(observed_order) == 2 else None,
         }
+    observed_manager_pairs = {version: sorted(pair_id for pair_id, versions in manager_seen.items() if version in versions)
+                              for version in MANAGER_VERSIONS}
+    expected_count = len(requests)
+    observed_counts = {version: len(observed_manager_pairs[version]) for version in MANAGER_VERSIONS}
+    srm_pass = all(count == expected_count for count in observed_counts.values())
     summary = {
         "campaign_id": campaign_id,
         "cohort_id": cohort.get("cohort_id"),
@@ -656,6 +678,9 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         "minimum_completed_matched_pairs": plan.get("minimum_completed_matched_pairs"),
         "minimum_met": len(matched) >= plan.get("minimum_completed_matched_pairs", 1),
         "order_audit": order_audit,
+        "sample_ratio_mismatch": {"expected_per_version": expected_count,
+                                  "observed_per_version": observed_counts,
+                                  "verdict": "PASS" if srm_pass else "FAIL"},
         "unmatched_pairs": [pair_id for pair_id in all_pairs if pair_id not in matched],
         "winner": None,
         "results_state": "NOT_ESTABLISHED",

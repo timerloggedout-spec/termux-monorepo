@@ -37,7 +37,7 @@ The Observatory discovers public FOSS, patent, scientific, institutional and tec
 - Termux MonoRepo already contains a scheduled Repository Observatory workflow that collects owned, starred, watched and issue-intake repository signals.
 - Termux MonoRepo already contains a Repository Provisioner workflow.
 - The current generic provisioner is constrained to the authenticated personal owner. This proposal adds a separate Research Astute organization bootstrap workflow that uses the existing Actions credential routing and the GitHub organization repository endpoint.
-- Existing domain-composition-matrix artifacts are research-only inputs, not runtime authority. This proposal keeps new research contracts similarly explicit and versioned.
+- Existing domain-composition-matrix artifacts serve as research-only inputs; versioned research contracts remain the runtime authority. This proposal keeps new contracts similarly explicit and versioned.
 
 ## Scope
 

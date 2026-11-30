@@ -380,7 +380,7 @@ def collect_mvt() -> dict:
                 "surface": "doe",
                 "record": "deepcli/deepcli/observatory/doe.py + apps/tribute-dashboard/data/doe-feed.json",
                 "label": "DoE design library",
-                "note": "full_factorial / taguchi_l9 / mvt_shuffle generate the arm designs MVT campaigns consume (doe.py: 'DoE helpers for MVT campaigns').",
+                "note": "full_factorial / taguchi_l9 generate arm designs; mvt_shuffle and randomized_block_order provide assignment mechanisms (doe.py: 'DoE helpers for MVT campaigns').",
             },
         ],
     }

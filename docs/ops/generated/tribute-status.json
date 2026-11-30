@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T16:01:18Z",
+  "generated_at": "2026-11-30T18:08:14Z",
   "lane": "help-wanted",
   "project": "help-wanted-with-tribute",
   "receipts": 3962,
@@ -42460,7 +42460,7 @@
   },
   "control_surface": {
     "schema_version": "help-wanted.control-surface.v2",
-    "source_sha": "55a978afbfff85e6f7d4a4aad4ca3355fb398834",
+    "source_sha": "db4cf82d471d37e7f4eda08cf4b2135916c920b3",
     "source_ref": "master",
     "history_complete": false,
     "history_coverage": "lane-local-complete; repository-wide historical accountability requires sweep-accountability backfill",
@@ -42494,12 +42494,12 @@
   },
   "evolution": [
     {
-      "sha": "55a978afbfff85e6f7d4a4aad4ca3355fb398834",
-      "short_sha": "55a978afbfff",
-      "date": "2026-11-30T15:59:21Z",
-      "author": "quota-usage-series-refresh",
-      "subject": "ops(quota): refresh usage-series pack + swarm feed + mirrors (auto-derived)",
-      "url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/55a978afbfff85e6f7d4a4aad4ca3355fb398834"
+      "sha": "db4cf82d471d37e7f4eda08cf4b2135916c920b3",
+      "short_sha": "db4cf82d471d",
+      "date": "2026-11-30T18:07:30Z",
+      "author": "repo-tracking-collect",
+      "subject": "ops(tracking): refresh repo tracking surface (auto-derived)",
+      "url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/db4cf82d471d37e7f4eda08cf4b2135916c920b3"
     }
   ],
   "pipeline": [
@@ -42513,41 +42513,44 @@
   ],
   "tribute_audit": {
     "schema_version": "help-wanted.tribute-audit.v1",
-    "generated_at": "2026-11-30T16:01:51.475305+00:00",
-    "source_status_generated_at": "2026-11-30T16:01:18Z",
+    "generated_at": "2026-11-30T18:08:58.998895+00:00",
+    "source_status_generated_at": "2026-11-30T18:08:14Z",
     "source_tribute_count": 132,
     "unique_pr_count": 132,
     "audited_pr_count": 130,
-    "audited_this_run_count": 21,
+    "audited_this_run_count": 24,
     "attempted_this_run_count": 25,
     "deferred_this_run_count": 0,
-    "unknown_this_run_count": 4,
-    "partial_this_run_count": 0,
+    "unknown_this_run_count": 0,
+    "partial_this_run_count": 1,
     "audited_this_run_pr_urls": [
-      "https://github.com/QuinCyMP/dense-melee-lab/pull/10",
-      "https://github.com/Heliobond/frontend/pull/614",
-      "https://github.com/Gautam-aman/ResQNet/pull/53",
-      "https://github.com/traceopt-ai/traceml/pull/547",
-      "https://github.com/seleniumboot/selenium-boot/pull/183",
-      "https://github.com/francordel/kdemos/pull/27",
-      "https://github.com/StellarFoundry/soroban-security-scanner/pull/200",
-      "https://github.com/kiinshuk/kinshow/pull/434",
-      "https://github.com/CodeGirlsInc/FrieghtFlow/pull/1743",
-      "https://github.com/TrustHire/hiresettle-backend/pull/518",
-      "https://github.com/use-assay/Assay/pull/348",
-      "https://github.com/Loment-Lang/Loment/pull/428",
-      "https://github.com/nextcloud/spreed/pull/19662",
-      "https://github.com/Dfunder/stellarAid-api/pull/968",
-      "https://github.com/Wayfare-labs/wayfare/pull/731",
-      "https://github.com/Nano-Collective/nanocoder/pull/1749",
-      "https://github.com/cubrid-lab/cubrid-mcp-server/pull/334",
-      "https://github.com/LandSandBoat/server/pull/11771",
-      "https://github.com/Lee-Dongwook/E2E-Self-Heal/pull/371",
-      "https://github.com/yakew7/Fair-Code/pull/940",
-      "https://github.com/dereksantos/cortex/pull/274"
+      "https://github.com/tarantool/tarantool/pull/13285",
+      "https://github.com/inferstep/ATLAS/pull/278",
+      "https://github.com/bmad-code-org/bmad-loop/pull/819",
+      "https://github.com/Hugelidus/Pointcast/pull/48",
+      "https://github.com/mergepay/mergepay-web/pull/552",
+      "https://github.com/olcf/olcf-test-harness/pull/280",
+      "https://github.com/umn-adc/ATLAS/pull/42",
+      "https://github.com/lonestill/scope-launcher/pull/45",
+      "https://github.com/lonestill/onyx-launcher/pull/45",
+      "https://github.com/UnityChainxx/StellarHunts/pull/599",
+      "https://github.com/Stellar-songifi/Lyricsflip_server/pull/212",
+      "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge-Backend/pull/587",
+      "https://github.com/vavallee/bindery/pull/2770",
+      "https://github.com/ApexChainx/ApexChainx-Contracts/pull/689",
+      "https://github.com/infagent/merl/pull/43",
+      "https://github.com/limelit-co/open/pull/32",
+      "https://github.com/sorotrail/SoroTrail/pull/943",
+      "https://github.com/DeltaV-Station/Delta-v/pull/6534",
+      "https://github.com/ussyalfaks/ahjoorxmr-contract/pull/872",
+      "https://github.com/FasterThanAi/ai-lead-generation-mvp/pull/34",
+      "https://github.com/ennouaimi/invoicr/pull/8",
+      "https://github.com/shadcn-labs/ogimagecn/pull/34",
+      "https://github.com/pyrite-wiki/pyrite/pull/198",
+      "https://github.com/vigneshv1cky/alphadesk-terminal/pull/12"
     ],
     "not_audited_count": 2,
-    "audit_window_start": 52,
+    "audit_window_start": 102,
     "audit_window_size": 25,
     "stages": {
       "implementation_unproven": 7,
@@ -45756,7 +45759,7 @@
       },
       {
         "pr_url": "https://github.com/tarantool/tarantool/pull/13285",
-        "audited_at": "2026-11-30T07:23:32.630136+00:00",
+        "audited_at": "2026-11-30T18:08:14.742129+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45787,7 +45790,7 @@
       },
       {
         "pr_url": "https://github.com/inferstep/ATLAS/pull/278",
-        "audited_at": "2026-11-30T07:23:34.409987+00:00",
+        "audited_at": "2026-11-30T18:08:16.522367+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45818,7 +45821,7 @@
       },
       {
         "pr_url": "https://github.com/bmad-code-org/bmad-loop/pull/819",
-        "audited_at": "2026-11-30T07:23:36.243646+00:00",
+        "audited_at": "2026-11-30T18:08:18.325906+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45849,7 +45852,7 @@
       },
       {
         "pr_url": "https://github.com/Hugelidus/Pointcast/pull/48",
-        "audited_at": "2026-11-30T07:23:37.839013+00:00",
+        "audited_at": "2026-11-30T18:08:19.748361+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45880,7 +45883,7 @@
       },
       {
         "pr_url": "https://github.com/mergepay/mergepay-web/pull/552",
-        "audited_at": "2026-11-30T07:23:39.739154+00:00",
+        "audited_at": "2026-11-30T18:08:21.409231+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -45910,7 +45913,7 @@
       },
       {
         "pr_url": "https://github.com/olcf/olcf-test-harness/pull/280",
-        "audited_at": "2026-11-30T07:23:40.982459+00:00",
+        "audited_at": "2026-11-30T18:08:22.786903+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45941,7 +45944,7 @@
       },
       {
         "pr_url": "https://github.com/umn-adc/ATLAS/pull/42",
-        "audited_at": "2026-11-30T07:23:42.925244+00:00",
+        "audited_at": "2026-11-30T18:08:24.374063+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45972,7 +45975,7 @@
       },
       {
         "pr_url": "https://github.com/lonestill/scope-launcher/pull/45",
-        "audited_at": "2026-11-30T13:33:57.800599+00:00",
+        "audited_at": "2026-11-30T18:08:31.730832+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46003,7 +46006,7 @@
       },
       {
         "pr_url": "https://github.com/lonestill/onyx-launcher/pull/45",
-        "audited_at": "2026-11-30T13:33:59.163070+00:00",
+        "audited_at": "2026-11-30T18:08:33.211818+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46034,7 +46037,7 @@
       },
       {
         "pr_url": "https://github.com/UnityChainxx/StellarHunts/pull/599",
-        "audited_at": "2026-11-30T13:34:01.154448+00:00",
+        "audited_at": "2026-11-30T18:08:35.027623+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46064,7 +46067,7 @@
       },
       {
         "pr_url": "https://github.com/Stellar-songifi/Lyricsflip_server/pull/212",
-        "audited_at": "2026-11-30T13:34:02.656730+00:00",
+        "audited_at": "2026-11-30T18:08:36.394409+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46095,7 +46098,7 @@
       },
       {
         "pr_url": "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge-Backend/pull/587",
-        "audited_at": "2026-11-30T13:34:04.109095+00:00",
+        "audited_at": "2026-11-30T18:08:37.664713+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46126,7 +46129,7 @@
       },
       {
         "pr_url": "https://github.com/vavallee/bindery/pull/2770",
-        "audited_at": "2026-11-30T13:34:05.665626+00:00",
+        "audited_at": "2026-11-30T18:08:38.933091+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46156,7 +46159,7 @@
       },
       {
         "pr_url": "https://github.com/ApexChainx/ApexChainx-Contracts/pull/689",
-        "audited_at": "2026-11-30T13:34:07.945014+00:00",
+        "audited_at": "2026-11-30T18:08:40.835694+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46187,7 +46190,7 @@
       },
       {
         "pr_url": "https://github.com/infagent/merl/pull/43",
-        "audited_at": "2026-11-30T13:34:09.468320+00:00",
+        "audited_at": "2026-11-30T18:08:42.134246+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46217,7 +46220,7 @@
       },
       {
         "pr_url": "https://github.com/limelit-co/open/pull/32",
-        "audited_at": "2026-11-30T13:34:11.738767+00:00",
+        "audited_at": "2026-11-30T18:08:44.197215+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46248,7 +46251,7 @@
       },
       {
         "pr_url": "https://github.com/sorotrail/SoroTrail/pull/943",
-        "audited_at": "2026-11-30T13:34:16.278770+00:00",
+        "audited_at": "2026-11-30T18:08:46.282862+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46278,7 +46281,7 @@
       },
       {
         "pr_url": "https://github.com/DeltaV-Station/Delta-v/pull/6534",
-        "audited_at": "2026-11-30T13:34:17.986152+00:00",
+        "audited_at": "2026-11-30T18:08:47.755018+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46308,7 +46311,7 @@
       },
       {
         "pr_url": "https://github.com/ussyalfaks/ahjoorxmr-contract/pull/872",
-        "audited_at": "2026-11-30T13:34:21.102562+00:00",
+        "audited_at": "2026-11-30T18:08:49.894584+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46339,7 +46342,7 @@
       },
       {
         "pr_url": "https://github.com/FasterThanAi/ai-lead-generation-mvp/pull/34",
-        "audited_at": "2026-11-30T13:34:22.687463+00:00",
+        "audited_at": "2026-11-30T18:08:51.156919+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46370,7 +46373,7 @@
       },
       {
         "pr_url": "https://github.com/ennouaimi/invoicr/pull/8",
-        "audited_at": "2026-11-30T13:34:24.099181+00:00",
+        "audited_at": "2026-11-30T18:08:52.313164+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46401,7 +46404,7 @@
       },
       {
         "pr_url": "https://github.com/shadcn-labs/ogimagecn/pull/34",
-        "audited_at": "2026-11-30T13:34:25.547623+00:00",
+        "audited_at": "2026-11-30T18:08:53.609646+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46432,7 +46435,7 @@
       },
       {
         "pr_url": "https://github.com/pyrite-wiki/pyrite/pull/198",
-        "audited_at": "2026-11-30T13:34:27.189845+00:00",
+        "audited_at": "2026-11-30T18:08:55.055925+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46463,7 +46466,7 @@
       },
       {
         "pr_url": "https://github.com/vigneshv1cky/alphadesk-terminal/pull/12",
-        "audited_at": "2026-11-30T13:34:28.570912+00:00",
+        "audited_at": "2026-11-30T18:08:56.377550+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46493,7 +46496,7 @@
       },
       {
         "pr_url": "https://github.com/DioNanos/codex-termux/pull/27",
-        "audited_at": "2026-11-30T13:34:30.911958+00:00",
+        "audited_at": "2026-11-30T18:08:57.532721+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "files_truncated",
@@ -46678,7 +46681,7 @@
   },
   "outcome_slo": {
     "schema": "tribute-outcomes/v1",
-    "generated_at": "2026-11-30T16:01:52Z",
+    "generated_at": "2026-11-30T18:09:00Z",
     "source": "live:search-api",
     "author": "timerloggedout-spec",
     "query": "is:pr author:timerloggedout-spec -user:timerloggedout-spec (merged | closed-unmerged | open)",
@@ -46692,7 +46695,7 @@
         },
         {
           "code": "real_merge_drought",
-          "detail": "last real merge 41.9d ago (> 21d)"
+          "detail": "last real merge 42.0d ago (> 21d)"
         }
       ],
       "warnings": [
@@ -46758,7 +46761,7 @@
       }
     },
     "last_real_merge_at": "2026-10-19T17:28:41Z",
-    "days_since_real_merge": 41.9,
+    "days_since_real_merge": 42.0,
     "system1": {
       "threads": 208,
       "yielded": 62,
@@ -46785,7 +46788,7 @@
     "retired": 61,
     "outcome_failures": 3,
     "real_merge_rate": 0.0,
-    "days_since_real_merge": 41.9
+    "days_since_real_merge": 42.0
   },
   "tribute_auction": {
     "receipts": 0,
@@ -46808,6 +46811,6 @@
       "patch_deadline_days": 14
     },
     "pool_size": 136,
-    "generated_at": "2026-11-30T16:02:17Z"
+    "generated_at": "2026-11-30T18:09:27Z"
   }
 }

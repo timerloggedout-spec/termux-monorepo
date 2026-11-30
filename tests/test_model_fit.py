@@ -8,6 +8,7 @@ from pathlib import Path
 from she.metrics.model_fit import (
     CalibrationMetrics,
     block_bootstrap_mean_nll,
+    build_model_fit_record,
     calibration_metrics,
     comparability_group,
     comparability_groups,
@@ -221,6 +222,74 @@ class ModelFitSchemaTest(unittest.TestCase):
             },
             "evidence_refs": [],
         }
+
+    def metadata(self, *, measurement_kind="held_out_corpus"):
+        held_out = measurement_kind == "held_out_corpus"
+        return {
+            "evidence_id": "mf-builder-001",
+            "measurement_kind": measurement_kind,
+            "provider": "provider-a",
+            "model_id": "model-a@1",
+            "instance_key": "a" * 64,
+            "corpus_id": "heldout-v1" if held_out else None,
+            "corpus_sha256": "b" * 64 if held_out else None,
+            "corpus_bytes": 4 if held_out else None,
+            "tokenizer_id": "tokenizer-a@1",
+            "scoring_protocol": "teacher_forced_next_token",
+            "context_policy": "fixed-window-v1",
+            "boundary_policy": "bos-eos-v1",
+            "log_base": "e",
+            "experiment_id": "model-fit-x-manager-v1",
+            "cohort": "pfe-pilot-1",
+            "observed_at": "2026-11-30T00:00:00Z",
+            "source_sha": "d" * 40,
+            "calculation_id": "model-fit/v1",
+            "evidence_refs": [],
+        }
+
+    def test_record_builder_produces_schema_valid_held_out_event(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        metrics = predictive_fit(
+            [math.log(0.5), math.log(0.25)],
+            expected_token_count=2,
+            utf8_bytes=4,
+        )
+        uncertainty = block_bootstrap_mean_nll(
+            [[math.log(0.5)], [math.log(0.25)]], resamples=100, seed=7
+        )
+        calibration = calibration_metrics([0.8, 0.2], [1, 0], bins=2)
+        record = build_model_fit_record(
+            self.metadata(),
+            metrics,
+            uncertainty=uncertainty,
+            calibration=calibration,
+        )
+        jsonschema.validate(record, schema)
+        self.assertEqual(set(record["comparability"]), {"token", "byte"})
+        self.assertIsNotNone(record["comparability"]["token"])
+        self.assertIsNotNone(record["comparability"]["byte"])
+
+    def test_record_builder_produces_schema_valid_generation_event(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        metrics = predictive_fit([math.log(0.5)], expected_token_count=1, utf8_bytes=1)
+        record = build_model_fit_record(
+            self.metadata(measurement_kind="generation_logprobs"),
+            metrics,
+        )
+        jsonschema.validate(record, schema)
+        self.assertEqual(record["comparability"], {"token": None, "byte": None})
+        self.assertIsNone(record["uncertainty"])
+
+    def test_record_builder_rejects_private_or_inconsistent_metadata(self):
+        metrics = predictive_fit([math.log(0.5)], expected_token_count=1, utf8_bytes=1)
+        with self.assertRaises(ValueError):
+            build_model_fit_record(dict(self.metadata(), prompt="private"), metrics)
+        with self.assertRaises(ValueError):
+            build_model_fit_record(dict(self.metadata(), corpus_sha256=None), metrics)
 
     def test_schema_validates_complete_held_out_record(self):
         schema = json.loads(

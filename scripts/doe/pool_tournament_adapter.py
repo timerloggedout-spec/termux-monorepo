@@ -314,14 +314,20 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
     campaign_id = design.get("campaign_id")
     if campaign_id != "gvs5h-manager-version-arena":
         raise ValueError("campaign_id_invalid")
-    levels = ((design.get("design") or {}).get("factor") or {}).get("levels")
+    design_body = design.get("design") or {}
+    levels = (design_body.get("factor") or {}).get("levels")
     if tuple(levels or ()) != MANAGER_VERSIONS:
         raise ValueError("manager_versions_mismatch")
+    minimum_pairs = (design_body.get("accumulation") or {}).get("minimum_completed_matched_pairs")
+    if not isinstance(minimum_pairs, int) or minimum_pairs < 1:
+        raise ValueError("minimum_pair_target_invalid")
     cohort = _load_cohort(repo_root, Path(cohort_path))
     for version in MANAGER_VERSIONS:
         _validate_instance(cohort["manager_instances"].get(version), f"manager:{version}")
     feed, snapshot, arms_doc, census_doc, source_digests = _validate_pool(
         repo_root, Path(feed_path), Path(snapshot_path), now)
+    if len(cohort["tasks"]) * cohort["repetitions"] < minimum_pairs:
+        raise ValueError("planned_pairs_below_minimum")
     specialty_by_arm, specialty_sha = _specialties(repo_root)
     arm_rows = {row["arm_id"]: row for row in arms_doc["arms"]}
     eligible = feed["pool"]["eligible"]
@@ -385,6 +391,8 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
         "schema": PLAN_SCHEMA,
         "campaign_id": campaign_id,
         "cohort_id": cohort["cohort_id"],
+        "minimum_completed_matched_pairs": minimum_pairs,
+        "planned_pair_count": len(requests),
         "planned_at": now_utc.isoformat().replace("+00:00", "Z"),
         "pool_snapshot_sha256": source_digests["snapshot"],
         "pool_feed_sha256": _sha256(Path(feed_path)),
@@ -458,6 +466,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
     seen_ids = set()
     records = []
     manager_seen: dict[str, set[str]] = {}
+    observed_order_by_pair: dict[str, dict[str, int]] = {}
     for row in result_rows:
         if not isinstance(row, dict):
             raise ValueError("result_row_object_required")
@@ -520,8 +529,16 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         if not required.issubset(seen_specialties):
             raise ValueError(f"roster_specialty_coverage_missing:{pair_id}")
 
+        observed_order_index = row.get("observed_order_index")
+        if not isinstance(observed_order_index, int) or isinstance(observed_order_index, bool) or observed_order_index not in {0, 1}:
+            raise ValueError("observed_order_index_invalid")
+        planned_order_index = request["manager_versions_order"].index(version)
         if role == "manager":
             instance = cohort["manager_instances"][version]
+            prior_index = observed_order_by_pair.setdefault(pair_id, {}).get(version)
+            if prior_index is not None and prior_index != observed_order_index:
+                raise ValueError(f"observed_order_inconsistent:{pair_id}:{version}")
+            observed_order_by_pair[pair_id][version] = observed_order_index
             if row.get("status") != "running":
                 manager_seen.setdefault(pair_id, set()).add(version)
             arm_id = None
@@ -562,6 +579,9 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "tool_inventory_sha256": request["tool_inventory_sha256"],
             "manager_policy_artifact_sha256": cohort["manager_policy_artifacts"][version]["sha256"],
             "randomization_seed": request["randomization_seed"],
+            "planned_order_index": planned_order_index,
+            "observed_order_index": observed_order_index,
+            "planned_version_order": ",".join(request["manager_versions_order"]),
             "budget_wall_clock_seconds": request["resource_ceiling"]["wall_clock_seconds"],
             "budget_total_tokens": request["resource_ceiling"]["total_tokens"],
             "budget_tool_calls": request["resource_ceiling"]["tool_calls"],
@@ -619,11 +639,23 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
     matched = sorted(pair_id for pair_id, versions in manager_seen.items()
                      if set(MANAGER_VERSIONS).issubset(versions))
     all_pairs = sorted(requests)
+    order_audit = {}
+    for pair_id, observed in observed_order_by_pair.items():
+        observed_order = [version for version, index in sorted(observed.items(), key=lambda item: item[1])]
+        order_audit[pair_id] = {
+            "planned_version_order": requests[pair_id]["manager_versions_order"],
+            "observed_version_order": observed_order if len(observed_order) == 2 else None,
+            "order_matches_plan": observed_order == requests[pair_id]["manager_versions_order"] if len(observed_order) == 2 else None,
+        }
     summary = {
         "campaign_id": campaign_id,
         "cohort_id": cohort.get("cohort_id"),
         "invocations": len(records),
         "matched_pairs": matched,
+        "matched_pair_count": len(matched),
+        "minimum_completed_matched_pairs": plan.get("minimum_completed_matched_pairs"),
+        "minimum_met": len(matched) >= plan.get("minimum_completed_matched_pairs", 1),
+        "order_audit": order_audit,
         "unmatched_pairs": [pair_id for pair_id in all_pairs if pair_id not in matched],
         "winner": None,
         "results_state": "NOT_ESTABLISHED",

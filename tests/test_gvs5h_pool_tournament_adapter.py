@@ -182,7 +182,8 @@ def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
     shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
         "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
         "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
-        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high"}
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high",
+        "evidence_refs": ["https://example.invalid/artifacts/task-a"]}
     rows = [
         dict(shared, manager_version="incumbent-native", invocation_id="inc-manager-1",
              invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index("incumbent-native"),
@@ -203,6 +204,7 @@ def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
     assert len(records) == 3
     assert summary["matched_pairs"] == [shared["pair_id"]]
     assert summary["winner"] is None
+    assert records[0]["evidence_refs"] == ["https://example.invalid/artifacts/task-a"]
     assert summary["sample_ratio_mismatch"]["verdict"] == "PASS"
 
 

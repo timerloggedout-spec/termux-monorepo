@@ -13,8 +13,8 @@ This campaign adapts GVS5H's fresh-context manager/worker ledger pattern to the 
 
 ## Adapted method
 
-1. Manager receives a task and requests the required capability class.
-2. Scout selects an eligible arm or composed team from the live pool feed.
+1. Manager receives a task and requests the required capability class plus the cell-allocated `team_composition` level.
+2. Scout selects an eligible arm or composed team from the live pool feed and validates the returned roster against the requested composition.
 3. Manager writes the plan and a bounded task list to the shared workspace.
 4. Fresh-context workers receive the ledger and one assigned task.
 5. Manager integrates results and updates task state.
@@ -22,7 +22,7 @@ This campaign adapts GVS5H's fresh-context manager/worker ledger pattern to the 
 7. Manager continues or finalizes under the fixed task/worker budget.
 8. The campaign records per-invocation and team-level outcomes in their correct DoE strata.
 
-The worker sequence is serial. Team composition is a treatment factor; the campaign preserves the serial GVS5H control loop; team composition remains an explicit treatment factor.
+The worker sequence is serial. Team composition remains an explicit treatment factor, with roster mismatches retained as observations and excluded from valid factorial-cell estimates.
 
 ## Evidence and admission
 
@@ -30,9 +30,9 @@ Each invocation uses `docs/ops/corpus/EXPERIMENT.schema.json` and the configured
 
 The last inspected pool feed reports zero eligible arms and an unavailable ledger snapshot, while its generation date is 2026-11-12. The campaign therefore remains a candidate design and dispatch stays held until the existing pool/quota owners publish fresh admission evidence.
 
-## Runtime follow-up
+## Offline adapter
 
-The next implementation item is a deterministic plan/record adapter that consumes the existing pool feed and campaign design, validates the source snapshot and instance stamps, and emits selection requests / record envelopes for the existing dispatch path. The adapter will keep provider invocation outside its own code path.
+The sibling manager-version arena now has a deterministic offline plan/record adapter at `scripts/doe/pool_tournament_adapter.py`. It validates the existing pool feed, quota snapshot, specialty evidence, and configured-instance stamps; it emits Scout requests and schema-valid EXPERIMENT records without provider dispatch. The factorial campaign retains its own team-composition request contract and separate result strata.
 ## Independent version competition
 
 The sibling campaign `gvs5h-manager-version-arena` runs a paired competition between `incumbent-native` and `gvs5h-ledger-v1`, holding the exact Scout-selected roster and operating conditions constant within each pair. It estimates the manager-version effect independently of this campaign's manager-policy × team-composition factorial.

@@ -53,7 +53,9 @@
           "capability_class",
           "task_ref",
           "task_sha256",
-          "required_specialties"
+          "required_specialties",
+          "task_family",
+          "difficulty_stratum"
         ],
         "properties": {
           "task_id": {
@@ -100,6 +102,124 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/instance"
+      }
+    },
+    "task_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty_stratum": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "sha256"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "environment_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tool_inventory_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manager_policy_artifacts": {
+      "type": "object",
+      "properties": {
+        "incumbent-native": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "sha256"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "gvs5h-ledger-v1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "sha256"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_clock_seconds",
+        "total_tokens",
+        "tool_calls",
+        "cost"
+      ],
+      "properties": {
+        "wall_clock_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       }
     }
   },
@@ -185,7 +305,14 @@
         "required": [
           "cohort_id",
           "baseline_sha",
-          "candidate_sha"
+          "candidate_sha",
+          "task_family",
+          "difficulty_stratum",
+          "rubric",
+          "environment_fingerprint",
+          "tool_inventory_sha256",
+          "manager_policy_artifacts",
+          "resource_ceiling"
         ],
         "properties": {
           "tasks": {
@@ -199,6 +326,12 @@
           },
           "worker_instances": {
             "minProperties": 1
+          },
+          "manager_policy_artifacts": {
+            "required": [
+              "incumbent-native",
+              "gvs5h-ledger-v1"
+            ]
           }
         }
       }

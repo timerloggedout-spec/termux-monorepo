@@ -7,6 +7,9 @@ on:
   pull_request:
     paths:
       - "she/metrics/**"
+      - "deepcli/deepcli/observatory/doe.py"
+      - "deepcli/deepcli/observatory/__init__.py"
+      - "deepcli/tests/test_observatory.py"
       - "she/observability/orchestrator_trace.py"
       - "tests/test_orchestrator_trace.py"
       - "tests/test_tdqs.py"
@@ -68,7 +71,7 @@ jobs:
             ':(glob)**/*.sh'
 
       - name: Compile telemetry and TDQS Python sources
-        run: python -m compileall -q she/metrics scripts/ci tests/test_she_agent_throughput.py tests/test_emit_ates_run_receipt.py tests/test_bridge_ates_trace_to_events.py tests/test_orchestrator_trace.py tests/test_tdqs.py tests/test_model_fit.py
+        run: python -m compileall -q she/metrics deepcli/deepcli/observatory scripts/ci tests/test_she_agent_throughput.py tests/test_emit_ates_run_receipt.py tests/test_bridge_ates_trace_to_events.py tests/test_orchestrator_trace.py tests/test_tdqs.py tests/test_model_fit.py deepcli/tests/test_observatory.py
 
       - name: Validate event and TDQS evidence schema JSON
         run: |
@@ -76,5 +79,8 @@ jobs:
           python -m json.tool docs/ops/TDQS-EVIDENCE.schema.json >/dev/null
           python -m json.tool docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json >/dev/null
 
-      - name: Run focused ATES, trace, and TDQS tests
+      - name: Run focused ATES, trace, TDQS, and Model Fit tests
         run: python -m unittest tests.test_she_agent_throughput tests.test_emit_ates_run_receipt tests.test_bridge_ates_trace_to_events tests.test_orchestrator_trace tests.test_tdqs tests.test_model_fit -v
+
+      - name: Run DoE observatory tests
+        run: python deepcli/tests/test_observatory.py -v

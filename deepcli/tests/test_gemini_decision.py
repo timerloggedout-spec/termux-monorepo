@@ -4,7 +4,10 @@ import json
 
 import pytest
 
-from deepcli.llm.adapters.gemini import Adapter, _decision_schema
+from deepcli.llm.adapters.gemini import (
+    Adapter, MAX_DECISION_INPUT_CHARS, MAX_DECISION_OUTPUT_TOKENS,
+    _decision_schema,
+)
 from deepcli.observatory.decide import decide_check, rubric_questions
 
 
@@ -13,6 +16,7 @@ def _transport(url, headers, payload):
     assert headers["x-goog-api-key"] == "test-key"
     config = payload["generationConfig"]
     assert config["responseMimeType"] == "application/json"
+    assert config["maxOutputTokens"] == MAX_DECISION_OUTPUT_TOKENS
     assert "responseJsonSchema" in config
     request = json.loads(payload["contents"][0]["parts"][0]["text"])
     assert request["state"] == "candidate text"
@@ -87,3 +91,31 @@ def test_gemini_decide_rejects_extra_answer_fields():
             {"quality": {"type": "score", "score": 0.8, "extra": "ignored"}},
             {"quality": {"type": "score"}},
         )
+
+
+def test_gemini_decide_rejects_oversized_input_before_transport():
+    def forbidden_transport(*args, **kwargs):
+        raise AssertionError("oversized input reached provider transport")
+
+    adapter = Adapter(transport=forbidden_transport, api_key="test-key")
+    with pytest.raises(ValueError, match="exceeds"):
+        asyncio.run(adapter.decide(
+            "x" * (MAX_DECISION_INPUT_CHARS + 1),
+            {"quality": {"type": "score"}},
+        ))
+
+
+def test_decide_check_records_provider_failure_without_retry(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    calls = []
+
+    def unavailable_transport(*args, **kwargs):
+        calls.append(1)
+        raise RuntimeError("HTTP 404 generateContent unavailable")
+
+    result = asyncio.run(decide_check(
+        "candidate text", {"quality": "0..1 quality"},
+        transport=unavailable_transport, provider="gemini"))
+    assert result["ok"] is False
+    assert "HTTP 404" in result["error"]
+    assert len(calls) == 1

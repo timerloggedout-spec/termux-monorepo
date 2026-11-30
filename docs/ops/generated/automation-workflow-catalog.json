@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "d1fc2a62d098070ccae2d73efe34528bf17d3c3f1245d3137b4ba80ea41b689e",
-  "workflow_count": 332,
+  "source_fingerprint": "3c30727df672bc88d872923f7ac6e707651be49a49f74081468ff3e5fa76a0a6",
+  "workflow_count": 333,
   "workflows": [
     {
       "action_pins": [],
@@ -4875,6 +4875,23 @@
       "schedules": [],
       "triggers": [
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: org-private-repo-research-astute cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "provision"
+      ],
+      "name": "Research Astute Private Repository Provisioner",
+      "path": ".github/workflows/research-astute-private-repo-provisioner.yml",
+      "schedules": [],
+      "triggers": [
+        "push"
       ]
     },
     {

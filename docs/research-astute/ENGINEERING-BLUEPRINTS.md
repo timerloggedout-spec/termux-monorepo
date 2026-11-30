@@ -23,7 +23,7 @@ Each request produces context, functional, logical, physical, operational, data,
 - `registry/engineering-blueprint-requests.json`: initial NASA, SpaceX and Tesla research requests, evidence leads, questions and deliverables.
 - `registry/providers.json`: provider endpoints and access policy.
 
-The initial records are request seeds. They define scope and evidence leads; they do not claim completed technical maps or access to proprietary engineering data.
+The initial records are request seeds. They define scope and evidence leads; completed technical maps and access to proprietary engineering data require separate source-backed records.
 
 ## Required map package
 

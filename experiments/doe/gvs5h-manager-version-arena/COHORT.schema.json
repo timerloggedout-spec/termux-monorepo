@@ -104,14 +104,6 @@
         "$ref": "#/$defs/instance"
       }
     },
-    "task_family": {
-      "type": "string",
-      "minLength": 1
-    },
-    "difficulty_stratum": {
-      "type": "string",
-      "minLength": 1
-    },
     "rubric": {
       "type": "object",
       "additionalProperties": false,
@@ -306,8 +298,6 @@
           "cohort_id",
           "baseline_sha",
           "candidate_sha",
-          "task_family",
-          "difficulty_stratum",
           "rubric",
           "environment_fingerprint",
           "tool_inventory_sha256",

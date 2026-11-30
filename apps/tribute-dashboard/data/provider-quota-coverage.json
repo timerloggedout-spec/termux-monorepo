@@ -1,16 +1,16 @@
 {
   "coverage_counts": {
-    "actual_quota_service_mappings": 33,
+    "actual_quota_service_mappings": 34,
     "implemented_passive_adapters": 6,
     "missing_actual_quota_service_mappings": 0,
     "missing_static_adapter_mappings": 0,
     "opt_in_private_service_managers": 2,
-    "provider_families": 33,
-    "static_adapter_mappings": 33
+    "provider_families": 34,
+    "static_adapter_mappings": 34
   },
   "four_counts": {
     "callable": {
-      "count": 29,
+      "count": 30,
       "source": "scripts/provider_model_catalog.py ENDPOINTS"
     },
     "executed": {
@@ -59,12 +59,13 @@
         "modelscope",
         "omni",
         "ovhcloud",
+        "pokee",
         "requesty"
       ]
     },
     "schema": "provider-four-counts/v1",
     "wired": {
-      "count": 33,
+      "count": 34,
       "source": "ops/quota/provider-managers.json"
     }
   },
@@ -1129,6 +1130,50 @@
     {
       "covered": true,
       "documented_limit": null,
+      "documented_reset_semantics": "unknown; credit balance settlement and expiry are account-specific",
+      "documented_signals": [],
+      "evidence_state": "unknown",
+      "free_entitlement": null,
+      "freshness_owner": "ChronoMancer",
+      "live_account_validation": "unknown",
+      "manager_metadata_state": "documented_only",
+      "manager_status": "public_documentation_only",
+      "mapping_state": "documented_registry_mapping",
+      "observation_method": "official_documentation_only; no passive parser",
+      "observed_reset": "unknown",
+      "official_evidence": [
+        "https://console.pokee.ai/docs.md",
+        "https://pokee.ai/legal/privacy-policy",
+        "https://pokee.ai/integrations/github",
+        "https://pokee.ai/legal/terms-of-service"
+      ],
+      "opt_in_private_service_ids": [],
+      "private_balance": "not_published",
+      "provider_family": "pokee",
+      "quota_check": "scripts/provider_quota_coverage.py:evaluate (not wired to runtime)",
+      "quota_kind": "private_balance_not_publicly_observed",
+      "quota_manager_owner": "Manager",
+      "reader_service_ids": [],
+      "registry": "ops/quota/registry.json",
+      "registry_reader_service_ids": [],
+      "runtime_admission": "unchanged; this inventory and opt-in quota check do not grant runtime admission",
+      "runtime_manager_state": "not_established_by_this_inventory",
+      "scope": "developer-account scoped credits shared across API keys and models; 500 requests/minute, 20 million tokens/minute, 10 concurrent requests on free accounts and 25 on paid accounts; new developer accounts receive 300 introductory credits; account balance and current entitlement require owner verification",
+      "service_ids": [
+        "pokee.api_credits"
+      ],
+      "source_capability": "registered_service",
+      "static_mapping_evidence": [
+        "scripts/provider_model_catalog.py:ENDPOINTS",
+        "ops/quota/registry.json:pokee.api_credits"
+      ],
+      "static_mapping_id": "adapter:pokee",
+      "static_mapping_live_account_state": "unknown",
+      "static_mapping_state": "static_roster_link_only"
+    },
+    {
+      "covered": true,
+      "documented_limit": null,
       "documented_reset_semantics": "unknown",
       "documented_signals": [],
       "evidence_state": "unknown",
@@ -1621,6 +1666,13 @@
       "provider": "github",
       "quota_manager_owner": "Manager",
       "service_id": "github.copilot.free"
+    },
+    {
+      "freshness_owner": "ChronoMancer",
+      "observation_method": "manual_or_unknown",
+      "provider": "LocalLlamaServer",
+      "quota_manager_owner": "Manager",
+      "service_id": "local.bonsai_llama_server"
     },
     {
       "freshness_owner": "ChronoMancer",
@@ -2769,6 +2821,13 @@
       "provider": "agentrouter",
       "quota_manager_owner": "Manager",
       "service_id": "agentrouter.models"
+    },
+    {
+      "freshness_owner": "ChronoMancer",
+      "observation_method": "manual_or_unknown",
+      "provider": "pokee",
+      "quota_manager_owner": "Manager",
+      "service_id": "pokee.api_credits"
     }
   ]
 }

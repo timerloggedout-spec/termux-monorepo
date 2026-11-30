@@ -54,6 +54,7 @@ def test_same_source_casefolded_provider_pairs_deduplicate():
     universe["pairs"].extend([
         {"provider": "Alpha", "model": "m1", "source": "both"},
         {"provider": "alpha", "model": "m1", "source": "upstream-g4f"},
+        {"provider": "alpha", "model": "m4", "source": "upstream-g4f"},
     ])
     universe["pairs_total"] = len(universe["pairs"])
     p = compile_population(desk, quota, catalog, universe)
@@ -61,6 +62,11 @@ def test_same_source_casefolded_provider_pairs_deduplicate():
                if x["provider_id"] == "g4f-endpoint-universe:alpha" and x["model_id"] == "m1"]
     assert len(matches) == 1
     assert len(matches[0]["source_details"]) == 3
+    casefolded = next(x for x in p["model_candidates"]
+                      if x["provider_id"] == "g4f-endpoint-universe:alpha" and x["model_id"] == "m4")
+    provider = next(x for x in p["provider_candidates"]
+                    if x["provider_id"] == "g4f-endpoint-universe:alpha")
+    assert casefolded["source_provider_id"] == provider["source_provider_id"] == "Alpha"
 
 
 def test_source_provider_candidates_preserve_original_ids():

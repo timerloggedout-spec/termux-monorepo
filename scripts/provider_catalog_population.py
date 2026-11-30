@@ -93,9 +93,13 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
     models: dict[str, dict] = {}
     def add_model(provider_id: str, source_provider_id: str, model: str, source: str, evidence: str, **detail: Any) -> None:
         if not provider_id.strip() or not source_provider_id.strip() or not model.strip(): return
+        provider_record = provider_rows.get(provider_id)
+        if provider_record is None:
+            raise ValueError(f"unknown_provider_candidate:{provider_id}")
+        canonical_source_provider_id = provider_record["source_provider_id"]
         identity = f"{provider_id.casefold()}\x1f{model.strip()}"
         row = models.setdefault(identity, {"candidate_id": hashlib.sha256(identity.encode()).hexdigest()[:24],
-            "provider_id": provider_id, "source_provider_id": source_provider_id,
+            "provider_id": provider_id, "source_provider_id": canonical_source_provider_id,
             "model_id": model, "sources": [], "evidence_classes": [],
             "source_details": [], "runtime_eligible": False, "inference_admitted": False})
         if source not in row["sources"]: row["sources"].append(source)

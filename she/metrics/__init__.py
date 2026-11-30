@@ -5,7 +5,9 @@ No network. No dependency on the deprecated /timing endpoint.
 
 from she.metrics.agent_throughput import ThroughputMetrics, reduce_events
 from she.metrics.model_fit import (
+    CalibrationMetrics,
     ModelFitMetrics,
+    calibration_metrics,
     brier_score,
     comparability_group,
     expected_calibration_error,
@@ -27,7 +29,9 @@ from she.metrics.job_timestamps import (
 __all__ = [
     "DEFAULT_FAILURE_CONCLUSIONS",
     "JobDuration",
+    "CalibrationMetrics",
     "ModelFitMetrics",
+    "calibration_metrics",
     "RunJobStats",
     "ThroughputMetrics",
     "WorkflowWindowStats",

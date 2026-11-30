@@ -1,24 +1,28 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-30T04:48:07Z",
+ "generated_at": "2026-11-30T05:35:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
+   "queued": 5,
    "in_progress": 1,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "PR scope guard": 2,
-    "repo gate": 2
+    "Orchestration Regression Guard": 2,
+    "repo gate": 2,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 3,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-11-30T05:34:15Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -29,35 +33,33 @@
   },
   "4": {
    "tier": 4,
-   "queued": 46,
-   "in_progress": 16,
+   "queued": 22,
+   "in_progress": 17,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "termux smoke": 2,
-    "Workflow Surface Policy": 1,
-    "Action Effectiveness Ledger": 2,
-    "CellCog review": 1,
-    "Sweep Accountability": 1,
-    "RECON INTEL discovery": 1,
+    "Agent Readability Source Contract": 2,
+    "hitl-control-plane-verify": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-usage-series-refresh": 1,
+    "Foresight Evidence Spine": 2,
+    "quota-served-probe": 1,
+    "quota-allocation-planner": 1,
+    "quota-analysis": 1,
     "Lane matrix event-driven inventory": 1,
-    "Repository development evaluation": 1,
     "PR production ledger": 2,
-    "PR Change Effectiveness Ledger": 1,
-    "DO Statement Style": 1,
     "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Agent PR Jules Handoff": 1,
     "Context Relationship + Lead/Lag Audit": 1,
-    "Quota Dispatch Tree": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "lane events recorder": 16,
-    "Peer review orchestrator": 1,
-    "Agent Throughput Evidence": 10
+    "termux smoke": 2,
+    "RECON INTEL discovery": 1,
+    "Action Effectiveness Ledger": 1,
+    "PR evidence evaluation": 1,
+    "DO Statement Style": 1
    }
   }
  },
  "totals": {
-  "queued": 50,
-  "in_progress": 20
+  "queued": 29,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -113,13 +115,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
+   "1": 6,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 62,
+  "explicit_total": 9,
+  "default_t4": 39,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

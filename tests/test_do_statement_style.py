@@ -14,7 +14,7 @@ class ImperativeVocabularyTests(unittest.TestCase):
     def test_existing_action_subject_verbs_are_recognized(self):
         verbs = {
             "encode", "scope", "structure", "point", "exercise",
-            "distinguish", "declare", "phrase", "explain",
+            "distinguish", "declare", "phrase", "explain", "qualify",
         }
         self.assertTrue(verbs.issubset(STYLE.IMPERATIVE))
 

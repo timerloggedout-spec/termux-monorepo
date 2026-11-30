@@ -178,6 +178,19 @@ def _validate_instance(stamp: dict, label: str) -> None:
         raise ValueError(f"instance_key_mismatch:{label}")
 
 
+def _validate_manager_pair(cohort: dict) -> None:
+    shared = cohort.get("manager_inference_settings") or {}
+    for version in MANAGER_VERSIONS:
+        stamp = cohort["manager_instances"][version]
+        if stamp["provider"] != shared.get("provider") or stamp["model"] != shared.get("model"):
+            raise ValueError(f"manager_provider_model_mismatch:{version}")
+    incumbent = cohort["manager_instances"][MANAGER_VERSIONS[0]]
+    candidate = cohort["manager_instances"][MANAGER_VERSIONS[1]]
+    for field in ("tools", "role", "moniker", "context"):
+        if incumbent[field] != candidate[field]:
+            raise ValueError(f"manager_non_policy_config_mismatch:{field}")
+
+
 def _specialties(repo_root: Path) -> tuple[dict[str, str], str]:
     path = _repo_file(repo_root, SPECIALTY_LEDGER.as_posix(), "specialty_ledger")
     content = path.read_text(encoding="utf-8")
@@ -324,6 +337,7 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
     cohort = _load_cohort(repo_root, Path(cohort_path))
     for version in MANAGER_VERSIONS:
         _validate_instance(cohort["manager_instances"].get(version), f"manager:{version}")
+    _validate_manager_pair(cohort)
     feed, snapshot, arms_doc, census_doc, source_digests = _validate_pool(
         repo_root, Path(feed_path), Path(snapshot_path), now)
     if len(cohort["tasks"]) * cohort["repetitions"] < minimum_pairs:
@@ -378,6 +392,7 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
                 "tool_inventory_sha256": cohort["tool_inventory_sha256"],
                 "resource_ceiling": cohort["resource_ceiling"],
                 "manager_policy_artifacts": cohort["manager_policy_artifacts"],
+                "manager_inference_settings": cohort["manager_inference_settings"],
                 "repetition": repetition,
                 "required_specialties": requested,
                 "eligible_arms_by_specialty": eligible_by_specialty,
@@ -397,6 +412,7 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
         "pool_snapshot_sha256": source_digests["snapshot"],
         "pool_feed_sha256": _sha256(Path(feed_path)),
         "cohort_sha256": _canonical_sha256(cohort),
+        "manager_inference_settings": cohort["manager_inference_settings"],
         "design_sha256": _canonical_sha256(design),
         "source_digests": source_digests,
         "specialty_evidence": {
@@ -447,6 +463,9 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         raise ValueError("plan_minimum_pair_target_mismatch")
     for version in MANAGER_VERSIONS:
         _validate_instance(cohort.get("manager_instances", {}).get(version), f"manager:{version}")
+    _validate_manager_pair(cohort)
+    if plan.get("manager_inference_settings") != cohort.get("manager_inference_settings"):
+        raise ValueError("plan_manager_inference_settings_mismatch")
     if not re.fullmatch(r"[0-9a-f]{64}", plan.get("pool_snapshot_sha256", "")):
         raise ValueError("plan_snapshot_digest_invalid")
     for version in MANAGER_VERSIONS:
@@ -606,6 +625,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "rubric_sha256": request["rubric_sha256"],
             "tool_inventory_sha256": request["tool_inventory_sha256"],
             "manager_policy_artifact_sha256": cohort["manager_policy_artifacts"][version]["sha256"],
+            "manager_inference_settings_sha256": cohort["manager_inference_settings"]["sha256"],
             "randomization_seed": request["randomization_seed"],
             "planned_order_index": planned_order_index,
             "observed_order_index": observed_order_index,

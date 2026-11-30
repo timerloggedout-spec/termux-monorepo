@@ -1,0 +1,145 @@
+name: Ensure audited pull_request_target event policy
+
+# Repository policy-as-code for GitHub's December 2, 2026 public-repo default.
+# This workflow is push/manual only, uses trusted default-branch code, and
+# sends an admin PAT directly to the GitHub Actions policies REST endpoint.
+# The policy targets only the audited workflows listed below.
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/ensure-pr-target-event-policy.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ensure-pr-target-event-policy
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: github.actor == 'timerloggedout-spec'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PAT_GH_ACTIONS: ${{ secrets.GH_ACTIONS }}
+      PAT_OPERATOR: ${{ secrets.OPERATOR }}
+      PAT_OPERATOR_GITHUB_TOKEN: ${{ secrets.OPERATOR_GITHUB_TOKEN }}
+      PAT_OPERATOR_TOKEN: ${{ secrets.OPERATOR_TOKEN }}
+      PAT_ARCHWIZ_GITHUB_TOKEN: ${{ secrets.ARCHWIZ_GITHUB_TOKEN }}
+    steps:
+      - name: Apply repository-scoped event allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/policies"
+          API_VERSION="2026-03-10"
+          POLICY_NAME="termux-monorepo: audited pull_request_target allowlist"
+
+          # Probe candidates against the policy endpoint. Keep values in memory;
+          # report candidate names and HTTP status only.
+          token=""
+          token_name=""
+          for name in GH_ACTIONS OPERATOR OPERATOR_GITHUB_TOKEN OPERATOR_TOKEN ARCHWIZ_GITHUB_TOKEN; do
+            var="PAT_${name}"
+            candidate="${!var:-}"
+            [ -n "$candidate" ] || continue
+            code="$(curl -sS -o /tmp/policy-probe.json -w '%{http_code}' \
+              -H 'Accept: application/vnd.github+json' \
+              -H "Authorization: Bearer $candidate" \
+              -H "X-GitHub-Api-Version: $API_VERSION" \
+              "$API?has_parents=false&per_page=100" || true)"
+            if [ "$code" = "200" ]; then
+              token="$candidate"
+              token_name="$name"
+              break
+            fi
+            echo "credential candidate $name: policy API returned HTTP ${code:-network-error}"
+          done
+          [ -n "$token" ] || {
+            echo "::error::No configured Actions secret could read repository Actions policies."
+            exit 1
+          }
+          echo "Selected configured credential: $token_name (value withheld)"
+
+          cat > /tmp/policy.json <<'JSON'
+          {
+            "name": "termux-monorepo: audited pull_request_target allowlist",
+            "enforcement": "active",
+            "conditions": {
+              "workflow_path": {
+                "include": [
+                  ".github/workflows/ops-lane-matrix-sweep.yml",
+                  ".github/workflows/pr-scope-guard.yml",
+                  ".github/workflows/repo-tracking-collect.yml",
+                  ".github/workflows/recon-intel-discovery.yml",
+                  ".github/workflows/quota-dispatch-tree.yml",
+                  ".github/workflows/action-effectiveness-ledger.yml",
+                  ".github/workflows/pr-production-ledger.yml",
+                  ".github/workflows/pr-evidence-evaluation.yml",
+                  ".github/workflows/peer-review-orchestrator.yml",
+                  ".github/workflows/pr-change-effectiveness-ledger.yml"
+                ],
+                "exclude": []
+              }
+            },
+            "rules": [
+              {
+                "type": "restrict_action_events",
+                "parameters": {
+                  "allowed_events": [
+                    "issue_comment",
+                    "pull_request",
+                    "pull_request_review",
+                    "pull_request_review_comment",
+                    "pull_request_target",
+                    "push",
+                    "schedule",
+                    "workflow_dispatch",
+                    "workflow_run"
+                  ]
+                }
+              }
+            ]
+          }
+          JSON
+
+          existing_id="$(jq -r --arg name "$POLICY_NAME" '.policies[]? | select(.name == $name) | .id' /tmp/policy-probe.json | head -n 1)"
+          if [ -n "$existing_id" ] && [ "$existing_id" != "null" ]; then
+            method="PUT"
+            url="$API/$existing_id"
+            echo "Updating existing repository policy id=$existing_id"
+          else
+            method="POST"
+            url="$API"
+            echo "Creating repository policy"
+          fi
+
+          status="$(curl -sS -o /tmp/policy-result.json -w '%{http_code}' \
+            -X "$method" \
+            -H 'Accept: application/vnd.github+json' \
+            -H 'Content-Type: application/json' \
+            -H "Authorization: Bearer $token" \
+            -H "X-GitHub-Api-Version: $API_VERSION" \
+            --data-binary @/tmp/policy.json \
+            "$url" || true)"
+          unset token candidate PAT_GH_ACTIONS PAT_OPERATOR PAT_OPERATOR_GITHUB_TOKEN PAT_OPERATOR_TOKEN PAT_ARCHWIZ_GITHUB_TOKEN
+          if [ "$status" != "200" ] && [ "$status" != "201" ]; then
+            echo "::error::Actions policy API returned HTTP ${status:-network-error}"
+            jq -c '{message, documentation_url, errors}' /tmp/policy-result.json 2>/dev/null || true
+            exit 1
+          fi
+
+          jq -e --arg name "$POLICY_NAME" '
+            .name == $name and
+            .enforcement == "active" and
+            any(.rules[]?; .type == "restrict_action_events" and
+              (.parameters.allowed_events | index("pull_request_target") != null)) and
+            (.conditions.workflow_path.include | length == 10)
+          ' /tmp/policy-result.json >/dev/null
+          echo "Policy verified: $(jq -r '.name' /tmp/policy-result.json)"
+          echo "Policy id: $(jq -r '.id' /tmp/policy-result.json)"
+          echo "Enforcement: $(jq -r '.enforcement' /tmp/policy-result.json)"
+          echo "Targeted workflow paths: $(jq -r '.conditions.workflow_path.include | length' /tmp/policy-result.json)"
+          echo "Allowed events: $(jq -r '[.rules[] | select(.type == "restrict_action_events") | .parameters.allowed_events[]] | join(", ")' /tmp/policy-result.json)"

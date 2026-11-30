@@ -98,8 +98,11 @@ Not executed under the standing free_only gate:
 
 ## Blocked-provisioning
 
-- None of the census rows is blocked on a missing fleet secret after
-  HUGGINGFACE_TOKEN landed (2026-10-27, dossier PR #1800). Gemini
-  remains catalog-only for trials: its key 404s on generateContent
-  (account no-cost entitlement unverified) — no census row depends on
-  it in this tranche.
+- None of the original model-census rows is blocked on a missing fleet secret
+  after HUGGINGFACE_TOKEN landed (2026-10-27, dossier PR #1800).
+- Gemini remains dormant for live trials. S4-17 records a training-free
+  structured-output decision adapter, and manual classifier dispatch can
+  select it. The prior GEMINI_API_KEY probe returned HTTP 404 for
+  generateContent on the observed 2.5 / 2.0 Flash routes; account no-cost
+  entitlement remains unverified. S4-17 is an adapter-layer delta outside
+  the original model census.

@@ -57,7 +57,7 @@ The contract is closed. It stores model/configuration identifiers, corpus hashes
 
 ## DoE/MVT integration
 
-PFE records link to the existing experiment/cohort and configured-instance identity. Existing DoE/MVT/ATES contracts own treatment assignment and task execution. Predictive fit is a measured model attribute, not a randomized factor. Use task-level blocks and uncertainty for treatment effects; token count serves as a measurement denominator, while task instances determine experimental sample size.
+PFE records link to the existing experiment/cohort and configured-instance identity. Existing DoE/MVT/ATES contracts own treatment assignment and task execution. Predictive fit remains a measured model attribute; randomized factors are defined by the experiment design. Use task-level blocks and uncertainty for treatment effects; token count serves as a measurement denominator, while task instances determine experimental sample size.
 
 ## MoneyBall / 3L0 boundary
 

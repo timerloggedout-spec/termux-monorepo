@@ -127,7 +127,7 @@ def select_arm(registry: dict, census: dict, today: str,
     pool = eligible_arms(registry, census, today)
     # #5160 clause 5: only selectable, census-eligible arms enter auto
     # routing. Registry order governs each budget class; manual-only arms
-    # require an explicit request and never become an automatic fallback.
+    # require an explicit request and stay outside the automatic fallback pool.
     free_pool = [a for a in pool if (a.get("budget") or {}).get("class") == "free-tier"]
     if free_pool:
         return free_pool[0], "rotation: first eligible free-tier arm (registry order)"

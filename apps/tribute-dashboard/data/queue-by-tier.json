@@ -1,26 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-30T22:14:12Z",
+ "generated_at": "2026-11-30T22:39:37Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
     "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-11-30T22:14:08Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,24 +28,28 @@
   },
   "4": {
    "tier": 4,
-   "queued": 9,
-   "in_progress": 10,
+   "queued": 82,
+   "in_progress": 15,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-allocation-planner": 1,
-    "Foresight Evidence Spine": 1,
-    "Agent Readability Source Contract": 1,
-    "termux smoke": 2,
-    "que-cadence-kick": 1,
-    "DO Statement Style": 1,
-    "Quota Dispatch Tree": 1
+    "Agent Throughput Evidence": 40,
+    "Issue Comment Router \u2014 modular fan-out reduction": 1,
+    "lane events recorder": 31,
+    "Peer review orchestrator": 1,
+    "PR production ledger": 1,
+    "delphi-ledger-feed-collect": 1,
+    "Agent review \u2192 auto Jules": 1,
+    "n8n SHE bridge": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Action Effectiveness Ledger": 1,
+    "Lane matrix event-driven inventory": 1,
+    "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 12
+  "queued": 83,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -104,13 +105,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 2,
+   "1": 2,
+   "2": 1,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 19,
+  "explicit_total": 3,
+  "default_t4": 97,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

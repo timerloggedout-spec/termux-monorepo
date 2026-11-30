@@ -480,3 +480,205 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         if experiment_id in seen_ids:
             raise ValueError(f"duplicate_invocation:{experiment_id}")
         seen_ids.add(experiment_id)
+        seen_ids.add(experiment_id)
+        team_key = row.get("team_key")
+        scout_id = row.get("scout_id")
+        roster = row.get("roster")
+        if not isinstance(team_key, str) or not team_key or not isinstance(scout_id, str) or not scout_id:
+            raise ValueError("scout_team_identity_missing")
+        if not isinstance(roster, list) or not roster:
+            raise ValueError("scout_roster_missing")
+        if any(not isinstance(member, dict) or set(member) != {"arm_id", "instance_key", "specialty"}
+               for member in roster):
+            raise ValueError("roster_member_shape_invalid")
+        calculated_roster_sha = _roster_digest(roster)
+        if row.get("roster_digest") != calculated_roster_sha:
+            raise ValueError("roster_digest_mismatch")
+        pair_roster = (team_key, calculated_roster_sha)
+        if pair_id in pair_rosters and pair_rosters[pair_id] != pair_roster:
+            raise ValueError(f"matched_roster_mismatch:{pair_id}")
+        pair_rosters[pair_id] = pair_roster
+        required = set(request["required_specialties"])
+        seen_specialties = set()
+        roster_ids = set()
+        for member in roster:
+            arm_id = member.get("arm_id")
+            if not isinstance(arm_id, str) or not arm_id:
+                raise ValueError("roster_arm_id_invalid")
+            if arm_id in roster_ids:
+                raise ValueError(f"roster_arm_duplicate:{arm_id}")
+            roster_ids.add(arm_id)
+            expected_key = cohort.get("worker_instances", {}).get(arm_id, {}).get("instance_key")
+            expected_specialty = plan.get("specialty_evidence", {}).get("assignments", {}).get(arm_id)
+            if not expected_key or arm_id not in plan.get("worker_instance_keys", {}):
+                raise ValueError(f"roster_arm_unknown:{arm_id}")
+            if member.get("instance_key") != expected_key:
+                raise ValueError(f"roster_instance_mismatch:{arm_id}")
+            if member.get("specialty") != expected_specialty:
+                raise ValueError(f"roster_specialty_mismatch:{arm_id}")
+            seen_specialties.add(expected_specialty)
+        if not required.issubset(seen_specialties):
+            raise ValueError(f"roster_specialty_coverage_missing:{pair_id}")
+
+        if role == "manager":
+            instance = cohort["manager_instances"][version]
+            if row.get("status") != "running":
+                manager_seen.setdefault(pair_id, set()).add(version)
+            arm_id = None
+            worker_index = None
+        else:
+            arm_id = row.get("arm_id")
+            worker_index = row.get("worker_index")
+            if arm_id not in roster_ids:
+                raise ValueError(f"worker_not_in_roster:{arm_id}")
+            if not isinstance(worker_index, int) or isinstance(worker_index, bool) or worker_index < 0:
+                raise ValueError("worker_index_invalid")
+            instance = cohort["worker_instances"][arm_id]
+        _validate_instance(instance, f"result:{pair_id}:{role}")
+        observed_at = row.get("observed_at")
+        _parse_ts(observed_at, "result_observed_at")
+        status = row.get("status")
+        if status not in ALLOWED_STATUSES:
+            raise ValueError(f"result_status_invalid:{status}")
+        provenance = row.get("provenance")
+        confidence = row.get("confidence")
+        if provenance not in PROVENANCE or confidence not in CONFIDENCE:
+            raise ValueError("result_provenance_or_confidence_invalid")
+        metrics = {
+            "pair_id": pair_id,
+            "manager_policy_version": version,
+            "manager_instance_key": cohort["manager_instances"][version]["instance_key"],
+            "invocation_role": role,
+            "task_id": request["task_id"],
+            "team_key": team_key,
+            "roster_digest": calculated_roster_sha,
+            "scout_id": scout_id,
+            "pool_snapshot_sha256": plan["pool_snapshot_sha256"],
+            "task_family": request["task_family"],
+            "difficulty_stratum": request["difficulty_stratum"],
+            "task_fingerprint": request["task_sha256"],
+            "environment_fingerprint": request["environment_fingerprint"],
+            "rubric_sha256": request["rubric_sha256"],
+            "tool_inventory_sha256": request["tool_inventory_sha256"],
+            "manager_policy_artifact_sha256": cohort["manager_policy_artifacts"][version]["sha256"],
+            "randomization_seed": request["randomization_seed"],
+            "budget_wall_clock_seconds": request["resource_ceiling"]["wall_clock_seconds"],
+            "budget_total_tokens": request["resource_ceiling"]["total_tokens"],
+            "budget_tool_calls": request["resource_ceiling"]["tool_calls"],
+            "budget_cost_amount": request["resource_ceiling"]["cost"]["amount"],
+            "budget_cost_currency": request["resource_ceiling"]["cost"]["currency"],
+            "worker_index": worker_index,
+            "arm_id": arm_id,
+            "worker_instance_key": instance["instance_key"] if role == "worker" else None,
+        }
+        reserved_metrics = set(metrics)
+        evidence = design.get("evidence") or {}
+        allowed_metrics = reserved_metrics | set(evidence.get("required_metrics", [])) | set(evidence.get("primary_outcomes", [])) | set(evidence.get("secondary_outcomes", []))
+        extra_metrics = row.get("metrics") or {}
+        if not isinstance(extra_metrics, dict):
+            raise ValueError("metrics_object_required")
+        for key, value in extra_metrics.items():
+            if key in reserved_metrics:
+                raise ValueError(f"metric_key_reserved:{key}")
+            if key not in allowed_metrics:
+                raise ValueError(f"metric_key_unrecognized:{key}")
+            if isinstance(value, (dict, list, bool)):
+                raise ValueError(f"metric_value_not_scalar:{key}")
+            metrics[key] = value
+        record = {
+            "schema_version": "1.0",
+            "experiment_id": experiment_id,
+            "observed_at": observed_at,
+            "baseline_sha": cohort["baseline_sha"],
+            "candidate_sha": cohort["candidate_sha"],
+            "suite": f"doe-family:{campaign_id}",
+            "cohort": cohort["cohort_id"],
+            "treatment": {
+                "manager_policy_id": version,
+                "provider": instance["provider"],
+                "model": instance["model"],
+                "arm": arm_id,
+                "instance": instance,
+            },
+            "status": status,
+            "outcome": row.get("outcome"),
+            "metrics": metrics,
+            "provenance": provenance,
+            "confidence": confidence,
+        }
+        try:
+            import jsonschema
+            schema = _read_json(Path(repo_root) / "docs/ops/corpus/EXPERIMENT.schema.json")
+            jsonschema.Draft202012Validator(schema,
+                format_checker=jsonschema.FormatChecker()).validate(record)
+        except ImportError as exc:
+            raise ValueError("jsonschema_dependency_missing") from exc
+        except Exception as exc:
+            raise ValueError(f"experiment_schema_invalid:{exc.message if hasattr(exc, 'message') else exc}") from exc
+        records.append(record)
+    matched = sorted(pair_id for pair_id, versions in manager_seen.items()
+                     if set(MANAGER_VERSIONS).issubset(versions))
+    all_pairs = sorted(requests)
+    summary = {
+        "campaign_id": campaign_id,
+        "cohort_id": cohort.get("cohort_id"),
+        "invocations": len(records),
+        "matched_pairs": matched,
+        "unmatched_pairs": [pair_id for pair_id in all_pairs if pair_id not in matched],
+        "winner": None,
+        "results_state": "NOT_ESTABLISHED",
+        "note": "Descriptive evidence coverage only; promotion requires the pre-registered online cohort and significance gates.",
+    }
+    return records, summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="GVS5H DoE offline plan/record adapter")
+    sub = parser.add_subparsers(dest="mode", required=True)
+    plan_parser = sub.add_parser("plan")
+    plan_parser.add_argument("--repo-root", type=Path, default=ROOT)
+    plan_parser.add_argument("--design", type=Path, default=Path("experiments/doe/gvs5h-manager-version-arena/DESIGN.json"))
+    plan_parser.add_argument("--feed", type=Path, default=Path("ops/que/feeds/pool-cadence.json"))
+    plan_parser.add_argument("--snapshot", type=Path, required=True)
+    plan_parser.add_argument("--cohort", type=Path, required=True)
+    plan_parser.add_argument("--now", required=True)
+    plan_parser.add_argument("--out", type=Path, required=True)
+    record_parser = sub.add_parser("record")
+    record_parser.add_argument("--repo-root", type=Path, default=ROOT)
+    record_parser.add_argument("--design", type=Path, default=Path("experiments/doe/gvs5h-manager-version-arena/DESIGN.json"))
+    record_parser.add_argument("--cohort", type=Path, required=True)
+    record_parser.add_argument("--plan", type=Path, required=True)
+    record_parser.add_argument("--results", type=Path, required=True)
+    record_parser.add_argument("--out-dir", type=Path, required=True)
+    args = parser.parse_args(argv)
+    repo_root = args.repo_root.resolve()
+    design_path = args.design if args.design.is_absolute() else repo_root / args.design
+    cohort_path = args.cohort if args.cohort.is_absolute() else repo_root / args.cohort
+    if args.mode == "plan":
+        feed_path = args.feed if args.feed.is_absolute() else repo_root / args.feed
+        snapshot_path = args.snapshot if args.snapshot.is_absolute() else repo_root / args.snapshot
+        now = _parse_ts(args.now, "now")
+        plan = build_plan(repo_root, design_path, feed_path, snapshot_path, cohort_path, now)
+        output = args.out if args.out.is_absolute() else repo_root / args.out
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"PLAN: {len(plan['requests'])} Scout requests; provider_dispatch=false")
+        return 0
+    plan_path = args.plan if args.plan.is_absolute() else repo_root / args.plan
+    results_path = args.results if args.results.is_absolute() else repo_root / args.results
+    cohort = _load_cohort(repo_root, cohort_path)
+    plan = _read_json(plan_path)
+    rows = [json.loads(line) for line in results_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    records, summary = records_from_results(repo_root, design_path, plan, cohort, rows)
+    out_dir = args.out_dir if args.out_dir.is_absolute() else repo_root / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        path = out_dir / f"{record['experiment_id']}.json"
+        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out_dir / "SUMMARY.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"RECORDS: {len(records)} invocations; matched_pairs={len(summary['matched_pairs'])}; winner=NOT_ESTABLISHED")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

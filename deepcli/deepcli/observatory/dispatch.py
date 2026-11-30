@@ -80,7 +80,8 @@ def failure_annotations(record: dict) -> list[str]:
     dec = record.get("decide")
     if isinstance(dec, dict) and not dec.get("ok"):
         out.append(
-            f"::error title=systemone decide failed::"
+            f"::error title=decision stage failed::"
+            f"{_esc(str(dec.get('provider', dec.get('role', 'unknown'))))}: "
             f"{_esc(str(dec.get('error', 'no answers returned'))[:280])}")
     return out
 
@@ -90,7 +91,8 @@ async def _run(args) -> dict:
     if args.decide_only:
         dec = await decide_check(args.prompt, rubric,
                                  base_url=args.decide_url,
-                                 model=args.decide_model)
+                                 model=args.decide_model,
+                                 provider=args.decide_provider)
         return {"task": args.task, "artifacts": [], "jevs": [],
                 "kevs": [], "winner": {}, "decide": dec}
     providers = [parse_endpoint(s) for s in args.provider]
@@ -104,7 +106,7 @@ async def _run(args) -> dict:
         state = winner.get("text") or args.prompt
         record["decide"] = await decide_check(
             state, rubric, base_url=args.decide_url,
-            model=args.decide_model)
+            model=args.decide_model, provider=args.decide_provider)
     return record
 
 
@@ -130,7 +132,10 @@ def main(argv=None) -> int:
     p.add_argument("--decide-url", default="",
                    help="System One server base URL (overrides env)")
     p.add_argument("--decide-model", default="",
-                   help="System One model id (server default when empty)")
+                   help="Decision model id (provider default when empty)")
+    p.add_argument("--decide-provider", choices=("systemone", "gemini"),
+                   default="systemone",
+                   help="Typed-decision provider (Gemini JSON adapter or native System One)")
     p.add_argument("--decide-only", action="store_true",
                    help="run only the System One decide_check on the "
                         "prompt (provider/judge not required)")

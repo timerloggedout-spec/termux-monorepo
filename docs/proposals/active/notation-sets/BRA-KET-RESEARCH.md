@@ -11,27 +11,27 @@ Dirac notation (bra–ket notation) is a compact surface syntax for vectors, dua
 
 | Construct | Canonical form | Mathematical type | Meaning |
 |---|---|---|---|
-| Ket | |ψ⟩ | vector in a complex Hilbert space H | state/vector |
-| Bra | ⟨φ| | dual vector / adjoint-associated covector | linear functional on kets |
-| Inner product | ⟨φ|ψ⟩ | complex scalar | pairing / overlap |
-| Outer product | |ψ⟩⟨φ| | linear operator | rank-one map |
-| Matrix element | ⟨φ|A|ψ⟩ | complex scalar | component of operator A between states |
+| Ket | &#124;ψ⟩ | vector in a complex Hilbert space H | state/vector |
+| Bra | ⟨φ&#124; | dual vector / adjoint-associated covector | linear functional on kets |
+| Inner product | ⟨φ&#124;ψ⟩ | complex scalar | pairing / overlap |
+| Outer product | &#124;ψ⟩⟨φ&#124; | linear operator | rank-one map |
+| Matrix element | ⟨φ&#124;A&#124;ψ⟩ | complex scalar | component of operator A between states |
 | Adjoint | A† | operator | conjugate transpose / Hilbert-space adjoint |
-| Tensor product | |ψ⟩ ⊗ |φ⟩ | vector in a tensor-product space | composite state |
-| Rank-one projector | |ψ⟩⟨ψ| | operator | projection for normalized |ψ⟩ |
+| Tensor product | &#124;ψ⟩ ⊗ |φ⟩ | vector in a tensor-product space | composite state |
+| Rank-one projector | &#124;ψ⟩⟨ψ| | operator | projection for normalized &#124;ψ⟩ |
 
-Under the standard physics convention, ⟨φ|ψ⟩ is conjugate-linear in φ and linear in ψ. The ket-to-bra adjoint map is therefore conjugate-linear. A bra can be represented by a conjugate-transposed row only after a basis and coordinate representation have been selected; the abstract bra is a dual-space object.
+Under the standard physics convention, ⟨φ&#124;ψ⟩ is conjugate-linear in φ and linear in ψ. The ket-to-bra adjoint map is therefore conjugate-linear. A bra can be represented by a conjugate-transposed row only after a basis and coordinate representation have been selected; the abstract bra is a dual-space object.
 
 ## 2. Core laws and invariants
 
-- Adjoint: ⟨ψ| = (|ψ⟩)†; adjoints reverse product order.
-- Conjugate symmetry: ⟨φ|ψ⟩ = overline(⟨ψ|φ⟩).
-- Norm: ||ψ||² = ⟨ψ|ψ⟩; normalized states satisfy ⟨ψ|ψ⟩ = 1.
+- Adjoint: ⟨ψ| = (&#124;ψ⟩)†; adjoints reverse product order.
+- Conjugate symmetry: ⟨φ&#124;ψ⟩ = overline(⟨ψ|φ⟩).
+- Norm: ||ψ||² = ⟨ψ&#124;ψ⟩; normalized states satisfy ⟨ψ&#124;ψ⟩ = 1.
 - Orthonormal basis: ⟨i|j⟩ = δᵢⱼ.
 - Completeness: Σᵢ |i⟩⟨i| = I for a complete orthonormal discrete basis.
-- Operator action: A|ψ⟩ is a ket; ⟨φ|A|ψ⟩ is a scalar.
-- Outer-product order: |ψ⟩⟨φ| and |φ⟩⟨ψ| are generally different operators.
-- Measurement probability: for normalized pure states and a projective measurement, P(φ|ψ) = |⟨φ|ψ⟩|².
+- Operator action: A&#124;ψ⟩ is a ket; ⟨φ&#124;A&#124;ψ⟩ is a scalar.
+- Outer-product order: &#124;ψ⟩⟨φ&#124; and |φ⟩⟨ψ| are generally different operators.
+- Measurement probability: for normalized pure states and a projective measurement, P(φ|ψ) = |⟨φ&#124;ψ⟩|².
 
 Continuous position/momentum labels use generalized eigenvectors and distributional normalization (Dirac delta); discrete-basis identities require the corresponding integral form and domain assumptions.
 
@@ -42,11 +42,11 @@ The current Siglary taxonomy records GLYPHS, CHORDS, and OPERATORS. Bra–Ket in
 | Token / construct | Structural role | Proposed treatment |
 |---|---|---|
 | ⟨ | left angle delimiter | structural notation token; class ruling pending |
-| | | bra/ket separator and ket opener | structural notation token; class ruling pending |
+| U+007C VERTICAL LINE | bra/ket separator and ket opener | structural notation token; class ruling pending |
 | ⟩ | right angle delimiter | structural notation token; class ruling pending |
 | † | adjoint marker | candidate formal operator, domain-scoped |
 | ⊗ | tensor-product operator in mathematics | reuse existing code point with explicit math-register meaning; retain repository Siglary meaning “constrained combine” as a separate scoped use |
-| ⟨φ|ψ⟩, |ψ⟩⟨φ| | typed expression templates | symbolic_notation labels, not individual glyphs |
+| ⟨φ&#124;ψ⟩, &#124;ψ⟩⟨φ&#124; | typed expression templates | symbolic_notation labels, not individual glyphs |
 
 **Ruling request:** keep delimiter tokens outside the current GLYPH/CHORD inventory. Linguist reviews whether delimiters belong in OPERATORS as formal syntax symbols or require a separately governed notation-construct class. This record does not unilaterally add a fourth Siglary class. Treat † as candidate pending review. Preserve the existing ⊗ repository-register definition; math context disambiguates tensor product.
 
@@ -54,7 +54,7 @@ The current Siglary taxonomy records GLYPHS, CHORDS, and OPERATORS. Bra–Ket in
 
 | Surface | Recommended representation | Notes |
 |---|---|---|
-| Unicode display | ⟨φ|ψ⟩ | preserve exact code points; distinguish ⟨ from ASCII < and other angle-bracket characters |
+| Unicode display | ⟨φ&#124;ψ⟩ | preserve exact code points; distinguish ⟨ from ASCII < and other angle-bracket characters |
 | TeX / LaTeX | \bra{φ}, \ket{ψ}, \braket{φ|ψ} | named macros where supported |
 | KaTeX extended matrix element | \Braket{φ|A|ψ} | KaTeX documents the capitalized form with multiple separators |
 | Plain-text fallback | bra(phi) ket(psi) or explicit tagged syntax | use only when math rendering is unavailable |

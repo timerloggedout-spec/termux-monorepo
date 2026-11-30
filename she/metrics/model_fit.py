@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 from dataclasses import asdict, dataclass
 from typing import Any, Iterable, Mapping
 
@@ -51,6 +52,24 @@ class ModelFitMetrics:
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible dictionary of the measurement."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class ModelFitUncertainty:
+    """Document-block bootstrap interval for mean token NLL."""
+
+    method: str
+    confidence_level: float
+    block_count: int
+    resample_count: int
+    seed: int
+    algorithm_version: str
+    mean_nll_lower: float
+    mean_nll_upper: float
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-compatible dictionary of the interval."""
         return asdict(self)
 
 
@@ -222,6 +241,66 @@ def calibration_metrics(
         brier_score=brier,
         ece=ece,
         ece_bins=bins,
+    )
+
+
+def _linear_quantile(values: list[float], probability: float) -> float:
+    """Return a linearly interpolated empirical quantile."""
+    ordered = sorted(values)
+    position = probability * (len(ordered) - 1)
+    lower = int(math.floor(position))
+    upper = int(math.ceil(position))
+    fraction = position - lower
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * fraction
+
+
+def block_bootstrap_mean_nll(
+    document_logprobs: Iterable[Iterable[float]],
+    *,
+    resamples: int = 1000,
+    confidence_level: float = 0.95,
+    seed: int = 0,
+) -> ModelFitUncertainty:
+    """Estimate mean token NLL uncertainty by resampling document blocks.
+
+    Each bootstrap draw samples the original number of documents with
+    replacement and computes a token-weighted mean over the sampled blocks.
+    """
+    if isinstance(resamples, bool) or not isinstance(resamples, int) or resamples < 100:
+        raise ValueError("resamples must be an integer of at least 100")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("seed must be an integer")
+    confidence_level = _finite_number(confidence_level, "confidence_level")
+    if not 0 < confidence_level < 1:
+        raise ValueError("confidence_level must be between zero and one")
+
+    blocks = [
+        [_finite_number(value, "log probability") for value in block]
+        for block in document_logprobs
+    ]
+    if len(blocks) < 2 or any(not block for block in blocks):
+        raise ValueError("at least two non-empty document blocks are required")
+    if any(value > 0 for block in blocks for value in block):
+        raise ValueError("log probabilities must be <= 0")
+
+    rng = random.Random(seed)
+    estimates: list[float] = []
+    for _ in range(resamples):
+        sampled = rng.choices(blocks, k=len(blocks))
+        token_count = sum(len(block) for block in sampled)
+        total_nll = -sum(value for block in sampled for value in block)
+        estimates.append(total_nll / token_count)
+
+    tail = (1 - confidence_level) / 2
+    return ModelFitUncertainty(
+        method="document_block_bootstrap",
+        confidence_level=confidence_level,
+        block_count=len(blocks),
+        resample_count=resamples,
+        seed=seed,
+        algorithm_version="block-bootstrap/v1",
+        mean_nll_lower=_linear_quantile(estimates, tail),
+        mean_nll_upper=_linear_quantile(estimates, 1 - tail),
     )
 
 

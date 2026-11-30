@@ -1,22 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-11-30T04:34:49Z",
+ "generated_at": "2026-11-30T04:48:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 2,
+   "queued": 4,
+   "in_progress": 1,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
+    "PR scope guard": 2,
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 3,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -29,23 +29,35 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
-   "in_progress": 10,
+   "queued": 46,
+   "in_progress": 16,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
     "termux smoke": 2,
-    "graph-matrix-probe": 1,
-    "que-cadence-kick": 1,
-    "Quota Dispatch Tree": 1
+    "Workflow Surface Policy": 1,
+    "Action Effectiveness Ledger": 2,
+    "CellCog review": 1,
+    "Sweep Accountability": 1,
+    "RECON INTEL discovery": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Repository development evaluation": 1,
+    "PR production ledger": 2,
+    "PR Change Effectiveness Ledger": 1,
+    "DO Statement Style": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Quota Dispatch Tree": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "lane events recorder": 16,
+    "Peer review orchestrator": 1,
+    "Agent Throughput Evidence": 10
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 14
+  "queued": 50,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -101,13 +113,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 2,
+   "1": 5,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 18,
+  "explicit_total": 8,
+  "default_t4": 62,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

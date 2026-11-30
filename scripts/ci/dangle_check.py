@@ -168,7 +168,8 @@ def check_workflows(root, old_ids=None):
             if surface == "paths" and old_ids is None:
                 # path filters pointing at nothing are advisory in census
                 pat = val.rstrip("/")
-                if pat and "*" not in pat and not (root / pat).exists():
+                if (pat and not pat.startswith("!") and "*" not in pat
+                        and not (root / pat).exists()):
                     findings.append(finding("dangling-path-filter", rp, line,
                                             val, surface))
         if old_ids:
@@ -188,6 +189,12 @@ def check_workflows(root, old_ids=None):
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HTML_REF = re.compile(r"(?:href|src)\s*=\s*\"([^\"]+)\"")
 HTML_ID = re.compile(r"id\s*=\s*\"([^\"]+)\"")
+
+def is_dynamic_reference(ref):
+    """Return true for HTML/JS template fragments rather than literal paths."""
+    return any(marker in ref for marker in (
+        "${", "'+", '"+', "esc(", "safeHref(", "+GH+", "+gh+", "+PR_URL"
+    ))
 
 
 def slugify(heading):
@@ -232,6 +239,8 @@ def check_links(root):
             refs = [(m.group(1), text[:m.start()].count("\n") + 1)
                     for m in HTML_REF.finditer(text)]
         for refv, line in refs:
+            if is_dynamic_reference(refv):
+                continue
             if re.match(r"^(https?:|mailto:|tel:|data:|#)", refv):
                 if refv.startswith("#") and len(refv) > 1:
                     anchors = (html_ids(p) if p.suffix == ".html"
@@ -300,8 +309,10 @@ def check_feeds(root):
             if cand in seen:
                 continue
             seen.add(cand)
+            # Feed descriptions may combine paths or document glob patterns.
+            # Only a single literal repository-relative file path is a pointer.
             if (cand.startswith(FEED_PREFIXES) and "/" in cand
-                    and re.search(r"\.[\w]{1,6}$", cand)
+                    and re.fullmatch(r"[A-Za-z0-9._/-]+\.[A-Za-z0-9]{1,8}", cand)
                     and not (root / cand).exists()):
                 findings.append(finding("dangling-feed-ref", rp, 0, cand,
                                         "feed"))

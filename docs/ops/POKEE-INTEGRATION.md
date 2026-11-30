@@ -53,13 +53,13 @@ The quota registry records the public credit contract while keeping the account 
 - `ops/quota/registry.json` records `pokee.api_credits`; `ops/quota/allocations.json` keeps that account-specific balance outside routine allocations.
 - Tests cover exact endpoint pinning, secret-name resolution, model pricing and tool-capability metadata.
 
-This change provides catalog discovery and evidence plumbing. It does not create a runtime inference admission, a build arm, or a PokeeClaw OAuth connection.
+This change delivers catalog discovery and evidence plumbing. Runtime inference admission, build-arm admission and PokeeClaw OAuth remain future gated stages.
 
 ## 4. Runtime admission gates
 
 1. Owner creates or confirms the developer account, accepts current terms, and verifies the actual credit balance and expiry in the console.
 2. Owner sets an explicit credit budget for the integration. The future adapter must estimate input/output exposure, enforce output and request-size ceilings, apply idempotency, and record settled usage.
-3. Runtime policy uses a separate credit-funded admission class. The existing free-account admission policy requires verified no-cost entitlement and excludes trial/paid account assertions; introductory credits therefore remain outside that policy.
+3. Runtime policy uses a separate credit-funded admission class. The existing free-account admission policy requires verified zero-cost entitlement. Trial and paid account assertions use a dedicated credit-funded policy; introductory credits therefore stay outside the free-account policy.
 4. Exact model tool-call round-trip passes with a synthetic local tool. The caller executes returned tools and appends the matching assistant/tool messages.
 5. SSE parsing handles usage-only chunks, error events after HTTP 200, sequence IDs, cancellation and interrupted-stream state.
 6. Public/synthetic repository fixtures qualify first. Private repository data requires a separate data-processing review and approved deployment boundary.
@@ -86,7 +86,7 @@ Pokee's published terms describe PokeeClaw code execution, shell commands, packa
 
 ## 6. Data handling and deployment review
 
-Standard API documentation describes truncated message previews retained for one day and encrypted raw request payloads retained by the inference infrastructure provider for up to seven days. It states that prompts are excluded from model training and that the standard service does not promise zero data retention.
+Standard API documentation describes truncated message previews retained for one day and encrypted raw request payloads retained by the inference infrastructure provider for up to seven days. Prompt data is excluded from model training. Zero-data-retention requires an enterprise deployment and contract review.
 
 Pokee's enterprise security page separately advertises region pinning, PrivateLink/PSC, offline mode and enterprise zero-data-retention routing. Treat those as enterprise product claims requiring contract, tenant and deployment verification before use with private repository material.
 

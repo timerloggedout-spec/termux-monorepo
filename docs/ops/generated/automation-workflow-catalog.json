@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "209f87afdf8b4031df987a34d0ecef8219dcf969def46fdf4f7e8335cd0eafaa",
-  "workflow_count": 333,
+  "source_fingerprint": "d77f8687375b304fad40bd8bfa1591a715abe87f84b40c1a9da6a0d81fa89160",
+  "workflow_count": 334,
   "workflows": [
     {
       "action_pins": [],
@@ -2273,6 +2273,22 @@
       "triggers": [
         "issues",
         "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ensure-pr-target-event-policy cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "apply"
+      ],
+      "name": "Ensure audited pull_request_target event policy",
+      "path": ".github/workflows/ensure-pr-target-event-policy.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
         "workflow_dispatch"
       ]
     },

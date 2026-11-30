@@ -278,7 +278,8 @@
     "minimum_pair_enforcement": "plan mode requires task count × repetitions to meet design.accumulation.minimum_completed_matched_pairs",
     "specialty_policy": "pool-eligible arms with source-recorded specialty become Scout candidates; eligible arms without specialty evidence are listed in excluded_arms",
     "order_audit": "record mode retains planned and observed version order and reports per-pair order deviations",
-    "manager_pair_validation": "Require provider/model and manager inference-settings ref/hash to match across versions; require identical manager tools ref/hash, role, moniker, and context. Allow policy-specific system_prompt refs/hashes and instance_keys to differ."
+    "manager_pair_validation": "Require provider/model and manager inference-settings ref/hash to match across versions; require identical manager tools ref/hash, role, moniker, and context. Allow policy-specific system_prompt refs/hashes and instance_keys to differ.",
+    "artifact_ref_validation": "Repo-relative task, rubric, manager-policy, and manager-inference refs are read and SHA-256 checked before planning; scoped refs retain their declared content digest as the source identity."
   },
   "comparison_kind": "competitive_manager_version_comparison"
 }

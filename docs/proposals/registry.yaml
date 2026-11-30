@@ -1418,3 +1418,25 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+
+  - id: predictive-fit-evidence
+    title: "Predictive Fit Evidence — model-fit measurements and controlled DoE/MVT integration"
+    author: ChatGPT
+    status: accepted
+    priority: P1
+    path: active/predictive-fit-evidence/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+    related_prs: []
+    related_branches:
+      - feat/predictive-fit-evidence-20261130
+    related_proposals:
+      - continuous-capability-evolution-lab
+      - provider-family-doe-observatory
+      - model-selection-market
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

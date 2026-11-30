@@ -92,7 +92,7 @@ includes direct identity mismatch and a multi-candidate trial where the
 first Jev critique fails and the second candidate remains correctly
 ranked. Test execution is pending CI.
 
-## System One decide stage
+## Typed-decision stage (System One and Gemini)
 
 `observatory/decide.py` + `llm/adapters/systemone.py` connect a trial
 result to the System One typed-decision lane (proposal

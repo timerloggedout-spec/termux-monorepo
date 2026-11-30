@@ -104,6 +104,20 @@ class CensusFixture(unittest.TestCase):
             [f for f in got if f["kind"] == "dangling-path-filter"]
         )
 
+    def test_feed_paths_with_spaces_remain_literal_references(self):
+        write(self.root, "docs/research notes.md", "# Existing research note\\n")
+        write(self.root, "apps/site/data/feed.json", json.dumps({
+            "existing": "docs/research notes.md",
+            "missing": "docs/missing research notes.md",
+            "composite": "docs/a.md + scripts/b.py",
+            "glob": "ops/que/events/governor-events-*.jsonl",
+        }))
+        got = dc.check_feeds(self.root)
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-feed-ref", "docs/missing research notes.md")],
+        )
+
 
 class RenameFixture(unittest.TestCase):
     def setUp(self):

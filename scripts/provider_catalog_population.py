@@ -62,7 +62,7 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         raise ValueError("invalid_model_lane_registry_bench")
 
     provider_rows: dict[str, dict] = {}
-    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> None:
+    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> str:
         if not isinstance(name, str) or not name.strip(): return
         sid = f"{source}:{_key(name)}"
         row = provider_rows.setdefault(sid, {"provider_id": sid, "source_provider_id": name,

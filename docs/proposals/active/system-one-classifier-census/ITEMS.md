@@ -117,7 +117,7 @@ state changes only on firsthand verification (SC-006).
 
 | ID | Item | State | Source |
 |---|---|---|---|
-| S4-17 | Gemini structured-output decision adapter — training-free generateContent JSON-schema wrapper for Choice / Score / Noul; not a native model | catalogued (runtime unverified) | https://ai.google.dev/gemini-api/docs/structured-output |
+| S4-17 | Gemini structured-output decision adapter — training-free generateContent JSON-schema wrapper for Choice / Score / Noul; adapter layer separate from trained model families | catalogued (runtime unverified) | https://ai.google.dev/gemini-api/docs/structured-output |
 
 ## S5 — Runtimes, ports, and directories
 

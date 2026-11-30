@@ -7,6 +7,7 @@
 | G5DPT-003 | P1 | done | Create the candidate campaign design and pre-register factors, control, blocks, outcomes, identity, and admission prerequisites. | `DESIGN.json` captures the 2×2 policy/composition design, matched single-call control, source pin, evidence contracts, and held dispatch state. |
 | G5DPT-004 | P1 | queued | Implement a deterministic offline plan/record adapter over the existing pool feed and campaign design. | Plan generation validates feed freshness, eligible arms, specialty evidence, pool snapshot digest, manager/worker instance stamps, and emits selection requests without invoking providers; record mode emits schema-valid EXPERIMENT rows. |
 | G5DPT-005 | P1 | blocked | Run the first live tournament cohort through existing Scout → Mesh → dispatch machinery. | Fresh arm census, pool-cadence feed, published ledger snapshot, eligible pool, frozen task cohort/rubric/environment/budget, and per-stratum n/significance rules are evidenced before dispatch. |
+| G5DPT-006 | P1 | done | Register a standalone paired competitive version arena for incumbent-native vs `gvs5h-ledger-v1`. | `experiments/doe/gvs5h-manager-version-arena/DESIGN.json` freezes manager version as the sole treatment; each pair shares task, Scout-selected roster, environment, rubric, and equal budgets; randomized order and independent evidence strata are specified. |
 
 ## Validation
 

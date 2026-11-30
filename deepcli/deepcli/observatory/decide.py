@@ -1,8 +1,8 @@
 """Decision stage — verify text with a typed decision provider.
 
 System One endpoints return native Choice / Score / Noul answers.
-Gemini uses schema-constrained JSON generation as a separate, training-free
-adapter; its numeric outputs are model estimates and remain uncalibrated.
+Gemini uses schema-constrained JSON generation through a separate,
+training-free adapter; its numeric outputs remain uncalibrated model estimates.
 """
 from __future__ import annotations
 

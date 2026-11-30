@@ -193,3 +193,16 @@ Route the repo-wide Siglary mandate through the existing Linguist Matrice and ro
 ## TDQS-CI-001 — Read-only TDQS quality-lane coverage
 
 **Status:** executing. Extend the existing Agent Quality Lane to cover TDQS preparation/aggregation: implementation, focused tests, evidence schema, specification, and admission-matrix path filters; compile the focused test, validate schema JSON, and run the deterministic TDQS tests alongside the existing telemetry tests. Acceptance requires the focused commands, repository gate, and Termux smoke to pass. This item does not authorize external rubric evaluation, prompt/tool execution, or acceptance of the broader notation proposal.
+
+
+## NSE-025 — Dirac Bra–Ket notation family and FOSS reference survey
+
+Register Dirac Bra–Ket notation as a domain-scoped mathematical notation family for quantum mechanics, quantum information, and complex linear algebra. Record typed constructs for kets, bras, inner products, outer products, operator matrix elements, adjoints, tensor products, and rank-one projectors. Preserve the physics inner-product convention (conjugate-linear first argument, linear second argument), operator order, basis dependence of coordinate representations, and generalized-basis caveats.
+
+Keep paired delimiters ⟨, |, and ⟩ distinct from Siglary pictographic GLYPHS and CHORDS. Route their formal-class assignment and the candidate adjoint marker † to Linguist ruling; do not create a fourth Siglary class by implication. Scope the existing ⊗ meaning by register: mathematical tensor product vs repository Siglary constrained-combine use.
+
+Research FOSS references: SymPy (LaTeX bra/ket parser; BSD-3-Clause), QuTiP (quantum objects and matrix operations; BSD-3-Clause), KaTeX (bra/ket rendering; MIT), MathJax (TeX macro rendering; Apache-2.0), and CTAN braket (public-domain TeX macros). Keep these metadata-only; evaluate exact revisions and compatibility before any live pin.
+
+**Status:** candidate research/enrollment; source-backed, awaiting Linguist class ruling and domain review.
+
+**Acceptance:** Matrice crosswalk added; Nomenclature seed records remain candidate with valid source references; refTemplates/smods records references as metadata-only; tests cover Unicode/TeX round-trip, type distinctions, conjugate-linearity, operator order, and delimiter ambiguity; owner disposition recorded before any formal issuance.

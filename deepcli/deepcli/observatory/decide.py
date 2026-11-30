@@ -50,7 +50,7 @@ async def decide_check(state: str, rubric: dict | None = None,
         client.model = "gemini-3.8-flash"
     try:
         dec = await client.decide(state, rubric_questions(rubric))
-    except Exception as e:  # stage failures are recorded, not raised
+    except Exception as e:  # stage failures become recorded results
         return {"role": role, "provider": provider, "ok": False,
                 "model": model or client.model,
                 "base_url": getattr(client, "base_url", ""),

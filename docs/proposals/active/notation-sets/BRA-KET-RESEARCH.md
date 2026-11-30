@@ -17,7 +17,7 @@ Dirac notation (bra–ket notation) is a compact surface syntax for vectors, dua
 | Outer product | &#124;ψ⟩⟨φ&#124; | linear operator | rank-one map |
 | Matrix element | ⟨φ&#124;A&#124;ψ⟩ | complex scalar | component of operator A between states |
 | Adjoint | A† | operator | conjugate transpose / Hilbert-space adjoint |
-| Tensor product | &#124;ψ⟩ ⊗ |φ⟩ | vector in a tensor-product space | composite state |
+| Tensor product | &#124;ψ⟩ ⊗ &#124;φ⟩ | vector in a tensor-product space | composite state |
 | Rank-one projector | &#124;ψ⟩⟨ψ| | operator | projection for normalized &#124;ψ⟩ |
 
 Under the standard physics convention, ⟨φ&#124;ψ⟩ is conjugate-linear in φ and linear in ψ. The ket-to-bra adjoint map is therefore conjugate-linear. A bra can be represented by a conjugate-transposed row only after a basis and coordinate representation have been selected; the abstract bra is a dual-space object.

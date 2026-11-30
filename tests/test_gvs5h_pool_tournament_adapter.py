@@ -467,3 +467,11 @@ def test_records_reject_observed_order_collision(fixture_repo):
     ]
     with pytest.raises(ValueError, match="observed_order_collision"):
         records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)
+
+
+def test_cohort_template_validates_as_unfrozen_template():
+    import jsonschema
+    schema = json.loads((ROOT / "experiments/doe/gvs5h-manager-version-arena/COHORT.schema.json").read_text())
+    template = json.loads((ROOT / "experiments/doe/gvs5h-manager-version-arena/COHORT.template.json").read_text())
+    jsonschema.Draft202012Validator(schema).validate(template)
+    assert template["cohort_state"] == "template"

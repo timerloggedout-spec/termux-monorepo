@@ -66,3 +66,31 @@ The last inspected pool feed reports zero eligible arms and an unavailable ledge
 Planning requires a pool feed no older than 48 hours, a census no older than 48 hours, and a complete published ledger snapshot no older than one hour. The adapter also verifies source-file digests and the source-recorded specialty table. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
 
 The adapter runs offline. Its plan records `provider_dispatch=false` and `dispatch_calls=0`; Scout retains selection authority and execution remains on Mesh and existing dispatch workflows.
+
+### Frozen cohort fields
+
+The cohort manifest freezes the baseline/candidate commit SHAs, manager policy artifact refs and SHA-256 values, task family and difficulty, task refs and content hashes, rubric ref/hash, environment fingerprint, tool-inventory hash, equal per-run resource ceilings, configured manager/worker stamps, randomization seed, and repetitions. A single shared resource-ceiling object applies to both versions in each pair.
+
+The cohort template carries `cohort_state: "template"`. Set `cohort_state: "frozen"` only after every required field and stamp has been populated and reviewed. The schema enforces the frozen contract.
+
+Eligible pool arms without source-recorded specialty evidence are excluded from Scout candidate lists and listed in the plan's `excluded_arms`. Each selected roster member must have a matching configured-instance key and specialty assignment.
+
+### CLI
+
+Run after the pool owner publishes a fresh pool-cadence feed and complete ledger snapshot, and after the cohort manifest is frozen:
+
+```bash
+python scripts/doe/pool_tournament_adapter.py plan \
+  --snapshot ops/que/feeds/ledger-snapshot.json \
+  --cohort experiments/doe/gvs5h-manager-version-arena/COHORT.json \
+  --now 2026-11-30T22:00:00Z \
+  --out artifacts/gvs5h-manager-version-arena/PLAN.json
+
+python scripts/doe/pool_tournament_adapter.py record \
+  --cohort experiments/doe/gvs5h-manager-version-arena/COHORT.json \
+  --plan artifacts/gvs5h-manager-version-arena/PLAN.json \
+  --results artifacts/gvs5h-manager-version-arena/results.jsonl \
+  --out-dir artifacts/gvs5h-manager-version-arena/records
+```
+
+The plan command requires the pool feed, arm census, and ledger snapshot to meet their freshness windows and verifies all source digests. Record rows carry the Scout roster, team key, roster digest, invocation identity, observed version order, status, provenance, confidence, and scalar outcome metrics. The record command validates every emitted record against the repository EXPERIMENT schema and reports pair coverage plus order audit; it does not calculate a winner.

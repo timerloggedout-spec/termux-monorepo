@@ -69,7 +69,7 @@ class CensusFixture(unittest.TestCase):
         self.assertEqual(got, want)
 
     def test_dynamic_html_templates_and_anchors_are_ignored(self):
-        html = """<a href="\${GH}\${esc(item.doc)}">dynamic</a>
+        html = """<a href="${GH}${esc(item.doc)}">dynamic</a>
 <a href="' + esc(item.url) + '">dynamic</a>
 <a href="#rfp-' + esc(item.id) + '">dynamic anchor</a>
 <a href="missing-template-target.html">literal</a>"""

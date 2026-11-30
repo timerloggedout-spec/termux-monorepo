@@ -110,6 +110,14 @@ def _verify_source(repo_root: Path, sources: dict, path_key: str,
     return path, actual
 
 
+def _verify_ref_sha(repo_root: Path, ref: str, expected_sha: str, label: str) -> None:
+    if ":" in ref:
+        return
+    path = _repo_file(repo_root, ref, label)
+    if _sha256(path) != expected_sha:
+        raise ValueError(f"cohort_artifact_digest_mismatch:{label}")
+
+
 def _load_cohort(repo_root: Path, cohort_path: Path) -> dict:
     cohort = _read_json(cohort_path)
     if cohort.get("schema") != COHORT_SCHEMA or cohort.get("cohort_state") != "frozen":
@@ -152,8 +160,13 @@ def _load_cohort(repo_root: Path, cohort_path: Path) -> dict:
             raise ValueError(f"task_reference_missing:{task_id}")
         if not re.fullmatch(r"[0-9a-f]{64}", task.get("task_sha256", "")):
             raise ValueError(f"task_sha256_invalid:{task_id}")
+        _verify_ref_sha(repo_root, task["task_ref"], task["task_sha256"], f"task:{task_id}")
         if not task.get("required_specialties"):
             raise ValueError(f"task_specialties_empty:{task_id}")
+    _verify_ref_sha(repo_root, cohort["rubric"]["ref"], cohort["rubric"]["sha256"], "rubric")
+    _verify_ref_sha(repo_root, cohort["manager_inference_settings"]["ref"], cohort["manager_inference_settings"]["sha256"], "manager_inference_settings")
+    for version, artifact in cohort["manager_policy_artifacts"].items():
+        _verify_ref_sha(repo_root, artifact["ref"], artifact["sha256"], f"manager_policy:{version}")
     return cohort
 
 
@@ -384,6 +397,9 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
                 "task_id": task["task_id"],
                 "capability_class": task["capability_class"],
                 "task_ref": task["task_ref"],
+                "rubric_ref": cohort["rubric"]["ref"],
+                "manager_inference_settings_ref": cohort["manager_inference_settings"]["ref"],
+                "manager_policy_artifact_ref": cohort["manager_policy_artifacts"]["gvs5h-ledger-v1"]["ref"],
                 "task_sha256": task["task_sha256"],
                 "task_family": task["task_family"],
                 "difficulty_stratum": task["difficulty_stratum"],
@@ -621,6 +637,10 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "task_family": request["task_family"],
             "difficulty_stratum": request["difficulty_stratum"],
             "task_fingerprint": request["task_sha256"],
+            "task_ref": request["task_ref"],
+            "rubric_ref": request["rubric_ref"],
+            "manager_inference_settings_ref": request["manager_inference_settings_ref"],
+            "manager_policy_artifact_ref": cohort["manager_policy_artifacts"][version]["ref"],
             "environment_fingerprint": request["environment_fingerprint"],
             "rubric_sha256": request["rubric_sha256"],
             "tool_inventory_sha256": request["tool_inventory_sha256"],

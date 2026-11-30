@@ -385,7 +385,7 @@ SG007 invokes `⊩` and `≟` before registration, which conflicts with the mand
 | Outer product | &#124;ψ⟩⟨φ&#124; | linear operator | candidate symbolic expression |
 | Matrix element | ⟨φ&#124;A&#124;ψ⟩ | scalar operator matrix element | candidate symbolic expression |
 | Adjoint | A† | Hilbert-space adjoint | candidate formal operator; Linguist ruling pending |
-| Tensor product | &#124;ψ⟩ ⊗ |φ⟩ | composite vector | math-register use of existing ⊗; repository Siglary meaning remains scoped separately |
+| Tensor product | &#124;ψ⟩ ⊗ &#124;φ⟩ | composite vector | math-register use of existing ⊗; repository Siglary meaning remains scoped separately |
 | Rank-one projector | &#124;ψ⟩⟨ψ| | projector for normalized &#124;ψ⟩ | candidate symbolic expression |
 
 **Class boundary:** ⟨, |, and ⟩ function as structural delimiters. Keep them outside the pictographic GLYPH inventory and route their formal-class assignment to Linguist. This entry adds no glyph or chord and does not create a fourth Siglary class. The Nomenclature Matrix records the constructs as symbolic_notation labels; all new records remain candidate.

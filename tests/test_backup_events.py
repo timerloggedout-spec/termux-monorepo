@@ -63,6 +63,14 @@ class TestJoinSidecar(unittest.TestCase):
             join = td / "join.json"
             empty_map = td / "empty-map.json"
             empty_map.write_text("{}")
+            prior_hash = be.evidence_hash(relays.read_text().strip())
+            join.write_text(json.dumps({
+                "schema": "backup-measurements-join/v1",
+                "records_joined": 1,
+                "join": {prior_hash: {
+                    "relay_commit": "verified-prior-sha",
+                    "at": "2026-11-02T06:24:53Z",
+                    "kind": "export"}}}))
             argv = ["--relays", str(relays), "--out", str(out),
                     "--receipt", str(rec), "--relay-map", str(empty_map),
                     "--mode", "backfill", "--join-out", str(join)]
@@ -71,9 +79,26 @@ class TestJoinSidecar(unittest.TestCase):
                     be.main()
             r = json.loads(rec.read_text())
             self.assertIn("resolution_error", r)
-            self.assertEqual(r["join_sidecar_records"], 0)  # no relay map
+            self.assertEqual(r["join_sidecar_records"], 1)  # preserve known join
             j = json.loads(join.read_text())
             self.assertEqual(j["schema"], "backup-measurements-join/v1")
+            self.assertEqual(j["join"][prior_hash]["relay_commit"],
+                             "verified-prior-sha")
+
+    def test_added_line_map_uses_commit_markers_and_exact_lines(self):
+        patch = (
+            "__COMMIT__:oldest\n"
+            "@@ -0,0 +1 @@\n"
+            '+{"id":"first"}\n'
+            "__COMMIT__:newer\n"
+            "@@ -1 +1,2 @@\n"
+            '+{"id":"second"}\n'
+        )
+        mapped = be.parse_added_line_map(patch)
+        self.assertEqual(mapped, {
+            '{"id":"first"}': "oldest",
+            '{"id":"second"}': "newer",
+        })
 
 
 if __name__ == "__main__":

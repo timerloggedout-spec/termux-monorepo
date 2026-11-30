@@ -153,3 +153,21 @@ app_bot leg is transport (publisher), not authorship. Window re-score:
 547 single-leg · 52 unattributed · 0 corroborated · 0 disputed —
 details + remaining gap (per-PR token-history join) in
 `ops/telemetry/attribution-rescore-1.4.json`.
+
+## Exact backup provenance and refresh reconciliation (2026-11-30)
+
+Backup-event relay joins resolve by exact added-line identity against the
+complete Git history of each source file. The local resolver reads `git log -p`
+with zero context and records the first commit that adds each exact JSONL line.
+The telemetry workflow checks out full history so the collector can identify
+the commit that introduced each JSONL event. The API fallback paginates commit history and inspects each
+commit patch before assigning a provenance link.
+
+The evidence-hash join sidecar retains established mappings across transient
+resolution failures. A fresh verified mapping replaces an earlier mapping
+for the same evidence hash. The append-only measurement ledger retains its
+original intake record; consumers use the sidecar as the reconciled lookup.
+
+The ALL-4 results index is generated after the HindSight proof and population
+steps. The canonical index, dashboard row feed, and dashboard mirror are
+published together from the same final receipt state.

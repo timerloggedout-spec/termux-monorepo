@@ -256,7 +256,10 @@ Illustrative payload:
   "bits_per_utf8_byte": 0.577078,
   "exp_mean_nll": 2.225541,
   "logprob_coverage": 1.0,
-  "comparability_group": "<64-char-sha256>",
+  "comparability": {
+    "token": "<64-char-sha256>",
+    "byte": "<64-char-sha256>"
+  },
   "status": "measured",
   "experiment_id": "model-fit-x-manager-v1",
   "cohort": "pfe-pilot-1",

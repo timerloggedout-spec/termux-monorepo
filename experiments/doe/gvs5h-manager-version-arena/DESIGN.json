@@ -67,6 +67,8 @@
         "randomization_seed",
         "planned_version_order",
         "observed_version_order",
+        "planned_order_index",
+        "observed_order_index",
         "pool_snapshot_revision",
         "sample_ratio_mismatch_verdict"
       ]
@@ -93,7 +95,8 @@
     "source": "fresh live DoE pool feed",
     "roster_rule": "Scout selects one eligible roster for each block and reuses that exact roster across both manager versions",
     "specialty_key": "specialty",
-    "separation": "manager policy selection and provider-arm selection remain separate decisions"
+    "separation": "manager policy selection and provider-arm selection remain separate decisions",
+    "specialty_evidence": "Only source-recorded specialty assignments enter Scout candidate lists; eligible arms with unestablished specialty are explicitly excluded from requests and recorded with a reason."
   },
   "evidence": {
     "experiment_record": "docs/ops/corpus/EXPERIMENT.schema.json",
@@ -128,7 +131,20 @@
       "usage_cost",
       "attribution_confidence",
       "randomization_seed",
-      "pair_id"
+      "pair_id",
+      "rubric_sha256",
+      "tool_inventory_sha256",
+      "manager_policy_artifact_sha256",
+      "budget_wall_clock_seconds",
+      "budget_total_tokens",
+      "budget_tool_calls",
+      "budget_cost_amount",
+      "budget_cost_currency",
+      "planned_order_index",
+      "observed_order_index",
+      "planned_version_order",
+      "task_family",
+      "difficulty_stratum"
     ],
     "primary_outcomes": [
       "deterministic_correctness",
@@ -221,7 +237,8 @@
     "freshness": {
       "pool_feed_max_age_hours": 48,
       "arm_census_max_age_hours": 48,
-      "ledger_snapshot_max_age_seconds": 3600
+      "ledger_snapshot_max_age_seconds": 3600,
+      "snapshot_coverage_stamp_max_age_seconds": 3600
     },
     "specialty_evidence": {
       "source": "ops/compute/diagnostic/LEDGER.md",
@@ -238,6 +255,20 @@
       "gvs5h-manager-plan/v1",
       "EXPERIMENT.schema.json records",
       "descriptive pair-coverage summary"
-    ]
+    ],
+    "cohort_freeze": [
+      "baseline and candidate commit SHAs",
+      "manager policy artifact refs and SHA-256",
+      "task family, difficulty, task ref and content SHA-256",
+      "rubric ref and SHA-256",
+      "environment fingerprint",
+      "tool inventory SHA-256",
+      "equal wall-clock, token, tool-call and cost ceilings",
+      "manager and worker configured-instance stamps",
+      "randomization seed and repetitions"
+    ],
+    "minimum_pair_enforcement": "plan mode requires task count × repetitions to meet design.accumulation.minimum_completed_matched_pairs",
+    "specialty_policy": "pool-eligible arms with source-recorded specialty become Scout candidates; eligible arms without specialty evidence are listed in excluded_arms",
+    "order_audit": "record mode retains planned and observed version order and reports per-pair order deviations"
   }
 }

@@ -7,7 +7,8 @@
   "registration": {
     "preregistered_in_repo": true,
     "recorded": "2026-11-30",
-    "run_evidence_status": "pending"
+    "run_evidence_status": "pending",
+    "treatment_level_pins_status": "pending"
   },
   "hypothesis": {
     "H1": "Held-out model-fit evidence has measurable association with independently verified task outcomes across a sufficiently diverse model population.",
@@ -131,7 +132,16 @@
       "z_power": 0.8416212336,
       "squared_sum": 12.4731221663
     },
-    "sample_size_state": "calculate and lock before confirmatory assignment"
+    "sample_size_state": "calculate and lock before confirmatory assignment",
+    "contrast_set": [
+      "model_route",
+      "prompt_policy",
+      "manager_policy",
+      "model_route:prompt_policy",
+      "model_route:manager_policy",
+      "prompt_policy:manager_policy",
+      "model_route:prompt_policy:manager_policy"
+    ]
   },
   "decision_rule": {
     "winner": "adjusted p < 0.05 AND estimated primary effect >= 0.05 AND confidence interval lower bound > 0 AND all ATES MVT invariants pass AND resource/cost guardrails pass",

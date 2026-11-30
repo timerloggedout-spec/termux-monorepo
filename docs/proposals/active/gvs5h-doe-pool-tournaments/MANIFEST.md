@@ -50,7 +50,7 @@ This increment delivers the source registration, architecture mapping, two indep
 - [x] Candidate factorial campaign design committed
 - [x] Independent paired manager-version arena committed
 - [ ] Owner review recorded
-- [x] Runtime plan/record adapter implemented; focused 15-test suite passes in the local adapter harness; repository CI remains pending
+- [x] Runtime plan/record adapter implemented; focused 33-case suite passes in the local adapter harness; repository CI remains pending
 - [ ] Fresh pool and quota admission evidence published
 - [ ] Frozen cohort executed through existing dispatch path
 - [ ] Per-stratum records validated and compared

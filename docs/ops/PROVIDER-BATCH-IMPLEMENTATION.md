@@ -2,6 +2,10 @@
 
 **Current code coverage:** all 117 exact directory claims across 16 families have chat transports (101 explicitly gated native, 16 legacy OpenRouter); catalog support covers 15/16 families (14 published contracts plus runtime-observed ModelScope). [Continued expansion](PROVIDER-SERVICE-EXPANSION.md) adds separate SambaNova and working keyless public-research service adapters without inflating the pinned-model count. This is not proof of model inference. The latest merged [production observation](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39396483576) returned **702 models and 30 exact pinned matches**, successfully collected feedback with the configured operator credential, and completed the keyless scrape. Read [HITL](PROVIDER-HITL.md) for missing accounts/access; historical receipts below retain their original counts.
 
+## Pokee catalog discovery
+
+Pokee's authenticated model catalog is wired as an observation-only provider adapter. Its API documents tool calling, two model IDs, introductory developer credits and per-token pricing; account balance and credit-funded runtime admission remain owner-gated. See [Pokee integration placement and admission](POKEE-INTEGRATION.md).
+
 The initial native batch added **Groq, Mistral and Gemini** through official APIs, covering **21 individual model claims**: 3 Groq, 7 Mistral and 11 Gemini. IDs are matched exactly, including qualified IDs such as `openai/gpt-oss-120b`. This was an implemented adapter batch, not a claim that 21 models were invoked or that every account was free.
 
 The existing OpenRouter, Felo, Omni, and Hugging Face catalog defaults stay unchanged. Adding adapters does not expand existing continuous-evaluation cohorts, change model-router weights, or run the upstream proxy code.

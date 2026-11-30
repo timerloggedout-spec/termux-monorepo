@@ -55,3 +55,14 @@ The last inspected pool feed reports zero eligible arms and an unavailable ledge
 - `../../../docs/ops/GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md` — source and architecture mapping.
 
 **Disposition:** independent campaign design recorded; execution, winner, and standings remain `NOT_ESTABLISHED`.
+
+## Offline adapter inputs and outputs
+
+- `COHORT.schema.json` defines the frozen task cohort and configured-instance stamp envelope.
+- `COHORT.template.json` is a structural template; its `template` state remains a planning aid until all cohort fields and stamps are frozen.
+- `scripts/doe/pool_tournament_adapter.py plan` validates the pool feed, source digests, published snapshot, record-stated specialty assignments, and manager/worker instance keys. It emits versioned requests for Scout.
+- `scripts/doe/pool_tournament_adapter.py record` converts supplied manager/worker invocation outcomes into one existing EXPERIMENT record per invocation and a descriptive pair-coverage summary.
+
+Planning requires a pool feed no older than 48 hours, a census no older than 48 hours, and a complete published ledger snapshot no older than one hour. The adapter also verifies source-file digests and the source-recorded specialty table. Manager and worker stamps are recomputed with `scripts/doe/instance_key.py`.
+
+The adapter runs offline. Its plan records `provider_dispatch=false` and `dispatch_calls=0`; Scout retains selection authority and execution remains on Mesh and existing dispatch workflows.

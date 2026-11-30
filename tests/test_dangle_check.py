@@ -68,6 +68,39 @@ class CensusFixture(unittest.TestCase):
         }
         self.assertEqual(got, want)
 
+    def test_dynamic_html_templates_and_anchors_are_ignored(self):
+        html = """<a href="\${GH}\${esc(item.doc)}">dynamic</a>
+<a href="' + esc(item.url) + '">dynamic</a>
+<a href="#rfp-' + esc(item.id) + '">dynamic anchor</a>
+<a href="missing-template-target.html">literal</a>"""
+        write(self.root, "apps/site/templates.html", html)
+        got = dc.check_links(self.root)
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "missing-template-target.html")],
+        )
+
+    def test_feed_descriptions_and_globs_are_ignored(self):
+        write(self.root, "apps/site/data/feed.json", json.dumps({
+            "composite": "docs/a.md + scripts/b.py",
+            "glob": "ops/que/events/governor-events-*.jsonl",
+            "missing": "scripts/missing.py",
+        }))
+        got = dc.check_feeds(self.root)
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-feed-ref", "scripts/missing.py")],
+        )
+
+    def test_negated_workflow_path_filters_are_ignored(self):
+        write(self.root, ".github/workflows/negated.yml",
+              "name: negated paths\\non:\\n  push:\\n    paths:\\n"
+              "      - '!apps/site/generated.json'\\n")
+        got = dc.check_workflows(self.root)
+        self.assertFalse(
+            [f for f in got if f["kind"] == "dangling-path-filter"]
+        )
+
 
 class RenameFixture(unittest.TestCase):
     def setUp(self):

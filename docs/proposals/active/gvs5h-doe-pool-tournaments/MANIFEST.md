@@ -28,7 +28,7 @@ gates_required:
 
 ## Summary
 
-Adapt the GVS5H fresh-context manager/worker shared-ledger method into the existing DoE participant-pool tournament architecture. Compare manager policies and specialty-aware team compositions using the existing DoE pool feed, Scout selection, configured-instance identity, Mesh execution path, experiment records, and significance rules.
+Adapt the GVS5H fresh-context manager/worker shared-ledger method into the existing DoE participant-pool tournament architecture. Deliver two independent studies: a manager-policy × team-composition factorial campaign, and a paired competitive version arena comparing incumbent-native against `gvs5h-ledger-v1`. Both use the existing DoE pool feed, Scout selection, configured-instance identity, Mesh execution path, experiment records, and significance rules.
 
 ## Scope
 
@@ -36,6 +36,7 @@ Adapt the GVS5H fresh-context manager/worker shared-ledger method into the exist
 - Preserve source license boundaries and source-specific benchmark provenance.
 - Define a repository-native shared-ledger manager/worker treatment.
 - Pre-register a bounded manager-policy × team-composition design with a matched single-call control.
+- Pre-register a separate paired manager-version arena with task, roster, environment, rubric, and budget matching; manager version is its sole treatment factor.
 - Preserve separate arm, Scout, manager, and team evidence strata.
 - Record current pool/quota admission as pending and hold live dispatch until the existing gates produce fresh evidence.
 
@@ -46,7 +47,8 @@ This increment delivers the source registration, architecture mapping, and candi
 ## Process
 
 - [x] Source and license review recorded
-- [x] Candidate campaign design committed
+- [x] Candidate factorial campaign design committed
+- [x] Independent paired manager-version arena committed
 - [ ] Owner review recorded
 - [ ] Runtime plan/record adapter implemented and tested
 - [ ] Fresh pool and quota admission evidence published

@@ -9,6 +9,7 @@
     "authority",
     "policy",
     "blueprint_schema",
+    "request_schema",
     "requests"
   ],
   "properties": {
@@ -222,6 +223,9 @@
         },
         "additionalProperties": true
       }
+    },
+    "request_schema": {
+      "type": "string"
     }
   },
   "additionalProperties": false

@@ -1,0 +1,40 @@
+# System One adapter delta — Gemini structured decisions
+
+**Recorded:** 2026-11-30  
+**Proposal:** `system-one-classifier-census`  
+**Item:** SC-007 / S4-17  
+**Layer:** adapter (not model)
+
+## Classification
+
+Gemini is a general-purpose generative model provider. This integration uses its structured-output capability to implement a training-free typed-decision adapter over caller-defined Choice, Score, and Noul questions.
+
+The adapter is catalogued as **S4-17** in `config/system_one_catalog.json` and as adapter infrastructure in `config/classifier_graph_registry.json`. It is excluded from the native model-candidate count. The original source census remains preserved; this is a steward-added, separately dated delta.
+
+Google documents structured JSON output and response schemas for classification use cases:
+https://ai.google.dev/gemini-api/docs/structured-output
+
+## Implementation
+
+- `deepcli/deepcli/llm/adapters/gemini.py` implements `decide(state, questions)` using `generateContent`, `responseMimeType=application/json`, and `responseJsonSchema`.
+- `deepcli/deepcli/observatory/decide.py` routes between native System One and Gemini decision providers.
+- `deepcli/deepcli/observatory/dispatch.py` exposes `--decide-provider gemini`.
+- `.github/workflows/classifier-trial-dispatch.yml` exposes the manual `decision_provider=gemini` route.
+- `deepcli/tests/test_gemini_decision.py` covers schema construction, answer validation, numeric bounds, and decision-stage mapping with stubbed transport.
+
+## Evidence and limits
+
+- **Code path:** implemented.
+- **Offline contract:** covered by mocked tests; remote CI remains the execution authority.
+- **Provider credential:** previously provisioned name `GEMINI_API_KEY`; credential value remains in secret storage.
+- **Live entitlement:** **UNVERIFIED / BLOCKED**. The prior provider probe returned HTTP 404 for the observed Gemini 2.5 Flash and 2.0 Flash routes.
+- **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they are not native System One probabilities.
+- **Production authority:** none. The workflow is manual and the decision stage is an optional observation, not a merge gate.
+
+## Admission path
+
+1. Confirm provider entitlement through a bounded owner-authorized smoke run.
+2. Preserve the exact model ID, response schema, prompt/rubric version, and execution receipt.
+3. Compare Gemini against a native System One endpoint on the same held-out cohort.
+4. Measure calibration and task correctness before promoting the adapter beyond `catalogued`.
+

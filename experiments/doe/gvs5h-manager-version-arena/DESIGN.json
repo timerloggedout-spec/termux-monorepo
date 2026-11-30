@@ -37,7 +37,8 @@
       "difficulty_stratum",
       "required_specialty_profile",
       "pool_snapshot_revision",
-      "team_key"
+      "team_key",
+      "team_composition"
     ],
     "matching": {
       "task": "Both versions receive the same frozen task ID and task-content digest.",
@@ -97,7 +98,8 @@
     "roster_rule": "Scout selects one eligible roster for each block and reuses that exact roster across both manager versions",
     "specialty_key": "specialty",
     "separation": "manager policy selection and provider-arm selection remain separate decisions",
-    "specialty_evidence": "Only source-recorded specialty assignments enter Scout candidate lists; eligible arms with unestablished specialty are explicitly excluded from requests and recorded with a reason."
+    "specialty_evidence": "Only source-recorded specialty assignments enter Scout candidate lists; eligible arms with unestablished specialty are explicitly excluded from requests and recorded with a reason.",
+    "team_composition": "Derived from the Scout-selected roster's source-recorded specialty assignments; recorded as a block and held constant within each matched pair."
   },
   "evidence": {
     "experiment_record": "docs/ops/corpus/EXPERIMENT.schema.json",
@@ -150,7 +152,8 @@
       "specialty_evidence_sha256",
       "cohort_sha256",
       "design_sha256",
-      "manager_inference_settings_sha256"
+      "manager_inference_settings_sha256",
+      "team_composition"
     ],
     "primary_outcomes": [
       "deterministic_correctness",

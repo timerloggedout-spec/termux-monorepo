@@ -48,7 +48,7 @@ jobs:
           results_file="$RUNNER_TEMP/research-astute-bootstrap-results.tsv"
           : > "$results_file"
           current_name="credential-preflight"
-          trap 'status=$?; if [[ -n "${current_name:-}" ]] && ! grep -Fq "${current_name}" "$results_file"; then printf "%s\\tfailed-exit-%s\\n" "$current_name" "$status" >> "$results_file"; fi; exit "$status"' ERR
+          trap 'status=$?; if [[ -n "${current_name:-}" ]] && ! grep -Fq "${current_name}" "$results_file"; then printf "%s\tfailed-exit-%s\n" "$current_name" "$status" >> "$results_file"; fi; exit "$status"' ERR
           : "${GH_TOKEN:?Set RESEARCH_ASTUTE_GITHUB_TOKEN or OPERATOR_GITHUB_TOKEN with Research-Astute repository administration access}"
           current_name="repository-list"
           existing="$(gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name')"

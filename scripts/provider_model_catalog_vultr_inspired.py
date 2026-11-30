@@ -172,13 +172,11 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("invalid_population_models")
     provider_candidates = document.get("provider_candidates")
     if not isinstance(provider_candidates, list) or any(
-        not isinstance(item, dict)
-        or not isinstance(item.get("provider_id"), str) or not item["provider_id"]
-        or not isinstance(item.get("source_provider_id"), str) or not item["source_provider_id"]
+        not isinstance(item, dict) or not isinstance(item.get("provider_id"), str)
         for item in provider_candidates
     ):
         raise ValueError("invalid_population_providers")
-    providers_by_id = {item["provider_id"]: item for item in provider_candidates}
+    provider_ids = {item["provider_id"] for item in provider_candidates}
     models: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     for index, row in enumerate(source_models):
@@ -193,11 +191,8 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
                 or not isinstance(model_id, str) or not model_id):
             issues.append({"index": index, "code": "missing_candidate_identity"})
             continue
-        provider_record = providers_by_id.get(provider_id)
-        if provider_record is None:
+        if provider_id not in provider_ids:
             raise ValueError(f"unresolved_provider_candidate:{index}:{provider_id}")
-        if source_provider_id != provider_record["source_provider_id"]:
-            raise ValueError(f"provider_source_identity_mismatch:{index}:{provider_id}")
         details = row.get("source_details") if isinstance(row.get("source_details"), list) else []
         modalities = sorted({item["modality"] for item in details
                              if isinstance(item, dict) and isinstance(item.get("modality"), str)})

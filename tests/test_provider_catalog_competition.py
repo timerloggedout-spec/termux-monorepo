@@ -79,22 +79,9 @@ def test_full_pool_projection_rejects_unresolved_provider_reference():
 
     population = {
         "schema": "provider-model-population/v1",
-        "provider_candidates": [{"provider_id": "g4f:alpha", "source_provider_id": "Alpha"}],
+        "provider_candidates": [{"provider_id": "g4f:alpha"}],
         "model_candidates": [{"provider_id": "g4f:missing", "source_provider_id": "Missing",
                              "model_id": "m1"}],
     }
     with pytest.raises(ValueError, match="unresolved_provider_candidate"):
-        normalize_population(population)
-
-
-def test_full_pool_projection_rejects_provider_source_identity_mismatch():
-    from scripts.provider_model_catalog_vultr_inspired import normalize_population
-
-    population = {
-        "schema": "provider-model-population/v1",
-        "provider_candidates": [{"provider_id": "g4f:alpha", "source_provider_id": "Alpha"}],
-        "model_candidates": [{"provider_id": "g4f:alpha", "source_provider_id": "Different",
-                             "model_id": "m1"}],
-    }
-    with pytest.raises(ValueError, match="provider_source_identity_mismatch"):
         normalize_population(population)

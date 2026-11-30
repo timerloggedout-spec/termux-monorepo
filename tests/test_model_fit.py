@@ -198,6 +198,16 @@ class ModelFitSchemaTest(unittest.TestCase):
             "observed_at": "2026-11-30T00:00:00Z",
             "source_sha": "d" * 40,
             "calculation_id": "model-fit/v1",
+            "uncertainty": {
+                "method": "document_block_bootstrap",
+                "confidence_level": 0.95,
+                "block_count": 12,
+                "resample_count": 1000,
+                "seed": 20261130,
+                "algorithm_version": "block-bootstrap/v1",
+                "mean_nll_lower": 0.75,
+                "mean_nll_upper": 0.85,
+            },
             "calibration": {
                 "sample_count": 20,
                 "brier_score": 0.12,
@@ -226,6 +236,7 @@ class ModelFitSchemaTest(unittest.TestCase):
             "corpus_sha256": None,
             "corpus_bytes": None,
             "comparability": {"token": None, "byte": None},
+            "uncertainty": None,
         })
         jsonschema.validate(record, schema)
 
@@ -262,6 +273,7 @@ class ModelFitSchemaTest(unittest.TestCase):
             "bits_per_utf8_byte": None,
             "exp_mean_nll": None,
             "logprob_coverage": 0.0,
+            "uncertainty": None,
         })
         jsonschema.validate(record, schema)
 
@@ -287,6 +299,7 @@ class ModelFitSchemaTest(unittest.TestCase):
         self.assertIn("exp_mean_nll", schema["properties"])
         self.assertIn("calibration", schema["properties"])
         self.assertIn("comparability", schema["properties"])
+        self.assertIn("uncertainty", schema["properties"])
 
 
 if __name__ == "__main__":

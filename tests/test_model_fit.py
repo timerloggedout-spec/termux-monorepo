@@ -7,6 +7,7 @@ from pathlib import Path
 
 from she.metrics.model_fit import (
     CalibrationMetrics,
+    block_bootstrap_mean_nll,
     calibration_metrics,
     comparability_group,
     comparability_groups,
@@ -36,6 +37,32 @@ class ModelFitReducerTest(unittest.TestCase):
             metrics.total_nll_nats / (4 * math.log(2)),
         )
         self.assertEqual(metrics.logprob_coverage, 1.0)
+
+    def test_document_block_bootstrap_is_reproducible(self):
+        blocks = [
+            [math.log(0.5), math.log(0.5)],
+            [math.log(0.25)],
+            [math.log(0.75), math.log(0.75)],
+        ]
+        first = block_bootstrap_mean_nll(blocks, resamples=200, seed=19)
+        second = block_bootstrap_mean_nll(blocks, resamples=200, seed=19)
+        self.assertEqual(first, second)
+        self.assertEqual(first.method, "document_block_bootstrap")
+        self.assertEqual(first.block_count, 3)
+        self.assertEqual(first.resample_count, 200)
+        self.assertLessEqual(first.mean_nll_lower, first.mean_nll_upper)
+
+    def test_document_block_bootstrap_rejects_invalid_inputs(self):
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll([[math.log(0.5)]], resamples=200)
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll([[math.log(0.5)], []], resamples=200)
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll([[0.1], [math.log(0.5)]], resamples=200)
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll([[math.log(0.5)], [math.log(0.25)]], resamples=99)
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll([[math.log(0.5)], [math.log(0.25)]], seed=True)
 
     def test_partial_logprob_coverage_is_censored(self):
         metrics = predictive_fit(

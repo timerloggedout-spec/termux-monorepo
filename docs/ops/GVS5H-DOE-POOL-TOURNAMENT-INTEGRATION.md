@@ -8,7 +8,7 @@
 
 Adapt the GVS5H ledger-based manager/worker pattern as a repository-native DoE tournament treatment. Keep GVS5H in the `refTemplates/smods/INSPIRATION-SOURCES.md` metadata register for this increment. The tournament consumes the existing DoE participant pool, Scout selection, configured-instance identity, Mesh execution path, experiment records, and manager-tournament contract.
 
-The adaptation extracts the orchestration method: fresh contexts, a shared task ledger, manager planning and task maintenance, isolated worker assignments, and independent verification. GVS5H's paper describes a serial manager → worker → manager → worker loop over shared workspace state. It does not describe a five-worker parallel fan-out. This integration preserves the serial control loop and makes team composition an explicit DoE factor.
+The adaptation extracts the orchestration method: fresh contexts, a shared task ledger, manager planning and task maintenance, isolated worker assignments, and independent verification. GVS5H's paper describes a serial manager → worker → manager → worker loop over shared workspace state. The paper's control flow is serial rather than a five-worker parallel fan-out. This integration preserves the serial control loop and makes team composition an explicit DoE factor.
 
 GVS5H's reported benchmark outcomes remain source-specific claims. They carry zero prior weight in this campaign; only repository-local run evidence determines standings.
 
@@ -46,7 +46,7 @@ Managers submit requests containing a capability class and task. Scout owns arm 
 
 Team composition is a selectable unit. The pool generator uses specialty as its composition key and supports heterogeneous specialty mixes, with like-for-like comparisons within specialty. Each team receives its own evidence stratum: team n and posterior derive from team observations, while member-level n remains attached to each configured instance.
 
-Mesh remains the compute/inference execution fabric. The tournament uses existing dispatch and admission paths; it introduces no provider registry, queue, or alternate runtime.
+Mesh remains the compute/inference execution fabric. The tournament uses existing dispatch and admission paths; provider registry, queue, and runtime ownership remain with existing systems.
 
 ## Tournament design
 
@@ -95,7 +95,7 @@ Every dispatched manager or worker invocation emits an `EXPERIMENT.schema.json` 
 - cohort, task, repetition, status, provenance, confidence, and evidence references;
 - `metrics.manager_instance_key`, `metrics.worker_index`, `metrics.task_id`, `metrics.pool_snapshot_sha256`, `metrics.scout_id`, and `metrics.team_key` where applicable.
 
-The integrated match emits its team-stratum observation with a stable `team_key` and roster digest. Team-level outcomes remain separate from member-level observations; member n never substitutes for team n.
+The integrated match emits its team-stratum observation with a stable `team_key` and roster digest. Team-level outcomes remain separate from member-level observations; member n remains distinct from team n.
 
 Primary outcomes:
 
@@ -130,7 +130,7 @@ The candidate design is ready for review. Live dispatch remains held pending the
 - frozen task cohort, rubric, environment/tool fingerprints, budget, and manager-policy hashes;
 - configured-instance stamps and the applicable per-class / team n targets and significance basis.
 
-The inspected `pool-cadence/v1` file was generated 2026-11-12, reports `eligible_count = 0`, and records the ledger snapshot as unavailable. The inspected `arm-census/v1` file was generated 2026-11-13. The separate endpoint diagnostic ledger dated 2026-11-26 reports one active endpoint generated from the fireable set; this later observation does not refresh the older pool feed or publish the missing quota snapshot. The current live admission state therefore remains pending fresh evidence.
+The inspected `pool-cadence/v1` file was generated 2026-11-12, reports `eligible_count = 0`, and records the ledger snapshot as unavailable. The inspected `arm-census/v1` file was generated 2026-11-13. The separate endpoint diagnostic ledger dated 2026-11-26 reports one active endpoint generated from the fireable set; this later observation is a separate source epoch; the older pool feed remains stale and the quota snapshot remains unpublished. The current live admission state therefore remains pending fresh evidence.
 
 ## Promotion sequence
 

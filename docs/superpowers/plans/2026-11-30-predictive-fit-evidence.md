@@ -152,12 +152,12 @@
 - [ ] **Step 3: Implement read-only projection**
   - Expose PFE as 3L0 diagnostic evidence alongside verified outcomes.
   - Preserve model, tokenizer, corpus, scoring protocol, calculation version, uncertainty, and evidence references.
-  - Use Pareto analysis as the default; any scalar utility requires pass-fixed weights.
+  - Keep every diagnostic field separately sourced; expose comparability groups, uncertainty, and null states.
 - [ ] **Step 4: Run focused tests**
   - Run: `python3 -m pytest tests/test_model_fit_projection.py -q`
   - Expected: all isolation and null-semantics tests pass.
 - [ ] **Step 5: Commit**
-  - `git add she/metrics/model_fit_projection.py tests/test_model_fit_projection.py docs/ops/HEX-MONEYBALL-INTEGRATION.md docs/ops/MONEYBALL-PLANE.md`
+  - `git add she/metrics/model_fit_projection.py tests/test_model_fit_projection.py docs/ops/3L0-PLANE.md docs/ops/MONEYBALL-PLANE.md`
   - `git commit -m "feat: add 3l0 model fit diagnostic view"`
 
 ### Task 5: Wire validation and evidence artifacts

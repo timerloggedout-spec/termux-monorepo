@@ -33,7 +33,7 @@ The tournament records these layers separately. Every candidate receives a stabl
 
 ### Steward-added adapter — S4-17
 
-**Gemini structured-output decision adapter** is registered in the adapter layer, separate from trained System One model families. It maps caller-defined Choice / Score / Noul questions to Gemini `generateContent` JSON constrained by `responseJsonSchema`. Its scores are uncalibrated Gemini estimates; keep them in a separate metrics column from native System One probabilities. Mock-backed contract tests are authored and dispatch is wired; CI execution, live Gemini entitlement, and decision execution remain pending. See [the 2026-11-30 adapter delta](../proposals/active/system-one-classifier-census/ADAPTER-DELTA-2026-11-30.md) and [Google's structured-output contract](https://ai.google.dev/gemini-api/docs/structured-output).
+**Gemini structured-output decision adapter** is registered in the adapter layer, separate from trained System One model families. It maps caller-defined Choice / Score / Noul questions to Gemini `generateContent` JSON constrained by `responseJsonSchema`. Its scores are uncalibrated Gemini estimates; keep them in a separate metrics column from native System One probabilities. Mock-backed contract tests are authored and dispatch is wired; CI execution, live Gemini entitlement, and decision execution remain pending. Decision input is capped at 32,000 characters and output at 512 tokens, with token usage, latency, and single-shot provider failures recorded. See [the 2026-11-30 adapter delta](../proposals/active/system-one-classifier-census/ADAPTER-DELTA-2026-11-30.md) and [Google's structured-output contract](https://ai.google.dev/gemini-api/docs/structured-output).
 
 ## Evaluation lanes
 

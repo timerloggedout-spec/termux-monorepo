@@ -115,6 +115,110 @@
    "status": "eligible"
   },
   {
+   "arm_id": "cohere-aya-expanse-32b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "monthly_calls": 1000,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record cohere.trial_calls",
+    "unit": "trial API calls/month (also 20 requests/minute per model)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "cohere-v2",
+    "provider": "cohere",
+    "route_id": "cohere::c4ai-aya-expanse-32b",
+    "secret_env": "COHERE_API_KEY",
+    "source": "llm_api_hub/server/provider_protocols.py CHAT_ENDPOINTS[cohere]",
+    "url": "https://api.cohere.com/v2/chat"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "c4ai-aya-expanse-32b",
+   "model_version": "c4ai-aya-expanse-32b",
+   "selectable": false,
+   "status": "candidate"
+  },
+  {
+   "arm_id": "cohere-aya-vision-32b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "monthly_calls": 1000,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record cohere.trial_calls",
+    "unit": "trial API calls/month (also 20 requests/minute per model)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "cohere-v2",
+    "provider": "cohere",
+    "route_id": "cohere::c4ai-aya-vision-32b",
+    "secret_env": "COHERE_API_KEY",
+    "source": "llm_api_hub/server/provider_protocols.py CHAT_ENDPOINTS[cohere]",
+    "url": "https://api.cohere.com/v2/chat"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "c4ai-aya-vision-32b",
+   "model_version": "c4ai-aya-vision-32b",
+   "selectable": false,
+   "status": "candidate"
+  },
+  {
+   "arm_id": "sealion-gemma-v4-27b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record sealion.api",
+    "requests_per_minute": 10,
+    "unit": "requests/minute per user (trial API)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "openai",
+    "provider": "sealion",
+    "route_id": "sealion::aisingapore/Gemma-SEA-LION-v4-27B-IT",
+    "secret_env": "SEALION_API_KEY",
+    "source": "llm_api_hub/server/provider_extensions.py ENDPOINTS[sealion]",
+    "url": "https://api.sea-lion.ai/v1/chat/completions"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+   "model_version": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+   "selectable": false,
+   "status": "candidate",
+   "live_state": {
+    "as_of": "2026-11-30",
+    "routing": "deselected",
+    "evidence": "Fresh model-specific tool-roundtrip census pending; prior invocation receipt establishes HTTP reachability only."
+   }
+  },
+  {
    "arm_id": "baseten-gpt-oss",
    "budget": {
     "burn_aware": true,
@@ -266,7 +370,8 @@
   "ops/quota/swarm-feed.json (catalog of record)",
   "ops/que/feeds/arm-census.json (eligibility census feed, this build)",
   "issue #5152 (Cadence AUTO QUOTA LEDGER — per-arm budgets are READ from the ledger design of record, never implemented here)",
-  "GitHub Actions run 46435068705 arm-census artifact (2026-11-30T14:08:25Z)"
+  "GitHub Actions run 46435068705 arm-census artifact (2026-11-30T14:08:25Z)",
+  "issue #3141 model-specific invoke receipts for Cohere Aya and SEA-LION Gemma; fresh tool-roundtrip proof pending"
  ],
  "spec": "issue #5151 (QDesk ruling 2026-11-10 19:19 PT; amendments c.6786037199, c.6786076278; census corrections c.6786217937)"
 }

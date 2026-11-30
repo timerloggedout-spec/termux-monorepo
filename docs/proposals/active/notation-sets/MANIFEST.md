@@ -129,3 +129,12 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+### Dirac Bra–Ket notation family (NSE-025)
+
+- Research record: [BRA-KET-RESEARCH.md](./BRA-KET-RESEARCH.md).
+- Candidate Matrice crosswalk: [CAVEMAN-MICRO-DENSE-V2.md](./CAVEMAN-MICRO-DENSE-V2.md).
+- Nomenclature records and source evidence: [seed.json](./nomenclature-matrix/seed.json) · [RESEARCH-SOURCES.md](./nomenclature-matrix/RESEARCH-SOURCES.md).
+- FOSS reference-only sources: [refTemplates/smods/INSPIRATION-SOURCES.md](../../../../refTemplates/smods/INSPIRATION-SOURCES.md).
+- All entries remain candidate pending Linguist class ruling and domain review; no external dependency or live gitlink is adopted.

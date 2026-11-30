@@ -1,6 +1,6 @@
 # Research Astute Observatory — Review Log
 
-## Term: research-astute-observatory/acceptance/1
+## Term: research-astute-observatory/accept/1
 
 - Subject: P0 proposal acceptance for the Research Astute Observatory scope
 - Tier: 3 — Quorum / Operator self-accept

@@ -16,9 +16,9 @@
 - Preserve `3l0.moneyball.v1`, `moneyball-plane/v2`, and the separate MoneyBall / 3L0 functional planes.
 - Preserve configured-instance identity: provider, model@version, prompt ref/hash, tools ref/hash, role, moniker, context, instance_key.
 - Keep raw prompts, completions, corpus text, token strings, tool payloads, credentials, and private traces outside telemetry.
-- Keep PFE observational; predictive fit is a measured model attribute, not a randomized treatment.
+- Record PFE as observational model evidence; randomize the model, prompt, and manager treatment factors independently.
 - Preserve unavailable, skipped, censored, and non-comparable observations as explicit states.
-- Use task/block as the independent unit for uncertainty; repeated runs and tokens do not inflate task sample size.
+- Use task/block as the independent unit for uncertainty; treat repeated runs and tokens as nested measurements.
 - Keep existing ATES/WTCV/TCV and promotion gates authoritative.
 - Record factor levels, treatment assignment, cohort, source SHA, model/provider version, and scoring protocol before execution.
 - Keep the incumbent as a control in every comparative cohort.
@@ -26,10 +26,10 @@
 ## Review Focus
 
 - Different tokenizer or boundary protocol — reject cross-tokenizer token-normalized comparisons; retain byte-normalized values and comparability metadata.
-- Missing or partial logprobs — emit unavailable/censored status with coverage, never zero loss.
+- Missing or partial logprobs — emit unavailable/censored status with coverage and null metric values.
 - Duplicate task repetitions — cluster uncertainty at task/block level.
 - Prompt/tool/role drift — use configured-instance key and immutable hashes.
-- Provider admission/quota failure — classify as admission/capacity evidence, not model-quality failure.
+- Provider admission/quota failure — classify as admission/capacity evidence and keep separate from model-quality evidence.
 
 ---
 
@@ -184,7 +184,7 @@
   - Run: `python3 scripts/ci/termux_smoke.py`
   - Expected: all checks pass on the exact candidate SHA.
 - [ ] **Step 3: Verify privacy and lineage**
-  - Assert no raw prompts, completions, source text, tokens, credentials, or tool payloads appear in artifacts.
+  - Assert the artifact allowlist contains metadata fields only and excludes raw prompts, completions, source text, tokens, credentials, and tool payloads.
   - Assert source SHA, run attempt, corpus hash, instance key, and calculation ID resolve.
 - [ ] **Step 4: Commit**
   - `git add .github/workflows/agent-quality-lane.yml scripts/ci/verify_agent_quality.py docs/proposals/active/predictive-fit-evidence/ITEMS.md`

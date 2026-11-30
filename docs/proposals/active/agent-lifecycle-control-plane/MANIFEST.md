@@ -11,7 +11,7 @@ reviewers:
     role: operator-authorizer
     status: requested
 related_issues: []
-related_prs: []
+related_prs: [5981]
 related_branches:
   - proposal/agent-lifecycle-control-plane
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]

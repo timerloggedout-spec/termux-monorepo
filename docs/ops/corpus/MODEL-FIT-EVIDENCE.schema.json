@@ -31,6 +31,7 @@
     "exp_mean_nll",
     "logprob_coverage",
     "comparability",
+    "uncertainty",
     "status",
     "observed_at",
     "source_sha",
@@ -266,6 +267,55 @@
           "pattern": "^(null|[0-9a-f]{64})$"
         }
       }
+    },
+    "uncertainty": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "confidence_level",
+        "block_count",
+        "resample_count",
+        "seed",
+        "algorithm_version",
+        "mean_nll_lower",
+        "mean_nll_upper"
+      ],
+      "properties": {
+        "method": {
+          "const": "document_block_bootstrap"
+        },
+        "confidence_level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "block_count": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "resample_count": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "algorithm_version": {
+          "const": "block-bootstrap/v1"
+        },
+        "mean_nll_lower": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mean_nll_upper": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
     }
   },
   "allOf": [
@@ -334,6 +384,9 @@
                 "type": "null"
               }
             }
+          },
+          "uncertainty": {
+            "type": "null"
           }
         }
       }
@@ -367,6 +420,9 @@
             "type": "null"
           },
           "exp_mean_nll": {
+            "type": "null"
+          },
+          "uncertainty": {
             "type": "null"
           }
         }

@@ -136,11 +136,13 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
     harness = load_harness()
     reg = registry()
     # Synthetic admission isolates registry-order behavior from live
-    # deselection recorded for Mistral and Gemini.
-    next(a for a in reg["arms"] if a["arm_id"] == "mistral-codestral")["selectable"] = True
+    # deselection recorded for Mistral, SeaLion, and Gemini.
+    for arm_id in ("mistral-codestral", "sealion-llama"):
+        next(a for a in reg["arms"] if a["arm_id"] == arm_id)["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": a["arm_id"],
-         "verdict": "eligible" if a["arm_id"] in ("mistral-codestral", "gemini-cli")
+         "verdict": "eligible" if a["arm_id"] in (
+             "mistral-codestral", "sealion-llama", "gemini-cli")
          else "failed"} for a in reg["arms"]]}
     arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
     assert arm["arm_id"] == "mistral-codestral"

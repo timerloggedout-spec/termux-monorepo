@@ -328,3 +328,155 @@ def build_plan(repo_root: Path, design_path: Path, feed_path: Path,
     candidate_arms = [arm_id for arm_id in eligible if arm_id in specialty_by_arm]
     excluded_arms = [{"arm_id": arm_id, "reason": "specialty_unestablished"}
                      for arm_id in eligible if arm_id not in specialty_by_arm]
+
+    for arm_id in candidate_arms:
+        stamp = cohort.get("worker_instances", {}).get(arm_id)
+        _validate_instance(stamp, f"worker:{arm_id}")
+        arm = arm_rows[arm_id]
+        provider = (arm.get("endpoint") or {}).get("provider")
+        model = arm.get("model_version") or arm.get("model")
+        if provider and stamp["provider"] != provider:
+            raise ValueError(f"worker_provider_mismatch:{arm_id}")
+        if model and stamp["model"] != model:
+            raise ValueError(f"worker_model_mismatch:{arm_id}")
+
+    now_utc = now.astimezone(timezone.utc)
+    requests = []
+    sequence = 0
+    for task in cohort["tasks"]:
+        requested = task["required_specialties"]
+        eligible_by_specialty = {
+            specialty: sorted(arm_id for arm_id in candidate_arms
+                              if specialty_by_arm.get(arm_id) == specialty)
+            for specialty in requested
+        }
+        for specialty, arm_ids in eligible_by_specialty.items():
+            if not arm_ids:
+                if excluded_arms:
+                    raise ValueError(f"specialty_unestablished:{excluded_arms[0]['arm_id']}")
+                raise ValueError(f"specialty_unavailable:{task['task_id']}:{specialty}")
+        for repetition in range(1, cohort["repetitions"] + 1):
+            pair_id = f"{cohort['cohort_id']}-{task['task_id']}-r{repetition:03d}"
+            orders = [list(MANAGER_VERSIONS), list(reversed(MANAGER_VERSIONS))]
+            order = mvt_shuffle(orders, 1, cohort["randomization_seed"] + sequence)[0]
+            requests.append({
+                "pair_id": pair_id,
+                "task_id": task["task_id"],
+                "capability_class": task["capability_class"],
+                "task_ref": task["task_ref"],
+                "task_sha256": task["task_sha256"],
+                "task_family": task["task_family"],
+                "difficulty_stratum": task["difficulty_stratum"],
+                "environment_fingerprint": cohort["environment_fingerprint"],
+                "rubric_sha256": cohort["rubric"]["sha256"],
+                "tool_inventory_sha256": cohort["tool_inventory_sha256"],
+                "resource_ceiling": cohort["resource_ceiling"],
+                "manager_policy_artifacts": cohort["manager_policy_artifacts"],
+                "repetition": repetition,
+                "required_specialties": requested,
+                "eligible_arms_by_specialty": eligible_by_specialty,
+                "manager_versions_order": order,
+                "manager_instance_keys": {version: cohort["manager_instances"][version]["instance_key"]
+                                           for version in MANAGER_VERSIONS},
+                "randomization_seed": cohort["randomization_seed"] + sequence,
+            })
+            sequence += 1
+    return {
+        "schema": PLAN_SCHEMA,
+        "campaign_id": campaign_id,
+        "cohort_id": cohort["cohort_id"],
+        "planned_at": now_utc.isoformat().replace("+00:00", "Z"),
+        "pool_snapshot_sha256": source_digests["snapshot"],
+        "pool_feed_sha256": _sha256(Path(feed_path)),
+        "cohort_sha256": _canonical_sha256(cohort),
+        "design_sha256": _canonical_sha256(design),
+        "source_digests": source_digests,
+        "specialty_evidence": {
+            "source": SPECIALTY_LEDGER.as_posix(),
+            "sha256": specialty_sha,
+            "assignments": {arm_id: specialty_by_arm[arm_id] for arm_id in candidate_arms},
+        },
+        "pool_eligible_arms": sorted(eligible),
+        "excluded_arms": excluded_arms,
+        "worker_instance_keys": {arm_id: cohort["worker_instances"][arm_id]["instance_key"]
+                                  for arm_id in candidate_arms},
+        "requests": requests,
+        "dispatch_authority": "Scout → Mesh → existing dispatch machinery",
+        "dispatch_state": "held_for_scout_and_mesh",
+        "provider_dispatch": False,
+        "dispatch_calls": 0,
+    }
+
+
+def _roster_digest(roster: list[dict]) -> str:
+    canonical = json.dumps(sorted(roster, key=lambda row: row["arm_id"]),
+                           sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def records_from_results(repo_root: Path, design_path: Path, plan: dict,
+                         cohort: dict, result_rows: list[dict]) -> tuple[list[dict], dict]:
+    if plan.get("schema") != PLAN_SCHEMA:
+        raise ValueError("plan_schema_invalid")
+    if plan.get("provider_dispatch") is not False or plan.get("dispatch_calls") != 0:
+        raise ValueError("plan_execution_boundary_invalid")
+    design = _read_json(Path(design_path))
+    campaign_id = design["campaign_id"]
+    if plan.get("campaign_id") != campaign_id or plan.get("cohort_id") != cohort.get("cohort_id"):
+        raise ValueError("plan_cohort_identity_mismatch")
+    if plan.get("cohort_sha256") != _canonical_sha256(cohort):
+        raise ValueError("plan_cohort_digest_mismatch")
+    if plan.get("design_sha256") != _canonical_sha256(design):
+        raise ValueError("plan_design_digest_mismatch")
+    if plan.get("source_digests", {}).get("snapshot") != plan.get("pool_snapshot_sha256"):
+        raise ValueError("plan_snapshot_digest_mismatch")
+    for version in MANAGER_VERSIONS:
+        _validate_instance(cohort.get("manager_instances", {}).get(version), f"manager:{version}")
+    if not re.fullmatch(r"[0-9a-f]{64}", plan.get("pool_snapshot_sha256", "")):
+        raise ValueError("plan_snapshot_digest_invalid")
+    for version in MANAGER_VERSIONS:
+        expected_key = cohort["manager_instances"][version]["instance_key"]
+        if any(request.get("manager_instance_keys", {}).get(version) != expected_key
+               for request in plan.get("requests", [])):
+            raise ValueError(f"plan_manager_instance_mismatch:{version}")
+    specialty_assignments, specialty_sha = _specialties(Path(repo_root))
+    if plan.get("specialty_evidence", {}).get("sha256") != specialty_sha:
+        raise ValueError("plan_specialty_evidence_stale")
+    if plan.get("specialty_evidence", {}).get("assignments") != {
+            arm_id: specialty_assignments.get(arm_id)
+            for arm_id in plan.get("worker_instance_keys", {})}:
+        raise ValueError("plan_specialty_assignments_mismatch")
+    for arm_id, key in plan.get("worker_instance_keys", {}).items():
+        if cohort.get("worker_instances", {}).get(arm_id, {}).get("instance_key") != key:
+            raise ValueError(f"plan_worker_instance_mismatch:{arm_id}")
+    request_rows = plan.get("requests", [])
+    request_ids = [row.get("pair_id") for row in request_rows if isinstance(row, dict)]
+    if len(request_ids) != len(request_rows) or len(set(request_ids)) != len(request_ids):
+        raise ValueError("plan_pair_ids_invalid")
+    requests = {row["pair_id"]: row for row in request_rows}
+    pair_rosters: dict[str, tuple[str, str]] = {}
+    seen_ids = set()
+    records = []
+    manager_seen: dict[str, set[str]] = {}
+    for row in result_rows:
+        if not isinstance(row, dict):
+            raise ValueError("result_row_object_required")
+        pair_id = row.get("pair_id")
+        request = requests.get(pair_id)
+        if request is None:
+            raise ValueError(f"result_pair_unknown:{pair_id}")
+        if row.get("task_id") != request["task_id"]:
+            raise ValueError(f"result_task_mismatch:{pair_id}")
+        version = row.get("manager_version")
+        if version not in MANAGER_VERSIONS:
+            raise ValueError(f"manager_version_unknown:{version}")
+        role = row.get("invocation_role")
+        if role not in {"manager", "worker"}:
+            raise ValueError("invocation_role_invalid")
+        invocation_id = row.get("invocation_id")
+        if not isinstance(invocation_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", invocation_id):
+            raise ValueError("invocation_id_invalid")
+        experiment_id = f"{campaign_id}-{pair_id}-{version}-{role}-{invocation_id}"
+        if experiment_id in seen_ids:
+            raise ValueError(f"duplicate_invocation:{experiment_id}")
+        seen_ids.add(experiment_id)

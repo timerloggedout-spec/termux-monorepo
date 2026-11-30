@@ -96,3 +96,36 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 - Chen, S. [Lexical-semantic Mapping between Chinese and English Controlled Vocabularies in the Domain of Chinese Art](https://doaj.org/article/153f2f1b9bbf4044b5c8210307ec1ef4).
 - [On the Differentiation Between Synonyms and Near-synonyms](https://doi.org/10.3969/j.issn.1000-5218.2002.05.013).
 - Wikipedia contributors. [Simple Knowledge Organization System](https://en.wikipedia.org/wiki/Simple_Knowledge_Organization_System) (orientation only).
+
+
+## Dirac Bra–Ket notation and FOSS implementation references (2026-11-30)
+
+### Mathematical semantics
+
+Microsoft Quantum’s [Dirac notation guide](https://quantum.microsoft.com/en-us/insights/education/concepts/dirac-notation) introduces bra and ket vectors, conjugate transpose, amplitudes, and quantum-computing state notation. [Bra–Ket Notation](https://qm.qft.org/learn/bra-ket-notation/) and [Dirac Notation as Linear Algebra](https://qm.qft.org/math-toolkit/dirac-notation-as-linear-algebra/) make the underlying types explicit: ket = vector, bra = dual vector, bra-ket = scalar inner product, ket-bra = linear operator, and operator matrix element = scalar. They also document the physics convention (conjugate-linear in the bra argument and linear in the ket argument).
+
+**Design consequence:** index expression templates by mathematical type and operand order. Treat Unicode delimiters as structural syntax, not pictographs. Record the register-scoped meaning of ⊗; its mathematical tensor-product meaning remains distinct from the existing Siglary repository-register “constrained combine” meaning.
+
+### FOSS parser, computation, and rendering references
+
+| Project | Relevant evidence | License | Evidence class | Disposition |
+|---|---|---|---|---|
+| [SymPy](https://github.com/sympy/sympy) | [LaTeX parsing docs](https://docs.sympy.org/latest/modules/parsing.html) list bra, ket, inner and outer products | BSD-3-Clause / New BSD ([LICENSE](https://github.com/sympy/sympy/blob/master/LICENSE)) | repository + primary docs | **Reference candidate** — parser and symbolic-algebra semantics |
+| [QuTiP](https://github.com/qutip/qutip) | [Guide basics](https://qutip.readthedocs.io/en/latest/guide/guide-basics.html) documents matrix elements, overlap, projectors, tensor structures, and quantum objects | BSD-3-Clause ([LICENSE](https://github.com/qutip/qutip/blob/master/LICENSE.txt)) | repository + primary docs | **Reference candidate** — computational test oracle |
+| [KaTeX](https://github.com/KaTeX/KaTeX) | [Supported functions](https://katex.org/docs/supported.html) documents bra/ket/braket TeX macros | MIT ([LICENSE](https://github.com/KaTeX/KaTeX/blob/main/LICENSE)) | repository + primary docs | **Reference candidate** — browser rendering |
+| [MathJax](https://github.com/mathjax/MathJax) | [TeX macro reference](https://docs.mathjax.org/en/latest/input/tex/macros/index.html) lists braket/physics macro families | Apache-2.0 ([LICENSE](https://github.com/mathjax/MathJax/blob/master/LICENSE)) | repository + primary docs | **Reference candidate** — TeX rendering and extension model |
+| [CTAN braket](https://ctan.org/pkg/braket) | Provides Dirac bra-ket and set-notation TeX macros | Public Domain Software (CTAN package record) | package catalogue + docs | **Reference candidate** — TeX macro conventions |
+
+All entries are metadata-only. License and documented capability checks do not establish dependency adoption, local execution, source audit, or compatibility. Any future smods pin requires an immutable reviewed revision, source/license review, adaptation scope, compatibility evidence, and dual-gate validation.
+
+### Evidence limitations
+
+- SymPy’s parser documentation lists supported syntax; parser correctness and version-specific behavior require local fixtures before adoption.
+- QuTiP documents its API; the repository has not run it as a local oracle in this research pass.
+- KaTeX and MathJax provide rendering support; visual rendering does not establish semantic correctness.
+- CTAN’s package record identifies the package as public-domain software; retain package-level license evidence when considering reuse.
+- Repository default-branch URLs are discovery locators, not immutable source pins.
+
+### Testable follow-up
+
+Build a compact conformance fixture covering Unicode ↔ TeX round-trip, vector/dual/scalar/operator type distinctions, conjugate-linearity, conjugate symmetry, adjoint product-order reversal, tensor product, projector behavior, and ambiguous vertical-bar contexts. Compare parser and computation outputs independently; preserve unknown status when an implementation result has not been executed.

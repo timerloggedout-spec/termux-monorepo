@@ -278,3 +278,11 @@ def test_pokee_catalog_preserves_tool_capabilities_and_paid_prices():
     assert rows[0]["context_length"] == 10_000_000
     assert rows[1]["context_length"] == 262_144
     assert headers == {"x-request-id": "synthetic"}
+
+
+def test_pokee_catalog_observation_is_manual_and_catalog_only():
+    from pathlib import Path
+    workflow = Path(".github/workflows/provider-batch.yml").read_text(encoding="utf-8")
+    assert "POKEE_API_KEY: ${{ secrets.POKEE_API_KEY }}" in workflow
+    assert "sambanova,agentrouter,pokee" in workflow
+    assert provider_model_catalog.ENDPOINTS["pokee"] == "https://api.pokee.ai/v1/models"

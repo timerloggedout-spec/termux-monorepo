@@ -60,6 +60,7 @@ def test_registry_arms_are_the_census_seeded_set_plus_gemini():
     assert set(arms) >= {
         "mistral-codestral", "sealion-llama", "sealion-gemma-v4-27b",
         "cohere-command-a", "cohere-aya-expanse-32b", "cohere-aya-vision-32b",
+        "sambanova-deepseek-v3-1", "sambanova-llama-3-3-70b",
         "baseten-gpt-oss", "gemini-cli"}
     # Model-specific invoke receipts seed candidates; tool-roundtrip census
     # remains the admission gate for each generic arm.
@@ -69,11 +70,14 @@ def test_registry_arms_are_the_census_seeded_set_plus_gemini():
     assert arms["cohere-command-a"]["model"] == "command-a-03-2025"
     assert arms["cohere-aya-expanse-32b"]["model"] == "c4ai-aya-expanse-32b"
     assert arms["cohere-aya-vision-32b"]["model"] == "c4ai-aya-vision-32b"
+    assert arms["sambanova-deepseek-v3-1"]["model"] == "DeepSeek-V3.1"
+    assert arms["sambanova-llama-3-3-70b"]["model"] == "Meta-Llama-3.3-70B-Instruct"
     assert arms["baseten-gpt-oss"]["model"] == "openai/gpt-oss-120b"
     for arm_id in (
         "mistral-codestral", "sealion-llama", "sealion-gemma-v4-27b",
         "cohere-command-a", "cohere-aya-expanse-32b",
-        "cohere-aya-vision-32b", "baseten-gpt-oss",
+        "cohere-aya-vision-32b", "sambanova-deepseek-v3-1",
+        "sambanova-llama-3-3-70b", "baseten-gpt-oss",
     ):
         assert arms[arm_id]["status"] in ("candidate", "eligible"), (
             "arms seed as CANDIDATE until the tool round-trip leg passes (c.6786217937)")
@@ -557,5 +561,6 @@ def test_census_workflow_bounds_and_artifacts():
     assert "build_arm_census.py" in text
     assert text.count("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02") == 2
     assert "arm-live-build" in text, "the live-build leg fires on the label of record"
-    for secret in ("MISTRAL_API_KEY", "SEALION_API_KEY", "COHERE_API_KEY", "BASETEN_API_KEY"):
+    for secret in ("MISTRAL_API_KEY", "SEALION_API_KEY", "COHERE_API_KEY",
+                   "BASETEN_API_KEY", "SAMBANOVA_API_KEY"):
         assert secret in text

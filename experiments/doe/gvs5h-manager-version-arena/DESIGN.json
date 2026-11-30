@@ -210,5 +210,34 @@
       "2x2 factorial interaction estimate"
     ],
     "rationale": "this campaign estimates the manager-version effect with team roster and operating conditions matched; the sibling campaign estimates policy-by-team-composition effects"
+  },
+  "adapter": {
+    "input_contract": "COHORT.schema.json",
+    "input_template": "COHORT.template.json",
+    "modes": {
+      "plan": "validate frozen cohort, pool-cadence/v1 source digests, fresh ledger-snapshot/v1, source-recorded specialty assignments, and configured-instance identity; emit Scout selection requests",
+      "record": "convert supplied manager/worker invocation results into one EXPERIMENT schema record per invocation and a descriptive pair-coverage summary"
+    },
+    "freshness": {
+      "pool_feed_max_age_hours": 48,
+      "arm_census_max_age_hours": 48,
+      "ledger_snapshot_max_age_seconds": 3600
+    },
+    "specialty_evidence": {
+      "source": "ops/compute/diagnostic/LEDGER.md",
+      "section": "Specialty field (first-class catalogue field — owner addendum 2026-11-26)",
+      "extraction": "record-stated Build-arm set assignment only; model names alone establish no specialty"
+    },
+    "execution_boundary": {
+      "provider_dispatch": false,
+      "dispatch_authority": "Scout → Mesh → existing dispatch machinery",
+      "plan_state": "held_for_scout_and_mesh",
+      "provider_calls": 0
+    },
+    "outputs": [
+      "gvs5h-manager-plan/v1",
+      "EXPERIMENT.schema.json records",
+      "descriptive pair-coverage summary"
+    ]
   }
 }

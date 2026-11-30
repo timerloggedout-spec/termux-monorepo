@@ -42,7 +42,7 @@ Source code is MIT-licensed under `codebase/v2-current/`. The paper, figures, as
 
 ### Selection boundary
 
-Managers submit requests containing a capability class and task. Scout owns arm selection and selects from the live DoE pool feed. The manager policy remains the tournament treatment; provider selection remains a separate Scout decision. The feed's arm health, accumulated n, target, and posterior form the selection basis.
+Managers submit requests containing a capability class and task. For the factorial campaign, each request also carries the allocated `team_composition` level; Scout returns a roster that satisfies the requested homogeneous or heterogeneous specialty composition. A mismatch remains an EXPERIMENT observation with the requested and observed composition and is excluded from valid factorial-cell estimates. For the independent manager-version arena, Scout selects one roster and the exact roster is reused across both manager versions within the matched pair. Scout owns arm selection and selects from the live DoE pool feed. The manager policy remains the tournament treatment; provider selection remains a separate Scout decision. The feed's arm health, accumulated n, target, and posterior form the selection basis.
 
 Team composition is a selectable unit. The pool generator uses specialty as its composition key and supports heterogeneous specialty mixes, with like-for-like comparisons within specialty. Each team receives its own evidence stratum: team n and posterior derive from team observations, while member-level n remains attached to each configured instance.
 
@@ -66,7 +66,7 @@ Blocks:
 - required specialty profile;
 - frozen pool-feed / quota-snapshot revision.
 
-Use the existing `mvt_shuffle` assignment mechanism within blocks and retain the seed, planned allocation, observed allocation, and sample-ratio-mismatch check. Freeze the task cohort, environment/tool inventory, evaluation rubric, budget, manager policy versions, and pool snapshot before the first dispatch. A changed task suite, manager policy, roster rule, or rubric starts a new cohort/version.
+Use the existing `mvt_shuffle` assignment mechanism within blocks. For the manager-version arena, draw one complete order from the two version permutations with `mvt_shuffle(orders, 1, seed)`; retain the seed, planned allocation, observed allocation, and sample-ratio-mismatch check. Freeze the task cohort, environment/tool inventory, evaluation rubric, budget, manager policy versions, and pool snapshot before the first dispatch. A changed task suite, manager policy, roster rule, or rubric starts a new cohort/version.
 
 ## Independent competitive version arena
 

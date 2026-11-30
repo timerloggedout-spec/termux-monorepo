@@ -38,6 +38,16 @@ class ModelFitProjectionTest(unittest.TestCase):
             "source_sha": "c" * 40,
             "calculation_id": "model-fit/v1",
             "evidence_refs": ["https://example.test/pfe/mf-001"],
+            "uncertainty": {
+                "method": "document_block_bootstrap",
+                "confidence_level": 0.95,
+                "block_count": 12,
+                "resample_count": 1000,
+                "seed": 20261130,
+                "algorithm_version": "block-bootstrap/v1",
+                "mean_nll_lower": 0.75,
+                "mean_nll_upper": 0.85,
+            },
             "calibration": {
                 "sample_count": 20,
                 "brier_score": 0.12,
@@ -77,6 +87,7 @@ class ModelFitProjectionTest(unittest.TestCase):
         outcomes = view["task_outcomes"]
         self.assertEqual(view["view_version"], "3l0.model_fit_diagnostic.v1")
         self.assertEqual(view["fit"]["status"], "measured")
+        self.assertEqual(view["fit"]["uncertainty"]["method"], "document_block_bootstrap")
         self.assertEqual(outcomes["completed_runs"], 10)
         self.assertEqual(outcomes["passed"], 7)
         self.assertEqual(outcomes["failed"], 3)
@@ -101,6 +112,7 @@ class ModelFitProjectionTest(unittest.TestCase):
             self.pfe,
             status="unavailable",
             comparability={"token": None, "byte": None},
+            uncertainty=None,
             measurement_kind="generation_logprobs",
             corpus_id=None,
             corpus_sha256=None,

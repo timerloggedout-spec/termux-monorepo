@@ -19,6 +19,9 @@ def test_resolve_secret():
         tok, env = provider_model_catalog.resolve_secret("openrouter")
         assert tok is None
         assert env == "OPENROUTER_API_KEY"
+        tok, env = provider_model_catalog.resolve_secret("pokee")
+        assert tok is None
+        assert env == "POKEE_API_KEY"
 
     with patch.dict("os.environ", {"POKEE_API_KEY": "pk_test_catalog_only"}, clear=True):
         tok, env = provider_model_catalog.resolve_secret("pokee")

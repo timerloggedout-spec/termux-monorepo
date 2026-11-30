@@ -1869,6 +1869,13 @@
       "notes": "Infrastructure catalog entry; retained in its declared adapter/runtime/directory layer and excluded from model-candidate counts."
     },
     {
+      "catalog_entry_id": "S4-17",
+      "layer": "adapter",
+      "operational_state": "infrastructure_reference",
+      "source_ref": "config/system_one_catalog.json#S4-17",
+      "notes": "Gemini generateContent responseJsonSchema adapter for typed Choice/Score/Noul decisions; provider entitlement and live decision execution remain unverified. Adapter infrastructure only; excluded from native model-candidate counts."
+    },
+    {
       "catalog_entry_id": "S5-01",
       "layer": "runtime",
       "operational_state": "infrastructure_reference",
@@ -1944,13 +1951,6 @@
       "operational_state": "infrastructure_reference",
       "source_ref": "config/system_one_catalog.json#S5-11",
       "notes": "Infrastructure catalog entry; retained in its declared adapter/runtime/directory layer and excluded from model-candidate counts."
-    },
-    {
-      "catalog_entry_id": "S4-17",
-      "layer": "adapter",
-      "operational_state": "infrastructure_reference",
-      "source_ref": "config/system_one_catalog.json#S4-17",
-      "notes": "Gemini generateContent responseJsonSchema adapter for typed Choice/Score/Noul decisions; provider entitlement and live decision execution remain unverified. Adapter infrastructure only; excluded from native model-candidate counts."
     }
   ],
   "implementation_competition": {

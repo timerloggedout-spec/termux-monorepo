@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Record predictive-fit measurements as attributed evidence. The event describes model likelihood over a specified sample and scoring protocol; it does not assert task correctness, general intelligence, or production fitness.
+Record predictive-fit measurements as attributed evidence. The event describes model likelihood over a specified sample and scoring protocol; task correctness, general intelligence, and production fitness receive independent evaluation.
 
 ## Metric definitions
 
@@ -41,15 +41,15 @@ These kinds answer different questions and remain separate in analysis.
 |---|---|
 | `measured` | Complete token coverage under the declared protocol |
 | `censored` | Partial log-probability coverage; partial values remain diagnostic |
-| `unavailable` | No usable log probabilities |
+| `unavailable` | Zero usable log-probability observations |
 | `incomparable` | Evidence exists but protocol/corpus identity prevents the requested comparison |
 | `failed` | Measurement process failed and carries a classified failure reference |
 
-Missing values remain JSON null. Missing evidence is not zero loss or zero quality.
+Preserve missing values as JSON null with an explicit status; reserve zero for a measured zero value.
 
 ## Calibration separation
 
-The reducer also exposes Brier score and equal-width expected calibration error over labeled binary outcomes. These are calibration measures, not predictive-fit substitutes. ECE results must travel with their bin count and method; report Brier and reliability data alongside ECE.
+The reducer also exposes Brier score and equal-width expected calibration error over labeled binary outcomes. These are calibration measures and stay distinct from predictive-fit metrics. ECE results must travel with their bin count and method; report Brier and reliability data alongside ECE.
 
 ## Privacy boundary
 
@@ -57,7 +57,7 @@ The contract is closed. It stores model/configuration identifiers, corpus hashes
 
 ## DoE/MVT integration
 
-PFE records link to the existing experiment/cohort and configured-instance identity. Existing DoE/MVT/ATES contracts own treatment assignment and task execution. Predictive fit is a measured model attribute, not a randomized factor. Use task-level blocks and uncertainty for treatment effects; token count is a measurement denominator, not an experimental sample size.
+PFE records link to the existing experiment/cohort and configured-instance identity. Existing DoE/MVT/ATES contracts own treatment assignment and task execution. Predictive fit is a measured model attribute, not a randomized factor. Use task-level blocks and uncertainty for treatment effects; token count serves as a measurement denominator, while task instances determine experimental sample size.
 
 ## MoneyBall / 3L0 boundary
 

@@ -30,7 +30,7 @@
     "bits_per_utf8_byte",
     "exp_mean_nll",
     "logprob_coverage",
-    "comparability_group",
+    "comparability",
     "status",
     "observed_at",
     "source_sha",
@@ -243,12 +243,29 @@
         }
       }
     },
-    "comparability_group": {
-      "type": [
-        "string",
-        "null"
+    "comparability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "byte"
       ],
-      "pattern": "^(null|[0-9a-f]{64})$"
+      "properties": {
+        "token": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(null|[0-9a-f]{64})$"
+        },
+        "byte": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(null|[0-9a-f]{64})$"
+        }
+      }
     }
   },
   "allOf": [
@@ -304,6 +321,22 @@
           },
           "comparability_group": {
             "type": "null"
+          },
+          "comparability": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "token",
+              "byte"
+            ],
+            "properties": {
+              "token": {
+                "type": "null"
+              },
+              "byte": {
+                "type": "null"
+              }
+            }
           }
         }
       }

@@ -137,7 +137,7 @@ def main(argv=None) -> int:
                    default="systemone",
                    help="Typed-decision provider (Gemini JSON adapter or native System One)")
     p.add_argument("--decide-only", action="store_true",
-                   help="run only the System One decide_check on the "
+                   help="run only the typed-decision check on the "
                         "prompt (provider/judge not required)")
     args = p.parse_args(argv)
 
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
         if not (dec and dec.get("ok")):
             for line in failure_annotations(record):
                 print(line)
-            print("FAIL: System One decide_check returned no answers",
+            print("FAIL: typed-decision stage returned no answers",
                   file=sys.stderr)
             return 1
         return 0
@@ -171,7 +171,7 @@ def main(argv=None) -> int:
     if isinstance(dec, dict) and not dec.get("ok"):
         for line in failure_annotations(record):
             print(line)
-        print("FAIL: System One decide_check failed", file=sys.stderr)
+        print("FAIL: typed-decision stage failed", file=sys.stderr)
         return 1
     return 0
 

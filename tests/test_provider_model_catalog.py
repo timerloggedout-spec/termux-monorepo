@@ -20,6 +20,11 @@ def test_resolve_secret():
         assert tok is None
         assert env == "OPENROUTER_API_KEY"
 
+    with patch.dict("os.environ", {"POKEE_API_KEY": "pk_test_catalog_only"}, clear=True):
+        tok, env = provider_model_catalog.resolve_secret("pokee")
+        assert tok == "pk_test_catalog_only"
+        assert env == "POKEE_API_KEY"
+
 
 def test_price_classification():
     # Fast path zero price checks
@@ -230,6 +235,8 @@ def test_authorized_hf_token_alias_retains_precedence():
 
 
 def test_new_official_catalog_endpoints_are_pinned_and_exact():
+    assert provider_model_catalog.ENDPOINTS["pokee"] == "https://api.pokee.ai/v1/models"
+    assert provider_model_catalog.SECRETS["pokee"] == "POKEE_API_KEY"
     assert provider_model_catalog.ENDPOINTS["aion"] == "https://api.aionlabs.ai/v1/models"
     assert provider_model_catalog.ENDPOINTS["llm7"] == "https://api.llm7.io/v1/models"
     assert provider_model_catalog.ENDPOINTS["kilo"] == "https://ai-gateway.kilo.ai/api/v1/models"
@@ -242,3 +249,32 @@ def test_new_official_catalog_endpoints_are_pinned_and_exact():
         rows, _ = provider_model_catalog.poll("kilo", "token")
     assert rows[0]["id"] == "openai/gpt-oss-120b"
     assert rows[0]["pricing_classification"] == "free_zero_price"
+
+
+def test_pokee_catalog_preserves_tool_capabilities_and_paid_prices():
+    payload = {"data": [
+        {
+            "id": "pokee-isaac",
+            "name": "Pokee-Isaac",
+            "context_length": 10_000_000,
+            "max_output_tokens": 60_000,
+            "pricing": {"prompt": "0.00000007", "completion": "0.00000030"},
+            "supported_parameters": ["tools", "tool_choice", "stream"],
+        },
+        {
+            "id": "pokee-glm-5.3-flash",
+            "name": "Pokee GLM 5.3 Flash",
+            "context_length": 262_144,
+            "max_output_tokens": 60_000,
+            "pricing": {"prompt": "0.000000055", "completion": "0.00000020"},
+            "supported_parameters": ["tools", "tool_choice", "stream"],
+        },
+    ]}
+    with patch.object(provider_model_catalog, "get_json", return_value=(payload, {"x-request-id": "synthetic"})):
+        rows, headers = provider_model_catalog.poll("pokee", "synthetic-pokee-key")
+    assert [row["id"] for row in rows] == ["pokee-isaac", "pokee-glm-5.3-flash"]
+    assert all(row["pricing_classification"] == "paid" for row in rows)
+    assert all(row["capabilities"] == ["tools", "tool_choice", "stream"] for row in rows)
+    assert rows[0]["context_length"] == 10_000_000
+    assert rows[1]["context_length"] == 262_144
+    assert headers == {"x-request-id": "synthetic"}

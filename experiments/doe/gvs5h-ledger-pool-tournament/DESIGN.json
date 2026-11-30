@@ -1,0 +1,145 @@
+{
+  "campaign_id": "gvs5h-ledger-pool-tournament",
+  "family": "doe",
+  "member_kind": "campaign_candidate",
+  "status": "candidate",
+  "source": {
+    "repository": "slee-persis/GVS5H",
+    "commit": "40ec3d29a809e0c0a64a4f360fae3085d8f2464f",
+    "readme": "https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/README.md",
+    "method": "https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/paper/paper_latest.tex",
+    "notice": "https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/NOTICE.md",
+    "reuse_scope": "high-level method extraction; repository-native implementation"
+  },
+  "suite_type": "live",
+  "design": {
+    "type": "blocked 2x2 factorial with matched single-call control",
+    "unit_of_observation": "one task × manager policy × Scout-selected team × repetition",
+    "blocks": [
+      "task_family",
+      "difficulty_stratum",
+      "required_specialty_profile",
+      "pool_snapshot_revision"
+    ],
+    "factors": {
+      "manager_policy_id": [
+        "incumbent",
+        "gvs5h-ledger-v1"
+      ],
+      "team_composition": [
+        "homogeneous_specialty",
+        "heterogeneous_specialty"
+      ]
+    },
+    "control": {
+      "id": "single-call-control",
+      "matching_rule": "same frozen task, environment, rubric, budget, and resolved configured instance where the pool supports a matched instance"
+    },
+    "fixed_settings": {
+      "worker_execution": "serial_fresh_context",
+      "worker_turn_cap": 5,
+      "worker_turn_cap_basis": "repository pilot budget choice; GVS5H source describes the method, not this cap",
+      "manager_seed_task_count": "3-6",
+      "deterministic_verification": "after each candidate artifact",
+      "task_cohort": "freeze before execution; task IDs and source hashes pending campaign review",
+      "environment_and_tool_inventory": "freeze fingerprints before execution",
+      "evaluation_rubric": "freeze version before execution",
+      "budget": "freeze per arm and per team before execution"
+    },
+    "assignment": {
+      "mechanism": "existing deepcli.observatory.doe.mvt_shuffle",
+      "blocking": "task_family × difficulty_stratum × required_specialty_profile",
+      "record": "randomization seed, planned allocation, observed allocation, and sample-ratio-mismatch verdict"
+    }
+  },
+  "selection": {
+    "manager_request_fields": [
+      "capability_class",
+      "task"
+    ],
+    "arm_selection_owner": "Scout",
+    "selection_source": "live DoE pool feed only",
+    "team_selection": "Scout selects or composes the requested team from feed-eligible arms",
+    "specialty_composition_key": "specialty",
+    "manager_policy_role": "request capability and task; manager policy does not choose provider arms"
+  },
+  "ledger": {
+    "workspace_items": [
+      "task.md",
+      "plan.md",
+      "tasks.json",
+      "notes.md",
+      "current_artifact_ref",
+      "events.jsonl"
+    ],
+    "worker_context": "fresh context; shared ledger plus one assigned task",
+    "worker_coordination": "workers exchange state through the ledger; direct worker-to-worker messaging is outside this treatment",
+    "canonical_evidence": "allowlisted metadata, identities, timestamps, status, hashes, and artifact references",
+    "workspace_payload_policy": "prompts, completions, credentials, secrets, arbitrary messages, and raw tool payloads remain outside canonical JSONL evidence"
+  },
+  "outcomes": {
+    "primary": [
+      "deterministic_correctness",
+      "integrated_task_acceptance"
+    ],
+    "secondary": [
+      "time_to_integration_ms",
+      "input_tokens",
+      "output_tokens",
+      "usage_cost",
+      "feedback_cycles",
+      "worker_turns",
+      "retries",
+      "conflicts",
+      "human_interventions",
+      "provider_failures",
+      "model_failures",
+      "task_complexity",
+      "attribution_confidence",
+      "scout_selection_quality"
+    ],
+    "separate_strata": {
+      "arm": "configured instance_key",
+      "scout": "scout identity and selection outcomes",
+      "manager": "manager_policy_id and manager instance_key",
+      "team": "team_key and team-level outcomes; team n is independent of member n"
+    },
+    "record_contract": "docs/ops/corpus/EXPERIMENT.schema.json",
+    "event_contract": "docs/research/AGENT-EVIDENCE-CONTRACT.md"
+  },
+  "admission": {
+    "required": [
+      "fresh arm-census/v1",
+      "fresh pool-cadence/v1",
+      "published fresh ledger-snapshot/v1 with complete coverage",
+      "eligible_count greater than zero",
+      "health-gated arm eligibility from the live feed",
+      "source-grounded specialty for every selected specialty slot",
+      "frozen task cohort, rubric, environment/tool fingerprints, and budget",
+      "configured-instance identity stamps for manager and workers",
+      "predeclared class and team accumulation targets and significance basis"
+    ],
+    "observed_inputs": {
+      "pool_cadence_generated_at": "2026-11-12T15:47:46Z",
+      "pool_cadence_eligible_count": 0,
+      "ledger_snapshot_status": "unavailable",
+      "arm_census_generated_at": "2026-11-13T04:00:57Z",
+      "endpoint_diagnostic_as_of": "2026-11-26",
+      "endpoint_diagnostic_active_fireable_set_participants": 1
+    },
+    "state": "pending_fresh_pool_and_ledger_evidence",
+    "dispatch_state": "held"
+  },
+  "promotion": {
+    "required": [
+      "online cohort evidence",
+      "deterministic verification",
+      "integrated outcome and regression evidence",
+      "per-stratum significance / accumulation bars",
+      "repo_gate",
+      "termux_smoke",
+      "siglary_validation"
+    ],
+    "replay_role": "offline screening only; online verification governs promotion"
+  }
+}

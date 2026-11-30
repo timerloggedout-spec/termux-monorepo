@@ -89,12 +89,11 @@ def arm_is_quota_terminal(arm_id: str, census: dict, today: str) -> bool:
 
 
 def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
-    """Selectable arms whose census verdict is eligible, free-tier first.
+    """Selectable, census-eligible arms ordered by budget, tool proof, and latency.
 
-    Registry order is the rotation order within a budget class. Arms
-    whose census verdict is missing stay CANDIDATE (correction
-    c.6786217937: invocable is not eligible) unless the registry itself
-    records them eligible on existing-harness evidence (the Gemini arm).
+    Free-tier arms lead credit-funded arms. Within each budget class, a
+    successful tool round-trip ranks first, then lower observed invocation
+    latency; registry order remains the stable tie-breaker.
     """
     verdicts = census_verdicts(census)
     out = []
@@ -103,10 +102,29 @@ def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
             continue
         if arm_is_quota_terminal(arm.get("arm_id"), census, today):
             continue
-        verdict = (verdicts.get(arm.get("arm_id")) or {}).get("verdict")
+        row = verdicts.get(arm.get("arm_id")) or {}
+        verdict = row.get("verdict")
         if verdict == "eligible" or arm.get("status") == "eligible":
             out.append(arm)
-    out.sort(key=lambda a: 0 if (a.get("budget") or {}).get("class") == "free-tier" else 1)
+
+    def rank(arm):
+        row = verdicts.get(arm.get("arm_id")) or {}
+        checks = row.get("checks") or {}
+        loop = checks.get("agent_loop") or {}
+        invoke = checks.get("invocable_from_actions") or {}
+        legacy = arm.get("census") or {}
+        roundtrip = loop.get("roundtrip_ok")
+        if roundtrip is None:
+            roundtrip = (legacy.get("agent_loop") or {}).get("roundtrip_ok", False)
+        latency = invoke.get("latency_ms")
+        if latency is None:
+            latency = (legacy.get("round1_invoke") or {}).get("latency_ms")
+        if not isinstance(latency, (int, float)):
+            latency = float("inf")
+        budget_rank = 0 if (arm.get("budget") or {}).get("class") == "free-tier" else 1
+        return (budget_rank, 0 if roundtrip else 1, latency)
+
+    out.sort(key=rank)
     return out
 
 
@@ -125,14 +143,14 @@ def select_arm(registry: dict, census: dict, today: str,
             raise ArmFailure(f"requested arm is quota-terminal for the PT arm-day: {requested}")
         return arm, "explicit-request"
     pool = eligible_arms(registry, census, today)
-    # #5160 clause 5: only selectable, census-eligible arms enter auto
-    # routing. Registry order governs each budget class; manual-only arms
-    # require an explicit request and stay outside the automatic fallback pool.
+    # #5160 clause 5: selectable, census-eligible arms enter auto routing.
+    # Free-tier leads credit-funded; tool-roundtrip success and latency rank
+    # peers, with registry order as the stable tie-breaker.
     free_pool = [a for a in pool if (a.get("budget") or {}).get("class") == "free-tier"]
     if free_pool:
-        return free_pool[0], "rotation: first eligible free-tier arm (registry order)"
+        return free_pool[0], "rotation: lowest-latency eligible free-tier arm (tool-roundtrip first)"
     if pool:
-        return pool[0], "rotation: first eligible arm (registry order)"
+        return pool[0], "rotation: lowest-latency eligible arm (tool-roundtrip first)"
     raise ArmFailure("no eligible arm: every arm is candidate, failed, or quota-terminal today")
 
 

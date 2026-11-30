@@ -30,3 +30,12 @@ def mvt_shuffle(variants: list[Any], n: int, seed: int | None = None) -> list[An
     """Randomized assignment for multi-variate testing. Duplicates allowed."""
     rng = random.Random(seed)
     return [rng.choice(variants) for _ in range(n)]
+
+
+def randomized_block_order(arms: list[Any], seed: int) -> list[Any]:
+    """Return a reproducible permutation containing every arm exactly once."""
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("seed must be an integer")
+    ordered = list(arms)
+    random.Random(seed).shuffle(ordered)
+    return ordered

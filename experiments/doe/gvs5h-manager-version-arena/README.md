@@ -101,3 +101,4 @@ Each JSONL row represents one manager or worker invocation. Required fields: `pa
 
 Each roster entry has exactly `arm_id`, `instance_key`, and `specialty`. The roster digest is SHA-256 over the roster sorted by `arm_id`, serialized as canonical JSON with sorted keys and compact separators. Every invocation in a matched pair carries the same `team_key` and roster digest. The adapter verifies the observed version order, source-backed specialty, worker instance keys, and the repository EXPERIMENT schema.
 Repo-relative task, rubric, manager-policy, and manager-inference refs are SHA-256 checked against their files before plan generation. Scoped refs retain their declared digest as the external source identity.
+The adapter derives `team_composition` from the selected roster's source-recorded specialties and stores it as a block in every invocation record. Composition remains constant within each matched pair.

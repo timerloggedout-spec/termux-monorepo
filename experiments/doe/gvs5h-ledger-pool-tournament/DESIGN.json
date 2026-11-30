@@ -67,7 +67,15 @@
     "team_composition_validation": {
       "homogeneous_specialty": "Every selected roster member has the same source-recorded specialty.",
       "heterogeneous_specialty": "The selected roster contains at least two distinct source-recorded specialties.",
-      "mismatch": "Record the request, observed roster composition, roster digest, and mismatch as an EXPERIMENT observation; preserve it in attrition evidence and exclude it from valid factorial-cell estimates. Scout returns the mismatch to the manager as a selection outcome."
+      "mismatch": "Record the request, observed roster composition, roster digest, and mismatch as an EXPERIMENT observation; set team_composition_match=false and factorial_cell_valid=false; preserve it in attrition evidence and exclude it from valid factorial-cell estimates. Scout returns the mismatch to the manager as a selection outcome.",
+      "record_fields": [
+        "team_composition_requested",
+        "team_composition_observed",
+        "team_composition_match",
+        "factorial_cell_valid",
+        "team_key",
+        "roster_digest"
+      ]
     }
   },
   "ledger": {
@@ -112,7 +120,15 @@
       "team": "team_key and team-level outcomes; team n is independent of member n"
     },
     "record_contract": "docs/ops/corpus/EXPERIMENT.schema.json",
-    "event_contract": "docs/research/AGENT-EVIDENCE-CONTRACT.md"
+    "event_contract": "docs/research/AGENT-EVIDENCE-CONTRACT.md",
+    "team_selection_metrics": [
+      "team_composition_requested",
+      "team_composition_observed",
+      "team_composition_match",
+      "factorial_cell_valid",
+      "team_key",
+      "roster_digest"
+    ]
   },
   "admission": {
     "required": [

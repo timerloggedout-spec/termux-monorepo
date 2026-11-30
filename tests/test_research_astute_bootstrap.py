@@ -28,6 +28,7 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertIn("trap", provision_step)
         self.assertIn("failed-exit-%s", provision_step)
         self.assertIn("current_name", provision_step)
+        self.assertIn("missing-provisioning-credential", provision_step)
 
     def test_collection_registry_uses_verified_owner_and_five_repositories(self) -> None:
         registry = json.loads((ROOT / "docs/research-astute/registry/collections.json").read_text(encoding="utf-8"))
@@ -110,6 +111,7 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertIn("ORG_READ_TOKEN", verify_step)
         self.assertIn("private_visibility=verified", verify_step)
         self.assertIn("private_visibility=limited", verify_step)
+        self.assertIn("private_visibility=unavailable", verify_step)
         self.assertIn("steps.verify.outputs.private_visibility", workflow)
 
     def test_bootstrap_actions_usage_uses_the_existing_provisioning_quota_slice(self) -> None:
@@ -119,6 +121,14 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertIn("github.actions.minutes", provisioning["primary_services"])
         self.assertIn("research-astute-organization-bootstrap.yml", provisioning["reason"])
         self.assertIn("workflow_dispatch only", provisioning["reason"])
+
+    def test_bootstrap_documentation_explains_credentials_and_partial_recovery(self) -> None:
+        readme = (ROOT / "docs/research-astute/README.md").read_text(encoding="utf-8")
+        self.assertIn("RESEARCH_ASTUTE_GITHUB_TOKEN", readme)
+        self.assertIn("OPERATOR_GITHUB_TOKEN", readme)
+        self.assertIn("private repository inventory requires organization-scoped read access", readme)
+        self.assertIn("public repository is recorded as a metadata rejection", readme)
+        self.assertIn("earlier successful creations", readme)
 
 
 if __name__ == "__main__":

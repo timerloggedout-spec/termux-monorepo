@@ -126,7 +126,7 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         readme = (ROOT / "docs/research-astute/README.md").read_text(encoding="utf-8")
         self.assertIn("RESEARCH_ASTUTE_GITHUB_TOKEN", readme)
         self.assertIn("OPERATOR_GITHUB_TOKEN", readme)
-        self.assertIn("private repository inventory requires organization-scoped read access", readme)
+        self.assertIn("Full private-repository inventory requires organization-scoped read access", readme)
         self.assertIn("public repository is recorded as a metadata rejection", readme)
         self.assertIn("earlier successful creations", readme)
 

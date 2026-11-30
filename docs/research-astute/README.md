@@ -53,3 +53,11 @@ Every generated collection snapshot emits machine-readable JSON and human-readab
 ## Bootstrap
 
 Run the Research Astute organization bootstrap workflow in Termux MonoRepo Actions. Set `provision_missing=true` for the first approved bootstrap. The workflow creates private repositories under the Research-Astute organization and skips existing repositories idempotently. Organization credentials remain in Actions secrets.
+
+### Credential scope and recovery
+
+The verification step confirms the Research-Astute organization identity with the available verification credential. Full private-repository inventory requires organization-scoped read access through `RESEARCH_ASTUTE_GITHUB_TOKEN` or `OPERATOR_GITHUB_TOKEN`; the receipt marks visibility as `limited` when that scope is unavailable. `ARCHWIZ_GITHUB_TOKEN` and `GITHUB_TOKEN` support host-scoped identity verification.
+
+Provisioning requires `RESEARCH_ASTUTE_GITHUB_TOKEN` or `OPERATOR_GITHUB_TOKEN` with repository-administration access in Research-Astute. The workflow uses those credentials only in the provisioning step.
+
+The workflow verifies owner, repository name, and private visibility for each existing collection. A verified private collection is skipped idempotently. A planned collection name already assigned to a public repository is recorded as a metadata rejection, and the run stops. The receipt preserves earlier successful creations and identifies the rejected collection. Resolve the public-name conflict through an owner-approved rename or transfer, then rerun the workflow; earlier private creations remain verified and skipped.

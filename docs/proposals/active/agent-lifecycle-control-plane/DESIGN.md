@@ -150,7 +150,7 @@ E4 applies when authorization is absent, the approval deadline expires, the esca
 
 ### Decision packet and authority
 
-Every escalation record carries: `escalation_id`, tier, severity, stable reason code, affected action/resource, policy version/hash, evidence references, uncertainty statement, attempted recovery and outcomes, impact/radius, reversible alternatives, recommended action, required role, deadline, and safe fallback.
+The closed JSON Schema at `agent.escalation.v1.schema.json` defines the durable record. Every escalation record carries: `escalation_id`, tier, severity, stable reason code, affected action/resource, policy version/hash, evidence references, uncertainty statement, attempted recovery and outcomes, impact/radius, reversible alternatives, recommended action, required role, deadline, and safe fallback.
 
 Resolve decisions by separating:
 - technical truth: tests, tool evidence, schemas, and reproducible observations;
@@ -238,8 +238,9 @@ The first pilot should implement a local, offline adapter fixture and one select
 5. HOTL routine work proceeds within pre-authorized scope and produces sampled/threshold evidence.
 6. E0/E1/E2 recovery precedes HITL unless a reserved-authority trigger applies.
 7. E3 approvals bind to action, resource, policy hash, source SHA, scope, and expiry; stale approvals fail closed.
-8. E4 timeout, absent authority, or hard-invariant conflict preserves the safe hold.
-9. Conflicting human assertions are checked against evidence and role authority; no authority is inferred from confidence or title alone.
+8. The escalation schema validates closed records and rejects missing identity, malformed bindings, and unknown tiers/statuses.
+9. E4 timeout, absent authority, or hard-invariant conflict preserves the safe hold.
+10. Conflicting human assertions are checked against evidence and role authority; no authority is inferred from confidence or title alone.
 10. Hook timeout and malformed output follow the operation-class failure default.
 11. Duplicate hook delivery is idempotent by event ID.
 12. Post-tool records exit status, duration, outcome, and digest without raw payload retention.

@@ -599,6 +599,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             seen_specialties.add(expected_specialty)
         if not required.issubset(seen_specialties):
             raise ValueError(f"roster_specialty_coverage_missing:{pair_id}")
+        team_composition = "homogeneous_specialty" if len(seen_specialties) == 1 else "heterogeneous_specialty"
 
         observed_order_index = row.get("observed_order_index")
         if not isinstance(observed_order_index, int) or isinstance(observed_order_index, bool) or observed_order_index not in {0, 1}:
@@ -643,6 +644,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "invocation_role": role,
             "task_id": request["task_id"],
             "team_key": team_key,
+            "team_composition": team_composition,
             "roster_digest": calculated_roster_sha,
             "scout_id": scout_id,
             "pool_snapshot_sha256": plan["pool_snapshot_sha256"],

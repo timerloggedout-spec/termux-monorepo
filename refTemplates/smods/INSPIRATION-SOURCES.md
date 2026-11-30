@@ -1,11 +1,11 @@
-# Cited Inspiration Sources — Release Integrity + Acceptance Evidence
+# Cited Inspiration Sources — Research & Integration Patterns
 
 **Lane:** `refTemplates/smods/`  
 **Disposition:** metadata-only research references; candidate patterns for CEEL-006  
 **Work item:** `CCEL-006` — FOSS template inspiration, benefit compounding, and evolutionary reuse  
 **Reviewed:** 2026-11-21
 
-This file records external sources that inform repository-native evaluation, provenance, and release-assurance work. These records are citations and research inputs. They are not runtime dependencies, adopted implementations, or live gitlinks.
+This file records external sources that inform repository-native evaluation, provenance, release assurance, and orchestration research. These records are citations and research inputs; each source keeps its own disposition until the relevant adaptation and validation gates pass.
 
 ## Source register
 
@@ -14,6 +14,21 @@ This file records external sources that inform repository-native evaluation, pro
 | Notary — GitLab Transcend showcase | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43637140/showcase | README describes signed canonical receipts, a tamper-evident ledger, human approval over exact commit/receipt/image digests, and an independent 14-check verifier. | **Pattern candidate** — integrity witness and release-approval design |
 | ShipProof — GitLab Transcend showcase | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase | Feature MR: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase/-/merge_requests/62 | **Pattern candidate** — independent acceptance missions, exact-revision evidence, post-deploy replay, and production monitoring |
 | Unresolved Transcend showcase candidate | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43452298/showcase | Public page and README retrieval returned cache-miss errors during review on 2026-11-21. | **Unverified / pending recon** — citation retained; content and fit remain unassessed |
+| GVS5H — ledger-based zero-shot self-orchestration | https://github.com/slee-persis/GVS5H/tree/40ec3d29a809e0c0a64a4f360fae3085d8f2464f | README, method paper, and NOTICE at immutable commit `40ec3d29a809e0c0a64a4f360fae3085d8f2464f`. | **Pattern candidate** — fresh-context manager/worker control over a shared task ledger; DoE pool tournament adaptation in `docs/ops/GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md` |
+
+## GVS5H — ledger-based self-orchestration
+
+**Immutable source:** `slee-persis/GVS5H@40ec3d29a809e0c0a64a4f360fae3085d8f2464f`.
+
+The README and paper describe a manager that writes a plan and task list, fresh-context workers that read the shared ledger plus one assigned task, manager reconciliation between worker calls, and an independent verifier that feeds deterministic results back into the loop. Worker execution is serial through the manager-controlled task list; the pattern is shared-state coordination rather than peer-to-peer worker messaging.
+
+**License boundary from NOTICE.md:**
+
+- `codebase/v2-current/` and `codebase/v1-be9dfa2/`: MIT.
+- `paper/`, `assets/`, and `runs/`: CC BY 4.0.
+- `codebase/livecodebench/`, benchmark problem statements, and paper template dependencies retain their own terms.
+
+**Adaptation disposition:** metadata-only source reference. Extract the orchestration pattern into repository-native DoE contracts. Source code, benchmark tasks, paper figures, and run workspaces remain in their original source scope. Source-reported benchmark results receive zero prior weight in repository-local DoE standings.
 
 ## Evidence boundary
 
@@ -76,8 +91,8 @@ Run each treatment against the repository-native baseline with shared cohort ide
 
 ## Admission and follow-up
 
-- Keep all three showcase citations metadata-only in this register.
-- Create a custom fork and a live `smods/` gitlink only after source inspection, license review, adaptation scope, immutable pin, compatibility evidence, and dual-gate validation.
+- Keep the Notary, ShipProof, unresolved Transcend, and GVS5H citations metadata-only in this register.
+- Create a custom fork and a live `smods/` gitlink after source inspection, license review, adaptation scope, immutable pin, compatibility evidence, and dual-gate validation.
 - Re-fetch the unresolved showcase before assigning a tier or extracting patterns.
 - Compare the proposed witness axes with existing provenance telemetry, ATES, Temporal Hindsight Witness, Repo-Replay, and classifier contracts before introducing new types.
 - Preserve the distinction between source-reported claims, directly inspected code, executed tests, and independently reproduced results.
@@ -88,3 +103,6 @@ Run each treatment against the repository-native baseline with shared cohort ide
 - ShipProof showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase
 - ShipProof feature MR !62: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase/-/merge_requests/62
 - Unresolved showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43452298/showcase
+- GVS5H README: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/README.md
+- GVS5H method paper: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/paper/paper_latest.tex
+- GVS5H NOTICE: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/NOTICE.md

@@ -216,13 +216,13 @@ For α=0.05, target power 1−β=0.80, and m=7 confirmatory contrasts, Wolfram e
 
 ## 3L0 evidence view and MoneyBall boundary
 
-PFE is a **measurement/evidence provider** within the existing authority planes.
+PFE is a **3L0 measurement/evidence input** and a read-only diagnostic source.
 
 Phase 1: emit append-only `model_fit` evidence and link it from existing EXPERIMENT records. Preserve `3l0.moneyball.v1`, `moneyball-plane/v2`, 3L0 Elo/role scoring, and MoneyBall weights.
 
-Phase 2: add a read-only 3L0 diagnostic view that joins PFE with confirmed task outcomes, calibration, cost, and attribution confidence. Preserve raw values, provider/version, corpus/tokenizer identity, comparability group, calculation version, uncertainty, and evidence references. The view leaves 3L0 score ledgers unchanged.
+Phase 2: add a read-only 3L0 diagnostic view that joins PFE with confirmed task outcomes, calibration, cost, and attribution confidence. Preserve raw values, provider/version, corpus/tokenizer identity, comparability group, calculation version, uncertainty, and evidence references. The diagnostic view leaves 3L0 score ledgers unchanged.
 
-Phase 3: consider a versioned 3L0 scoring experiment only after out-of-sample evidence demonstrates incremental decision value. Preserve Elo × role as the incumbent baseline until that experiment passes its own gates. MoneyBall continues to consume 3L0 score artifacts through the existing in-repo seam; neither plane writes the other's records. A MoneyBall pass may consider a PFE-derived axis only through its own versioned intake, evidence refs, and fixed-at-intake weights. Pareto comparison is the default; a scalar utility requires pass-fixed weights and an explanation.
+Phase 3: consider a versioned 3L0 scoring experiment after out-of-sample evidence demonstrates incremental decision value. Preserve Elo × role as the incumbent baseline through that experiment's independent gates. MoneyBall consumes 3L0 score artifacts through the existing in-repo seam; each plane owns its own records. A MoneyBall pass may consider a PFE-derived axis through its own versioned intake, evidence refs, and fixed-at-intake weights, using a 3L0-published feature projection. Pareto comparison is the default; a scalar utility requires pass-fixed weights and an explanation.
 
 ## Proposed event contract
 
@@ -282,11 +282,14 @@ Existing DoE / MVT ──► ATES execution ──► EXPERIMENT records
                           │                                       │
                           └────────────────────┬──────────────────┘
                                                ▼
-                                  read-only MoneyBall / 3L0
-                                  candidate feature adapter
+                                  3L0 read-only diagnostic view
                                                │
                                                ▼
-                                independent validation + gates
+                                  existing 3L0 score authority
+                                               │
+                                               ▼
+                                  MoneyBall consumes 3L0 outputs
+                                  through its existing seam
 ```
 
 ## Validation and promotion

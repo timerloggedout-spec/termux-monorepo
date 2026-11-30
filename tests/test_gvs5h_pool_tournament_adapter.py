@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
 import json
+import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
@@ -43,7 +44,8 @@ def fixture_repo(tmp_path):
     now = datetime(2026, 11, 30, 22, 0, tzinfo=timezone.utc)
     arms_path = write_json(tmp_path / "ops/dispatch/build-arms.json", {
         "schema": "build-arms/v1", "arms": [{"arm_id": "arm-a", "selectable": True,
-            "endpoint": {"route_id": "test::model"}, "status": "candidate"}]})
+            "endpoint": {"route_id": "test::model", "provider": "test-provider", "url": "https://example.invalid/invoke"},
+            "model_version": "test-model@1", "status": "candidate"}]})
     census_path = write_json(tmp_path / "ops/que/feeds/arm-census.json", {
         "schema": "arm-census/v1", "generated_at": (now-timedelta(hours=1)).isoformat(),
         "run_id": "run-1", "arms": [{"arm_id": "arm-a", "verdict": "eligible"}]})
@@ -53,7 +55,8 @@ def fixture_repo(tmp_path):
     specialty_path.write_text("| Build-arm set {arm-a} | **agent-loop build (code)** — census gate | source |\n")
     snapshot_path = write_json(tmp_path / "ops/que/feeds/ledger-snapshot.json", {
         "schema": "ledger-snapshot/v1", "generated_at": (now-timedelta(minutes=10)).isoformat(),
-        "coverage": {"complete": True}, "arms": {"arm-a": {now.date().isoformat(): {"draws": 1}}},
+        "coverage": {"complete": True, "stamped_at": (now-timedelta(minutes=10)).isoformat()},
+        "arms": {"arm-a": {now.date().isoformat(): {"draws": 1}}},
         "budgets": {"arm-a": {"reset_window": "daily", "reset_tz": "UTC"}}})
     sources = {
         "arms": "ops/dispatch/build-arms.json", "arms_sha256": digest(arms_path),
@@ -71,7 +74,9 @@ def fixture_repo(tmp_path):
         "sources": sources})
     design_path = write_json(tmp_path / "experiments/doe/gvs5h-manager-version-arena/DESIGN.json", {
         "campaign_id": "gvs5h-manager-version-arena",
-        "design": {"arms": [{"id": "incumbent-native"}, {"id": "gvs5h-ledger-v1"}]}})
+        "design": {"factor": {"levels": ["incumbent-native", "gvs5h-ledger-v1"]}},
+        "evidence": {"required_metrics": ["deterministic_score", "worker_turns"],
+                     "primary_outcomes": [], "secondary_outcomes": []}})
     cohort = {
         "schema": "gvs5h-manager-cohort/v1", "cohort_state": "frozen", "cohort_id": "cohort-1",
         "baseline_sha": "a"*40, "candidate_sha": "b"*40,
@@ -84,6 +89,11 @@ def fixture_repo(tmp_path):
         "worker_instances": {"arm-a": stamp("worker", "arm-a")},
     }
     cohort_path = write_json(tmp_path / "experiments/doe/gvs5h-manager-version-arena/COHORT.json", cohort)
+    cohort_schema = cohort_path.with_name("COHORT.schema.json")
+    shutil.copy2(ROOT / "experiments/doe/gvs5h-manager-version-arena/COHORT.schema.json", cohort_schema)
+    schema_path = tmp_path / "docs/ops/corpus/EXPERIMENT.schema.json"
+    schema_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "docs/ops/corpus/EXPERIMENT.schema.json", schema_path)
     return {"root": tmp_path, "now": now, "arms": arms_path, "census": census_path,
             "registry": registry_path, "specialty": specialty_path, "snapshot": snapshot_path,
             "feed": feed_path, "design": design_path, "cohort": cohort_path}
@@ -145,4 +155,115 @@ def test_plan_rejects_invalid_instance_key(fixture_repo):
     cohort["manager_instances"]["gvs5h-ledger-v1"]["instance_key"] = "0"*64
     write_json(fixture_repo["cohort"], cohort)
     with pytest.raises(ValueError, match="instance_key_mismatch"):
+        build(fixture_repo)
+
+
+def roster_digest(roster):
+    return hashlib.sha256(json.dumps(sorted(roster, key=lambda row: row["arm_id"]),
+        sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def test_records_emit_schema_valid_manager_and_worker_invocations(fixture_repo):
+    import jsonschema
+    from scripts.doe.pool_tournament_adapter import build_plan, records_from_results
+    plan = build_plan(fixture_repo["root"], fixture_repo["design"], fixture_repo["feed"],
+        fixture_repo["snapshot"], fixture_repo["cohort"], fixture_repo["now"])
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high"}
+    rows = [
+        dict(shared, manager_version="incumbent-native", invocation_id="inc-manager-1",
+             invocation_role="manager", metrics={"deterministic_score": 1.0}),
+        dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="gvs-manager-1",
+             invocation_role="manager", metrics={"deterministic_score": 1.0}),
+        dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="gvs-worker-1",
+             invocation_role="worker", arm_id="arm-a", worker_index=0,
+             metrics={"worker_turns": 1}),
+    ]
+    records, summary = records_from_results(fixture_repo["root"], fixture_repo["design"],
+        plan, cohort, rows)
+    schema = json.loads((fixture_repo["root"] / "docs/ops/corpus/EXPERIMENT.schema.json").read_text())
+    for record in records:
+        jsonschema.validate(record, schema)
+    assert len(records) == 3
+    assert summary["matched_pairs"] == [shared["pair_id"]]
+    assert summary["winner"] is None
+
+
+def test_records_reject_worker_outside_scout_roster(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import build_plan, records_from_results
+    plan = build_plan(fixture_repo["root"], fixture_repo["design"], fixture_repo["feed"],
+        fixture_repo["snapshot"], fixture_repo["cohort"], fixture_repo["now"])
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    roster = [{"arm_id": "arm-a", "instance_key": cohort["worker_instances"]["arm-a"]["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "manager_version": "gvs5h-ledger-v1", "invocation_id": "worker-1",
+        "invocation_role": "worker", "arm_id": "other-arm", "worker_index": 0,
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    with pytest.raises(ValueError, match="worker_not_in_roster"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
+
+
+def test_plan_checks_the_census_source_timestamp(fixture_repo):
+    census = json.loads(fixture_repo["census"].read_text())
+    census["generated_at"] = (fixture_repo["now"] - timedelta(hours=49)).isoformat()
+    write_json(fixture_repo["census"], census)
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["sources"]["census_sha256"] = digest(fixture_repo["census"])
+    write_json(fixture_repo["feed"], feed)
+    with pytest.raises(ValueError, match="census_source_stale"):
+        build(fixture_repo)
+
+
+def test_records_reject_reserved_metric_overrides(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import build_plan, records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "manager_version": "incumbent-native", "invocation_id": "manager-1",
+        "invocation_role": "manager", "team_key": "team-1", "roster": roster,
+        "roster_digest": roster_digest(roster), "scout_id": "scout-1",
+        "observed_at": fixture_repo["now"].isoformat(), "status": "passed",
+        "outcome": "accepted", "provenance": "manual", "confidence": "high",
+        "metrics": {"manager_instance_key": "forged"}}
+    with pytest.raises(ValueError, match="metric_key_reserved"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
+
+
+def test_records_reject_unsafe_invocation_ids(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import build_plan, records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "manager_version": "incumbent-native", "invocation_id": "../escape",
+        "invocation_role": "manager", "team_key": "team-1", "roster": roster,
+        "roster_digest": roster_digest(roster), "scout_id": "scout-1",
+        "observed_at": fixture_repo["now"].isoformat(), "status": "passed",
+        "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    with pytest.raises(ValueError, match="invocation_id_invalid"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
+
+
+def test_plan_requires_fresh_snapshot_coverage_stamp(fixture_repo):
+    snapshot = json.loads(fixture_repo["snapshot"].read_text())
+    snapshot["coverage"].pop("stamped_at")
+    write_json(fixture_repo["snapshot"], snapshot)
+    feed = json.loads(fixture_repo["feed"].read_text())
+    feed["sources"]["snapshot_sha256"] = digest(fixture_repo["snapshot"])
+    write_json(fixture_repo["feed"], feed)
+    with pytest.raises(ValueError, match="timestamp_missing:snapshot_coverage"):
         build(fixture_repo)

@@ -106,7 +106,10 @@ def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
         if row is not None:
             admitted = row.get("verdict") == "eligible"
         else:
-            admitted = arm.get("status") == "eligible"
+            admitted = (
+                arm.get("status") == "eligible"
+                and (arm.get("census") or {}).get("method") == "existing-harness-evidence"
+            )
         if admitted:
             out.append(arm)
 

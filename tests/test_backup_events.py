@@ -92,6 +92,7 @@ class TestJoinSidecar(unittest.TestCase):
             '+{"id":"first"}\n'
             "__COMMIT__:newer\n"
             "@@ -1 +1,2 @@\n"
+            '+{"id":"first"}\n'
             '+{"id":"second"}\n'
         )
         mapped = be.parse_added_line_map(patch)

@@ -7,7 +7,7 @@
 
 ## 1. Scope and semantic model
 
-Dirac notation (bra–ket notation) is a compact surface syntax for vectors, dual vectors, inner products, outer products, operator matrix elements, and composite states. It represents ordinary linear-algebraic objects; it does not define a separate algebra.
+Dirac notation (bra–ket notation) is a compact surface syntax for vectors, dual vectors, inner products, outer products, operator matrix elements, and composite states. It represents ordinary linear-algebraic objects and supplies a compact notation layer over them.
 
 | Construct | Canonical form | Mathematical type | Meaning |
 |---|---|---|---|
@@ -46,9 +46,9 @@ The current Siglary taxonomy records GLYPHS, CHORDS, and OPERATORS. Bra–Ket in
 | ⟩ | right angle delimiter | structural notation token; class ruling pending |
 | † | adjoint marker | candidate formal operator, domain-scoped |
 | ⊗ | tensor-product operator in mathematics | reuse existing code point with explicit math-register meaning; retain repository Siglary meaning “constrained combine” as a separate scoped use |
-| ⟨φ&#124;ψ⟩, &#124;ψ⟩⟨φ&#124; | typed expression templates | symbolic_notation labels, not individual glyphs |
+| ⟨φ&#124;ψ⟩, &#124;ψ⟩⟨φ&#124; | typed expression templates | symbolic_notation labels; delimiter tokens retain their structural role |
 
-**Ruling request:** keep delimiter tokens outside the current GLYPH/CHORD inventory. Linguist reviews whether delimiters belong in OPERATORS as formal syntax symbols or require a separately governed notation-construct class. This record does not unilaterally add a fourth Siglary class. Treat † as candidate pending review. Preserve the existing ⊗ repository-register definition; math context disambiguates tensor product.
+**Ruling request:** keep delimiter tokens outside the current GLYPH/CHORD inventory pending Linguist class review. Linguist reviews whether delimiters belong in OPERATORS as formal syntax symbols or require a separately governed notation-construct class. Preserve the current three-class Siglary taxonomy pending owner disposition. Treat † as candidate pending review. Preserve the existing ⊗ repository-register definition; math context disambiguates tensor product.
 
 ## 4. Unicode, TeX, and parser representation
 
@@ -72,7 +72,7 @@ Avoid lossy normalization that conflates ⟨, <, 〈, |, or ∣. Record original
 | MathJax | TeX macro documentation lists bra/ket commands in braket/physics macro families | Apache-2.0 | broad TeX rendering and extension reference |
 | CTAN braket | TeX package provides Dirac bra–ket and set-notation macros | Public Domain Software per CTAN package record | canonical TeX macro reference |
 
-All five are reference-only in this pass. License identification and documented capability do not imply dependency adoption, vendoring, submodule creation, or runtime integration. Any future pin requires source-level review, exact immutable revision, compatibility tests, and the repository’s refTemplates/smods admission gates.
+All five are reference-only in this pass. License identification and documented capability provide research signals; dependency adoption, vendoring, submodule creation, and runtime integration each require separate review. Any future pin requires source-level review, exact immutable revision, compatibility tests, and the repository’s refTemplates/smods admission gates.
 
 ## 6. Proposed acceptance and validation
 
@@ -82,7 +82,7 @@ All five are reference-only in this pass. License identification and documented 
 4. Test conjugate-linearity, conjugate symmetry, adjoint order reversal, normalization, orthogonality, completeness, and outer-product order.
 5. Add ambiguity fixtures for vertical-bar overloads and Unicode delimiter lookalikes.
 6. Compare SymPy parsing and QuTiP computations as independent FOSS references; treat them as test oracles only after version-pinned local execution.
-7. Keep rendering tests separate from semantic/parser tests; KaTeX or MathJax visual success does not prove mathematical correctness.
+7. Separate rendering tests from semantic/parser tests; validate mathematical correctness independently of KaTeX/MathJax visual output.
 8. Record owner/Linguist disposition in the Matrice and evolution ledger before any candidate becomes issued notation.
 
 ## 7. Evidence and source register
@@ -95,4 +95,4 @@ All five are reference-only in this pass. License identification and documented 
 - MathJax [TeX macro documentation](https://docs.mathjax.org/en/latest/input/tex/macros/index.html) and [repository](https://github.com/mathjax/MathJax).
 - CTAN [braket package](https://ctan.org/pkg/braket).
 
-**Evidence boundary:** source pages document mathematical conventions and project capabilities. This record does not claim that the repository has installed, executed, or integrated any external project.
+**Evidence boundary:** source pages document mathematical conventions and project capabilities. Repository installation, execution, and integration of external projects remain future validation work.

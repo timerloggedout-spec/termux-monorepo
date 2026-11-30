@@ -193,7 +193,7 @@ class ModelFitSchemaTest(unittest.TestCase):
             "corpus_id": None,
             "corpus_sha256": None,
             "corpus_bytes": None,
-            "comparability_group": None,
+            "comparability": {"token": None, "byte": None},
         })
         jsonschema.validate(record, schema)
 

@@ -16,6 +16,8 @@ from typing import Any
 from ._base import BaseAdapter, Response
 
 _API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+MAX_DECISION_INPUT_CHARS = 32_000
+MAX_DECISION_OUTPUT_TOKENS = 512
 
 
 @dataclass
@@ -121,6 +123,10 @@ class Adapter(BaseAdapter):
     def _decide_sync(self, state: str, questions: dict) -> Decision:
         schema = _decision_schema(questions)
         request_data = {"state": state, "questions": questions}
+        request_text = json.dumps(request_data, ensure_ascii=False)
+        if len(request_text) > MAX_DECISION_INPUT_CHARS:
+            raise ValueError(
+                f"Gemini decision input exceeds {MAX_DECISION_INPUT_CHARS} characters")
         payload = {
             "systemInstruction": {
                 "parts": [{
@@ -134,10 +140,11 @@ class Adapter(BaseAdapter):
             },
             "contents": [{
                 "role": "user",
-                "parts": [{"text": json.dumps(request_data, ensure_ascii=False)}],
+                "parts": [{"text": request_text}],
             }],
             "generationConfig": {
                 "temperature": 0,
+                "maxOutputTokens": MAX_DECISION_OUTPUT_TOKENS,
                 "responseMimeType": "application/json",
                 "responseJsonSchema": schema,
             },

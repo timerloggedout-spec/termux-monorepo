@@ -9,7 +9,7 @@
     "commit": "40ec3d29a809e0c0a64a4f360fae3085d8f2464f",
     "reuse_scope": "method reference; repository-native manager version"
   },
-  "suite_type": "competitive_manager_version_comparison",
+  "suite_type": "live",
   "design": {
     "type": "paired blocked two-version tournament",
     "comparison_unit": "one frozen task × Scout-selected roster × repetition, executed once per manager version",
@@ -45,7 +45,8 @@
       "workspace": "Each version receives an isolated clean workspace cloned from the same frozen initial state.",
       "environment": "Tool inventory, environment fingerprint, rubric, task fixtures, and acceptance criteria are identical.",
       "budget": "Equal per-run wall-clock, token, tool-call, and cost ceilings; the active ceiling is frozen before dispatch.",
-      "order": "Randomize version order within each matched pair using existing deepcli.observatory.doe.mvt_shuffle; retain seed and observed order."
+      "order": "Randomize version order within each matched pair by drawing one complete order from the two permutations of incumbent-native and gvs5h-ledger-v1 with deepcli.observatory.doe.mvt_shuffle(orders, 1, seed); retain seed, planned order, and observed order.",
+      "manager_configuration": "Both manager versions use the same provider, model@version, and frozen non-policy inference-settings artifact. The cohort records provider, model, settings ref, and settings SHA-256. Manager system-prompt refs/hashes and resulting instance_keys may differ by policy version; manager tools manifest, role, moniker, and context remain matched."
     },
     "fixed_settings": {
       "worker_execution": "serial_fresh_context",
@@ -269,10 +270,14 @@
       "tool inventory SHA-256",
       "equal wall-clock, token, tool-call and cost ceilings",
       "manager and worker configured-instance stamps",
-      "randomization seed and repetitions"
+      "randomization seed and repetitions",
+      "manager provider and model@version shared by both versions",
+      "shared non-policy manager inference-settings ref and SHA-256"
     ],
     "minimum_pair_enforcement": "plan mode requires task count × repetitions to meet design.accumulation.minimum_completed_matched_pairs",
     "specialty_policy": "pool-eligible arms with source-recorded specialty become Scout candidates; eligible arms without specialty evidence are listed in excluded_arms",
-    "order_audit": "record mode retains planned and observed version order and reports per-pair order deviations"
-  }
+    "order_audit": "record mode retains planned and observed version order and reports per-pair order deviations",
+    "manager_pair_validation": "Require provider/model and manager inference-settings ref/hash to match across versions; require identical manager tools ref/hash, role, moniker, and context. Allow policy-specific system_prompt refs/hashes and instance_keys to differ."
+  },
+  "comparison_kind": "competitive_manager_version_comparison"
 }

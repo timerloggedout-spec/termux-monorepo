@@ -1,0 +1,214 @@
+{
+  "campaign_id": "gvs5h-manager-version-arena",
+  "family": "doe",
+  "member_kind": "campaign_candidate",
+  "status": "candidate",
+  "parent_reference": "gvs5h-ledger-pool-tournament",
+  "source": {
+    "repository": "slee-persis/GVS5H",
+    "commit": "40ec3d29a809e0c0a64a4f360fae3085d8f2464f",
+    "reuse_scope": "method reference; repository-native manager version"
+  },
+  "suite_type": "competitive_manager_version_comparison",
+  "design": {
+    "type": "paired blocked two-version tournament",
+    "comparison_unit": "one frozen task × Scout-selected roster × repetition, executed once per manager version",
+    "factor": {
+      "name": "manager_policy_version",
+      "levels": [
+        "incumbent-native",
+        "gvs5h-ledger-v1"
+      ]
+    },
+    "arms": [
+      {
+        "id": "incumbent-native",
+        "role": "baseline",
+        "definition": "Frozen incumbent manager policy and current task execution path; policy artifact and configured instance are pinned at cohort freeze."
+      },
+      {
+        "id": "gvs5h-ledger-v1",
+        "role": "candidate",
+        "definition": "Manager planning and bounded task ledger; serial fresh-context worker turns; each worker receives the shared ledger and one assigned task; manager integrates outputs; deterministic verifier feedback drives continuation or finalization."
+      }
+    ],
+    "blocks": [
+      "task_family",
+      "difficulty_stratum",
+      "required_specialty_profile",
+      "pool_snapshot_revision",
+      "team_key"
+    ],
+    "matching": {
+      "task": "Both versions receive the same frozen task ID and task-content digest.",
+      "roster": "Scout selects one eligible roster per block; the exact roster and configured instance keys are reused across both versions.",
+      "workspace": "Each version receives an isolated clean workspace cloned from the same frozen initial state.",
+      "environment": "Tool inventory, environment fingerprint, rubric, task fixtures, and acceptance criteria are identical.",
+      "budget": "Equal per-run wall-clock, token, tool-call, and cost ceilings; the active ceiling is frozen before dispatch.",
+      "order": "Randomize version order within each matched pair using existing deepcli.observatory.doe.mvt_shuffle; retain seed and observed order."
+    },
+    "fixed_settings": {
+      "worker_execution": "serial_fresh_context",
+      "worker_turn_cap": 5,
+      "worker_turn_cap_basis": "repository pilot budget choice; local design parameter",
+      "manager_seed_task_count": "3-6",
+      "verifier": "deterministic verification after each candidate artifact",
+      "team_composition": "held constant within each matched pair; composition remains a blocking/stratification field",
+      "task_cohort": "freeze task IDs and content hashes before execution",
+      "policy_artifacts": "freeze incumbent and candidate policy revisions and content hashes before execution",
+      "environment_and_tool_inventory": "freeze fingerprints before execution",
+      "evaluation_rubric": "freeze version before execution",
+      "budget": "freeze equal per-version ceilings before execution"
+    },
+    "assignment": {
+      "mechanism": "existing deepcli.observatory.doe.mvt_shuffle",
+      "unit": "matched pair within block",
+      "record": [
+        "randomization_seed",
+        "planned_version_order",
+        "observed_version_order",
+        "pool_snapshot_revision",
+        "sample_ratio_mismatch_verdict"
+      ]
+    },
+    "accumulation": {
+      "minimum_completed_matched_pairs": 30,
+      "significance": "apply the standing DoE family significance and minority-count rules; publish per-task-class results and the paired comparison",
+      "extension": "extend only under a pre-registered sequential stopping/extension rule",
+      "strata": [
+        "manager_policy_version",
+        "manager_instance_key",
+        "configured worker instance_key",
+        "team_key",
+        "task_family"
+      ]
+    }
+  },
+  "selection": {
+    "request_fields": [
+      "capability_class",
+      "task"
+    ],
+    "owner": "Scout",
+    "source": "fresh live DoE pool feed",
+    "roster_rule": "Scout selects one eligible roster for each block and reuses that exact roster across both manager versions",
+    "specialty_key": "specialty",
+    "separation": "manager policy selection and provider-arm selection remain separate decisions"
+  },
+  "evidence": {
+    "experiment_record": "docs/ops/corpus/EXPERIMENT.schema.json",
+    "event_contract": "docs/research/AGENT-EVIDENCE-CONTRACT.md",
+    "tournament_contract": "docs/research/MANAGER-TOURNAMENT-CONTRACT.md",
+    "one_record_per_invocation": true,
+    "pair_join_keys": [
+      "campaign_id",
+      "cohort",
+      "task_id",
+      "repetition",
+      "team_key",
+      "pool_snapshot_revision"
+    ],
+    "required_metrics": [
+      "manager_policy_version",
+      "manager_instance_key",
+      "team_key",
+      "roster_digest",
+      "task_fingerprint",
+      "environment_fingerprint",
+      "deterministic_score",
+      "integrated_task_acceptance",
+      "time_to_integration_ms",
+      "worker_turns",
+      "feedback_cycles",
+      "retries",
+      "conflicts",
+      "human_interventions",
+      "provider_failures",
+      "model_failures",
+      "usage_cost",
+      "attribution_confidence",
+      "randomization_seed",
+      "pair_id"
+    ],
+    "primary_outcomes": [
+      "deterministic_correctness",
+      "integrated_task_acceptance"
+    ],
+    "secondary_outcomes": [
+      "time_to_integration_ms",
+      "input_tokens",
+      "output_tokens",
+      "usage_cost",
+      "tool_calls",
+      "worker_turns",
+      "feedback_cycles",
+      "retries",
+      "conflicts",
+      "human_interventions",
+      "provider_failures",
+      "model_failures",
+      "task_complexity",
+      "attribution_confidence",
+      "scout_selection_quality"
+    ],
+    "team_evidence": "team_key, roster digest, team n, posterior, and standing remain a separate evidence stratum from member-level n",
+    "privacy": "canonical JSONL contains allowlisted metadata, identities, timestamps, status, hashes, and artifact references; prompts, completions, secrets, credentials, arbitrary messages, and raw tool payloads remain in approved workspace storage"
+  },
+  "admission": {
+    "required": [
+      "fresh arm-census/v1",
+      "fresh pool-cadence/v1",
+      "published fresh ledger-snapshot/v1 with complete coverage",
+      "eligible_count greater than zero",
+      "health-gated arm eligibility",
+      "source-grounded specialty for every roster slot",
+      "frozen task cohort and task hashes",
+      "frozen manager policy artifacts and hashes",
+      "frozen rubric, environment/tool fingerprints, and equal budgets",
+      "configured-instance stamps for manager and workers",
+      "predeclared paired accumulation target and significance basis"
+    ],
+    "state": "pending_fresh_pool_and_ledger_evidence",
+    "dispatch_state": "held",
+    "observed_inputs": {
+      "pool_cadence_generated_at": "2026-11-12T15:47:46Z",
+      "pool_cadence_eligible_count": 0,
+      "ledger_snapshot_status": "unavailable",
+      "arm_census_generated_at": "2026-11-13T04:00:57Z",
+      "endpoint_diagnostic_as_of": "2026-11-26",
+      "endpoint_diagnostic_active_fireable_set_participants": 1
+    }
+  },
+  "promotion": {
+    "required": [
+      "completed matched pairs",
+      "deterministic verification",
+      "integrated outcome and regression evidence",
+      "per-class and team-stratum accumulation/significance bars",
+      "repo_gate",
+      "termux_smoke",
+      "siglary_validation"
+    ],
+    "winner_rule": "declare a winner only on the pre-registered paired outcome and significance rule; report ties, inconclusive cohorts, and class-specific winners explicitly",
+    "replay_role": "offline screening only; online verified evidence governs promotion",
+    "source_benchmark_weight": 0
+  },
+  "separation": {
+    "independent_campaign": true,
+    "relationship": "sibling competitive comparison to gvs5h-ledger-pool-tournament",
+    "inherited_elements": [
+      "GVS5H source pin",
+      "Scout authority",
+      "live pool admission",
+      "Mesh execution",
+      "configured-instance identity",
+      "EXPERIMENT schema",
+      "manager tournament and evidence contracts"
+    ],
+    "excluded_factors": [
+      "team_composition_as_treatment",
+      "2x2 factorial interaction estimate"
+    ],
+    "rationale": "this campaign estimates the manager-version effect with team roster and operating conditions matched; the sibling campaign estimates policy-by-team-composition effects"
+  }
+}

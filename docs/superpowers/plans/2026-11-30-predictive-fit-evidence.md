@@ -74,6 +74,7 @@
 - Consumes: validated scalar log probabilities, UTF-8 byte count, labeled confidence/outcome pairs, and comparability metadata.
 - Produces:
   - `predictive_fit(logprobs, token_count, utf8_bytes) -> ModelFitMetrics`
+  - `block_bootstrap_mean_nll(document_logprobs, resamples, confidence_level, seed) -> ModelFitUncertainty`
   - `brier_score(probabilities, outcomes) -> float | None`
   - `expected_calibration_error(probabilities, outcomes, bins, method) -> float | None`
   - `comparability_group(record) -> str | None`
@@ -81,13 +82,14 @@
 - [ ] **Step 1: Write hand-calculated unit tests**
   - Verify NLL, mean NLL, exponential transform, byte normalization, bits/byte, Brier, ECE, and empty-input semantics.
   - Verify log probability domain and finite-value handling.
+  - Verify deterministic document-block bootstrap, confidence bounds, and invalid block/seed handling.
   - Verify token-normalized comparisons require matching tokenizer/protocol; byte-normalized comparisons require matching corpus bytes and scoring protocol.
 - [ ] **Step 2: Run tests and verify failure**
   - Run: `python3 -m pytest tests/test_model_fit.py -q`
   - Expected: reducer imports or expected functions fail.
 - [ ] **Step 3: Implement standard-library-only reducers**
   - Keep calculations pure and deterministic.
-  - Preserve missingness; return typed unavailable results instead of fabricated zeroes.
+  - Preserve missingness; return typed unavailable results with explicit status.
   - Keep calibration separate from predictive fit.
 - [ ] **Step 4: Run focused tests**
   - Run: `python3 -m pytest tests/test_model_fit.py -q`
@@ -144,6 +146,7 @@
 
 - [ ] **Step 1: Write projection boundary tests**
   - Existing MoneyBall and 3L0 records remain byte-for-byte unchanged.
+  - Fit uncertainty, comparability groups, and calibration protocol flow through the view.
   - Missing or incomparable fit remains null/NOT_ESTABLISHED.
   - The projection is read-only; weights, Elo, role score, ballot aggregate, and promotion state retain their existing values.
 - [ ] **Step 2: Run tests and verify failure**

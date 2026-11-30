@@ -34,16 +34,16 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
     def test_checked_in_registry_is_valid(self):
         self.assertEqual(self.validate(copy.deepcopy(self.registry)), [])
 
-    def test_classifier_estate_snapshot_matches_71_unit_feed(self):
+    def test_classifier_estate_snapshot_matches_72_unit_feed(self):
         registry = copy.deepcopy(self.registry)
-        self.assertEqual(registry["classifier_estate"]["unit_count"], 71)
-        self.assertEqual(len(self.estate["units"]), 71)
+        self.assertEqual(registry["classifier_estate"]["unit_count"], 72)
+        self.assertEqual(len(self.estate["units"]), 72)
         self.assertEqual(registry["classifier_estate"]["states"],
-                         {"live": 43, "dormant": 26, "dead": 2})
+                         {"live": 43, "dormant": 27, "dead": 2})
 
     def test_classifier_estate_count_drift_is_rejected(self):
         registry = copy.deepcopy(self.registry)
-        registry["classifier_estate"]["unit_count"] = 72
+        registry["classifier_estate"]["unit_count"] = 73
         self.assertTrue(any("unit_count: snapshot count mismatch" in error
                             for error in self.validate(registry)))
 
@@ -100,12 +100,12 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         self.assertEqual(registered_models, model_ids)
         self.assertEqual(registered_infrastructure, infrastructure_ids)
 
-    def test_classifier_estate_groups_reconcile_to_all_71_units(self):
+    def test_classifier_estate_groups_reconcile_to_all_72_units(self):
         groups = self.registry["classifier_estate"]["groups"]
         self.assertEqual(len(groups), 12)
-        self.assertEqual(sum(group["units"] for group in groups), 71)
+        self.assertEqual(sum(group["units"] for group in groups), 72)
         self.assertEqual(sum(group["live"] for group in groups), 43)
-        self.assertEqual(sum(group["dormant"] for group in groups), 26)
+        self.assertEqual(sum(group["dormant"] for group in groups), 27)
         self.assertEqual(sum(group["dead"] for group in groups), 2)
 
     def test_model_candidate_claims_match_catalog_provenance(self):

@@ -1,432 +1,495 @@
 {
  "consumer": "SIE self-repair loop (learn-ledger intake)",
  "counts_this_cycle": {
-  "auto_claimed": 0,
-  "lease_released": 52,
-  "placement_failed": 8
+  "auto_claimed": 7,
+  "lease_released": 0,
+  "placement_failed": 60
  },
  "gap_class": "escalation-stall",
- "generated_at": "2026-11-30T11:12:02Z",
+ "generated_at": "2026-11-30T11:35:45Z",
  "records": [
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5220,
+   "kind": "auto_claimed",
+   "rank": 1,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5584,
+   "kind": "auto_claimed",
+   "rank": 2,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5589,
+   "kind": "auto_claimed",
+   "rank": 3,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5591,
+   "kind": "auto_claimed",
+   "rank": 4,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5856,
+   "kind": "auto_claimed",
+   "rank": 5,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5298,
+   "kind": "auto_claimed",
+   "rank": 6,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5306,
+   "kind": "auto_claimed",
+   "rank": 7,
+   "trigger": "escalation"
+  },
+  {
+   "at": "2026-11-30T11:14:55Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5904,
+   "kind": "placement_failed",
+   "reason": "307 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:14:56Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5903,
+   "kind": "placement_failed",
+   "reason": "307 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:14:57Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5902,
+   "kind": "placement_failed",
+   "reason": "307 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5888,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:14:58Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5883,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5881,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:14:59Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5868,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:14:59Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5853,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:00Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5852,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "unplaceable",
    "issue": 5812,
    "kind": "placement_failed",
    "reason": "no claim class named by the filing's stamp"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:15:01Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5634,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5633,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:15:02Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5632,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:03Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5631,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:04Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5628,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:05Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5615,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:06Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5614,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:07Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5613,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:08Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5612,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:09Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5590,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:09Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5586,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:10Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5585,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:11Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5580,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:12Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5557,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:13Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5556,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:14Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5554,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:15Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5552,
+   "kind": "placement_failed",
+   "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:16Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5549,
+   "kind": "placement_failed",
+   "reason": "315 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:17Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5548,
+   "kind": "placement_failed",
+   "reason": "315 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:18Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5454,
+   "kind": "placement_failed",
+   "reason": "315 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:19Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5366,
+   "kind": "placement_failed",
+   "reason": "314 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:20Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5334,
+   "kind": "placement_failed",
+   "reason": "964 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:21Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5333,
+   "kind": "placement_failed",
+   "reason": "314 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:22Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5310,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:23Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5308,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:24Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5305,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:25Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5304,
+   "kind": "placement_failed",
+   "reason": "962 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:26Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5302,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:27Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5285,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:28Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5271,
+   "kind": "placement_failed",
+   "reason": "962 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:29Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5265,
+   "kind": "placement_failed",
+   "reason": "962 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:30Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5264,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:31Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5263,
+   "kind": "placement_failed",
+   "reason": "961 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:32Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5262,
+   "kind": "placement_failed",
+   "reason": "959 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:33Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5260,
+   "kind": "placement_failed",
+   "reason": "958 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:34Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5259,
+   "kind": "placement_failed",
+   "reason": "957 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:35Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5256,
+   "kind": "placement_failed",
+   "reason": "957 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:36Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5239,
+   "kind": "placement_failed",
+   "reason": "960 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:36Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5195,
+   "kind": "placement_failed",
+   "reason": "310 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5183,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:15:37Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5177,
+   "kind": "placement_failed",
+   "reason": "956 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:38Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5172,
+   "kind": "placement_failed",
+   "reason": "310 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5162,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "gated",
    "issue": 5136,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-11-30T11:12:02Z",
+   "at": "2026-11-30T11:15:39Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5135,
+   "kind": "placement_failed",
+   "reason": "310 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:40Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5129,
+   "kind": "placement_failed",
+   "reason": "309 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:41Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 5001,
+   "kind": "placement_failed",
+   "reason": "309 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:42Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 4975,
+   "kind": "placement_failed",
+   "reason": "309 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:15:43Z",
+   "exception_kind": "lease-cycle-limit",
+   "issue": 4655,
+   "kind": "placement_failed",
+   "reason": "309 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
+  },
+  {
+   "at": "2026-11-30T11:35:45Z",
    "exception_kind": "unplaceable",
    "issue": 4077,
    "kind": "placement_failed",
    "reason": "no claim class named by the filing's stamp"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5904,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5903,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5902,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5883,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5868,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5853,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5852,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5634,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5632,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5631,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5628,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5615,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5614,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5613,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5612,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5590,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5586,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5585,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5580,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5557,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5556,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5554,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5552,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5549,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5548,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5454,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5366,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "executor",
-   "claimant": "dispatch-executor",
-   "issue": 5334,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5333,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5310,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5308,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5305,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5304,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5302,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5285,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5271,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5265,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5264,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5263,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5262,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5260,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5259,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5256,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "executor",
-   "claimant": "dispatch-executor",
-   "issue": 5239,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5195,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5177,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5172,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5135,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5129,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 5001,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 4975,
-   "kind": "lease_released"
-  },
-  {
-   "at": "2026-11-30T11:12:02Z",
-   "claim_class": "seat-queue",
-   "claimant": "qdesk-seat-queue",
-   "issue": 4655,
-   "kind": "lease_released"
   }
  ],
  "schema": "que.stall-gap/v1"

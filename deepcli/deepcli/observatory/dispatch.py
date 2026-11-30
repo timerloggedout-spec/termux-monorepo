@@ -82,7 +82,7 @@ def failure_annotations(record: dict) -> list[str]:
         out.append(
             f"::error title=decision stage failed::"
             f"{_esc(str(dec.get('provider', dec.get('role', 'unknown'))))}: "
-            f"{_esc(str(dec.get('error', 'no answers returned'))[:280])}")
+            f"{_esc(str(dec.get('error', 'empty answer set returned'))[:280])}")
     return out
 
 
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
         if not (dec and dec.get("ok")):
             for line in failure_annotations(record):
                 print(line)
-            print("FAIL: typed-decision stage returned no answers",
+            print("FAIL: typed-decision stage returned an empty answer set",
                   file=sys.stderr)
             return 1
         return 0

@@ -2,7 +2,7 @@
 """Deterministic offline planning and evidence adapter for the GVS5H DoE arena.
 
 The adapter validates existing pool/quota evidence and frozen identities,
-then emits Scout requests. It never invokes providers or dispatch machinery.
+then emits Scout requests. Provider and dispatch execution remain with Scout, Mesh, and their owning workflows.
 """
 from __future__ import annotations
 

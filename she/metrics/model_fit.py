@@ -384,6 +384,9 @@ def build_model_fit_record(
     if extra:
         raise ValueError("metadata contains fields outside the evidence allowlist")
     fields = dict(metadata)
+    fields.setdefault("corpus_id", None)
+    fields.setdefault("corpus_sha256", None)
+    fields.setdefault("corpus_bytes", None)
     fields.setdefault("experiment_id", None)
     fields.setdefault("cohort", None)
     fields.setdefault("evidence_refs", [])

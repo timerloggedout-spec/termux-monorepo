@@ -5,10 +5,20 @@
 - Subject: P0 proposal acceptance for the Research Astute Observatory scope
 - Tier: 3 — Quorum / Operator self-accept
 - Driver: timerloggedout-spec
-- Decision: `VOTE: accept`
-- Voter: timerloggedout-spec (Operator)
 - Decision source: the operator-authorizer acceptance recorded in this proposal's MANIFEST.md
 - Decision state: accepted
+
+## Votes
+
+### 2026-11-22 — timerloggedout-spec
+
+```text
+VOTE: accept
+voter: timerloggedout-spec
+term: research-astute-observatory/accept/1
+at: 2026-11-22
+reason: Operator direction recorded by the proposal manifest authorizes the bounded Observatory scope; implementation and provisioning remain subject to independent review and evidence gates.
+```
 
 ### Rationale
 

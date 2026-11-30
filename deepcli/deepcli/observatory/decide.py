@@ -46,8 +46,6 @@ async def decide_check(state: str, rubric: dict | None = None,
                 "error": f"unsupported decision provider: {provider}"}
     if model:
         client.model = model
-    elif provider == "gemini":
-        client.model = "gemini-3.8-flash"
     try:
         dec = await client.decide(state, rubric_questions(rubric))
     except Exception as e:  # stage failures become recorded results

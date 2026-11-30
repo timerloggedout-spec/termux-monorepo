@@ -26,7 +26,7 @@ nll_nats_per_utf8_byte = total_nll_nats / utf8_bytes
 bits_per_utf8_byte = nll_nats_per_utf8_byte / ln(2)
 ```
 
-Token-normalized values require a compatible tokenizer and scoring protocol. Byte-normalized values still require the same corpus hash, scoring, context, and boundary protocol. Preserve tokenizer identity and separate token/byte comparability-group hashes in every record.
+Token-normalized values require a compatible tokenizer and scoring protocol. Byte-normalized values still require the same corpus hash, scoring, context, and boundary protocol. Preserve tokenizer identity and separate token/byte comparability-group hashes in every record. Estimate mean-NLL uncertainty with document-block bootstrap so within-document token dependence stays clustered.
 
 ## Measurement kinds
 
@@ -46,6 +46,10 @@ These kinds answer different questions and remain separate in analysis.
 | `failed` | Measurement process failed and carries a classified failure reference |
 
 Preserve missing values as JSON null with an explicit status; reserve zero for a measured zero value.
+
+## Uncertainty
+
+The pure reducer exposes a deterministic document-block bootstrap over document-level log-probability blocks. Each resample draws the original number of documents with replacement and computes a token-weighted mean NLL. Persist the method, confidence level, block count, resample count, seed, algorithm version, and interval bounds. Token-level resampling treats dependent tokens as independent observations and receives lower methodological priority.
 
 ## Calibration separation
 

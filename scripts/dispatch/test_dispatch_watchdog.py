@@ -392,3 +392,49 @@ def test_auto_claim_accepts_structured_task_ranking_result(monkeypatch):
     assert len(claim_posts) == 1
     assert "score 321.0" in claim_posts[0]
     assert gap_records[0]["kind"] == "auto_claimed"
+
+def test_get_retries_incomplete_read_and_write_methods_remain_single_shot(monkeypatch):
+    import http.client
+    import dispatch_watchdog as dw
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return b'{"ok": true}'
+
+    calls = []
+
+    def flaky_get(_request):
+        calls.append("GET")
+        if len(calls) == 1:
+            raise http.client.IncompleteRead(b'{"ok":', 3)
+        return Response()
+
+    monkeypatch.setattr(dw.urllib.request, "urlopen", flaky_get)
+    monkeypatch.setattr(dw.time, "sleep", lambda _seconds: None)
+    assert dw._request("GET", "https://api.github.com/test", "token") == {
+        "ok": True
+    }
+    assert calls == ["GET", "GET"]
+
+    calls.clear()
+
+    def incomplete_write(_request):
+        calls.append("POST")
+        raise http.client.IncompleteRead(b"", 1)
+
+    monkeypatch.setattr(dw.urllib.request, "urlopen", incomplete_write)
+    try:
+        dw._request("POST", "https://api.github.com/test", "token",
+                    {"body": "single-shot"})
+    except RuntimeError as exc:
+        assert "incomplete response after 1 attempt(s)" in str(exc)
+    else:
+        raise AssertionError("POST incomplete response should fail once")
+    assert calls == ["POST"]
+

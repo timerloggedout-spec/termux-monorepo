@@ -94,3 +94,9 @@ python scripts/doe/pool_tournament_adapter.py record \
 ```
 
 The plan command requires the pool feed, arm census, and ledger snapshot to meet their freshness windows and verifies all source digests. Record rows carry the Scout roster, team key, roster digest, invocation identity, observed version order, status, provenance, confidence, and scalar outcome metrics. The record command validates every emitted record against the repository EXPERIMENT schema and reports pair coverage plus order audit; it does not calculate a winner.
+
+### Invocation result JSONL contract
+
+Each JSONL row represents one manager or worker invocation. Required fields: `pair_id`, `task_id`, `manager_version`, `invocation_id`, `invocation_role`, `observed_order_index` (0 or 1), `team_key`, `roster`, `roster_digest`, `scout_id`, timezone-aware `observed_at`, `status`, `provenance`, and `confidence`. Worker rows also carry `arm_id` and `worker_index`. Optional fields include `outcome`, allowlisted scalar `metrics`, and URI `evidence_refs`.
+
+Each roster entry has exactly `arm_id`, `instance_key`, and `specialty`. The roster digest is SHA-256 over the roster sorted by `arm_id`, serialized as canonical JSON with sorted keys and compact separators. Every invocation in a matched pair carries the same `team_key` and roster digest. The adapter verifies the observed version order, source-backed specialty, worker instance keys, and the repository EXPERIMENT schema.

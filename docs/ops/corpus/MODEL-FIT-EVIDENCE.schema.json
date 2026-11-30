@@ -354,6 +354,9 @@
       },
       "then": {
         "properties": {
+          "token_count": {
+            "const": 0
+          },
           "total_nll_nats": {
             "type": "null"
           },
@@ -396,6 +399,59 @@
           "mean_nll_nats_per_token": {
             "type": "number",
             "minimum": 0
+          },
+          "exp_mean_nll": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "logprob_coverage": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "censored"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "token_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_token_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total_nll_nats": {
+            "type": "number",
+            "minimum": 0
+          },
+          "mean_nll_nats_per_token": {
+            "type": "number",
+            "minimum": 0
+          },
+          "exp_mean_nll": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "logprob_coverage": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
           }
         }
       }

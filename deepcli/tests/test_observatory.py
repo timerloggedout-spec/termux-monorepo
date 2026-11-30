@@ -303,6 +303,23 @@ class TestDoe(unittest.TestCase):
     def test_mvt_shuffle_empty(self):
         self.assertEqual(doe.mvt_shuffle(["x"], 0, seed=2), [])
 
+    def test_randomized_block_order_is_reproducible_and_preserves_every_arm(self):
+        arms = [
+            {"model": "a", "prompt": "x"},
+            {"model": "a", "prompt": "y"},
+            {"model": "b", "prompt": "x"},
+            {"model": "b", "prompt": "y"},
+        ]
+        first = doe.randomized_block_order(arms, seed=17)
+        second = doe.randomized_block_order(arms, seed=17)
+        self.assertEqual(first, second)
+        self.assertCountEqual(first, arms)
+        self.assertEqual(len(first), len(arms))
+
+    def test_randomized_block_order_rejects_invalid_seed(self):
+        with self.assertRaises(ValueError):
+            doe.randomized_block_order(["a", "b"], seed=True)
+
 
 class TestLeaderboard(unittest.TestCase):
     def setUp(self):

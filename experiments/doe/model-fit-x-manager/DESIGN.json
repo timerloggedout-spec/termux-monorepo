@@ -1,0 +1,160 @@
+{
+  "campaign_id": "model-fit-x-manager-v1",
+  "base_sha": "58409586549b3c3f6390955466e2aeaa0e6f73bf",
+  "family": "doe",
+  "member_kind": "campaign",
+  "status": "design_only",
+  "registration": {
+    "preregistered_in_repo": true,
+    "recorded": "2026-11-30",
+    "run_evidence_status": "pending"
+  },
+  "hypothesis": {
+    "H1": "Held-out model-fit evidence has measurable association with independently verified task outcomes across a sufficiently diverse model population.",
+    "H2": "Manager policy changes realized task outcomes across model routes.",
+    "H3": "Model-route by prompt and model-route by manager interactions affect task outcomes.",
+    "H4": "Outcome calibration adds failure-risk information beyond held-out model fit."
+  },
+  "design": {
+    "type": "blocked full factorial (2x2x2)",
+    "unit_of_observation": "one task under one arm and one repetition; one EXPERIMENT record per dispatched run",
+    "blocks": [
+      "task_family",
+      "task_instance",
+      "target_sha"
+    ],
+    "factors": {
+      "model_route": [
+        {
+          "level": "baseline",
+          "provider_model": "pin-at-intake"
+        },
+        {
+          "level": "candidate",
+          "provider_model": "pin-at-intake"
+        }
+      ],
+      "prompt_policy": [
+        {
+          "level": "baseline",
+          "prompt_ref_sha256": "pin-at-intake"
+        },
+        {
+          "level": "candidate",
+          "prompt_ref_sha256": "pin-at-intake"
+        }
+      ],
+      "manager_policy": [
+        {
+          "level": "incumbent",
+          "manager_policy_id": "pin-at-intake"
+        },
+        {
+          "level": "candidate",
+          "manager_policy_id": "pin-at-intake"
+        }
+      ]
+    },
+    "assignment": {
+      "method": "seeded permutation of the eight full-factorial arms without replacement within each task block",
+      "seed": "record per block before dispatch",
+      "integrity": "each task block receives each of the eight arms exactly once in randomized order",
+      "population": "as-assigned primary; as-treated secondary; every deviation remains recorded"
+    },
+    "held_fixed": [
+      "benchmark version and frozen task contract",
+      "task target SHA and isolated execution snapshot",
+      "tool manifest and tool permission policy",
+      "context budget and context composition",
+      "decoding parameters and output limits",
+      "recovery and retry policy",
+      "deterministic evaluator and blind reviewer rubric",
+      "execution substrate and environment image",
+      "admission and quota observations as capacity covariates"
+    ],
+    "model_route_interpretation": "Pin provider and model@version separately. Prefer two eligible models under one provider for the first slice. When provider differs between levels, interpret model_route as a provider-model package effect and preserve provider/model confounding in the report.",
+    "model_fit_measurement": {
+      "measurement_kind": "held_out_corpus",
+      "corpus_id": "pin-at-intake",
+      "corpus_sha256": "pin-at-intake",
+      "tokenizer_id": "per-model-version",
+      "protocol": "teacher_forced_next_token",
+      "separation": "score the frozen corpus independently of the task cohort; link evidence by evidence_id",
+      "role": "measured model covariate; excluded from randomized treatment assignment"
+    }
+  },
+  "mvt_invariants": [
+    "abstention availability",
+    "wrong-commit penalty",
+    "required-fragment preservation",
+    "distractor isolation",
+    "deterministic execution failure",
+    "isolated SPAWN behavior",
+    "actor/critic private-context isolation"
+  ],
+  "responses": {
+    "primary": "task correctness: independently verified pass/fail per task-arm execution",
+    "secondary": [
+      "response completeness",
+      "integration and regression status",
+      "useful work accepted",
+      "retry and recovery count",
+      "conflicts and rework",
+      "human intervention",
+      "time to integrated result",
+      "token and provider cost",
+      "quota/capacity state",
+      "attribution confidence"
+    ],
+    "model_fit": "held-out mean NLL and byte-normalized loss; observational covariate",
+    "calibration": "Brier and ECE with binning protocol; separately attributed outcome evidence"
+  },
+  "pilot": {
+    "task_blocks": 12,
+    "arms_per_block": 8,
+    "planned_experiment_records": 96,
+    "purpose": "feasibility, instrumentation, evaluator agreement, and paired-discordance variance estimation",
+    "inference": "descriptive only; pilot observations do not establish a winner"
+  },
+  "confirmatory_power": {
+    "primary_effect": "absolute paired task-success-rate difference",
+    "minimum_practically_important_effect": 0.05,
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "confirmatory_contrasts": 7,
+    "planning_alpha": "0.05 / 7 (conservative Bonferroni planning)",
+    "analysis_correction": "Holm step-down across the seven predeclared contrasts",
+    "paired_binary_variance": "Var(D) = q - delta^2, where D = Y_treatment - Y_control and q = P(D != 0)",
+    "approximate_blocks": "ceil((z_(1-alpha/(2*7)) + z_(1-beta))^2 * (q - delta^2) / delta^2); estimate q from the pilot and confirm with exact paired-proportion power calculation",
+    "verified_constants": {
+      "z_critical": 2.6901095272,
+      "z_power": 0.8416212336,
+      "squared_sum": 12.4731221663
+    },
+    "sample_size_state": "calculate and lock before confirmatory assignment"
+  },
+  "decision_rule": {
+    "winner": "adjusted p < 0.05 AND estimated primary effect >= 0.05 AND confidence interval lower bound > 0 AND all ATES MVT invariants pass AND resource/cost guardrails pass",
+    "no_selection": "retain incumbent when no arm satisfies every pre-registered condition",
+    "promotion": "requires independent validation and repository dual gates"
+  },
+  "start_gate": [
+    "pin exact task suite, target SHAs, and task-block roster",
+    "pin provider/model versions and complete configured-instance tuples",
+    "pin baseline/candidate prompt hashes and manager policy versions",
+    "pin corpus snapshot, tokenizer versions, and scoring protocol",
+    "pin deterministic evaluator and reviewer-blinding protocol",
+    "verify ATES MVT invariant fixtures",
+    "verify eligible provider admission and quota state",
+    "record randomization seeds and analysis code SHA"
+  ],
+  "instance_stamps": {
+    "required": "provider, model@version, system_prompt ref+sha256, tools ref+sha256, role, moniker, context, instance_key",
+    "manager": "manager_policy_id and policy version independently stamped",
+    "pfe_link": "PFE evidence_id and evidence reference linked from each relevant EXPERIMENT record"
+  },
+  "records_home": "experiments/doe/model-fit-x-manager/records/",
+  "surface": "doe",
+  "execution_state": "DESIGN_ONLY",
+  "results_state": "PENDING"
+}

@@ -38,7 +38,7 @@
     "fixed_settings": {
       "worker_execution": "serial_fresh_context",
       "worker_turn_cap": 5,
-      "worker_turn_cap_basis": "repository pilot budget choice; GVS5H source describes the method, not this cap",
+      "worker_turn_cap_basis": "repository pilot budget choice; this cap is a local design choice rather than a source-paper parameter",
       "manager_seed_task_count": "3-6",
       "deterministic_verification": "after each candidate artifact",
       "task_cohort": "freeze before execution; task IDs and source hashes pending campaign review",
@@ -61,7 +61,7 @@
     "selection_source": "live DoE pool feed only",
     "team_selection": "Scout selects or composes the requested team from feed-eligible arms",
     "specialty_composition_key": "specialty",
-    "manager_policy_role": "request capability and task; manager policy does not choose provider arms"
+    "manager_policy_role": "request capability and task; Scout owns provider-arm selection"
   },
   "ledger": {
     "workspace_items": [

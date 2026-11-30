@@ -1,17 +1,8 @@
-"""System One stage — verify a text with a decision model.
+"""Decision stage — verify text with a typed decision provider.
 
-Maps an observatory rubric onto System One questions: each rubric
-field becomes a Score question whose criteria are the two endpoints
-["0", "1"], so the server's interpolated score IS the 0..1 field
-score; plus a Noul question asking whether the text is free of
-fabricated claims. Returns the observatory's in-band result shape
-({role, ok, scores, ...}); transport failures come back ok: False
-with the error, never raised, so a dispatch records them like any
-other stage failure.
-
-The endpoint is any TypeSafe-compatible server (see
-llm/adapters/systemone.py): a self-hosted Kev / simple-jev / Ollaya,
-or a public demo. No credential is required for local servers.
+System One endpoints return native Choice / Score / Noul answers.
+Gemini uses schema-constrained JSON generation as a separate, training-free
+adapter; its numeric outputs are model estimates and remain uncalibrated.
 """
 from __future__ import annotations
 
@@ -38,20 +29,30 @@ def rubric_questions(rubric: dict) -> dict:
 
 async def decide_check(state: str, rubric: dict | None = None,
                        base_url: str = "", model: str = "",
-                       transport=None) -> dict:
+                       transport=None, provider: str = "systemone") -> dict:
     rubric = rubric or DEFAULT_RUBRIC
-    from ..llm.adapters.systemone import Adapter
-
-    client = Adapter(transport=transport,
-                     base_url=base_url or None)
+    if provider == "gemini":
+        from ..llm.adapters.gemini import Adapter
+        client = Adapter(transport=transport)
+        role = "gemini-decision"
+        calibration = "uncalibrated-model-estimate"
+    elif provider == "systemone":
+        from ..llm.adapters.systemone import Adapter
+        client = Adapter(transport=transport, base_url=base_url or None)
+        role = "systemone"
+        calibration = "provider-defined"
+    else:
+        return {"role": "decision", "provider": provider, "ok": False,
+                "error": f"unsupported decision provider: {provider}"}
     if model:
         client.model = model
     try:
         dec = await client.decide(state, rubric_questions(rubric))
     except Exception as e:  # stage failures are recorded, not raised
-        return {"role": "systemone", "ok": False,
+        return {"role": role, "provider": provider, "ok": False,
                 "model": model or client.model,
-                "base_url": client.base_url,
+                "base_url": getattr(client, "base_url", ""),
+                "calibration": calibration,
                 "error": f"{type(e).__name__}: {e}"}
     scores = {}
     for field in rubric:
@@ -60,10 +61,12 @@ async def decide_check(state: str, rubric: dict | None = None,
             scores[field] = ans["score"]
     supported = dec.answers.get("supported", {})
     return {
-        "role": "systemone",
+        "role": role,
+        "provider": provider,
         "ok": bool(dec.answers),
         "model": dec.model,
-        "base_url": client.base_url,
+        "base_url": getattr(client, "base_url", ""),
+        "calibration": calibration,
         "scores": scores,
         "supported": supported.get("noul") if isinstance(
             supported, dict) else None,

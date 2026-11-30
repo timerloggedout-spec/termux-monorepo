@@ -171,12 +171,20 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(source_models, list):
         raise ValueError("invalid_population_models")
     provider_candidates = document.get("provider_candidates")
-    if not isinstance(provider_candidates, list) or any(
-        not isinstance(item, dict) or not isinstance(item.get("provider_id"), str)
-        for item in provider_candidates
-    ):
+    if not isinstance(provider_candidates, list):
         raise ValueError("invalid_population_providers")
-    provider_ids = {item["provider_id"] for item in provider_candidates}
+    provider_sources: dict[str, str] = {}
+    for item in provider_candidates:
+        if (not isinstance(item, dict)
+                or not isinstance(item.get("provider_id"), str)
+                or not item["provider_id"].strip()
+                or not isinstance(item.get("source_provider_id"), str)
+                or not item["source_provider_id"].strip()):
+            raise ValueError("invalid_population_providers")
+        provider_id = item["provider_id"]
+        if provider_id in provider_sources:
+            raise ValueError(f"duplicate_provider_candidate_id:{provider_id}")
+        provider_sources[provider_id] = item["source_provider_id"]
     models: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     for index, row in enumerate(source_models):
@@ -186,13 +194,15 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
         provider_id, source_provider_id, model_id = (
             row.get("provider_id"), row.get("source_provider_id"), row.get("model_id")
         )
-        if (not isinstance(provider_id, str) or not provider_id
-                or not isinstance(source_provider_id, str) or not source_provider_id
-                or not isinstance(model_id, str) or not model_id):
+        if (not isinstance(provider_id, str) or not provider_id.strip()
+                or not isinstance(source_provider_id, str) or not source_provider_id.strip()
+                or not isinstance(model_id, str) or not model_id.strip()):
             issues.append({"index": index, "code": "missing_candidate_identity"})
             continue
-        if provider_id not in provider_ids:
+        if provider_id not in provider_sources:
             raise ValueError(f"unresolved_provider_candidate:{index}:{provider_id}")
+        if source_provider_id != provider_sources[provider_id]:
+            raise ValueError(f"provider_source_identity_mismatch:{index}:{provider_id}")
         details = row.get("source_details") if isinstance(row.get("source_details"), list) else []
         modalities = sorted({item["modality"] for item in details
                              if isinstance(item, dict) and isinstance(item.get("modality"), str)})

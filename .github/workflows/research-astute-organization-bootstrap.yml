@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute read access}"
           gh api "/orgs/${TARGET_ORG}" --jq '"Organization: " + .login'
-          printf 'Organization visibility verified for %s\\n' "${TARGET_ORG}"
+          printf 'Organization visibility verified for %s\n' "${TARGET_ORG}"
 
       - name: Provision approved research collections
         if: inputs.provision_missing
@@ -64,11 +64,11 @@ jobs:
               is_private="$(jq -r '.private // false' <<<"$repository")"
               url="$(jq -r '.html_url // empty' <<<"$repository")"
               if [[ "${owner,,}" != "${TARGET_ORG,,}" || "$actual_name" != "$name" || "$is_private" != "true" || -z "$url" ]]; then
-                printf '%s\\t%s\\n' "$name" "rejected-existing-metadata" >> "$results_file"
+                printf '%s\t%s\n' "$name" "rejected-existing-metadata" >> "$results_file"
                 echo "::error::Existing repository failed owner/name/private verification: ${TARGET_ORG}/${name}"
                 exit 1
               fi
-              printf '%s\\t%s\\n' "$name" "exists-verified-private" >> "$results_file"
+              printf '%s\t%s\n' "$name" "exists-verified-private" >> "$results_file"
               echo "Verified existing private repository: $url"
               continue
             fi
@@ -87,11 +87,11 @@ jobs:
             is_private="$(jq -r '.private // false' <<<"$created")"
             url="$(jq -r '.html_url // empty' <<<"$created")"
             if [[ "${owner,,}" != "${TARGET_ORG,,}" || "$actual_name" != "$name" || "$is_private" != "true" || -z "$url" ]]; then
-              printf '%s\\t%s\\n' "$name" "rejected-created-metadata" >> "$results_file"
+              printf '%s\t%s\n' "$name" "rejected-created-metadata" >> "$results_file"
               echo "::error::GitHub returned repository metadata outside the approved private organization/name."
               exit 1
             fi
-            printf '%s\\t%s\\n' "$name" "created-private-verified" >> "$results_file"
+            printf '%s\t%s\n' "$name" "created-private-verified" >> "$results_file"
             echo "Created and verified private repository: $url"
           done
 
@@ -109,7 +109,7 @@ jobs:
             if [[ "${PROVISION_MISSING}" == "true" && -f "$RUNNER_TEMP/research-astute-bootstrap-results.tsv" ]]; then
               echo
               echo "### Repository outcomes"
-              while IFS=$'\\t' read -r name outcome; do
+              while IFS=$'\t' read -r name outcome; do
                 [[ -n "$name" ]] && echo "- ${TARGET_ORG}/${name}: ${outcome}"
               done < "$RUNNER_TEMP/research-astute-bootstrap-results.tsv"
             elif [[ "${PROVISION_MISSING}" == "true" ]]; then

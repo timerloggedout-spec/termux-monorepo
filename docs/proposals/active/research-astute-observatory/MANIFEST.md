@@ -24,7 +24,7 @@ gates_required:
 
 ## Review decision
 
-The P0 operator acceptance is recorded in [REVIEW.md](REVIEW.md), term `research-astute-observatory/acceptance/1`. Acceptance covers the proposal scope; implementation and provisioning remain subject to their own evidence gates.
+The P0 operator acceptance is recorded in [REVIEW.md](REVIEW.md), term `research-astute-observatory/accept/1`. Acceptance covers the proposal scope; implementation and provisioning remain subject to their own evidence gates.
 
 ## Summary
 

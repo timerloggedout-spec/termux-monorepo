@@ -347,3 +347,122 @@ def comparability_groups(record: Mapping[str, Any]) -> dict[str, str | None]:
         "token": comparability_group(record, normalization="token"),
         "byte": comparability_group(record, normalization="byte"),
     }
+
+
+def build_model_fit_record(
+    metadata: Mapping[str, Any],
+    metrics: ModelFitMetrics,
+    *,
+    uncertainty: ModelFitUncertainty | None = None,
+    calibration: CalibrationMetrics | None = None,
+) -> dict[str, Any]:
+    """Build a closed, privacy-safe Model Fit evidence event."""
+    if not isinstance(metadata, Mapping):
+        raise ValueError("metadata must be a mapping")
+    allowed = {
+        "evidence_id",
+        "measurement_kind",
+        "provider",
+        "model_id",
+        "instance_key",
+        "corpus_id",
+        "corpus_sha256",
+        "corpus_bytes",
+        "tokenizer_id",
+        "scoring_protocol",
+        "context_policy",
+        "boundary_policy",
+        "log_base",
+        "experiment_id",
+        "cohort",
+        "observed_at",
+        "source_sha",
+        "calculation_id",
+        "evidence_refs",
+    }
+    extra = set(metadata) - allowed
+    if extra:
+        raise ValueError("metadata contains fields outside the evidence allowlist")
+    fields = dict(metadata)
+    fields.setdefault("experiment_id", None)
+    fields.setdefault("cohort", None)
+    fields.setdefault("evidence_refs", [])
+    fields.setdefault("log_base", "e")
+
+    required_strings = (
+        "evidence_id",
+        "measurement_kind",
+        "provider",
+        "model_id",
+        "instance_key",
+        "tokenizer_id",
+        "scoring_protocol",
+        "context_policy",
+        "boundary_policy",
+        "observed_at",
+        "source_sha",
+        "calculation_id",
+    )
+    for key in required_strings:
+        value = fields.get(key)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{key} must be a non-empty string")
+    if fields["measurement_kind"] not in {"held_out_corpus", "generation_logprobs"}:
+        raise ValueError("measurement_kind is outside the supported contract")
+    if fields["log_base"] != "e":
+        raise ValueError("log_base must be e")
+    if len(fields["instance_key"]) != 64 or any(
+        char not in "0123456789abcdef" for char in fields["instance_key"]
+    ):
+        raise ValueError("instance_key must be a lowercase SHA-256 digest")
+    if len(fields["source_sha"]) != 40 or any(
+        char not in "0123456789abcdef" for char in fields["source_sha"]
+    ):
+        raise ValueError("source_sha must be a lowercase Git SHA")
+    if fields["experiment_id"] is not None and not isinstance(fields["experiment_id"], str):
+        raise ValueError("experiment_id must be a string or null")
+    if fields["cohort"] is not None and not isinstance(fields["cohort"], str):
+        raise ValueError("cohort must be a string or null")
+    refs = fields["evidence_refs"]
+    if not isinstance(refs, list) or any(
+        not isinstance(ref, str) or not ref for ref in refs
+    ):
+        raise ValueError("evidence_refs must be a list of non-empty strings")
+
+    if fields["measurement_kind"] == "held_out_corpus":
+        corpus_sha = fields.get("corpus_sha256")
+        corpus_bytes = fields.get("corpus_bytes")
+        if not isinstance(fields.get("corpus_id"), str) or not fields["corpus_id"]:
+            raise ValueError("held-out corpus evidence requires corpus_id")
+        if not isinstance(corpus_sha, str) or len(corpus_sha) != 64 or any(
+            char not in "0123456789abcdef" for char in corpus_sha
+        ):
+            raise ValueError("held-out corpus evidence requires a SHA-256 corpus hash")
+        if isinstance(corpus_bytes, bool) or not isinstance(corpus_bytes, int) or corpus_bytes < 1:
+            raise ValueError("held-out corpus evidence requires positive corpus_bytes")
+    elif any(fields.get(key) is not None for key in ("corpus_id", "corpus_sha256", "corpus_bytes")):
+        raise ValueError("generation log-probability evidence uses null corpus identity")
+
+    if not isinstance(metrics, ModelFitMetrics):
+        raise ValueError("metrics must be ModelFitMetrics")
+    if metrics.status not in {"measured", "censored", "unavailable"}:
+        raise ValueError("metrics status is outside the reducer contract")
+    if uncertainty is not None and not isinstance(uncertainty, ModelFitUncertainty):
+        raise ValueError("uncertainty must be ModelFitUncertainty")
+    if calibration is not None and not isinstance(calibration, CalibrationMetrics):
+        raise ValueError("calibration must be CalibrationMetrics")
+    if metrics.status == "unavailable" and uncertainty is not None:
+        raise ValueError("unavailable fit evidence carries null uncertainty")
+    if fields["measurement_kind"] == "generation_logprobs" and uncertainty is not None:
+        raise ValueError("generation log-probability uncertainty requires a separate completion-block method")
+
+    record = {
+        "schema": "3l0.model_fit.v1",
+        "event_type": "model_fit",
+        **fields,
+        **metrics.to_dict(),
+        "comparability": comparability_groups(fields),
+        "uncertainty": uncertainty.to_dict() if uncertainty is not None else None,
+        "calibration": calibration.to_dict() if calibration is not None else None,
+    }
+    return record

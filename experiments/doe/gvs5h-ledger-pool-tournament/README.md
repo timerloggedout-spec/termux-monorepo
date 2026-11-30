@@ -8,8 +8,8 @@ This campaign adapts GVS5H's fresh-context manager/worker ledger pattern to the 
 ## Files
 
 - `DESIGN.json` — candidate 2×2 blocked design, matched single-call control, evidence axes, and admission prerequisites.
-- `../../../../docs/ops/GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md` — full architecture mapping and execution contract.
-- `../../../../refTemplates/smods/INSPIRATION-SOURCES.md` — source, immutable pin, method summary, and license boundary.
+- `../../../docs/ops/GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md` — full architecture mapping and execution contract.
+- `../../../refTemplates/smods/INSPIRATION-SOURCES.md` — source, immutable pin, method summary, and license boundary.
 
 ## Adapted method
 

@@ -28,7 +28,7 @@ This census was referenced as the basis for an implementation said to have begun
   return choices, scores, or probabilities (Choice / Score / Noul)
   instead of open-ended text: 88 model families, adapters, runtimes,
   and directories in the original source census. The working catalog adds
-  S4-17 as a steward-verified adapter delta, bringing the current catalog
+  S4-17 as a steward-registered adapter delta, bringing the current catalog
   to 89 entries: 61 model families, 17 adapters, 7 runtimes, and 4 directories.
   and directories, each with source URLs (CENSUS.md).
 - The local observatory names are role labels, while the similarly

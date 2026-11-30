@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json",
   "title": "3L0 Model Fit Evidence",
-  "description": "Privacy-safe predictive-fit and calibration measurement metadata. Raw text and model payloads are excluded.",
+  "description": "Privacy-safe predictive-fit measurement metadata with an optional, separately identified calibration summary. Raw text and model payloads are excluded.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -203,6 +203,43 @@
       "items": {
         "type": "string",
         "format": "uri"
+      }
+    },
+    "calibration": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "sample_count",
+        "brier_score",
+        "ece",
+        "ece_bins",
+        "ece_method"
+      ],
+      "properties": {
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "brier_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ece": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ece_bins": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ece_method": {
+          "const": "equal_width"
+        }
       }
     }
   },

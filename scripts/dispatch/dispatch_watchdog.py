@@ -47,6 +47,8 @@ import json
 import os
 import re
 import sys
+import http.client
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -287,22 +289,38 @@ def escalation_comment(issue: dict, age_min: float,
 def _request(method: str, url: str, token: str, payload=None):
     data = json.dumps(payload).encode() if payload is not None \
         else None
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("Authorization", f"Bearer {token}")
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("User-Agent",
-                   "dispatch-machinery (timerloggedout-spec/"
-                   "termux-monorepo)")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req) as resp:
-            return json.loads(resp.read().decode() or "{}")
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode(errors="replace")[:400]
-        raise RuntimeError(
-            f"GitHub API {method} {url} -> {exc.code}: {body}"
-        ) from exc
+    # Large issue-comment pages can be truncated by an intermediary.
+    # Retry idempotent GETs only; POST/DELETE effects remain single-shot.
+    attempts = 3 if method.upper() == "GET" else 1
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header("Authorization", f"Bearer {token}")
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("User-Agent",
+                       "dispatch-machinery (timerloggedout-spec/"
+                       "termux-monorepo)")
+        req.add_header("X-GitHub-Api-Version", "2022-11-28")
+        req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return json.loads(resp.read().decode() or "{}")
+        except http.client.IncompleteRead as exc:
+            if attempt + 1 >= attempts:
+                raise RuntimeError(
+                    f"GitHub API {method} {url} -> incomplete response "
+                    f"after {attempts} attempt(s): {exc}"
+                ) from exc
+            delay = 2 ** attempt
+            print(
+                f"GitHub API GET {url} returned an incomplete response; "
+                f"retry {attempt + 1}/{attempts - 1} in {delay}s"
+            )
+            time.sleep(delay)
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode(errors="replace")[:400]
+            raise RuntimeError(
+                f"GitHub API {method} {url} -> {exc.code}: {body}"
+            ) from exc
 
 
 def _get_all(url: str, token: str) -> list:

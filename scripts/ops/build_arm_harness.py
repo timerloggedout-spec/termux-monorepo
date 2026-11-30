@@ -118,18 +118,16 @@ def select_arm(registry: dict, census: dict, today: str,
         arm = arms.get(requested)
         if arm is None:
             raise ArmFailure(f"requested arm not in registry: {requested}")
-        if not arm.get("selectable"):
-            raise ArmFailure(f"requested arm is not selectable: {requested} "
+        if not arm.get("selectable") and not arm.get("explicit_requestable"):
+            raise ArmFailure(f"requested arm is not selectable or explicitly requestable: {requested} "
                              f"(status={arm.get('status')})")
         if arm_is_quota_terminal(requested, census, today):
             raise ArmFailure(f"requested arm is quota-terminal for the PT arm-day: {requested}")
         return arm, "explicit-request"
     pool = eligible_arms(registry, census, today)
-    # #5160 clause 5: every arm competes on the same gate. Eligible
-    # free-tier arms in registry order, then credit-funded -- no harness-
-    # class preference, no Gemini fallback-of-record. Gemini is selected
-    # only as the first eligible free-tier arm in registry order, never
-    # by precedence over another eligible arm.
+    # #5160 clause 5: only selectable, census-eligible arms enter auto
+    # routing. Registry order governs each budget class; manual-only arms
+    # require an explicit request and never become an automatic fallback.
     free_pool = [a for a in pool if (a.get("budget") or {}).get("class") == "free-tier"]
     if free_pool:
         return free_pool[0], "rotation: first eligible free-tier arm (registry order)"
@@ -549,10 +547,9 @@ def main(argv=None) -> int:
     result = None
     usage = {"status": "not_established"}
 
-    # Automatic routing may rotate across eligible free-tier generic arms
-    # after a provider 429. Credit-funded arms never leapfrog an eligible
-    # free-tier arm (Gemini included); when Gemini is the eligible
-    # free-tier arm it is driven by its own step (#5160 clause 5).
+    # Automatic routing rotates across eligible generic free-tier arms
+    # after a provider 429. Non-generic arms are selected by the workflow's
+    # own builder step; manual-only arms stay outside the automatic pool.
     # Explicit requests remain single-arm.
     candidates = [arm]
     if args.arm == "auto":
@@ -560,8 +557,9 @@ def main(argv=None) -> int:
         candidates = [candidate for candidate in eligible
                       if candidate.get("harness") == "generic-agent-loop"
                       and (candidate.get("budget") or {}).get("class") == "free-tier"]
-        gemini_available = any(candidate.get("arm_id") == "gemini-cli" for candidate in eligible)
-        if not candidates and not gemini_available:
+        non_generic_available = any(candidate.get("harness") != "generic-agent-loop"
+                                    for candidate in eligible)
+        if not candidates and not non_generic_available:
             candidates = [candidate for candidate in eligible
                           if candidate.get("harness") == "generic-agent-loop"]
         if candidates:

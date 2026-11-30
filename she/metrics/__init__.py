@@ -7,6 +7,8 @@ from she.metrics.agent_throughput import ThroughputMetrics, reduce_events
 from she.metrics.model_fit_projection import project_model_fit_view
 from she.metrics.model_fit import (
     CalibrationMetrics,
+    ModelFitUncertainty,
+    block_bootstrap_mean_nll,
     ModelFitMetrics,
     calibration_metrics,
     brier_score,
@@ -32,6 +34,8 @@ __all__ = [
     "DEFAULT_FAILURE_CONCLUSIONS",
     "JobDuration",
     "CalibrationMetrics",
+    "ModelFitUncertainty",
+    "block_bootstrap_mean_nll",
     "ModelFitMetrics",
     "calibration_metrics",
     "RunJobStats",

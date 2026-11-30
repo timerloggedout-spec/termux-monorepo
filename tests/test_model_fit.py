@@ -1,6 +1,8 @@
 import json
 import math
 import unittest
+
+import jsonschema
 from pathlib import Path
 
 from she.metrics.model_fit import (
@@ -131,6 +133,79 @@ class ModelFitReducerTest(unittest.TestCase):
 
 
 class ModelFitSchemaTest(unittest.TestCase):
+    def valid_record(self):
+        return {
+            "schema": "3l0.model_fit.v1",
+            "event_type": "model_fit",
+            "evidence_id": "mf-001",
+            "measurement_kind": "held_out_corpus",
+            "provider": "provider-a",
+            "model_id": "model-a@1",
+            "instance_key": "a" * 64,
+            "corpus_id": "heldout-v1",
+            "corpus_sha256": "b" * 64,
+            "corpus_bytes": 1200,
+            "tokenizer_id": "tokenizer-a@1",
+            "scoring_protocol": "teacher_forced_next_token",
+            "context_policy": "fixed-window-v1",
+            "boundary_policy": "bos-eos-v1",
+            "log_base": "e",
+            "token_count": 600,
+            "expected_token_count": 600,
+            "utf8_bytes": 1200,
+            "total_nll_nats": 480.0,
+            "mean_nll_nats_per_token": 0.8,
+            "nll_nats_per_utf8_byte": 0.4,
+            "bits_per_utf8_byte": 0.577078,
+            "exp_mean_nll": 2.225541,
+            "logprob_coverage": 1.0,
+            "comparability_group": "c" * 64,
+            "status": "measured",
+            "experiment_id": "model-fit-x-manager-v1",
+            "cohort": "pfe-pilot-1",
+            "observed_at": "2026-11-30T00:00:00Z",
+            "source_sha": "d" * 40,
+            "calculation_id": "model-fit/v1",
+            "calibration": {
+                "sample_count": 20,
+                "brier_score": 0.12,
+                "ece": 0.08,
+                "ece_bins": 10,
+                "ece_method": "equal_width",
+            },
+            "evidence_refs": [],
+        }
+
+    def test_schema_validates_complete_held_out_record(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        jsonschema.Draft202012Validator.check_schema(schema)
+        jsonschema.validate(self.valid_record(), schema)
+
+    def test_schema_accepts_generation_record_with_null_corpus_identity(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        record = self.valid_record()
+        record.update({
+            "measurement_kind": "generation_logprobs",
+            "corpus_id": None,
+            "corpus_sha256": None,
+            "corpus_bytes": None,
+            "comparability_group": None,
+        })
+        jsonschema.validate(record, schema)
+
+    def test_schema_rejects_raw_prompt_payload(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        record = self.valid_record()
+        record["prompt"] = "private input"
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(record, schema)
+
     def test_schema_is_closed_and_uses_non_colliding_names(self):
         schema = json.loads(
             (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")

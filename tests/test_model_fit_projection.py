@@ -32,6 +32,7 @@ class ModelFitProjectionTest(unittest.TestCase):
             "bits_per_utf8_byte": 0.577078,
             "exp_mean_nll": 2.225541,
             "logprob_coverage": 1.0,
+            "comparability_group": "d" * 64,
             "status": "measured",
             "cohort": "cohort-1",
             "source_sha": "c" * 40,
@@ -99,6 +100,7 @@ class ModelFitProjectionTest(unittest.TestCase):
         pfe = dict(
             self.pfe,
             status="unavailable",
+            comparability_group=None,
             measurement_kind="generation_logprobs",
             corpus_id=None,
             corpus_sha256=None,

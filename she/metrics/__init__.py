@@ -11,6 +11,7 @@ from she.metrics.model_fit import (
     calibration_metrics,
     brier_score,
     comparability_group,
+    comparability_groups,
     expected_calibration_error,
     predictive_fit,
 )
@@ -40,6 +41,7 @@ __all__ = [
     "aggregate_workflow_window",
     "brier_score",
     "comparability_group",
+    "comparability_groups",
     "duration_ms_from_job",
     "duration_ms_from_jobs",
     "expected_calibration_error",

@@ -438,6 +438,13 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         raise ValueError("plan_design_digest_mismatch")
     if plan.get("source_digests", {}).get("snapshot") != plan.get("pool_snapshot_sha256"):
         raise ValueError("plan_snapshot_digest_mismatch")
+    if not re.fullmatch(r"[0-9a-f]{64}", plan.get("pool_feed_sha256", "")):
+        raise ValueError("plan_feed_digest_invalid")
+    if plan.get("planned_pair_count") != len(plan.get("requests", [])):
+        raise ValueError("plan_pair_count_mismatch")
+    minimum_pairs = ((design.get("design") or {}).get("accumulation") or {}).get("minimum_completed_matched_pairs")
+    if plan.get("minimum_completed_matched_pairs") != minimum_pairs:
+        raise ValueError("plan_minimum_pair_target_mismatch")
     for version in MANAGER_VERSIONS:
         _validate_instance(cohort.get("manager_instances", {}).get(version), f"manager:{version}")
     if not re.fullmatch(r"[0-9a-f]{64}", plan.get("pool_snapshot_sha256", "")):
@@ -588,6 +595,10 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "roster_digest": calculated_roster_sha,
             "scout_id": scout_id,
             "pool_snapshot_sha256": plan["pool_snapshot_sha256"],
+            "pool_feed_sha256": plan["pool_feed_sha256"],
+            "specialty_evidence_sha256": plan["specialty_evidence"]["sha256"],
+            "cohort_sha256": plan["cohort_sha256"],
+            "design_sha256": plan["design_sha256"],
             "task_family": request["task_family"],
             "difficulty_stratum": request["difficulty_stratum"],
             "task_fingerprint": request["task_sha256"],
@@ -622,6 +633,10 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             if isinstance(value, (dict, list, bool)):
                 raise ValueError(f"metric_value_not_scalar:{key}")
             metrics[key] = value
+        evidence_refs = row.get("evidence_refs")
+        if evidence_refs is not None and (not isinstance(evidence_refs, list) or
+                any(not isinstance(ref, str) or not ref for ref in evidence_refs)):
+            raise ValueError("evidence_refs_invalid")
         record = {
             "schema_version": "1.0",
             "experiment_id": experiment_id,
@@ -643,6 +658,8 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             "provenance": provenance,
             "confidence": confidence,
         }
+        if evidence_refs:
+            record["evidence_refs"] = evidence_refs
         try:
             import jsonschema
             schema = _read_json(Path(repo_root) / "docs/ops/corpus/EXPERIMENT.schema.json")

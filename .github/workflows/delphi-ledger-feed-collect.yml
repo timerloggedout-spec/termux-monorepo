@@ -29,6 +29,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: read
+  actions: read
 
 jobs:
   collect:
@@ -45,7 +46,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ steps.swarm-token.outputs.token }}
+      - name: Freshness gate (event-driven runs only)
+        id: gate
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # delphi-gate can complete in bursts. Bound the ledger collector
+          # to one successful event-driven pass per 15 minutes.
+          python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+          skip = False
+          try:
+              out = subprocess.run(
+                  ["gh", "run", "list", "--workflow",
+                   "delphi-ledger-feed-collect.yml", "--status", "success",
+                   "--limit", "1", "--json", "createdAt"],
+                  capture_output=True, text=True, timeout=60)
+              if out.returncode:
+                  raise RuntimeError(out.stderr.strip() or "gh run list failed")
+              runs = json.loads(out.stdout or "[]")
+              if runs:
+                  last = datetime.fromisoformat(
+                      runs[0]["createdAt"].replace("Z", "+00:00"))
+                  age_min = (datetime.now(timezone.utc) - last).total_seconds() / 60
+                  skip = age_min < 15
+                  print(f"last successful collect {age_min:.1f} min ago; "
+                        f"event-driven collect {'skipped (<15m)' if skip else 'proceeds'}")
+              else:
+                  print("no successful collect on record; event-driven collect proceeds")
+          except Exception as exc:
+              print(f"freshness gate unreadable ({exc}); event-driven collect proceeds")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"skip={'true' if skip else 'false'}\\n")
+          PY
       - name: Fetch the ledger cache
+        if: steps.gate.outputs.skip != 'true'
         # #5219 leg (a): the API read leg runs on the in-file Swarm mint,
         # not the shared GITHUB_TOKEN bucket (job env cannot reference
         # step outputs, so the token is bound at step level here).
@@ -56,13 +93,13 @@ jobs:
           set -euo pipefail
           python3 -B scripts/delphi/ledger_fetch.py --cache .ledger-cache
       - name: Collect the feed
-        if: hashFiles('.ledger-cache/issues.json') != ''
+        if: steps.gate.outputs.skip != 'true' && hashFiles('.ledger-cache/issues.json') != ''
         run: |
           set -euo pipefail
           python3 -B scripts/delphi/ledger_feed.py \
             --cache .ledger-cache --out apps/tribute-dashboard/data/delphi-ledger-feed.json
       - name: Mirror to Neon (slice 2; no-op without ledger secrets)
-        if: hashFiles('.ledger-cache/issues.json') != ''
+        if: steps.gate.outputs.skip != 'true' && hashFiles('.ledger-cache/issues.json') != ''
         env:
           LANE_EVENTS_DATABASE_URL: ${{ secrets.LANE_EVENTS_DATABASE_URL }}
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
@@ -70,7 +107,7 @@ jobs:
           set -euo pipefail
           python3 -B scripts/delphi/ledger_event.py sync --cache .ledger-cache
       - name: Export the feed from Neon (read mode; no-op without ledger secrets)
-        if: hashFiles('.ledger-cache/issues.json') != ''
+        if: steps.gate.outputs.skip != 'true' && hashFiles('.ledger-cache/issues.json') != ''
         env:
           LANE_EVENTS_DATABASE_URL: ${{ secrets.LANE_EVENTS_DATABASE_URL }}
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
@@ -78,7 +115,7 @@ jobs:
           set -euo pipefail
           python3 -B scripts/delphi/ledger_db_export.py
       - name: Propose the refresh as a PR
-        if: hashFiles('.ledger-cache/issues.json') != ''
+        if: steps.gate.outputs.skip != 'true' && hashFiles('.ledger-cache/issues.json') != ''
         env:
           GH_TOKEN: ${{ steps.swarm-token.outputs.token }}
         run: |

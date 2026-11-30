@@ -85,3 +85,19 @@ def test_rejects_unknown_catalog_schema():
     desk, quota, catalog, universe=sources(); catalog["schema_version"]="other"
     with pytest.raises(ValueError,match="unsupported_g4f_catalog_schema"):
         compile_population(desk,quota,catalog,universe)
+
+
+def test_empty_source_provider_identifiers_are_skipped_safely():
+    desk, quota, catalog, universe = sources()
+    universe["pairs"].extend([
+        {"provider": "", "model": "empty-provider", "source": "upstream-g4f"},
+        {"provider": "   ", "model": "blank-provider", "source": "fork-g4f"},
+    ])
+    universe["pairs_total"] = len(universe["pairs"])
+
+    population = compile_population(desk, quota, catalog, universe)
+
+    assert not any(row["model_id"] in {"empty-provider", "blank-provider"}
+                   for row in population["model_candidates"])
+    assert not any(row["provider_id"] == "g4f-endpoint-universe:"
+                   for row in population["provider_candidates"])

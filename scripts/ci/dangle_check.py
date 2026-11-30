@@ -166,9 +166,11 @@ def check_workflows(root, old_ids=None):
                 findings.append(finding("dangling-run-script", rp, line,
                                         val, surface))
             if surface == "paths" and old_ids is None:
-                # path filters pointing at nothing are advisory in census
+                # Exact path filters can intentionally target files introduced
+                # by a future PR. Keep those planned additions explicit.
                 pat = val.rstrip("/")
-                if (pat and not pat.startswith("!") and "*" not in pat
+                if (pat and pat not in FUTURE_PATH_FILTERS
+                        and not pat.startswith("!") and "*" not in pat
                         and not (root / pat).exists()):
                     findings.append(finding("dangling-path-filter", rp, line,
                                             val, surface))
@@ -189,6 +191,30 @@ def check_workflows(root, old_ids=None):
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HTML_REF = re.compile(r"(?:href|src)\s*=\s*\"([^\"]+)\"")
 HTML_ID = re.compile(r"id\s*=\s*\"([^\"]+)\"")
+
+# GitHub Pages stages Brain Ops beneath /brain-ops/ while publishing the
+# shared Tribute assets at the site root. Resolve those published URLs to the
+# source files copied by tribute-dashboard-deploy.yml.
+DEPLOYED_SITE_ASSET_ALIASES = {
+    ("apps/project-pages-hub/brain-ops/index.html", "../dashboard.css"):
+        "apps/tribute-dashboard/dashboard.css",
+    ("apps/project-pages-hub/brain-ops/index.html", "../site-nav.js"):
+        "apps/tribute-dashboard/site-nav.js",
+}
+
+# Exact path filters may intentionally watch files introduced by a future PR.
+FUTURE_PATH_FILTERS = {
+    "actionlint.yaml",
+    ".actionlint.yaml",
+    ".github/actionlint.yaml",
+    "scripts/doe/chronomancer_emitter.py",
+    "tests/test_chronomancer_emitter.py",
+}
+
+SCRIPT_PATH_RE = re.compile(
+    r"(?<![A-Za-z0-9_.-])((?:[A-Za-z0-9_.-]+/)*scripts/[A-Za-z0-9_./-]+)"
+)
+
 
 def is_dynamic_reference(ref):
     """Return true when the target path is computed from an HTML/JS expression.
@@ -260,7 +286,8 @@ def check_links(root):
                 continue
             if not target:
                 continue
-            tp = (p.parent / target).resolve()
+            alias = DEPLOYED_SITE_ASSET_ALIASES.get((rp, target))
+            tp = ((root / alias) if alias else (p.parent / target)).resolve()
             try:
                 tp.relative_to(root.resolve())
             except ValueError:

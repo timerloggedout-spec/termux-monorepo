@@ -48,6 +48,21 @@ def test_age_runs_from_receipt_not_creation():
     assert verdict["action"] == "escalate"
 
 
+def test_lease_release_supersedes_prior_auto_claim():
+    issue = _issue(minutes_old=300)
+    claim = _comment("PRODUCER CLAIM — dispatch-watchdog auto-claim", 200)
+    release = _comment(
+        "LEASE RELEASE — expired\n" +
+        "<!-- auto-claim-lease-release:v1 -->", 100)
+    assert not has_claim(issue, [RECEIPT, claim, release])
+
+    reclaimed = _comment(
+        "PRODUCER CLAIM — dispatch-watchdog auto-claim", 50)
+    assert has_claim(issue, [RECEIPT, claim, release, reclaimed])
+    assert claim_of([claim, release]) is None
+    assert claim_of([claim, release, reclaimed]) is not None
+
+
 def test_claim_by_label_and_by_comment():
     issue = _issue(minutes_old=300, labels=("dispatch-claimed",))
     assert classify(issue, [RECEIPT], NOW)["state"] == "claimed"

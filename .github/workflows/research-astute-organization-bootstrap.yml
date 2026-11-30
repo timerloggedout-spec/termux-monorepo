@@ -36,6 +36,8 @@ jobs:
           set -euo pipefail
           : "${GH_TOKEN:?Configure a GitHub Actions credential with Research-Astute read access}"
           gh api "/orgs/${TARGET_ORG}" --jq '"Organization: " + .login'
+          gh api "/orgs/${TARGET_ORG}/repos?per_page=100" --paginate --jq '.[].name' > "$RUNNER_TEMP/research-astute-visible-repositories.txt"
+          printf 'Visible repositories in %s: %s\n' "${TARGET_ORG}" "$(wc -l < "$RUNNER_TEMP/research-astute-visible-repositories.txt")"
           printf 'Organization visibility verified for %s\n' "${TARGET_ORG}"
 
       - name: Provision approved research collections

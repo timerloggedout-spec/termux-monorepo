@@ -198,7 +198,7 @@ Pre-register the primary response, minimum practically important effect (delta_{
 
 Use confidence intervals and Holm correction for the declared family of confirmatory comparisons. Preserve all arms, failed runs, skipped/unavailable observations, and deviations. A winner requires the pre-registered effect threshold, uncertainty bound, invariant pass, acceptable resource/cost guardrails, and independent validation. A score change alone cannot promote a candidate.
 
-For paired binary task outcomes, let (D_t=Y_{t,treatment}-Y_{t,control}in\{-1,0,1\}), (delta=E[D_t]), and (q=P(D_t\ne0)=E[D_t^2]). Then:
+For paired binary task outcomes, define `D_t = Y_treatment - Y_control` with values in `{−1, 0, 1}`, `delta = E[D_t]`, and `q = P(D_t ≠ 0) = E[D_t^2]`. Then:
 
 \[
 \operatorname{Var}(D_t)=q-\delta^2
@@ -212,7 +212,7 @@ n_{blocks}=\left\lceil
 \right\rceil
 \]
 
-For α=0.05, target power 1−β=0.80, and m=7 confirmatory contrasts, Wolfram evaluation gives `z_critical = 2.6901095272`, `z_power = 0.8416212336`, and squared-sum coefficient `12.4731221663`. The exact paired-proportion calculation and pilot-estimated (q) determine the locked confirmatory block count.
+For α=0.05, target power 1−β=0.80, and m=7 confirmatory contrasts, Wolfram evaluation gives `z_critical = 2.6901095272`, `z_power = 0.8416212336`, and squared-sum coefficient `12.4731221663`. The exact paired-proportion calculation and pilot-estimated `q` determine the locked confirmatory block count.
 
 ## MoneyBall / 3L0 integration
 

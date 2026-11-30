@@ -1418,3 +1418,22 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+
+  - id: agent-lifecycle-control-plane
+    title: "Agent Lifecycle Control Plane — normalized hooks, deterministic policy, and typed tool recovery"
+    author: ChatGPT
+    status: posted
+    priority: P1
+    path: active/agent-lifecycle-control-plane/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - proposal/agent-lifecycle-control-plane
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

@@ -104,7 +104,7 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 
 Microsoft Quantum’s [Dirac notation guide](https://quantum.microsoft.com/en-us/insights/education/concepts/dirac-notation) introduces bra and ket vectors, conjugate transpose, amplitudes, and quantum-computing state notation. [Bra–Ket Notation](https://qm.qft.org/learn/bra-ket-notation/) and [Dirac Notation as Linear Algebra](https://qm.qft.org/math-toolkit/dirac-notation-as-linear-algebra/) make the underlying types explicit: ket = vector, bra = dual vector, bra-ket = scalar inner product, ket-bra = linear operator, and operator matrix element = scalar. They also document the physics convention (conjugate-linear in the bra argument and linear in the ket argument).
 
-**Design consequence:** index expression templates by mathematical type and operand order. Treat Unicode delimiters as structural syntax, not pictographs. Record the register-scoped meaning of ⊗; its mathematical tensor-product meaning remains distinct from the existing Siglary repository-register “constrained combine” meaning.
+**Design consequence:** index expression templates by mathematical type and operand order. Treat Unicode delimiters as structural syntax rather than pictographs. Record the register-scoped meaning of ⊗; its mathematical tensor-product meaning remains distinct from the existing Siglary repository-register “constrained combine” meaning.
 
 ### FOSS parser, computation, and rendering references
 
@@ -116,16 +116,16 @@ Microsoft Quantum’s [Dirac notation guide](https://quantum.microsoft.com/en-us
 | [MathJax](https://github.com/mathjax/MathJax) | [TeX macro reference](https://docs.mathjax.org/en/latest/input/tex/macros/index.html) lists braket/physics macro families | Apache-2.0 ([LICENSE](https://github.com/mathjax/MathJax/blob/master/LICENSE)) | repository + primary docs | **Reference candidate** — TeX rendering and extension model |
 | [CTAN braket](https://ctan.org/pkg/braket) | Provides Dirac bra-ket and set-notation TeX macros | Public Domain Software (CTAN package record) | package catalogue + docs | **Reference candidate** — TeX macro conventions |
 
-All entries are metadata-only. License and documented capability checks do not establish dependency adoption, local execution, source audit, or compatibility. Any future smods pin requires an immutable reviewed revision, source/license review, adaptation scope, compatibility evidence, and dual-gate validation.
+All entries are metadata-only. License and documented capability checks provide research evidence; dependency adoption, local execution, source audit, and compatibility each require separate validation. Any future smods pin requires an immutable reviewed revision, source/license review, adaptation scope, compatibility evidence, and dual-gate validation.
 
 ### Evidence limitations
 
 - SymPy’s parser documentation lists supported syntax; parser correctness and version-specific behavior require local fixtures before adoption.
-- QuTiP documents its API; the repository has not run it as a local oracle in this research pass.
-- KaTeX and MathJax provide rendering support; visual rendering does not establish semantic correctness.
+- QuTiP documents its API; local-oracle execution remains pending in this research pass.
+- KaTeX and MathJax provide rendering support; validate semantic correctness in independent parser/computation tests.
 - CTAN’s package record identifies the package as public-domain software; retain package-level license evidence when considering reuse.
-- Repository default-branch URLs are discovery locators, not immutable source pins.
+- Repository default-branch URLs are mutable discovery locators; use immutable revisions for source pins.
 
 ### Testable follow-up
 
-Build a compact conformance fixture covering Unicode ↔ TeX round-trip, vector/dual/scalar/operator type distinctions, conjugate-linearity, conjugate symmetry, adjoint product-order reversal, tensor product, projector behavior, and ambiguous vertical-bar contexts. Compare parser and computation outputs independently; preserve unknown status when an implementation result has not been executed.
+Build a compact conformance fixture covering Unicode ↔ TeX round-trip, vector/dual/scalar/operator type distinctions, conjugate-linearity, conjugate symmetry, adjoint product-order reversal, tensor product, projector behavior, and ambiguous vertical-bar contexts. Compare parser and computation outputs independently; retain UNKNOWN status until implementation execution is evidenced.

@@ -22,7 +22,7 @@ This campaign adapts GVS5H's fresh-context manager/worker ledger pattern to the 
 7. Manager continues or finalizes under the fixed task/worker budget.
 8. The campaign records per-invocation and team-level outcomes in their correct DoE strata.
 
-The worker sequence is serial. Team composition is a treatment factor; the campaign does not convert GVS5H into an unrestricted parallel fan-out.
+The worker sequence is serial. Team composition is a treatment factor; the campaign preserves the serial GVS5H control loop; team composition remains an explicit treatment factor.
 
 ## Evidence and admission
 

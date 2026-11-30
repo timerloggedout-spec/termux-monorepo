@@ -199,7 +199,7 @@ Route the repo-wide Siglary mandate through the existing Linguist Matrice and ro
 
 Register Dirac Bra–Ket notation as a domain-scoped mathematical notation family for quantum mechanics, quantum information, and complex linear algebra. Record typed constructs for kets, bras, inner products, outer products, operator matrix elements, adjoints, tensor products, and rank-one projectors. Preserve the physics inner-product convention (conjugate-linear first argument, linear second argument), operator order, basis dependence of coordinate representations, and generalized-basis caveats.
 
-Keep paired delimiters ⟨, |, and ⟩ distinct from Siglary pictographic GLYPHS and CHORDS. Route their formal-class assignment and the candidate adjoint marker † to Linguist ruling; do not create a fourth Siglary class by implication. Scope the existing ⊗ meaning by register: mathematical tensor product vs repository Siglary constrained-combine use.
+Keep paired delimiters ⟨, |, and ⟩ distinct from Siglary pictographic GLYPHS and CHORDS. Route their formal-class assignment and the candidate adjoint marker † to Linguist ruling; preserve the three-class Siglary taxonomy pending that ruling. Scope the existing ⊗ meaning by register: mathematical tensor product vs repository Siglary constrained-combine use.
 
 Research FOSS references: SymPy (LaTeX bra/ket parser; BSD-3-Clause), QuTiP (quantum objects and matrix operations; BSD-3-Clause), KaTeX (bra/ket rendering; MIT), MathJax (TeX macro rendering; Apache-2.0), and CTAN braket (public-domain TeX macros). Keep these metadata-only; evaluate exact revisions and compatibility before any live pin.
 

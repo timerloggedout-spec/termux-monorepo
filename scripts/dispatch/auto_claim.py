@@ -120,10 +120,13 @@ def failed_claim_count(comments) -> int:
 
 
 def lease_of(comments):
-    """(claim_class, claimant, lease_expires datetime) parsed from
-    the auto-claim comment, else None. Manual claims carry no lease
-    and are never reclaimed by this machinery."""
-    for c in comments:
+    """The newest active auto-claim lease, else None.
+
+    Issue comments arrive oldest-first. Reclaim decisions must use the
+    latest claim stamp so a prior expired lease cannot poison every
+    subsequent watchdog pass.
+    """
+    for c in reversed(comments):
         m = _LEASE_RE.search(c.get("body") or "")
         if m:
             try:
@@ -134,6 +137,24 @@ def lease_of(comments):
                 return None
             return m.group(1), m.group(2), expires
     return None
+
+
+def consecutive_lease_releases(comments) -> int:
+    """Count release cycles since the latest non-watchdog activity.
+
+    Three zero-execution releases exhaust the automatic retry budget.
+    Human/producer activity resets the counter and returns the item to
+    normal evidence-based dispatch.
+    """
+    last_activity = -1
+    for index, comment in enumerate(comments):
+        body = comment.get("body") or ""
+        if LEASE_RELEASE_MARKER not in body and "dispatch-watchdog" not in body:
+            last_activity = index
+    return sum(
+        LEASE_RELEASE_MARKER in (comment.get("body") or "")
+        for comment in comments[last_activity + 1:]
+    )
 
 
 def has_execution_activity(comments, claim_at: datetime) -> bool:
@@ -239,6 +260,18 @@ def plan(candidates, now):
         admission = (cand.get("wall_in_min") is not None
                      and cand["wall_in_min"] <= WALL_ADMISSION_MIN)
         if not (escalated or admission):
+            continue
+        release_cycles = consecutive_lease_releases(comments)
+        if release_cycles >= 3:
+            exceptions.append({
+                "issue": issue["number"],
+                "reason": (
+                    f"{release_cycles} consecutive zero-execution lease "
+                    "releases; automatic reclaim held pending a named "
+                    "claimant or stamped HOLD-cause"
+                ),
+                "kind": "lease-cycle-limit",
+            })
             continue
         gated = is_gated(issue, comments)
         if gated:

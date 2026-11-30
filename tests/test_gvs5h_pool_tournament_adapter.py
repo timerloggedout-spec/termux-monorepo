@@ -524,3 +524,21 @@ def test_plan_rejects_frozen_artifact_digest_mismatch(fixture_repo, artifact_key
     path.write_text(path.read_text() + "changed\n")
     with pytest.raises(ValueError, match=f"cohort_artifact_digest_mismatch:{label}"):
         build(fixture_repo)
+
+
+def test_records_reject_tampered_frozen_budget_in_plan(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    plan["requests"][0]["resource_ceiling"]["tool_calls"] = 999
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    with pytest.raises(ValueError, match="plan_cohort_fields_mismatch"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [])
+
+
+def test_records_reject_tampered_specialty_candidates_in_plan(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    plan["requests"][0]["eligible_arms_by_specialty"]["agent-loop build (code)"] = []
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    with pytest.raises(ValueError, match="plan_specialty_candidates_mismatch"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [])

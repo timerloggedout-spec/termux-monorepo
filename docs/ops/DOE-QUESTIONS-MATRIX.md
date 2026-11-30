@@ -6,6 +6,8 @@ versions). Owner directive 2026-11-02: the DoE questions
 matrices require more breadth and depth — larger dimension
 considerations, nested::research.
 
+**Amendment v1.1 (2026-11-30):** Dimension 27 gains predictive-fit and calibration measurement subdimensions. The matrix retains 40 dimensions across six clusters; existing IDs and semantics remain stable.
+
 ## Before / after
 
 BEFORE: the question dimensions lived flat, scattered across
@@ -132,10 +134,15 @@ misattributed to a listed factor.
 
 ## Cluster E — MEASUREMENT (how truth is established)
 
-27. **outcome stage** — Q: how far did it get? (chain:
-    execution status → task outcome → correctness →
-    integration → regression → resource cost; a route that
-    never executed is not a model failure.)
+27. **outcome stage** — Q: how far did it get? Subs:
+    {execution status → task outcome → correctness →
+    integration → regression → resource cost; predictive-fit
+    protocol {measurement kind · corpus id/hash · tokenizer
+    id/version · scoring protocol · log base · context and
+    boundary policy · token/byte normalization · logprob
+    coverage}; calibration {label source · sample count ·
+    Brier · ECE bins/method}}. Research: fit-to-task association,
+    cross-tokenizer comparability, calibration drift.
 28. **oracle class** *(omitted)* — Q: who/what judges
     correctness? Subs: {deterministic gates · judge arm
     (≠ builder) · formal oracle (NSE-023 class) · human}.

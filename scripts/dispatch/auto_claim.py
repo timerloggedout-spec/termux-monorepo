@@ -263,8 +263,13 @@ def plan(candidates, now):
             continue
         release_cycles = consecutive_lease_releases(comments)
         if release_cycles >= 3:
+            latest_release_at = next((
+                comment.get("created_at") for comment in reversed(comments)
+                if LEASE_RELEASE_MARKER in (comment.get("body") or "")
+            ), None)
             exceptions.append({
                 "issue": issue["number"],
+                "at": latest_release_at,
                 "reason": (
                     f"{release_cycles} consecutive zero-execution lease "
                     "releases; automatic reclaim held pending a named "
@@ -313,7 +318,8 @@ def gap_records(plan_result, now):
                         "claimant": claim["claimant"],
                         "trigger": claim["trigger"], "rank": claim["rank"]})
     for exc in plan_result["exceptions"]:
-        records.append({"at": stamp, "kind": "placement_failed",
+        records.append({"at": exc.get("at") or stamp,
+                        "kind": "placement_failed",
                         "issue": exc["issue"], "reason": exc["reason"],
                         "exception_kind": exc["kind"]})
     for rel in plan_result["releases"]:

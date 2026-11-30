@@ -17,11 +17,11 @@ NEGATIVE_FIRST = re.compile(
     re.IGNORECASE,
 )
 IMPERATIVE = {
-    "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "build", "bump", "check", "clarify", "close",
-    "correct", "cover", "centralize", "default", "export", "format", "generalize", "implement", "initialize", "invoke", "isolate", "link", "normalize",
+    "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "bound", "build", "bump", "check", "clarify", "close",
+    "correct", "cover", "centralize", "default", "export", "format", "generalize", "implement", "initialize", "inject", "invoke", "isolate", "link", "normalize",
     "parse", "phrase", "pin", "recognize", "reject", "retain", "sort",
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
-    "include", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
+    "include", "inspect", "keep", "measure", "migrate", "move", "open", "order", "preserve", "guard",
     "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
     "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",
     "test", "track", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",

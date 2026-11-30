@@ -4,6 +4,7 @@ No network. No dependency on the deprecated /timing endpoint.
 """
 
 from she.metrics.agent_throughput import ThroughputMetrics, reduce_events
+from she.metrics.model_fit_projection import project_model_fit_view
 from she.metrics.model_fit import (
     CalibrationMetrics,
     ModelFitMetrics,
@@ -44,6 +45,7 @@ __all__ = [
     "expected_calibration_error",
     "parse_iso_ms",
     "predictive_fit",
+    "project_model_fit_view",
     "queue_ms_from_job",
     "reduce_events",
 ]

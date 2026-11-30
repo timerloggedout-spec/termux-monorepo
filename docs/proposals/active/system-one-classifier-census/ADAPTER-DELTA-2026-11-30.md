@@ -20,7 +20,7 @@ https://ai.google.dev/gemini-api/docs/structured-output
 - `deepcli/deepcli/observatory/decide.py` routes between native System One and Gemini decision providers.
 - `deepcli/deepcli/observatory/dispatch.py` exposes `--decide-provider gemini`.
 - `.github/workflows/classifier-trial-dispatch.yml` exposes the manual `decision_provider=gemini` route.
-- `deepcli/tests/test_gemini_decision.py` covers schema construction, answer validation, numeric bounds, and decision-stage mapping with stubbed transport.
+- `deepcli/tests/test_gemini_decision.py` covers schema construction, answer validation, numeric bounds, input/output budgets, single-shot provider failure handling, and decision-stage mapping with stubbed transport.
 
 ## Evidence and limits
 
@@ -30,6 +30,13 @@ https://ai.google.dev/gemini-api/docs/structured-output
 - **Live entitlement:** **UNVERIFIED / BLOCKED**. The prior provider probe returned HTTP 404 for the observed Gemini 2.5 Flash and 2.0 Flash routes.
 - **Calibration:** **UNVERIFIED**. Gemini numeric values are model estimates, marked `uncalibrated-model-estimate`; they remain separate from native System One probability outputs.
 - **Production authority:** zero. The workflow is manual; the decision stage contributes optional observation evidence and carries zero merge authority.
+
+## Cost and failure boundaries
+
+- Serialized decision input is capped at 32,000 characters.
+- Generated output is capped at 512 tokens.
+- Prompt/completion token counts and latency are retained in the decision record.
+- Provider invocation is single-shot. HTTP 404 / 429 / 5xx, malformed JSON, schema mismatch, and out-of-range values become recorded decision-stage failures; each failure preserves the original trial result and produces no decision score.
 
 ## Admission path
 

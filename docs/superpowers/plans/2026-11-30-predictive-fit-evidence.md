@@ -130,17 +130,17 @@
   - `git add experiments/doe/model-fit-x-manager docs/ops/DOE-FAMILY.md docs/ops/DOE-QUESTIONS-MATRIX.md tests/test_model_fit_doe_contract.py`
   - `git commit -m "feat: register model fit doe campaign"`
 
-### Task 4: Add read-only MoneyBall / 3L0 evidence projection
+### Task 4: Add a read-only 3L0 diagnostic evidence view
 
 **Files:**
 - Create: `she/metrics/model_fit_projection.py`
 - Test: `tests/test_model_fit_projection.py`
-- Modify: `docs/ops/HEX-MONEYBALL-INTEGRATION.md`
+- Modify: `docs/ops/3L0-PLANE.md`
 - Modify: `docs/ops/MONEYBALL-PLANE.md`
 
 **Interfaces:**
 - Consumes: validated PFE evidence, EXPERIMENT references, existing score/decision records.
-- Produces: a read-only projection with fit estimate, comparability, uncertainty, calibration, and evidence lineage.
+- Produces: a read-only 3L0 diagnostic view with fit estimate, comparability, uncertainty, calibration, and evidence lineage; MoneyBall remains downstream of 3L0 score artifacts.
 
 - [ ] **Step 1: Write projection boundary tests**
   - Existing MoneyBall and 3L0 records remain byte-for-byte unchanged.

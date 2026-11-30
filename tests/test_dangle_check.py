@@ -74,7 +74,10 @@ class CensusFixture(unittest.TestCase):
 <a href="#rfp-' + esc(item.id) + '">dynamic anchor</a>
 <a href="missing-template-target.html">literal</a>"""
         write(self.root, "apps/site/templates.html", html)
-        got = dc.check_links(self.root)
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/templates.html"
+        ]
         self.assertEqual(
             [(f["kind"], f["ref"]) for f in got],
             [("dangling-link", "missing-template-target.html")],

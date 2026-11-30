@@ -15,11 +15,11 @@ definitions AND versioning with a comparison line (all three).
 Honesty rules: class shares are labelled SHARES, not confidences;
 winner-% names MoneyBall winprob only, with its parked state shown.
 
-Recount note: the explicit unit list below sums to 71 unique units
-(live 43) — the 2026-11-02 census headline (72 / live 44) carried
-+1 arithmetic errors (one phantom row, one live overcount in F);
-dormant 26 / dead 2 / converged 3 / multi-output 18 were unaffected.
-This feed's headlines are recomputed from these rows, never copied.
+Recount note: the explicit unit list below now sums to 72 unique units
+(live 43, dormant 27, dead 2). The 2026-11-02 baseline had 71 units;
+the 2026-11-30 steward delta adds one dormant Gemini typed-decision
+adapter. Converged 3 / multi-output 18 remain unchanged. Headlines are
+recomputed from these rows, never copied.
 """
 import json
 import sys
@@ -33,7 +33,10 @@ U = [
  ("observatory-dispatch", "dispatch.py + adapters (gemini/openrouter/systemone)", "A", "live", False,
   "unconverged: no version line",
   ["trial dispatch results (free-only route enforcement)"], None, False),
- ("system-one-catalog", "System One catalog (88 entries)", "A", "live", False,
+ ("gemini-decision-adapter", "Gemini structured-output decision adapter", "A", "dormant", False,
+  "unconverged: mock-tested adapter; Gemini API entitlement and live decision execution unverified",
+  ["typed Choice/Score/Noul JSON decision records (uncalibrated)"], None, False),
+ ("system-one-catalog", "System One catalog (89 entries)", "A", "live", False,
   "unconverged: definitions reconciled; no versioning",
   ["catalog JSON (config/system_one_catalog.json)", "catalog doc (SYSTEM-ONE-CATALOG.md)"], None, False),
  ("classify-pr", "classify_pr (vocab v2, production runner ml-pr-lane-classify)", "B", "live", True,
@@ -234,7 +237,7 @@ QUARTET = {
     "laya": "weighted merger / synthesizer: score = 0.7 * Jev + 0.3 * Kev",
     "trial": "trial.py runs the quartet per artifact set and emits trial records",
     "leaderboard": "leaderboard.py ranks trials; tournament.py runs bracket comparisons",
-    "dispatch": "dispatch.py + llm/adapters: free-only gate FREE_PROVIDERS={gemini, openrouter}; paid routes refused unless explicitly enabled; SystemOne adapter via observatory/decide.py",
+    "dispatch": "dispatch.py + llm/adapters: free-only gate FREE_PROVIDERS={gemini, openrouter}; optional native System One or Gemini structured-output typed-decision stage; Gemini scores remain uncalibrated and provider entitlement is unverified",
     "hindsight": "trial records are retained toward HindSight; live retain currently fails at the HindSight deployment surface (payloads persist in-repo) — GAP, see gaps[]",
     "coded_quirk": "trial.run_trial filters failed jev/kev entries before zipping with artifacts in laya.synthesize — mid-list failures can mispair verdicts (as-coded, unfixed)",
     "variance_requirement": {
@@ -255,6 +258,7 @@ GAPS = [
     "Tier-1 boundary is still the owner's to draw (flagged 2026-10-28, unconfirmed); this feed covers the full census estate, not a Tier-1 subset.",
     "chat-intent has no production consumer yet; its comparison line opens when labeled chat outcomes exist (ESTABLISHED gate unmet).",
     "Gamut is dead end-to-end (remote-gamut dead, eval_lanes gamut code-only, GAMUT_JUDGE_API_KEY phantom).",
+    "Gemini typed-decision adapter is mock-tested and manually dispatchable; live generateContent entitlement and calibration remain unverified, so its estate state is dormant.",
 ]
 
 

@@ -129,3 +129,12 @@ def test_dispatch_decide_only_gemini_provider(monkeypatch, tmp_path):
     ])
     assert rc == 0
     assert seen["provider"] == "gemini"
+
+def test_gemini_decision_free_tier_allowlist():
+    dispatch.assert_decision_free_only("gemini", "gemini-2.5-flash", False)
+    dispatch.assert_decision_free_only("gemini", "gemini-2.0-flash", False)
+
+
+def test_gemini_decision_free_only_rejects_unlisted_model():
+    with pytest.raises(SystemExit, match="outside"):
+        dispatch.assert_decision_free_only("gemini", "gemini-3.8-flash", False)

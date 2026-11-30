@@ -88,3 +88,28 @@ Run each treatment against the repository-native baseline with shared cohort ide
 - ShipProof showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase
 - ShipProof feature MR !62: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase/-/merge_requests/62
 - Unresolved showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43452298/showcase
+
+
+## FOSS mathematical notation + quantum toolchain references — Bra–Ket (2026-11-30)
+
+**Work item:** NSE-025 · **Disposition:** metadata-only FOSS research references · **Integration:** Linguist Notation Matrice / Nomenclature Equivalency Matrix.
+
+| Project / package | Upstream | Relevant source | License evidence | Proposed use | Status |
+|---|---|---|---|---|---|
+| SymPy | https://github.com/sympy/sympy | https://docs.sympy.org/latest/modules/parsing.html — LaTeX parser lists bra, ket, inner and outer products | BSD-3-Clause / New BSD: https://github.com/sympy/sympy/blob/master/LICENSE | symbolic parsing and expression-type test reference | Reference-only; no pin |
+| QuTiP | https://github.com/qutip/qutip | https://qutip.readthedocs.io/en/latest/guide/guide-basics.html — matrix elements, overlap, projectors, tensor structures | BSD-3-Clause: https://github.com/qutip/qutip/blob/master/LICENSE.txt | quantum-state computation and independent test oracle | Reference-only; no pin |
+| KaTeX | https://github.com/KaTeX/KaTeX | https://katex.org/docs/supported.html — bra/ket/braket TeX macros | MIT: https://github.com/KaTeX/KaTeX/blob/main/LICENSE | compact browser math rendering | Reference-only; no pin |
+| MathJax | https://github.com/mathjax/MathJax | https://docs.mathjax.org/en/latest/input/tex/macros/index.html — braket/physics macro families | Apache-2.0: https://github.com/mathjax/MathJax/blob/master/LICENSE | TeX rendering and macro-extension reference | Reference-only; no pin |
+| CTAN braket | https://ctan.org/pkg/braket | Dirac bra-ket and set-notation macro package | Public Domain Software per CTAN package record | TeX macro syntax reference | Package reference; no gitlink |
+
+### Evidence boundary and admission
+
+The sources above document relevant capabilities and publish license evidence. This register records discovery and fit, not local installation, source audit, execution, compatibility, adoption, or runtime dependency. Keep the entries metadata-only. Create a custom fork or live smods gitlink only after exact source revision review, license confirmation, adaptation scope, immutable pin, compatibility evidence, and the repository’s dual-gate validation.
+
+### Pattern extraction candidates
+
+1. **Typed expression parsing (SymPy):** preserve ket, bra, scalar inner product, operator outer product, and matrix-element types in a canonical AST.
+2. **Independent numerical semantics (QuTiP):** use overlap, matrix-element, projector, and tensor APIs as an independent computation reference after local version pinning.
+3. **Renderer conformance (KaTeX / MathJax):** test supported TeX forms separately from parser and mathematical correctness.
+4. **Macro portability (CTAN braket):** retain named TeX macros as a portable authoring representation alongside exact Unicode forms.
+5. **License-aware reuse:** record upstream license and source locator per candidate; treat license metadata as an admission input, not a substitute for file-level license review.

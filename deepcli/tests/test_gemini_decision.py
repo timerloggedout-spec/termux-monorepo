@@ -77,3 +77,13 @@ def test_decide_check_marks_gemini_scores_uncalibrated(monkeypatch):
     assert result["calibration"] == "uncalibrated-model-estimate"
     assert result["scores"] == {"quality": 0.8}
     assert result["supported"] == 0.9
+
+
+def test_gemini_decide_rejects_extra_answer_fields():
+    from deepcli.llm.adapters.gemini import _validate_answers
+
+    with pytest.raises(ValueError, match="invalid shape"):
+        _validate_answers(
+            {"quality": {"type": "score", "score": 0.8, "extra": "ignored"}},
+            {"quality": {"type": "score"}},
+        )

@@ -85,6 +85,29 @@ class TestJoinSidecar(unittest.TestCase):
             self.assertEqual(j["join"][prior_hash]["relay_commit"],
                              "verified-prior-sha")
 
+    def test_api_fallback_paginates_and_inspects_exact_patches(self):
+        from unittest.mock import patch
+
+        first_page = [{"sha": f"c{i}"} for i in range(100)]
+        second_page = [{"sha": "c100"}]
+
+        def fake_api(path, token):
+            if "?path=" in path:
+                return first_page if "page=1" in path else second_page
+            sha = path.rsplit("/", 1)[-1]
+            return {"files": [{
+                "filename": be.RELAYS_PATH,
+                "patch": f'@@ -0,0 +1 @@\\n+{{"event":"{sha}"}}',
+            }]}
+
+        with patch.object(be, "_api", side_effect=fake_api):
+            mapped = be._api_added_line_map(
+                "test-token", be.RELAYS_PATH)
+
+        self.assertEqual(len(mapped), 101)
+        self.assertEqual(mapped['{"event":"c0"}'], "c0")
+        self.assertEqual(mapped['{"event":"c100"}'], "c100")
+
     def test_added_line_map_uses_commit_markers_and_exact_lines(self):
         patch = (
             "__COMMIT__:oldest\n"

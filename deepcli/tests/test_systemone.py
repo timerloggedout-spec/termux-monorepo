@@ -85,7 +85,7 @@ def test_rubric_questions_shape():
 
 def test_dispatch_decide_only(monkeypatch, tmp_path):
     async def fake_decide(state, rubric=None, base_url="", model="",
-                          transport=None):
+                          transport=None, provider="systemone"):
         return {"role": "systemone", "ok": True,
                 "scores": {"quality": 0.5}, "supported": 0.7}
 
@@ -102,7 +102,7 @@ def test_dispatch_decide_only(monkeypatch, tmp_path):
 
 def test_dispatch_decide_only_failure(monkeypatch, tmp_path):
     async def fake_decide(state, rubric=None, base_url="", model="",
-                          transport=None):
+                          transport=None, provider="systemone"):
         return {"role": "systemone", "ok": False,
                 "error": "RuntimeError: down"}
 
@@ -110,3 +110,22 @@ def test_dispatch_decide_only_failure(monkeypatch, tmp_path):
     rc = dispatch.main(["--prompt", "s", "--decide-only",
                         "--out", str(tmp_path / "r.json")])
     assert rc == 1
+
+
+def test_dispatch_decide_only_gemini_provider(monkeypatch, tmp_path):
+    seen = {}
+
+    async def fake_decide(state, rubric=None, base_url="", model="",
+                          transport=None, provider="systemone"):
+        seen["provider"] = provider
+        return {"role": "gemini-decision", "provider": provider, "ok": True,
+                "scores": {"quality": 0.7}, "supported": 0.8}
+
+    monkeypatch.setattr(dispatch, "decide_check", fake_decide)
+    rc = dispatch.main([
+        "--prompt", "state text", "--decide-only",
+        "--decide-provider", "gemini",
+        "--out", str(tmp_path / "gemini.json"),
+    ])
+    assert rc == 0
+    assert seen["provider"] == "gemini"

@@ -24,7 +24,7 @@ The paper describes fresh-context calls coordinating through shared workspace fi
 
 ## License boundary
 
-The source NOTICE assigns MIT to `codebase/v2-current/` and `codebase/v1-be9dfa2/`, and CC BY 4.0 to paper, assets, runs, and agent workspaces. The LiveCodeBench fork, benchmark problem statements, and paper template dependencies retain their own terms. This increment uses method-level analysis and repository-native specification; it carries source attribution and does not import the benchmark dataset, paper figures, run workspaces, or third-party files.
+The source NOTICE assigns MIT to `codebase/v2-current/` and `codebase/v1-be9dfa2/`, and CC BY 4.0 to paper, assets, runs, and agent workspaces. The LiveCodeBench fork, benchmark problem statements, and paper template dependencies retain their own terms. This increment uses method-level analysis and repository-native specification, with source attribution; the benchmark dataset, paper figures, run workspaces, and third-party files remain in their original source scope.
 
 ## Repository contracts consulted
 

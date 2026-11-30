@@ -81,6 +81,11 @@ jobs:
           python3 scripts/ci/curate_briefing_sources.py --output source-citations.jsonl
           python3 scripts/ci/procurement_edge_contract_validator.py
 
+      - name: Research Astute schema and bootstrap contracts
+        run: |
+          python3 -m unittest discover -s tests -p 'test_research_astute_bootstrap.py' -v
+          python3 -m unittest discover -s tests -p 'test_do_statement_style.py' -v
+
       - name: Upload curated source citation ledger
         if: always()
         uses: actions/upload-artifact@v4

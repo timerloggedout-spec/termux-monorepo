@@ -97,8 +97,8 @@ class CensusFixture(unittest.TestCase):
 
     def test_negated_workflow_path_filters_are_ignored(self):
         write(self.root, ".github/workflows/negated.yml",
-              "name: negated paths\\non:\\n  push:\\n    paths:\\n"
-              "      - '!apps/site/generated.json'\\n")
+              "name: negated paths\non:\n  push:\n    paths:\n"
+              "      - '!apps/site/generated.json'\n")
         got = dc.check_workflows(self.root)
         self.assertFalse(
             [f for f in got if f["kind"] == "dangling-path-filter"]

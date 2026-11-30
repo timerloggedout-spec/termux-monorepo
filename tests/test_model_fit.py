@@ -1,4 +1,3 @@
-import hashlib
 import json
 import math
 import unittest
@@ -73,8 +72,7 @@ class ModelFitReducerTest(unittest.TestCase):
             brier_score([0.5], [1, 0])
 
     def test_ece_uniform_bins_matches_hand_calculation(self):
-        # Both observations land in separate bins; each bin's confidence equals
-        # its empirical accuracy for this fixture, so ECE is zero.
+        # Each observation lands in its own bin with a 0.1 calibration gap.
         self.assertAlmostEqual(
             expected_calibration_error([0.1, 0.9], [0, 1], bins=2),
             0.1,

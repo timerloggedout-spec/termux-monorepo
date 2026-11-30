@@ -542,3 +542,38 @@ def test_records_reject_tampered_specialty_candidates_in_plan(fixture_repo):
     cohort = json.loads(fixture_repo["cohort"].read_text())
     with pytest.raises(ValueError, match="plan_specialty_candidates_mismatch"):
         records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [])
+
+
+def test_cli_plan_and_record_modes_write_audit_artifacts(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import main
+    plan_path = fixture_repo["root"] / "artifacts/PLAN.json"
+    assert main(["plan", "--repo-root", str(fixture_repo["root"]),
+        "--design", str(fixture_repo["design"]), "--feed", str(fixture_repo["feed"]),
+        "--snapshot", str(fixture_repo["snapshot"]), "--cohort", str(fixture_repo["cohort"]),
+        "--now", fixture_repo["now"].isoformat(), "--out", str(plan_path)]) == 0
+    plan = json.loads(plan_path.read_text())
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    shared = {"pair_id": plan["requests"][0]["pair_id"], "task_id": "task-a",
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    rows = [
+        dict(shared, manager_version="incumbent-native", invocation_id="inc-1",
+             invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index("incumbent-native")),
+        dict(shared, manager_version="gvs5h-ledger-v1", invocation_id="gvs-1",
+             invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index("gvs5h-ledger-v1")),
+    ]
+    results_path = fixture_repo["root"] / "artifacts/results.jsonl"
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    results_path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    out_dir = fixture_repo["root"] / "artifacts/records"
+    assert main(["record", "--repo-root", str(fixture_repo["root"]),
+        "--design", str(fixture_repo["design"]), "--cohort", str(fixture_repo["cohort"]),
+        "--plan", str(plan_path), "--results", str(results_path), "--out-dir", str(out_dir)]) == 0
+    summary = json.loads((out_dir / "SUMMARY.json").read_text())
+    assert summary["matched_pair_count"] == 1
+    assert summary["sample_ratio_mismatch"]["verdict"] == "PASS"
+    assert len(list(out_dir.glob("*.json"))) == 3

@@ -4,6 +4,8 @@ import json
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, ValidationError
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +25,9 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertNotIn("github.token", provision_step)
         self.assertIn("private: true", workflow)
         self.assertIn("bootstrap-results.tsv", workflow)
+        self.assertIn("trap", provision_step)
+        self.assertIn("failed-exit-%s", provision_step)
+        self.assertIn("current_name", provision_step)
 
     def test_collection_registry_uses_verified_owner_and_five_repositories(self) -> None:
         registry = json.loads((ROOT / "docs/research-astute/registry/collections.json").read_text(encoding="utf-8"))
@@ -59,6 +64,45 @@ class ResearchAstuteBootstrapTests(unittest.TestCase):
         self.assertIn("evidence_locator", relationship["required"])
         self.assertEqual(relationship["properties"]["source_ids"]["minItems"], 1)
         self.assertEqual(relationship["properties"]["evidence_locator"]["type"], "string")
+
+    def test_research_schemas_use_valid_draft_2020_12_contracts(self) -> None:
+        schema_dir = ROOT / "docs/research-astute/schemas"
+        schemas = sorted(schema_dir.glob("*.schema.json"))
+        self.assertGreaterEqual(len(schemas), 4)
+        for path in schemas:
+            schema = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema", path.name)
+            Draft202012Validator.check_schema(schema)
+
+    def test_blueprint_request_registry_validates_against_its_schema(self) -> None:
+        schema = json.loads((ROOT / "docs/research-astute/schemas/engineering-blueprint-request.schema.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "docs/research-astute/registry/engineering-blueprint-requests.json").read_text(encoding="utf-8"))
+        Draft202012Validator(schema).validate(registry)
+
+    def test_source_confirmed_components_require_nonempty_source_ids(self) -> None:
+        schema = json.loads((ROOT / "docs/research-astute/schemas/engineering-blueprint.schema.json").read_text(encoding="utf-8"))
+        component = schema["properties"]["architecture"]["properties"]["components"]["items"]
+        validator = Draft202012Validator(component)
+        valid = {"id": "component-1", "name": "Power unit", "role": "Provides electrical power", "evidence_state": "source-confirmed", "source_ids": ["source-1"]}
+        validator.validate(valid)
+        invalid_records = (
+            {key: value for key, value in valid.items() if key != "source_ids"},
+            {**valid, "source_ids": []},
+            {**valid, "source_ids": [""]},
+        )
+        for invalid in invalid_records:
+            with self.subTest(source_ids=invalid.get("source_ids")):
+                with self.assertRaises(ValidationError):
+                    validator.validate(invalid)
+
+    def test_relationship_source_ids_reject_empty_identifiers(self) -> None:
+        schema = json.loads((ROOT / "docs/research-astute/schemas/research-entity.schema.json").read_text(encoding="utf-8"))
+        relationship = schema["properties"]["relationships"]["items"]
+        validator = Draft202012Validator(relationship)
+        valid = {"predicate": "REFERENCES", "target_entity_id": "entity-2", "source_ids": ["source-1"], "evidence_locator": "page 4"}
+        validator.validate(valid)
+        with self.assertRaises(ValidationError):
+            validator.validate({**valid, "source_ids": [""]})
 
 
 if __name__ == "__main__":

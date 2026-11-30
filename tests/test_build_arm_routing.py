@@ -155,6 +155,17 @@ def test_fresh_failed_census_overrides_stale_eligible_registry_status():
     assert all(a["arm_id"] != "cohere-command-a" for a in pool)
 
 
+def test_missing_census_requires_established_harness_evidence():
+    harness = load_harness()
+    reg = registry()
+    arm = next(a for a in reg["arms"] if a["arm_id"] == "cohere-command-a")
+    arm["selectable"] = True
+    arm["status"] = "eligible"
+    pool = harness.eligible_arms(reg, {"schema": "arm-census/v1", "arms": []},
+                                  "2026-11-30")
+    assert all(a["arm_id"] != "cohere-command-a" for a in pool)
+
+
 
 def test_selection_prefers_registry_order_free_tier_over_gemini():
     # Mistral and SeaLion both pass; lower census latency wins.

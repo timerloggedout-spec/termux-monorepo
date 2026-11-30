@@ -1,6 +1,6 @@
-# Lane matrix status (2026-11-30T11:42:34Z)
+# Lane matrix status (2026-11-30T11:45:10Z)
 
-- Master: `8df223379d7066301090cbba2d21b1f1d89c510e`
+- Master: `c38110262601179c74ae138a2c44c5a5d76becf0`
 - Open PRs: **588**
 - Oldest: #47 (116.83d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -27,7 +27,7 @@
 | #4069 | 27.31 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 26.62 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 25.96 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
-| #5034 | 23.86 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | 23.87 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 9.77 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 9.77 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 9.77 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
@@ -46,12 +46,12 @@
 | #1469 | 39.94 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1470 | 39.94 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
 | #1495 | 39.39 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
-| #1513 | 39.14 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
+| #1513 | 39.15 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 39.14 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 39.14 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.13 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.11 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
-| #1557 | 38.44 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
+| #1557 | 38.45 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 37.36 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 37.36 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 37.35 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
@@ -60,7 +60,7 @@
 | #1650 | 36.4 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 34.43 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 34.02 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
-| #1735 | 34.01 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
+| #1735 | 34.02 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 33.28 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

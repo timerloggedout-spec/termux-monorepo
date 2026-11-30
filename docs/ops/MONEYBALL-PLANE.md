@@ -74,3 +74,10 @@ Population state at charter landing (per CHALLENGE-SCHEMA.md, 2026-10-28): parti
 **Internal metric — win_probability (owner ruling, 2026-10-28, via challenge-entries-manager):** a MoneyBall-side metric living ONLY at `coordinator.json events[].metrics_internal.win_probability` — separate column, ADAPTIVE (recomputed in the same PR as any input change: field/score/submission), SILENT + HIDDEN (never rendered on feeds/pages/briefs/ledger; the ledger carries 1st-place gross only, no EV). Method `winprob/v1`: base = 1/field_size, lifted by our composite vs the scored field's mean (clamp 0.25–4) when both exist, else base-rate only; `field_size` NOT_ESTABLISHED → estimate null. Full spec: `ops/moneyball/plane.json` → `consumers[0].internal_metric`.
 
 **winprob/v2 (owner critique, 2026-10-28 — supersedes v1):** v1 read as lottery probability (slots ÷ field). v2 is talent-based: the base rate is demoted to a **prior only**; the estimate is driven by **our standing** (our v2 composite percentile vs the scored-field distribution, odds-form LR), **criteria/judge fit**, and **evidence strength**. Unknowns are explicit — unscored field share + unverified-axis weight share widen an **uncertainty interval** (`estimate + range + confidence`), never silently collapsed to a point. Closed events with a recorded outcome carry the realized value (D0/Decider = 0, not_submitted — v1's 0.025 for a settled event was the clearest defect). No sourced denominator → no estimate (confidence `none`). Full spec + worked values: `ops/moneyball/plane.json` → `consumers[0].internal_metric`.
+
+## Predictive Fit Evidence boundary (2026-11-30)
+
+- PFE is stored as a separate 3L0 model-evidence contract: `3l0.model_fit.v1`.
+- MoneyBall receives 3L0 score artifacts through the existing quota-weight seam; its score and weight contracts retain their current ownership.
+- A future MoneyBall PFE axis requires a 3L0-published, versioned feature projection plus a separate MoneyBall pass intake with fixed-at-intake weights and evidence references.
+- Each plane owns its records; the PFE diagnostic view provides evidence context and leaves score ledgers unchanged.

@@ -63,6 +63,10 @@ class ModelFitReducerTest(unittest.TestCase):
             block_bootstrap_mean_nll([[math.log(0.5)], [math.log(0.25)]], resamples=99)
         with self.assertRaises(ValueError):
             block_bootstrap_mean_nll([[math.log(0.5)], [math.log(0.25)]], seed=True)
+        with self.assertRaises(ValueError):
+            block_bootstrap_mean_nll(
+                [[math.log(0.5)], [math.log(0.25)]], confidence_level=1.0
+            )
 
     def test_partial_logprob_coverage_is_censored(self):
         metrics = predictive_fit(

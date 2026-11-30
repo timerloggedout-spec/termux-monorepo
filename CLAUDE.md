@@ -45,3 +45,18 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 Use BIUDL: Broad then Integrate then Validate then Develop then Learn. Execute authorized work to a verified outcome, run non-conflicting work during WAIT, and re-fetch evidence before promotion. Keep each change reviewable ∧ cite its source, test, or run.
 
 The session ∧ lane source of truth is [`docs/ops/LANE-MATRIX.md`](docs/ops/LANE-MATRIX.md). The ICM chart is [`docs/architecture/AGENT-TEAM-CONTROL-PLANE.md`](docs/architecture/AGENT-TEAM-CONTROL-PLANE.md). Reference pins live under `refTemplates/smods/` ∧ remain read-only inputs.
+
+## Dispatch lease lifecycle — QUE #5286
+
+The dispatch watchdog and auto-claim machinery use append-only GitHub issue comments as the lease audit log. Derive live ownership from the newest lifecycle transition:
+
+- Correlated `<!-- auto-claim-lease-release:v1 -->` receipts close only their matching automated claim.
+- Legacy release receipts close the newest lease only when the embedded release time reaches that lease's expiry.
+- Malformed receipts remain audit-only.
+- A later automated `PRODUCER CLAIM` starts a fresh lease; a later manual `PRODUCER CLAIM` takes active ownership directly.
+- Resolve the newest claim/release event before consulting `dispatch-claimed`; preserve label-only/manual claims when claim history is absent.
+- Re-fetch issue comments before release effects and after each ownership-changing effect; preserve a newer manual claim.
+- Keep release comments idempotent and preserve historical stall-resolution evidence separately from active ownership.
+
+The rate-limit boundary is the GitHub App installation bucket shared by workflows using that App. Preflight the core budget, preserve headroom, defer on primary/secondary rate limits, and record failure evidence in the Actions summary. Route watchdog diagnostics through the workflow summary; issue comments remain task-plane state transitions.
+

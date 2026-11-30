@@ -16,3 +16,10 @@
 | QSR-BRR-003 | P1 | executing | Run BRR inside the existing scheduled QDesk cycle. | No manual dispatch or duplicate BRR schedule; census precedes intake; 90-day artifact upload is required. |
 | QSR-BRR-004 | P1 | executing | Preserve independent review and promotion authority. | No branch mutation APIs are called; claim is not promotion; CI, DoE, Desk/QDesk, branch-protection and owner gates remain intact. |
 | QSR-BRR-005 | P1 | executing | Validate exact-head behavior and runtime evidence. | Regression tests pass; QDesk scheduled cycle completes census, QUE intake and artifact upload; failures and deferred items are retained as evidence. |
+
+## QUE lease lifecycle
+
+| ID | Priority | Status | Scope | Acceptance criteria |
+|---|---:|---|---|---|
+| QSR-LEASE-001 | P0 | executing | Make QUE auto-claim lease ownership, release effects, manual pickup, and stall-resolution history deterministic and idempotent. | Correlated release receipts close only their originating lease; delayed releases preserve newer manual claims; rate-limit deferrals retain evidence without comment storms; regression tests and runtime watcher evidence pass. |
+

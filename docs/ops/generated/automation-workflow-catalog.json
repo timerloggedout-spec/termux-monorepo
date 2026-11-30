@@ -28,7 +28,7 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "f2bde9bdb10b8fab4da04bbad73bfebf46d61f913f49c721061b3b4980445c3d",
+  "source_fingerprint": "3a64d7510f638ab044fe9f9c8d8e7f24517a27f320ae006dcefc981c7e17730f",
   "workflow_count": 333,
   "workflows": [
     {
@@ -5405,7 +5405,7 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: termux-smoke-${{ github.ref }} cancel-in-progress: true",
+      "concurrency": "group: termux-smoke-${{ github.ref }} # Keep the validation cohort alive while automated master pushes continue. cancel-in-progress: false",
       "domain": "validation-security",
       "jobs": [
         "smoke"

@@ -236,6 +236,8 @@ def test_authorized_hf_token_alias_retains_precedence():
 
 def test_new_official_catalog_endpoints_are_pinned_and_exact():
     assert provider_model_catalog.ENDPOINTS["pokee"] == "https://api.pokee.ai/v1/models"
+    from llm_api_hub.server import research_providers
+    assert "pokee" not in research_providers.ENDPOINTS
     assert provider_model_catalog.SECRETS["pokee"] == "POKEE_API_KEY"
     assert provider_model_catalog.ENDPOINTS["aion"] == "https://api.aionlabs.ai/v1/models"
     assert provider_model_catalog.ENDPOINTS["llm7"] == "https://api.llm7.io/v1/models"

@@ -12,4 +12,4 @@ each count cites its own source and the four are never blended.
 
 Provisioned families (23): aion, baseten, cloudflare, cohere, deepinfra, felo, friendli, gemini, groq, huggingface, llm7, mistral, novita, nvidia, ollama, openrouter, routeway, sambanova, sealion, siliconflow, unorouter, xkiro, zai
 
-Catalog families not provisioned (7): cerebras, kilo, modelscope, omni, ovhcloud, pokee, requesty
+Catalog families not provisioned (8): agentrouter, cerebras, kilo, modelscope, omni, ovhcloud, pokee, requesty

@@ -34,7 +34,7 @@ U = [
   "unconverged: no version line",
   ["trial dispatch results (free-only route enforcement)"], None, False),
  ("gemini-decision-adapter", "Gemini structured-output decision adapter", "A", "dormant", False,
-  "unconverged: mock-tested adapter; Gemini API entitlement and live decision execution unverified",
+  "unconverged: adapter implemented; mocked tests authored with CI pending; Gemini API entitlement and live decision execution unverified",
   ["typed Choice/Score/Noul JSON decision records (uncalibrated)"], None, False),
  ("system-one-catalog", "System One catalog (89 entries)", "A", "live", False,
   "unconverged: definitions reconciled; no versioning",

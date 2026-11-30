@@ -33,4 +33,4 @@ The proposal establishes Research-Astute as the domain controller, Termux MonoRe
 
 ### Boundary
 
-This decision records proposal acceptance. It does not certify implementation completion, repository provisioning, effective app permissions, source ingestion, or generated research outputs. Those claims require their own execution receipts and CI evidence.
+This decision records proposal acceptance. Implementation completion, repository provisioning, effective app permissions, source ingestion, and generated research outputs each require independent execution receipts and CI evidence.

@@ -197,6 +197,42 @@ class ModelFitSchemaTest(unittest.TestCase):
         })
         jsonschema.validate(record, schema)
 
+    def test_schema_accepts_censored_partial_coverage(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        record = self.valid_record()
+        record.update({
+            "status": "censored",
+            "token_count": 1,
+            "expected_token_count": 2,
+            "total_nll_nats": 0.8,
+            "mean_nll_nats_per_token": 0.8,
+            "nll_nats_per_utf8_byte": 0.0006667,
+            "bits_per_utf8_byte": 0.000962,
+            "exp_mean_nll": 2.225541,
+            "logprob_coverage": 0.5,
+        })
+        jsonschema.validate(record, schema)
+
+    def test_schema_accepts_unavailable_measurement_with_null_metrics(self):
+        schema = json.loads(
+            (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")
+        )
+        record = self.valid_record()
+        record.update({
+            "status": "unavailable",
+            "token_count": 0,
+            "expected_token_count": 600,
+            "total_nll_nats": None,
+            "mean_nll_nats_per_token": None,
+            "nll_nats_per_utf8_byte": None,
+            "bits_per_utf8_byte": None,
+            "exp_mean_nll": None,
+            "logprob_coverage": 0.0,
+        })
+        jsonschema.validate(record, schema)
+
     def test_schema_rejects_raw_prompt_payload(self):
         schema = json.loads(
             (ROOT / "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json").read_text(encoding="utf-8")

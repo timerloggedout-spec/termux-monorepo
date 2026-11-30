@@ -59,7 +59,8 @@
         "required": [
           "predicate",
           "target_entity_id",
-          "source_ids"
+          "source_ids",
+          "evidence_locator"
         ],
         "properties": {
           "predicate": {
@@ -87,13 +88,12 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "minItems": 1
           },
           "evidence_locator": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "minLength": 1
           },
           "confidence": {
             "type": [

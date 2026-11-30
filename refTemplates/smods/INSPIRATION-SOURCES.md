@@ -100,7 +100,7 @@ Run each treatment against the repository-native baseline with shared cohort ide
 | QuTiP | https://github.com/qutip/qutip | https://qutip.readthedocs.io/en/latest/guide/guide-basics.html — matrix elements, overlap, projectors, tensor structures | BSD-3-Clause: https://github.com/qutip/qutip/blob/master/LICENSE.txt | quantum-state computation and independent test oracle | Reference-only; metadata-only |
 | KaTeX | https://github.com/KaTeX/KaTeX | https://katex.org/docs/supported.html — bra/ket/braket TeX macros | MIT: https://github.com/KaTeX/KaTeX/blob/main/LICENSE | compact browser math rendering | Reference-only; metadata-only |
 | MathJax | https://github.com/mathjax/MathJax | https://docs.mathjax.org/en/latest/input/tex/macros/index.html — braket/physics macro families | Apache-2.0: https://github.com/mathjax/MathJax/blob/master/LICENSE | TeX rendering and macro-extension reference | Reference-only; metadata-only |
-| CTAN braket | https://ctan.org/pkg/braket | Dirac bra-ket and set-notation macro package | Public Domain Software per CTAN package record | TeX macro syntax reference | Package reference; no gitlink |
+| CTAN braket | https://ctan.org/pkg/braket | Dirac bra-ket and set-notation macro package | Public Domain Software per CTAN package record | TeX macro syntax reference | Package reference; gitlink remains gated |
 
 ### Evidence boundary and admission
 

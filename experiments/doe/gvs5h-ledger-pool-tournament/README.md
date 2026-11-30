@@ -33,3 +33,8 @@ The last inspected pool feed reports zero eligible arms and an unavailable ledge
 ## Runtime follow-up
 
 The next implementation item is a deterministic plan/record adapter that consumes the existing pool feed and campaign design, validates the source snapshot and instance stamps, and emits selection requests / record envelopes for the existing dispatch path. The adapter will keep provider invocation outside its own code path.
+## Independent version competition
+
+The sibling campaign `gvs5h-manager-version-arena` runs a paired competition between `incumbent-native` and `gvs5h-ledger-v1`, holding the exact Scout-selected roster and operating conditions constant within each pair. It estimates the manager-version effect independently of this campaign's manager-policy × team-composition factorial.
+
+See [the manager version arena](../gvs5h-manager-version-arena/README.md) and its [pre-registered design](../gvs5h-manager-version-arena/DESIGN.json).

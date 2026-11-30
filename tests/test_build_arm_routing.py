@@ -143,6 +143,18 @@ def test_auto_selection_skips_manual_only_gemini_even_with_eligible_census():
     else:
         raise AssertionError("auto routing must skip Gemini while its owner ruling keeps it deselected")
 
+def test_fresh_failed_census_overrides_stale_eligible_registry_status():
+    harness = load_harness()
+    reg = registry()
+    arm = next(a for a in reg["arms"] if a["arm_id"] == "cohere-command-a")
+    arm["selectable"] = True
+    arm["status"] = "eligible"
+    census = {"schema": "arm-census/v1", "arms": [
+        {"arm_id": "cohere-command-a", "verdict": "failed"}]}
+    pool = harness.eligible_arms(reg, census, "2026-11-30")
+    assert all(a["arm_id"] != "cohere-command-a" for a in pool)
+
+
 
 def test_selection_prefers_registry_order_free_tier_over_gemini():
     # Mistral and SeaLion both pass; lower census latency wins.

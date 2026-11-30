@@ -39,7 +39,7 @@ Operator directive received 2026-11-30: "Do it All". Scope covers the design, im
 - Keep `3l0.moneyball.v1` and `moneyball-plane/v2` unchanged in the first release.
 - Keep MoneyBall and 3L0 separate functional planes and records.
 - Record predictive fit as a measured model attribute; assign randomized treatments to model, prompt, and manager factors, and verify correctness independently.
-- Keep the first consumer projection read-only; preserve existing weights and routing behavior.
+- Keep the first 3L0 diagnostic projection read-only; preserve existing score records, MoneyBall weights, and routing behavior.
 - Preserve corpus/tokenizer/protocol comparability, uncertainty, nulls, and unavailable/censored states.
 - Keep raw prompts, completions, corpus text, token strings, tool payloads, credentials, and private traces outside telemetry.
 - Use the repository dual gates and same-SHA validation before promotion.

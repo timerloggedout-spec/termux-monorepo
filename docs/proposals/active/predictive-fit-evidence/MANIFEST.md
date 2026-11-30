@@ -30,7 +30,7 @@ PFE measures held-out next-token predictive fit and separately records generatio
 
 ## Operator authorization
 
-Operator directive received 2026-11-30: "Do it All". Scope covers the design, implementation plan, strict evidence contract, pure metric reducers, DoE/MVT campaign registration, read-only MoneyBall/3L0 projection, and deterministic validation. Live paid inference, credential changes, production routing-weight changes, and production promotion remain outside this authorization.
+Operator directive received 2026-11-30: "Do it All". Scope covers the design, implementation plan, strict evidence contract, pure metric reducers, DoE/MVT campaign registration, read-only 3L0 diagnostic view, and deterministic validation. Live paid inference, credential changes, production routing-weight changes, and production promotion remain outside this authorization.
 
 ## Scope boundaries
 
@@ -52,7 +52,7 @@ Operator directive received 2026-11-30: "Do it All". Scope covers the design, im
 - [x] Wolfram symbolic checks performed for core identities
 - [x] Implementation plan prepared
 - [x] PFE schema and reducers implemented (CI validation pending)
-- [ ] Deterministic DoE campaign and tests implemented
+- [x] DoE/MVT factorial design, seeded block assignment, and contract tests implemented (treatment-level pins and CI validation pending)
 - [x] Read-only 3L0 diagnostic view implemented (CI validation pending)
 - [ ] Same-SHA CI, repo-gate, Siglary validator, and Termux smoke pass
 - [ ] Independent review recorded
@@ -62,5 +62,7 @@ Operator directive received 2026-11-30: "Do it All". Scope covers the design, im
 ## Links
 
 - Design: `docs/superpowers/specs/2026-11-30-predictive-fit-evidence-design.md`
+- Campaign: `experiments/doe/model-fit-x-manager/DESIGN.json`
+- Execution ledger: `EXECUTION-LEDGER.md`
 - Plan: `docs/superpowers/plans/2026-11-30-predictive-fit-evidence.md`
 - Items: `ITEMS.md`

@@ -131,8 +131,8 @@ def test_auto_selection_skips_manual_only_gemini_even_with_eligible_census():
 
 
 def test_selection_prefers_registry_order_free_tier_over_gemini():
-    # Mistral is earlier in registry order than Gemini; when both pass,
-    # the registry-order arm wins -- Gemini has no precedence.
+    # Mistral and SeaLion both pass; lower census latency wins.
+    # Gemini remains eligible in the evidence feed but manual-only.
     harness = load_harness()
     reg = registry()
     # Synthetic admission isolates registry-order behavior from live
@@ -140,13 +140,16 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
     for arm_id in ("mistral-codestral", "sealion-llama"):
         next(a for a in reg["arms"] if a["arm_id"] == arm_id)["selectable"] = True
     census = {"schema": "arm-census/v1", "arms": [
-        {"arm_id": a["arm_id"],
-         "verdict": "eligible" if a["arm_id"] in (
-             "mistral-codestral", "sealion-llama", "gemini-cli")
-         else "failed"} for a in reg["arms"]]}
+        {"arm_id": "mistral-codestral", "verdict": "eligible",
+         "checks": {"agent_loop": {"roundtrip_ok": True},
+                    "invocable_from_actions": {"latency_ms": 280}}},
+        {"arm_id": "sealion-llama", "verdict": "eligible",
+         "checks": {"agent_loop": {"roundtrip_ok": True},
+                    "invocable_from_actions": {"latency_ms": 369}}},
+        {"arm_id": "gemini-cli", "verdict": "eligible"}]}
     arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
     assert arm["arm_id"] == "mistral-codestral"
-    assert "first eligible free-tier arm" in reason
+    assert "lowest-latency" in reason
 
 
 def test_selection_prefers_eligible_generic_free_tier_over_credit_funded():
@@ -168,7 +171,7 @@ def test_auto_selection_uses_credit_funded_arm_when_gemini_is_manual_only():
         {"arm_id": "gemini-cli", "verdict": "eligible"}]}
     arm, reason = harness.select_arm(reg, census, "2026-11-30", "auto")
     assert arm["arm_id"] == "baseten-gpt-oss"
-    assert "first eligible arm" in reason
+    assert "lowest-latency eligible arm" in reason
 
 
 def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, monkeypatch):

@@ -68,6 +68,26 @@ Blocks:
 
 Use the existing `mvt_shuffle` assignment mechanism within blocks and retain the seed, planned allocation, observed allocation, and sample-ratio-mismatch check. Freeze the task cohort, environment/tool inventory, evaluation rubric, budget, manager policy versions, and pool snapshot before the first dispatch. A changed task suite, manager policy, roster rule, or rubric starts a new cohort/version.
 
+## Independent competitive version arena
+
+The standalone campaign `gvs5h-manager-version-arena` compares two frozen manager versions:
+
+- `incumbent-native` — incumbent manager policy and current execution path.
+- `gvs5h-ledger-v1` — shared task ledger, serial fresh-context workers, manager integration, and deterministic verifier feedback.
+
+The arena treats manager version as its sole experimental factor. Each matched pair reuses the same frozen task, exact Scout-selected roster and configured worker instances, environment, rubric, and equal resource ceilings. Each version receives an isolated copy of the same initial workspace; `mvt_shuffle` randomizes pair order. The pre-registered minimum is 30 completed matched pairs, with the standing DoE significance and minority-count rules governing promotion.
+
+Campaign home: `experiments/doe/gvs5h-manager-version-arena/`.
+
+The two studies answer different questions and retain separate records and standings:
+
+| Campaign | Primary estimate |
+|---|---|
+| `gvs5h-ledger-pool-tournament` | Manager policy × team-composition effects |
+| `gvs5h-manager-version-arena` | Incumbent vs GVS5H manager-version effect under matched rosters |
+
+The version arena holds team composition constant within each pair. Its outcomes therefore remain independent of the factorial campaign's composition interaction estimate.
+
 ## Shared-ledger adaptation
 
 The execution workspace carries the minimum state required for fresh-context continuation:

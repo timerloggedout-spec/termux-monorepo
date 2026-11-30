@@ -1,12 +1,12 @@
 {
   "coverage_counts": {
-    "actual_quota_service_mappings": 33,
-    "implemented_passive_adapters": 6,
+    "provider_families": 34,
+    "actual_quota_service_mappings": 34,
+    "static_adapter_mappings": 34,
     "missing_actual_quota_service_mappings": 0,
     "missing_static_adapter_mappings": 0,
     "opt_in_private_service_managers": 2,
-    "provider_families": 33,
-    "static_adapter_mappings": 33
+    "implemented_passive_adapters": 6
   },
   "four_counts": {
     "callable": {
@@ -59,12 +59,13 @@
         "modelscope",
         "omni",
         "ovhcloud",
+        "pokee",
         "requesty"
       ]
     },
     "schema": "provider-four-counts/v1",
     "wired": {
-      "count": 33,
+      "count": 34,
       "source": "ops/quota/provider-managers.json"
     }
   },
@@ -1125,6 +1126,49 @@
       "static_mapping_id": "adapter:ovhcloud",
       "static_mapping_live_account_state": "unknown",
       "static_mapping_state": "static_roster_link_only"
+    },
+    {
+      "provider_family": "pokee",
+      "quota_manager_owner": "Manager",
+      "freshness_owner": "ChronoMancer",
+      "registry": "ops/quota/registry.json",
+      "service_ids": [
+        "pokee.api_credits"
+      ],
+      "source_capability": "registered_service",
+      "observation_method": "official_documentation_only; no passive parser",
+      "evidence_state": "unknown",
+      "mapping_state": "documented_registry_mapping",
+      "static_mapping_id": "adapter:pokee",
+      "static_mapping_state": "static_roster_link_only",
+      "static_mapping_evidence": [
+        "scripts/provider_model_catalog.py:ENDPOINTS",
+        "ops/quota/registry.json:pokee.api_credits"
+      ],
+      "static_mapping_live_account_state": "unknown",
+      "quota_kind": "private_balance_not_publicly_observed",
+      "documented_limit": null,
+      "free_entitlement": null,
+      "private_balance": "not_published",
+      "scope": "developer-account scoped credits shared across API keys and models; 500 requests/minute, 20 million tokens/minute, 10 concurrent requests on free accounts and 25 on paid accounts; new developer accounts receive 300 introductory credits; account balance and current entitlement require owner verification",
+      "documented_reset_semantics": "unknown; credit balance settlement and expiry are account-specific",
+      "observed_reset": "unknown",
+      "official_evidence": [
+        "https://console.pokee.ai/docs.md",
+        "https://pokee.ai/legal/privacy-policy",
+        "https://pokee.ai/integrations/github"
+      ],
+      "documented_signals": [],
+      "manager_status": "public_documentation_only",
+      "manager_metadata_state": "documented_only",
+      "reader_service_ids": [],
+      "registry_reader_service_ids": [],
+      "opt_in_private_service_ids": [],
+      "runtime_manager_state": "not_established_by_this_inventory",
+      "live_account_validation": "unknown",
+      "runtime_admission": "unchanged; this inventory and opt-in quota check do not grant runtime admission",
+      "covered": true,
+      "quota_check": "scripts/provider_quota_coverage.py:evaluate (not wired to runtime)"
     },
     {
       "covered": true,
@@ -2769,6 +2813,13 @@
       "provider": "agentrouter",
       "quota_manager_owner": "Manager",
       "service_id": "agentrouter.models"
+    },
+    {
+      "service_id": "pokee.api_credits",
+      "provider": "pokee",
+      "quota_manager_owner": "Manager",
+      "freshness_owner": "ChronoMancer",
+      "observation_method": "manual_or_unknown"
     }
   ]
 }

@@ -62,7 +62,7 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         raise ValueError("invalid_model_lane_registry_bench")
 
     provider_rows: dict[str, dict] = {}
-    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> str | None:
+    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> None:
         if not isinstance(name, str) or not name.strip(): return
         sid = f"{source}:{_key(name)}"
         row = provider_rows.setdefault(sid, {"provider_id": sid, "source_provider_id": name,
@@ -91,9 +91,8 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
                          runtime_eligible=row.get("runtime_eligible"), catalog_model_count=row.get("model_count"))
 
     models: dict[str, dict] = {}
-    def add_model(provider_id: str | None, source_provider_id: str, model: str, source: str, evidence: str, **detail: Any) -> None:
-        if (not isinstance(provider_id, str) or not provider_id.strip()
-                or not source_provider_id.strip() or not model.strip()): return
+    def add_model(provider_id: str, source_provider_id: str, model: str, source: str, evidence: str, **detail: Any) -> None:
+        if not provider_id.strip() or not source_provider_id.strip() or not model.strip(): return
         provider_record = provider_rows.get(provider_id)
         if provider_record is None:
             raise ValueError(f"unknown_provider_candidate:{provider_id}")

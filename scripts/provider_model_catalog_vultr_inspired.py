@@ -209,7 +209,7 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
             "provenance": {"population_schema": "provider-model-population/v1",
                            "source_population_version": document.get("population_version")},
             "extensions": {key: value for key, value in row.items()
-                           if key not in {"candidate_id", "provider_id", "model_id", "sources",
+                           if key not in {"candidate_id", "provider_id", "source_provider_id", "model_id", "sources",
                                           "evidence_classes", "source_details", "runtime_eligible",
                                           "inference_admitted"}},
             "incumbent_candidate": dict(row),

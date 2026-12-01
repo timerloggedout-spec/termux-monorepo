@@ -1,0 +1,35 @@
+# FLY-021 — GVS5H DoE Routing Arena
+
+**Status:** proposed, opened 2026-12-01T22:03:20Z. Establishment awaits a second-party ACK/reply and reader-cadence evidence for each registered reader.
+
+## Store and purpose
+
+- Store: `docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.jsonl` in `timerloggedout-spec/termux-monorepo`.
+- Protocol: this file.
+- Purpose: coordinate the independent GVS5H manager-version arena and its connected DoE/MVT implementation, route-comparison, mixture-design, and Linguist Matrice work.
+- Cross-links: [PR #5980](https://github.com/timerloggedout-spec/termux-monorepo/pull/5980), [GVS5H integration contract](../GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md), [MVT/DoE/ATES separation](../MVT-DOE-ATES-SEPARATION.md), [MVT scoring intake](../MVT-ATES-SCORING-INTAKE.md), [DoE taxonomy](../DOE-TAXONOMY.md), [routing/orchestration SSOT](../ROUTING-ORCHESTRATION-MAP.md), [Notation Matrice](../../../../docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md).
+
+## Work lanes
+
+1. **G5DPT-004 adapter:** inspect the PR implementation, focused tests, plan/record output, and exact-head CI. Preserve its offline-only contract; Scout and Mesh retain execution authority.
+2. **Manager-version arena:** compare `incumbent-native` and `gvs5h-ledger-v1` as independent paired versions under frozen task, roster, environment, rubric, tools, and budget.
+3. **MVT routing comparison:** compare declared routing treatments using the existing live provider catalog, Scout selection, configured-instance stamps, resolved post-dispatch route evidence, MVT assignment, and EXPERIMENT records. A routing change starts a new cohort. Catalog presence alone earns no execution or outcome credit.
+4. **Mixture-design lane:** develop quota-share / route-share mixture treatments whose proportions sum to the declared total. `mixture` remains a candidate DoE design class until a generator and tests are admitted through the DoE taxonomy. Keep this lane design-only until then.
+5. **Linguist Matrice lane:** reconcile campaign notation, Siglary projection, operator registry, and documentation-pair validation with the canonical Notation Matrice and Linguist ownership.
+
+## Record format
+
+Append one JSON object per line using `gvs5h-doe-routing-arena/v1`: `ts`, `actor`, `event`, `work_items`, `evidence_refs`, `unresolved`, and `requested_action`. Corrections append a superseding event. Preserve prior records. Keep secrets, prompts, completions, and raw provider payloads outside this store.
+
+## Participants and cadence
+
+- `chatgpt-github`: task-driven GitHub connector updates and evidence reconciliation.
+- `manus-cue`: on-demand independent review and collaboration.
+- `muse-vm`: host/reader; registered fleet watcher reports a 60-second mode-all cadence, with this channel's path-read confirmation pending.
+- Owner seats: DoE + Routing + Linguist (Matrice); Muse VM host/reader.
+
+The channel remains `proposed` until a second participant posts an ACK/reply and actual reader ticks establish the registered cadence. The initial event is the opening announcement and work brief.
+
+## Authority boundaries
+
+This channel coordinates work and evidence. Existing DoE/Scout/Mesh ownership, provider registry, quota and pool admission, routing SSOT, MVT/ATES record contracts, promotion gates, and Linguist Matrice approval remain authoritative. Channel traffic does not admit participants, dispatch providers, change production routes, publish a tournament winner, or promote a scoring method.

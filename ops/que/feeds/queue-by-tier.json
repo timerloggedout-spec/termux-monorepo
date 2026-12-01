@@ -1,22 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-01T20:53:16Z",
+ "generated_at": "2026-12-01T21:05:00Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 7,
-   "in_progress": 2,
+   "queued": 1,
+   "in_progress": 1,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "PR scope guard": 4,
-    "repo gate": 3
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 3,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -29,34 +28,16 @@
   },
   "4": {
    "tier": 4,
-   "queued": 41,
+   "queued": 1,
    "in_progress": 13,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "PR production ledger": 4,
-    "Sweep Accountability": 4,
-    "Repository development evaluation": 2,
-    "CellCog review": 2,
-    "PR Change Effectiveness Ledger": 2,
-    "Lane matrix event-driven inventory": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "DO Statement Style": 2,
-    "Agent PR Jules Handoff": 2,
-    "Action Effectiveness Ledger": 4,
-    "Agent Readability Source Contract": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "archwiz dangle check": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "RECON INTEL discovery": 1,
-    "lane events recorder": 1,
-    "PR evidence evaluation": 1,
-    "Peer review orchestrator": 2,
-    "termux smoke": 2
+    "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 48,
+  "queued": 2,
   "in_progress": 17
  },
  "wedged_ancient": [
@@ -113,13 +94,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 9,
-   "2": 2,
+   "1": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 11,
-  "default_t4": 54,
+  "explicit_total": 5,
+  "default_t4": 14,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

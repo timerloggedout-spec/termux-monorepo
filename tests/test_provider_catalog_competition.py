@@ -115,3 +115,47 @@ def test_full_pool_projection_rejects_provider_candidates_without_source_identit
             "provider_candidates": [{"provider_id": "g4f:alpha"}],
             "model_candidates": [],
         })
+
+
+def test_failed_paired_publication_removes_stale_manifest_for_both_modes(tmp_path, monkeypatch):
+    import scripts.provider_catalog_competition as competition
+
+    v5_source = tmp_path / "incumbent-v5.json"
+    v5_source.write_text(json.dumps({
+        "schema": "provider-model-catalog/v5",
+        "models": [{"provider": "fixture", "id": "model-a"}],
+    }), encoding="utf-8")
+    population_source = tmp_path / "population.json"
+    population_source.write_text(json.dumps({
+        "schema": "provider-model-population/v1",
+        "provider_candidates": [{"provider_id": "g4f:fixture", "source_provider_id": "fixture"}],
+        "model_candidates": [{"candidate_id": "c1", "provider_id": "g4f:fixture",
+            "source_provider_id": "fixture", "model_id": "model-a",
+            "sources": ["fixture"], "evidence_classes": ["ENUMERATED_CANDIDATE"],
+            "source_details": [], "runtime_eligible": False, "inference_admitted": False}],
+        "pool_counts": {"distinct_model_candidates": 1},
+    }), encoding="utf-8")
+
+    original_replace = competition.os.replace
+    for mode, source in (("v5", v5_source), ("population", population_source)):
+        output = tmp_path / mode
+        output.mkdir()
+        manifest = output / "manifest.json"
+        manifest.write_text('{"generation":"stale"}', encoding="utf-8")
+        calls = 0
+
+        def fail_during_data_publish(source_path, destination_path):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("injected_publish_failure")
+            return original_replace(source_path, destination_path)
+
+        monkeypatch.setattr(competition.os, "replace", fail_during_data_publish)
+        with pytest.raises(OSError, match="injected_publish_failure"):
+            if mode == "v5":
+                populate(source, output)
+            else:
+                populate_population(source, output)
+        assert not manifest.exists()
+        monkeypatch.setattr(competition.os, "replace", original_replace)

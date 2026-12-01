@@ -77,6 +77,8 @@ The [cited provider brief](FREE-LLM-PROVIDER-RECON.md) distinguishes the [CC0 di
 
 Next scoped implementations need their own item and evidence: official provider/account capability admission; source-to-native-provider identity mapping; task-outcome ingestion with real run/attempt IDs and authenticated reviewer provenance; controlled baseline/candidate DOE; quota-aware recovery tests; then a reviewed adapter using the existing runtime contracts. Do not turn research refresh into provider activation, multi-account quota evasion, self-modifying unreviewed executable code, or an unbounded retry loop.
 
+For the source-vs-projection boundaries across provider discovery, quota evidence, MoneyBall/3L0, paper wallets, and the wagering book, see the [ledger and provenance manifest](LEDGER-PROVENANCE-MANIFEST.md). It is a crosswalk only; it does not introduce a unified ledger or runtime authority.
+
 ## Verified production outcome
 
 The [implementation PR #1294](https://github.com/timerloggedout-spec/termux-monorepo/pull/1294) merged as `b64792e66ade106393d3a69c99ba71238272245a` after current-head dual gates and the new contract job passed. Local validation included 63 focused/workflow pytest tests and nine legacy market tests. An independent review finding about closed refresh PRs was corrected before merge.

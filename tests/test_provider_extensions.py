@@ -6,6 +6,14 @@ import pytest
 
 from llm_api_hub.server import provider_extensions as extensions
 from llm_api_hub.server import research_providers as providers
+from scripts.ops import provider_pool_runtime_gate
+
+
+@pytest.fixture(autouse=True)
+def isolate_runtime_gate_for_synthetic_transport_tests(monkeypatch):
+    # This suite uses synthetic keys and mocked transports to test serialization;
+    # production gate behavior is covered separately and defaults to fail-closed.
+    monkeypatch.setattr(provider_pool_runtime_gate, "validate_runtime_entry", lambda *_args, **_kwargs: None)
 
 
 def _admission(path, provider, model):

@@ -20,7 +20,7 @@ The manager-version arena estimates orchestration policy effects. Routing MVT es
 1. Pin the incumbent routing SSOT revision and each candidate routing-policy artifact by immutable ref and SHA-256.
 2. Select treatment levels from the approved routing-policy inventory after the routing owner confirms eligibility.
 3. Freeze one task cohort, manager version, Scout roster, tool inventory, environment fingerprint, rubric, and equal resource ceilings.
-4. Randomize each matched task block across routing-policy levels with the existing DoE assignment mechanism; preserve seed, planned allocation, observed allocation, and sample-ratio audit.
+4. Use the existing `mvt_shuffle` assignment surface to randomize each matched task block across routing-policy levels; preserve seed, planned allocation, observed allocation, and sample-ratio audit. Keep the manager-version arena's paired version permutation separate from route-policy assignment.
 5. Resolve the actual route through the existing router and live provider catalog. Record policy ID separately from the resolved route.
 6. Stamp provider, model@version, configured instance key, route ID, catalog revision, quota epoch, execution adapter, and dispatch receipt after the route resolves.
 7. Emit one canonical EXPERIMENT record per actual manager/worker invocation. Preserve skips, quota deferrals, provider failures, timeouts, blocked calls, and censored observations.

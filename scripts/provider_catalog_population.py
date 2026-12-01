@@ -62,9 +62,9 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         raise ValueError("invalid_model_lane_registry_bench")
 
     provider_rows: dict[str, dict] = {}
-    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> None:
+    def add_provider(source: str, name: str, evidence: str, **attrs: Any) -> str | None:
         if not isinstance(name, str) or not name.strip(): return
-        sid = f"{source}:{name.strip()}"
+        sid = f"{source}:{_key(name)}"
         row = provider_rows.setdefault(sid, {"provider_id": sid, "source_provider_id": name,
             "identity_key": _key(name), "sources": [], "evidence_classes": [], "attributes": {}})
         if source not in row["sources"]: row["sources"].append(source)
@@ -75,6 +75,7 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
                 target = row["attributes"].setdefault(k, [])
                 target.extend(x for x in v if x not in target)
             else: row["attributes"][k] = v
+        return sid
 
     for name in lane_providers: add_provider("dispatch-model-lane-registry", str(name), "MODEL_LANE_REGISTRY")
     service_provider_keys = set()
@@ -90,11 +91,17 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
                          runtime_eligible=row.get("runtime_eligible"), catalog_model_count=row.get("model_count"))
 
     models: dict[str, dict] = {}
-    def add_model(provider: str, model: str, source: str, evidence: str, **detail: Any) -> None:
-        if not provider.strip() or not model.strip(): return
-        identity = f"{_key(provider)}\x1f{model.strip()}"
+    def add_model(provider_id: str | None, source_provider_id: str, model: str, source: str, evidence: str, **detail: Any) -> None:
+        if not isinstance(provider_id, str) or not provider_id.strip(): return
+        if not source_provider_id.strip() or not model.strip(): return
+        provider_record = provider_rows.get(provider_id)
+        if provider_record is None:
+            raise ValueError(f"unknown_provider_candidate:{provider_id}")
+        canonical_source_provider_id = provider_record["source_provider_id"]
+        identity = f"{provider_id.casefold()}\x1f{model.strip()}"
         row = models.setdefault(identity, {"candidate_id": hashlib.sha256(identity.encode()).hexdigest()[:24],
-            "provider_id": provider, "model_id": model, "sources": [], "evidence_classes": [],
+            "provider_id": provider_id, "source_provider_id": canonical_source_provider_id,
+            "model_id": model, "sources": [], "evidence_classes": [],
             "source_details": [], "runtime_eligible": False, "inference_admitted": False})
         if source not in row["sources"]: row["sources"].append(source)
         if evidence not in row["evidence_classes"]: row["evidence_classes"].append(evidence)
@@ -102,22 +109,25 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         if item not in row["source_details"]: row["source_details"].append(item)
 
     for pair in pairs:
-        add_provider("g4f-endpoint-universe", pair["provider"], "ENUMERATED_PROVIDER")
-        add_model(pair["provider"], pair["model"], "g4f-endpoint-universe", "ENUMERATED_CANDIDATE", g4f_source=pair.get("source"))
+        provider_id = add_provider("g4f-endpoint-universe", pair["provider"], "ENUMERATED_PROVIDER")
+        add_model(provider_id, pair["provider"], pair["model"], "g4f-endpoint-universe",
+                  "ENUMERATED_CANDIDATE", g4f_source=pair.get("source"))
 
     raw_pairs, catalog_pairs, working_pairs = 0, set(), set()
     for row in providers:
         if not isinstance(row, dict) or not isinstance(row.get("id"), str): continue
         name = row["id"]
+        provider_id = add_provider("g4f-working-catalog", name,
+                                   str(row.get("evidence_class") or "UNKNOWN"))
         for model in row.get("models", []) if isinstance(row.get("models"), list) else []:
             if isinstance(model, str) and model.strip():
                 raw_pairs += 1; catalog_pairs.add((name, model))
-                add_model(name, model, "g4f-working-catalog", str(row.get("evidence_class") or "REFERENCE_ONLY"),
+                add_model(provider_id, name, model, "g4f-working-catalog", str(row.get("evidence_class") or "REFERENCE_ONLY"),
                           runtime_eligible=row.get("runtime_eligible", False))
         for item in row.get("working_models", []) if isinstance(row.get("working_models"), list) else []:
             if isinstance(item, dict) and isinstance(item.get("model"), str):
                 working_pairs.add((name, item["model"]))
-                add_model(name, item["model"], "g4f-working-probe-summary", "REPORTED_WORKING_ENTRY",
+                add_model(provider_id, name, item["model"], "g4f-working-probe-summary", "REPORTED_WORKING_ENTRY",
                           modality=item.get("type"), runtime_eligible=False)
 
     incumbent_count = 0
@@ -127,8 +137,8 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         for row in incumbent_models:
             if isinstance(row, dict) and isinstance(row.get("provider"), str) and isinstance(row.get("id"), str):
                 incumbent_count += 1
-                add_provider("incumbent-v5", row["provider"], "CATALOG_PROVIDER_OBSERVED")
-                add_model(row["provider"], row["id"], "incumbent-v5", "CATALOG_MODEL_OBSERVED",
+                provider_id = add_provider("incumbent-v5", row["provider"], "CATALOG_PROVIDER_OBSERVED")
+                add_model(provider_id, row["provider"], row["id"], "incumbent-v5", "CATALOG_MODEL_OBSERVED",
                           pricing_classification=row.get("pricing_classification"),
                           access_classification=row.get("access_classification"), active=row.get("active"))
 

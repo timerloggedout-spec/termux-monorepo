@@ -170,22 +170,46 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
     source_models = document.get("model_candidates")
     if not isinstance(source_models, list):
         raise ValueError("invalid_population_models")
+    provider_candidates = document.get("provider_candidates")
+    if not isinstance(provider_candidates, list):
+        raise ValueError("invalid_population_providers")
+    provider_sources: dict[str, str] = {}
+    for item in provider_candidates:
+        if (not isinstance(item, dict)
+                or not isinstance(item.get("provider_id"), str)
+                or not item["provider_id"].strip()
+                or not isinstance(item.get("source_provider_id"), str)
+                or not item["source_provider_id"].strip()):
+            raise ValueError("invalid_population_providers")
+        provider_id = item["provider_id"]
+        if provider_id in provider_sources:
+            raise ValueError(f"duplicate_provider_candidate_id:{provider_id}")
+        provider_sources[provider_id] = item["source_provider_id"]
     models: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     for index, row in enumerate(source_models):
         if not isinstance(row, dict):
             issues.append({"index": index, "code": "invalid_candidate_record"})
             continue
-        provider, model_id = row.get("provider_id"), row.get("model_id")
-        if not isinstance(provider, str) or not provider or not isinstance(model_id, str) or not model_id:
+        provider_id, source_provider_id, model_id = (
+            row.get("provider_id"), row.get("source_provider_id"), row.get("model_id")
+        )
+        if (not isinstance(provider_id, str) or not provider_id.strip()
+                or not isinstance(source_provider_id, str) or not source_provider_id.strip()
+                or not isinstance(model_id, str) or not model_id.strip()):
             issues.append({"index": index, "code": "missing_candidate_identity"})
             continue
+        if provider_id not in provider_sources:
+            raise ValueError(f"unresolved_provider_candidate:{index}:{provider_id}")
+        if source_provider_id != provider_sources[provider_id]:
+            raise ValueError(f"provider_source_identity_mismatch:{index}:{provider_id}")
         details = row.get("source_details") if isinstance(row.get("source_details"), list) else []
         modalities = sorted({item["modality"] for item in details
                              if isinstance(item, dict) and isinstance(item.get("modality"), str)})
         models.append({
-            "provider": provider, "id": model_id,
-            "identity": {"candidate_id": row.get("candidate_id"), "source_provider_id": provider},
+            "provider": source_provider_id, "provider_id": provider_id, "id": model_id,
+            "identity": {"candidate_id": row.get("candidate_id"), "provider_id": provider_id,
+                         "source_provider_id": source_provider_id},
             "evidence": {"sources": list(row.get("sources", [])),
                          "classes": list(row.get("evidence_classes", [])), "details": details},
             "modalities": {"observed": modalities, "input": [], "output": []},
@@ -195,7 +219,7 @@ def normalize_population(document: dict[str, Any]) -> dict[str, Any]:
             "provenance": {"population_schema": "provider-model-population/v1",
                            "source_population_version": document.get("population_version")},
             "extensions": {key: value for key, value in row.items()
-                           if key not in {"candidate_id", "provider_id", "model_id", "sources",
+                           if key not in {"candidate_id", "provider_id", "source_provider_id", "model_id", "sources",
                                           "evidence_classes", "source_details", "runtime_eligible",
                                           "inference_admitted"}},
             "incumbent_candidate": dict(row),

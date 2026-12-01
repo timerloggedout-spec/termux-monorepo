@@ -31,6 +31,30 @@ def _atomic_write(path: Path, content: bytes) -> None:
             os.unlink(temporary_path)
 
 
+def _atomic_write_bundle(files: dict[Path, bytes], manifest_path: Path) -> None:
+    """Stage outputs, invalidate the old manifest, and publish it last."""
+    staged: list[tuple[str, Path]] = []
+    try:
+        for destination, content in files.items():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            descriptor, temporary = tempfile.mkstemp(prefix=".provider-catalog-bundle-", suffix=".tmp", dir=destination.parent)
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(content); stream.flush(); os.fsync(stream.fileno())
+            staged.append((temporary, destination))
+        manifest_path.unlink(missing_ok=True)
+        for temporary, destination in staged:
+            if destination != manifest_path:
+                os.replace(temporary, destination)
+        manifest = next((item for item in staged if item[1] == manifest_path), None)
+        if manifest is None:
+            raise ValueError("manifest_missing_from_output_bundle")
+        os.replace(manifest[0], manifest_path)
+    finally:
+        for temporary, _ in staged:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+
+
 def populate(input_path: Path, output_dir: Path) -> dict[str, Any]:
     """Write Incumbent and VultrInspired snapshots from identical source rows."""
     source_bytes = input_path.read_bytes()
@@ -42,9 +66,7 @@ def populate(input_path: Path, output_dir: Path) -> dict[str, Any]:
     incumbent_path = output_dir / "incumbent-v5.json"
     inspired_path = output_dir / "vultr-inspired-v1.json"
 
-    _atomic_write(incumbent_path, source_bytes)
     inspired_bytes = (json.dumps(inspired, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    _atomic_write(inspired_path, inspired_bytes)
 
     manifest = {
         "schema": "provider-catalog-competition-manifest/v1",
@@ -76,7 +98,8 @@ def populate(input_path: Path, output_dir: Path) -> dict[str, Any]:
         },
     }
     manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    _atomic_write(output_dir / "manifest.json", manifest_bytes)
+    manifest_path = output_dir / "manifest.json"
+    _atomic_write_bundle({incumbent_path: source_bytes, inspired_path: inspired_bytes, manifest_path: manifest_bytes}, manifest_path)
     return manifest
 
 
@@ -108,8 +131,9 @@ def populate_population(input_path: Path, output_dir: Path) -> dict[str, Any]:
         "execution": {"mode": "offline_full_pool_projection", "network_requests": 0,
                       "credentials_required": False, "inference_calls": 0},
     }
-    _atomic_write(output_dir / "manifest.json",
-                  (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    manifest_path = output_dir / "manifest.json"
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    _atomic_write_bundle({incumbent_path: source_bytes, inspired_path: inspired_bytes, manifest_path: manifest_bytes}, manifest_path)
     return manifest
 
 def main(argv: list[str] | None = None) -> int:

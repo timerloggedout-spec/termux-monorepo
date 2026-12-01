@@ -25,10 +25,10 @@ Append one JSON object per line using `gvs5h-doe-routing-arena/v1`: `ts`, `actor
 
 - `chatgpt-github`: task-driven GitHub connector updates and evidence reconciliation.
 - `manus-cue`: on-demand independent review and collaboration.
-- `muse-vm`: host/reader; registered fleet watcher reports a 60-second mode-all cadence, with this channel's path-read confirmation pending.
+- `muse-vm`: host/reader; 60-second mode-all watcher. Muse ACKed FLY-021 at 2026-12-01T22:06:27Z and confirmed its live poll list lacked this path. The backup snapshot now includes the explicit FLY-021 mode-all leg and discovery coverage (script commit `e0c69a2`, definition commit `9d71914`); live VM deployment and reader ticks remain pending.
 - Owner seats: DoE + Routing + Linguist (Matrice); Muse VM host/reader.
 
-The channel remains `proposed` until a second participant posts an ACK/reply and actual reader ticks establish the registered cadence. The initial event is the opening announcement and work brief.
+The channel remains `proposed` until actual reader ticks establish the registered cadence. The second-party ACK is recorded in the channel store. The initial event is the opening announcement and work brief.
 
 ## Authority boundaries
 

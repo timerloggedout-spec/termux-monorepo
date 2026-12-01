@@ -1,27 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-01T23:00:17Z",
+ "generated_at": "2026-12-01T23:30:55Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 7,
-   "in_progress": 1,
+   "queued": 1,
+   "in_progress": 3,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 3,
-    "PR scope guard": 3
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-01T22:59:13Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,44 +28,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 46,
-   "in_progress": 21,
+   "queued": 4,
+   "in_progress": 13,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "DO Statement Style": 4,
-    "Sweep Accountability": 5,
     "repo-tracking-collect": 1,
     "Quota Dispatch Tree": 1,
-    "quota-allocation-planner": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
-    "termux smoke": 3,
-    "Agent Readability Source Contract": 2,
-    "hitl-control-plane-verify": 1,
-    "graph-matrix-probe": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-served-probe": 1,
-    "archwiz dangle check": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Repository development evaluation": 1,
-    "PR production ledger": 4,
-    "Action Effectiveness Ledger": 1,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Agent PR Jules Handoff": 2,
-    "lane events recorder": 3,
-    "PR evidence evaluation": 2,
-    "Lane matrix event-driven inventory": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "CellCog review": 1,
-    "RECON INTEL discovery": 1,
-    "Reviewer metrics collect": 1
+    "n8n SHE bridge": 1,
+    "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 54,
-  "in_progress": 23
+  "queued": 5,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -125,13 +97,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 8,
-   "2": 2,
+   "1": 4,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 10,
-  "default_t4": 67,
+  "explicit_total": 7,
+  "default_t4": 17,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

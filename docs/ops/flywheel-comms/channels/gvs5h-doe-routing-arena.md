@@ -7,7 +7,7 @@
 - Store: `docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.jsonl` in `timerloggedout-spec/termux-monorepo`.
 - Protocol: this file.
 - Purpose: coordinate the independent GVS5H manager-version arena and its connected DoE/MVT implementation, route-comparison, mixture-design, and Linguist Matrice work.
-- Cross-links: [PR #5980](https://github.com/timerloggedout-spec/termux-monorepo/pull/5980), [GVS5H integration contract](../GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md), [MVT/DoE/ATES separation](../MVT-DOE-ATES-SEPARATION.md), [MVT scoring intake](../MVT-ATES-SCORING-INTAKE.md), [DoE taxonomy](../DOE-TAXONOMY.md), [routing/orchestration SSOT](../ROUTING-ORCHESTRATION-MAP.md), [Notation Matrice](../../../../docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md).
+- Cross-links: [PR #5980](https://github.com/timerloggedout-spec/termux-monorepo/pull/5980), [GVS5H integration contract](../../GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md), [MVT/DoE/ATES separation](../../MVT-DOE-ATES-SEPARATION.md), [MVT scoring intake](../../MVT-ATES-SCORING-INTAKE.md), [DoE taxonomy](../../DOE-TAXONOMY.md), [routing/orchestration SSOT](../../ROUTING-ORCHESTRATION-MAP.md), [Notation Matrice](../../../../docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md).
 
 ## Work lanes
 

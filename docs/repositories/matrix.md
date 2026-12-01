@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-11-30T15:33:33.792599Z`
+Observed: `2026-12-01T22:44:02.204643Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-11-30T15:33:33.792599Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (2):** `M1n-74316D65/mistral-app`, `exorlive/webwrapper`
-- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred → issue, owned, starred)
+- **Added (2):** `Paphus/BotLibre`, `Research-Astute/molecular-biology-research`
+- **Removed (1):** `BotLibre/BotLibre`
+- **Provenance changed (2):** `timerloggedout-spec/cell-the-living-machine` (owned → owned, starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred → issue, owned, starred, watching)
 
 ## Owned
 
@@ -496,7 +496,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [timerloggedout-spec/opencode-research-papers_fork](https://github.com/timerloggedout-spec/opencode-research-papers_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/Xbox2Windows_fork](https://github.com/timerloggedout-spec/Xbox2Windows_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/portals](https://github.com/timerloggedout-spec/portals) | owned | research, platform | high | upstream-comparison |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
@@ -585,7 +585,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [timerloggedout-spec/CangjieTransSkills_fork](https://github.com/timerloggedout-spec/CangjieTransSkills_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/catala_fork](https://github.com/timerloggedout-spec/catala_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/ccmsuite_fork](https://github.com/timerloggedout-spec/ccmsuite_fork) | owned, starred | unclassified | medium | upstream-comparison |
-| [timerloggedout-spec/cell-the-living-machine](https://github.com/timerloggedout-spec/cell-the-living-machine) | owned | unclassified | medium | — |
+| [timerloggedout-spec/cell-the-living-machine](https://github.com/timerloggedout-spec/cell-the-living-machine) | owned, starred | unclassified | medium | — |
 | [timerloggedout-spec/Chapito](https://github.com/timerloggedout-spec/Chapito) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/chezmoi_fork](https://github.com/timerloggedout-spec/chezmoi_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/claro-lang_fork](https://github.com/timerloggedout-spec/claro-lang_fork) | owned | unclassified | medium | upstream-comparison |
@@ -1245,7 +1245,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [emarco177/langgraph-course](https://github.com/emarco177/langgraph-course) | starred | agent, ai, context | high | workflow-candidate |
 | [enescingoz/awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates) | starred | agent, ai, context | high | workflow-candidate |
 | [FareedKhan-dev/temporal-ai-agent-pipeline](https://github.com/FareedKhan-dev/temporal-ai-agent-pipeline) | starred | agent, ai, context | high | — |
-| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | starred | agent, ai, context | high | — |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | starred | agent, ai, context | high | dependency-candidate |
 | [FSoft-AI4Code/HyperAgent](https://github.com/FSoft-AI4Code/HyperAgent) | starred | agent, ai, context | high | — |
 | [google-antigravity/antigravity-sdk-python](https://github.com/google-antigravity/antigravity-sdk-python) | starred | agent, ai, context | high | dependency-candidate |
 | [gubidonius/awesome-n8n-templates](https://github.com/gubidonius/awesome-n8n-templates) | starred | agent, ai, context | high | upstream-comparison, workflow-candidate |
@@ -1527,7 +1527,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [timerloggedout-spec/core-termux_fork](https://github.com/timerloggedout-spec/core-termux_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
 | [timerloggedout-spec/kai9000-orchestrator_fork](https://github.com/timerloggedout-spec/kai9000-orchestrator_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/mobile-agent-testers_fork](https://github.com/timerloggedout-spec/mobile-agent-testers_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
-| [BotLibre/BotLibre](https://github.com/BotLibre/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
+| [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
 | [timerloggedout-spec/gh-aw-mcpg_fork](https://github.com/timerloggedout-spec/gh-aw-mcpg_fork) | owned, starred | agent, api-management | high | upstream-comparison, workflow-candidate |
 | [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | starred | agent, context | high | — |
@@ -2743,6 +2743,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [qiskit-community/qiskit-nature](https://github.com/qiskit-community/qiskit-nature) | starred | research | high | dependency-candidate |
 | [R0Y00/Xbox2Windows](https://github.com/R0Y00/Xbox2Windows) | starred | research | high | — |
 | [Research-Astute/glowing-rotary-phone](https://github.com/Research-Astute/glowing-rotary-phone) | starred | research | high | — |
+| [Research-Astute/molecular-biology-research](https://github.com/Research-Astute/molecular-biology-research) | starred | research | high | — |
 | [RinDig/The-Researcher-s-Rate-Calculator](https://github.com/RinDig/The-Researcher-s-Rate-Calculator) | starred | research | high | — |
 | [robi56/awesome-cognitive-science-and-deep-learning](https://github.com/robi56/awesome-cognitive-science-and-deep-learning) | starred | research | high | — |
 | [shadow/shadow](https://github.com/shadow/shadow) | starred | research | high | — |
@@ -2765,7 +2766,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [alechilczenko/kimi](https://github.com/alechilczenko/kimi) | starred | security | medium | — |
@@ -4063,6 +4064,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [timerloggedout-spec/boltmcp_fork](https://github.com/timerloggedout-spec/boltmcp_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/camel_fork-apache](https://github.com/timerloggedout-spec/camel_fork-apache) | owned, starred | unclassified | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/ccmsuite_fork](https://github.com/timerloggedout-spec/ccmsuite_fork) | owned, starred | unclassified | medium | upstream-comparison |
+| [timerloggedout-spec/cell-the-living-machine](https://github.com/timerloggedout-spec/cell-the-living-machine) | owned, starred | unclassified | medium | — |
 | [timerloggedout-spec/chezmoi_fork](https://github.com/timerloggedout-spec/chezmoi_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/claude-plugins-official_fork](https://github.com/timerloggedout-spec/claude-plugins-official_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/clawd-skill-manus_fork](https://github.com/timerloggedout-spec/clawd-skill-manus_fork) | owned, starred | unclassified | medium | upstream-comparison |
@@ -4520,6 +4522,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) | starred, watching | developer-tools | medium | — |
 | [thekozugroup/Ratchet](https://github.com/thekozugroup/Ratchet) | starred, watching | developer-tools | medium | — |
 | [zhangjinshui-nerveee/gantt-cli](https://github.com/zhangjinshui-nerveee/gantt-cli) | starred, watching | developer-tools | medium | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [thekozugroup/Entanglement](https://github.com/thekozugroup/Entanglement) | starred, watching | security | medium | — |
 | [djunekz/termux-sync](https://github.com/djunekz/termux-sync) | starred, watching | termux | medium | — |
@@ -5373,7 +5376,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [emarco177/langgraph-course](https://github.com/emarco177/langgraph-course) | starred | agent, ai, context | high | workflow-candidate |
 | [enescingoz/awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates) | starred | agent, ai, context | high | workflow-candidate |
 | [FareedKhan-dev/temporal-ai-agent-pipeline](https://github.com/FareedKhan-dev/temporal-ai-agent-pipeline) | starred | agent, ai, context | high | — |
-| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | starred | agent, ai, context | high | — |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | starred | agent, ai, context | high | dependency-candidate |
 | [FSoft-AI4Code/HyperAgent](https://github.com/FSoft-AI4Code/HyperAgent) | starred | agent, ai, context | high | — |
 | [google-antigravity/antigravity-sdk-python](https://github.com/google-antigravity/antigravity-sdk-python) | starred | agent, ai, context | high | dependency-candidate |
 | [gubidonius/awesome-n8n-templates](https://github.com/gubidonius/awesome-n8n-templates) | starred | agent, ai, context | high | upstream-comparison, workflow-candidate |
@@ -5514,7 +5517,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [AbuZar-Ansarii/PocketStrike-AI](https://github.com/AbuZar-Ansarii/PocketStrike-AI) | starred | agent, ai, research, security, termux | high | dependency-candidate |
 | [JasonSteving99/nanoclaw](https://github.com/JasonSteving99/nanoclaw) | starred | agent, ai, security, kubernetes | high | dependency-candidate, upstream-comparison |
 | [Dicklesworthstone/flywheel_connectors](https://github.com/Dicklesworthstone/flywheel_connectors) | starred | agent, ai, security, platform | high | — |
-| [BotLibre/BotLibre](https://github.com/BotLibre/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
+| [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
 | [timerloggedout-spec/gh-aw-mcpg_fork](https://github.com/timerloggedout-spec/gh-aw-mcpg_fork) | owned, starred | agent, api-management | high | upstream-comparison, workflow-candidate |
 | [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | starred | agent, context | high | — |
@@ -5992,6 +5995,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [qiskit-community/qiskit-nature](https://github.com/qiskit-community/qiskit-nature) | starred | research | high | dependency-candidate |
 | [R0Y00/Xbox2Windows](https://github.com/R0Y00/Xbox2Windows) | starred | research | high | — |
 | [Research-Astute/glowing-rotary-phone](https://github.com/Research-Astute/glowing-rotary-phone) | starred | research | high | — |
+| [Research-Astute/molecular-biology-research](https://github.com/Research-Astute/molecular-biology-research) | starred | research | high | — |
 | [RinDig/The-Researcher-s-Rate-Calculator](https://github.com/RinDig/The-Researcher-s-Rate-Calculator) | starred | research | high | — |
 | [robi56/awesome-cognitive-science-and-deep-learning](https://github.com/robi56/awesome-cognitive-science-and-deep-learning) | starred | research | high | — |
 | [shadow/shadow](https://github.com/shadow/shadow) | starred | research | high | — |
@@ -6024,7 +6028,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
@@ -6240,6 +6244,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | starred | agent, ai, context | high | dependency-candidate |
 | [emarco177/langgraph-course](https://github.com/emarco177/langgraph-course) | starred | agent, ai, context | high | workflow-candidate |
 | [enescingoz/awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates) | starred | agent, ai, context | high | workflow-candidate |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | starred | agent, ai, context | high | dependency-candidate |
 | [google-antigravity/antigravity-sdk-python](https://github.com/google-antigravity/antigravity-sdk-python) | starred | agent, ai, context | high | dependency-candidate |
 | [gubidonius/awesome-n8n-templates](https://github.com/gubidonius/awesome-n8n-templates) | starred | agent, ai, context | high | upstream-comparison, workflow-candidate |
 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | starred | agent, ai, context | high | dependency-candidate |
@@ -6337,7 +6342,7 @@ Observed: `2026-11-30T15:33:33.792599Z`
 | [timerloggedout-spec/kai9000-orchestrator_fork](https://github.com/timerloggedout-spec/kai9000-orchestrator_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/mcp_fork-Android-iPhone](https://github.com/timerloggedout-spec/mcp_fork-Android-iPhone) | owned | agent, ai, termux | medium | upstream-comparison |
 | [timerloggedout-spec/mobile-agent-testers_fork](https://github.com/timerloggedout-spec/mobile-agent-testers_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
-| [BotLibre/BotLibre](https://github.com/BotLibre/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
+| [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
 | [timerloggedout-spec/gh-aw-mcpg_fork](https://github.com/timerloggedout-spec/gh-aw-mcpg_fork) | owned, starred | agent, api-management | high | upstream-comparison, workflow-candidate |
 | [Fu-Jie/openwebui-extensions](https://github.com/Fu-Jie/openwebui-extensions) | starred | agent, context | high | dependency-candidate |

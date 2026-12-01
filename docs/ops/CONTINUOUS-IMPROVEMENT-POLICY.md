@@ -74,7 +74,7 @@ Promotion requires current immutable SHA, current base/merge relationship, relev
 
 Terminal states: success | clean-no-op | blocked | approval-required | exhausted | stagnated.
 
-Never convert provider failure, skipped review, rate limit, stale SHA, or infrastructure/browser failure into correctness success.
+Classify provider failure, skipped review, rate limit, stale SHA, and infrastructure/browser failure as non-success outcomes; tie correctness claims to independent verification.
 
 ## 7. Reusable adaptation template
 
@@ -99,6 +99,6 @@ Never convert provider failure, skipped review, rate limit, stale SHA, or infras
 
 ## 8. Anti-patterns
 
-Do not dismiss useful lessons solely because they are external; copy external policy without local validation; conflate activity with outcome; overwrite historical evidence; merge on stale-SHA evidence; let throughput optimize correctness; let tool-definition quality masquerade as task success; or let a relationship candidate become an asserted fact.
+Validate useful external lessons locally before adoption; distinguish activity from outcome; preserve historical evidence; require current-SHA evidence for merges; prioritize correctness over throughput; evaluate task outcomes separately from tool-definition quality; validate relationship candidates before asserting facts.
 
 **Owner boundaries:** CRG owns relationship evidence; adaptive-wait owns asynchronous control; evidence-led-monorepo-ops owns repository evidence discipline; ATES owns execution telemetry; TDQS owns tool-definition quality.

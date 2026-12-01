@@ -102,3 +102,25 @@ def test_empty_source_provider_identifiers_are_skipped_safely():
     assert not any(row["provider_id"] == "g4f-endpoint-universe:"
                    for row in population["provider_candidates"])
     assert population["pool_counts"]["g4f_universe_candidates"] == 2
+
+
+def test_bundle_staging_failure_cleans_partial_temp_file(tmp_path, monkeypatch):
+    import scripts.provider_catalog_population as population_compiler
+
+    output = tmp_path / "bundle"
+    output.mkdir()
+    manifest = output / "manifest.json"
+    manifest.write_text('{"generation":"previous"}', encoding="utf-8")
+
+    def fail_fsync(_descriptor):
+        raise OSError("injected_staging_fsync_failure")
+
+    monkeypatch.setattr(population_compiler.os, "fsync", fail_fsync)
+    with pytest.raises(OSError, match="injected_staging_fsync_failure"):
+        population_compiler._write_bundle({
+            output / "population-v1.json": b'{"schema":"provider-model-population/v1"}',
+            manifest: b'{"generation":"new"}',
+        }, manifest)
+
+    assert list(output.glob(".provider-pool-bundle-*.tmp")) == []
+    assert manifest.read_text(encoding="utf-8") == '{"generation":"previous"}'

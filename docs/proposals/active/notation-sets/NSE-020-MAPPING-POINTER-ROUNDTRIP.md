@@ -30,7 +30,7 @@ For source `x` and layer `L`:
 
 `decode_L(encode_L(x), mapping_L) == x`
 
-No decoder may guess ambiguous original characters from a compact surface.
+Reject ambiguous compact surfaces rather than guessing the original characters.
 
 ## Mapping Pointer Index
 

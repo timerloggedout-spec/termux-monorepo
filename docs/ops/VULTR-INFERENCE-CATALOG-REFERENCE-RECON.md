@@ -39,7 +39,7 @@ Incumbent v6.0.0 preserves the canonical population and source evidence as the f
 
 ## VultrInspired v2.0.0
 
-VultrInspired accepts the canonical `provider-model-population/v1` document and emits a repository-native loss-aware catalogue projection. It preserves source identity and evidence classes while exposing structured limits, modalities, capabilities, lifecycle, access evidence, extensions and row-level diagnostics. The projection retains unknown source fields and isolates malformed records.
+VultrInspired accepts the canonical `provider-model-population/v1` document and emits a repository-native loss-aware catalogue projection. It preserves source identity and evidence classes while exposing structured limits, modalities, capabilities, lifecycle, access evidence, extensions and diagnostics. Malformed candidate rows with unusable identities are reported and skipped; invalid population structure, duplicate provider IDs, unresolved provider references or provider/source identity mismatches reject the full projection. The projection retains unknown source fields.
 
 Both variants consume the same source-hash-bound population manifest. The paired runner emits both snapshots and a SHA-256 manifest. Publication stages output files, invalidates the prior manifest before replacing data, and publishes the new manifest last.
 

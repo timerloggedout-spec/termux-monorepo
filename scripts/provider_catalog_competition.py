@@ -38,9 +38,9 @@ def _atomic_write_bundle(files: dict[Path, bytes], manifest_path: Path) -> None:
         for destination, content in files.items():
             destination.parent.mkdir(parents=True, exist_ok=True)
             descriptor, temporary = tempfile.mkstemp(prefix=".provider-catalog-bundle-", suffix=".tmp", dir=destination.parent)
+            staged.append((temporary, destination))
             with os.fdopen(descriptor, "wb") as stream:
                 stream.write(content); stream.flush(); os.fsync(stream.fileno())
-            staged.append((temporary, destination))
         manifest_path.unlink(missing_ok=True)
         for temporary, destination in staged:
             if destination != manifest_path:

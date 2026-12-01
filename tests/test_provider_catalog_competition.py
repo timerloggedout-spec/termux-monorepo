@@ -159,3 +159,25 @@ def test_failed_paired_publication_removes_stale_manifest_for_both_modes(tmp_pat
                 populate_population(source, output)
         assert not manifest.exists()
         monkeypatch.setattr(competition.os, "replace", original_replace)
+
+
+def test_bundle_staging_failure_cleans_partial_temp_file(tmp_path, monkeypatch):
+    import scripts.provider_catalog_competition as competition
+
+    output = tmp_path / "bundle"
+    output.mkdir()
+    manifest = output / "manifest.json"
+    manifest.write_text('{"generation":"previous"}', encoding="utf-8")
+
+    def fail_fsync(_descriptor):
+        raise OSError("injected_staging_fsync_failure")
+
+    monkeypatch.setattr(competition.os, "fsync", fail_fsync)
+    with pytest.raises(OSError, match="injected_staging_fsync_failure"):
+        competition._atomic_write_bundle({
+            output / "incumbent.json": b'{"models":[]}',
+            manifest: b'{"generation":"new"}',
+        }, manifest)
+
+    assert list(output.glob(".provider-catalog-bundle-*.tmp")) == []
+    assert manifest.read_text(encoding="utf-8") == '{"generation":"previous"}'

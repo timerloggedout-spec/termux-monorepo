@@ -58,7 +58,7 @@ Then route the task with **[`docs/icm/CLAUDE.md`](docs/icm/CLAUDE.md)** — one 
 - Both gates must pass before promote (automated CI + local parity):
   - `python3 scripts/ci/repo_gate.py`
   - `python3 scripts/ci/termux_smoke.py`
-- Do not invent work outside `docs/proposals/active/<id>/ITEMS.md` — add a row first.
+- Add a row to `docs/proposals/active/<id>/ITEMS.md` before starting work outside its documented scope.
 - Cite `Implements: <ITEM-ID>` on PRs/commits.
 - **No** wholesale merge of NO-GO mega-PRs (#2, #6) — extract-only.
 - **No** Class 3/4 artifacts in git (session stores, browser profiles, tokens).

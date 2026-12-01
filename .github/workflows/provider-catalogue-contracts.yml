@@ -70,15 +70,23 @@ jobs:
           population_manifest = json.loads((population_dir / "manifest.json").read_text())
           tournament_manifest = json.loads((tournament_dir / "manifest.json").read_text())
 
-          population_digest = hashlib.sha256((population_dir / "population-v1.json").read_bytes()).hexdigest()
+          population_path = population_dir / "population-v1.json"
+          population_digest = hashlib.sha256(population_path.read_bytes()).hexdigest()
           assert population_manifest["population_sha256"] == population_digest
           assert population_manifest["execution"]["network_requests"] == 0
           assert population_manifest["execution"]["credentials_required"] is False
           assert population_manifest["execution"]["inference_calls"] == 0
           assert population["pool_counts"]["inference_admitted_candidates"] == 0
           assert tournament_manifest["schema"] == "provider-catalog-competition-manifest/v2"
+          assert tournament_manifest["source_sha256"] == population_digest
           assert [item["version"] for item in tournament_manifest["variants"]] == ["6.0.0", "2.0.0"]
-          assert all(item["sha256"] for item in tournament_manifest["variants"])
+          for item in tournament_manifest["variants"]:
+              variant_name = pathlib.Path(item["path"])
+              assert variant_name.name == item["path"]
+              variant_path = tournament_dir / variant_name
+              assert variant_path.is_file()
+              variant_digest = hashlib.sha256(variant_path.read_bytes()).hexdigest()
+              assert item["sha256"] == variant_digest
           print(json.dumps({
               "providers": population["pool_counts"]["source_scoped_provider_candidates"],
               "models": population["pool_counts"]["distinct_model_candidates"],

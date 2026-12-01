@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-01T08:39:09Z",
+ "generated_at": "2026-12-01T08:52:43Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -16,7 +16,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-01T08:38:51Z",
+   "oldest_queued_at": "2026-12-01T08:52:41Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -30,22 +30,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
-   "in_progress": 16,
+   "queued": 1,
+   "in_progress": 11,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "Agent Throughput Evidence": 2,
-    "n8n SHE bridge": 1,
-    "Foresight Evidence Spine": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 19
+  "queued": 3,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -107,7 +102,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 24,
+  "default_t4": 12,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

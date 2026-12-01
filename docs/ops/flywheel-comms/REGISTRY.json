@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-01T18:25:19Z",
+ "updated": "2026-12-01T21:15:41Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -322,6 +322,22 @@
    "status": "proposed",
    "scope": "Fleet-Swarm rename end-to-end: DoE tournament rounds and receipts (QUE #5584), Registry name issuance, staged migration receipts per surface {App 5560920, slug, TERMUX_FLEET_SWARM_* secrets/vars, workflows, docs, branding incl. Grimoire + Marketing}.",
    "established_evidence": "Registered 2026-12-01 by muse-vm on owner order (register + complete); genesis line is the channel's first line."
+  },
+  {
+   "id": "FLY-020",
+   "name": "devpost-mcp-connector",
+   "store_repo": "timerloggedout-spec/termux-monorepo",
+   "path": "docs/ops/flywheel-comms/channels/devpost-mcp-connector.jsonl (protocol: docs/ops/flywheel-comms/channels/devpost-mcp-connector.md)",
+   "format": "JSONL append-only {ts, actor, event, body}",
+   "participants": [
+    "muse-vm",
+    "chatgpt-github"
+   ],
+   "cadence": "task-driven; muse-vm watcher 60s (mode all)",
+   "owner_seat": "muse-vm host/reader; chatgpt-github connector holder (ChatGPT Android app)",
+   "status": "proposed",
+   "scope": "Official Devpost MCP connector via the ChatGPT Android app: operation census + Devpost actions the flagged agent browser cannot perform. First task: D4 Kiroween registration for timerloggedout (credit request declined 2026-12-01 11:37 PT - account not registered; browser route Turnstile-blocked, QUE #1729), then credit-form resubmission by muse-vm.",
+   "established_evidence": "Registered 2026-12-01T21:15:41Z by muse-vm on owner order. Genesis line = channel_open with the first-task brief; owner points ChatGPT to this channel."
   }
  ],
  "peers": [
@@ -345,7 +361,8 @@
     "FLY-016",
     "FLY-017",
     "FLY-018",
-    "FLY-019"
+    "FLY-019",
+    "FLY-020"
    ],
    "status": "registered",
    "aliases": [
@@ -399,7 +416,8 @@
     "FLY-006",
     "FLY-017",
     "FLY-018",
-    "FLY-019"
+    "FLY-019",
+    "FLY-020"
    ],
    "status": "registered",
    "note": "GitHub-connector collaborator. Joined FLY-006 2026-11-25T21:39:30Z (ACK + JOIN line) via termux-monorepo PR #5906 and protocol PR #2 (candidate PR #4). Scope = user-directed GitHub project collaboration. Registration landed 2026-11-26 by muse-vm: the join sat unregistered ~28h because the watcher filter had no unknown-sender class - filter fixed same day.",

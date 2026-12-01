@@ -3,7 +3,7 @@
 **Lane:** `refTemplates/smods/`  
 **Disposition:** metadata-only research references; candidate patterns for CEEL-006  
 **Work item:** `CCEL-006` — FOSS template inspiration, benefit compounding, and evolutionary reuse  
-**Reviewed:** 2026-11-21
+**Reviewed:** 2026-12-01
 
 This file records external sources that inform repository-native evaluation, provenance, and release-assurance work. These records are citations and research inputs. They are not runtime dependencies, adopted implementations, or live gitlinks.
 
@@ -14,6 +14,8 @@ This file records external sources that inform repository-native evaluation, pro
 | Notary — GitLab Transcend showcase | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43637140/showcase | README describes signed canonical receipts, a tamper-evident ledger, human approval over exact commit/receipt/image digests, and an independent 14-check verifier. | **Pattern candidate** — integrity witness and release-approval design |
 | ShipProof — GitLab Transcend showcase | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase | Feature MR: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase/-/merge_requests/62 | **Pattern candidate** — independent acceptance missions, exact-revision evidence, post-deploy replay, and production monitoring |
 | Unresolved Transcend showcase candidate | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43452298/showcase | Public page and README retrieval returned cache-miss errors during review on 2026-11-21. | **Unverified / pending recon** — citation retained; content and fit remain unassessed |
+
+| GVS5H — ledger-based zero-shot self-orchestration | https://github.com/slee-persis/GVS5H/tree/40ec3d29a809e0c0a64a4f360fae3085d8f2464f | README, method paper, and NOTICE at immutable commit `40ec3d29a809e0c0a64a4f360fae3085d8f2464f`. | **Pattern candidate** — fresh-context manager/worker control over a shared task ledger; DoE pool tournament adaptation in `docs/ops/GVS5H-DOE-POOL-TOURNAMENT-INTEGRATION.md` |
 
 ## Evidence boundary
 
@@ -32,6 +34,20 @@ The MR diff substantiates the cart feature and its tests; it does not establish 
 ### Unresolved candidate
 
 The showcase at `43452298` could not be retrieved during this review. Preserve the URL as a discovery lead and assign no capability claims or score until its README, source, and execution evidence are available.
+
+## GVS5H — ledger-based self-orchestration
+
+**Immutable source:** `slee-persis/GVS5H@40ec3d29a809e0c0a64a4f360fae3085d8f2464f`.
+
+The README and paper describe a manager that writes a plan and task list, fresh-context workers that read the shared ledger plus one assigned task, manager reconciliation between worker calls, and an independent verifier that feeds deterministic results back into the loop. Worker execution is serial through the manager-controlled task list; the pattern is shared-state coordination rather than peer-to-peer worker messaging.
+
+**License boundary from NOTICE.md:**
+
+- `codebase/v2-current/` and `codebase/v1-be9dfa2/`: MIT.
+- `paper/`, `assets/`, and `runs/`: CC BY 4.0.
+- `codebase/livecodebench/`, benchmark problem statements, and paper template dependencies retain their own terms.
+
+**Adaptation disposition:** metadata-only source reference. Extract the orchestration pattern into repository-native DoE contracts. Source code, benchmark tasks, paper figures, and run workspaces remain in their original source scope. Source-reported benchmark results receive zero prior weight in repository-local DoE standings.
 
 ## Patterns worth testing in this repository
 
@@ -83,6 +99,10 @@ Run each treatment against the repository-native baseline with shared cohort ide
 - Preserve the distinction between source-reported claims, directly inspected code, executed tests, and independently reproduced results.
 
 ## Citation links
+
+- GVS5H README: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/README.md
+- GVS5H method paper: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/paper/paper_latest.tex
+- GVS5H NOTICE: https://github.com/slee-persis/GVS5H/blob/40ec3d29a809e0c0a64a4f360fae3085d8f2464f/NOTICE.md
 
 - Notary showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43637140/showcase
 - ShipProof showcase: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/40623268/showcase

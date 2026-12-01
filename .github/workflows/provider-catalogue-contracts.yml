@@ -1,0 +1,89 @@
+name: provider catalogue contracts
+
+on:
+  pull_request:
+    paths:
+      - "scripts/provider_catalog_population.py"
+      - "scripts/provider_catalog_competition.py"
+      - "scripts/provider_model_catalog_vultr_inspired.py"
+      - "tests/test_provider_catalog_*.py"
+      - "tests/test_provider_model_catalog_vultr_inspired.py"
+      - "ops/challenge/desk-feed.json"
+      - "ops/quota/registry.json"
+      - "data/g4f-working/**"
+      - ".github/workflows/provider-catalogue-contracts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: provider-catalogue-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalogue:
+    name: focused catalogue tests and artifact build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install focused test runner
+        run: python -m pip install pytest
+
+      - name: Run catalogue regression suite
+        run: >-
+          python -m pytest -q
+          tests/test_provider_catalog_population.py
+          tests/test_provider_catalog_competition.py
+          tests/test_provider_model_catalog_vultr_inspired.py
+
+      - name: Build full provider population
+        run: |
+          python scripts/provider_catalog_population.py \
+            --output-dir "$RUNNER_TEMP/provider-population"
+
+      - name: Build paired catalogue variants
+        run: |
+          python -m scripts.provider_catalog_competition \
+            --population-input "$RUNNER_TEMP/provider-population/population-v1.json" \
+            --output-dir "$RUNNER_TEMP/provider-tournament"
+
+      - name: Verify artifact hashes and execution boundary
+        run: |
+          python - "$RUNNER_TEMP/provider-population" "$RUNNER_TEMP/provider-tournament" <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import sys
+
+          population_dir, tournament_dir = map(pathlib.Path, sys.argv[1:])
+          population = json.loads((population_dir / "population-v1.json").read_text())
+          population_manifest = json.loads((population_dir / "manifest.json").read_text())
+          tournament_manifest = json.loads((tournament_dir / "manifest.json").read_text())
+
+          population_digest = hashlib.sha256((population_dir / "population-v1.json").read_bytes()).hexdigest()
+          assert population_manifest["population_sha256"] == population_digest
+          assert population_manifest["execution"]["network_requests"] == 0
+          assert population_manifest["execution"]["credentials_required"] is False
+          assert population_manifest["execution"]["inference_calls"] == 0
+          assert population["pool_counts"]["inference_admitted_candidates"] == 0
+          assert tournament_manifest["schema"] == "provider-catalog-competition-manifest/v2"
+          assert [item["version"] for item in tournament_manifest["variants"]] == ["6.0.0", "2.0.0"]
+          assert all(item["sha256"] for item in tournament_manifest["variants"])
+          print(json.dumps({
+              "providers": population["pool_counts"]["source_scoped_provider_candidates"],
+              "models": population["pool_counts"]["distinct_model_candidates"],
+              "universe_candidates": population["pool_counts"]["g4f_universe_candidates"],
+              "variants": [item["version"] for item in tournament_manifest["variants"]],
+              "population_sha256": population_digest,
+          }, sort_keys=True))
+          PY

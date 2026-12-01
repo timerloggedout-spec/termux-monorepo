@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T07:45:44Z)
+# Lane matrix status (2026-12-01T07:46:34Z)
 
-- Master: `36819ba92670f50fe239c98bcd18b2b2aa708975`
+- Master: `dc543715b1d9203f905ee69b17a6546df65fbf8d`
 - Open PRs: **596**
 - Oldest: #47 (117.67d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 

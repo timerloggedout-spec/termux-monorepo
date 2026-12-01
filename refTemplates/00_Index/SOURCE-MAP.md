@@ -21,8 +21,10 @@ The Flywheel slot is metadata-first and tracks a composable stack; it is not a r
 
 | Local catalogue | Role |
 |---|---|
-| Incumbent v5.0.0 | Existing multi-provider collector |
-| VultrInspired v1.0.0 | Native offline projection and DoE competitor |
+| Incumbent v6.0.0 | Full-pool canonical candidate population |
+| VultrInspired v2.0.0 | Full-pool source-scoped offline projection and DoE competitor |
+
+The Incumbent v5.0.0 / VultrInspired v1.0.0 pair remains available for the separate v5-input observation mode.
 
 | Reference source | Pinned revision |
 |---|---|

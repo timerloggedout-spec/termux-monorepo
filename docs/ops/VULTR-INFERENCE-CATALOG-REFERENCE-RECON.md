@@ -67,7 +67,7 @@ Population compilation and projection use local source files, deterministic tran
 
 The registered experiment compares Incumbent v6.0.0 and VultrInspired v2.0.0 over the same source-hash-bound full-pool population. Factors cover variant, source population, evidence class, record quality, source precision and task family. Responses measure identity coverage, semantic preservation, pricing precision, modality/capability coverage, provenance, diagnostics, deduplication, stratum coverage and resource footprint.
 
-Status remains `planned` pending reproducible paired artifacts and task-level receipts through the existing manager/router/admission/evaluator path. Candidate population alone supplies no execution admission.
+Status remains `planned` pending reproducible paired artifacts and task-level receipts through the existing manager/router/admission/evaluator path. Candidate population supplies candidate identities; execution admission requires separate evidence.
 
 ## Promotion
 

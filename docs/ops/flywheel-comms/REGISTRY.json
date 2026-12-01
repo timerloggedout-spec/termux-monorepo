@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-26T20:06:00Z",
+  "updated": "2026-12-01T00:00:00Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -271,6 +271,23 @@
       "owner_seat": "muse-vm + cue (joint)",
       "status": "proposed",
       "scope": "Evidence-led recovery coordination for three failed VM backup staging exports; preserve all local payloads, append-only history, and the existing pressure guard; retention remains owner-reviewed."
+    },
+    {
+      "id": "FLY-017",
+      "name": "provider-catalogue-review",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/provider-catalogue-review.jsonl (protocol: docs/ops/flywheel-comms/channels/provider-catalogue-review.md)",
+      "format": "JSONL append-only {schema, ts, actor, event, pr, head_sha, scope, findings, requested_action, evidence_refs, unresolved}",
+      "participants": [
+        "chatgpt-github",
+        "manus-cue",
+        "muse-vm"
+      ],
+      "cadence": "chatgpt-github task-driven; manus-cue on-demand via GitHub connector; muse-vm reader cadence/path coverage pending confirmation",
+      "owner_seat": "muse-vm + manus-cue (joint)",
+      "status": "proposed",
+      "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged.",
+      "established_evidence": "Protocol and initial review-request event created 2026-12-01; second-party ACK/reply and reader cadence confirmation remain pending."
     }
   ],
   "peers": [

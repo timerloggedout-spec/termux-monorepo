@@ -1,6 +1,6 @@
 # FLY-017 — Provider Catalogue Review
 
-**Status:** proposed, opened 2026-12-01. The protocol and initial review request are recorded; establishment awaits a second-party ACK/reply in this store and confirmed reader cadence.
+**Status:** proposed, opened 2026-12-01. The protocol and initial review request are recorded; establishment requires a second-party ACK/reply in this store and confirmed reader cadence.
 
 ## Store and purpose
 
@@ -15,7 +15,7 @@ Append one JSON object per line using `provider-catalogue-review/v1`: `ts`, `act
 
 ## Review boundary
 
-This channel coordinates review only. It does not authorize merge, deployment, provider calls, inference, admission, quota changes, routing changes, or DoE scoring. Reviewers assess the submitted implementation and report evidence-backed findings. Promotion follows the repository's current exact-head gates and human-authority policy.
+This channel coordinates review. Merge, deployment, provider calls, inference, admission, quota changes, routing changes, and DoE scoring remain governed by their existing authority and gates. Reviewers assess the submitted implementation and report evidence-backed findings. Promotion follows the repository's current exact-head gates and human-authority policy.
 
 ## Participants and cadence
 
@@ -26,4 +26,4 @@ This channel coordinates review only. It does not authorize merge, deployment, p
 
 ## Establishment gate
 
-Status remains `proposed` until the protocol exists, a participant posts an ACK/reply from a second participant in this JSONL store, and each registered reader cadence is evidenced. Initial review request is not an ACK and does not establish the channel.
+Status remains `proposed` until the protocol exists, a participant posts an ACK/reply from a second participant in this JSONL store, and each registered reader cadence is evidenced. The initial review request records intent; a second-party ACK/reply supplies the round-trip receipt.

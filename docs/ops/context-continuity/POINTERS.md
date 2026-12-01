@@ -17,7 +17,7 @@ Minimal-token index for a fresh or rotated context. Every entry is a location, n
 - **Feed publication:** GitHub automations publish the relays feed to the org pages (confirmations live there, not in chat)
 
 ## Registries
-- **Flywheel comms:** `docs/ops/flywheel-comms/REGISTRY.json` @monorepo master (FLY-001 que-dispatch · FLY-002 mesh-requests · FLY-003 backup-relays-feed · FLY-004 mesh-probe-state · FLY-005 cue-comms) + `POLICY.md` beside it
+- **Flywheel comms:** `docs/ops/flywheel-comms/REGISTRY.json` @monorepo master; FLY-001…FLY-017 are issued in the canonical registry, including FLY-017 provider-catalogue-review (`docs/ops/flywheel-comms/channels/provider-catalogue-review.jsonl`); `POLICY.md` defines registration and establishment gates
 - **Endpoints:** endpoints-db in monorepo (9,588 rows; mapped 6,145 / unmapped 3,443)
 - **Skills:** canonical home = monorepo (PR #5721, merge pending); local cache `~/workspace/skills-library/` (`search.py`, `search-index.json`, log every use in `USAGE.jsonl`)
 

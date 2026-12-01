@@ -4,9 +4,11 @@ import importlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from scripts.ops import provider_pool_runtime_gate as runtime_gate
 
 app_module = importlib.import_module("llm_api_hub.server.app")
 providers = importlib.import_module("llm_api_hub.server.research_providers")
@@ -17,24 +19,91 @@ def client():
     return TestClient(app_module.app)
 
 
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
+def _pool_candidate(provider, model):
+    population, _ = runtime_gate.load_population()
+    rows = [row for row in population["model_candidates"]
+            if row.get("source_provider_id", "").casefold() == provider.casefold()]
+    return next((row for row in rows if row.get("model_id") == model), rows[0] if rows else None)
+
+
 def entry(**updates):
+    provider, model = updates.get("provider", "groq"), updates.get("model", DEFAULT_MODEL)
+    now = datetime.now(timezone.utc)
+    candidate = _pool_candidate(provider, model)
     value = {
-        "provider": "groq", "model": "llama-3.3-70b-versatile",
+        "provider": provider, "model": model,
         "free_account_verified": True, "terms_accepted": True,
         "data_class": "public",
-        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=2)).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "expires_at": (now + timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+        "pool_candidate_id": candidate.get("candidate_id") if candidate else None,
+        "pool_provider_id": candidate.get("provider_id") if candidate else None,
+        "pool_source_provider_id": candidate.get("source_provider_id") if candidate else None,
+        "quota_evidence": {
+            "provider": provider, "model": model, "horizon": "H0",
+            "evidence_status": "confirmed", "limit": 100, "used": 0,
+            "observed_at": now.isoformat().replace("+00:00", "Z"),
+            "reset_at": (now + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+        },
+        "cost_evidence": {
+            "provider": provider, "model": model, "evidence_status": "confirmed",
+            "price_classification": "free_zero_price", "currency": "USD",
+            "max_cost_usd": 0, "observed_at": now.isoformat().replace("+00:00", "Z"),
+            "source_url": "https://example.test/verified-zero-price",
+        },
     }
     value.update(updates)
     return value
 
 
+@pytest.fixture(autouse=True)
+def fresh_runtime_gate_receipt(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    path = tmp_path / "runtime-gates.json"
+    path.write_text(json.dumps({
+        "schema": runtime_gate.GATE_SCHEMA,
+        "generated_at": (now - timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
+        "expires_at": (now + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+        "gate_status": dict(runtime_gate.REQUIRED_GATES),
+        "evidence_refs": {gate: f"fixture:{gate}" for gate in runtime_gate.REQUIRED_GATES},
+    }))
+    monkeypatch.setenv("LLM_API_HUB_PROVIDER_RUNTIME_GATES", str(path))
+    # Test-only transport fixtures inject a trusted verifier; production defaults to deny.
+    monkeypatch.setattr(runtime_gate, "_receipt_provenance_verified", lambda _receipt: True)
+
+
 def policy_file(tmp_path, entries):
     path = tmp_path / "admission.json"
-    path.write_text(json.dumps({"schema": "research-provider-admission/v1", "entries": entries}))
+    path.write_text(json.dumps({"schema": providers.SCHEMA, "entries": entries}))
     return path
 
 
-def request_body(model="groq/llama-3.3-70b-versatile", **kwargs):
+@pytest.mark.parametrize("receipt_kind", ["missing", "untrusted"])
+def test_admitted_models_does_not_read_credentials_before_runtime_receipt_trust(
+    tmp_path, monkeypatch, receipt_kind
+):
+    monkeypatch.setenv("GROQ_API_KEY", "must-not-be-read")
+    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry()])))
+    if receipt_kind == "missing":
+        monkeypatch.delenv("LLM_API_HUB_PROVIDER_RUNTIME_GATES", raising=False)
+    else:
+        monkeypatch.setattr(runtime_gate, "_receipt_provenance_verified", lambda _receipt: False)
+
+    real_os = providers.os
+
+    class GuardedEnviron:
+        def get(self, key, default=None):
+            if key in providers.ENDPOINTS["groq"][1]:
+                raise AssertionError("provider credential read before runtime gates")
+            return real_os.environ.get(key, default)
+
+    monkeypatch.setattr(providers, "os", SimpleNamespace(environ=GuardedEnviron()))
+    assert providers.admitted_models() == []
+
+
+def request_body(model=f"groq/{DEFAULT_MODEL}", **kwargs):
     return {"model": model, "messages": [{"role": "user", "content": "hello"}], **kwargs}
 
 
@@ -48,13 +117,13 @@ def test_exact_admission_invokes_pinned_transport_and_supports_sse(client, monke
         return {"id": "fixed", "choices": [{"message": {"role": "assistant", "content": "hello back"}, "finish_reason": "stop"}]}
 
     monkeypatch.setattr(providers, "post_json", fake)
-    assert "groq/llama-3.3-70b-versatile" in [m["id"] for m in client.get("/v1/models").json()["data"]]
+    assert f"groq/{DEFAULT_MODEL}" in [m["id"] for m in client.get("/v1/models").json()["data"]]
     response = client.post("/v1/chat/completions", json=request_body(stream=True))
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/event-stream")
     assert "hello back" in response.text and "data: [DONE]" in response.text
     assert calls[0][0] == providers.ENDPOINTS["groq"][0]
-    assert calls[0][1]["model"] == "llama-3.3-70b-versatile"
+    assert calls[0][1]["model"] == DEFAULT_MODEL
     assert calls[0][2] == "do-not-leak"
 
 
@@ -110,7 +179,7 @@ def test_upstream_errors_are_sanitized(client, monkeypatch, tmp_path, status, ex
 def test_text_only_public_payload_rejected_before_transport(client, monkeypatch, tmp_path):
     monkeypatch.setenv("GROQ_API_KEY", "secret")
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry()])))
-    response = client.post("/v1/chat/completions", json={"model": "groq/llama-3.3-70b-versatile", "messages": [{"role": "user", "content": [{"type": "image_url"}]}]})
+    response = client.post("/v1/chat/completions", json={"model": f"groq/{DEFAULT_MODEL}", "messages": [{"role": "user", "content": [{"type": "image_url"}]}]})
     assert response.status_code == 400
 
 # Model spellings are asserted against the checked-in MSM-010 research snapshot.
@@ -162,8 +231,8 @@ def test_retry_after_preserved_safely(client, monkeypatch, tmp_path):
     assert r.status_code == 429 and r.headers["retry-after"] == "17"
 
 @pytest.mark.parametrize(("provider", "model", "secret", "expected_url"), [
-    ("huggingface", "openai/gpt-oss-120b:groq", "HF_TOKEN", "https://router.huggingface.co/v1/chat/completions"),
-    ("cerebras", "gpt-oss-120b", "CEREBRAS_API_KEY", "https://api.cerebras.ai/v1/chat/completions"),
+    ("huggingface", "BSC-LT/ALIA-40b-instruct-2606", "HF_TOKEN", "https://router.huggingface.co/v1/chat/completions"),
+    ("cerebras", "llama-3.3-70b", "CEREBRAS_API_KEY", "https://api.cerebras.ai/v1/chat/completions"),
     ("nvidia", "google/gemma-4-31b-it", "NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1/chat/completions"),
 ])
 def test_new_provider_uses_fixed_endpoint_and_exact_admission(client, monkeypatch, tmp_path, provider, model, secret, expected_url):
@@ -195,12 +264,7 @@ def test_nvidia_research_ids_use_gated_native_route(client, monkeypatch, tmp_pat
     assert calls == [("https://integrate.api.nvidia.com/v1/chat/completions", model, "nim-alias-key")]
 
 @pytest.mark.parametrize(("provider", "model", "secret", "expected_url"), [
-    ("aion", "aion-labs/aion-3.5", "AION_API_KEY", "https://api.aionlabs.ai/v1/chat/completions"),
-    ("llm7", "turbo", "LLM7_API_TOKEN", "https://api.llm7.io/v1/chat/completions"),
-    ("zai", "glm-5.3", "ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions"),
-    ("modelscope", "Qwen/Qwen3.5-35B-A3B", "MODELSCOPE_TOKEN", "https://api-inference.modelscope.ai/v1/chat/completions"),
-    ("siliconflow", "openai/gpt-oss-120b", "SILICONFLOW_API_KEY", "https://api.siliconflow.com/v1/chat/completions"),
-    ("kilo", "google/gemma-4-26b-a4b-it:free", "KILO_API_KEY", "https://ai-gateway.kilo.ai/api/v1/chat/completions"),
+    ("llm7", "default", "LLM7_API_TOKEN", "https://api.llm7.io/v1/chat/completions"),
 ])
 def test_remaining_openai_compatible_routes_use_fixed_official_endpoint(client, monkeypatch, tmp_path, provider, model, secret, expected_url):
     monkeypatch.setenv(secret, "not-for-output")
@@ -210,6 +274,25 @@ def test_remaining_openai_compatible_routes_use_fixed_official_endpoint(client, 
     response = client.post("/v1/chat/completions", json=request_body(f"{provider}/{model}"))
     assert response.status_code == 200
     assert calls == [(expected_url, model, "not-for-output")]
+
+
+@pytest.mark.parametrize(("provider", "model", "secret"), [
+    ("aion", "aion-labs/aion-3.5", "AION_API_KEY"),
+    ("mistral", "mistral-large-latest", "MISTRAL_API_KEY"),
+    ("zai", "glm-5.3", "ZAI_API_KEY"),
+    ("modelscope", "Qwen/Qwen3.5-35B-A3B", "MODELSCOPE_TOKEN"),
+    ("siliconflow", "openai/gpt-oss-120b", "SILICONFLOW_API_KEY"),
+    ("kilo", "google/gemma-4-26b-a4b-it:free", "KILO_API_KEY"),
+])
+def test_provider_without_exact_pool_candidate_stays_blocked(client, monkeypatch, tmp_path, provider, model, secret):
+    monkeypatch.setenv(secret, "must-not-be-used")
+    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry(provider=provider, model=model)])))
+    calls = []
+    monkeypatch.setattr(providers, "post_json", lambda *args: calls.append(args))
+    response = client.post("/v1/chat/completions", json=request_body(f"{provider}/{model}"))
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "provider_gate_blocked"
+    assert calls == []
 
 
 @pytest.mark.parametrize('provider', sorted(providers.ENDPOINTS))
@@ -224,7 +307,7 @@ def test_every_registered_native_prefix_reaches_admission_not_router(client, mon
 def test_cloudflare_missing_account_is_not_listed_or_sent(client, monkeypatch, tmp_path):
     monkeypatch.setenv('CLOUDFLARE_API_TOKEN', 'synthetic-cf')
     monkeypatch.delenv('CLOUDFLARE_ACCOUNT_ID', raising=False)
-    model = '@cf/meta/synthetic-model'
+    model = '@cf/aisingapore/gemma-sea-lion-v4-27b-it'
     monkeypatch.setenv('LLM_API_HUB_PROVIDER_POLICY', str(policy_file(tmp_path, [entry(provider='cloudflare', model=model)])))
     response = client.post('/v1/chat/completions', json=request_body(f'cloudflare/{model}'))
     assert response.status_code == 503

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from collections import Counter
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -18,7 +19,8 @@ except ImportError:
     import provider_extensions  # type: ignore
     import typhoon_protocol  # type: ignore
 
-SCHEMA = "research-provider-admission/v1"
+SCHEMA = "research-provider-admission/v2"
+_GATE_RECEIPT_UNSET = object()
 ENDPOINTS = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", ("GROQ_API_KEY",)),
     "huggingface": ("https://router.huggingface.co/v1/chat/completions", ("HUGGINGFACE_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_API_TOKEN", "HF_TOKEN")),
@@ -81,23 +83,30 @@ def admitted_models() -> list[str]:
     entries = policy["entries"]
     identities = [(e.get("provider"), e.get("model")) for e in entries if _entry_valid(e)]
     # Any duplicate identity is ambiguous, so never let first/last entry win.
-    duplicates = {identity for identity in identities if identities.count(identity) > 1}
+    duplicates = {identity for identity, count in Counter(identities).items() if count > 1}
+    from scripts.ops import provider_pool_runtime_gate
+    gate_receipt = provider_pool_runtime_gate._load_gate_receipt()
     now, result = datetime.now(timezone.utc), []
     for entry in entries:
         if not _entry_valid(entry):
             continue
         provider, model = entry["provider"], entry["model"]
-        if (provider, model) in duplicates or not any(os.environ.get(k) for k in ENDPOINTS[provider][1]):
+        if (provider, model) in duplicates:
             continue
         try:
-            _validate_entry(entry, provider, model, now)
+            _validate_entry(entry, provider, model, now, gate_receipt=gate_receipt)
         except ProviderAdmissionError:
+            continue
+        if not any(os.environ.get(k) for k in ENDPOINTS[provider][1]):
             continue
         result.append(f"{provider}/{model}")
     return result
 
 
-def _validate_entry(entry: Mapping[str, Any], provider: str, model: str, now: datetime) -> None:
+def _validate_entry(
+    entry: Mapping[str, Any], provider: str, model: str, now: datetime,
+    *, gate_receipt: Any = _GATE_RECEIPT_UNSET, root: Path | None = None,
+) -> None:
     if entry.get("provider") != provider or entry.get("model") != model:
         raise ProviderAdmissionError(403, "native provider model is not admitted", "provider_not_admitted")
     if entry.get("free_account_verified") is not True or entry.get("terms_accepted") is not True or entry.get("data_class") != "public":
@@ -116,6 +125,17 @@ def _validate_entry(entry: Mapping[str, Any], provider: str, model: str, now: da
         raise ProviderAdmissionError(403, "native provider admission is expired or invalid", "provider_not_admitted")
     if expires <= now:
         raise ProviderAdmissionError(403, "native provider admission is expired or invalid", "provider_not_admitted")
+
+    from scripts.ops import provider_pool_runtime_gate
+    gate_kwargs: dict[str, Any] = {}
+    if gate_receipt is not _GATE_RECEIPT_UNSET:
+        gate_kwargs["gate_receipt"] = gate_receipt
+    if root is not None:
+        gate_kwargs["root"] = root
+    try:
+        provider_pool_runtime_gate.validate_runtime_entry(entry, provider, model, now, **gate_kwargs)
+    except Exception:
+        raise ProviderAdmissionError(403, "native provider runtime gates are not satisfied", "provider_gate_blocked")
 
     if provider == "cloudflare":
         try:

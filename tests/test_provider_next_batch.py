@@ -80,6 +80,10 @@ def test_sambanova_requires_separate_provider_key_even_with_admin_access(monkeyp
     monkeypatch.setenv('LLM_API_HUB_PROVIDER_POLICY', str(path))
     monkeypatch.setenv('GH_TOKEN', 'synthetic-administrator-key')
     monkeypatch.delenv('SAMBANOVA_API_KEY', raising=False)
+    # This synthetic test isolates provider-key separation; the gate's
+    # fail-closed behavior is covered by dedicated runtime-admission tests.
+    from scripts.ops import provider_pool_runtime_gate
+    monkeypatch.setattr(provider_pool_runtime_gate, 'validate_runtime_entry', lambda *_args, **_kwargs: None)
     with pytest.raises(runtime.ProviderAdmissionError) as error:
         runtime.authorize('sambanova', model)
     assert error.value.status == 503

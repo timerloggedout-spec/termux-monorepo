@@ -1,0 +1,224 @@
+from __future__ import annotations
+
+import json
+import socket
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from llm_api_hub.server import research_providers
+from scripts.ops import provider_pool_runtime_gate as gate
+
+
+def _candidate(provider: str = "groq", model: str = "openai/gpt-oss-120b") -> dict:
+    population, _ = gate.load_population()
+    return next(
+        row for row in population["model_candidates"]
+        if row.get("source_provider_id", "").casefold() == provider.casefold()
+        and row.get("model_id") == model
+    )
+
+
+def _stamp(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _valid_receipt(now: datetime) -> dict:
+    return {
+        "schema": gate.GATE_SCHEMA,
+        "generated_at": _stamp(now - timedelta(minutes=1)),
+        "expires_at": _stamp(now + timedelta(hours=1)),
+        "gate_status": dict(gate.REQUIRED_GATES),
+        "evidence_refs": {name: f"fixture:{name}" for name in gate.REQUIRED_GATES},
+    }
+
+
+def _valid_entry(candidate: dict, now: datetime) -> dict:
+    provider, model = candidate["source_provider_id"].casefold(), candidate["model_id"]
+    return {
+        "provider": provider,
+        "model": model,
+        "pool_candidate_id": candidate["candidate_id"],
+        "pool_provider_id": candidate["provider_id"],
+        "pool_source_provider_id": candidate["source_provider_id"],
+        "quota_evidence": {
+            "provider": provider,
+            "model": model,
+            "horizon": "H0",
+            "evidence_status": "confirmed",
+            "limit": 100,
+            "used": 0,
+            "observed_at": _stamp(now),
+            "reset_at": _stamp(now + timedelta(hours=1)),
+        },
+        "cost_evidence": {
+            "provider": provider,
+            "model": model,
+            "evidence_status": "confirmed",
+            "price_classification": "free_zero_price",
+            "currency": "USD",
+            "max_cost_usd": 0,
+            "observed_at": _stamp(now),
+            "source_url": "https://example.test/verified-zero-price",
+        },
+    }
+
+
+def test_canonical_pool_census_and_reference_only_rows_are_preserved(monkeypatch):
+    monkeypatch.delenv("LLM_API_HUB_PROVIDER_POLICY", raising=False)
+    monkeypatch.delenv("LLM_API_HUB_PROVIDER_RUNTIME_GATES", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "never-echo-this-credential")
+
+    def no_network(*_args, **_kwargs):
+        pytest.fail("runtime projection attempted network access")
+
+    monkeypatch.setattr(urllib.request, "urlopen", no_network)
+    monkeypatch.setattr(socket, "create_connection", no_network)
+    report = gate.build_report()
+
+    summary = report["summary"]
+    assert summary["quota_service_records"] == 172
+    assert summary["unique_service_ids"] == 172
+    assert summary["distinct_service_provider_keys"] == 118
+    assert summary["model_lane_service_records"] == 98
+    assert summary["source_scoped_provider_candidates"] == 334
+    assert summary["model_candidates"] == 13_829
+    assert summary["reference_only_model_candidates"] == 4_241
+    assert summary["g4f_universe_candidates"] == 9_588
+    assert summary["route_registered_model_candidates"] == 771
+    assert summary["network_requests"] == 0
+    assert summary["credential_values_read"] == 0
+    assert summary["inference_calls"] == 0
+    assert any(row["reference_only"] for row in report["model_candidates"])
+    assert report["policy"]["reference_only_candidates_retained"] is True
+    assert all(row["credential_state"] == "not_read" for row in report["model_candidates"])
+    assert all(row["inference_attempted"] is False for row in report["model_candidates"])
+    assert "never-echo-this-credential" not in json.dumps(report, sort_keys=True)
+
+
+def test_source_scoped_candidate_lookup_is_exact_and_cached():
+    candidate = _candidate()
+    assert gate.find_candidate(candidate["candidate_id"], "GROQ", candidate["model_id"]) == candidate
+    assert gate.find_candidate(candidate["candidate_id"], "groq-shadow", candidate["model_id"]) is None
+    assert gate.find_candidate(candidate["candidate_id"], "groq", candidate["model_id"] + "-other") is None
+    assert gate.find_candidate("not-a-candidate", "groq", candidate["model_id"]) is None
+
+
+def test_full_entry_semantics_allow_only_that_candidate_with_test_only_verifier(monkeypatch):
+    now = datetime.now(timezone.utc)
+    candidate = _candidate()
+    entry = _valid_entry(candidate, now)
+    receipt = _valid_receipt(now)
+
+    # Isolate the future trusted-verifier contract; production defaults to deny.
+    monkeypatch.setattr(gate, "_receipt_provenance_verified", lambda _receipt: True)
+    assert gate.get_runtime_blockers(entry, "groq", candidate["model_id"], now,
+                                     gate_receipt=receipt) == []
+    assert gate.find_candidate(entry["pool_candidate_id"], "groq", candidate["model_id"])
+
+
+def test_readiness_report_denies_duplicate_exact_policy_identities(monkeypatch):
+    now = datetime.now(timezone.utc)
+    candidate = _candidate()
+    entry = _valid_entry(candidate, now)
+    entry.update({
+        "free_account_verified": True,
+        "terms_accepted": True,
+        "data_class": "public",
+        "expires_at": _stamp(now + timedelta(hours=1)),
+    })
+    receipt = _valid_receipt(now)
+    monkeypatch.setattr(gate, "_receipt_provenance_verified", lambda _receipt: True)
+
+    report = gate.build_report(policy_entries=[entry, dict(entry)], gate_receipt=receipt, now=now)
+    row = next(row for row in report["model_candidates"] if row["candidate_id"] == candidate["candidate_id"])
+
+    assert row["exact_policy_present"] is True
+    assert row["runtime_gate_clear"] is False
+    assert "duplicate_policy_identity" in row["blockers"]
+    assert report["summary"]["runtime_gate_clear_model_candidates"] == 0
+
+
+def test_complete_json_statuses_do_not_authenticate_release_receipt():
+    now = datetime.now(timezone.utc)
+    receipt = _valid_receipt(now)
+
+    assert gate._receipt_provenance_verified(receipt) is False
+    assert gate._gate_reason(receipt, now) == "runtime_release_gates_untrusted"
+
+
+def test_missing_or_stale_exact_model_h0_evidence_blocks_admission():
+    now = datetime.now(timezone.utc)
+    candidate = _candidate()
+    entry = _valid_entry(candidate, now)
+    receipt = _valid_receipt(now)
+
+    entry.pop("quota_evidence")
+    assert "h0_evidence_missing" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+    entry = _valid_entry(candidate, now)
+    entry["quota_evidence"]["observed_at"] = _stamp(now - timedelta(seconds=301))
+    assert "h0_evidence_stale" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+
+def test_missing_stale_or_nonzero_cost_evidence_blocks_admission():
+    now = datetime.now(timezone.utc)
+    candidate = _candidate()
+    entry = _valid_entry(candidate, now)
+    receipt = _valid_receipt(now)
+
+    entry.pop("cost_evidence")
+    assert "zero_cost_evidence_missing" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+    entry = _valid_entry(candidate, now)
+    entry["cost_evidence"]["max_cost_usd"] = 0.01
+    assert "zero_cost_unconfirmed" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+    entry = _valid_entry(candidate, now)
+    entry["cost_evidence"]["observed_at"] = _stamp(now - timedelta(days=1, seconds=1))
+    assert "zero_cost_evidence_stale" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+
+def test_missing_or_incomplete_release_gate_receipt_blocks_admission():
+    now = datetime.now(timezone.utc)
+    candidate = _candidate()
+    entry = _valid_entry(candidate, now)
+
+    assert "runtime_release_gates_missing" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=None
+    )
+
+    receipt = _valid_receipt(now)
+    receipt["gate_status"]["T15"] = "pending"
+    assert "runtime_release_gates_incomplete" in gate.get_runtime_blockers(
+        entry, "groq", candidate["model_id"], now, gate_receipt=receipt
+    )
+
+
+def test_reference_only_is_retained_and_not_an_automatic_exclusion():
+    population, _ = gate.load_population()
+    candidate = next(
+        row for row in population["model_candidates"]
+        if "REFERENCE_ONLY" in row.get("evidence_classes", [])
+        and row.get("source_provider_id", "").casefold() in research_providers.ENDPOINTS
+    )
+    now = datetime.now(timezone.utc)
+    provider = candidate["source_provider_id"].casefold()
+    blockers = gate.get_runtime_blockers(
+        _valid_entry(candidate, now), provider, candidate["model_id"], now,
+        gate_receipt=_valid_receipt(now),
+    )
+    assert "pool_candidate_missing_or_mismatched" not in blockers
+    assert "runtime_release_gates_untrusted" in blockers
+    assert "REFERENCE_ONLY" in candidate["evidence_classes"]

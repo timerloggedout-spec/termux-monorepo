@@ -111,7 +111,7 @@ def build_coverage(root: Path = ROOT) -> dict[str, Any]:
             "live_account_validation": "unknown",
             "runtime_admission": "unchanged; this inventory and opt-in quota check do not grant runtime admission",
             "covered": bool(matches),
-            "quota_check": "scripts/provider_quota_coverage.py:evaluate (not wired to runtime)",
+            "quota_check": "scripts/ops/provider_pool_runtime_gate.py uses evaluate for exact-model H0 checks only; evidence source is unauthenticated and quota is not atomically reserved",
         })
     resources = [{"service_id": svc["id"], "provider": svc["provider"],
                   "quota_manager_owner": "Manager", "freshness_owner": "ChronoMancer",

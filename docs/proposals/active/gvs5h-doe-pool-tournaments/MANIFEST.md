@@ -28,7 +28,7 @@ gates_required:
 
 ## Summary
 
-Adapt the GVS5H fresh-context manager/worker shared-ledger method into the existing DoE participant-pool tournament architecture. Deliver two independent studies: a manager-policy × team-composition factorial campaign, and a paired competitive version arena comparing incumbent-native against `gvs5h-ledger-v1`. Both use the existing DoE pool feed, Scout selection, configured-instance identity, Mesh execution path, experiment records, and significance rules.
+Adapt the GVS5H fresh-context manager/worker shared-ledger method into the existing DoE participant-pool tournament architecture. Deliver two independent manager studies: a manager-policy × team-composition factorial campaign, and a paired competitive version arena comparing incumbent-native against `gvs5h-ledger-v1`. Coordinate a sibling MVT routing-treatment comparison, candidate quota-share/route-share mixture method, and Linguist Notation Matrice alignment through FLY-021. Both use the existing DoE pool feed, Scout selection, configured-instance identity, Mesh execution path, experiment records, and significance rules.
 
 ## Scope
 
@@ -49,6 +49,10 @@ This increment delivers the source registration, architecture mapping, two indep
 - [x] Source and license review recorded
 - [x] Candidate factorial campaign design committed
 - [x] Independent paired manager-version arena committed
+- [x] FLY-021 registered with routing, mixture-design, and Matrice collaboration lanes
+- [ ] G5DPT-007 — pre-register matched MVT routing-treatment comparison
+- [ ] G5DPT-008 — review and admit a quota-share/route-share mixture method
+- [ ] G5DPT-009 — complete Linguist Matrice alignment review
 - [ ] Owner review recorded
 - [x] Runtime plan/record adapter implemented; focused 36-case suite passes in the local adapter harness; repository CI remains pending
 - [ ] Fresh pool and quota admission evidence published

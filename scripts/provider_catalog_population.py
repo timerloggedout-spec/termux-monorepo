@@ -145,6 +145,31 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
                           pricing_classification=row.get("pricing_classification"),
                           access_classification=row.get("access_classification"), active=row.get("active"))
 
+    for model_row in models.values():
+        corroborating_classes = sorted({
+            detail.get("evidence_class") for detail in model_row["source_details"]
+            if isinstance(detail.get("evidence_class"), str)
+            and detail.get("evidence_class") != "REFERENCE_ONLY"
+        })
+        designations = []
+        for detail in model_row["source_details"]:
+            if detail.get("evidence_class") != "REFERENCE_ONLY":
+                continue
+            source = detail.get("source")
+            designation = (
+                "g4f_catalog_reference_only"
+                if source == "g4f-working-catalog"
+                else "source_reference_only"
+            )
+            designations.append({
+                "designation": designation,
+                "source": source,
+                "catalog_runtime_eligible": detail.get("runtime_eligible") is True,
+                "corroborating_evidence_classes": corroborating_classes,
+                "admission_effect": "none; exact runtime gates apply independently",
+            })
+        model_row["reference_only_designations"] = designations
+
     census = bench.get("endpoint_census", {})
     summary = g4f_catalog.get("summary", {})
     return {
@@ -172,6 +197,8 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
             "g4f_universe_candidates": len(universe_candidate_ids), "inference_admitted_candidates": 0, "runtime_eligible_candidates": 0},
         "tournament_policy": {"population_mode": "candidate-enumeration-first", "all_candidates_seeded": True,
             "execution_requires_separate_admission": True, "candidate_evidence_is_not_runtime_eligibility": True,
+            "reference_only_candidates_retained": True,
+            "reference_only_designations_are_provenance_not_admission": True,
             "provider_aliasing": "source-scoped; exact pair joins only; no fuzzy provider merges",
             "stratification": ["source", "evidence_class", "provider", "modality_when_observed"]},
     }

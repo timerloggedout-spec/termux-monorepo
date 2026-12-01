@@ -85,6 +85,7 @@ def test_canonical_pool_census_and_reference_only_rows_are_preserved(monkeypatch
     assert summary["source_scoped_provider_candidates"] == 334
     assert summary["model_candidates"] == 13_829
     assert summary["reference_only_model_candidates"] == 4_241
+    assert summary["reference_only_designated_model_candidates"] == 4_241
     assert summary["g4f_universe_candidates"] == 9_588
     assert summary["route_registered_model_candidates"] == 1_223
     assert summary["model_lane_services"] == summary["model_lane_service_records"]
@@ -94,6 +95,13 @@ def test_canonical_pool_census_and_reference_only_rows_are_preserved(monkeypatch
     assert summary["inference_calls"] == 0
     assert any(row["reference_only"] for row in report["model_candidates"])
     assert report["policy"]["reference_only_candidates_retained"] is True
+    assert report["policy"]["reference_only_designations_are_provenance_not_admission"] is True
+    assert all(
+        row["reference_only_designations"]
+        and all(item["source"] in row["sources"] and item["admission_effect"].startswith("none;")
+                for item in row["reference_only_designations"])
+        for row in report["model_candidates"] if row["reference_only"]
+    )
     assert all(row["credential_state"] == "not_read" for row in report["model_candidates"])
     assert all(row["inference_attempted"] is False for row in report["model_candidates"])
     openrouter = next(row for row in report["service_records"] if row["service_id"] == "openrouter.free_models")
@@ -238,3 +246,8 @@ def test_reference_only_is_retained_and_not_an_automatic_exclusion():
     assert "pool_candidate_missing_or_mismatched" not in blockers
     assert "runtime_release_gates_untrusted" in blockers
     assert "REFERENCE_ONLY" in candidate["evidence_classes"]
+    designation = candidate["reference_only_designations"][0]
+    assert designation["designation"] == "g4f_catalog_reference_only"
+    assert designation["source"] == "g4f-working-catalog"
+    assert designation["catalog_runtime_eligible"] is False
+    assert designation["admission_effect"] == "none; exact runtime gates apply independently"

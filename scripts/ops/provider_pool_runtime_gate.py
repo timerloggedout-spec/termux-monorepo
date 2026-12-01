@@ -350,6 +350,7 @@ def build_report(
             "sources": candidate.get("sources", []),
             "evidence_classes": candidate.get("evidence_classes", []),
             "reference_only": "REFERENCE_ONLY" in candidate.get("evidence_classes", []),
+            "reference_only_designations": candidate.get("reference_only_designations", []),
             "runtime_provider": route,
             "runtime_route_registered": route is not None,
             "exact_policy_present": False,
@@ -395,6 +396,7 @@ def build_report(
             "runtime_route_registered": True,
             "model_candidates": 0,
             "reference_only_model_candidates": 0,
+            "reference_only_designation_counts": {},
             "exact_policy_model_candidates": 0,
             "runtime_gate_clear_model_candidates": 0,
         }
@@ -408,11 +410,17 @@ def build_report(
             "runtime_route_registered": folded in route_by_folded,
             "model_candidates": 0,
             "reference_only_model_candidates": 0,
+            "reference_only_designation_counts": {},
             "exact_policy_model_candidates": 0,
             "runtime_gate_clear_model_candidates": 0,
         })
         coverage["model_candidates"] += 1
         coverage["reference_only_model_candidates"] += int(model_row["reference_only"])
+        for item in model_row["reference_only_designations"]:
+            designation = item.get("designation") if isinstance(item, dict) else None
+            if isinstance(designation, str):
+                counts_by_designation = coverage["reference_only_designation_counts"]
+                counts_by_designation[designation] = counts_by_designation.get(designation, 0) + 1
         coverage["exact_policy_model_candidates"] += int(model_row["exact_policy_present"])
         coverage["runtime_gate_clear_model_candidates"] += int(model_row["runtime_gate_clear"])
 
@@ -487,6 +495,7 @@ def build_report(
             "source_scoped_provider_candidates": population_counts.get("source_scoped_provider_candidates", 0),
             "model_candidates": len(model_rows),
             "reference_only_model_candidates": sum(row["reference_only"] for row in model_rows),
+            "reference_only_designated_model_candidates": sum(bool(row["reference_only_designations"]) for row in model_rows),
             "g4f_universe_candidates": population_counts.get("g4f_universe_candidates", 0),
             "route_registered_model_candidates": counts["runtime_route_registered"],
             "exact_policy_model_candidates": counts["exact_policy_present"],
@@ -504,6 +513,7 @@ def build_report(
         "policy": {
             "candidate_presence_never_grants_admission": True,
             "reference_only_candidates_retained": True,
+            "reference_only_designations_are_provenance_not_admission": True,
             "provider_matching": "source-scoped exact casefold only; no fuzzy aliases",
             "runtime_gate_clear_is_not_a_provider_call": True,
             "quota_evidence_ttl_seconds": 300,

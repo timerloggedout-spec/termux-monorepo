@@ -137,6 +137,14 @@ AgentRouter is now a **pre-registered conditional arm** in `experiments/doe/util
 
 One dispatched/executed run = one experiment observation. A catalog/registry entry is not an executed DoE observation. AgentRouter's conditional pre-registration does not make it dispatchable. No campaign result or provider promotion may be claimed until actual run records exist. The campaign observes desk assignment; it does not mutate the desk's routing rule.
 
+### Bounded research contribution observations
+
+The bounded public-source research controller at `scripts/ops/provider_research_contribution.py` emits one `provider-observation/v1` event for each actual provider/model attempt through the canonical routed-dispatch stamp path. The event ID binds task, attempt, stage, provider, and exact model; latency is measured locally, while token counts and cost are retained only when returned in the provider response. HTTP/failure class and documented `Retry-After` may be recorded. Automatic retries are disabled, so `retry_count` is zero; a reported positive cost stops the chain before a verifier call.
+
+The canonical DoE stamp keeps allowlisted telemetry and only redacted, structured claim/verifier evidence. The same sanitized event and a compact contribution reference flow into existing 3L0, routed-dispatch MoneyBall, DoE experiment, and desk-feed records. Prompts, raw completions, arbitrary errors, credentials, and private account balances/resets are excluded. Request-level usage is not an account-wide quota observation: remaining quota and reset timestamps remain null/unknown unless an authoritative, privacy-safe source is wired. No parallel ledger or quota poller is added.
+
+This path currently has no dispatchable route: the exact-policy candidate count is zero and the release-gate receipt provenance check fails closed. No live provider calls were made by the offline tests. Do not pilot until T15/T12/T16 quota-correctness work is complete and #1470 precedes #1541; do not start the proposed 124-task fan-out without explicit owner approval. Historical provider evidence remains historical and does not grant current admission or quota.
+
 ## Integration sequence and acceptance gates
 
 | Phase | Deliverable | Acceptance gate |

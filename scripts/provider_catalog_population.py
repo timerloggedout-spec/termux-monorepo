@@ -108,10 +108,13 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
         item = {"source": source, "evidence_class": evidence, **detail}
         if item not in row["source_details"]: row["source_details"].append(item)
 
+    universe_candidate_ids: set[tuple[str, str]] = set()
     for pair in pairs:
         provider_id = add_provider("g4f-endpoint-universe", pair["provider"], "ENUMERATED_PROVIDER")
         add_model(provider_id, pair["provider"], pair["model"], "g4f-endpoint-universe",
                   "ENUMERATED_CANDIDATE", g4f_source=pair.get("source"))
+        if provider_id and pair["model"].strip():
+            universe_candidate_ids.add((provider_id.casefold(), pair["model"].strip()))
 
     raw_pairs, catalog_pairs, working_pairs = 0, set(), set()
     for row in providers:
@@ -166,12 +169,35 @@ def compile_population(desk_feed: dict, quota_registry: dict, g4f_catalog: dict,
             "incumbent_v5": {"model_rows": incumbent_count, "included": incumbent_v5 is not None},
         },
         "pool_counts": {"source_scoped_provider_candidates": len(provider_rows), "distinct_model_candidates": len(models),
-            "g4f_universe_candidates": len(pairs), "inference_admitted_candidates": 0, "runtime_eligible_candidates": 0},
+            "g4f_universe_candidates": len(universe_candidate_ids), "inference_admitted_candidates": 0, "runtime_eligible_candidates": 0},
         "tournament_policy": {"population_mode": "candidate-enumeration-first", "all_candidates_seeded": True,
             "execution_requires_separate_admission": True, "candidate_evidence_is_not_runtime_eligibility": True,
             "provider_aliasing": "source-scoped; exact pair joins only; no fuzzy provider merges",
             "stratification": ["source", "evidence_class", "provider", "modality_when_observed"]},
     }
+
+def _write_bundle(files: dict[Path, bytes], manifest_path: Path) -> None:
+    """Stage outputs, invalidate the old manifest, and publish it last."""
+    staged: list[tuple[str, Path]] = []
+    try:
+        for destination, raw in files.items():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            fd, temporary = tempfile.mkstemp(prefix=".provider-pool-bundle-", suffix=".tmp", dir=destination.parent)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+            staged.append((temporary, destination))
+        manifest_path.unlink(missing_ok=True)
+        for temporary, destination in staged:
+            if destination != manifest_path:
+                os.replace(temporary, destination)
+        manifest = next((item for item in staged if item[1] == manifest_path), None)
+        if manifest is None:
+            raise ValueError("manifest_missing_from_output_bundle")
+        os.replace(manifest[0], manifest_path)
+    finally:
+        for temporary, _ in staged:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
 
 def populate(paths: dict[str, Path], output_dir: Path) -> dict:
     docs, sources = {}, {}
@@ -182,14 +208,15 @@ def populate(paths: dict[str, Path], output_dir: Path) -> dict:
                                     docs["g4f_universe"], docs.get("incumbent_v5"))
     population["sources"] = sources
     encoded = (json.dumps(population, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
-    _write(output_dir / "population-v1.json", encoded)
     manifest = {"schema": "provider-model-population-manifest/v1", "population_schema": SCHEMA,
         "population_version": population["population_version"], "population_sha256": _sha(encoded),
         "sources": sources, "pool_counts": population["pool_counts"],
         "source_benchmarks": population["source_benchmarks"],
         "execution": {"mode": "offline_source_reconciliation", "network_requests": 0,
                       "credentials_required": False, "inference_calls": 0}}
-    _write(output_dir / "manifest.json", (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode())
+    manifest_path = output_dir / "manifest.json"
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    _write_bundle({output_dir / "population-v1.json": encoded, manifest_path: manifest_bytes}, manifest_path)
     return manifest
 
 def main(argv: list[str] | None = None) -> int:

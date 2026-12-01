@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T07:43:14Z)
+# Lane matrix status (2026-12-01T07:45:44Z)
 
-- Master: `356a9198de2d6b359f0a16ea3e99c42cb87a559a`
+- Master: `36819ba92670f50fe239c98bcd18b2b2aa708975`
 - Open PRs: **596**
 - Oldest: #47 (117.67d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -23,39 +23,39 @@
 | PR | Days | Lane | Reasons | Title |
 |---:|-----:|------|---------|-------|
 | #1436 | 41.05 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
-| #2702 | 30.64 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
-| #4069 | 28.14 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
-| #4621 | 27.45 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
-| #4898 | 26.79 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
+| #2702 | 30.65 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
+| #4069 | 28.15 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
+| #4621 | 27.46 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
+| #4898 | 26.8 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 24.7 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
-| #5722 | 10.6 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
-| #5723 | 10.6 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
-| #5724 | 10.6 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
+| #5722 | 10.61 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
+| #5723 | 10.61 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
+| #5724 | 10.61 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 117.67 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 115.41 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 114.28 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 76.99 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 73.58 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
-| #684 | 71.55 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
-| #769 | 69.0 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
+| #684 | 71.56 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
+| #769 | 69.01 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 60.91 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 60.05 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
-| #1020 | 58.78 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
-| #1274 | 42.93 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
+| #1020 | 58.79 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
+| #1274 | 42.94 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
 | #1441 | 41.0 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 40.78 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1470 | 40.77 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
 | #1495 | 40.22 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 39.98 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
-| #1515 | 39.97 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
+| #1515 | 39.98 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 39.97 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.96 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.95 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.28 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 38.2 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 38.19 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
-| #1617 | 38.18 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
-| #1626 | 38.06 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
+| #1617 | 38.19 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
+| #1626 | 38.07 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 37.3 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 37.23 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 35.26 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |

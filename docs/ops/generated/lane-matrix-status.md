@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T07:46:34Z)
+# Lane matrix status (2026-12-01T07:47:13Z)
 
-- Master: `dc543715b1d9203f905ee69b17a6546df65fbf8d`
+- Master: `8122e5581a277ad0da566c2b86bc8b98baf6e0db`
 - Open PRs: **596**
 - Oldest: #47 (117.67d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -48,7 +48,7 @@
 | #1495 | 40.22 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 39.98 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 39.98 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
-| #1516 | 39.97 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
+| #1516 | 39.98 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.96 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.95 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.28 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |

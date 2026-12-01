@@ -1,44 +1,42 @@
 {
   "schema_version": "help-wanted.tribute-audit.v1",
-  "generated_at": "2026-12-01T06:31:37.877613+00:00",
-  "source_status_generated_at": "2026-12-01T06:31:02Z",
+  "generated_at": "2026-12-01T07:24:50.064927+00:00",
+  "source_status_generated_at": "2026-12-01T07:24:25Z",
   "source_tribute_count": 132,
   "unique_pr_count": 132,
   "audited_pr_count": 130,
-  "audited_this_run_count": 25,
+  "audited_this_run_count": 23,
   "attempted_this_run_count": 25,
   "deferred_this_run_count": 0,
-  "unknown_this_run_count": 0,
+  "unknown_this_run_count": 2,
   "partial_this_run_count": 0,
   "audited_this_run_pr_urls": [
-    "https://github.com/ThinkLikeAFounder/pulsartrack/pull/898",
-    "https://github.com/MergeFi/contracts/pull/374",
-    "https://github.com/EF-CHAIN/SendAm/pull/492",
-    "https://github.com/EF-CHAIN/SendAm/pull/607",
-    "https://github.com/SO4-Markets/so4-oracle/pull/1143",
-    "https://github.com/StellarLock/StellarLock/pull/865",
-    "https://github.com/KayStcx/KayStcx/pull/104",
-    "https://github.com/TrusTrove/TrusTrove-contract/pull/860",
-    "https://github.com/laugh-tales/starpass-contracts/pull/59",
-    "https://github.com/Saidur-droid/MergeEarn/pull/76",
-    "https://github.com/fsr5-fhaachen/portals/pull/948",
-    "https://github.com/ROCm/rocm-libraries/pull/13152",
-    "https://github.com/topoteretes/cognee/pull/5439",
-    "https://github.com/Suhas29wasnotavailable/blroad/pull/12",
-    "https://github.com/MMALI3287/vibewatt/pull/100",
-    "https://github.com/apache/hugegraph-computer/pull/365",
-    "https://github.com/ciaren-labs/Ciaren/pull/234",
-    "https://github.com/finos/fluxnova-bpm-platform/pull/352",
-    "https://github.com/ShippedLabs/soroban-upgrade-safeguard/pull/781",
-    "https://github.com/stellar-compliance-kit/compliance-primitives/pull/656",
-    "https://github.com/Health-watchers/health_watchers/pull/1698",
-    "https://github.com/LabsCrypt/remitlend/pull/1990",
-    "https://github.com/RetinaX-Org/RetinaX/pull/352",
-    "https://github.com/0xLizTech/stellarforge/pull/614",
-    "https://github.com/SoroScan/soroscan/pull/1690"
+    "https://github.com/sorolens/sorolens/pull/753",
+    "https://github.com/use-assay/Assay/pull/509",
+    "https://github.com/AmpedWasTaken/SML/pull/18",
+    "https://github.com/vedantnimbarte/zero/pull/81",
+    "https://github.com/prime-radiant-inc/evener/pull/2661",
+    "https://github.com/Vikram-sardiwal/react-open-source/pull/50",
+    "https://github.com/uttrflow/uttrflow-swift/pull/3719",
+    "https://github.com/qim-center/qim3d/pull/273",
+    "https://github.com/gabe-santana/saccade/pull/27",
+    "https://github.com/MyFanss/MyFans/pull/2056",
+    "https://github.com/Neziahtech/streampay/pull/147",
+    "https://github.com/ssupportme/support-me/pull/316",
+    "https://github.com/Nodal-stellar/Nodal-AI/pull/853",
+    "https://github.com/Nodal-stellar/Nodal-AI/pull/857",
+    "https://github.com/xtekky/gpt4free/pull/3541",
+    "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge--Frontend-/pull/971",
+    "https://github.com/Octo-Protocol-org/Octo-frontend/pull/592",
+    "https://github.com/TabularisDB/tabularis/pull/1074",
+    "https://github.com/TricklePay/tricklepay-backend/pull/441",
+    "https://github.com/OneBusAway/go-gtfs/pull/33",
+    "https://github.com/QuinCyMP/dense-melee-lab/pull/10",
+    "https://github.com/Heliobond/frontend/pull/614",
+    "https://github.com/Gautam-aman/ResQNet/pull/53"
   ],
   "not_audited_count": 2,
-  "audit_window_start": 6,
+  "audit_window_start": 31,
   "audit_window_size": 25,
   "stages": {
     "implementation_unproven": 7,
@@ -1019,7 +1017,7 @@
     },
     {
       "pr_url": "https://github.com/sorolens/sorolens/pull/753",
-      "audited_at": "2026-12-01T01:36:57.593122+00:00",
+      "audited_at": "2026-12-01T07:24:25.309288+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1050,7 +1048,7 @@
     },
     {
       "pr_url": "https://github.com/use-assay/Assay/pull/509",
-      "audited_at": "2026-12-01T01:36:58.767926+00:00",
+      "audited_at": "2026-12-01T07:24:26.570543+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1108,13 +1106,13 @@
       "checks_complete": false,
       "checks_pass": false,
       "realization_note": "requires a separately linked, independently verified effect receipt",
-      "last_attempt_at": "2026-12-01T01:36:59.722220+00:00",
+      "last_attempt_at": "2026-12-01T07:24:27.656974+00:00",
       "last_attempt_status": "unknown",
       "last_attempt_evidence_gaps": [
         "http_404"
       ],
       "last_audit_attempt": {
-        "audited_at": "2026-12-01T01:36:59.722220+00:00",
+        "audited_at": "2026-12-01T07:24:27.656974+00:00",
         "audit_status": "unknown",
         "evidence_gaps": [
           "http_404"
@@ -1123,7 +1121,7 @@
     },
     {
       "pr_url": "https://github.com/AmpedWasTaken/SML/pull/18",
-      "audited_at": "2026-12-01T01:36:59.894271+00:00",
+      "audited_at": "2026-12-01T07:24:27.839580+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1154,7 +1152,7 @@
     },
     {
       "pr_url": "https://github.com/vedantnimbarte/zero/pull/81",
-      "audited_at": "2026-12-01T01:37:00.789493+00:00",
+      "audited_at": "2026-12-01T07:24:28.736323+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1184,7 +1182,7 @@
     },
     {
       "pr_url": "https://github.com/prime-radiant-inc/evener/pull/2661",
-      "audited_at": "2026-12-01T01:37:01.728296+00:00",
+      "audited_at": "2026-12-01T07:24:29.630883+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1215,7 +1213,7 @@
     },
     {
       "pr_url": "https://github.com/Vikram-sardiwal/react-open-source/pull/50",
-      "audited_at": "2026-12-01T01:37:02.910359+00:00",
+      "audited_at": "2026-12-01T07:24:31.013964+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1246,7 +1244,7 @@
     },
     {
       "pr_url": "https://github.com/uttrflow/uttrflow-swift/pull/3719",
-      "audited_at": "2026-12-01T02:30:22.821062+00:00",
+      "audited_at": "2026-12-01T07:24:31.899731+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1277,7 +1275,7 @@
     },
     {
       "pr_url": "https://github.com/qim-center/qim3d/pull/273",
-      "audited_at": "2026-12-01T02:30:23.869727+00:00",
+      "audited_at": "2026-12-01T07:24:32.699598+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1308,7 +1306,7 @@
     },
     {
       "pr_url": "https://github.com/gabe-santana/saccade/pull/27",
-      "audited_at": "2026-12-01T02:30:25.265025+00:00",
+      "audited_at": "2026-12-01T07:24:34.243905+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1338,7 +1336,7 @@
     },
     {
       "pr_url": "https://github.com/MyFanss/MyFans/pull/2056",
-      "audited_at": "2026-12-01T02:30:26.305436+00:00",
+      "audited_at": "2026-12-01T07:24:35.141249+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1369,7 +1367,7 @@
     },
     {
       "pr_url": "https://github.com/Neziahtech/streampay/pull/147",
-      "audited_at": "2026-12-01T02:30:27.355033+00:00",
+      "audited_at": "2026-12-01T07:24:36.212869+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1399,7 +1397,7 @@
     },
     {
       "pr_url": "https://github.com/ssupportme/support-me/pull/316",
-      "audited_at": "2026-12-01T02:30:28.487501+00:00",
+      "audited_at": "2026-12-01T07:24:37.125300+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1430,7 +1428,7 @@
     },
     {
       "pr_url": "https://github.com/Nodal-stellar/Nodal-AI/pull/853",
-      "audited_at": "2026-12-01T02:30:29.804593+00:00",
+      "audited_at": "2026-12-01T07:24:38.514720+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1461,7 +1459,7 @@
     },
     {
       "pr_url": "https://github.com/Nodal-stellar/Nodal-AI/pull/857",
-      "audited_at": "2026-12-01T02:30:30.806834+00:00",
+      "audited_at": "2026-12-01T07:24:39.399250+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1492,7 +1490,7 @@
     },
     {
       "pr_url": "https://github.com/xtekky/gpt4free/pull/3541",
-      "audited_at": "2026-12-01T02:30:31.793618+00:00",
+      "audited_at": "2026-12-01T07:24:40.235226+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1523,7 +1521,7 @@
     },
     {
       "pr_url": "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge--Frontend-/pull/971",
-      "audited_at": "2026-12-01T02:30:32.775147+00:00",
+      "audited_at": "2026-12-01T07:24:41.026326+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1554,7 +1552,7 @@
     },
     {
       "pr_url": "https://github.com/Octo-Protocol-org/Octo-frontend/pull/592",
-      "audited_at": "2026-12-01T02:30:33.932596+00:00",
+      "audited_at": "2026-12-01T07:24:42.082226+00:00",
       "stage": "accepted",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1585,7 +1583,7 @@
     },
     {
       "pr_url": "https://github.com/TabularisDB/tabularis/pull/1074",
-      "audited_at": "2026-12-01T02:30:34.925754+00:00",
+      "audited_at": "2026-12-01T07:24:42.866330+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1615,7 +1613,7 @@
     },
     {
       "pr_url": "https://github.com/TricklePay/tricklepay-backend/pull/441",
-      "audited_at": "2026-12-01T02:30:36.169256+00:00",
+      "audited_at": "2026-12-01T07:24:44.052160+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1646,7 +1644,7 @@
     },
     {
       "pr_url": "https://github.com/OneBusAway/go-gtfs/pull/33",
-      "audited_at": "2026-12-01T02:30:37.457955+00:00",
+      "audited_at": "2026-12-01T07:24:45.460677+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1677,7 +1675,7 @@
     },
     {
       "pr_url": "https://github.com/QuinCyMP/dense-melee-lab/pull/10",
-      "audited_at": "2026-12-01T02:30:38.647048+00:00",
+      "audited_at": "2026-12-01T07:24:46.621543+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing",
@@ -1736,13 +1734,13 @@
       "checks_complete": false,
       "checks_pass": false,
       "realization_note": "requires a separately linked, independently verified effect receipt",
-      "last_attempt_at": "2026-12-01T02:30:39.799104+00:00",
+      "last_attempt_at": "2026-12-01T07:24:47.700925+00:00",
       "last_attempt_status": "unknown",
       "last_attempt_evidence_gaps": [
         "http_404"
       ],
       "last_audit_attempt": {
-        "audited_at": "2026-12-01T02:30:39.799104+00:00",
+        "audited_at": "2026-12-01T07:24:47.700925+00:00",
         "audit_status": "unknown",
         "evidence_gaps": [
           "http_404"
@@ -1751,7 +1749,7 @@
     },
     {
       "pr_url": "https://github.com/Heliobond/frontend/pull/614",
-      "audited_at": "2026-12-01T02:30:40.018667+00:00",
+      "audited_at": "2026-12-01T07:24:47.806363+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing"
@@ -1781,7 +1779,7 @@
     },
     {
       "pr_url": "https://github.com/Gautam-aman/ResQNet/pull/53",
-      "audited_at": "2026-12-01T02:30:41.361575+00:00",
+      "audited_at": "2026-12-01T07:24:48.885818+00:00",
       "stage": "closed_unmerged",
       "evidence_gaps": [
         "solution_proof_missing"

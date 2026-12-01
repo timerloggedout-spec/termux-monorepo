@@ -89,7 +89,7 @@ Each increment receives its own DoE version and remains evaluation-only until se
 
 ## V3 — complete provider/model pool and tournament population
 
-The v2 prototype above compared one live adapter snapshot. That snapshot is one observation layer, not the full incumbent pool. The v3 population compiler reconciles these separate repository sources:
+The v2 prototype above compared one live adapter snapshot. That snapshot is one observation layer; the v3 population compiler defines the full incumbent pool from separate repository sources:
 
 | Source | Current source count | Evidence class |
 |---|---:|---|
@@ -99,7 +99,7 @@ The v2 prototype above compared one live adapter snapshot. That snapshot is one 
 | `data/g4f-working/universe.json` | 160 providers / 9,588 pairs | Enumeration: 5,347 upstream-only, 1,156 fork-only, 3,085 overlap |
 | Actions endpoint census | 7,341 provider×model endpoints | Historical verified floor dated 2026-11-01 |
 
-The 7,341 Actions-based verified floor and 9,588 enumerated pairs remain separate. The compiler records both with source hashes, keeps provider identities source-scoped, and seeds every candidate with provenance. Enumeration and reported working entries remain candidate evidence; they do not establish current availability, runtime eligibility, entitlement, quota or inference admission.
+The 7,341 Actions-based verified floor and 9,588 enumerated pairs remain separate. The compiler records both with source hashes, keeps provider identities source-scoped, and seeds every candidate with provenance. Enumeration and reported working entries remain candidate evidence; current availability, runtime eligibility, entitlement, quota and inference admission each require separate evidence.
 
 Build the full pool and both catalogue variants:
 
@@ -110,6 +110,6 @@ python3 -m scripts.provider_catalog_competition \
   --output-dir /tmp/provider-tournament
 ```
 
-The incumbent representation preserves the complete population input. VultrInspired v2 projects every candidate into a structured, loss-aware representation while preserving the original candidate and evidence details. Both variants share one source-hash-bound population manifest. Task-specific tournament execution remains behind the existing manager, provider router, exact-model admission, entitlement/quota and evaluator controls. The current implementation seeds the tournament pool; it does not claim that 9,588 candidates have been live-tested.
+The incumbent representation preserves the complete population input. VultrInspired v2 projects every candidate into a structured, loss-aware representation while preserving the original candidate and evidence details. Both variants share one source-hash-bound population manifest. Task-specific tournament execution remains behind the existing manager, provider router, exact-model admission, entitlement/quota and evaluator controls. The current implementation seeds the tournament pool; live testing of all 9,588 candidates requires separate task receipts.
 
-The 16-endpoint v5 collector is retained as a live-observation adapter. Its roster is not the provider universe and its invocation is not the complete population build.
+The 16-endpoint v5 collector is retained as a live-observation adapter. Its roster supplies one observation layer; the complete population build comes from the full-pool compiler.

@@ -70,7 +70,7 @@
           "dispatch-model-lane-registry",
           "g4f-working-catalog",
           "g4f-endpoint-universe",
-          "incumbent-v5-observations"
+          "incumbent-full-pool-observations"
         ]
       },
       {
@@ -100,7 +100,7 @@
       }
     ],
     "controlled_variables": [
-      "Identical incumbent v5 input document and byte-identical model rows for paired catalogue trials",
+      "Identical source-hash-bound provider/model population document for paired catalogue trials",
       "Identical provider identifiers, model identifiers and observation timestamps",
       "Identical fixture-set revision and expected semantic facts",
       "Pinned incumbent source and VultrInspired implementation revisions",
@@ -127,7 +127,7 @@
       "runtime-admission-boundary-preservation"
     ],
     "acceptance_criteria": [
-      "Incumbent v5 output remains the baseline and retains its existing provider/access/quota semantics.",
+      "Incumbent v6 output remains the baseline and retains its existing provider/access/quota semantics.",
       "VultrInspired is a repository-native adapter with its own versioned output schema and standard-library-only execution.",
       "Paired fixtures retain provider/model identity, context/output limits, pricing classifications and access evidence.",
       "Decimal strings and integer prices remain exact; binary floats are explicitly diagnosed as precision-limited input.",

@@ -30,6 +30,8 @@
 
 | MSM-024 | Batch passive quota management on existing provider catalog responses and operational readiness | **executing** | MSM-019, MSM-023 | Owner-authorized batch: reuse canonical managers and existing responses; expose status only, unknown when no endpoint-specific contract exists. Reconcile Felo daily-credit eligibility separately from the ended OX Alpha preview without duplicating its adapter. No new requests, inference, account/key/terms action, paid fallback, routing/admission or schedule changes. |
 
+| MSM-025 | Full provider/model population and loss-aware catalogue projections; review and reproducible offline artifacts | **in_review** | MSM-006, MSM-010, MSM-024 | PR #5759; source-hash-bound population, Incumbent v6.0.0 + VultrInspired v2.0.0 representations; Mesh remains execution fabric; independent review + exact-head gates + paired artifact receipts required. |
+
 ## Runtime package
 
 ```text

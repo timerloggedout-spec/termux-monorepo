@@ -31,7 +31,7 @@ The Incumbent v5.0.0 / VultrInspired v1.0.0 pair remains available for the separ
 | https://github.com/vultr/model-catalog-python | 4a414ab26e1f596cb98b3974a7d12182bf62dab3 |
 | https://github.com/vultr/model-catalog-typescript | 6e55057cb718213937c4c118271f5a2ca1779d0d |
 
-The Vultr implementations are equivalent design references, not separate local variants or runtime dependencies. See docs/ops/VULTR-INFERENCE-CATALOG-REFERENCE-RECON.md.
+The Vultr implementations are equivalent design references; repository-owned variants and runtime dependencies remain local. See docs/ops/VULTR-INFERENCE-CATALOG-REFERENCE-RECON.md.
 
 ## Candidates (tier B — re-score on cadence)
 

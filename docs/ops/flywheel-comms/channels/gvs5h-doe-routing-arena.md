@@ -15,7 +15,7 @@
 2. **Manager-version arena:** compare `incumbent-native` and `gvs5h-ledger-v1` as independent paired versions under frozen task, roster, environment, rubric, tools, and budget.
 3. **MVT routing comparison:** compare declared routing treatments using the existing live provider catalog, Scout selection, configured-instance stamps, resolved post-dispatch route evidence, MVT assignment, and EXPERIMENT records. A routing change starts a new cohort. Catalog presence alone earns no execution or outcome credit.
 4. **Routing and mixture matrix:** [ROUTING-MIX-MATRIX.md](https://github.com/timerloggedout-spec/termux-monorepo/blob/feat/gvs5h-doe-pool-tournaments-clean-r2-20261201/experiments/doe/gvs5h-routing-comparison/ROUTING-MIX-MATRIX.md) separates manager-version, routing-policy, configured-instance, and route-share mixture estimates. The mixture class remains a DoE candidate until a generator and tests are admitted through the DoE taxonomy.
-5. **Linguist Matrice lane:** reconcile campaign notation, Siglary projection, operator registry, and documentation-pair validation with the canonical Notation Matrice and Linguist ownership.
+5. **Linguist Matrice lane:** use the canonical seed `docs/proposals/active/notation-sets/nomenclature-matrix/seed.json`, CLI `scripts/linguist/matrice_search.py`, tests `scripts/linguist/tests/test_matrice_search.py`, workflow `.github/workflows/matrice-search.yml`, and issued Siglary guide `docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`. Review campaign factor/level notation, route-share vectors, operator mapping, and machine/human document-pair parity under Linguist ownership.
 
 ## Record format
 

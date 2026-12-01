@@ -55,6 +55,15 @@ class HubError(Exception):
         self.headers = headers or {}
 
 
+def _safe_retry_after(headers: Any) -> str:
+    value = headers.get("Retry-After") if hasattr(headers, "get") else None
+    if type(value) is int:
+        value = str(value)
+    if not isinstance(value, str) or not value.isascii() or not value.isdigit() or len(value) > 6:
+        return "60"
+    return str(min(max(int(value), 1), 86400))
+
+
 class ChatMessage(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -114,9 +123,22 @@ class HubRuntime:
                 return str(dispatcher.send(provider, prompt, request.session_id))
             backend = dispatcher.get_backend(provider)
             return str(backend.send_message(prompt, []))
-        except HubError:
+        except HubError as exc:
+            if exc.status_code == 429:
+                raise HubError(429, "wrapper provider rate limited request", code="upstream_rate_limited",
+                               headers={"Retry-After": _safe_retry_after(exc.headers)}) from None
             raise
         except Exception as exc:
+            response = getattr(exc, "response", None)
+            status = getattr(exc, "status_code", None)
+            if status is None:
+                status = getattr(exc, "status", None)
+            if status is None and response is not None:
+                status = getattr(response, "status_code", None)
+            if status == 429:
+                headers = getattr(exc, "headers", None) or getattr(response, "headers", None)
+                raise HubError(429, "wrapper provider rate limited request", code="upstream_rate_limited",
+                               headers={"Retry-After": _safe_retry_after(headers)}) from None
             raise HubError(
                 503,
                 f"wrapper backend '{provider}' failed: {exc}",

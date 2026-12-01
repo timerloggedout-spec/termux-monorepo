@@ -61,6 +61,38 @@ class HubServerTests(unittest.TestCase):
             {"role": "assistant", "content": "deepseek:ok"},
         )
 
+    def test_wrapper_provider_429_is_preserved_for_cooldown_handling(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+
+        class RateLimitError(Exception):
+            status_code = 429
+            response = SimpleNamespace(headers={"Retry-After": "90"})
+
+        class Backend:
+            def send_message(self, *_args):
+                raise RateLimitError("provider response body must not be exposed")
+
+        class Dispatcher:
+            def get_backend(self, _provider):
+                return Backend()
+
+        module.runtime._get_dispatcher = lambda: Dispatcher()
+        client = TestClient(module.app)
+        response = client.post(
+            "/v1/chat/completions",
+            json={
+                "model": "wrapper/deepseek",
+                "messages": [{"role": "user", "content": "hello"}],
+            },
+        )
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers.get("retry-after"), "90")
+        self.assertEqual(response.json()["error"]["code"], "upstream_rate_limited")
+        self.assertNotIn("provider response body", response.text)
+
     def test_stream_request_emits_terminal_done_event(self):
         module = load_app()
         module.runtime.complete_wrapper = lambda provider, request: "streamed"

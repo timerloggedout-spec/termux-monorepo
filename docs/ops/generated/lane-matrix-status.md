@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T07:50:11Z)
+# Lane matrix status (2026-12-01T07:51:40Z)
 
-- Master: `3c38bf212f65583d8915002e91878e6442a538b7`
+- Master: `9329dd7a3af938edd6078fc54d6e196f891fa334`
 - Open PRs: **596**
 - Oldest: #47 (117.67d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -38,7 +38,7 @@
 | #605 | 73.58 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 71.56 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 69.01 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
-| #969 | 60.91 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
+| #969 | 60.92 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 60.05 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 58.79 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 42.94 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
@@ -53,12 +53,12 @@
 | #1537 | 39.95 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.28 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 38.2 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
-| #1616 | 38.19 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
+| #1616 | 38.2 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 38.19 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 38.07 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 37.31 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
-| #1650 | 37.23 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
-| #1694 | 35.26 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
+| #1650 | 37.24 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
+| #1694 | 35.27 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 34.86 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 34.85 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 34.12 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |

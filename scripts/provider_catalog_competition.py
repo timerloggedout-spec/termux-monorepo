@@ -113,9 +113,7 @@ def populate_population(input_path: Path, output_dir: Path) -> dict[str, Any]:
     inspired = normalize_population(incumbent)
     incumbent_path = output_dir / "incumbent-full-pool-v1.json"
     inspired_path = output_dir / "vultr-inspired-full-pool-v2.json"
-    _atomic_write(incumbent_path, source_bytes)
     inspired_bytes = (json.dumps(inspired, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    _atomic_write(inspired_path, inspired_bytes)
     manifest = {
         "schema": "provider-catalog-competition-manifest/v2",
         "source_catalogue": "Incumbent", "source_schema": "provider-model-population/v1",

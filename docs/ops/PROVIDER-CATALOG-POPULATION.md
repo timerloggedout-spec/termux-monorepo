@@ -7,18 +7,18 @@
 
 ## Scope
 
-The adapter map in `scripts/provider_model_catalog.py` is one observation surface, not the provider universe. The population compiler reconciles the quota/service registry, dispatch model-lane bench, g4f working catalog, g4f endpoint universe and optional incumbent v5 observation snapshot.
+The adapter map in `scripts/provider_model_catalog.py` supplies one observation surface; canonical population sources define the provider universe. The population compiler reconciles the quota/service registry, dispatch model-lane bench, g4f working catalog, g4f endpoint universe and optional incumbent v5 observation snapshot.
 
 | Layer | Repository evidence | Interpretation |
 |---|---:|---|
-| Quota/service registry | 172 service records | All lanes; records are not unique model providers |
+| Quota/service registry | 172 service records | All lanes; service records represent lane entries, with distinct model providers counted separately |
 | Dispatch model bench | 91 model records / 89 distinct providers | Registry-backed model-lane identities |
-| g4f working catalog | 60 providers / 4,242 raw rows / 4,241 distinct pairs | Reference catalog; 100 reported working entries across 15 providers, not runtime admission |
-| g4f endpoint universe | 160 providers / 9,588 pairs | 5,347 upstream-only + 1,156 fork-only + 3,085 overlapping pairs; enumeration, not live availability |
+| g4f working catalog | 60 providers / 4,242 raw rows / 4,241 distinct pairs | Reference catalog; 100 reported working entries across 15 providers retain reference/probe evidence; runtime admission is tracked separately |
+| g4f endpoint universe | 160 providers / 9,588 pairs | 5,347 upstream-only + 1,156 fork-only + 3,085 overlapping pairs; enumeration evidence, with live availability measured separately |
 | Actions endpoint census | 7,341 provider×model endpoints | Historical verified floor dated 2026-11-01; retain its Actions-only evidence rule |
 | Incumbent v5 | Snapshot-dependent | Live catalog observations from configured adapters |
 
-The 7,341 historical verified floor and 9,588 enumerated universe are separate populations. The compiler preserves both; it never sums them or relabels enumeration as live verification.
+The 7,341 historical verified floor and 9,588 enumerated universe are separate populations. The compiler preserves both as separate denominators and retains the distinction between enumeration and live verification.
 
 ## Build
 
@@ -31,9 +31,9 @@ The first command emits a source-hash-bound `population-v1.json` and `manifest.j
 
 ## Tournament population
 
-All 9,588 enumerated provider/model pairs enter the candidate pool with source provenance. Candidate presence, reported working entries, catalog observations, runtime eligibility, provider admission, entitlement, quota and successful inference remain separate states. Candidate seeding grants no execution authority.
+All 9,588 enumerated provider/model pairs enter the candidate pool with source provenance. Candidate presence, reported working entries, catalog observations, runtime eligibility, provider admission, entitlement, quota and successful inference remain separate states. Candidate seeding grants candidate status; execution authority follows separate admission gates.
 
-Stratify by source, evidence class, provider and observed modality. Preserve failed, unavailable, unsupported, censored and untested candidates. Use task-specific cohorts for chat, reasoning, tools, structured output, embeddings, reranking, image, audio, video, search and other supported modalities. Chat evidence does not establish media/search capability.
+Stratify by source, evidence class, provider and observed modality. Preserve failed, unavailable, unsupported, censored and untested candidates. Use task-specific cohorts for chat, reasoning, tools, structured output, embeddings, reranking, image, audio, video, search and other supported modalities. Chat evidence establishes chat capability; media/search capability requires modality-specific evidence.
 
 ## Variants
 

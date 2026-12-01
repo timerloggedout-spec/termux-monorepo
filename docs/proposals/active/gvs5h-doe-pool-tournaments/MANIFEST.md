@@ -14,7 +14,7 @@ reviewers:
     role: author-executor
     status: executing
 related_issues: []
-related_prs: [5980]
+related_prs: [5988]
 related_branches:
   - feat/gvs5h-doe-pool-tournaments-20261130
 gates_required:

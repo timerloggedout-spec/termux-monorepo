@@ -5,4 +5,4 @@
 - License: MIT (pinned LICENSE evidence)
 - Runtime described upstream: Node.js 20+ or Bun
 
-This repository is an equivalent design reference to the Vultr Python catalog. Its parity is useful evidence that the upstream schema and normalization contract are language-neutral. This repository stores source identity only; the upstream package is not imported or executed.
+This repository is an equivalent design reference to the Vultr Python catalog. Its parity is useful evidence that the upstream schema and normalization contract are language-neutral. This repository stores source identity only; all implementation and execution remain repository-owned.

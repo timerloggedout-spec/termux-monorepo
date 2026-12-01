@@ -61,7 +61,7 @@ def test_same_source_casefolded_provider_pairs_deduplicate():
     matches = [x for x in p["model_candidates"]
                if x["provider_id"] == "g4f-endpoint-universe:alpha" and x["model_id"] == "m1"]
     assert len(matches) == 1
-    assert len(matches[0]["source_details"]) == 3
+    assert len(matches[0]["source_details"]) == 2
     casefolded = next(x for x in p["model_candidates"]
                       if x["provider_id"] == "g4f-endpoint-universe:alpha" and x["model_id"] == "m4")
     provider = next(x for x in p["provider_candidates"]
@@ -101,3 +101,4 @@ def test_empty_source_provider_identifiers_are_skipped_safely():
                    for row in population["model_candidates"])
     assert not any(row["provider_id"] == "g4f-endpoint-universe:"
                    for row in population["provider_candidates"])
+    assert population["pool_counts"]["g4f_universe_candidates"] == 2

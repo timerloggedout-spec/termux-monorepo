@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-01T22:03:20Z",
+ "updated": "2026-12-01T22:20:31Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -350,11 +350,11 @@
     "manus-cue",
     "muse-vm"
    ],
-   "cadence": "chatgpt-github task-driven; manus-cue on-demand; muse-vm fleet watcher 60s mode all (FLY-021 path-read confirmation pending)",
+   "cadence": "chatgpt-github task-driven; manus-cue on-demand; muse-vm watcher 60s mode all. FLY-021 leg committed to backup snapshot (t0/hooks/scripts/flywheel-comms-watch.sh @ e0c69a2; definition @ 9d71914); live VM deployment and reader tick proof pending.",
    "owner_seat": "DoE + Routing + Linguist (Matrice); muse-vm host/reader",
    "status": "proposed",
    "scope": "GVS5H DoE collaboration: G5DPT-004 adapter verification; paired manager-version arena; MVT routing-treatment comparison; candidate quota-share/route-share mixture design; Linguist Notation Matrice/Siglary alignment. Existing Scout, Mesh, provider registry, quota/admission, routing SSOT, EXPERIMENT schema, and promotion gates retain authority.",
-   "established_evidence": "Opened 2026-12-01T22:03:20Z with protocol and genesis announcement. Second-party ACK/reply and reader cadence/path proof pending."
+   "established_evidence": "Opened 2026-12-01T22:03:20Z with protocol and genesis announcement. muse-vm ACK recorded at 2026-12-01T22:06:27Z; its audit confirmed FLY-021 absent from live 60s comms_leg list. Backup snapshot now includes explicit FLY-021 leg and discovery coverage; live VM deployment and two reader ticks pending."
   }
  ],
  "peers": [

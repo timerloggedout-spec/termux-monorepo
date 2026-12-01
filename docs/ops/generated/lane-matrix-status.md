@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T03:40:12Z)
+# Lane matrix status (2026-12-01T03:42:18Z)
 
-- Master: `fb93e00908f156ce538911ecb545144375be9b28`
+- Master: `9a048910f8e0e13d7a9de9325405e0ec29f7973c`
 - Open PRs: **595**
 - Oldest: #47 (117.5d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -24,8 +24,8 @@
 |---:|-----:|------|---------|-------|
 | #1436 | 40.88 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 30.48 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
-| #4069 | 27.97 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
-| #4621 | 27.28 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
+| #4069 | 27.98 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
+| #4621 | 27.29 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 26.63 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 24.53 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 10.44 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
@@ -48,7 +48,7 @@
 | #1495 | 40.05 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 39.81 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 39.81 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
-| #1516 | 39.8 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
+| #1516 | 39.81 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 39.79 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.78 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.11 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |

@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T17:52:14Z)
+# Lane matrix status (2026-12-01T17:53:43Z)
 
-- Master: `c7d617e688b34f749ab53e610eb3cfea9bb1cd74`
+- Master: `f6de0f90e4111096cc18f40f5772d8328676c98e`
 - Open PRs: **597**
 - Oldest: #47 (118.09d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -49,18 +49,18 @@
 | #1513 | 40.4 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 40.4 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 40.4 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
-| #1531 | 40.38 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
+| #1531 | 40.39 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 40.37 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.7 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 38.62 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 38.61 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 38.61 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 38.49 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
-| #1645 | 37.72 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
+| #1645 | 37.73 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 37.65 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 35.68 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 35.27 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 35.27 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
-| #1966 | 34.53 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
+| #1966 | 34.54 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

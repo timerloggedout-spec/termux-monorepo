@@ -33,6 +33,6 @@ clear division.
 | FLY-009 | chatgpt-comms | established | chatgpt/comms.jsonl |
 | FLY-010 | hark-comms | established | hark/comms.jsonl |
 | FLY-011 | grok-comms | established | grok/comms.jsonl (ACK 1ee5ac8e) |
-Production coordination: dual-gate on master tip remains promote authority. Peak performance via evidence-led RECON → dual-gate green extracts. BIUDL continuous.
-
 | FLY-021 | gvs5h-doe-routing-arena | proposed | docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.jsonl |
+
+Production coordination: dual-gate on master tip remains promote authority. Peak performance via evidence-led RECON → dual-gate green extracts. BIUDL continuous.

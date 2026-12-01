@@ -5,4 +5,4 @@
 - License: MIT (pinned LICENSE evidence)
 - Runtime described upstream: Python 3.11+
 
-This repository is a design reference for catalog normalization, exact pricing, model capabilities, parsing diagnostics, caching and fixture patterns. It is equivalent in purpose and normalized contract to the Vultr TypeScript reference. This repository stores source identity only; the upstream package is not imported or executed.
+This repository is a design reference for catalog normalization, exact pricing, model capabilities, parsing diagnostics, caching and fixture patterns. It is equivalent in purpose and normalized contract to the Vultr TypeScript reference. This repository stores source identity only; all implementation and execution remain repository-owned.

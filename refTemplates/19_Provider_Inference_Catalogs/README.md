@@ -9,7 +9,7 @@ This slot tracks the repository-owned catalogue variants, the full provider/mode
 | Incumbent | 6.0.0 | `scripts/provider_catalog_population.py` + existing v5 observation collector | Full-pool source-preserving baseline; v5 is one observation layer |
 | VultrInspired | 2.0.0 | `scripts/provider_model_catalog_vultr_inspired.py` | Native loss-aware projection over the complete population |
 
-VultrInspired uses the existing local Python runtime and standard library. Population compilation and projection perform zero network requests, credential reads and inference calls. The full pool comes from canonical repository registries and g4f datasets; the live adapter roster does not define the population boundary.
+VultrInspired uses the existing local Python runtime and standard library. Population compilation and projection perform zero network requests, credential reads and inference calls. Canonical repository registries and g4f datasets define the full-pool boundary; the live adapter roster supplies one observation layer.
 
 ## Full-pool population and tournament seeding
 
@@ -35,7 +35,7 @@ python3 -m scripts.provider_catalog_competition \
   --output-dir /tmp/model-catalog/competition
 ```
 
-This legacy paired projection remains available for focused v5 regression comparisons. It does not replace full-pool population or tournament seeding.
+This legacy paired projection remains available for focused v5 regression comparisons alongside full-pool population and tournament seeding.
 
 ## Upstream design references
 

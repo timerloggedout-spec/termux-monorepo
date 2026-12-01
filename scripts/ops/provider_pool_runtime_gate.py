@@ -263,6 +263,36 @@ def _policy_entries(policy_path: str | None = None) -> list[dict[str, Any]]:
     return [entry for entry in value["entries"] if isinstance(entry, dict)]
 
 
+def _historical_provider_evidence(root: Path) -> dict[str, Any]:
+    """Expose desk-feed outcomes as historical evidence, never as current quota."""
+    source = provider_catalog_population.DEFAULTS["desk_feed"]
+    raw = (root / source).read_bytes()
+    document = json.loads(raw.decode("utf-8"))
+    catalog = document.get("dispatch", {}).get("provider_catalog", {})
+    availability = catalog.get("inference_availability", {})
+    rows = availability.get("records", []) if isinstance(availability, dict) else []
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("invalid_historical_provider_evidence")
+    records = [{
+        "service_id": row.get("id"),
+        "provider": row.get("provider"),
+        "historical_classification": row.get("class"),
+        "historical_invoke_verdict": row.get("invoke_verdict"),
+        "current_quota_asserted": False,
+        "current_model_admission_inferred": False,
+    } for row in rows]
+    return {
+        "source": source,
+        "source_sha256": hashlib.sha256(raw).hexdigest(),
+        "scope": "historical provider/service outcomes; not current account quota or per-model admission",
+        "current_quota_asserted": False,
+        "current_model_admission_inferred": False,
+        "records": records,
+        "gate_note": catalog.get("gate_note"),
+        "invoke_batch_note": catalog.get("invoke_batch_note"),
+    }
+
+
 def build_report(
     root: Path = ROOT, *, route_keys: set[str] | None = None,
     policy_entries: list[dict[str, Any]] | None = None, gate_receipt: Any = None,
@@ -358,16 +388,64 @@ def build_report(
                         counts["runtime_gate_clear"] += 1
         model_rows.append(row)
 
+    provider_coverage: dict[str, dict[str, Any]] = {}
+    for folded_route, route in route_by_folded.items():
+        provider_coverage[folded_route] = {
+            "source_provider_id": route,
+            "runtime_route_registered": True,
+            "model_candidates": 0,
+            "reference_only_model_candidates": 0,
+            "exact_policy_model_candidates": 0,
+            "runtime_gate_clear_model_candidates": 0,
+        }
+    for model_row in model_rows:
+        provider_name = model_row.get("source_provider_id")
+        if not isinstance(provider_name, str):
+            continue
+        folded = provider_name.casefold()
+        coverage = provider_coverage.setdefault(folded, {
+            "source_provider_id": provider_name,
+            "runtime_route_registered": folded in route_by_folded,
+            "model_candidates": 0,
+            "reference_only_model_candidates": 0,
+            "exact_policy_model_candidates": 0,
+            "runtime_gate_clear_model_candidates": 0,
+        })
+        coverage["model_candidates"] += 1
+        coverage["reference_only_model_candidates"] += int(model_row["reference_only"])
+        coverage["exact_policy_model_candidates"] += int(model_row["exact_policy_present"])
+        coverage["runtime_gate_clear_model_candidates"] += int(model_row["runtime_gate_clear"])
+
     from scripts.provider_quota_coverage import build_coverage
     coverage = build_coverage(root)
     service_coverage = {row.get("service_id"): row for row in coverage.get("service_resources", [])
                         if isinstance(row, dict)}
+    historical = _historical_provider_evidence(root)
+    historical_by_service = {row.get("service_id"): row for row in historical["records"]
+                             if isinstance(row.get("service_id"), str)}
     service_rows = []
     for service in services:
         provider = service.get("provider")
         lane = service.get("lane")
         route = route_by_folded.get(provider.casefold()) if isinstance(provider, str) else None
         service_meta = service_coverage.get(service.get("id"), {})
+        exact_coverage = provider_coverage.get(provider.casefold(), {}) if lane == "model" and isinstance(provider, str) else {}
+        candidate_count = exact_coverage.get("model_candidates", 0)
+        exact_policy_count = exact_coverage.get("exact_policy_model_candidates", 0)
+        gate_clear_count = exact_coverage.get("runtime_gate_clear_model_candidates", 0)
+        if lane != "model":
+            admission_status = "not_applicable"
+        elif route is None:
+            admission_status = "route_missing"
+        elif candidate_count == 0:
+            admission_status = "no_exact_pool_candidates"
+        elif exact_policy_count == 0:
+            admission_status = "no_exact_policy"
+        elif gate_clear_count == 0:
+            admission_status = "blocked_by_runtime_gates"
+        else:
+            admission_status = "gate_clear_not_executed"
+        historical_row = historical_by_service.get(service.get("id"), {})
         service_rows.append({
             "service_id": service.get("id"),
             "provider": provider,
@@ -376,12 +454,27 @@ def build_report(
             "runtime_provider": route,
             "inference_route_required": lane == "model",
             "runtime_route_registered": route is not None if lane == "model" else None,
+            "current_model_admission_status": admission_status,
+            "pool_candidate_count": candidate_count,
+            "reference_only_pool_candidate_count": exact_coverage.get("reference_only_model_candidates", 0),
+            "exact_policy_candidate_count": exact_policy_count,
+            "runtime_gate_clear_candidate_count": gate_clear_count,
             "quota_observation_method": service_meta.get("observation_method", "manual_or_unknown"),
             "quota_manager_owner": service_meta.get("quota_manager_owner", "Manager"),
             "freshness_owner": service_meta.get("freshness_owner", "ChronoMancer"),
+            "historical_evidence_scope": "provider/service-level only; not current quota or per-model admission",
+            "historical_classification": historical_row.get("historical_classification"),
+            "historical_invoke_verdict": historical_row.get("historical_invoke_verdict"),
         })
 
     population_counts = population.get("pool_counts", {})
+    service_route_counts = {
+        "model_lane_services": sum(row.get("lane") == "model" for row in service_rows),
+        "model_lane_services_with_route": sum(row.get("inference_route_required") and row.get("runtime_route_registered") is True for row in service_rows),
+        "model_lane_services_missing_route": sum(row.get("inference_route_required") and row.get("runtime_route_registered") is False for row in service_rows),
+        "service_records_with_pool_candidates": sum(row.get("pool_candidate_count", 0) > 0 for row in service_rows),
+        "service_records_with_exact_policy": sum(row.get("exact_policy_candidate_count", 0) > 0 for row in service_rows),
+    }
     return {
         "schema": "provider-pool-runtime-gate/v1",
         "generated_at": current.isoformat().replace("+00:00", "Z"),
@@ -398,12 +491,16 @@ def build_report(
             "route_registered_model_candidates": counts["runtime_route_registered"],
             "exact_policy_model_candidates": counts["exact_policy_present"],
             "runtime_gate_clear_model_candidates": counts["runtime_gate_clear"],
+            **service_route_counts,
+            "historical_provider_evidence_records": len(historical["records"]),
             "network_requests": 0,
             "credential_values_read": 0,
             "inference_calls": 0,
         },
         "service_records": service_rows,
+        "provider_coverage": [provider_coverage[key] for key in sorted(provider_coverage)],
         "model_candidates": model_rows,
+        "historical_inference_evidence": historical,
         "policy": {
             "candidate_presence_never_grants_admission": True,
             "reference_only_candidates_retained": True,

@@ -124,17 +124,12 @@ class HubRuntime:
             ) from exc
 
     def complete_upstream(self, provider: str, request: ChatCompletionRequest) -> Dict[str, Any]:
+        if provider == "openrouter":
+            raise HubError(403, "OpenRouter requires exact native provider admission", code="provider_not_admitted")
         if provider == "anthropic":
             return self._complete_anthropic(request)
 
-        if provider == "openrouter":
-            base_url = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-            api_key = os.environ.get("OPENROUTER_API_KEY")
-            extra_headers = {
-                "HTTP-Referer": os.environ.get("OPENROUTER_HTTP_REFERER", "http://127.0.0.1"),
-                "X-Title": os.environ.get("OPENROUTER_X_TITLE", "termux-monorepo llm-api-hub"),
-            }
-        elif provider == "openai":
+        if provider == "openai":
             base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
             api_key = os.environ.get("OPENAI_API_KEY")
             extra_headers = {}
@@ -321,8 +316,6 @@ def validate_auth(request: Request) -> None:
 
 def configured_models() -> List[str]:
     models = ["wrapper/deepseek", "wrapper/mistral", "wrapper/claude", "wrapper/gemini", "wrapper/colab"]
-    if os.environ.get("OPENROUTER_API_KEY"):
-        models.append("openrouter/<model>")
     if os.environ.get("OPENAI_API_KEY"):
         models.append("openai/<model>")
     if os.environ.get("ANTHROPIC_API_KEY"):
@@ -384,8 +377,6 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             raise HubError(400, f"unknown wrapper model '{model}'", code="unknown_model")
         text = runtime.complete_wrapper(provider, request)
         response = completion_response(model, text)
-    elif model.startswith("openrouter/"):
-        response = runtime.complete_upstream("openrouter", request)
     elif model.startswith("openai/"):
         response = runtime.complete_upstream("openai", request)
     elif model.startswith("anthropic/"):
@@ -407,12 +398,10 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             if value is not None:
                 upstream_payload[key] = value
         response = research_providers.complete(provider, exact_model, upstream_payload, REQUEST_TIMEOUT)
-    elif "/" not in model and os.environ.get("OPENROUTER_API_KEY"):
-        response = runtime.complete_upstream("openrouter", request)
     else:
         raise HubError(
             400,
-            "model must use wrapper/<name>, openrouter/<model>, openai/<model>, anthropic/<model>, or an admitted native provider/model",
+            "model must use wrapper/<name>, openai/<model>, anthropic/<model>, or an admitted native provider/model",
             code="unknown_model",
         )
 

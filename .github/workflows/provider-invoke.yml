@@ -1,9 +1,10 @@
 name: Provider invoke (inference batch)
 
-# Per-provider bounded invoke for the class-corrected inference batch:
-# one dispatch = one provider, one production-work completion, verdict +
+# Per-provider bounded exact-model invoke for the inference batch:
+# one dispatch = one provider/model, one production-work completion, verdict +
 # completion posted to the batch evidence issue. Endpoints/secrets resolve
-# from the repo's reviewed hub sources at runtime (no hard-pinned routes).
+# from the repo's reviewed hub sources at runtime. Invocation never selects
+# or substitutes a model; an exact model is required for invoke mode.
 
 on:
   workflow_dispatch:
@@ -17,7 +18,7 @@ on:
           - invoke
           - catalog
       model:
-        description: "Optional exact model id (per-model shard); blank = first catalog chat model"
+        description: "Exact model ID for invoke mode; blank is allowed only for catalog mode"
         required: false
         type: string
       provider:
@@ -27,6 +28,7 @@ on:
         options:
           - gemini
           - cohere
+          - openrouter
           - sambanova
           - zai
           - llm7
@@ -102,6 +104,7 @@ jobs:
           IFLYTEK_SPARK_API_PASSWORD: ${{ secrets.IFLYTEK_SPARK_API_PASSWORD }}
           SEALION_API_KEY: ${{ secrets.SEALION_API_KEY }}
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           FELO_AI_API: ${{ secrets.FELO_AI_API }}

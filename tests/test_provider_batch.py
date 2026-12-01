@@ -129,8 +129,8 @@ def test_per_source_denominators_do_not_count_provider_classes_as_models():
     assert directory['research_records'] == 110
     assert directory['individual_model_claims'] == 106
     assert directory['static_or_aggregate_references'] == 4
-    assert directory['gated_native_chat_model_claims'] == 85
-    assert directory['legacy_openrouter_model_claims'] == 17
+    assert directory['gated_native_chat_model_claims'] == 102
+    assert directory['legacy_openrouter_model_claims'] == 0
     assert len(directory['catalog_adapter_families']) == 14
     assert len(directory['chat_transport_families']) == 15
     proxy = summary['tashfeenahmed/freellmapi']

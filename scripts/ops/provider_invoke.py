@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Bounded per-provider invoke for the class-corrected inference batch.
+"""Bounded provider invoke through exact-model runtime admission.
 
-Resolves the provider's chat endpoint + secret env names from the repo's own
-reviewed sources at runtime (llm_api_hub research_providers / provider_extensions
-/ provider_protocols + the MSM catalog secret map) — no hard-pinned routes, so
-the wiring can move without touching this script. Picks a chat model from the
-provider's live /models catalog (dispatch-time resolution), fires ONE bounded
-chat completion carrying a production-work prompt, and emits a verdict line:
+Inference requires an explicit model ID and delegates to
+``research_providers.complete`` so the shared policy, candidate identity,
+quota, zero-cost, terms, and release-gate checks run before credentials or
+network access. One invocation makes at most one provider/model request; it
+never discovers a model, substitutes a default, or retries another model.
 
-  INVOKE_VERDICT {"provider": ..., "ok": bool, "diagnosis": ..., ...}
-
-Exit code is 0 whenever a verdict was produced (provider outcomes live in the
-verdict, not the exit code); nonzero only on harness misuse.
+Catalog-only mode remains an observation path and never performs inference.
 """
 from __future__ import annotations
 
@@ -20,8 +16,8 @@ import json
 import os
 import sys
 import time
-import urllib.request
 import urllib.error
+import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -31,8 +27,6 @@ try:
     from scripts import provider_catalog_protocols
 except Exception:  # pragma: no cover - catalog protocols are an optional resolver aid
     provider_catalog_protocols = None
-
-NON_CHAT_HINTS = ("embed", "whisper", "tts", "rerank", "moderation", "asr", "translate")
 
 
 def resolve_provider(name: str):
@@ -48,7 +42,7 @@ def resolve_provider(name: str):
         secrets = provider_protocols.SECRET_ENV[name]
         account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
         if name == "cloudflare" and not account:
-            return None, secrets, None, "account-scope-unresolved: CLOUDFLARE_ACCOUNT_ID not present in job env"
+            return None, secrets, None, "account-scope-unresolved"
         catalog = None
         if provider_catalog_protocols is not None:
             try:
@@ -62,6 +56,7 @@ def resolve_provider(name: str):
 
 
 def http_json(method: str, url: str, token: str, payload=None, timeout=90):
+    """Bounded JSON transport used only by catalog-only observations."""
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("Authorization", f"Bearer {token}")
@@ -80,162 +75,143 @@ def http_json(method: str, url: str, token: str, payload=None, timeout=90):
         return None, {"transport_error": f"{type(e).__name__}: {e}"}
 
 
-def pick_model(catalog: dict) -> str | None:
-    ids = [m.get("id") for m in catalog.get("data", []) if isinstance(m, dict) and m.get("id")]
-    chat = [i for i in ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-    return (chat or ids or [None])[0]
+def _catalog_verdict(provider: str, secret_names: tuple[str, ...], catalog_url: str | None) -> int:
+    token = next((os.environ.get(name) for name in secret_names if os.environ.get(name)), None)
+    if not token:
+        print("CATALOG_VERDICT " + json.dumps(
+            {"provider": provider, "credential": None, "catalog_http": None, "models": None,
+             "sample": [], "diagnosis": "no-credential"}))
+        return 0
+
+    result = {"provider": provider, "credential": "present", "catalog_http": None,
+              "models": None, "sample": []}
+    if not catalog_url:
+        result["diagnosis"] = "catalog_not_countable"
+        print("CATALOG_VERDICT " + json.dumps(result))
+        return 0
+    if provider == "cloudflare":
+        status, catalog = http_json("POST", catalog_url, token, {"page": 1, "per_page": 100})
+    else:
+        status, catalog = http_json("GET", catalog_url, token)
+    result["catalog_http"] = status
+    if status != 200 and provider == "cohere":
+        status_v2, catalog_v2 = http_json("GET", "https://api.cohere.com/v2/models", token)
+        result["catalog_http_v2"] = status_v2
+        if status_v2 == 200:
+            status, catalog = status_v2, catalog_v2
+    if status == 200 and isinstance(catalog, dict):
+        ids = None
+        if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
+            try:
+                ids = [row["id"] for row in provider_catalog_protocols.normalize_models(provider, catalog)]
+            except Exception:
+                ids = None
+        if ids is None:
+            ids = [row.get("id") for row in catalog.get("data", [])
+                   if isinstance(row, dict) and row.get("id")]
+            if not ids and isinstance(catalog.get("models"), list):
+                ids = [row.get("id") or row.get("name") for row in catalog["models"]
+                       if isinstance(row, dict)]
+        result["models"] = len(ids)
+        result["sample"] = ids[:3]
+    print("CATALOG_VERDICT " + json.dumps(result))
+    return 0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", required=True)
-    ap.add_argument("--prompt-file", required=True)
-    ap.add_argument("--out", default="/tmp/invoke-completion.md")
-    ap.add_argument("--max-tokens", type=int, default=300)
-    ap.add_argument("--catalog-only", action="store_true",
-                    help="Count the provider's live catalog instead of invoking")
-    args = ap.parse_args()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--provider", required=True)
+    parser.add_argument("--model", default=os.environ.get("INVOKE_MODEL"),
+                        help="exact admitted model ID; required for inference")
+    parser.add_argument("--prompt-file", required=True)
+    parser.add_argument("--out", default="/tmp/invoke-completion.md")
+    parser.add_argument("--max-tokens", type=int, default=300)
+    parser.add_argument("--catalog-only", action="store_true",
+                        help="Count a live model catalog without invoking")
+    args = parser.parse_args(argv)
 
     provider = args.provider
+    url, secret_names, catalog_url, note = resolve_provider(provider)
+    if args.catalog_only:
+        if url is None:
+            print("CATALOG_VERDICT " + json.dumps(
+                {"provider": provider, "credential": None, "catalog_http": None,
+                 "models": None, "sample": [], "diagnosis": note or "unresolved_provider"}))
+            return 0
+        return _catalog_verdict(provider, secret_names, catalog_url)
+
     verdict = {"provider": provider, "ok": False, "diagnosis": "", "model": None,
                "http": None, "latency_ms": None, "catalog_http": None}
-    url, secret_names, catalog_url, note = resolve_provider(provider)
-    if url is None:
-        verdict["diagnosis"] = note or "unresolved provider"
+    model = args.model
+    if not isinstance(model, str) or not model:
+        verdict["diagnosis"] = "exact_model_required"
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
-    token, token_name = "", ""
-    for name in secret_names:
-        if os.environ.get(name):
-            token, token_name = os.environ[name], name
-            break
-    if not token:
-        if args.catalog_only:
-            print("CATALOG_VERDICT " + json.dumps(
-                {"provider": provider, "credential": None, "catalog_http": None, "models": None,
-                 "sample": [], "diagnosis": f"no-credential: none of {list(secret_names)} present in job env"}))
-            return 0
-        verdict["diagnosis"] = f"no-credential: none of {list(secret_names)} present in job env"
+    if not research_providers._valid_model(model):
+        verdict["diagnosis"] = "exact_model_invalid"
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
-    verdict["credential"] = token_name
-
-    candidates: list = []
-    if args.catalog_only:
-        cverdict = {"provider": provider, "credential": token_name, "catalog_http": None,
-                    "models": None, "sample": []}
-        if catalog_url is None and provider in provider_catalog_protocols.PROVIDERS:
-            pass  # catalog stays None: counted as not countable from CI
-        if catalog_url:
-            if provider == "cloudflare":
-                status, cat = http_json("POST", catalog_url, token, {"page": 1, "per_page": 100})
-            else:
-                status, cat = http_json("GET", catalog_url, token)
-            cverdict["catalog_http"] = status
-            if status != 200 and provider == "cohere":
-                status2, cat2 = http_json("GET", "https://api.cohere.com/v2/models", token)
-                cverdict["catalog_http_v2"] = status2
-                if status2 == 200:
-                    status, cat = status2, cat2
-            if status == 200:
-                ids = None
-                if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
-                    try:
-                        ids = [r["id"] for r in provider_catalog_protocols.normalize_models(provider, cat)]
-                    except Exception:
-                        ids = None
-                if ids is None:
-                    ids = [m.get("id") for m in cat.get("data", []) if isinstance(m, dict) and m.get("id")]
-                    if not ids and isinstance(cat.get("models"), list):
-                        ids = [m.get("id") or m.get("name") for m in cat["models"] if isinstance(m, dict)]
-                cverdict["models"] = len(ids)
-                cverdict["sample"] = ids[:3]
-        print("CATALOG_VERDICT " + json.dumps(cverdict))
-        return 0
-
-    model = os.environ.get("INVOKE_MODEL") or None
-    if model is None and catalog_url:
-        if provider == "cloudflare":
-            status, cat = http_json("POST", catalog_url, token, {"page": 1, "per_page": 50})
-        else:
-            status, cat = http_json("GET", catalog_url, token)
-        verdict["catalog_http"] = status
-        if status != 200 and provider == "cohere":
-            # v1 models catalog refused; the v2 catalog is the same key's other door.
-            status2, cat2 = http_json("GET", "https://api.cohere.com/v2/models", token)
-            verdict["catalog_http_v2"] = status2
-            if status2 == 200:
-                status, cat = status2, cat2
-        if status == 200:
-            if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
-                try:
-                    ids = [r["id"] for r in provider_catalog_protocols.normalize_models(provider, cat)]
-                    chat = [i for i in ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-                    candidates = chat or ids
-                    model = (candidates or [None])[0]
-                except Exception:
-                    model = None
-            else:
-                data_ids = [m.get("id") for m in cat.get("data", []) if isinstance(m, dict) and m.get("id")]
-                chat = [i for i in data_ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-                candidates = chat or data_ids
-                model = (candidates or [None])[0]
-    if model is None:
-        model = "default"
-        verdict["model_note"] = "catalog unresolved; provider default attempted"
     verdict["model"] = model
+    if provider not in research_providers.ENDPOINTS or url is None:
+        verdict["diagnosis"] = note or "no_reviewed_runtime_route"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    if not 1 <= args.max_tokens <= 4096:
+        verdict["diagnosis"] = "token_limit_out_of_bounds"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    try:
+        prompt = open(args.prompt_file, encoding="utf-8").read()
+    except OSError:
+        verdict["diagnosis"] = "prompt_file_unavailable"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
 
-    prompt = open(args.prompt_file).read()
-    attempts = [m for m in dict.fromkeys([model] + candidates[:2]) if m] or ["default"]
-    status, body = None, {}
-    for attempt_model in attempts:
-        verdict["model"] = attempt_model
-        for budget in (args.max_tokens, 1024):
-            payload = {"model": attempt_model, "max_tokens": budget,
-                       "messages": [{"role": "user", "content": prompt}]}
-            t0 = time.time()
-            status, body = http_json("POST", url, token, payload)
-            verdict["latency_ms"] = int((time.time() - t0) * 1000)
-            verdict["http"] = status
-            if status != 200:
-                break
-            text = ""
-            try:
-                text = body["choices"][0]["message"]["content"]
-            except Exception:
-                pass
-            if not text:
-                # Cohere v2/chat shape: message.content = [{type: text, text: ...}]
-                try:
-                    parts = body["message"]["content"]
-                    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
-                except Exception:
-                    text = ""
-            if text:
-                verdict["ok"] = True
-                verdict["diagnosis"] = "invoke succeeded"
-                with open(args.out, "w") as f:
-                    f.write(text)
-                break
-            # empty content (e.g. reasoning budget consumed it): retry once, bigger budget
-        if verdict["ok"]:
-            break
-        if status is None:
-            verdict["diagnosis"] = "transport: " + str(body.get("transport_error"))[:200]
-            break
-        if status == 404 and attempt_model != attempts[-1]:
-            continue  # catalog/serving skew: fall over to the next catalog model
-        err = body.get("error") if isinstance(body, dict) else None
-        msg = (err.get("message") if isinstance(err, dict) else None) or ""
-        if status == 200:
-            verdict["diagnosis"] = f"http 200 but no completion text at max_tokens 1024 (response shape {sorted(body.keys())})"
-        else:
-            verdict["diagnosis"] = f"http {status}: {str(msg)[:200]}"
-        break
-    else:
-        err = body.get("error") if isinstance(body, dict) else None
-        msg = (err.get("message") if isinstance(err, dict) else None) or ""
-        verdict["diagnosis"] = f"http {status}: {str(msg)[:200]}"
+    payload = {"model": model, "max_tokens": args.max_tokens,
+               "messages": [{"role": "user", "content": prompt}]}
+    if provider == "openrouter":
+        # Explicitly prohibit paid fallback or a non-zero-priced route.
+        payload["provider"] = {
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "max_price": {"prompt": 0, "completion": 0, "request": 0, "image": 0},
+        }
+
+    started = time.monotonic()
+    try:
+        response = research_providers.complete(provider, model, payload, timeout=90)
+    except research_providers.ProviderAdmissionError as exc:
+        verdict["http"] = exc.status
+        verdict["diagnosis"] = exc.code
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    except Exception:
+        verdict["diagnosis"] = "invoke_failed"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    verdict["http"] = 200
+    verdict["latency_ms"] = int((time.monotonic() - started) * 1000)
+    # Do not call a provider response a success if it reports another model.
+    if not isinstance(response, dict) or response.get("model") != model:
+        verdict["diagnosis"] = "response_model_mismatch"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    try:
+        text = response["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        text = None
+    if not isinstance(text, str) or not text:
+        verdict["diagnosis"] = "completion_text_missing"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    try:
+        with open(args.out, "w", encoding="utf-8") as output:
+            output.write(text)
+    except OSError:
+        verdict["diagnosis"] = "completion_output_unavailable"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    verdict.update(ok=True, diagnosis="invoke succeeded")
     print("INVOKE_VERDICT " + json.dumps(verdict))
     return 0
 

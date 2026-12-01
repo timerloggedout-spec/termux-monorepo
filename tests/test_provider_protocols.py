@@ -48,6 +48,44 @@ def test_actual_complete_wires_cohere_translation_and_cloudflare_account(monkeyp
     assert calls[-1][1]['model'] == '@cf/meta/model'
 
 
+def test_openrouter_route_is_fixed_and_authorizes_exact_model(monkeypatch):
+    assert p.CHAT_ENDPOINTS['openrouter'] == 'https://openrouter.ai/api/v1/chat/completions'
+    assert p.SECRET_ENV['openrouter'] == ('OPENROUTER_API_KEY',)
+    monkeypatch.setattr(runtime, 'authorize', lambda provider, model: f'{provider}:{model}')
+    calls = []
+
+    def post(url, payload, key, timeout, **kw):
+        calls.append((url, payload, key, kw))
+        return {'model': payload['model'], 'choices': [{'message': {'content': 'ok'}}]}
+
+    monkeypatch.setattr(runtime, 'post_json', post)
+    payload = {'model': 'liquid/lfm-3-1.7b:free', 'messages': [{'role': 'user', 'content': 'hi'}]}
+    got = runtime.complete('openrouter', payload['model'], payload, 1)
+    assert len(calls) == 1
+    url, sent, key, kwargs = calls[0]
+    assert url == p.CHAT_ENDPOINTS['openrouter']
+    assert key == 'openrouter:liquid/lfm-3-1.7b:free' and kwargs == {}
+    assert sent['model'] == payload['model']
+    assert sent['provider'] == {
+        'allow_fallbacks': False,
+        'require_parameters': True,
+        'max_price': {'prompt': 0, 'completion': 0, 'request': 0, 'image': 0},
+    }
+    assert 'provider' not in payload
+    assert got['model'] == payload['model']
+
+
+def test_openrouter_response_model_mismatch_is_rejected(monkeypatch):
+    monkeypatch.setattr(runtime, 'authorize', lambda *_: 'synthetic-token')
+    monkeypatch.setattr(runtime, 'post_json', lambda *_a, **_k: {
+        'model': 'other/model', 'choices': [{'message': {'content': 'not exact'}}],
+    })
+    model = 'liquid/lfm-3-1.7b:free'
+    with pytest.raises(runtime.ProviderAdmissionError) as error:
+        runtime.complete('openrouter', model, {'model': model, 'messages': []}, 1)
+    assert error.value.code == 'upstream_model_mismatch'
+
+
 def test_transport_normalizes_native_cohere_json(monkeypatch):
     class Response:
         def __enter__(self): return self

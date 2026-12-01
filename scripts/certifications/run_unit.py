@@ -3,7 +3,7 @@
 
 One unit = one module-block (lesson steps). For each step, one completion
 is produced through the fleet invoke harness (scripts/ops/provider_invoke.py,
-model auto-resolved from the provider catalog at runtime - no pinning).
+using the exact model ID supplied at dispatch; no catalog selection or retry.
 Outputs land in --out as one markdown artifact per step plus a stamped
 unit-manifest.json {cert, unit, earner, fleet_run, provider, model,
 artifacts[sha256]}. Capture happens at execution; session submit/verify
@@ -128,12 +128,13 @@ WORKSHOP_TEMPLATE = (
 )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True, help="unit manifest JSON path")
     ap.add_argument("--provider", default="cohere")
+    ap.add_argument("--model", required=True, help="exact admitted model ID for every step")
     ap.add_argument("--out", required=True)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     unit = json.loads(Path(args.manifest).read_text())
     out = Path(args.out)
@@ -156,6 +157,7 @@ def main() -> int:
             prompt_file.write_text(template.format(title=step["title"]))
         artifact = out / f"{step['id']}.md"
         invoke_cmd = [sys.executable, str(INVOKE), "--provider", args.provider,
+                      "--model", args.model,
                       "--prompt-file", str(prompt_file), "--out", str(artifact)]
         invoke_cmd += ["--max-tokens", "2000" if step.get("kind") == "quiz" else "1500"]
         proc = subprocess.run(invoke_cmd, capture_output=True, text=True, timeout=600)
@@ -163,20 +165,6 @@ def main() -> int:
         for line in proc.stdout.splitlines():
             if line.startswith("INVOKE_VERDICT "):
                 verdict = json.loads(line.split(" ", 1)[1])
-        if verdict.get("model") == "default":
-            # Catalog resolution failed transiently (model unresolved ->
-            # "default" -> chat 404, no artifact). One re-invoke after a
-            # pause; the model is still auto-resolved on the retry.
-            import time
-            time.sleep(20)
-            proc = subprocess.run(
-                [sys.executable, str(INVOKE), "--provider", args.provider,
-                 "--prompt-file", str(prompt_file), "--out", str(artifact)],
-                capture_output=True, text=True, timeout=600)
-            verdict = {}
-            for line in proc.stdout.splitlines():
-                if line.startswith("INVOKE_VERDICT "):
-                    verdict = json.loads(line.split(" ", 1)[1])
         ok = proc.returncode == 0 and verdict.get("ok") is True
         missing = []
         if ok and questions:

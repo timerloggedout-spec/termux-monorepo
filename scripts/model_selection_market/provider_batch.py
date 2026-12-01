@@ -134,7 +134,10 @@ def reconcile(snapshot: dict, catalog: dict) -> dict:
             "catalog_adapter_families": sorted({row["native_provider"] for row in rows if row["catalog_adapter"]}),
             "chat_transport_families": sorted({row["native_provider"] for row in rows if row["native_provider"] == "openrouter" or row["native_chat_adapter"]}),
             "gated_native_chat_model_claims": sum(row["native_chat_adapter"] for row in individual),
-            "legacy_openrouter_model_claims": sum(row["native_provider"] == "openrouter" for row in individual),
+            "legacy_openrouter_model_claims": sum(
+                row["native_provider"] == "openrouter" and not row["native_chat_adapter"]
+                for row in individual
+            ),
             "observed_model_claims": sum(row["status"] == "observed_in_catalog" for row in rows),
             "runtime_eligible": 0,
         }

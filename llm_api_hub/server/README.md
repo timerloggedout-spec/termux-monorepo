@@ -51,7 +51,7 @@ curl -s http://127.0.0.1:8787/v1/chat/completions \
 | `wrapper/claude` | Existing Claude web wrapper | Claude token configuration |
 | `wrapper/gemini` | Existing Gemini web wrapper | Gemini token/cookie configuration |
 | `wrapper/colab` | Existing Colab wrapper | Colab cookie configuration |
-| `openrouter/<model>` | OpenRouter OpenAI-compatible API | `OPENROUTER_API_KEY` |
+| `openrouter/<exact-model>` | OpenRouter native route; requires exact pool/policy/quota/zero-cost/release-gate admission and forces zero-price/no-fallback routing | `OPENROUTER_API_KEY` |
 | `openai/<model>` | OpenAI-compatible upstream | `OPENAI_API_KEY` and optional `OPENAI_BASE_URL` |
 | `anthropic/<model>` | Anthropic Messages API mapped to OpenAI shape | `ANTHROPIC_API_KEY` |
 

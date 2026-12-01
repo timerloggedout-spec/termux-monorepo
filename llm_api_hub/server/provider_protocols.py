@@ -1,4 +1,4 @@
-"""Pure helpers for the official account-scoped Cloudflare and Cohere APIs.
+"""Pure helpers for fixed official provider APIs and their request protocols.
 
 The caller owns exact-model admission and bounded, redirect-refusing transport.
 """
@@ -7,12 +7,13 @@ from __future__ import annotations
 import re
 from typing import Any, Mapping
 
-PROVIDER_KEYS = ("cloudflare", "cohere", "ollama")
-SECRET_ENV = {"cloudflare": ("CLOUDFLARE_API_TOKEN",), "cohere": ("COHERE_API_KEY",), "ollama": ("OLLAMA_API_KEY",)}
+PROVIDER_KEYS = ("cloudflare", "cohere", "ollama", "openrouter")
+SECRET_ENV = {"cloudflare": ("CLOUDFLARE_API_TOKEN",), "cohere": ("COHERE_API_KEY",), "ollama": ("OLLAMA_API_KEY",), "openrouter": ("OPENROUTER_API_KEY",)}
 CHAT_ENDPOINTS = {
     "cloudflare": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions",
     "cohere": "https://api.cohere.com/v2/chat",
     "ollama": "https://ollama.com/v1/chat/completions",
+    "openrouter": "https://openrouter.ai/api/v1/chat/completions",
 }
 
 

@@ -23,6 +23,10 @@ on:
         description: "Evidence packet JSON (phase=score): {dispatch_id, pr, gates, merged, merge_sha, task, diff_summary}"
         required: false
         type: string
+      judge_model:
+        description: "Exact admitted Cohere model for phase=score; no automatic selection"
+        required: false
+        type: string
 
 permissions: {}
 
@@ -77,7 +81,7 @@ jobs:
           ev.mkdir(parents=True, exist_ok=True)
           (ev / (pkt['dispatch_id'] + '.json')).write_text(json.dumps(pkt, indent=2) + '\n')
           PYEOF
-          python3 scripts/ops/provider_invoke.py --provider cohere --prompt-file /tmp/judge-prompt.md --out /tmp/judge-out.md 2>&1 | tee /tmp/judge.log
+          python3 scripts/ops/provider_invoke.py --provider cohere --model "${{ inputs.judge_model }}" --prompt-file /tmp/judge-prompt.md --out /tmp/judge-out.md 2>&1 | tee /tmp/judge.log
           python3 - <<'PYEOF'
           import json, pathlib, shutil
           pkt = json.load(open('/tmp/packet.json'))

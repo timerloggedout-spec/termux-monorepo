@@ -206,6 +206,15 @@ def complete(provider: str, model: str, payload: dict[str, Any], timeout: float)
     key = authorize(provider, model)
     if not isinstance(payload, dict) or payload.get("model") != model:
         raise ProviderAdmissionError(403, "request model does not match admitted model", "provider_not_admitted")
+    if provider == "openrouter":
+        # OpenRouter documents these fields for Chat Completions. Force the
+        # zero-price limit and disable fallbacks regardless of caller input.
+        payload = dict(payload)
+        payload["provider"] = {
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "max_price": {"prompt": 0, "completion": 0, "request": 0, "image": 0},
+        }
     if provider in provider_extensions.ENDPOINTS:
         if provider == "typhoon":
             try:
@@ -227,6 +236,11 @@ def complete(provider: str, model: str, payload: dict[str, Any], timeout: float)
         except provider_protocols.ProtocolError:
             raise ProviderAdmissionError(400, "invalid native provider request", "invalid_request")
         return post_json(ENDPOINTS[provider][0], payload, key, timeout, response_provider=provider, model=model)
+    if provider == "openrouter":
+        response = post_json(ENDPOINTS[provider][0], payload, key, timeout)
+        if response.get("model") != model:
+            raise ProviderAdmissionError(502, "native provider returned a different model", "upstream_model_mismatch")
+        return response
     # URLs come only from the reviewed map; model identities stay in JSON bodies.
     return post_json(ENDPOINTS[provider][0], payload, key, timeout)
 

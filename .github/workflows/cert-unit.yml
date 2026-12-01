@@ -3,7 +3,7 @@ name: Cert unit (Route A)
 # Certifications Phase 1: one dispatch = one cert work unit (module-block).
 # Execution happens here (Swarm workflow run); artifacts upload for capture
 # into fleet-logs certifications/ by PR; platform submit/verify stays with
-# the Platforms lane. Model auto-resolves from the provider catalog.
+# the Platforms lane. Inference uses only the exact model supplied at dispatch.
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +21,7 @@ on:
         required: true
         type: string
       provider:
-        description: "Invoke provider (auto model resolution)"
+        description: "Invoke provider"
         required: false
         default: cohere
         type: choice
@@ -29,6 +29,10 @@ on:
           - cohere
           - sealion
           - baseten
+      model:
+        description: "Exact admitted model ID; no catalog selection or fallback"
+        required: true
+        type: string
       set_index:
         description: "Batch set index (scoring-grade stamp; optional)"
         required: false
@@ -81,6 +85,7 @@ jobs:
           python3 scripts/certifications/run_unit.py \
             --manifest /tmp/unit-manifest.json \
             --provider "${{ inputs.provider }}" \
+            --model "${{ inputs.model }}" \
             --out "/tmp/cert-out/${{ inputs.unit }}" 2>&1 | tee /tmp/unit.log
       - name: Post unit verdict to ledger (#506)
         if: always()

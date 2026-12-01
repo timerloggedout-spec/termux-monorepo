@@ -160,6 +160,21 @@ def test_provider_prefix_does_not_fall_through_openrouter(client, monkeypatch):
     assert response.status_code == 403
 
 
+def test_unqualified_openrouter_model_cannot_bypass_native_admission(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "synthetic-router-key")
+    monkeypatch.delenv("LLM_API_HUB_PROVIDER_POLICY", raising=False)
+    monkeypatch.setattr(app_module.runtime, "complete_upstream",
+                        lambda *args: pytest.fail("unqualified OpenRouter bypass attempted"))
+    response = client.post("/v1/chat/completions", json=request_body("synthetic-model"))
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "unknown_model"
+
+
+def test_legacy_openrouter_upstream_helper_refuses_direct_calls():
+    with pytest.raises(app_module.HubError, match="OpenRouter requires exact native provider admission"):
+        app_module.runtime.complete_upstream("openrouter", SimpleNamespace(model="openrouter/anything"))
+
+
 @pytest.mark.parametrize("status,expected", [(401, "upstream_auth_error"), (429, "upstream_rate_limited")])
 def test_upstream_errors_are_sanitized(client, monkeypatch, tmp_path, status, expected):
     monkeypatch.setenv("GROQ_API_KEY", "super-secret-token")

@@ -86,7 +86,9 @@ def test_canonical_pool_census_and_reference_only_rows_are_preserved(monkeypatch
     assert summary["model_candidates"] == 13_829
     assert summary["reference_only_model_candidates"] == 4_241
     assert summary["g4f_universe_candidates"] == 9_588
-    assert summary["route_registered_model_candidates"] == 771
+    assert summary["route_registered_model_candidates"] == 1_223
+    assert summary["model_lane_services"] == summary["model_lane_service_records"]
+    assert summary["historical_provider_evidence_records"] > 0
     assert summary["network_requests"] == 0
     assert summary["credential_values_read"] == 0
     assert summary["inference_calls"] == 0
@@ -94,6 +96,20 @@ def test_canonical_pool_census_and_reference_only_rows_are_preserved(monkeypatch
     assert report["policy"]["reference_only_candidates_retained"] is True
     assert all(row["credential_state"] == "not_read" for row in report["model_candidates"])
     assert all(row["inference_attempted"] is False for row in report["model_candidates"])
+    openrouter = next(row for row in report["service_records"] if row["service_id"] == "openrouter.free_models")
+    assert openrouter["runtime_route_registered"] is True
+    assert openrouter["pool_candidate_count"] == 452
+    assert openrouter["exact_policy_candidate_count"] == 0
+    assert openrouter["current_model_admission_status"] == "no_exact_policy"
+    openrouter_key = next(row for row in report["service_records"] if row["service_id"] == "openrouter.key")
+    assert openrouter_key["pool_candidate_count"] == 0
+    assert openrouter_key["current_model_admission_status"] == "not_applicable"
+    historical = report["historical_inference_evidence"]
+    assert historical["current_quota_asserted"] is False
+    assert historical["current_model_admission_inferred"] is False
+    assert historical["scope"].startswith("historical provider/service outcomes")
+    assert any(row["service_id"] == "cohere.trial_calls" for row in historical["records"])
+    assert all(row["historical_evidence_scope"].startswith("provider/service-level") for row in report["service_records"])
     assert "never-echo-this-credential" not in json.dumps(report, sort_keys=True)
 
 

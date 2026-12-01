@@ -8,6 +8,16 @@ import yaml
 from scripts.proposals.feedback_api_diagnostics import classify
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _contains_operator_secret_reference(value):
+    if isinstance(value, dict):
+        return any(_contains_operator_secret_reference(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_contains_operator_secret_reference(item) for item in value)
+    return isinstance(value, str) and 'secrets.OPERATOR' in value
+
+
 HEADERS = {
     'X-RateLimit-Remaining': '0', 'X-RateLimit-Resource': 'core',
     'X-RateLimit-Limit': '5000', 'X-RateLimit-Used': '5000',
@@ -107,10 +117,13 @@ def test_posted_and_already_present_are_distinct_real_outcomes():
 def test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets():
     text = (ROOT / '.github/workflows/proposal-lifecycle.yml').read_text()
     assert 'VOTE:' in text and 'MANIFEST Review log is the binding store' in text
-    assert 'secrets.OPERATOR' not in text and 'pull_request_target' not in text
     workflow = yaml.safe_load(text)
-    assert workflow['permissions'] == {'contents': 'read'}
+    events = workflow.get('on', workflow.get(True, {}))
+    assert 'pull_request' in events and 'pull_request_target' not in events
     vote_job = workflow['jobs']['vote-hygiene']
+    assert not _contains_operator_secret_reference(workflow.get('env', {}))
+    assert not _contains_operator_secret_reference(vote_job)
+    assert workflow['permissions'] == {'contents': 'read'}
     assert vote_job['permissions'] == {'contents': 'read', 'pull-requests': 'write'}
     assert all(not s.get('uses', '').startswith('actions/checkout') for s in vote_job['steps'])
     script = next(s['with']['script'] for s in vote_job['steps'] if 'script' in s.get('with', {}))

@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-01T07:47:13Z)
+# Lane matrix status (2026-12-01T07:50:11Z)
 
-- Master: `8122e5581a277ad0da566c2b86bc8b98baf6e0db`
+- Master: `3c38bf212f65583d8915002e91878e6442a538b7`
 - Open PRs: **596**
 - Oldest: #47 (117.67d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -32,9 +32,9 @@
 | #5723 | 10.61 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 10.61 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 117.67 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
-| #81 | 115.41 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
+| #81 | 115.42 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 114.28 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
-| #527 | 76.99 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
+| #527 | 77.0 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 73.58 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 71.56 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 69.01 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
@@ -44,23 +44,23 @@
 | #1274 | 42.94 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
 | #1441 | 41.0 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 40.78 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
-| #1470 | 40.77 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
-| #1495 | 40.22 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
+| #1470 | 40.78 | CANDIDATE | state:unknown | feat(swarms): publish Kye parity adapters, researc |
+| #1495 | 40.23 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 39.98 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 39.98 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 39.98 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
-| #1531 | 39.96 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
+| #1531 | 39.97 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 39.95 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1557 | 39.28 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 38.2 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 38.19 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 38.19 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 38.07 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
-| #1645 | 37.3 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
+| #1645 | 37.31 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 37.23 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 35.26 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
-| #1734 | 34.85 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
+| #1734 | 34.86 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 34.85 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
-| #1966 | 34.11 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
+| #1966 | 34.12 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

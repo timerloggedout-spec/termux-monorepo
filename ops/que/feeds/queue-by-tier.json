@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-01T17:09:10Z",
+ "generated_at": "2026-12-01T17:42:04Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 3,
+   "in_progress": 1,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
     "repo gate": 1
@@ -15,7 +15,7 @@
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -28,24 +28,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 13,
+   "queued": 1,
    "in_progress": 12,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "Context Relationship + Lead/Lag Audit": 1,
-    "n8n SHE bridge": 1,
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 1,
-    "lane events recorder": 5,
-    "Agent Throughput Evidence": 2,
-    "Gemini review after peers": 1,
     "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 16
+  "queued": 2,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -101,13 +94,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 1,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 25,
+  "explicit_total": 4,
+  "default_t4": 13,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

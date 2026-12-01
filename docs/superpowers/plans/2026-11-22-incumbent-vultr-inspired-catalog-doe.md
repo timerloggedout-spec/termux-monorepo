@@ -2,7 +2,7 @@
 
 **DoE:** `DOE-VULTR-CATALOG-001 v3.0.0`  
 **Proposal:** MSM-025  
-**Branch:** `feat/provider-catalog-competition-v2-20261122`
+**Branch:** `feat/catalogue-competition-master-20261122`
 
 ## Task 1 — compile the full candidate population
 
@@ -13,16 +13,16 @@
 
 ## Task 2 — establish the native competitor
 
-- [x] Add `scripts/provider_model_catalog_vultr_inspired.py` with a pure offline projection from incumbent v5.
+- [x] Add `scripts/provider_model_catalog_vultr_inspired.py` with a pure offline projection from the canonical full-pool population.
 - [x] Preserve identity, limits, source pricing values, provider observations, cadence classes, source errors, access evidence and source provenance.
 - [x] Add structured modality/capability/lifecycle fields and unknown-field preservation.
 - [x] Isolate malformed rows and diagnose non-exact numeric pricing values.
 - [x] Declare zero network, credential and inference side effects.
-- [x] Add an offline runner that writes both catalogue snapshots plus a SHA-256 manifest from one supplied v5 document.
+- [x] Add an offline runner that writes both full-pool catalogue snapshots plus a SHA-256 manifest from one source-hash-bound population document.
 
 ## Task 3 — version the experiment
 
-- [x] Register Incumbent v5.0.0 and VultrInspired v1.0.0 as the local variants.
+- [x] Register Incumbent v6.0.0 and VultrInspired v2.0.0 as the full-pool local variants; retain v5.0.0 / v1.0.0 as the legacy v5-input comparison.
 - [x] Pin Vultr Python and TypeScript under source references; keep local catalogue variants repository-owned.
 - [x] Define paired controls, factors, response variables, acceptance criteria and immutable run keys.
 - [x] Set network and inference modes to disabled; retain planned status and empty result artifacts.
@@ -32,8 +32,8 @@
 - [x] Add tests for exact decimal strings, integer prices, float precision diagnostics and unknown fields.
 - [x] Add malformed-row isolation, schema rejection and paired catalogue population tests.
 - [x] Add registry and metadata inventory regression coverage.
-- [ ] Run focused tests and strict refTemplates inventory validation on the final head.
-- [ ] Run same-head repository gate and Termux smoke.
+- [ ] Run focused tests and strict refTemplates inventory validation on the final head; focused CI has identified a population-mode publication regression and its correction is committed.
+- [ ] Run same-head repository gate and Termux smoke; the latest Termux smoke receipt passed and the fresh repository gate is pending.
 
 ## Task 5 — governance and review
 
@@ -51,4 +51,4 @@
 
 ## Validation record
 
-Implementation and tests are committed to the feature branch. Focused test execution, CI, Termux smoke, independent review and experiment measurements remain pending. Termux device health remains unobserved because the device-info MCP action is unavailable in this session.
+Implementation and tests are committed to the feature branch. Independent review is requested through FLY-017. A focused CI failure exposed pre-bundle writes in the population-input runner; the correction is committed and the rerun is queued. The latest Termux smoke passed. Same-head repository gate, Siglary validation, RefTemplates evaluation and paired artifact receipts remain pending.

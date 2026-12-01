@@ -44,4 +44,6 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 Use BIUDL: Broad → Integrate → Validate → Develop → Learn. Execute authorized work to a verified outcome, run non-conflicting work during WAIT, and re-fetch evidence before promotion. Keep each change reviewable and cite its source, test, or run.
 
+Coordinate the GVS5H DoE programme through [FLY-021 — GVS5H DoE Routing Arena](docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.md): G5DPT-004 adapter verification, the paired manager-version arena, MVT routing comparisons, candidate mixture-design work, and Linguist Notation Matrice alignment. Existing Scout, Mesh, provider registry, quota/admission, routing, EXPERIMENT, and promotion authorities remain in force.
+
 The session and lane source of truth is [`docs/ops/LANE-MATRIX.md`](docs/ops/LANE-MATRIX.md). The ICM chart is [`docs/architecture/AGENT-TEAM-CONTROL-PLANE.md`](docs/architecture/AGENT-TEAM-CONTROL-PLANE.md). Reference pins live under `refTemplates/smods/` and remain read-only inputs.

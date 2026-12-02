@@ -181,12 +181,27 @@ def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, m
     )
     concurrent.futures.as_completed = lambda futures: iter(list(futures))
     try:
+        verify_source(Path(root))
+        package_dir = Path(workdir) / "verified-source" / "advanced_research"
+        package_dir.mkdir(parents=True, mode=0o700)
+        for relative, expected in SOURCE_HASHES.items():
+            if not relative.startswith("advanced_research/"):
+                continue
+            source = Path(root) / relative
+            data = source.read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected:
+                raise ValueError("pinned source verification failed")
+            destination = package_dir / Path(relative).name
+            destination.write_bytes(data)
+            if hashlib.sha256(destination.read_bytes()).hexdigest() != expected:
+                raise ValueError("pinned source copy verification failed")
+        sys.dont_write_bytecode = True
         package = types.ModuleType("advanced_research")
-        package.__path__ = [str(Path(root) / "advanced_research")]
+        package.__path__ = [str(package_dir)]
         sys.modules.pop("advanced_research", None)
         sys.modules.pop("advanced_research.main", None)
+        sys.modules.pop("advanced_research.prompts", None)
         sys.modules["advanced_research"] = package
-        verify_source(Path(root))
         from advanced_research import main as upstream
 
         upstream.schema.worker_max_tokens = per

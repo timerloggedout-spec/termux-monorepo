@@ -159,6 +159,88 @@ class HubServerTests(unittest.TestCase):
             else:
                 os.environ["LLM_API_HUB_KEY"] = original
 
+    def test_telemetry_failure_does_not_change_success_or_quota_reconciliation(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        events = []
+        module.admission = SimpleNamespace(
+            reserve=lambda *args, **kwargs: "fixture-reservation",
+            mark_sent=lambda token: events.append(("sent", token)),
+            reconcile=lambda token, **kwargs: events.append(("reconciled", token)),
+        )
+        module.runtime.complete_wrapper = lambda provider, request: "ok"
+        client = TestClient(module.app)
+        with patch.object(telemetry.TermuxTelemetryLogger, "notify", side_effect=OSError("log sink unavailable")):
+            response = client.post("/v1/chat/completions", json={
+                "model": "wrapper/deepseek", "messages": [{"role": "user", "content": "hello"}]
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([event[0] for event in events], ["sent", "reconciled"])
+
+    def test_padded_model_is_normalized_for_admission_and_dispatch(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        seen = {}
+        module.admission = SimpleNamespace(
+            reserve=lambda provider, model, **kwargs: seen.update(reserved=(provider, model)) or "fixture-reservation",
+            mark_sent=lambda _token: None,
+            reconcile=lambda *_args, **_kwargs: None,
+        )
+        module.runtime.preflight_upstream = lambda _provider: None
+        module.runtime.complete_upstream = lambda provider, request: (
+            seen.update(dispatched=(provider, request.model)) or {"id": "fixture", "choices": []}
+        )
+        original = os.environ.get("OPENROUTER_API_KEY")
+        os.environ["OPENROUTER_API_KEY"] = "fixture-key"
+        try:
+            response = TestClient(module.app).post("/v1/chat/completions", json={
+                "model": "  openrouter/fixture  ", "messages": [{"role": "user", "content": "hello"}]
+            })
+        finally:
+            if original is None:
+                os.environ.pop("OPENROUTER_API_KEY", None)
+            else:
+                os.environ["OPENROUTER_API_KEY"] = original
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(seen["reserved"], ("openrouter", "openrouter/fixture"))
+        self.assertEqual(seen["dispatched"], ("openrouter", "openrouter/fixture"))
+
+    def test_unbounded_multimodal_upstream_content_is_rejected_before_reservation(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        module.admission = SimpleNamespace(reserve=lambda *_args, **_kwargs: self.fail("reserved image input"))
+        module.runtime.preflight_upstream = lambda _provider: None
+        module.runtime.complete_upstream = lambda *_args: self.fail("dispatched image input")
+        original = os.environ.get("OPENROUTER_API_KEY")
+        os.environ["OPENROUTER_API_KEY"] = "fixture-key"
+        try:
+            response = TestClient(module.app).post("/v1/chat/completions", json={
+                "model": "openrouter/fixture", "messages": [{"role": "user", "content": [
+                    {"type": "image_url", "image_url": {"url": "https://example.test/image.png"}}
+                ]}]
+            })
+        finally:
+            if original is None:
+                os.environ.pop("OPENROUTER_API_KEY", None)
+            else:
+                os.environ["OPENROUTER_API_KEY"] = original
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["error"]["code"], "invalid_messages")
+
+    def test_usage_total_must_agree_with_exact_component_counts(self):
+        module = load_app()
+        self.assertEqual(module.reported_actual_tokens({"usage": {"total_tokens": 5}}), 5)
+        self.assertEqual(module.reported_actual_tokens({"usage": {"input_tokens": 2, "output_tokens": 3}}), 5)
+        self.assertIsNone(module.reported_actual_tokens({"usage": {
+            "total_tokens": 1, "input_tokens": 2, "output_tokens": 3
+        }}))
+        self.assertIsNone(module.reported_actual_tokens({"usage": {
+            "total_tokens": 5, "input_tokens": True, "output_tokens": 4
+        }}))
+
 
 if __name__ == "__main__":
     unittest.main()

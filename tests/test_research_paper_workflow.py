@@ -32,6 +32,9 @@ def test_workflow_tests_candidate_with_read_only_fixed_inputs():
                      "test_research_telemetry.py", "test_paper_accounting*.py",
                      "repo_gate.py", "termux_smoke.py", "research_paper_receipt.py"):
         assert expected in text
+    for expected in ("tests/conftest.py", "tests/hub_quota_fixture.py",
+                     "scripts/provider_quota_managers.py", "ops/quota/provider-managers.json"):
+        assert expected in text
     assert "scripts/telemetry/research_evidence.py" in text
     assert text.count("git status --porcelain --untracked-files=all") == 2
     assert "secrets." not in text
@@ -78,3 +81,42 @@ def test_receipt_binds_artifacts_source_and_commit(tmp_path, monkeypatch):
     (repo / "untracked.txt").write_text("fixture\n")
     with pytest.raises(ValueError, match="clean candidate worktree required"):
         module.receipt(repo, [artifact])
+
+
+def _receipt_repo(tmp_path):
+    repo = tmp_path / "receipt-repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    (repo / "source.txt").write_text("fixture\n")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture"], check=True)
+    spec = importlib.util.spec_from_file_location("receipt_regression", ROOT / "scripts/ci/research_paper_receipt.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return repo, module
+
+
+def test_receipt_rejects_duplicate_artifact_basenames(tmp_path):
+    repo, module = _receipt_repo(tmp_path)
+    first, second = tmp_path / "first" / "tests.xml", tmp_path / "second" / "tests.xml"
+    first.parent.mkdir()
+    second.parent.mkdir()
+    first.write_text("first\n")
+    second.write_text("second\n")
+    with pytest.raises(ValueError, match="unique basenames"):
+        module.receipt(repo, [first, second])
+
+
+def test_live_receipt_keeps_hashes_when_evaluation_is_unreadable_or_unavailable(tmp_path):
+    repo, module = _receipt_repo(tmp_path)
+    evaluation = tmp_path / "evaluation.json"
+    evaluation.write_text("[truncated", encoding="utf-8")
+    result = module.receipt(repo, [evaluation], "live-pilot")
+    assert result["artifact_sha256"]["evaluation.json"] == hashlib.sha256(evaluation.read_bytes()).hexdigest()
+    assert result["inference_requests_dispatched"] is None
+    assert "provider requests" not in result["inference"]
+
+    evaluation.write_text(json.dumps({"inference_requests_dispatched": 0,
+                                      "reservation_metrics_status": "UNAVAILABLE"}), encoding="utf-8")
+    result = module.receipt(repo, [evaluation], "live-pilot")
+    assert result["inference_requests_dispatched"] is None

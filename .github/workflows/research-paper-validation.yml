@@ -11,16 +11,18 @@ on:
       - 'scripts/swarms/**'
       - 'scripts/model_selection_market/**'
       - 'scripts/telemetry/research_evidence.py'
+      - 'scripts/provider_quota_managers.py'
+      - 'ops/quota/provider-managers.json'
       - 'integrations/swarms/**'
       - 'tests/test_advanced_research*'
       - 'tests/test_research_*'
       - 'tests/test_paper_accounting*'
       - 'tests/test_research_paper_workflow.py'
+      - 'tests/hub_quota_fixture.py'
+      - 'tests/conftest.py'
       - 'scripts/ci/research_paper_receipt.py'
       - '.github/workflows/research-paper-validation.yml'
       - '.github/workflows/continuous-evaluation.yml'
-  push:
-    branches: ['cue/implement-thub017-msm005']
   workflow_dispatch:
 permissions:
   contents: read

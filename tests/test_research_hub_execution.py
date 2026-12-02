@@ -22,6 +22,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "integrations/swarms/advanced-research"
 
 
+def test_bare_model_quota_fixture_uses_openrouter_default(tmp_path):
+    manager = seed_quota(tmp_path / "quota.json", ["fixture-model"])
+    row = json.loads(manager.records_path.read_text())["records"][0]
+    assert row["model"] == "fixture-model"
+    assert row["provider"] == "openrouter"
+
+
 @pytest.fixture
 def boundary(tmp_path, monkeypatch):
     monkeypatch.delenv("LLM_API_HUB_KEY", raising=False)

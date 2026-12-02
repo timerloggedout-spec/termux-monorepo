@@ -172,11 +172,13 @@ def safe_snapshot(url, gh):
     if confirmed_base_repo.get('private') is not False:
         raise LiveBlocked('public_source_not_verified')
     paths = [p['filename'] for p in files if isinstance(p, dict) and isinstance(p.get('filename'), str)]
+    displayed_paths = paths[:6]
+    path_truncated = any(len(path) > 100 for path in displayed_paths)
     facts = {'url': url, 'title': str(pr.get('title', ''))[:120], 'state': pr.get('state'),
              'merged': bool(pr.get('merged_at')), 'draft': pr.get('draft') is True,
              'head_sha': head_sha, 'base_sha': base_sha,
-             'changed_files': pr.get('changed_files'), 'filepaths': [p[:100] for p in paths[:6]],
-             'files_truncated': len(paths) > 6 or pr.get('changed_files') != len(paths)}
+             'changed_files': pr.get('changed_files'), 'filepaths': [p[:100] for p in displayed_paths],
+             'files_truncated': path_truncated or len(paths) > 6 or pr.get('changed_files') != len(paths)}
     if (not re.fullmatch(r'[0-9a-f]{40}', facts['head_sha']) or facts['state'] not in {'open', 'closed'}
             or type(facts['changed_files']) is not int or len(json.dumps(facts)) > 1900):
         raise LiveBlocked('source_snapshot_incomplete')
@@ -276,31 +278,45 @@ def publish_counter(private, payload, model):
 @contextmanager
 def running_hub(private, output):
     import uvicorn
-    os.environ['LLM_API_HUB_KEY'] = secrets.token_hex(24)
-    os.environ['OPENROUTER_BASE_URL'] = 'https://openrouter.ai/api/v1'
-    os.environ['TERMUX_TELEMETRY_LOG'] = str(output / 'events.jsonl')
     from src import telemetry
-    telemetry.TermuxTelemetryLogger.configure(output / 'events.jsonl')
     from llm_api_hub.server import app as hub
     from llm_api_hub.server.admission import QuotaAdmission
-    hub.admission = QuotaAdmission(private / 'observations.json', private / 'reservations.sqlite')
-    sock = socket.socket()
-    sock.bind(('127.0.0.1', 0))
-    server = uvicorn.Server(uvicorn.Config(hub.app, log_level='error', access_log=False, lifespan='off'))
-    thread = threading.Thread(target=server.run, kwargs={'sockets': [sock]}, daemon=True)
-    thread.start()
-    until = time.monotonic() + 10
-    while not server.started and thread.is_alive() and time.monotonic() < until:
-        time.sleep(.02)
-    if not server.started:
-        server.should_exit = True
-        raise LiveBlocked('local_hub_unavailable')
+    env_keys = ('LLM_API_HUB_KEY', 'OPENROUTER_BASE_URL', 'TERMUX_TELEMETRY_LOG')
+    previous_env = {key: os.environ.get(key) for key in env_keys}
+    previous_telemetry_log = telemetry.TELEMETRY_LOG
+    previous_admission = hub.admission
+    sock = server = thread = None
     try:
+        os.environ['LLM_API_HUB_KEY'] = secrets.token_hex(24)
+        os.environ['OPENROUTER_BASE_URL'] = 'https://openrouter.ai/api/v1'
+        os.environ['TERMUX_TELEMETRY_LOG'] = str(output / 'events.jsonl')
+        telemetry.TermuxTelemetryLogger.configure(output / 'events.jsonl')
+        hub.admission = QuotaAdmission(private / 'observations.json', private / 'reservations.sqlite')
+        sock = socket.socket()
+        sock.bind(('127.0.0.1', 0))
+        server = uvicorn.Server(uvicorn.Config(hub.app, log_level='error', access_log=False, lifespan='off'))
+        thread = threading.Thread(target=server.run, kwargs={'sockets': [sock]}, daemon=True)
+        thread.start()
+        until = time.monotonic() + 10
+        while not server.started and thread.is_alive() and time.monotonic() < until:
+            time.sleep(.02)
+        if not server.started:
+            raise LiveBlocked('local_hub_unavailable')
         yield f'http://127.0.0.1:{sock.getsockname()[1]}/v1', os.environ['LLM_API_HUB_KEY']
     finally:
-        server.should_exit = True
-        thread.join(5)
-        sock.close()
+        if server is not None:
+            server.should_exit = True
+        if thread is not None:
+            thread.join(5)
+        if sock is not None:
+            sock.close()
+        hub.admission = previous_admission
+        telemetry.TermuxTelemetryLogger.configure(previous_telemetry_log)
+        for key, value in previous_env.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 
 def throttle(private):

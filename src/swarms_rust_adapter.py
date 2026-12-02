@@ -23,7 +23,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from src.swarms_adapter import validate_config
+from src.swarms_adapter import _route_provider, validate_config
 from src.telemetry import TermuxTelemetryLogger
 
 DEFAULT_BASE = "http://127.0.0.1:8787/v1"
@@ -163,6 +163,8 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
     for key in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision", "provider"):
         if key in config:
             cfg[key] = config[key]
+    if not cfg.get("provider") and isinstance(cfg.get("model"), str) and cfg["model"].strip():
+        cfg["provider"] = _route_provider(cfg["model"])
     timeout_seconds = _positive_integer("timeout_seconds", timeout_seconds)
     max_tokens = _positive_integer("max_tokens", max_tokens)
     result: dict[str, Any] = {
@@ -188,7 +190,6 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
     cfg["request_id"] = cfg.get("request_id") or uuid.uuid4().hex
     cfg["attempt_id"] = cfg.get("attempt_id") or uuid.uuid4().hex
     cfg["source_revision"] = "ee1e74cb6e2c94775db88dddb311f2235e3fe9e3"
-    cfg["provider"] = cfg["model"].split("/", 1)[0]
     corr = {k: cfg.get(k) for k in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision", "provider")}
     corr.update(adapter="swarms-rs", model=cfg.get("model"), event="request", outcome="UNKNOWN")
     TermuxTelemetryLogger.notify("INFO", "swarms-rs", "Worker request started", context=corr)
@@ -224,6 +225,6 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
         if response.get("backend") != "swarms-rs" or "output" not in response:
             raise RuntimeError("Rust worker returned an incomplete success result")
         result.update(response)
-        result["provider"] = "llm_api_hub OpenAI-compatible endpoint"
+        result["provider"] = cfg["provider"]
     TermuxTelemetryLogger.notify("SUCCESS", "swarms-rs", "Worker returned; task outcome UNKNOWN", context={**corr, "event": "response", "outcome": "UNKNOWN"})
     return result

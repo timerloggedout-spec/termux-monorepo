@@ -178,7 +178,7 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     fake_candidate_sha = 'c' * 40
     tasks = []
     for index, context in enumerate(mod.CONTEXTS):
-        # Deliberately public-URL-shaped, but wholly fabricated fixtures; never fetched.
+        # Deliberately public-URL-shaped, fully fabricated fixtures; fetching is absent.
         facts = {
             'url': f'https://github.com/fake-public-fixture-{index}/synthetic-repo/pull/{index + 41}',
             'title': 'Synthetic fixture PR; no real source corpus',
@@ -192,7 +192,7 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     monkeypatch.setenv('LLM_API_HUB_KEY', 'outer-fixture-key-restored-by-monkeypatch')
     monkeypatch.setattr(mod, 'collect_tasks', lambda *args: (tasks, []))
     # Test-only bypass: exercise downstream hub/quota/research/accounting safety
-    # with a synthetic model; this does not establish live DoE eligibility.
+    # with a synthetic model; live DoE eligibility remains unverified.
     monkeypatch.setattr(mod, '_require_shared_doe_cohort', lambda: None)
     real_check_output = mod.subprocess.check_output
     def fixture_revision(command, **kwargs):
@@ -298,7 +298,7 @@ def test_pilot_reservation_metrics_survive_execution_exception(tmp_path, monkeyp
         facts = {'url': f'https://github.com/fixture/repo/pull/{index + 1}', 'head_sha': 'a' * 40}
         tasks.append({'context': context, 'facts': facts, 'snapshot_sha256': mod.digest(facts)})
     monkeypatch.setattr(mod, 'collect_tasks', lambda *args: (tasks, []))
-    # Fixture-only downstream exception coverage; no cohort or eligibility claim.
+    # Fixture-only downstream exception coverage; cohort and eligibility claims remain outside scope.
     monkeypatch.setattr(mod, '_require_shared_doe_cohort', lambda: None)
     monkeypatch.setattr(mod, 'get_free_catalog', lambda *args: 'openrouter/fake:free')
     monkeypatch.setattr(mod, 'fetch_counter', lambda key: ({}, {'remaining': 100}))

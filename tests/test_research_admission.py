@@ -70,7 +70,7 @@ def test_process_atomicity_and_restart_conservative(tmp_path):
     token = next(x for x in accepted if x)
     assert sum(x is not None for x in accepted) == 1
     QuotaAdmission(records, db).mark_sent(token)
-    # A new process/instance has no grounds to release an in-flight send.
+    # A separate process/instance lacks grounds to release an in-flight send.
     mgr = QuotaAdmission(records, db)
     assert mgr.reconcile(token, actual=0) == "charged"
 
@@ -89,7 +89,7 @@ def test_cooldown_persists_and_refresh_does_not_release_inflight(tmp_path):
     token = mgr.reserve("openrouter", "openrouter/model-fixture")
     mgr.mark_sent(token)
     mgr.add_cooldown(token, 90)
-    # A fresh observation refresh is not evidence the earlier in-flight request was unused.
+    # A fresh observation refresh leaves the earlier in-flight request's usage unresolved.
     records = evidence(tmp_path, observed_at=dt.datetime.now(dt.timezone.utc).isoformat(), remaining=1)
     mgr = QuotaAdmission(records, db)
     with pytest.raises(AdmissionDenied, match="cooldown"):
@@ -137,7 +137,7 @@ def test_refresh_drifting_reset_does_not_reset_inflight_usage(tmp_path):
     manager = QuotaAdmission(path, tmp_path / 'q.sqlite')
     token = manager.reserve('openrouter', 'openrouter/model-fixture', attempt_id='original')
     manager.mark_sent(token)
-    # A new observation's relative reset differs by milliseconds, not by a window.
+    # A new observation's relative reset differs by milliseconds, far short of a full window.
     evidence(tmp_path, remaining=1)
     with pytest.raises(AdmissionDenied, match='quota_exhausted'):
         QuotaAdmission(path, manager.db_path).reserve('openrouter', 'openrouter/model-fixture', attempt_id='refresh')

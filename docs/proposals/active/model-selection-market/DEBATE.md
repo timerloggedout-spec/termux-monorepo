@@ -99,4 +99,4 @@ Verify v1 replay compatibility, v2 schema/type enforcement, cull atomicity, coun
 
 ### Local validation follow-up (2026-11-25)
 
-Both required local gates passed on the THUB-017 candidate tree: `scripts/ci/repo_gate.py` and `scripts/ci/termux_smoke.py`. This is local synthetic/offline evidence, not a SHA-bound GitHub Actions receipt; exact-SHA remote workflow results remain pending.
+Both required local gates passed on the THUB-017 candidate tree: `scripts/ci/repo_gate.py` and `scripts/ci/termux_smoke.py`. This records local synthetic/offline evidence; exact-SHA GitHub Actions receipts remain pending.

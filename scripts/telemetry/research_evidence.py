@@ -35,7 +35,7 @@ class ExecutionSample(LedgerSample):
         return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:32]
 
     def confidence(self, n):
-        # Even a million HTTP completions do not establish task correctness.
+        # Even a million HTTP completions cannot establish task correctness.
         return 0.0
 
     def to_record(self, n_prior=0):

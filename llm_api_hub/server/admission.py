@@ -79,7 +79,7 @@ class QuotaAdmission:
     def _connect(self):
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         # PRAGMA journal_mode can race on a brand-new database even with SQLite's
-        # busy timeout. Serialize schema/WAL initialization, not the transactions.
+        # busy timeout. Serialize schema/WAL initialization while transactions remain concurrent.
         import fcntl
         flags = os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
         lock_fd = os.open(str(self.db_path) + ".init.lock", flags, 0o600)
@@ -158,7 +158,7 @@ class QuotaAdmission:
                     peer_cooldown = _timestamp(cooldown_value)
                     if peer_cooldown > now and (active_cooldown is None or peer_cooldown > active_cooldown):
                         active_cooldown = peer_cooldown
-                # A sibling quota row from a prior window must not cap a newly
+                # A sibling quota row from a prior window cannot cap a newly
                 # observed window; live-window siblings still share the minimum.
                 if peer_reset <= now:
                     continue
@@ -209,7 +209,7 @@ class QuotaAdmission:
             window = db.execute("SELECT reset_at,request_cap,token_cap FROM quota_windows WHERE account=? AND provider=? AND bucket=?", (account, provider, bucket)).fetchone()
             if window and window[0] > now:
                 # Relative-reset headers and separately refreshed model rows may
-                # drift. A refreshed timestamp is NOT a new spendable allowance.
+                # drift. A refreshed timestamp leaves the spendable allowance unchanged.
                 reset_epoch = window[0]
                 remaining = min(remaining, window[1]) if window[1] is not None else remaining
                 if window[2] is not None:
@@ -227,8 +227,8 @@ class QuotaAdmission:
             db.execute("COMMIT")
             return token
         except AdmissionDenied:
-            # New conservative evidence remains authoritative even if no request
-            # fits it; denying must not undo a lower shared-account ceiling.
+            # New conservative evidence remains authoritative when its lower ceiling
+            # rejects each request; denial preserves the shared-account limit.
             if db.in_transaction:
                 db.execute("COMMIT")
             raise

@@ -1,4 +1,4 @@
-"""Private canonical-observation publication; never polls, loads keys, or guesses scope.
+"""Private canonical-observation publication; polling, key loading, and scope guessing are excluded.
 
 Only the credential-owning caller may affirm the authenticated account and its free
 entitlement. A passive observation alone is deliberately insufficient authority.
@@ -45,7 +45,7 @@ def publish_observation(destination: Path, observation: dict, **verified_binding
             raise AdmissionDenied("quota_binding_ambiguous")
         if matches and any(matches[0].get(key) != row.get(key) for key in ("account", "scope")):
             raise AdmissionDenied("quota_account_or_scope_rebinding_requires_review")
-        # A newer observation never rolls a known window backwards.
+        # A newer observation cannot roll a known window backwards.
         if matches and (matches[0].get("observed_at", "") > row["observed_at"]):
             raise AdmissionDenied("quota_observation_out_of_order")
         records = [old for old in doc["records"] if old not in matches] + [row]

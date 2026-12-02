@@ -38,17 +38,34 @@ A mixture treatment is a vector of route shares:
 
 Each component represents a route-policy or configured route allocation selected by the approved design. The matrix records:
 
-- route component identity and immutable policy/configuration ref;
-- planned share and observed dispatched share;
-- capability/task-family block;
-- eligible capacity and quota snapshot epoch;
-- assignment seed and realized allocation;
-- response metrics and uncertainty;
-- feasibility verdict, sample-ratio audit, and attrition.
+### Treatment identity
+
+Each mixture campaign preregisters exactly one component class:
+
+- **Policy-level mixture:** components are immutable `routing_policy_id` revisions; the estimand is the response surface over policy shares, with manager version and configured-instance eligibility held fixed.
+- **Configured-instance mixture:** components are immutable `configured_instance_key` values; the routing policy is fixed, and the estimand is the response surface over provider/model/configuration shares.
+
+Do not combine policy IDs and configured-instance keys in one share vector, or add manager-version/team-composition factors to a mixture campaign. Those change the treatment and require separate campaigns or a separately preregistered factorial design. A matrix records component identity and ref/hash, capability/task-family block, eligible capacity and quota epoch, target vector, assignment seed, planned slot allocation, observed route resolution, outcomes, uncertainty, feasibility, and attrition.
+
+### Assignment and denominators
+
+- **Randomized unit:** one frozen capability/task-family block × repetition batch, containing a preregistered set of invocation slots. Assign the whole batch to one target share vector using a recorded seed and materialized slot-allocation rule; each slot is an observation. A per-invocation assignment design is a different estimand and must be preregistered separately.
+- **Inference unit:** batch randomization is the assignment unit; slots are nested observations. Use batch-level randomization inference or uncertainty clustered at the batch, not a slot-independent treatment test.
+- **Assigned denominator (`N_assigned_batches[v,b]`):** every batch randomized to vector `v` in preregistered block `b`, whether or not any slot reaches dispatch. Keep assigned-vector counts by block for the intention-to-treat (ITT) comparison and sample-ratio audit.
+- **Planned-share denominator (`N_planned_slots[v,b]`):** all frozen invocation slots in batches assigned to vector `v` in block `b`. For component `i`, `planned_share_{i|v,b} = planned_slots_{i,v,b} / N_planned_slots[v,b]`; publish counts and the target vector by vector and block.
+- **Observed-share denominator (`N_resolved_slots[v,b]`):** slots assigned to vector `v` in block `b` with a first-dispatch route-resolution receipt. `observed_share_{i|v,b} = resolved_first_dispatch_slots_{i,v,b} / N_resolved_slots[v,b]`. A resolved route counts even if the subsequent provider/model call fails. Quota deferrals and blocks before route resolution stay in the assigned denominator but not this observed-share denominator.
+- Retries are retained as separate invocation evidence and do not add slots to the primary share denominator. Report retry route changes separately. Audit assigned-vector balance and realized component shares as distinct checks.
+- **Outcome denominator (`N_outcome[v,b,metric]`):** slots assigned to vector `v` in block `b` with a valid measured value for that metric. Publish it beside the corresponding assigned-batch, planned-slot, and resolved-slot counts; never present a conditional denominator as the ITT denominator. Pool across blocks only with preregistered weights.
+
+### Outcomes and attrition
+
+Retain every assigned slot, including quota deferrals, route-unresolved blocks, skips, provider/model failures, timeouts, and censored or superseded observations. Record disposition, stage (pre-route, post-route, or post-dispatch), reason, and censor time where applicable; do not silently reallocate or drop an assigned slot.
+
+Report ITT by assigned vector with all assigned batches/slots retained. Define availability outcomes before generation so pre-dispatch deferrals and blocks have an explicit disposition. For quality/performance metrics, report the observed-outcome denominator and conditional estimate alongside ITT; do not impute a missing quality score as success or failure unless that rule was preregistered. Censored outcomes remain censored with their reason and horizon, not silently excluded.
 
 The quota owner supplies feasible share bounds from a fresh published ledger snapshot. The DoE owner reviews the mixture class, constraints, design region, and response model before generator admission. The existing taxonomy lists mixture as a candidate design class; a tested generator and tests remain admission requirements.
 
-The first implementation increment should produce an offline design matrix and feasibility audit. Live allocation follows the existing pool/quota and dispatch owners after a frozen cohort and explicit approval.
+The first implementation increment should produce an offline design matrix and feasibility audit, including the seeded slot schedule and all denominator counts. The mixture remains a candidate pending that generator and its tests. This specification does not authorize live allocation or dispatch; any later live allocation follows the existing pool/quota and dispatch owners after a frozen cohort and explicit approval.
 
 ## Matrice / Siglary alignment
 

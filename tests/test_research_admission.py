@@ -126,6 +126,21 @@ def test_actual_tokens_partial_and_unknown_usage_hold_reservation(tmp_path):
         mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=5, token_output_bound=True)
 
 
+@pytest.mark.parametrize("actual_tokens", [None, 0], ids=["missing", "explicit-zero"])
+def test_sent_missing_or_zero_usage_keeps_reserved_token_budget(tmp_path, actual_tokens):
+    records, db = evidence(tmp_path, remaining=3, remaining_tokens=100), tmp_path / "zero-usage.sqlite"
+    mgr = QuotaAdmission(records, db)
+    token = mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=60, token_output_bound=True)
+    mgr.mark_sent(token)
+
+    assert mgr.reconcile(token, actual=1, actual_tokens=actual_tokens) == "charged"
+    with sqlite3.connect(db) as ledger:
+        stored_tokens = ledger.execute("SELECT actual_tokens FROM reservations WHERE id=?", (token,)).fetchone()[0]
+    assert stored_tokens is None
+    with pytest.raises(AdmissionDenied, match="token_quota_exhausted"):
+        mgr.reserve("openrouter", "openrouter/model-fixture", token_budget=41, token_output_bound=True)
+
+
 def test_shared_scope_across_models_and_binding_checks():
     obs = {"status": "observed", "scope": "account", "scope_status": "caller_declared_unverified",
            "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "provider_family": "p", "signals": {"remaining_requests": 2}}

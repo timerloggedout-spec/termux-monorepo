@@ -290,8 +290,8 @@ class QuotaAdmission:
             else:
                 state = "charged"
             reported_tokens = actual_tokens
-            if reported_tokens is None and not ambiguous and actual == 0:
-                reported_tokens = 0
+            if sent and reported_tokens == 0:
+                reported_tokens = None
             db.execute("UPDATE reservations SET state=?,actual_tokens=? WHERE id=? AND state='reserved'", (state, reported_tokens, token))
             db.execute("COMMIT")
             return state

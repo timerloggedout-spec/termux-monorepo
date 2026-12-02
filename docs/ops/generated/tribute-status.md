@@ -1,6 +1,6 @@
 # Help-Wanted Living Status · with Tribute
 
-_Generated 2026-12-02T17:35:51Z UTC · receipts=3962 · foreign_open=7 · tributes=132_
+_Generated 2026-12-02T18:58:31Z UTC · receipts=3962 · foreign_open=7 · tributes=132_
 
 ## Tributes (contributor ledger)
 
@@ -31,14 +31,14 @@ _Generated 2026-12-02T17:35:51Z UTC · receipts=3962 · foreign_open=7 · tribut
 - [ShippedLabs/soroban-upgrade-safeguard#781](https://github.com/ShippedLabs/soroban-upgrade-safeguard/pull/781) · state=closed · help-wanted: stake + contribute for #764
 - [stellar-compliance-kit/compliance-primitives#656](https://github.com/stellar-compliance-kit/compliance-primitives/pull/656) · state=closed · help-wanted: stake + contribute for #180
 - [Health-watchers/health_watchers#1698](https://github.com/Health-watchers/health_watchers/pull/1698) · state=closed · help-wanted: stake + contribute for #1519
-- [LabsCrypt/remitlend#1990](https://github.com/LabsCrypt/remitlend/pull/1990) · state=closed · help-wanted: stake + contribute for #1503
-- [RetinaX-Org/RetinaX#352](https://github.com/RetinaX-Org/RetinaX/pull/352) · state=closed · help-wanted: stake + contribute for #282
-- [0xLizTech/stellarforge#614](https://github.com/0xLizTech/stellarforge/pull/614) · state=closed · help-wanted: stake + contribute for #92
-- [SoroScan/soroscan#1690](https://github.com/SoroScan/soroscan/pull/1690) · state=closed · help-wanted: stake + contribute for #1663
-- [sorolens/sorolens#753](https://github.com/sorolens/sorolens/pull/753) · state=closed · help-wanted: stake + contribute for #538
-- [use-assay/Assay#509](https://github.com/use-assay/Assay/pull/509) · state=closed · help-wanted: stake + contribute for #305
+- [https://github.com/LabsCrypt/remitlend/pull/1990](https://github.com/LabsCrypt/remitlend/pull/1990) · state=? · 
+- [https://github.com/RetinaX-Org/RetinaX/pull/352](https://github.com/RetinaX-Org/RetinaX/pull/352) · state=? · 
+- [https://github.com/0xLizTech/stellarforge/pull/614](https://github.com/0xLizTech/stellarforge/pull/614) · state=? · 
+- [https://github.com/SoroScan/soroscan/pull/1690](https://github.com/SoroScan/soroscan/pull/1690) · state=? · 
+- [https://github.com/sorolens/sorolens/pull/753](https://github.com/sorolens/sorolens/pull/753) · state=? · 
+- [https://github.com/use-assay/Assay/pull/509](https://github.com/use-assay/Assay/pull/509) · state=? · 
 - [https://github.com/SO4-Markets/interface/pull/1029](https://github.com/SO4-Markets/interface/pull/1029) · state=? · 
-- [AmpedWasTaken/SML#18](https://github.com/AmpedWasTaken/SML/pull/18) · state=closed · help-wanted: stake + contribute for #17
+- [https://github.com/AmpedWasTaken/SML/pull/18](https://github.com/AmpedWasTaken/SML/pull/18) · state=? · 
 - [vedantnimbarte/zero#81](https://github.com/vedantnimbarte/zero/pull/81) · state=closed · docs(layout): refresh stale ponytail comments (flex + grid)
 - [prime-radiant-inc/evener#2661](https://github.com/prime-radiant-inc/evener/pull/2661) · state=closed · help-wanted: stake + contribute for #2627
 - [Vikram-sardiwal/react-open-source#50](https://github.com/Vikram-sardiwal/react-open-source/pull/50) · state=closed · help-wanted: stake + contribute for #16
@@ -58,20 +58,3 @@ _Generated 2026-12-02T17:35:51Z UTC · receipts=3962 · foreign_open=7 · tribut
 ## Operational outcomes · actioned=221 skipped=3741 failed=0 kinds=`{'upstream_pr': 12, 'claim_skipped_closed': 1, 'followup_skip_idempotent': 35, 'followup_skip_cooldown': 3675, 'followup_reengage': 51, 'followup_stale_nudge': 138, 'followup_changes': 2, 'followup_lesson': 18, 'followup_skip_system1': 30}`
 
 See docs/ops/TRIBUTE-TRIBUTE.md
-
-## Tribute outcome SLO: **FAIL** (30d window)
-
-real merges **0** · stake-only merges **0** (weight 0) · closed-unmerged **1** · real merge rate **0.0** · open now **7** · days since real merge **44.0**
-
-- FAIL `zero_real_merges`: 0 real foreign merges in the last 30d
-- FAIL `real_merge_drought`: last real merge 44.0d ago (> 21d)
-- WARN `closed_unmerged`: 1 PRs closed without merge in 30d (counted as failures)
-
-System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merges 0
-
-| window | real | stake (w0) | self (excl) | closed-unmerged | rate |
-|---|---|---|---|---|---|
-| 7d | 0 | 0 | 0 | 0 | None |
-| 14d | 0 | 0 | 0 | 0 | None |
-| 30d | 0 | 0 | 0 | 1 | 0.0 |
-| 90d | 2 | 14 | 0 | 98 | 0.0175 |

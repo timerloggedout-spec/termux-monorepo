@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-02T14:23:30Z)
+# Lane matrix status (2026-12-02T14:25:10Z)
 
-- Master: `ef0edbe9a90939c52a0990bbf340ea5147c1bfa7`
+- Master: `26d32520ba955cfd4542ece0ea62666bbffc0c7e`
 - Open PRs: **602**
 - Oldest: #47 (118.94d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -22,7 +22,7 @@
 
 | PR | Days | Lane | Reasons | Title |
 |---:|-----:|------|---------|-------|
-| #1436 | 42.32 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
+| #1436 | 42.33 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 31.92 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 29.42 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 28.73 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
@@ -39,17 +39,17 @@
 | #684 | 72.83 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 70.28 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 62.19 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
-| #990 | 61.32 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
+| #990 | 61.33 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 60.06 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 44.21 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
-| #1441 | 42.27 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
-| #1469 | 42.05 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
+| #1441 | 42.28 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
+| #1469 | 42.06 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1495 | 41.5 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 41.26 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 41.25 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 41.25 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 41.24 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
-| #1537 | 41.22 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
+| #1537 | 41.23 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 41.11 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 40.56 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 39.47 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |

@@ -48,3 +48,15 @@ Every evidence record has a stable `resource_id`; every digest item has `item_id
 
 ## Termux portability
 Lane tooling should prefer Python/std-lib, POSIX shell, JSON/YAML, SQLite, Git, and HTTP interfaces. Heavy services are optional adapters.
+
+
+## Wikipedia compression lane
+
+The wikipedia-compression lane connects Linguist, Matrices, Reverse Engineering, and Research Astute around lossless Wikipedia compression research.
+
+- **Linguist** owns language-model, tokenization, Siglary, CedrLang, MaxC, and reversible-structure questions.
+- **Matrices** owns DoE/MVT design, candidate scorecards, resource profiles, and controlled comparison.
+- **Reverse Engineering** owns pinned upstream source, license review, build provenance, architecture lineage, and clean-room decoder analysis.
+- **Research Astute** owns competitor intelligence, normalized evidence publication, and research synthesis.
+
+The hub evidence feed is docs/research/wikipedia-compression/evidence/ and uses compression-evidence/v1. BYTE, STRUCTURE, LANGUAGE, and NOTATION results retain separate measurement contracts. The Research Astute organization repository remains a publication target pending organization-side repository scope.

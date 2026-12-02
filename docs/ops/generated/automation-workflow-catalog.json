@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "d77f8687375b304fad40bd8bfa1591a715abe87f84b40c1a9da6a0d81fa89160",
-  "workflow_count": 334,
+  "source_fingerprint": "31f14e00d687b0cb2848595d7e4e1b87aa5607de284117eb2db538152de0d3b5",
+  "workflow_count": 336,
   "workflows": [
     {
       "action_pins": [],
@@ -2254,6 +2254,22 @@
       "triggers": [
         "pull_request",
         "push"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "simulate"
+      ],
+      "name": "Economy backtest artifacts",
+      "path": ".github/workflows/economy-backtest.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
       ]
     },
     {
@@ -5218,6 +5234,27 @@
       "schedules": [],
       "triggers": [
         "issues"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: swarms-validation-${{ github.event.pull_request.number || github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "offline-contract",
+        "rust-contract"
+      ],
+      "name": "Swarms offline validation",
+      "path": ".github/workflows/swarms-validation.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
       ]
     },
     {

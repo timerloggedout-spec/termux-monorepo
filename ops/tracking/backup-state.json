@@ -1,6 +1,6 @@
 {
  "schema": "backup-state/v1",
- "generated_at": "2026-12-01T23:59:07Z",
+ "generated_at": "2026-12-02T12:55:21Z",
  "generated_by": "scripts/tracking/backup_state.py via repo-tracking-collect.yml (single-writer)",
  "spec": {
   "doc": "docs/ops/BACKUP-STATE.md",
@@ -10,21 +10,93 @@
   {
    "id": "relays",
    "path": "ops/tracking/backup-relays.jsonl",
-   "records": 1660
+   "records": 1666
   },
   {
    "id": "snapshot",
    "path": "scripts/tracking/backup_snapshot.json",
    "status": "error:HTTPError: HTTP Error 404: Not Found",
-   "read_at": "2026-12-01T23:59:07Z"
+   "read_at": "2026-12-02T12:55:21Z"
   }
  ],
  "marker": {
-  "state_hash": "a0896157321ac410d30e76c2a2f283eb327ecd5d1063a9bdcdf8adf2d4a8a205",
-  "export_id": "exp-20261201T221357Z-d2a60f",
+  "state_hash": "121e03252faa68ab5da3ee742994dd75f79415833a4afca7e1fa14619779fa1c",
+  "export_id": "exp-20261202T105848Z-dd6260",
   "source": "relay"
  },
  "exports": [
+  {
+   "id": "exp-20261202T105848Z-dd6260",
+   "at": "2026-12-02T11:06:15Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "9297db7bd98af9e33d0467fe3b4ca36a168cd1eb",
+   "state_hash": "121e03252faa68ab5da3ee742994dd75f79415833a4afca7e1fa14619779fa1c"
+  },
+  {
+   "id": "exp-20261202T084350Z-3ecd98",
+   "at": "2026-12-02T08:43:50Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "1db231d3ba071f0384cbe302a74f904cb8179aa5",
+   "state_hash": "2cf94e160e324a303e1d487aee7a484ead9d2a846b33b2b84270a2b5da021149"
+  },
+  {
+   "id": "exp-20261202T064346Z-70bb66",
+   "at": "2026-12-02T06:43:46Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "08d092577e9b11baaa8b50b08a4eaac531f2d1e5",
+   "state_hash": "0debe6180fdcfe091be0b8bab56b540767b1d6dbbc2ac83a7320cae2188778e4"
+  },
+  {
+   "id": "exp-20261202T044347Z-1fbf79",
+   "at": "2026-12-02T04:46:10Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "f6d7099e9f8a260e3684b4c46954d4e9bdee678c",
+   "state_hash": "348b7014d30c80d5c176d218a62c9dd4cd387a882761f8c68c6f1266981843ff"
+  },
+  {
+   "id": "exp-20261202T022854Z-0f20aa",
+   "at": "2026-12-02T02:36:20Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "4393e4846fa5decc72d4e72b94e7967a54727c5e",
+   "state_hash": "38e187ef152a325ded6c7a6eef51aacc7968a98ee348d04adf70ecfe790d3d7e"
+  },
+  {
+   "id": "exp-20261202T002846Z-1ecfae",
+   "at": "2026-12-02T00:36:30Z",
+   "t0": null,
+   "t1": null,
+   "manifest_only": null,
+   "excluded": null,
+   "bytes": null,
+   "gates_pass": null,
+   "publish_commit": "04a365da6ced43a94a476f72998a469d0f3cd128",
+   "state_hash": "59fe75ddeffccf044095a1f73bb56583361a4d148ac860ae25409fcffb2f3bfb"
+  },
   {
    "id": "exp-20261201T221357Z-d2a60f",
    "at": "2026-12-01T22:22:22Z",
@@ -19602,14 +19674,14 @@
   }
  ],
  "summary": {
-  "exports": 1602,
+  "exports": 1608,
   "drills": 1,
   "failed_attempts": 55,
-  "last_export_at": "2026-12-01T22:22:22Z",
-  "last_export_id": "exp-20261201T221357Z-d2a60f",
+  "last_export_at": "2026-12-02T11:06:15Z",
+  "last_export_id": "exp-20261202T105848Z-dd6260",
   "last_drill_verdict": "fail"
  },
  "gaps": [
-  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-01T23:59:07Z): data may be stale; relays remain live"
+  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-02T12:55:21Z): data may be stale; relays remain live"
  ]
 }

@@ -31,6 +31,8 @@ POOL_SCHEMA = "pool-cadence/v1"
 SNAPSHOT_SCHEMA = "ledger-snapshot/v1"
 MANAGER_VERSIONS = ("incumbent-native", "gvs5h-ledger-v1")
 ALLOWED_STATUSES = {"observed", "running", "passed", "failed", "skipped", "blocked", "superseded"}
+COMPLETED_MANAGER_STATUSES = {"passed", "failed"}
+SAFE_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 PROVENANCE = {"github", "linear", "notion", "hex", "vercel", "forensic", "manual", "other"}
 CONFIDENCE = {"high", "medium", "low"}
 FEED_MAX_AGE = timedelta(hours=48)
@@ -501,7 +503,14 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
             raise ValueError(f"plan_worker_instance_mismatch:{arm_id}")
     request_rows = plan.get("requests", [])
     request_ids = [row.get("pair_id") for row in request_rows if isinstance(row, dict)]
-    if len(request_ids) != len(request_rows) or len(set(request_ids)) != len(request_ids):
+    if (
+        len(request_ids) != len(request_rows)
+        or not all(
+            isinstance(pair_id, str) and SAFE_ID_PATTERN.fullmatch(pair_id)
+            for pair_id in request_ids
+        )
+        or len(set(request_ids)) != len(request_ids)
+    ):
         raise ValueError("plan_pair_ids_invalid")
     requests = {row["pair_id"]: row for row in request_rows}
     cohort_tasks = {task["task_id"]: task for task in cohort["tasks"]}
@@ -534,6 +543,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
     seen_ids = set()
     records = []
     manager_seen: dict[str, set[str]] = {}
+    completed_manager_seen: dict[str, set[str]] = {}
     observed_order_by_pair: dict[str, dict[str, int]] = {}
     for row in result_rows:
         if not isinstance(row, dict):
@@ -554,6 +564,10 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         if not isinstance(invocation_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", invocation_id):
             raise ValueError("invocation_id_invalid")
         experiment_id = f"{campaign_id}-{pair_id}-{version}-{role}-{invocation_id}"
+        if not SAFE_ID_PATTERN.fullmatch(experiment_id):
+            raise ValueError("experiment_id_invalid")
+        if len(experiment_id.encode("utf-8")) > 255:
+            raise ValueError("experiment_id_filename_too_long")
         if experiment_id in seen_ids:
             raise ValueError(f"duplicate_invocation:{experiment_id}")
         seen_ids.add(experiment_id)
@@ -633,6 +647,8 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         status = row.get("status")
         if status not in ALLOWED_STATUSES:
             raise ValueError(f"result_status_invalid:{status}")
+        if role == "manager" and status in COMPLETED_MANAGER_STATUSES:
+            completed_manager_seen.setdefault(pair_id, set()).add(version)
         provenance = row.get("provenance")
         confidence = row.get("confidence")
         if provenance not in PROVENANCE or confidence not in CONFIDENCE:
@@ -728,7 +744,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         except Exception as exc:
             raise ValueError(f"experiment_schema_invalid:{exc.message if hasattr(exc, 'message') else exc}") from exc
         records.append(record)
-    matched = sorted(pair_id for pair_id, versions in manager_seen.items()
+    matched = sorted(pair_id for pair_id, versions in completed_manager_seen.items()
                      if set(MANAGER_VERSIONS).issubset(versions))
     all_pairs = sorted(requests)
     order_audit = {}
@@ -751,6 +767,7 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         "matched_pairs": matched,
         "matched_pair_count": len(matched),
         "minimum_completed_matched_pairs": plan.get("minimum_completed_matched_pairs"),
+        "pair_completion_statuses": sorted(COMPLETED_MANAGER_STATUSES),
         "minimum_met": len(matched) >= plan.get("minimum_completed_matched_pairs", 1),
         "order_audit": order_audit,
         "sample_ratio_mismatch": {"expected_per_version": expected_count,
@@ -759,7 +776,8 @@ def records_from_results(repo_root: Path, design_path: Path, plan: dict,
         "unmatched_pairs": [pair_id for pair_id in all_pairs if pair_id not in matched],
         "winner": None,
         "results_state": "NOT_ESTABLISHED",
-        "note": "Descriptive evidence coverage only; promotion requires the pre-registered online cohort and significance gates.",
+        "note": "Descriptive coverage only; each pair needs a passed or failed manager result for both versions. "
+                "Blocked, skipped, running, observed, and superseded records remain preserved but do not meet the minimum.",
     }
     return records, summary
 

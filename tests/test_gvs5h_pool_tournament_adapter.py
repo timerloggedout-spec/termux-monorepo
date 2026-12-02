@@ -285,6 +285,34 @@ def test_records_reject_unsafe_invocation_ids(fixture_repo):
         records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
 
 
+def test_records_reject_unsafe_pair_ids_before_filename_creation(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    plan["requests"][0]["pair_id"] = "../escape"
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    with pytest.raises(ValueError, match="plan_pair_ids_invalid"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [])
+
+
+def test_records_reject_experiment_ids_over_filename_component_limit(fixture_repo):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    pair_id = "p" * 220
+    plan["requests"][0]["pair_id"] = pair_id
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    row = {"pair_id": pair_id, "task_id": "task-a", "manager_version": "incumbent-native",
+        "invocation_id": "manager-1", "invocation_role": "manager",
+        "observed_order_index": plan["requests"][0]["manager_versions_order"].index("incumbent-native"),
+        "team_key": "team-1", "roster": roster, "roster_digest": roster_digest(roster),
+        "scout_id": "scout-1", "observed_at": fixture_repo["now"].isoformat(),
+        "status": "passed", "outcome": "accepted", "provenance": "manual", "confidence": "high", "metrics": {}}
+    with pytest.raises(ValueError, match="experiment_id_filename_too_long"):
+        records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, [row])
+
+
 def test_plan_requires_fresh_snapshot_coverage_stamp(fixture_repo):
     snapshot = json.loads(fixture_repo["snapshot"].read_text())
     snapshot["coverage"].pop("stamped_at")
@@ -414,6 +442,33 @@ def test_records_preserve_blocked_manager_and_failed_worker_statuses(fixture_rep
     records, summary = records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)
     assert [record["status"] for record in records] == ["blocked", "failed"]
     assert summary["results_state"] == "NOT_ESTABLISHED"
+
+
+@pytest.mark.parametrize(
+    ("statuses", "completed"),
+    [(("blocked", "skipped"), False), (("failed", "failed"), True)],
+)
+def test_records_count_only_final_manager_results_toward_completed_pairs(fixture_repo, statuses, completed):
+    from scripts.doe.pool_tournament_adapter import records_from_results
+    plan = build(fixture_repo)
+    cohort = json.loads(fixture_repo["cohort"].read_text())
+    worker = cohort["worker_instances"]["arm-a"]
+    roster = [{"arm_id": "arm-a", "instance_key": worker["instance_key"],
+               "specialty": "agent-loop build (code)"}]
+    pair_id = plan["requests"][0]["pair_id"]
+    shared = {"pair_id": pair_id, "task_id": "task-a", "team_key": "team-1",
+        "roster": roster, "roster_digest": roster_digest(roster), "scout_id": "scout-1",
+        "observed_at": fixture_repo["now"].isoformat(), "outcome": "partial",
+        "provenance": "manual", "confidence": "medium"}
+    versions = ("incumbent-native", "gvs5h-ledger-v1")
+    rows = [dict(shared, manager_version=version, invocation_id=f"manager-{index}",
+        invocation_role="manager", observed_order_index=plan["requests"][0]["manager_versions_order"].index(version),
+        status=status, metrics={}) for index, (version, status) in enumerate(zip(versions, statuses))]
+    records, summary = records_from_results(fixture_repo["root"], fixture_repo["design"], plan, cohort, rows)
+    assert [record["status"] for record in records] == list(statuses)
+    assert summary["sample_ratio_mismatch"]["verdict"] == "PASS"
+    assert summary["matched_pair_count"] == int(completed)
+    assert summary["minimum_met"] is completed
 
 
 def test_records_reject_duplicate_invocation_ids(fixture_repo):

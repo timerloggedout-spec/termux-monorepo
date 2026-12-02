@@ -1,16 +1,14 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-02T08:11:18Z",
+ "generated_at": "2026-12-02T08:42:38Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-11-25T08:15:08Z",
-   "by_workflow_queued": {
-    "repo gate": 2
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
@@ -28,24 +26,31 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
-   "in_progress": 11,
-   "oldest_queued_at": "2026-11-25T08:15:08Z",
+   "queued": 1,
+   "in_progress": 12,
+   "oldest_queued_at": "2026-12-02T08:42:35Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "Agent Readability Source Contract": 1,
-    "termux smoke": 2,
-    "quota-served-probe": 1,
-    "graph-matrix-probe": 1,
-    "hitl-control-plane-verify": 1
+    "lane events recorder": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 13
+  "queued": 1,
+  "in_progress": 15
  },
  "wedged_ancient": [
+  {
+   "id": 45574652539,
+   "workflow": "termux smoke",
+   "created_at": "2026-11-25T08:15:08Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652539"
+  },
+  {
+   "id": 45574652261,
+   "workflow": "repo gate",
+   "created_at": "2026-11-25T08:15:08Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652261"
+  },
   {
    "id": 44879580896,
    "workflow": "Agent PR Jules Handoff",
@@ -99,15 +104,15 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 18,
+  "explicit_total": 3,
+  "default_t4": 13,
   "unmatched": 0,
-  "ancient_excluded": 8,
+  "ancient_excluded": 10,
   "operator_excluded": 1
  },
  "operator_excluded": [

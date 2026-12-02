@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "31f14e00d687b0cb2848595d7e4e1b87aa5607de284117eb2db538152de0d3b5",
-  "workflow_count": 336,
+  "source_fingerprint": "7c5b0322257882c55412092985efd3ccc3ebd207306720dde5e73da8b871e507",
+  "workflow_count": 338,
   "workflows": [
     {
       "action_pins": [],
@@ -2305,6 +2305,36 @@
       "schedules": [],
       "triggers": [
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: enterprise-org-preservation-${{ inputs.source_org }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "verify"
+      ],
+      "name": "Enterprise organization preservation verification",
+      "path": ".github/workflows/enterprise-org-detachment-verify.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: enterprise-org-transfer cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "transfer"
+      ],
+      "name": "Enterprise organization repository transfer",
+      "path": ".github/workflows/enterprise-org-repository-transfer.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -4897,7 +4927,7 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: repository-provisioner-${{ inputs.repo_name }} cancel-in-progress: false",
+      "concurrency": "group: repository-provisioner-${{ inputs.target_owner }}-${{ inputs.repo_name }} cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
         "provision"

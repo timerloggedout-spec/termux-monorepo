@@ -93,7 +93,14 @@ class HubServerTests(unittest.TestCase):
                 return Backend()
 
         module.runtime._get_dispatcher = lambda: Dispatcher()
-        client = self.client(module)
+        events = []
+        module.admission = SimpleNamespace(
+            reserve=lambda *_args, **_kwargs: "fixture-reservation",
+            mark_sent=lambda token: events.append(("sent", token)),
+            add_cooldown=lambda token, seconds: events.append(("cooldown", token, seconds)),
+            reconcile=lambda token, **kwargs: events.append(("reconcile", token, kwargs)),
+        )
+        client = TestClient(module.app)
         response = client.post(
             "/v1/chat/completions",
             json={
@@ -106,6 +113,27 @@ class HubServerTests(unittest.TestCase):
         self.assertEqual(response.headers.get("retry-after"), "90")
         self.assertEqual(response.json()["error"]["code"], "upstream_rate_limited")
         self.assertNotIn("provider response body", response.text)
+        self.assertIn(("cooldown", "fixture-reservation", 90), events)
+        self.assertIn(("reconcile", "fixture-reservation", {"actual": None, "ambiguous": True}), events)
+
+    def test_missing_upstream_credential_fails_before_quota_reservation(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        module.admission = SimpleNamespace(
+            reserve=lambda *_args, **_kwargs: self.fail("reserved quota without provider credentials")
+        )
+        original = os.environ.pop("OPENROUTER_API_KEY", None)
+        try:
+            response = TestClient(module.app).post("/v1/chat/completions", json={
+                "model": "openrouter/fixture", "messages": [{"role": "user", "content": "hello"}]
+            })
+        finally:
+            if original is not None:
+                os.environ["OPENROUTER_API_KEY"] = original
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["error"]["code"], "provider_unconfigured")
 
     def test_stream_request_emits_terminal_done_event(self):
         module = load_app()

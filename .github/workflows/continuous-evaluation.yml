@@ -62,9 +62,13 @@ jobs:
           LIVE_MODE: ${{ inputs.live_mode }}
         run: |
           set -euo pipefail
-          PROVIDERS=openrouter,felo,omni
-          if [ "$LIVE_MODE" = preflight ] || [ "$LIVE_MODE" = pilot ]; then PROVIDERS=openrouter; fi
-          python3 scripts/provider_model_catalog.py --providers "$PROVIDERS" --output /tmp/model-catalog.json
+          if [ "$LIVE_MODE" = preflight ] || [ "$LIVE_MODE" = pilot ]; then
+            printf '{"observed_at":"not-polled","models":[],"errors":[]}\n' > /tmp/model-catalog.json
+            echo 'Live task mode selected; defer provider polling until shared-cohort readiness is confirmed.'
+          else
+            PROVIDERS=openrouter,felo,omni
+            python3 scripts/provider_model_catalog.py --providers "$PROVIDERS" --output /tmp/model-catalog.json
+          fi
           echo '### Live provider catalog' >> "$GITHUB_STEP_SUMMARY"
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
@@ -121,6 +125,7 @@ jobs:
           echo "Dynamic candidates: ${COUNT}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload catalog snapshot
+        if: ${{ inputs.live_mode != 'preflight' && inputs.live_mode != 'pilot' }}
         uses: actions/upload-artifact@v4
         with:
           name: provider-catalog-${{ github.run_id }}-${{ github.run_attempt }}
@@ -343,7 +348,25 @@ jobs:
           TARGET_NUMBER: ${{ inputs.target_number }}
         run: |
           set -euo pipefail
-          python3 scripts/provider_model_catalog.py --providers openrouter --output /tmp/live-task-catalog.json
+          set +e
+          python3 - <<'PY'
+          from scripts.model_selection_market.live_task_experiment import LiveBlocked, _require_shared_doe_cohort
+          try:
+              _require_shared_doe_cohort()
+          except LiveBlocked as exc:
+              print('Shared cohort is not ready: ' + exc.reason)
+              raise SystemExit(10)
+          PY
+          COHORT_STATUS=$?
+          set -e
+          if [ "$COHORT_STATUS" -eq 0 ]; then
+            python3 scripts/provider_model_catalog.py --providers openrouter --output /tmp/live-task-catalog.json
+          elif [ "$COHORT_STATUS" -eq 10 ]; then
+            printf '{"observed_at":"not-polled","models":[],"errors":[]}\n' > /tmp/live-task-catalog.json
+            echo 'Provider catalog not polled because the shared DoE cohort is not ready.'
+          else
+            exit "$COHORT_STATUS"
+          fi
           python3 -m scripts.model_selection_market.live_task_experiment \
             --mode "$LIVE_MODE" --catalog /tmp/live-task-catalog.json \
             --output /tmp/live-task-evidence --pairs-per-context "$TASK_PAIRS" \

@@ -92,7 +92,10 @@ def test_csv_view_rejects_edits_against_authoritative_journal(tmp_path, capsys):
     writer.writerows(rows)
     source.write_text(tampered.getvalue())
 
-    with pytest.raises(SystemExit):
+    assert parse_csv(tampered.getvalue())
+    with pytest.raises(SystemExit) as error:
         main(["view", str(source), "--events", str(journal)])
+    assert error.value.code == 2
+    assert "CSV view is stale or tampered relative to event log" in capsys.readouterr().err
     owner = next(row for row in graph.accounting_snapshot()["accounts"] if row["owner"] == "owner")
     assert owner["balance"] == 10

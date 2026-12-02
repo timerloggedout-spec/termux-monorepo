@@ -1,24 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-02T05:20:10Z",
+ "generated_at": "2026-12-02T05:45:04Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 1,
+   "queued": 2,
+   "in_progress": 0,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "repo gate": 2,
-    "PR scope guard": 2
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-02T05:19:11Z",
+   "oldest_queued_at": "2026-12-02T05:44:25Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,26 +31,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 19,
+   "queued": 2,
+   "in_progress": 17,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
-    "n8n SHE bridge": 2,
-    "Lane matrix event-driven inventory": 1,
-    "PR production ledger": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Action Effectiveness Ledger": 2,
-    "Workflow Surface Policy": 1,
-    "Peer review orchestrator": 1,
-    "PR evidence evaluation": 1,
+    "Quota Dispatch Tree": 1,
     "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 17,
-  "in_progress": 21
+  "queued": 6,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -106,13 +98,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
-   "2": 2,
+   "1": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 31,
+  "explicit_total": 5,
+  "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

@@ -238,8 +238,15 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
             not isinstance(worker_contract, str) or not worker_contract.strip() or len(worker_contract) > MAX_QUERY * 4):
         raise ValueError("worker_contract must contain at most 2000 characters")
     worker_contract = worker_contract.strip() if worker_contract is not None else None
-    if not isinstance(correlation_id, str) or not correlation_id or len(correlation_id) > 100:
+    def valid_identifier(value: object, limit: int = 160) -> bool:
+        return (isinstance(value, str) and 1 <= len(value) <= limit
+                and all(c.isascii() and (c.isalnum() or c in "_.:-") for c in value))
+
+    if not valid_identifier(correlation_id, 100):
         raise ValueError("valid correlation_id required")
+    for name, value in (("run_id", run_id), ("job_id", job_id), ("parent_id", parent_id)):
+        if value is not None and not valid_identifier(value):
+            raise ValueError(f"valid {name} required")
     if research_class is not None:
         raise ValueError("custom research classes are forbidden")
     root = Path(source_root).resolve()

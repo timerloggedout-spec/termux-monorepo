@@ -116,6 +116,112 @@ class HubServerTests(unittest.TestCase):
         self.assertIn(("cooldown", "fixture-reservation", 90), events)
         self.assertIn(("reconcile", "fixture-reservation", {"actual": None, "ambiguous": True}), events)
 
+    def test_http_json_uses_ascii_safe_retry_after_fallback(self):
+        from urllib.error import HTTPError
+
+        module = load_app()
+        error = HTTPError("https://fixture.invalid", 429, "rate limit", {"Retry-After": "²"}, None)
+
+        class Opener:
+            def open(self, *_args, **_kwargs):
+                raise error
+
+        with patch.object(module, "build_opener", return_value=Opener()):
+            with self.assertRaises(module.HubError) as caught:
+                module.http_json("https://fixture.invalid", {}, headers={}, timeout=1)
+
+        self.assertEqual(caught.exception.status_code, 429)
+        self.assertEqual(caught.exception.headers, {"Retry-After": "60"})
+
+    def test_unicode_retry_after_records_safe_cooldown(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+
+        class RateLimitError(Exception):
+            status_code = 429
+            response = SimpleNamespace(headers={"Retry-After": "²"})
+
+        class Backend:
+            def send_message(self, *_args):
+                raise RateLimitError("fixture")
+
+        class Dispatcher:
+            def get_backend(self, _provider):
+                return Backend()
+
+        module.runtime._get_dispatcher = lambda: Dispatcher()
+        events = []
+        module.admission = SimpleNamespace(
+            reserve=lambda *_args, **_kwargs: "fixture-reservation",
+            mark_sent=lambda token: events.append(("sent", token)),
+            add_cooldown=lambda token, seconds: events.append(("cooldown", token, seconds)),
+            reconcile=lambda token, **kwargs: events.append(("reconcile", token, kwargs)),
+        )
+        response = TestClient(module.app).post("/v1/chat/completions", json={
+            "model": "wrapper/deepseek", "messages": [{"role": "user", "content": "hello"}]
+        })
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers.get("retry-after"), "60")
+        self.assertIn(("cooldown", "fixture-reservation", 60), events)
+        self.assertIn(("reconcile", "fixture-reservation", {"actual": None, "ambiguous": True}), events)
+
+    def test_mark_sent_admission_denial_releases_reservation_and_skips_dispatch(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        events = []
+
+        def deny_send(token):
+            events.append(("mark_sent", token))
+            raise module.AdmissionDenied("quota_reset_refresh_required")
+
+        module.admission = SimpleNamespace(
+            reserve=lambda *_args, **_kwargs: "fixture-reservation",
+            mark_sent=deny_send,
+            add_cooldown=lambda *_args: self.fail("cooldown recorded for a pre-send denial"),
+            reconcile=lambda token, **kwargs: events.append(("reconcile", token, kwargs)),
+        )
+        module.runtime.complete_wrapper = lambda *_args: self.fail("dispatched after send admission denial")
+        response = TestClient(module.app).post("/v1/chat/completions", json={
+            "model": "wrapper/deepseek", "messages": [{"role": "user", "content": "hello"}]
+        })
+
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.json()["error"]["code"], "quota_denied")
+        self.assertEqual(events, [
+            ("mark_sent", "fixture-reservation"),
+            ("reconcile", "fixture-reservation", {"actual": 0, "ambiguous": False}),
+        ])
+
+    def test_completed_response_survives_quota_reconciliation_failure(self):
+        from types import SimpleNamespace
+
+        module = load_app()
+        events = []
+
+        def failed_reconcile(token, **kwargs):
+            events.append(("reconcile", token, kwargs))
+            raise OSError("fixture accounting failure")
+
+        module.admission = SimpleNamespace(
+            reserve=lambda *_args, **_kwargs: "fixture-reservation",
+            mark_sent=lambda token: events.append(("sent", token)),
+            add_cooldown=lambda *_args: None,
+            reconcile=failed_reconcile,
+        )
+        module.runtime.complete_wrapper = lambda *_args: "completed fixture"
+        response = TestClient(module.app).post("/v1/chat/completions", json={
+            "model": "wrapper/deepseek", "messages": [{"role": "user", "content": "hello"}]
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["choices"][0]["message"]["content"], "completed fixture")
+        self.assertEqual(len(events), 3)
+        self.assertEqual(events[1][2], {"actual": 1, "actual_tokens": None})
+        self.assertEqual(events[2][2], {"actual": None, "ambiguous": True})
+
     def test_missing_upstream_credential_fails_before_quota_reservation(self):
         from types import SimpleNamespace
 

@@ -200,6 +200,38 @@ def test_canonical_publication_is_private_and_retains_other_models(tmp_path):
     with pytest.raises(AdmissionDenied): publish_observation(path, observation, **dict(binding, account_id='another-account'))
 
 
+def test_canonical_publication_orders_offsets_as_instants_and_rejects_malformed_history(tmp_path):
+    from llm_api_hub.server.quota_observations import publish_observation
+
+    old_time = dt.datetime(2026, 1, 1, 10, tzinfo=dt.timezone(dt.timedelta(hours=2)))
+    current_time = dt.datetime(2026, 1, 1, 9, tzinfo=dt.timezone.utc)
+    reset_at = dt.datetime(2026, 1, 2, tzinfo=dt.timezone.utc).isoformat()
+
+    def observation(observed_at):
+        return {"provider_family": "p", "status": "observed", "scope": "account",
+                "scope_status": "caller_declared_unverified", "observed_at": observed_at.isoformat(),
+                "signals": {"remaining_requests": 2}}
+
+    binding = dict(account_id="fixture-account", provider="p", model="p/one",
+                   remaining_field="remaining_requests", reset_at=reset_at,
+                   verified_account=True, verified_free_account=True,
+                   provider_model_mapping={"p/one": "p"})
+    path = tmp_path / "private" / "source.json"
+    publish_observation(path, observation(old_time), **binding)
+    stored = json.loads(path.read_text())
+    stored["records"][0]["observed_at"] = old_time.isoformat()
+    path.write_text(json.dumps(stored))
+
+    row = publish_observation(path, observation(current_time), **binding)
+    assert row["observed_at"] == current_time.isoformat()
+
+    stored = json.loads(path.read_text())
+    stored["records"][0]["observed_at"] = "malformed timestamp"
+    path.write_text(json.dumps(stored))
+    with pytest.raises(AdmissionDenied, match="quota_source_malformed"):
+        publish_observation(path, observation(current_time + dt.timedelta(minutes=1)), **binding)
+
+
 def test_model_fanout_cannot_expand_shared_scope_signal(tmp_path):
     path = evidence(tmp_path, remaining=2)
     doc = json.loads(path.read_text())
@@ -259,18 +291,58 @@ def test_active_sibling_model_cooldown_is_shared_across_scope(tmp_path):
         QuotaAdmission(path, tmp_path / "cooldown.sqlite").reserve("openrouter", current["model"])
 
 
-def test_evidence_is_rechecked_after_waiting_for_sqlite_lock(tmp_path):
-    manager = QuotaAdmission(evidence(tmp_path), tmp_path / "wait.sqlite", max_age=0.03)
+def test_evidence_is_rechecked_after_waiting_for_sqlite_lock(tmp_path, monkeypatch):
+    import threading
+    from types import SimpleNamespace
+    import llm_api_hub.server.admission as admission_module
+
+    path = evidence(tmp_path)
+    manager = QuotaAdmission(path, tmp_path / "wait.sqlite", max_age=5)
+    real_datetime_module = admission_module.dt
+    observed_at = real_datetime_module.datetime.fromisoformat(json.loads(path.read_text())["records"][0]["observed_at"])
+    clock = [observed_at + real_datetime_module.timedelta(seconds=1)]
+
+    class ControlledDateTime(real_datetime_module.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock[0].astimezone(tz) if tz is not None else clock[0].replace(tzinfo=None)
+
+    monkeypatch.setattr(admission_module, "dt", SimpleNamespace(
+        datetime=ControlledDateTime, timezone=real_datetime_module.timezone,
+        timedelta=real_datetime_module.timedelta,
+    ))
     blocker = manager._connect()
     blocker.execute("BEGIN IMMEDIATE")
+    begin_requested = threading.Event()
+    allow_begin = threading.Event()
+    original_connect = manager._connect
+
+    class GatedConnection:
+        def __init__(self, connection):
+            self.connection = connection
+
+        def execute(self, statement, *parameters):
+            if statement.strip().upper() == "BEGIN IMMEDIATE":
+                begin_requested.set()
+                if not allow_begin.wait(timeout=5):
+                    raise TimeoutError("test did not release SQLite begin gate")
+            return self.connection.execute(statement, *parameters)
+
+        def __getattr__(self, name):
+            return getattr(self.connection, name)
+
+    monkeypatch.setattr(manager, "_connect", lambda: GatedConnection(original_connect()))
     try:
         with ThreadPoolExecutor(max_workers=1) as pool:
             pending = pool.submit(manager.reserve, "openrouter", "openrouter/model-fixture")
-            time.sleep(0.06)
+            assert begin_requested.wait(timeout=5)
+            clock[0] += real_datetime_module.timedelta(seconds=10)
+            allow_begin.set()
             blocker.execute("ROLLBACK")
             with pytest.raises(AdmissionDenied, match="quota_stale"):
                 pending.result(timeout=5)
     finally:
+        allow_begin.set()
         blocker.close()
 
 

@@ -160,7 +160,7 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
     """
     cfg = validate_config(config)
     # Parent-provided correlation is passed to the worker as metadata only.
-    for key in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision", "provider"):
+    for key in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision"):
         if key in config:
             cfg[key] = config[key]
     if not cfg.get("provider") and isinstance(cfg.get("model"), str) and cfg["model"].strip():

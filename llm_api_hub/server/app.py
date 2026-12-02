@@ -363,8 +363,7 @@ def http_json(url: str, payload: Dict[str, Any], *, headers: Dict[str, str], tim
                 raise HubError(502, "upstream response is too large", code="upstream_invalid_response")
             decoded = json.loads(raw.decode("utf-8"))
     except HTTPError as exc:
-        retry = exc.headers.get("Retry-After", "60") if exc.headers else "60"
-        retry = retry if retry.isdigit() and len(retry) <= 6 else "60"
+        retry = _safe_retry_after(exc.headers)
         raise HubError(429 if exc.code == 429 else 502,
                        f"upstream returned HTTP {exc.code}", code="upstream_error",
                        headers={"Retry-After": retry} if exc.code == 429 else None) from None
@@ -581,14 +580,23 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         if not isinstance(response, dict):
             raise HubError(502, "upstream returned a non-object response", code="upstream_invalid_response")
         actual_tokens = reported_actual_tokens(response)
-        admission.reconcile(reservation, actual=1, actual_tokens=actual_tokens)
     except BaseException as exc:
+        if isinstance(exc, AdmissionDenied) and not sent:
+            try:
+                admission.reconcile(reservation, actual=0, ambiguous=False)
+            except Exception:
+                logging.getLogger(__name__).warning("quota reservation release after send denial failed", exc_info=True)
+                emit("admission_denied", "UNKNOWN")
+                raise HubError(503, "quota bookkeeping unavailable; reservation release is uncertain",
+                               code="quota_state_unavailable") from None
+            emit("admission_denied", "DENIED")
+            raise HubError(429, "provider quota admission denied", code="quota_denied") from None
         status = getattr(exc, "status", getattr(exc, "status_code", None))
         bookkeeping_failed = False
         try:
             if status == 429:
                 retry = getattr(exc, "retry_after", None) or (getattr(exc, "headers", {}) or {}).get("Retry-After")
-                seconds = int(retry) if isinstance(retry, str) and retry.isdigit() and len(retry) <= 6 else 60
+                seconds = int(_safe_retry_after({"Retry-After": retry}))
                 admission.add_cooldown(reservation, min(max(seconds, 1), 86400))
         except Exception:
             bookkeeping_failed = True
@@ -602,6 +610,16 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         if bookkeeping_failed:
             raise HubError(503, "quota bookkeeping unavailable; execution remains ambiguous", code="quota_state_unavailable") from None
         raise
+    try:
+        admission.reconcile(reservation, actual=1, actual_tokens=actual_tokens)
+    except Exception:
+        # Send intent is durable; retain quota conservatively while returning the completed response.
+        logging.getLogger(__name__).warning("successful dispatch quota reconciliation failed", exc_info=True)
+        try:
+            admission.reconcile(reservation, actual=None, ambiguous=True)
+        except Exception:
+            logging.getLogger(__name__).warning("ambiguous quota reconciliation also failed", exc_info=True)
+        emit("quota_reconcile_failed", "UNKNOWN")
     emit("execution_complete")
     if not request.stream:
         return response

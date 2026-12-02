@@ -376,9 +376,11 @@ jobs:
         if: always()
         env:
           LIVE_MODE: ${{ inputs.live_mode }}
+          VALIDATION_STATUS: ${{ job.status }}
         run: |
           mkdir -p /tmp/live-task-evidence
           python3 scripts/ci/research_paper_receipt.py \
+            --validation-status "$VALIDATION_STATUS" \
             --output /tmp/live-task-evidence/receipt.json \
             --evidence-kind "live-$LIVE_MODE" \
             $(find /tmp/live-task-evidence -maxdepth 1 -type f ! -name receipt.json -printf ' --artifact %p')

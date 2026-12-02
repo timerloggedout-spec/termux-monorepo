@@ -1,5 +1,10 @@
 # TERMUX MONOREPO
 
+> **Latest public update:** [Releases are dropping soon. Find your place(s).](https://youtube.com/shorts/i0FusuYuRUs?is=ldjFTRznW8UjLRML) · [Browse the LoggedOut Timer video & demo library](https://timerloggedout-spec.github.io/videos.html).
+
+
+<img src="https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/profile-registry/assets/builder-avatar-1337.webp" />
+
 ```
 +---------------------------------------------------------------------------------------------------------+
 |  ⚡ ARCHWIZ COCKPIT // TERMUX HYPER-FORGE  |  TARGET: Android/Termux  |  GATES: repo-gate + smoke |
@@ -64,6 +69,8 @@ The optional ARCHWIZ_THEME=tron mode supplies the Tron-inspired cyan/green termi
 
 See [docs/ops/TERMUX-ARCHWIZ-HYPERFORGE.md](docs/ops/TERMUX-ARCHWIZ-HYPERFORGE.md).
 
+[Interaction Graph](https://muse.ai/s/admin-interaction-graph-xvxc6hxt9xwxpkn5/em9KdWGI6W6-1ScZIouU8eG3tZZAYQYNneE1kYnDkoc)
+
 > **Evidence rule:** header images and cinematic panels are visual seeds, not live telemetry. Never present generated art as current branch/PR/CI state unless it was generated from a verified repository snapshot.
 
 
@@ -74,15 +81,18 @@ See [docs/ops/TERMUX-ARCHWIZ-HYPERFORGE.md](docs/ops/TERMUX-ARCHWIZ-HYPERFORGE.m
   <a href="https://polsia.com/?ref=B5K7S8NL"><img src="https://img.shields.io/badge/Polsia-referral_bonus-7c3aed?style=for-the-badge" alt="Polsia referral bonus"></a>
   <br>
   <a href="https://grafana.com/auth/sign-up?refCode=gr8WEigykKjVGTV"><img src="https://img.shields.io/badge/Grafana_Cloud-referral_sign--up-F46800?style=for-the-badge&logo=grafana&logoColor=white" alt="Grafana Cloud referral sign-up"></a>
+  <a href="https://mermaidchart.cello.so/uztNIvj9s4a"><img src="https://img.shields.io/badge/MermaidChart-affiliate_link-FF3670?style=for-the-badge" alt="MermaidChart affiliate link"></a>
   <a href="https://termux-monorepo.vercel.app/"><img src="https://img.shields.io/badge/Preview_portal-Vercel_%28WIP%29-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Preview portal on Vercel (work in progress)"></a>
   <a href="https://timerloggedout-spec.github.io/"><img src="https://img.shields.io/badge/Landing_page-GitHub_Pages-1e6fd9?style=for-the-badge&logo=github&logoColor=white" alt="Landing page on GitHub Pages"></a>
 </p>
 
-[runnable](https://runable.cloud/?refer_code=MVGL8T)
+[runable](https://runable.cloud/?refer_code=MVGL8T)
+[runable matrix](https://4200-iuk15d6un5sl52drlijwe.e2b.app/)
 
-> **Powered by autonomous AI employees.** This project uses [CellCog](https://cellcog.ai/invitation/l19hdRGY9dTh) AI employees for continuous integration, PR review, and engineering operations. Standing AI workers run across persistent sessions with their own cloud environments, tool execution, and team channels. Sign up through the [community partner invitation](https://cellcog.ai/invitation/l19hdRGY9dTh) to receive **500 bonus credits** on your first purchase. See the [landing page](https://timerloggedout-spec.github.io/) and the [preview portal (WIP)](https://termux-monorepo.vercel.app/).
+> Built and operated with a fleet of AI collaborators across continuous integration, review, and engineering operations. See the [landing page](https://timerloggedout-spec.github.io/) and the [preview portal (WIP)](https://termux-monorepo.vercel.app/).
 >
 > Ecosystem partners — referral, affiliate, and gifted-usage lanes — are registered in [`docs/PARTNERS.md`](docs/PARTNERS.md) (active lanes, pipeline, wallets). Partner links may be affiliate or referral links; new accounts may receive promotional credits, terms apply.
+> **Free invite codes (no card):** Muse `VDP1DW` — 1B tokens, redeem in Settings within 48h of joining · Cue `W7AZA` · Migoo `uA3QYP` — all lanes: https://timerloggedout-spec.github.io/#partners
 <!-- partner-banner:end -->
 
 <p align="center">
@@ -110,22 +120,23 @@ The repository’s public language is deliberately compact, but never opaque. **
 
 ## 0. Fast start: choose the right map
 
-Start with **one** of these routes. Do not load the entire repository merely because it is available.
+Start with **one** of these routes. Use [architecture.md](architecture.md) for repository-wide taxonomy, directory structure, and data-flow orientation; use [docs/icm/CLAUDE.md](docs/icm/CLAUDE.md) to route into one bounded component.
 
 | Need | Start here | What it owns |
 |---|---|---|
 | **Agent / operator entry (primary)** | [`CLAUDE.md`](CLAUDE.md) | Governance, hard rules, dual gates, adaptive WAIT, skills inventory pointer. **Load this first.** |
 | Task routing (one verified card) | [`docs/icm/CLAUDE.md`](docs/icm/CLAUDE.md) | Repository-native ICM system map, objects, processes, and impact routes. |
-| Linguist / CedrLang surface only | [`AGENTS.md`](AGENTS.md) | Deprecated as primary entry — retained as Linguist compression target + tooling compatibility. |
+| Linguist / CedrLang surface only | [`CLAUDE.hum.md`](CLAUDE.hum.md) | Root `AGENTS.md` is deleted (deprecated as primary entry, owner order 2026-10-27); the retained guidance copy is `CLAUDE.hum.md` — Linguist compression target + tooling compatibility only. |
 | Maintain the ICM map itself | [`docs/icm/maintenance/CLAUDE.md`](docs/icm/maintenance/CLAUDE.md) | Inventory → human design review → verification → promotion procedure. |
 | Operate or inspect the ArchWiz surface | [`archwiz/TOOL_INDEX.md`](archwiz/TOOL_INDEX.md) | Named cockpit, forensic, autonomous, verification, and knowledge tools. |
 | Review open proposal governance | [`docs/proposals/`](docs/proposals/) | Registered active proposals, operator policy notes, and validation structure. |
-| Skills + adaptive WAIT | [`docs/ops/SKILLS-INVENTORY.md`](docs/ops/SKILLS-INVENTORY.md) | Ops skill table, admission/queue stalls, evidence-led loop. |
+| Skills + adaptive WAIT | [`docs/ops/SKILLS-INVENTORY.md`](docs/ops/SKILLS-INVENTORY.md) · [Superpowers](.agents/skills/superpowers/SKILL.md) | Engineering methodology, ops skills, admission/queue stalls, evidence-led loop. |
+| Integration Intelligence | [`docs/integrations/README.md`](docs/integrations/README.md) | Provider registry, adapter boundaries, event schema, phased integration roadmap. |
 | Deployment lanes (Vercel / Pages) | [`docs/DEPLOYMENT-LANES.md`](docs/DEPLOYMENT-LANES.md) | Live Vercel projects, Pages status, hosting identity rules. |
 | README / docs image optimize | [`docs/ops/IMAGE-ASSET-PIPELINE.md`](docs/ops/IMAGE-ASSET-PIPELINE.md) | Fail-closed resize + validate before embed. |
 | Review safety and tracked-state debt | [`docs/CREDENTIAL-EXPOSURE.md`](docs/CREDENTIAL-EXPOSURE.md) | Credential exposure findings and safe remediation boundary. |
 
-The root README is an entry point, not a duplicate source of truth. **Primary agent entry is [`CLAUDE.md`](CLAUDE.md)** (AGENTS.md is Linguist-only after #488/#534). When this file conflicts with a maintained subsystem map, **the subsystem’s cited canonical source wins**.
+The root README is an entry point, not a duplicate source of truth. **Primary agent entry is [`CLAUDE.md`](CLAUDE.md)** (root `AGENTS.md` is deleted/deprecated — retained copy: [`CLAUDE.hum.md`](CLAUDE.hum.md)). When this file conflicts with a maintained subsystem map, **the subsystem’s cited canonical source wins**.
 
 ---
 

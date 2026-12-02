@@ -1,16 +1,16 @@
 {
   "schema": "lead-lag-cadence/v1",
-  "observed_at": "2026-10-21T00:37:54.437953Z",
+  "observed_at": "2026-10-23T13:21:18.961605Z",
   "sample_size": 1000,
   "counts": {
-    "lead_in_flight": 92,
-    "lag_operational": 686,
-    "lag_success_badge": 222
+    "lead_in_flight": 1,
+    "lag_success_badge": 120,
+    "lag_operational": 879
   },
   "rates": {
     "failure": 0.0,
-    "operational_skip_cancel": 0.686,
-    "success_badge": 0.222
+    "operational_skip_cancel": 0.879,
+    "success_badge": 0.12
   },
   "policy": {
     "correctness_gt_green_badges": true,
@@ -28,248 +28,207 @@
       "startup_failure"
     ]
   },
-  "dual_gate_runs": [
-    {
-      "id": 39522174022,
-      "name": "termux smoke",
-      "conclusion": "success",
-      "status": "completed",
-      "head_sha": "563e25d549ae",
-      "class": "lag_success_badge",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522174022",
-      "dual_gate": true
-    },
-    {
-      "id": 39522174159,
-      "name": "repo gate",
-      "conclusion": "success",
-      "status": "completed",
-      "head_sha": "563e25d549ae",
-      "class": "lag_success_badge",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522174159",
-      "dual_gate": true
-    },
-    {
-      "id": 39522174022,
-      "name": "termux smoke",
-      "conclusion": "success",
-      "status": "completed",
-      "head_sha": "563e25d549ae",
-      "class": "lag_success_badge",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522174022",
-      "dual_gate": true
-    },
-    {
-      "id": 39522174159,
-      "name": "repo gate",
-      "conclusion": "success",
-      "status": "completed",
-      "head_sha": "563e25d549ae",
-      "class": "lag_success_badge",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522174159",
-      "dual_gate": true
-    }
-  ],
+  "dual_gate_runs": [],
   "failures": [],
   "operational_sample": [
     {
-      "id": 39522433796,
-      "name": "Actions Run Watcher \u2014 incident notification",
+      "id": 39960047378,
+      "name": "lane events recorder",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522433796",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960047378",
       "dual_gate": false
     },
     {
-      "id": 39522432755,
-      "name": "Sweep Accountability",
+      "id": 39960042240,
+      "name": "lane events recorder",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432755",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960042240",
       "dual_gate": false
     },
     {
-      "id": 39522432801,
-      "name": "\ud83d\udd00 Gemini Dispatch (free-tier agentic)",
+      "id": 39960037698,
+      "name": "Agent Throughput Evidence",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432801",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960037698",
       "dual_gate": false
     },
     {
-      "id": 39522432838,
-      "name": "DeepSeek CI \u2013 Agentic Automation",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432838",
-      "dual_gate": false
-    },
-    {
-      "id": 39522432912,
-      "name": "Model live canary",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432912",
-      "dual_gate": false
-    },
-    {
-      "id": 39522432862,
-      "name": "Action Effectiveness Ledger",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432862",
-      "dual_gate": false
-    },
-    {
-      "id": 39522432813,
-      "name": "Agent review \u2192 auto Jules",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432813",
-      "dual_gate": false
-    },
-    {
-      "id": 39522433345,
-      "name": "Actions Run Watcher \u2014 incident notification",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522433345",
-      "dual_gate": false
-    },
-    {
-      "id": 39522432715,
-      "name": "ECC Tools comment-command ops",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522432715",
-      "dual_gate": false
-    },
-    {
-      "id": 39522433728,
-      "name": "Actions Run Watcher \u2014 incident notification",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522433728",
-      "dual_gate": false
-    },
-    {
-      "id": 39522429686,
-      "name": "Actions Run Watcher \u2014 incident notification",
-      "conclusion": "skipped",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522429686",
-      "dual_gate": false
-    },
-    {
-      "id": 39522428649,
-      "name": "Context Relationship + Lead/Lag Audit",
-      "conclusion": "cancelled",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522428649",
-      "dual_gate": false
-    },
-    {
-      "id": 39522428740,
-      "name": "PR production ledger",
-      "conclusion": "cancelled",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522428740",
-      "dual_gate": false
-    },
-    {
-      "id": 39522428689,
-      "name": "Audit Cycle \u2014 Single PR Feed-Forward",
-      "conclusion": "cancelled",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522428689",
-      "dual_gate": false
-    },
-    {
-      "id": 39522425756,
+      "id": 39960037679,
       "name": "Fix-on-Failure Agent",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522425756",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960037679",
       "dual_gate": false
     },
     {
-      "id": 39522423817,
-      "name": "Actions Run Watcher \u2014 incident notification",
+      "id": 39960029751,
+      "name": "delphi-signal-bridge",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522423817",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960029751",
       "dual_gate": false
     },
     {
-      "id": 39522423675,
-      "name": "Context Relationship + Lead/Lag Audit",
-      "conclusion": "cancelled",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522423675",
-      "dual_gate": false
-    },
-    {
-      "id": 39522424423,
-      "name": "Actions Run Watcher \u2014 incident notification",
+      "id": 39960026608,
+      "name": "lane events recorder",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522424423",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960026608",
       "dual_gate": false
     },
     {
-      "id": 39522423675,
-      "name": "Context Relationship + Lead/Lag Audit",
-      "conclusion": "cancelled",
-      "status": "completed",
-      "head_sha": "4a414f577567",
-      "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522423675",
-      "dual_gate": false
-    },
-    {
-      "id": 39522421024,
-      "name": "hark enqueue on failure",
+      "id": 39960026726,
+      "name": "lane events recorder",
       "conclusion": "skipped",
       "status": "completed",
-      "head_sha": "4a414f577567",
+      "head_sha": "29026edd9f8b",
       "class": "lag_operational",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39522421024",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960026726",
+      "dual_gate": false
+    },
+    {
+      "id": 39960026434,
+      "name": "lane events recorder",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960026434",
+      "dual_gate": false
+    },
+    {
+      "id": 39960025123,
+      "name": "lane events recorder",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960025123",
+      "dual_gate": false
+    },
+    {
+      "id": 39960018133,
+      "name": "Agent Throughput Evidence",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960018133",
+      "dual_gate": false
+    },
+    {
+      "id": 39960017772,
+      "name": "Agent Throughput Evidence",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960017772",
+      "dual_gate": false
+    },
+    {
+      "id": 39960018731,
+      "name": "Agent Throughput Evidence",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960018731",
+      "dual_gate": false
+    },
+    {
+      "id": 39960018055,
+      "name": "Agent Throughput Evidence",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960018055",
+      "dual_gate": false
+    },
+    {
+      "id": 39960018445,
+      "name": "Agent Throughput Evidence",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960018445",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010771,
+      "name": "Agent PR Jules Handoff",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010771",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010873,
+      "name": "Peer review orchestrator",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010873",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010302,
+      "name": "DeepSeek CI \u2013 Agentic Automation",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010302",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010440,
+      "name": "\ud83d\udd00 Gemini Dispatch (free-tier agentic)",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010440",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010605,
+      "name": "Jules on Issues (label / @jules)",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010605",
+      "dual_gate": false
+    },
+    {
+      "id": 39960010691,
+      "name": "CellCog review",
+      "conclusion": "skipped",
+      "status": "completed",
+      "head_sha": "29026edd9f8b",
+      "class": "lag_operational",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39960010691",
       "dual_gate": false
     }
   ],

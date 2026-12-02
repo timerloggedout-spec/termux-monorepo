@@ -82,7 +82,7 @@ Use `@functools.cached_property` for computed property hashes on immutable polic
 
 ## 2026-10-18 - Module-Scope Regex Pre-Compilation and Generator Match Counting in CI Evaluators
 **Learning:**
-In CI evaluation scripts (`evaluate_skills.py`), inline regex calls (`re.search`, `re.findall`) inside per-item evaluation routines force Python to re-compile regex objects and allocate full match lists on every invocation. Pre-compiling structural search patterns at module scope and replacing `len(re.findall(...))` with `sum(1 for _ in PATTERN.finditer(text))` eliminates match list allocations and speeds up skill evaluation. In `calculate_lag_index.py` and `help_wanted_scout.py`, pre-allocating tuple constants at module scope and passing pre-evaluated `now` timestamps across batch items prevents redundant allocations and system clock syscalls.
+In CI evaluation scripts (`evaluate_skills.py`), inline regex calls (`re.search`, `re.findall`) inside per-item evaluation routines force Python to re-compile regex objects and allocate full match lists on every invocation. Pre-compiling structural search patterns at module scope and replacing `len(re.findall(...))` with `sum(1 for _ in PATTERN.finditer(text))` eliminates match list allocations and speeds up skill evaluation. In `calculate_lag_index.py` and `tribute_scout.py`, pre-allocating tuple constants at module scope and passing pre-evaluated `now` timestamps across batch items prevents redundant allocations and system clock syscalls.
 
 **Action:**
 Pre-compile all structural regex patterns at module scope, use `finditer` generators over `findall` list allocations when counting matches, and hoist constant tuples and timestamp evaluations to module/batch scope.
@@ -93,3 +93,10 @@ In Actions incident deduplication (`actions_incident_dedupe.py`), constructing i
 
 **Action:**
 Always fast-path primary content checks before iterating child collections, and use short-circuiting `any()` generator expressions instead of list materialization when checking presence across collection items.
+
+## 2026-10-25 - Single-Pass Item Matching and Constant Hoisting in Provider Quota Evaluators
+**Learning:**
+In provider quota evaluators (`scripts/provider_quota_coverage.py`), constructing intermediate list comprehensions (`matched = [e for e in evidence if ...]`) during evidence matching forced full list materialization even when duplicate evidence was present. Replacing list comprehensions with a single-pass loop that early-exits upon detecting duplicate evidence avoids temporary list allocations and short-circuits collection scanning. Furthermore, hoisting recursive substring filtering tuples (`_SENSITIVE_SUBSTRINGS`) to module scope eliminates tuple re-allocation per item frame.
+
+**Action:**
+Replace list comprehensions in collection matching loops with single-pass iteration and early exits, and hoist immutable filter tuples to module scope.

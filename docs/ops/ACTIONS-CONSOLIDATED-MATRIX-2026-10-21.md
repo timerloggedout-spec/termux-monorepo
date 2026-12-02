@@ -1,74 +1,87 @@
-# Consolidated Actions Workflows Matrix — 2026-10-21 Upgrade
+# Consolidated Actions Workflows Matrix — 2026-10-25 Upgrade (live refresh)
 
-**Branch:** `ops/actions-matrix-upgrade-2026-10-18`
-**Authority:** Issue #631 13-phase process + evidence-led-monorepo-ops + adaptive-wait.
-**Goal:** Z3π Failures, 100% SUCCESS on required gates. Audit Skipped/Cancelled for validation. Reduce notification spam. Operational Pinggy/alternatives with device identification (obfuscated public IDs). Quota-aware caching & cadence. C.A.D.E. Continuously Autonomous Development Environment.
+**Branch:** master (PR #1624 merged 2026-10-25)
+**Authority:** Issue #631 13-phase + evidence-led-monorepo-ops + adaptive-wait.
+**Goal:** Z3π0 Failures, 100% SUCCESS on required gates. Attentive validation audits of Skipped/Cancelled/Action Required (not silenced). Reduce notification spam via modular consolidations. Operational Pinggy/Tailscale alternatives with public-obfuscated device identification. Quota-aware caching, cadence, 3L0 moneyball telemetry. C.A.D.E. Continuously Autonomous Development Environment.
 
-## Current State Recon (2026-10-21)
+## Current State Recon (2026-10-25T19:00Z)
 
-- Master tip ~ `4861e8a17ef900e59f918d33f8169796b717257f` (sweep receipts).
-- Recent master runs predominantly **skipped** on `issue_comment` from bots (vercel, blocksorg, coderabbit). These generate notification spam even when conclusion=skipped/cancelled.
-- Open failure class: `tribute-vercel-prod` (issues #1358, #1330, #1283) classified as `hark:blocked:rate_limit`. Vercel Hobby plan daily deploy cap. Non-gate per #772.
-- Quota telemetry: deployments API undercounts; rolling 24h; reset unknown. See `docs/ops/generated/quota-status.json`.
-- Pinggy / tunnel: required for device #1 (BLU B160V#1 broken screen; replicating on #2). Add public-obfuscated device ID in manifests.
-- Branch exists; prior plan in `docs/ops/ACTIONS-MATRIX-UPGRADE-PLAN.md`.
+- Master tip: `4633b3c2933b041f803d084b240bb6551bab5b48` (sweep accountability receipt). Success-dominant on dual-gates.
+- Residual non-success: high-volume Skipped/Cancelled from lane-events-recorder, agent-throughput-evidence, context-relationship-audit, delphi-signal-bridge, fix-on-failure, deepseek-termux-agent, pr-production-ledger (bot-triggered workflow_run / issue_comment cascades). Audited as operational; notifications suppressed via filters + pollers. Validation required, not silence.
+- Agentic Auth Canary / Tunnel Canary: device lag residual. Heartbeat missing on `ops/agentic-auth-heartbeat`. Classified notice + exit 0. Device #1 (tmx-node-primary, BLU B160V#1 broken screen) must publish via `scripts/termux/check-gh-agentic-auth.sh --publish`. Pinggy fallback operational requirement stands until Tailscale proven. #2 distinct.
+- Historical quota runs (39233561401 observatory 403, 392349* ): capacity/API pressure, resilient path live (exit 0 + notice).
+- No current filename/YAML parse failures. Ghost queued historical. Vercel non-gate.
+- Cadence Lead/Lag owns true lag_failure. Adaptive delta cache avoids empty commits. 3L0 moneyball selects high-value paths.
 
 ## Repeated Issue Classes & Disposition
 
 | Class | Examples | Root Cause | Fix / Disposition | Status |
 |-------|----------|------------|-------------------|--------|
-| Vercel rate-limit / deploy cap | tribute-vercel-prod runs, #1314, #772 | Hobby plan quota | Path-scoped ignore-build (PR #1310 merged), pre-exhaustion admission, failover only to verified lanes. Non-gate. | In progress |
-| Skipped/Cancelled spam | issue_comment from bots triggering many workflows | Broad event triggers without filters | Add `if:` conditions, concurrency groups with cancel-in-progress=false for critical, notification filters, modular consolidation. Audit for required validation. | Needs implementation |
-| Zero-job / queued ghosts | Historical Merge Promotion Queue | Schedule/workflow id issues | v3 live; ghost on disabled workflow. Reaper. | Historical |
-| Device tunnel (Pinggy) | BLU B160V#1/#2 | Need operational alternative + ID | Manifest opaque device IDs, TTL, role; public obfuscation. Live health UNKNOWN until proven. | Pending device proof |
-| Quota / capacity | Actions minutes free for public; Vercel constrained | Provider limits | Adaptive telemetry, cache dynamic, moneyball selection, cooldown. | Active |
-| Filename / YAML parse | Historical zero-job on ancestors | Not current-tree | Closed on tip. | Closed |
+| Vercel rate-limit / deploy cap | #772 | Hobby plan daily cap | Path filters, admission, non-gate. Adaptive defer. | Active / non-gate |
+| Skipped/Cancelled/Action Required spam | bot issue_comment, workflow_run cascades (lane-events ~36k, throughput ~53k) | Broad triggers + high volume | Modular router + conclusion filters + concurrency + scheduled pollers (observer-poller-scheduled, shared-observer-poller). Suppress pure skips in notifications. Validation audit for every non-success. | Advancing (pollers live; expand extraction) |
+| Zero-job / queued ghosts | Historical | Schedule/workflow id | v3 live; reaper active. | Historical |
+| Device tunnel / auth (Pinggy / Tailscale / Auth Canary) | Canary runs, BLU B160V#1/#2 | Publisher not live; heartbeat 404 | Opaque `device_id: tmx-node-primary`. Lag as notice (exit 0). Tailscale preferred; Pinggy fallback **required**. Device-side publish. | Operational gap / device-side |
+| API pressure / stall watch / observatory | 39233561401 | High Actions volume / 403 | Resilient collection: capacity lag → exit 0 + receipt. | Fixed |
+| Quota / capacity | Actions free; Vercel constrained | Provider limits | Adaptive telemetry, dynamic cache, 3L0 moneyball. No blind retries. Capacity ≠ failure. | Active |
+| Filename / YAML parse | Historical | Not current-tree | Closed. | Closed |
 
-## Cadence & Cache Improvements
+## Cadence & Cache Improvements (3L0 Moneyball)
 
-- Bounded sampling (1-100 runs), record API total/truncation.
-- Dynamic adaptive telemetry: backoff on no-delta, immediate re-fetch on material change.
-- Cache: provider capacity snapshots, workflow conclusions, device health.
-- Consolidate: merge redundant observers into fewer high-signal workflows; use `workflow_run` kicks carefully.
-- Notification reduction: only notify on actual failure/success of required gates; suppress skipped/cancelled for bot comments unless audit flag.
+- Adaptive WAIT: re-fetch on material delta only; concurrent non-conflicting progress. Backoff on QUIET. Dynamic cadence from evidence.
+- Cache: SHA + path filters; provider capacity snapshots; device health TTL. Dynamic adaptive for quota headroom; reset-aware.
+- Modular consolidations: issue-comment-router early classify; scheduled pollers replace residual workflow_run skip records. Expand to full job extraction and deprecate redundant high-volume workflows.
+- Notification reduction: only actionable gates/failures/incidents. Suppress skipped/cancelled bot spam + pure lag notices + action_required when non-blocking. Audit trail in step summary / JSONL. Batched by SHA.
+- Quota planning: soft classification; moneyball selection of high-value paths. Act before exhaustion. Capacity lag ≠ correctness failure.
 
 ## Flowchart: Consolidated Decision Path
 
 ```mermaid
 flowchart TD
   Event[Workflow Event] --> Filter{Relevant event?<br/>not pure bot comment spam}
-  Filter -->|No| Skip[Skip + no notify]
-  Filter -->|Yes| Classify{State: success/fail/skip/cancel/queued}
+  Filter -->|No| Skip[Skip + no notify + audit log]
+  Filter -->|Yes| Classify{State: success/fail/skip/cancel/queued/action_required}
   Classify -->|Required gate fail| Alert[Notify + issue]
-  Classify -->|Capacity / rate-limit| Quota[Record + defer / rotate verified lane]
-  Classify -->|Skip/Cancel| Audit[Validation audit log; suppress notify]
+  Classify -->|Capacity / rate-limit / API pressure| Quota[Record + defer / moneyball rotate; exit 0 if non-gate]
+  Classify -->|Skip/Cancel/ActionRequired| Audit[Validation audit; suppress notify via poller]
   Classify -->|Success| Record[Evidence receipt]
-  Quota --> Wait[Adaptive WAIT]
+  Classify -->|Probe / tunnel / auth lag / heartbeat missing| Device[Record notice + device reconnect #1 tmx-node-primary; exit 0 if non-gate]
+  Quota --> Wait[Adaptive WAIT concurrent]
   Audit --> Matrix[Update consolidated matrix]
-  Record --> Promote[Dual-gate check]
+  Record --> Promote[Dual-gate auto-promote]
+  Device --> Matrix
 ```
 
-## Pinggy / Device Identification
+## Pinggy / Device Identification (Public Obfuscation)
 
-- Device #1 (original BLU B160V): must have operational tunnel or alternative.
-- Add to manifests: `device_id: obfuscated-public-hash` (never raw serial/username).
-- September tests on #1; now #2 for replication.
-- Proof required before claiming operational.
+- Device #1 (original BLU B160V, broken screen): operational tunnel or alternative **required**. Opaque public ID `tmx-node-primary`.
+- Device #2: replica/observer; do not overwrite origin manifest. Distinct opaque ID.
+- September tests on #1; dual-device now. Manifests report device_id + TTL + role.
+- Tailscale preferred; Pinggy emergency fallback (ssh -R0:localhost:port free.pinggy.io). Credentials names-only in #184.
+- Probes (tunnel-canary, agentic-auth-canary) treat lag/missing heartbeat as notice (exit 0 preferred) to reduce spam while preserving visibility via step summary / issues.
+- Live status:active awaits device-side publish of heartbeat.json and tunnel manifests. Operator reconnect required for residual probes.
 
 ## Quota Limit Planning
 
-- Vercel: act before exhaustion; path filters reduce waste; admission controller.
-- Actions: free for public; track minutes if private pressure.
-- Cache capacity observations; no blind retries.
-- See issue #1314 for pre-exhaustion work.
+- Vercel: non-gate, path-scoped ignore-build.
+- Actions: free for public; track pressure (stall-watch / observatory resilience).
+- Cache dynamic adaptive; 3L0 moneyball.
+- No blind retries. Capacity classified separately from correctness failure.
+- Cited historical runs (39233561401, 39234979788 etc.) are capacity pressure; current path resilient.
 
 ## Superceded / Combined Workflows Notes
 
-- Old Merge Promotion Queue v1/v2 superseded by v3.
-- Many DeepSeek/Gemini/Peer-review on issue_comment are candidates for consolidation or stricter `if:`.
-- Keep dual-gate (hygiene + termux smoke) as promote authority.
+- Merge Promotion Queue v1/v2 → v3.
+- High-volume issue_comment → modular router + filters + scheduled pollers.
+- Watcher dispatch-only; cadence owns incidents.
+- Stall-watch / observatory resilient to API capacity.
+- Dual-gate promote authority. Device probes non-gate when classified as lag.
+- Conclusion filters + pollers on high-volume observers (lane-events-recorder, agent-throughput-evidence).
 
-**Next:** Implement filter conditions on high-spam workflows, add device ID fields, update matrix on next cycle, verify dual-gate on any changes.
+**Next:** Expand pollers to more lanes (throughput, context, delphi). Live device publisher on #1 (tmx-node-primary) for heartbeat + Pinggy/Tailscale. Confirm zero required-gate failures on tip. Continue C.A.D.E. BIUDL. Residual skips audited, not silenced.
 
 Agent-Identity: Grok (Administrator)
-**BIUDL** — Broad integrate validate develop learn.
+**BIUDL** — Broad → Integrate → Validate → Develop → Learn.
+
+## Prior recon retained
+
+(See previous sections; PR #1624 evidence: modular router + pollers + softened canaries + cadence ownership. Historical runs classified as capacity/non-gate. Latest residual is high-volume skip records under filters.)

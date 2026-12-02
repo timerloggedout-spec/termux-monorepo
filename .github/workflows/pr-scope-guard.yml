@@ -6,6 +6,8 @@ name: PR scope guard
 # cannot turn every evaluation epoch or live-master observation into another PR.
 
 on:
+  pull_request:
+    types: [opened, reopened, synchronize]
   pull_request_target:
     types: [opened, reopened, synchronize]
 
@@ -13,6 +15,12 @@ permissions:
   contents: read
   pull-requests: read
   issues: write
+
+# QUE fan-out guard (Owner order 2026-11-18): PR events coalesce per PR;
+# every other event keeps a unique group (run_id) ⇒ ¬coalesced.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
 
 jobs:
   guard:

@@ -1,0 +1,79 @@
+{
+ "schema": "que.queue-by-tier/v1",
+ "generated_at": "2026-12-02T13:11:59Z",
+ "repo": "timerloggedout-spec/termux-monorepo",
+ "tiers": {
+  "1": {
+   "tier": 1,
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-02T13:08:39Z",
+   "by_workflow_queued": {
+    "PR scope guard": 3
+   }
+  },
+  "2": {
+   "tier": 2,
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
+  },
+  "3": {
+   "tier": 3,
+   "queued": 0,
+   "in_progress": 0,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
+  },
+  "4": {
+   "tier": 4,
+   "queued": 95,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-02T13:03:12Z",
+   "by_workflow_queued": {
+    "Quota Dispatch Tree": 1,
+    "Agent Throughput Evidence": 50,
+    "lane events recorder": 18,
+    "Issue Comment Router \u2014 modular fan-out reduction": 1,
+    "Context Relationship + Lead/Lag Audit": 3,
+    "Sweep Accountability": 2,
+    "Issue Observatory \u2014 similarity, refinement, lifecycle evidence": 1,
+    "Jules on Issues (label / @jules)": 1,
+    "n8n SHE bridge": 4,
+    "Gemini review after peers": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Agent Readability Source Contract": 1,
+    "PR evidence evaluation": 2,
+    "Action Effectiveness Ledger": 1,
+    "PR production ledger": 2,
+    "DO Statement Style": 1,
+    "Workflow Surface Policy": 1,
+    "RECON INTEL discovery": 1,
+    "Agent review \u2192 auto Jules": 1,
+    "termux smoke": 1
+   }
+  }
+ },
+ "totals": {
+  "queued": 98,
+  "in_progress": 18
+ },
+ "wedged_ancient": [],
+ "wedged_excluded_from_counts": true,
+ "tier_basis": {
+  "population": "actions-runs (queued \u2227 in_progress)",
+  "explicit": {
+   "1": 4,
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "explicit_total": 5,
+  "default_t4": 111,
+  "unmatched": 0,
+  "ancient_excluded": 0,
+  "operator_excluded": 0
+ },
+ "operator_excluded": []
+}

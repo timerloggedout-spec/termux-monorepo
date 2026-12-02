@@ -35,4 +35,4 @@ def test_live_job_keeps_credentials_out_of_installs_and_artifacts():
     upload = next(s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@'))
     assert upload['with']['path'] == '/tmp/live-task-evidence'
     assert 'private' not in upload['with']['path']
-    assert upload['if'] == 'always()'
+    assert upload['if'] == "always() && steps.receipt.outcome == 'success'"

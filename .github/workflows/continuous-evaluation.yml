@@ -348,6 +348,7 @@ jobs:
             --output /tmp/live-task-evidence --pairs-per-context "$TASK_PAIRS" \
             --exclude-pr "$TARGET_NUMBER"
       - name: Bind real-task evidence to candidate and workflow
+        id: receipt
         if: always()
         env:
           LIVE_MODE: ${{ inputs.live_mode }}
@@ -358,7 +359,7 @@ jobs:
             --evidence-kind "live-$LIVE_MODE" \
             $(find /tmp/live-task-evidence -maxdepth 1 -type f ! -name receipt.json -printf ' --artifact %p')
       - name: Upload public task and sanitized experiment evidence only
-        if: always()
+        if: always() && steps.receipt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: live-task-${{ inputs.live_mode }}-${{ github.sha }}-${{ github.run_id }}

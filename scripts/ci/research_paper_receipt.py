@@ -16,6 +16,10 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
     def git(*args: str) -> str:
         return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
+    candidate_sha = git("rev-parse", "HEAD")
+    if git("status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("clean candidate worktree required for SHA attribution")
+
     patterns = (
         "integrations/swarms/", "src/advanced_research", "src/swarms_", "src/telemetry.py",
         "llm_api_hub/", "scripts/model_selection_market/", "scripts/ci/research_paper_receipt.py",
@@ -40,9 +44,12 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         if not path.is_file() or path.is_symlink():
             raise ValueError("evidence artifact must be an existing regular file")
         evidence[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if (git("rev-parse", "HEAD") != candidate_sha
+            or git("status", "--porcelain", "--untracked-files=all")):
+        raise ValueError("candidate worktree changed during receipt generation")
     result = {
         "schema": "research-paper-validation/v1",
-        "candidate_sha": git("rev-parse", "HEAD"),
+        "candidate_sha": candidate_sha,
         "workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF"),
         "workflow_sha": os.environ.get("GITHUB_WORKFLOW_SHA"),
         "actions_run_id": os.environ.get("GITHUB_RUN_ID"),
@@ -51,8 +58,8 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         "inference": "deterministic fake only",
         "task_outcome": "UNKNOWN",
         "merged_or_deployed": False,
-        "dirty_tracked_files": bool(git("diff", "HEAD", "--name-only")),
-        "dirty_worktree": bool(git("status", "--porcelain", "--untracked-files=all")),
+        "dirty_tracked_files": False,
+        "dirty_worktree": False,
         "source_sha256": dict(sorted(sources.items())),
         "artifact_sha256": dict(sorted(evidence.items())),
     }

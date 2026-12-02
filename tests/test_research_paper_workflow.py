@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,8 @@ def test_workflow_tests_candidate_with_read_only_fixed_inputs():
     assert "pull_request_target" not in text
     assert "--execute" not in text
     uploads = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
-    assert len(uploads) == 1 and uploads[0]["if"] == "always()"
+    assert len(uploads) == 1
+    assert uploads[0]["if"] == "always() && steps.receipt.outcome == 'success'"
 
 
 def test_receipt_binds_artifacts_source_and_commit(tmp_path, monkeypatch):
@@ -67,12 +69,12 @@ def test_receipt_binds_artifacts_source_and_commit(tmp_path, monkeypatch):
     assert result["dirty_worktree"] is False
     json.dumps(result, allow_nan=False)
     source.write_text("# changed\n")
-    assert module.receipt(repo, [artifact])["dirty_tracked_files"] is True
-    assert module.receipt(repo, [artifact])["dirty_worktree"] is True
+    with pytest.raises(ValueError, match="clean candidate worktree required"):
+        module.receipt(repo, [artifact])
     subprocess.run(["git", "-C", str(repo), "add", "src/advanced_research_adapter.py"], check=True)
-    assert module.receipt(repo, [artifact])["dirty_worktree"] is True
+    with pytest.raises(ValueError, match="clean candidate worktree required"):
+        module.receipt(repo, [artifact])
     subprocess.run(["git", "-C", str(repo), "reset", "--hard", "-q", "HEAD"], check=True)
     (repo / "untracked.txt").write_text("fixture\n")
-    untracked = module.receipt(repo, [artifact])
-    assert untracked["dirty_tracked_files"] is False
-    assert untracked["dirty_worktree"] is True
+    with pytest.raises(ValueError, match="clean candidate worktree required"):
+        module.receipt(repo, [artifact])

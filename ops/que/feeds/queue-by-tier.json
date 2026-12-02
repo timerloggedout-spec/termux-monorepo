@@ -1,23 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-02T04:41:41Z",
+ "generated_at": "2026-12-02T04:54:58Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 1,
+   "queued": 4,
+   "in_progress": 3,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
-    "repo gate": 2
+    "repo gate": 3,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-02T04:52:11Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -28,23 +32,41 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
+   "queued": 81,
    "in_progress": 16,
    "oldest_queued_at": "2026-11-25T08:15:08Z",
    "by_workflow_queued": {
+    "Agent Throughput Evidence": 22,
+    "Gemini review after peers": 2,
+    "n8n SHE bridge": 7,
+    "lane events recorder": 13,
     "Quota Dispatch Tree": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-allocation-planner": 1,
-    "que-cadence-kick": 1,
+    "repo-tracking-collect": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "DO Statement Style": 1,
+    "graph-matrix-probe": 1,
     "Foresight Evidence Spine": 1,
-    "termux smoke": 1
+    "termux smoke": 2,
+    "Repository development evaluation": 2,
+    "RECON INTEL discovery": 3,
+    "CellCog review": 2,
+    "PR production ledger": 3,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "Sweep Accountability": 4,
+    "Action Effectiveness Ledger": 3,
+    "Peer review orchestrator": 2,
+    "quota-allocation-planner": 1,
+    "Agent Readability Source Contract": 1,
+    "PR evidence evaluation": 2,
+    "Workflow Surface Policy": 1,
+    "telemetry-ingest": 1,
+    "Issue Comment Router \u2014 modular fan-out reduction": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 19
+  "queued": 87,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -100,13 +122,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 2,
+   "1": 7,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 23,
+  "explicit_total": 10,
+  "default_t4": 97,
   "unmatched": 0,
   "ancient_excluded": 8,
   "operator_excluded": 1

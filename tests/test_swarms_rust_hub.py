@@ -32,7 +32,9 @@ def live_hub(monkeypatch, tmp_path):
     """Serve the actual app on loopback, with every inference route stubbed/blocked."""
     monkeypatch.syspath_prepend(str(ROOT))
     hub = importlib.import_module("llm_api_hub.server.app")
-    monkeypatch.setattr(hub, "admission", seed_quota(tmp_path / "quota.json", ["wrapper/deepseek"]))
+    monkeypatch.setattr(hub, "admission", seed_quota(
+        tmp_path / "quota.json", ["wrapper/deepseek"], remaining_tokens=None
+    ))
     destination = str(tmp_path / "telemetry.jsonl")
     monkeypatch.setenv("TERMUX_TELEMETRY_LOG", destination)
     monkeypatch.setitem(telemetry.TermuxTelemetryLogger.notify.__globals__, "TELEMETRY_LOG", destination)

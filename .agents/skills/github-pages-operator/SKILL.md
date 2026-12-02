@@ -6,7 +6,7 @@ description: Enable and publish GitHub Pages for termux-monorepo help-wanted das
 # Skill: github-pages-operator
 
 **Canonical:** `.agents/skills/github-pages-operator/SKILL.md` on master  
-**Load with:** `evidence-led-monorepo-ops` · `help-wanted-lane`  
+**Load with:** `evidence-led-monorepo-ops` · `tribute-lane`  
 **Map:** `docs/ops/SITE-MAP.md`
 
 ## Site map (navigation goal)
@@ -24,8 +24,8 @@ Cross-nav: Marketing ↔ Ops dashboard ↔ Monorepo ↔ Preview.
 
 ## Deploy
 
-Workflow `help-wanted-dashboard-deploy.yml`:
+Workflow `tribute-dashboard-deploy.yml`:
 - `gh-pages` ← `apps/project-pages-hub/` only
-- user site `/help-wanted/` ← `apps/help-wanted-dashboard/`
+- user site `/tribute/` ← `apps/tribute-dashboard/` (compatibility alias: `/help-wanted/`)
 
 Agent-Identity: Grok (Administrator)

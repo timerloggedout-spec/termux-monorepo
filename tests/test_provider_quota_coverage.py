@@ -18,8 +18,8 @@ def test_provider_families_exhaust_registry_and_no_alias_hiding():
     assert families["ollama"]["opt_in_private_service_ids"] == ["ollama.balance"]
     assert families["ollama"]["reader_service_ids"] == []  # Not an automatic collector.
     assert families["ollama"]["live_account_validation"] == "unknown"
-    assert families["cloudflare"]["covered"] is False  # D1/Queues is not an inference quota
-    assert families["openrouter"]["reader_service_ids"] == ["openrouter.free_models"]
+    assert families["cloudflare"]["covered"] is True  # Workers AI is an inference quota (cloudflare.workers_ai); D1/Queues records alone would not cover it
+    assert families["openrouter"]["reader_service_ids"] == ["openrouter.free_models", "openrouter.key"]  # .key registered live status-only 2026-10-28; stays opt-in private too
     assert families["openrouter"]["opt_in_private_service_ids"] == ["openrouter.key"]
     assert families["openrouter"]["live_account_validation"] == "unknown"
     assert all(r["evidence_state"] == "unknown" for r in families.values())
@@ -35,8 +35,10 @@ def test_static_mappings_exhaust_canonical_roster_without_claiming_quota_service
     assert counts["static_adapter_mappings"] == len(families)
     assert counts["missing_static_adapter_mappings"] == 0
     # Two opt-in services do not establish public live account validation.
-    assert counts["actual_quota_service_mappings"] == 3
-    assert counts["missing_actual_quota_service_mappings"] == 17
+    # Every provider family carries a model-lane registry record (2026-10-27 expansion, 64 -> 88 records).
+    assert counts["actual_quota_service_mappings"] == counts["provider_families"]
+    assert counts["missing_actual_quota_service_mappings"] == 0
+    assert counts["missing_actual_quota_service_mappings"] == counts["provider_families"] - counts["actual_quota_service_mappings"]
     assert counts["opt_in_private_service_managers"] == 2
     assert counts["implemented_passive_adapters"] == sum(
         row["manager_status"] == "implemented_passive_adapter" for row in families.values()
@@ -210,3 +212,33 @@ def test_oversized_numeric_controls_fail_closed():
     huge = 10 ** 1000
     assert coverage.evaluate("p", "m", [_valid_row()], now=_now(), safety=huge)["admit"] == "deny"
     assert coverage.evaluate("p", "m", [_valid_row(limit=huge)], now=_now())["admit"] == "deny"
+
+
+def test_four_counts_each_from_its_own_source():
+    from scripts import provider_model_catalog
+    fc = coverage.build_four_counts()
+    assert fc["schema"] == "provider-four-counts/v1"
+    managers = json.loads(Path("ops/quota/provider-managers.json").read_text())
+    assert fc["wired"]["count"] == len({r["provider_family"] for r in managers["provider_families"]})
+    assert fc["callable"]["count"] == len(provider_model_catalog.ENDPOINTS)
+    prov_doc = json.loads(Path("ops/quota/provisioned-families.json").read_text())
+    # every recorded provisioned family must name the catalog's canonical secret
+    assert fc["provisioned"]["inconsistencies"] == []
+    assert fc["provisioned"]["count"] == len(prov_doc["families"])
+    assert set(fc["provisioned"]["families"]) | set(fc["provisioned"]["unprovisioned_catalog_families"]) == set(provider_model_catalog.SECRETS)
+    # executed leg re-derived from the pinned snapshot it cites
+    snap = json.loads(Path(fc["executed"]["source_snapshot"]).read_text())
+    rows = snap["providers"]
+    assert fc["executed"]["rows"] == len(rows)
+    assert fc["executed"]["credential_present"] == sum(bool(r["credential_present"]) for r in rows)
+    assert fc["executed"]["catalog_ok"] == sum(bool(r["catalog_ok"]) for r in rows)
+    assert fc["executed"]["inference_ok"] == sum(bool(r["inference_ok"]) for r in rows)
+    assert fc["executed"]["observed_at"] == snap["observed_at"]
+
+
+def test_four_counts_render_and_coverage_embedding():
+    result = coverage.build_coverage()
+    assert result["four_counts"]["schema"] == "provider-four-counts/v1"
+    md = coverage.render_four_counts_md(result["four_counts"])
+    assert "| wired |" in md and "| callable |" in md and "| provisioned |" in md
+    assert "never blended" in md

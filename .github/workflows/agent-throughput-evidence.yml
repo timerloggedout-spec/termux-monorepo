@@ -6,6 +6,8 @@ name: Agent Throughput Evidence
 # or executes the triggering workflow's SHA and never writes source/repository
 # state. workflow_run intentionally runs from the default branch; keep this file
 # on master before expecting live completion events.
+# Observe every completed source run. Successful runs emit sanitized metrics;
+# non-success runs emit provenance-only outcome receipts without inferred metrics.
 on:
   workflow_run:
     workflows:
@@ -15,7 +17,7 @@ on:
       - "DeepSeek Self-Integrate"
       - "Team MVT — simultaneous provider lanes"
       - "Continuous Team Evaluation"
-      - "help-wanted scout"
+      - "tribute scout"
       - "Peer review orchestrator"
       - "Jules on Issues (label / @jules)"
       - "Agent review → auto Jules"
@@ -36,6 +38,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Mint Termux Fleet Swarm token (own rate bucket)
+        # #5219 leg (a): this workflow's API calls drew the shared per-repo
+        # GITHUB_TOKEN bucket (1,000/h class) exhausted on 2026-11-12. The
+        # Swarm App installation token carries its own 12,500 bucket.
+        # Downscoped to this workflow's declared permissions.
+        id: swarm
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-actions: read
+          permission-contents: read
+          permission-pull-requests: read
       - name: Checkout observer implementation
         id: checkout-observer
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -51,18 +67,26 @@ jobs:
           name: ates-task-boundary-${{ github.event.workflow_run.id }}
           path: ${{ runner.temp }}/ates-task-boundary
           run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.swarm.outputs.token }}
       - name: Collect trusted workflow metadata
         id: collect
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
           METADATA_PATH: ${{ runner.temp }}/agent-throughput-metadata.json
         with:
+          github-token: ${{ steps.swarm.outputs.token }}
           script: |
             const fs = require('fs');
             const run = context.payload.workflow_run;
             if (!run) {
               core.setFailed('workflow_dispatch is supported only as a validation surface; no target run was supplied');
+              return;
+            }
+
+            if (run.conclusion !== 'success') {
+              core.setOutput('skip_reason', 'source_non_success');
+              core.setOutput('emitted', 'false');
+              core.notice(`Source conclusion ${run.conclusion || 'unknown'}: emitting provenance-only outcome receipt.`);
               return;
             }
 
@@ -143,7 +167,7 @@ jobs:
               { needle: 'DeepSeek Self-Integrate', agentId: 'deepseek-self-integrate', provider: 'deepseek', role: 'builder', kind: 'agent', confidence: 0.80 },
               { needle: 'Team MVT', agentId: 'team-mvt', provider: null, role: 'manager', kind: 'manager', confidence: 0.65 },
               { needle: 'Continuous Team Evaluation', agentId: 'continuous-evaluation', provider: null, role: 'manager', kind: 'manager', confidence: 0.65 },
-              { needle: 'help-wanted scout', agentId: 'help-wanted-scout', provider: null, role: 'scout', kind: 'scout', confidence: 0.65 },
+              { needle: 'tribute scout', agentId: 'tribute-scout', provider: null, role: 'scout', kind: 'scout', confidence: 0.65 },
               { needle: 'Peer review orchestrator', agentId: 'peer-review-orchestrator', provider: null, role: 'orchestrator', kind: 'orchestrator', confidence: 0.65 },
               { needle: 'Jules on Issues', agentId: 'jules', provider: 'google-labs', role: 'builder', kind: 'agent', confidence: 0.80 },
               { needle: 'Agent review', agentId: 'agent-review-auto-jules', provider: null, role: 'orchestrator', kind: 'orchestrator', confidence: 0.65 },
@@ -222,35 +246,23 @@ jobs:
           SOURCE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt || '1' }}
           SOURCE_HEAD_SHA: ${{ github.event.workflow_run.head_sha || '' }}
           SOURCE_WORKFLOW_NAME: ${{ github.event.workflow_run.name || '' }}
+          SOURCE_CONCLUSION: ${{ github.event.workflow_run.conclusion || 'unknown' }}
           SKIP_REASON: ${{ steps.collect.outputs.skip_reason || 'metadata_unavailable' }}
           TASK_BOUNDARY_OUTCOME: ${{ steps.task-boundary.outcome }}
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
           CHECKOUT_OUTCOME: ${{ steps.checkout-observer.outcome }}
         run: |
-          python3 - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
-          from pathlib import Path
-          receipt = {
-              "schema_version": "ates.observation.v1",
-              "producer": "agent-throughput-evidence",
-              "status": ("failed" if os.environ["COLLECT_OUTCOME"] in ("failure", "skipped") or os.environ["CHECKOUT_OUTCOME"] == "failure" else ("deferred" if os.environ["SKIP_REASON"] == "rate_limited" else "skipped")),
-              "skip_reason": (os.environ["SKIP_REASON"] if os.environ["COLLECT_OUTCOME"] == "success" else "collection_failed"),
-              "collection_outcome": os.environ["COLLECT_OUTCOME"],
-              "checkout_outcome": os.environ["CHECKOUT_OUTCOME"],
-              "source_run_id": int(os.environ["SOURCE_RUN_ID"]),
-              "source_run_attempt": int(os.environ["SOURCE_RUN_ATTEMPT"]),
-              "source_head_sha": os.environ["SOURCE_HEAD_SHA"] or None,
-              "source_workflow_name": os.environ["SOURCE_WORKFLOW_NAME"] or None,
-              "observed_at": datetime.now(timezone.utc).isoformat(),
-              "task_boundary_artifact_outcome": os.environ["TASK_BOUNDARY_OUTCOME"],
-              "metrics_emitted": False,
-              "missing_evidence_policy": "unknown remains unknown; no metrics inferred",
-          }
-          Path("ates-skip-receipt.json").write_text(
-              json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-          )
-          PY
+          python3 scripts/ci/ates_outcome_receipt_cli.py \
+            --output ates-skip-receipt.json \
+            --source-run-id "$SOURCE_RUN_ID" \
+            --source-run-attempt "$SOURCE_RUN_ATTEMPT" \
+            --source-head-sha "$SOURCE_HEAD_SHA" \
+            --source-workflow-name "$SOURCE_WORKFLOW_NAME" \
+            --source-conclusion "$SOURCE_CONCLUSION" \
+            --skip-reason "$SKIP_REASON" \
+            --collection-outcome "$COLLECT_OUTCOME" \
+            --checkout-outcome "$CHECKOUT_OUTCOME" \
+            --task-boundary-outcome "$TASK_BOUNDARY_OUTCOME"
 
       - name: Upload ATES outcome receipt
         if: always() && steps.collect.outputs.emitted != 'true'

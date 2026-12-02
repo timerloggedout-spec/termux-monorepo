@@ -4,12 +4,12 @@
 Zero-dependency (Python 3 stdlib only) terminal renderer for the quota
 panel data. Shared source of truth is the same pair the web panel uses:
 
-  * Registry  -- schema ``3l0.quota-registry.v1``
+  * Registry  -- schema ``quota.registry.v2``
                  (master: ``ops/quota/registry.json``;
                   local:  ``quota_registry.json``)
                  ALL documented services + entitlements.
-  * Readings  -- schema ``3l0.quota-readings.v1``
-                 (master: ``apps/help-wanted-dashboard/data/quota.json``
+  * Readings  -- schema ``quota.readings.v2``
+                 (master: ``apps/tribute-dashboard/data/quota.json``
                   == ``docs/ops/generated/quota-status.json``;
                   local:  ``quota-panel/quota.json``)
                  Live/reported readings only (sparse -- most services
@@ -64,8 +64,12 @@ def c(text: str, code: str) -> str:
     return f"{code}{text}{RESET}" if USE_COLOR else text
 
 
-# Statuses that must stand out, worst first.
-ALERT_ORDER = {"cap_tripped": 0, "exhausted": 0, "watch": 1}
+# Statuses that must stand out, worst first. Mirrors the web panel's
+# Needs attention set (quota.html): a stale or merely reported problem
+# state still surfaces — labelled as what it is, never upgraded to a
+# live state — instead of the text lane claiming "no problem state"
+# while the panel shows the same reading as an alert.
+ALERT_ORDER = {"cap_tripped": 0, "exhausted": 0, "watch": 1, "reported": 2, "stale": 3}
 ALERT_LABEL = {
     "cap_tripped": "!! CAP TRIPPED",
     "exhausted": "!! EXHAUSTED",
@@ -98,8 +102,8 @@ def split_data(data: dict) -> tuple[list[dict], list[dict], dict]:
     """Split any accepted input shape into (services, readings, meta)."""
     services = data.get("services") or []
     readings = data.get("readings") or []
-    # A bare readings file: schema 3l0.quota-readings.v1
-    # A bare registry file:  schema 3l0.quota-registry.v1 (services only)
+    # A bare readings file: schema quota.readings.v2
+    # A bare registry file:  schema quota.registry.v2 (services only)
     return services, readings, data
 
 
@@ -109,7 +113,7 @@ def candidate_paths(script_dir: Path) -> tuple[list[Path], list[Path]]:
     The workspace layout mirrors the repo layout for these artifacts:
         <root>/quota_registry.json          (registry)
         <root>/quota-panel/quota.json       (readings, local build copy)
-        <root>/apps/help-wanted-dashboard/data/quota.json  (repo path)
+        <root>/apps/tribute-dashboard/data/quota.json  (repo path)
         <root>/docs/ops/generated/quota-status.json        (repo path)
     """
     roots = [Path.cwd(), script_dir, script_dir.parent]
@@ -119,7 +123,7 @@ def candidate_paths(script_dir: Path) -> tuple[list[Path], list[Path]]:
         readings += [
             r / "quota.json",
             r / "quota-panel" / "quota.json",
-            r / "apps/help-wanted-dashboard/data/quota.json",
+            r / "apps/tribute-dashboard/data/quota.json",
             r / "docs/ops/generated/quota-status.json",
         ]
         registry += [
@@ -204,9 +208,9 @@ def public_readings(services: list[dict], readings: list[dict], now=None) -> lis
 
 
 def render(services: list[dict], readings: list[dict], meta: dict,
-           width: int, source_label: str) -> str:
+           width: int, source_label: str, now=None) -> str:
     width = max(40, min(width, 200))
-    readings = public_readings(services, readings)
+    readings = public_readings(services, readings, now)
     by_id = {r.get("resource_id"): r for r in readings if r.get("resource_id")}
 
     # If we only got readings (no registry), synthesise service rows
@@ -225,7 +229,7 @@ def render(services: list[dict], readings: list[dict], meta: dict,
 
     def alert_rank(svc: dict) -> tuple[int, str]:
         r = by_id.get(svc.get("id"))
-        return (ALERT_ORDER.get(r["status"], 2) if r else 3, svc.get("id", ""))
+        return (ALERT_ORDER.get(r["status"], 4) if r else 5, svc.get("id", ""))
 
     alerts = [s for s in services
               if (r := by_id.get(s.get("id"))) and r.get("status") in ALERT_ORDER]
@@ -236,7 +240,7 @@ def render(services: list[dict], readings: list[dict], meta: dict,
     thin = "-" * width
     lines.append(c(rule, CYAN))
     lines.append(c(" QUOTA  termux-monorepo", BOLD) +
-                 f"  ({len(services)} services)")
+                 f"  ({len(services)} registry records)")
     gen = meta.get("generated_at")
     if gen:
         lines.append(f" Snapshot generated (not observation time): {gen}")
@@ -339,10 +343,18 @@ def render(services: list[dict], readings: list[dict], meta: dict,
     n_alert = len(alerts)
     n_live = len(by_id)
     lines.extend(wrap(
-        f"{len(services)} services | {n_alert} alert(s) | "
+        f"{len(services)} registry records | {n_alert} alert(s) | "
         f"{n_live} with a reported reading | "
         f"{len(services) - n_live} with No live reading",
         width, indent=" "))
+    gap = meta.get("consumption_gap") or {}
+    if gap.get("routed_calls") is not None:
+        lines.extend(wrap(
+            f"Coverage pair - readings: {len(readings)}/"
+            f"{len(services)} rows | consumption: "
+            f"{gap.get('usage_stamped')}/{gap.get('routed_calls')} "
+            f"routed calls usage-stamped",
+            width, indent=" "))
     lines.append(c(rule, CYAN))
     return "\n".join(lines) + "\n"
 
@@ -354,11 +366,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("quota_json", nargs="?", default=None,
                     help="quota.json (readings, registry, or merged)")
     ap.add_argument("--registry", default=None,
-                    help="registry JSON (3l0.quota-registry.v1)")
+                    help="registry JSON (quota.registry.v2)")
     ap.add_argument("--coverage", default=None,
                     help="public provider-quota-coverage/v1 metadata (default: repository snapshot)")
     ap.add_argument("--once", action="store_true",
                     help="print one frame and exit")
+    ap.add_argument("--snapshot", action="store_true",
+                    help="render as of the readings snapshot's generated_at "
+                         "instead of wall-clock now; makes regenerating "
+                         "apps/tribute-dashboard/quota.txt deterministic "
+                         "(statuses as they stood at snapshot generation)")
     ap.add_argument("--no-color", action="store_true",
                     help="disable ANSI colours")
     ap.add_argument("--width", type=int, default=None,
@@ -424,14 +441,38 @@ def main(argv: list[str] | None = None) -> int:
                 meta = {**rd, **{k: v for k, v in meta.items() if v}}
                 sources.append(str(rd_path))
 
-    coverage_path = Path(args.coverage) if args.coverage else script_dir.parent / "apps/help-wanted-dashboard/data/provider-quota-coverage.json"
+    coverage_path = Path(args.coverage) if args.coverage else script_dir.parent / "apps/tribute-dashboard/data/provider-quota-coverage.json"
     coverage = load_json(coverage_path) if coverage_path.is_file() else {}
     if coverage.get("schema") != "provider-quota-coverage/v1":
         coverage = {}
+
+    # Consumption gap (pack block written by quota_usage_series.py) -
+    # optional: absent pack/gap -> the coverage-pair line is omitted.
+    consumption_gap = {}
+    for pack_cand in (Path.cwd() / "ops/quota/quota-usage.json",
+                      script_dir.parent / "ops/quota/quota-usage.json"):
+        if pack_cand.is_file():
+            consumption_gap = (load_json(pack_cand).get(
+                "consumption_gap") or {})
+            break
     source_label = " + ".join(sources)
 
+    snap_now = None
+    if args.snapshot:
+        gen = meta.get("generated_at")
+        try:
+            snap_now = datetime.fromisoformat(str(gen).replace("Z", "+00:00"))
+            if snap_now.tzinfo is None:
+                raise ValueError("generated_at needs a timezone")
+        except (TypeError, ValueError):
+            print(f"quota_tui: --snapshot needs a generated_at in the readings input, got: {gen!r}",
+                  file=sys.stderr)
+            return 2
+
     def frame() -> str:
-        return render(services, readings, {**meta, "provider_quota_coverage": coverage}, width, source_label)
+        return render(services, readings, {**meta, "provider_quota_coverage": coverage,
+                                           "consumption_gap": consumption_gap}, width, source_label,
+                      now=snap_now)
 
     if args.once or not sys.stdout.isatty():
         sys.stdout.write(frame())

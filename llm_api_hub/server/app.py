@@ -143,7 +143,9 @@ class HubRuntime:
             raise
         except Exception as exc:
             response = getattr(exc, "response", None)
-            status = getattr(exc, "status_code", getattr(exc, "status", None))
+            status = getattr(exc, "status_code", None)
+            if status is None:
+                status = getattr(exc, "status", None)
             if status is None and response is not None:
                 status = getattr(response, "status_code", None)
             if status == 429:

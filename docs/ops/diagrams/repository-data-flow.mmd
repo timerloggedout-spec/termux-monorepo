@@ -1,0 +1,51 @@
+flowchart TB
+  subgraph GOV["0 · Governance"]
+    C["CLAUDE.md"] --> I["ICM system map"] --> P["Proposal registry / gates"]
+  end
+  subgraph RUN["1 · Execution and sessions"]
+    D["Android / Termux"] --> H["hub_mcp capability boundary"] --> A["ArchWiz dispatch"]
+    A --> S["Session SSOT"]
+    A --> X["Codex index"]
+  end
+  subgraph ROUTE["2 · Orchestration and routing"]
+    G["GitHub Actions / agent lanes"] --> R["model-router + quota gates"]
+    R --> L["llm_api_hub / multi-ai-cli"]
+    R --> M["mcp-hub / Termux MCP"]
+    L --> AD["Governed adapters"]
+    M --> AD
+  end
+  subgraph EVID["3 · Evidence and telemetry"]
+    GH["GitHub PR / issue / commit / review"] --> EPS["EPS producer"]
+    G --> EPS
+    G --> AT["ATES observer"]
+    G --> LE["Lane-event recorder"]
+    LE --> N["Neon lane_events"]
+    WH["Cloudflare webhook"] --> RM["Receiver Mesh"] --> NR["Neon receiver_events"]
+  end
+  subgraph GRAPH["4 · Context and historical corpus"]
+    GH --> GC["CRG collectors"] --> CC["Normalize / compile"] --> CRG["Canonical CRG index"]
+    GH --> HC["Historical corpus builder"] --> CORP["Nodes / edges / manifest / checkpoint"]
+  end
+  subgraph SURFACE["5 · Snapshots and consumers"]
+    CORP --> SR["SHE pure reducers"] --> SB["Snapshot builder"] --> SNAP["Versioned SHE snapshot"]
+    SNAP --> V["Vercel SHE"]
+    SNAP -. optional .-> HEX["Hex"]
+    SNAP -. optional .-> PAGES["GitHub Pages"]
+    EPS -. validated projection .-> AN["Analytics"]
+    AT -. baseline / join required .-> MB["Moneyball / DOE / Manager"]
+    CORP --> MB
+    CRG --> A
+    FEED["Operational feed collector"] --> TR["Tribute JSON feeds"] --> TD["Tribute dashboard"]
+  end
+  subgraph LEGACY["6 · Disconnected legacy local inventory"]
+    CI["$HOME/central_index.jsonl"] --> BUILD["build_data_flow_manifest.py"]
+    TRACE["trace_data_flow.py"] --> TMP["$HOME/tmp/data_flow_map.txt"] --> BUILD
+    BUILD --> LOCAL["$HOME/archwiz/DATA_FLOW_MANIFEST.md"]
+    LOCAL -. path mismatch .-> EMPTY["tracked archwiz/DATA_FLOW_MANIFEST.md · 0 bytes"]
+    EMPTY -. no verified consumer .-> CRG
+  end
+  P -. approved work .-> G
+  classDef gap fill:#fff0f0,stroke:#c62828,color:#5d1111,stroke-width:2px
+  classDef optional fill:#fff7e0,stroke:#b06000,color:#4a2c00,stroke-dasharray:5 5
+  class EMPTY,LOCAL gap
+  class HEX,PAGES,MB optional

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import uuid
 from typing import Any, Mapping
 from urllib.error import HTTPError, URLError
@@ -64,11 +65,12 @@ class _HubBridge:
     """Short-lived loopback proxy: SDK traffic can reach only the configured hub route."""
     MAX_BODY = 2 * 1024 * 1024
     MAX_RESPONSE = 8 * 1024 * 1024
-    UPSTREAM_TIMEOUT = 30
 
-    def __init__(self, base: str, correlation: Mapping[str, Any]):
+    def __init__(self, base: str, correlation: Mapping[str, Any], *, timeout_seconds: int):
         self.target = base.rstrip("/") + "/chat/completions"
         self.correlation = dict(correlation)
+        self.timeout_seconds = timeout_seconds
+        self.deadline = 0.0
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -107,7 +109,11 @@ class _HubBridge:
                         class NoRedirect(HTTPRedirectHandler):
                             def redirect_request(self, *_args, **_kwargs):
                                 return None
-                        response = build_opener(NoRedirect).open(request, timeout=owner.UPSTREAM_TIMEOUT)
+                        remaining = owner.deadline - time.monotonic()
+                        if remaining <= 0:
+                            self.send_error(502)
+                            return
+                        response = build_opener(NoRedirect).open(request, timeout=remaining)
                     except HTTPError as err:
                         response = err
                     with response:
@@ -134,6 +140,7 @@ class _HubBridge:
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
 
     def __enter__(self):
+        self.deadline = time.monotonic() + self.timeout_seconds
         self.thread.start()
         return f"http://127.0.0.1:{self.server.server_address[1]}/v1/"
 
@@ -186,7 +193,11 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
     corr.update(adapter="swarms-rs", model=cfg.get("model"), event="request", outcome="UNKNOWN")
     TermuxTelemetryLogger.notify("INFO", "swarms-rs", "Worker request started", context=corr)
     with tempfile.TemporaryDirectory(prefix="termux-swarms-rs-") as state:
-        with _HubBridge(base, {k: cfg.get(k) for k in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision")} | {"provider": cfg.get("provider")}) as bridge_url:
+        bridge_correlation = {
+            **{k: cfg.get(k) for k in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision")},
+            "provider": cfg.get("provider"),
+        }
+        with _HubBridge(base, bridge_correlation, timeout_seconds=timeout_seconds) as bridge_url:
             env = dict(os.environ)
             env.update({"LLM_API_HUB_BASE": bridge_url, "HOME": state, "TMPDIR": state})
             try:

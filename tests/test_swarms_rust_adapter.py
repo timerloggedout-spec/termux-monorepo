@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -115,9 +116,25 @@ print('upstream diagnostic on stderr', file=sys.stderr)
 
 def test_sdk_requests_are_bridged_with_parent_and_unique_child_correlation(tmp_path, monkeypatch):
     seen = []
+    upstream_timeouts = []
+    original_build_opener = adapter.build_opener
+
+    def tracked_build_opener(*handlers):
+        opener = original_build_opener(*handlers)
+
+        class TrackingOpener:
+            def open(self, request, timeout=None):
+                upstream_timeouts.append(timeout)
+                return opener.open(request, timeout=timeout)
+
+        return TrackingOpener()
+
+    monkeypatch.setattr(adapter, "build_opener", tracked_build_opener)
+
     class Hub(BaseHTTPRequestHandler):
         def do_POST(self):
             seen.append((self.path, dict(self.headers)))
+            time.sleep(0.05)
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -142,6 +159,8 @@ pathlib.Path('result.json').write_text(json.dumps({'status':'complete','backend'
         result = adapter.run(cfg, binary=executable)
         assert result["status"] == "complete"
         assert [path for path, _ in seen] == ["/v1/chat/completions"] * 2
+        assert len(upstream_timeouts) == 2
+        assert all(timeout > 30 for timeout in upstream_timeouts)
         assert {h["X-Termux-Run-Id"] for _, h in seen} == {"run-a"}
         assert {h["X-Termux-Job-Id"] for _, h in seen} == {"job-b"}
         assert {h["X-Termux-Source-Revision"] for _, h in seen} == {"ee1e74cb6e2c94775db88dddb311f2235e3fe9e3"}

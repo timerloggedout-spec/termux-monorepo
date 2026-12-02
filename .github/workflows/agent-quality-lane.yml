@@ -7,9 +7,19 @@ on:
   pull_request:
     paths:
       - "she/metrics/**"
+      - "deepcli/deepcli/observatory/doe.py"
+      - "deepcli/deepcli/observatory/__init__.py"
+      - "deepcli/tests/test_observatory.py"
       - "she/observability/orchestrator_trace.py"
       - "tests/test_orchestrator_trace.py"
       - "tests/test_tdqs.py"
+      - "tests/test_model_fit.py"
+      - "tests/test_model_fit_doe_contract.py"
+      - "tests/test_model_fit_projection.py"
+      - "docs/ops/3L0-PLANE.md"
+      - "docs/ops/MONEYBALL-PLANE.md"
+      - "docs/ops/MODEL-FIT-EVIDENCE.md"
+      - "docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json"
       - "scripts/ci/emit_ates_run_receipt.py"
       - "scripts/ci/bridge_ates_trace_to_events.py"
       - "tests/test_emit_ates_run_receipt.py"
@@ -65,12 +75,16 @@ jobs:
             ':(glob)**/*.sh'
 
       - name: Compile telemetry and TDQS Python sources
-        run: python -m compileall -q she/metrics scripts/ci tests/test_she_agent_throughput.py tests/test_emit_ates_run_receipt.py tests/test_bridge_ates_trace_to_events.py tests/test_orchestrator_trace.py tests/test_tdqs.py
+        run: python -m compileall -q she/metrics deepcli/deepcli/observatory scripts/ci tests/test_she_agent_throughput.py tests/test_emit_ates_run_receipt.py tests/test_bridge_ates_trace_to_events.py tests/test_orchestrator_trace.py tests/test_tdqs.py tests/test_model_fit.py tests/test_model_fit_doe_contract.py tests/test_model_fit_projection.py deepcli/tests/test_observatory.py
 
       - name: Validate event and TDQS evidence schema JSON
         run: |
           python -m json.tool docs/ops/AGENT-THROUGHPUT-EVENT.schema.json >/dev/null
           python -m json.tool docs/ops/TDQS-EVIDENCE.schema.json >/dev/null
+          python -m json.tool docs/ops/corpus/MODEL-FIT-EVIDENCE.schema.json >/dev/null
 
-      - name: Run focused ATES, trace, and TDQS tests
-        run: python -m unittest tests.test_she_agent_throughput tests.test_emit_ates_run_receipt tests.test_bridge_ates_trace_to_events tests.test_orchestrator_trace tests.test_tdqs -v
+      - name: Run focused ATES, trace, TDQS, and Model Fit tests
+        run: python -m unittest tests.test_she_agent_throughput tests.test_emit_ates_run_receipt tests.test_bridge_ates_trace_to_events tests.test_orchestrator_trace tests.test_tdqs tests.test_model_fit tests.test_model_fit_doe_contract tests.test_model_fit_projection -v
+
+      - name: Run DoE observatory tests
+        run: python deepcli/tests/test_observatory.py -v

@@ -204,3 +204,11 @@ the discrimination block was a passive flag read by nothing.)
 - Scores are read from code and records at collection time, never
   transcribed from prose claims; a value the record does not hold renders
   as absent, never synthesized.
+
+## Predictive Fit Evidence input (2026-11-30)
+
+- `3l0.model_fit.v1` is a model-level evidence contract owned by the 3L0 evidence lane.
+- PFE observations join to configured instances through `instance_key` and to DoE/MVT cohorts through stable experiment and evidence references.
+- The first consumer is a read-only diagnostic view. Existing Elo × role and gate-pass EWMA records remain the 3L0 scoring authority.
+- A future scoring change requires a separate pre-registered DoE, versioned scoring formula, out-of-sample validation, and independent review.
+- MoneyBall consumes 3L0 score artifacts through the existing in-repo seam. Each plane retains its own records.

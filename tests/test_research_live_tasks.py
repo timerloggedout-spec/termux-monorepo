@@ -146,7 +146,7 @@ def test_canonical_publication_uses_real_schema_and_drops_account_payload(tmp_pa
     payload = counter()
     payload['data']['label'] = 'fake-sensitive-key-label'
     model = 'openrouter/vendor/model:free'
-    mod.publish_counter(private, payload, model)
+    mod.publish_counter(private, payload, model, observed_at=dt.datetime.now(dt.timezone.utc))
     path = private / 'observations.json'
     text = path.read_text()
     assert 'fake-sensitive-key-label' not in text
@@ -154,6 +154,23 @@ def test_canonical_publication_uses_real_schema_and_drops_account_payload(tmp_pa
     assert record['remaining'] == 18 and record['model'] == model
     assert record['scope'] == 'account:free_model_daily_requests'
     assert path.stat().st_mode & 0o777 == 0o600
+
+
+def test_counter_from_previous_utc_day_cannot_be_published_as_fresh(tmp_path, monkeypatch):
+    private = tmp_path / 'private'
+    private.mkdir()
+    real_datetime = dt.datetime
+
+    class FrozenDateTime(real_datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 1, 2, 0, 0, 1, tzinfo=dt.timezone.utc)
+
+    monkeypatch.setattr(mod.dt, 'datetime', FrozenDateTime)
+    observed_at = FrozenDateTime(2026, 1, 1, 23, 59, 59, tzinfo=dt.timezone.utc)
+    with pytest.raises(mod.LiveBlocked, match='counter_expired_before_publication'):
+        mod.publish_counter(private, counter(), 'openrouter/vendor/model:free', observed_at=observed_at)
+    assert not (private / 'observations.json').exists()
 
 
 def test_runner_blocks_without_shared_doe_cohort_before_collection_or_provider_calls(tmp_path, monkeypatch):
@@ -226,7 +243,7 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
             return fake_candidate_sha + ('\n' if kwargs.get('text') else '').encode() if not kwargs.get('text') else fake_candidate_sha + '\n'
         return real_check_output(command, **kwargs)
     monkeypatch.setattr(mod.subprocess, 'check_output', fixture_revision)
-    monkeypatch.setattr(mod, 'fetch_counter', lambda key: (fake_counter, mod.parse_daily_counter(fake_counter)))
+    monkeypatch.setattr(mod, 'fetch_counter', lambda key: (fake_counter, mod.parse_daily_counter(fake_counter), dt.datetime.now(dt.timezone.utc)))
     monkeypatch.setattr(mod, 'throttle', lambda private: None)
     # Only replace the actual provider boundary. Keep the app, HTTP client/socket,
     # admission controller, reservation SQLite, and pinned child runtime real.
@@ -252,7 +269,7 @@ def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper
     private = tmp_path / 'private-quota'
     private.mkdir(mode=0o700)
     private.chmod(0o700)
-    mod.publish_counter(private, fake_counter, model)
+    mod.publish_counter(private, fake_counter, model, observed_at=dt.datetime.now(dt.timezone.utc))
     output = tmp_path / 'pilot-output'
     output.mkdir()
     catalog = tmp_path / 'fixture-catalog.json'
@@ -327,8 +344,8 @@ def test_pilot_reservation_metrics_survive_execution_exception(tmp_path, monkeyp
     # Fixture-only downstream exception coverage; cohort and eligibility claims remain outside scope.
     monkeypatch.setattr(mod, '_require_shared_doe_cohort', lambda: None)
     monkeypatch.setattr(mod, 'get_free_catalog', lambda *args: 'openrouter/fake:free')
-    monkeypatch.setattr(mod, 'fetch_counter', lambda key: ({}, {'remaining': 100}))
-    monkeypatch.setattr(mod, 'publish_counter', lambda *args: None)
+    monkeypatch.setattr(mod, 'fetch_counter', lambda key: ({}, {'remaining': 100}, dt.datetime.now(dt.timezone.utc)))
+    monkeypatch.setattr(mod, 'publish_counter', lambda *args, **kwargs: None)
     monkeypatch.setattr(mod.subprocess, 'check_output', lambda *args, **kwargs: 'c' * 40 + '\n')
     observed = []
     metrics = {'states': {'charged': 2}, 'sent': 3, 'reserved_token_budget': 768,

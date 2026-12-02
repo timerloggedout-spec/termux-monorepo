@@ -156,6 +156,68 @@ def test_cancel_kills_worker(tmp_path):
     assert result and isinstance(result[0], InterruptedError)
 
 
+def _install_immediate_worker(monkeypatch, on_result):
+    class ResultQueue:
+        def get(self, timeout=None):
+            on_result()
+            return {"ok": True, "result": "fixture", "calls": {"search": 0, "inference": 0}}
+
+        def close(self):
+            pass
+
+        def join_thread(self):
+            pass
+
+    class Process:
+        def __init__(self):
+            self.alive = False
+
+        def start(self):
+            self.alive = True
+
+        def is_alive(self):
+            return self.alive
+
+        def join(self, timeout=None):
+            self.alive = False
+
+        def terminate(self):
+            self.alive = False
+
+        def kill(self):
+            self.alive = False
+
+    class Context:
+        def Queue(self, maxsize=1):
+            return ResultQueue()
+
+        def Process(self, **kwargs):
+            return Process()
+
+    monkeypatch.setattr(mod.multiprocessing, "get_context", lambda _method: Context())
+
+
+def test_result_arriving_with_cancellation_is_not_completed(monkeypatch):
+    event = threading.Event()
+    _install_immediate_worker(monkeypatch, event.set)
+    with pytest.raises(InterruptedError, match="cancelled"):
+        mod.execute(query="x", enabled=True, agents=1, tokens=20,
+                    deadline_seconds=2, source_root=SOURCE,
+                    inference=lambda *a, **k: "", search=lambda q: "e",
+                    correlation_id="cancel-race", model="wrapper/deepseek", cancel=event)
+
+
+def test_result_arriving_after_deadline_is_not_completed(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(mod.time, "monotonic", lambda: clock[0])
+    _install_immediate_worker(monkeypatch, lambda: clock.__setitem__(0, 100.3))
+    with pytest.raises(TimeoutError, match="exceeded deadline"):
+        mod.execute(query="x", enabled=True, agents=1, tokens=20,
+                    deadline_seconds=0.2, source_root=SOURCE,
+                    inference=lambda *a, **k: "", search=lambda q: "e",
+                    correlation_id="deadline-race", model="wrapper/deepseek")
+
+
 def test_import_has_no_execution_side_effects():
     assert mod.PIN and not hasattr(mod, "upstream")
 

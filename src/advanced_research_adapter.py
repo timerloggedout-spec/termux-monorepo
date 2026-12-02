@@ -260,29 +260,42 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
             process.start()
             deadline = started + deadline_seconds
             data = None
-            while process.is_alive() and time.monotonic() < deadline:
+            def ensure_live():
                 if cancel and cancel.is_set():
                     raise InterruptedError("cancelled")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("research process exceeded deadline and was terminated")
+
+            while process.is_alive() and time.monotonic() < deadline:
+                ensure_live()
                 try:
                     data = queue.get(timeout=min(0.05, max(0, deadline - time.monotonic())))
-                    break
                 except Empty:
                     pass
+                else:
+                    ensure_live()
+                    break
             if data is None and process.is_alive():
                 raise TimeoutError("research process exceeded deadline and was terminated")
             if data is None:
+                ensure_live()
                 try:
-                    data = queue.get(timeout=0.2)
+                    data = queue.get(timeout=min(0.2, max(0, deadline - time.monotonic())))
                 except Exception:
+                    ensure_live()
                     raise RuntimeError("isolated pinned runtime failed") from None
+                ensure_live()
             process.join(min(0.05, max(0, deadline - time.monotonic())))
+            ensure_live()
             if not data.get("ok"):
                 raise RuntimeError("isolated pinned runtime failed")
-            return {"status": "completed", "correlation_id": correlation_id,
-                    "source_revision": PIN, "result": data["result"],
-                    "search_calls": data["calls"]["search"],
-                    "inference_calls": data["calls"]["inference"],
-                    "elapsed_seconds": round(time.monotonic() - started, 6)}
+            result = {"status": "completed", "correlation_id": correlation_id,
+                      "source_revision": PIN, "result": data["result"],
+                      "search_calls": data["calls"]["search"],
+                      "inference_calls": data["calls"]["inference"],
+                      "elapsed_seconds": round(time.monotonic() - started, 6)}
+            ensure_live()
+            return result
         finally:
             if process.is_alive():
                 process.terminate()

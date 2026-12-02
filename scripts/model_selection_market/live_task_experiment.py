@@ -257,19 +257,25 @@ def fetch_counter(key):
             raw = response.read(65537)
             if len(raw) > 65536:
                 raise LiveBlocked('account_metadata_too_large')
+            fetched_at = dt.datetime.now(dt.timezone.utc)
             payload = json.loads(raw)
     except (urllib.error.URLError, OSError, ValueError):
         raise LiveBlocked('authenticated_counter_unavailable') from None
-    return payload, parse_daily_counter(payload)
+    return payload, parse_daily_counter(payload), fetched_at
 
 
-def publish_counter(private, payload, model):
+def publish_counter(private, payload, model, *, observed_at):
     from scripts.provider_quota_managers import normalize_observation
     from llm_api_hub.server.quota_observations import publish_observation
+    if not isinstance(observed_at, dt.datetime) or observed_at.tzinfo is None or observed_at.utcoffset() is None:
+        raise LiveBlocked('authenticated_counter_timestamp_invalid')
+    observed_at = observed_at.astimezone(dt.timezone.utc)
     now = dt.datetime.now(dt.timezone.utc)
-    normalized = normalize_observation('openrouter', metadata=payload, observed_at=now.isoformat(), scope='account:free_model_daily_requests')
+    reset = (observed_at + dt.timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    if reset <= now:
+        raise LiveBlocked('authenticated_counter_expired_before_publication')
+    normalized = normalize_observation('openrouter', metadata=payload, observed_at=observed_at.isoformat(), scope='account:free_model_daily_requests')
     # Official contract: counter is the current UTC day rather than an estimated USD/reset value.
-    reset = (now + dt.timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     publish_observation(private / 'observations.json', normalized, account_id='openrouter-default', provider='openrouter',
                         model=model, remaining_field='free_model_daily_remaining', reset_at=reset.isoformat(),
                         verified_account=True, verified_free_account=True, provider_model_mapping={model: 'openrouter'})
@@ -358,8 +364,8 @@ def execute_pilot(tasks, model, key, private, output, plan, run_id):
     details = []
     with running_hub(private, output) as (base, hub_key):
         def infer(route, messages, max_tokens, *, correlation):
-            payload, _ = fetch_counter(key)
-            publish_counter(private, payload, model)
+            payload, _, observed_at = fetch_counter(key)
+            publish_counter(private, payload, model, observed_at=observed_at)
             throttle(private)
             response = chat_completions(messages, model=route, base_url=base, api_key=hub_key,
                                         temperature=0, max_tokens=max_tokens, timeout=55, correlation=correlation)
@@ -470,7 +476,7 @@ def run(args):
         write_json(output / 'factors.json', factors)
         print('Frozen arm factors SHA256=' + digest(factors), flush=True)
         key = os.environ.get('OPENROUTER_API_KEY')
-        payload, counter = fetch_counter(key)
+        payload, counter, observed_at = fetch_counter(key)
         if counter['remaining'] < factors['required_remaining_headroom']:
             raise LiveBlocked('insufficient_observed_free_requests_for_paired_pilot')
         result['selected_model'] = model
@@ -482,7 +488,7 @@ def run(args):
                 private = Path(directory)
                 private.chmod(0o700)
                 try:
-                    publish_counter(private, payload, model)
+                    publish_counter(private, payload, model, observed_at=observed_at)
                     result.update(execute_pilot(tasks, model, key, private, output, plan, run_id))
                 finally:
                     try:

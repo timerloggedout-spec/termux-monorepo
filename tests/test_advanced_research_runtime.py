@@ -105,6 +105,19 @@ def test_missing_model_rejected():
                     correlation_id="missing-model")
 
 
+@pytest.mark.parametrize(("field", "value"), [
+    ("correlation_id", "bad/run"), ("correlation_id", "é"), ("correlation_id", "c" * 101),
+    ("run_id", "run/one"), ("job_id", "job one"), ("parent_id", ""), ("parent_id", "x" * 161),
+])
+def test_invalid_hub_identifiers_rejected_before_source_or_worker(field, value, monkeypatch):
+    monkeypatch.setattr(mod, "verify_source", lambda _root: pytest.fail("source verification preceded ID validation"))
+    identifiers = {"correlation_id": "corr-runtime", "model": "wrapper/deepseek"}
+    identifiers[field] = value
+    with pytest.raises(ValueError, match="valid"):
+        mod.execute(**args(), source_root=SOURCE, inference=lambda *a, **k: "fixture",
+                    search=lambda _query: "fixture", **identifiers)
+
+
 def test_blocking_callback_ignoring_sigterm_is_killed_and_reaped():
     def block(*args, **kwargs):
         signal.signal(signal.SIGTERM, signal.SIG_IGN)

@@ -208,6 +208,33 @@ def test_canonical_hub_client_explicit_completion_bound(monkeypatch):
         client.chat_completions([], max_tokens=True)
 
 
+def test_canonical_hub_client_rejects_invalid_identifiers_before_network(monkeypatch):
+    from llm_api_hub.clients import openai_compat as client
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", lambda *_args, **_kwargs: pytest.fail("invalid ID reached hub"))
+    invalid = {
+        "run_id": "run/one", "job_id": "job one", "request_id": "é",
+        "attempt_id": "", "parent_id": "x" * 161, "adapter": "bad?", "source_revision": "line\nbreak",
+    }
+    for key, value in invalid.items():
+        with pytest.raises(ValueError, match="correlation identifier"):
+            client.chat_completions([{"role": "user", "content": "fixture"}], correlation={key: value})
+
+    class Response:
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def read(self): return b'{"choices":[]}'
+
+    sent = []
+    def open_request(request, **_kwargs):
+        sent.append(request.get_header("X-termux-run-id"))
+        return Response()
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", open_request)
+    client.chat_completions([{"role": "user", "content": "fixture"}], correlation={"run_id": "a-1_.:b"})
+    assert sent == ["a-1_.:b"]
+
+
 def test_end_to_end_offline_pilot_uses_real_running_hub_quota_research_and_paper_journal(tmp_path, monkeypatch):
     """Synthetic public-shaped fixtures only; not production tasks or source-corpus evidence."""
     import csv

@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from .admission import AdmissionDenied, bind_canonical_observation
+from .admission import AdmissionDenied, _timestamp, bind_canonical_observation
 
 
 def publish_observation(destination: Path, observation: dict, **verified_binding) -> dict:
@@ -46,8 +46,14 @@ def publish_observation(destination: Path, observation: dict, **verified_binding
         if matches and any(matches[0].get(key) != row.get(key) for key in ("account", "scope")):
             raise AdmissionDenied("quota_account_or_scope_rebinding_requires_review")
         # A newer observation cannot roll a known window backwards.
-        if matches and (matches[0].get("observed_at", "") > row["observed_at"]):
-            raise AdmissionDenied("quota_observation_out_of_order")
+        if matches:
+            try:
+                previous_observed_at = _timestamp(matches[0].get("observed_at"))
+                current_observed_at = _timestamp(row.get("observed_at"))
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise AdmissionDenied("quota_source_malformed") from exc
+            if previous_observed_at > current_observed_at:
+                raise AdmissionDenied("quota_observation_out_of_order")
         records = [old for old in doc["records"] if old not in matches] + [row]
         records.sort(key=lambda item: (str(item.get("provider")), str(item.get("model"))))
         fd, temporary = tempfile.mkstemp(prefix=".quota-observation-", dir=destination.parent)

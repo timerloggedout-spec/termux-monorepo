@@ -58,6 +58,7 @@ def test_correlation_rejects_malicious_field_values():
 
 def test_openai_compat_forwards_only_correlation_allowlist(monkeypatch):
     import io
+    import pytest
     from llm_api_hub.clients import openai_compat as client
     seen = {}
     class Response:
@@ -68,14 +69,19 @@ def test_openai_compat_forwards_only_correlation_allowlist(monkeypatch):
         seen.update(req.headers)
         return Response()
     monkeypatch.setattr(client.urllib.request, "urlopen", open_url)
-    client.chat_completions([{"role": "user", "content": "do not put in headers"}],
+    with pytest.raises(ValueError, match="correlation identifier"):
+        client.chat_completions([{"role": "user", "content": "fixture"}],
+            model="m", correlation={"job_id": "bad\nvalue"})
+    assert not seen
+    client.chat_completions([{"role": "user", "content": "fixture"}],
         model="m", correlation={"run_id": "r", "request_id": "q", "prompt": "secret",
-                                 "event": "request", "outcome": "UNKNOWN", "job_id": "bad\nvalue"})
+                                 "event": "request", "outcome": "UNKNOWN", "job_id": "job-2"})
     headers = {key.lower(): value for key, value in seen.items()}
     assert headers["x-termux-run-id"] == "r"
     assert headers["x-termux-request-id"] == "q"
     assert headers["x-termux-event"] == "request"
-    assert "x-termux-prompt" not in headers and "x-termux-job-id" not in headers
+    assert headers["x-termux-job-id"] == "job-2"
+    assert "x-termux-prompt" not in headers
 
 
 def test_full_checkout_legacy_src_exposes_adapters_and_one_logger(tmp_path):

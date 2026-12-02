@@ -43,6 +43,11 @@ def test_dry_run_needs_no_binary_or_network(monkeypatch):
     assert "output" not in result
 
 
+def test_dry_run_keeps_normalized_explicit_provider():
+    result = adapter.run({"task": "fixture", "model": "bare-model", "provider": " openrouter "})
+    assert result["provider"] == "openrouter"
+
+
 @pytest.mark.parametrize("config", [
     {"task": "x", "execute": True}, {"task": "x", "unknown": 1},
     {"task": " "}, {**CONFIG, "max_loops": 4}, {**CONFIG, "number_agents": True},
@@ -222,7 +227,7 @@ def test_bare_model_uses_canonical_openrouter_provider_identity(tmp_path, monkey
 pathlib.Path('result.json').write_text(json.dumps({'status':'complete','backend':'swarms-rs','output':'ok'}))
 ''')
 
-    result = adapter.run({"task": "fixture", "model": "bare-model", "execute": True}, binary=executable)
+    result = adapter.run({"task": "fixture", "model": "bare-model", "provider": " openrouter ", "execute": True}, binary=executable)
 
     assert result["provider"] == "openrouter"
     assert contexts and contexts[0]["provider"] == "openrouter"

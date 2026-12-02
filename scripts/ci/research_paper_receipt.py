@@ -12,7 +12,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixture") -> dict:
+def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixture",
+            validation_status: str = "UNKNOWN") -> dict:
     def git(*args: str) -> str:
         return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
@@ -58,6 +59,7 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         "actions_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "execution_environment": "Linux; not native Android evidence",
         "inference": "deterministic fake only",
+        "validation_status": validation_status,
         "task_outcome": "UNKNOWN",
         "merged_or_deployed": False,
         "dirty_tracked_files": False,
@@ -91,8 +93,9 @@ def main() -> int:
     parser.add_argument("--artifact", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--evidence-kind", choices=["fake-fixture", "live-preflight", "live-pilot"], default="fake-fixture")
+    parser.add_argument("--validation-status", choices=["success", "failure", "cancelled", "UNKNOWN"], default="UNKNOWN")
     args = parser.parse_args()
-    result = receipt(ROOT, args.artifact, args.evidence_kind)
+    result = receipt(ROOT, args.artifact, args.evidence_kind, args.validation_status)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0

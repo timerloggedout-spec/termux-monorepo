@@ -43,6 +43,16 @@ def test_workflow_tests_candidate_with_read_only_fixed_inputs():
     uploads = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
     assert len(uploads) == 1
     assert uploads[0]["if"] == "always() && steps.receipt.outcome == 'success'"
+    for job_name in ("bounded-offline", "rust-hub-offline"):
+        job_steps = value["jobs"][job_name]["steps"]
+        receipt_step = next(step for step in job_steps if step.get("id") == "receipt")
+        assert receipt_step["env"]["VALIDATION_STATUS"] == "${{ job.status }}"
+        assert "--validation-status \"$VALIDATION_STATUS\"" in receipt_step["run"]
+    continuous = yaml.safe_load((ROOT / ".github/workflows/continuous-evaluation.yml").read_text())
+    continuous_steps = [step for job in continuous["jobs"].values() for step in job.get("steps", [])]
+    continuous_receipt = next(step for step in continuous_steps if step.get("id") == "receipt")
+    assert continuous_receipt["env"]["VALIDATION_STATUS"] == "${{ job.status }}"
+    assert "--validation-status \"$VALIDATION_STATUS\"" in continuous_receipt["run"]
 
 
 def test_receipt_binds_artifacts_source_and_commit(tmp_path, monkeypatch):
@@ -66,10 +76,13 @@ def test_receipt_binds_artifacts_source_and_commit(tmp_path, monkeypatch):
     assert result["workflow_sha"] == "a" * 40
     assert result["source_sha256"]["src/advanced_research_adapter.py"] == hashlib.sha256(source.read_bytes()).hexdigest()
     assert result["artifact_sha256"]["tests.xml"] == hashlib.sha256(artifact.read_bytes()).hexdigest()
+    assert result["validation_status"] == "UNKNOWN"
     assert result["task_outcome"] == "UNKNOWN"
     assert result["merged_or_deployed"] is False
     assert result["dirty_tracked_files"] is False
     assert result["dirty_worktree"] is False
+    failed = module.receipt(repo, [artifact], validation_status="failure")
+    assert failed["validation_status"] == "failure"
     json.dumps(result, allow_nan=False)
     source.write_text("# changed\n")
     with pytest.raises(ValueError, match="clean candidate worktree required"):

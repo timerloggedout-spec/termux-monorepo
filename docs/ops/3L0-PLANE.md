@@ -125,6 +125,8 @@ missing field = `NOT ESTABLISHED`, never invented):
 }
 ```
 
+Provider-research dispatches may additionally carry the sanitized `provider_observation` and compact `provider_research` fields described in the [provider-research telemetry contract](PROVIDER-RESEARCH-TELEMETRY-CONTRACT.md). These optional evidence fields do not change the 3L0 grain or fold rules, and they do not establish an account balance or quota reservation.
+
 Fold rules (this plane): only records with `outcome.confirmed ≠ null`
 move gate_pass_rate (EWMA α 0.2) / Elo (k=16) — v1 semantics until
 #1784 v2 lands; per-`role{moniker}` keying is the v2 target, records

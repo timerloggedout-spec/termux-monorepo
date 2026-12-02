@@ -1,17 +1,21 @@
-"""EXPERIMENT.schema.json rev 1.1 — additive extension proof.
+"""EXPERIMENT.schema.json additive extension proof.
 
 Ruling (doe-expert, on the Viz schema question): optional slots
 {session_id, window, usage{value, unit, source, match, status}}
-(readings-row shape); additive minor bump; every existing record
-validates UNCHANGED; usage carries a value only when measured;
-the slots are not configured-instance identity fields.
+(readings-row shape); additive minor bump; usage carries a value only
+when measured; the slots are not configured-instance identity fields.
+The routed-dispatch and sanitized provider-telemetry properties are
+additive too; they admit routed-dispatch records that rev 1.0 rejected
+for undeclared top-level fields. Records with unrelated validation
+errors remain non-conformant.
 
 Proof obligations encoded here:
-1. For every experiments/doe/*/records/*.json in the tree, the
-   validation verdict under the rev-1.0 schema (vendored fixture)
-   equals the verdict under the current schema — including the
-   pilot-1 records (conform in both) and live-3 dispatch-0001
-   (campaign-native; non-conform in both).
+1. Every non-routed-dispatch record preserves its validation verdict
+   under the rev-1.0 schema (vendored fixture) and the current schema —
+   including pilot-1 (conform in both) and live-3 dispatch-0001
+   (campaign-native; non-conform in both). The only allowed verdict
+   change is false-to-true for routed-dispatch records admitted by the
+   declared extension.
 2. The new slots accept their lawful shapes and reject unlawful
    ones (bad status, value present while activity_only /
    not_established, unknown keys).
@@ -42,14 +46,22 @@ def verdict(schema, rec) -> bool:
         return False
 
 
-def test_every_landed_record_verdict_unchanged():
+def test_legacy_verdicts_unchanged_and_extension_changes_scoped():
     assert RECORDS, "no doe records found"
-    changed = []
+    changed_legacy = []
+    admitted_routed_dispatch = []
     for path in RECORDS:
         rec = json.loads(path.read_text())
-        if verdict(OLD, rec) != verdict(NEW, rec):
-            changed.append(str(path.relative_to(ROOT)))
-    assert changed == [], f"verdict changed for: {changed}"
+        old_valid, new_valid = verdict(OLD, rec), verdict(NEW, rec)
+        if old_valid == new_valid:
+            continue
+        record_path = str(path.relative_to(ROOT))
+        if path.parent.parent.name == "routed-dispatch" and not old_valid and new_valid:
+            admitted_routed_dispatch.append(record_path)
+        else:
+            changed_legacy.append(record_path)
+    assert admitted_routed_dispatch, "no routed-dispatch records admitted by the extension"
+    assert changed_legacy == [], f"legacy verdict changed for: {changed_legacy}"
 
 
 def _pilot_base():

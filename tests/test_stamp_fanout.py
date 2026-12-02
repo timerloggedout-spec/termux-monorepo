@@ -195,6 +195,21 @@ def test_provider_telemetry_and_research_evidence_are_sanitized_across_existing_
     assert "abcdefghijklmnop" not in serialized
     assert all("provider_research" in record for record in records)
 
+    import pytest
+    jsonschema = pytest.importorskip("jsonschema")
+    experiment_schema = json.loads((ROOT / "docs/ops/corpus/EXPERIMENT.schema.json").read_text())
+    moneyball_schema = json.loads((ROOT / "docs/schemas/moneyball-score.schema.json").read_text())
+    jsonschema.Draft202012Validator.check_schema(experiment_schema)
+    jsonschema.Draft202012Validator.check_schema(moneyball_schema)
+    for schema in (experiment_schema, moneyball_schema):
+        assert schema["properties"]["provider_observation"] == {
+            "$ref": "#/$defs/provider_observation_v1"}
+        assert schema["properties"]["provider_research"] == {
+            "$ref": "#/$defs/provider_research_reference_v1"}
+    assert experiment_schema["$defs"] == moneyball_schema["$defs"]
+    jsonschema.Draft202012Validator(experiment_schema).validate(exp)
+    jsonschema.Draft202012Validator(moneyball_schema).validate(mb)
+
 
 def test_outcome_fill_updates_record_without_duplicates(tmp_path):
     assert _run(tmp_path).returncode == 0

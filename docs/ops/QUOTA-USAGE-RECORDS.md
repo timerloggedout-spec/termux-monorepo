@@ -19,6 +19,8 @@ usage of record rides on that same record — never a parallel log:
   {records,stamps}/*.json`): `usage{status, source, unit, value,
   tokens_in, tokens_out, method}`.
 
+The bounded provider-research path is a documented extension: its stamp/DoE/desk-feed summary labels returned usage as `provider_reported` when available, while the 3L0 carrier keeps numeric `tokens_in`/`tokens_out` and the sanitized `provider-observation/v1` reference. The consumption builder counts numeric token fields per `dispatch_id`; this is per-call response usage, not a provider account balance or proof of an entitlement. See the [provider-research telemetry contract](PROVIDER-RESEARCH-TELEMETRY-CONTRACT.md) for the exact projection and unknown-value rules.
+
 A call is **usage-stamped** when either side carries a number:
 
 - token form: `tokens_in` and/or `tokens_out` numeric (the

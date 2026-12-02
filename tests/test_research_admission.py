@@ -2,6 +2,7 @@ import datetime as dt
 import json
 import multiprocessing
 import sqlite3
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -65,8 +66,11 @@ def test_process_atomicity_and_restart_conservative(tmp_path):
     q = ctx.Queue()
     ps = [ctx.Process(target=_process_reserve, args=(str(records), str(db), q)) for _ in range(6)]
     for p in ps: p.start()
-    for p in ps: p.join()
-    accepted = [q.get() for _ in ps]
+    accepted = [q.get(timeout=10) for _ in ps]
+    for p in ps:
+        p.join(timeout=10)
+        assert not p.is_alive(), "quota worker exceeded bounded join"
+        assert p.exitcode == 0
     token = next(x for x in accepted if x)
     assert sum(x is not None for x in accepted) == 1
     QuotaAdmission(records, db).mark_sent(token)
@@ -235,3 +239,37 @@ def test_active_sibling_model_cooldown_is_shared_across_scope(tmp_path):
 
     with pytest.raises(AdmissionDenied, match="cooldown_active"):
         QuotaAdmission(path, tmp_path / "cooldown.sqlite").reserve("openrouter", current["model"])
+
+
+def test_evidence_is_rechecked_after_waiting_for_sqlite_lock(tmp_path):
+    manager = QuotaAdmission(evidence(tmp_path), tmp_path / "wait.sqlite", max_age=0.03)
+    blocker = manager._connect()
+    blocker.execute("BEGIN IMMEDIATE")
+    try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(manager.reserve, "openrouter", "openrouter/model-fixture")
+            time.sleep(0.06)
+            blocker.execute("ROLLBACK")
+            with pytest.raises(AdmissionDenied, match="quota_stale"):
+                pending.result(timeout=5)
+    finally:
+        blocker.close()
+
+
+def test_stored_token_cap_still_requires_bounded_output_after_refresh(tmp_path):
+    records = evidence(tmp_path, remaining_tokens=100)
+    manager = QuotaAdmission(records, tmp_path / "stored-cap.sqlite")
+    manager.reserve("openrouter", "openrouter/model-fixture", token_budget=1, token_output_bound=True)
+    evidence(tmp_path)
+    with pytest.raises(AdmissionDenied, match="token_output_bound_unsupported"):
+        manager.reserve("openrouter", "openrouter/model-fixture", token_budget=1, token_output_bound=False)
+
+
+def test_mark_sent_rejects_reservation_after_quota_reset(tmp_path, monkeypatch):
+    manager = QuotaAdmission(evidence(tmp_path), tmp_path / "expired-send.sqlite")
+    token = manager.reserve("openrouter", "openrouter/model-fixture")
+    with sqlite3.connect(manager.db_path) as db:
+        reset_at = db.execute("SELECT reset_at FROM reservations WHERE id=?", (token,)).fetchone()[0]
+    monkeypatch.setattr("llm_api_hub.server.admission.time.time", lambda: reset_at + 1)
+    with pytest.raises(AdmissionDenied, match="quota_reset_refresh_required"):
+        manager.mark_sent(token)

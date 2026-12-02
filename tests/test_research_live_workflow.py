@@ -36,3 +36,10 @@ def test_live_job_keeps_credentials_out_of_installs_and_artifacts():
     assert upload['with']['path'] == '/tmp/live-task-evidence'
     assert 'private' not in upload['with']['path']
     assert upload['if'] == "always() && steps.receipt.outcome == 'success'"
+
+
+def test_live_artifacts_and_matrix_lanes_are_unique_per_attempt_and_model():
+    text = (ROOT / '.github/workflows/continuous-evaluation.yml').read_text()
+    assert 'live-task-${{ inputs.live_mode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}' in text
+    assert 'provider-catalog-${{ github.run_id }}-${{ github.run_attempt }}' in text
+    assert "hashlib.sha256((provider+'\\0'+model).encode()).hexdigest()[:10]" in text

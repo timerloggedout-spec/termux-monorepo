@@ -14,7 +14,8 @@ def seed_quota(path: Path, models, *, remaining=1000, remaining_tokens=1000000,
     reset = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     rows = []
     for model in sorted(set(models)):
-        row = {"account": "fixture-free-account", "provider": model.split("/", 1)[0],
+        provider = model.split("/", 1)[0] if "/" in model else "openrouter"
+        row = {"account": "fixture-free-account", "provider": provider,
                "model": model, "scope": "fixture-account-requests",
                "free_account_verified": True, "evidence_status": "confirmed", "horizon": "H0",
                "observed_at": now.isoformat(), "reset_at": reset.isoformat(),

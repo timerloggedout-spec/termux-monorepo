@@ -195,6 +195,11 @@ class QuotaAdmission:
         db = self._connect()
         try:
             db.execute("BEGIN IMMEDIATE")
+            current = dt.datetime.now(dt.timezone.utc)
+            if obs > current or (current - obs).total_seconds() > self.max_age:
+                raise AdmissionDenied("quota_stale")
+            if reset <= current:
+                raise AdmissionDenied("quota_reset_refresh_required")
             now = time.time()
             cooldown = db.execute("SELECT until FROM cooldowns WHERE account=? AND provider=? AND bucket=?", (account, provider, bucket)).fetchone()
             if cooldown and cooldown[0] > now:
@@ -204,8 +209,6 @@ class QuotaAdmission:
             token_cap = r.get("remaining_tokens")
             if token_cap is not None and (type(token_cap) is not int or token_cap < 0):
                 raise AdmissionDenied("token_quota_unknown_or_malformed")
-            if token_cap is not None and not token_output_bound:
-                raise AdmissionDenied("token_output_bound_unsupported")
             window = db.execute("SELECT reset_at,request_cap,token_cap FROM quota_windows WHERE account=? AND provider=? AND bucket=?", (account, provider, bucket)).fetchone()
             if window and window[0] > now:
                 # Relative-reset headers and separately refreshed model rows may
@@ -216,6 +219,8 @@ class QuotaAdmission:
                     token_cap = min(token_cap, window[2]) if token_cap is not None else window[2]
             elif window and obs.timestamp() < window[0]:
                 raise AdmissionDenied("quota_reset_refresh_required")
+            if token_cap is not None and not token_output_bound:
+                raise AdmissionDenied("token_output_bound_unsupported")
             db.execute("INSERT INTO quota_windows(account,provider,bucket,reset_at,request_cap,token_cap) VALUES(?,?,?,?,?,?) ON CONFLICT(account,provider,bucket) DO UPDATE SET reset_at=excluded.reset_at,request_cap=excluded.request_cap,token_cap=excluded.token_cap", (account, provider, bucket, reset_epoch, remaining, token_cap))
             used = db.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE account=? AND provider=? AND bucket=? AND reset_at=? AND state IN ('reserved','charged')", (account, provider, bucket, reset_epoch)).fetchone()[0]
             tokens = db.execute("SELECT COALESCE(SUM(CASE WHEN actual_tokens IS NULL THEN token_budget ELSE actual_tokens END),0) FROM reservations WHERE account=? AND provider=? AND bucket=? AND reset_at=? AND state IN ('reserved','charged')", (account, provider, bucket, reset_epoch)).fetchone()[0]
@@ -240,17 +245,27 @@ class QuotaAdmission:
             db.close()
 
     def mark_sent(self, token):
-        with self._connect() as db:
+        db = self._connect()
+        try:
             db.execute("BEGIN IMMEDIATE")
-            row = db.execute("SELECT state FROM reservations WHERE id=?", (token,)).fetchone()
+            row = db.execute("SELECT state,reset_at FROM reservations WHERE id=?", (token,)).fetchone()
             if not row:
                 db.execute("ROLLBACK")
                 raise AdmissionDenied("reservation_unknown")
             if row[0] != "reserved":
                 db.execute("ROLLBACK")
                 raise AdmissionDenied("reservation_not_active")
+            if row[1] <= time.time():
+                db.execute("ROLLBACK")
+                raise AdmissionDenied("quota_reset_refresh_required")
             db.execute("UPDATE reservations SET sent=1 WHERE id=?", (token,))
             db.execute("COMMIT")
+        except Exception:
+            if db.in_transaction:
+                db.execute("ROLLBACK")
+            raise
+        finally:
+            db.close()
         return "sent"
 
     def reconcile(self, token, actual=1, actual_tokens=None, ambiguous=False):

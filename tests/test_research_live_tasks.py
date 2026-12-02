@@ -1,6 +1,7 @@
 """Synthetic safety fixtures only; never used as live experiment observations."""
 import datetime as dt
 import json
+import os
 from argparse import Namespace
 
 import pytest
@@ -106,6 +107,21 @@ def test_stable_snapshot_records_head_and_base_revisions(monkeypatch):
     facts = mod.safe_snapshot("https://github.com/example/repo/pull/12", "gh")
 
     assert facts["head_sha"] == head and facts["base_sha"] == base
+
+
+def test_snapshot_flags_long_path_truncation(monkeypatch):
+    head, base = "a" * 40, "b" * 40
+    pr = {"base": {"repo": {"private": False}, "sha": base},
+          "head": {"sha": head}, "title": "fixture", "state": "open",
+          "merged_at": None, "draft": False, "changed_files": 1}
+    long_path = "src/" + "x" * 110 + ".py"
+    responses = [pr, [{"filename": long_path}], pr]
+    monkeypatch.setattr(mod, "gh_json", lambda *_: responses.pop(0))
+
+    facts = mod.safe_snapshot("https://github.com/example/repo/pull/12", "gh")
+
+    assert facts["filepaths"] == [long_path[:100]]
+    assert facts["files_truncated"] is True
 
 
 def test_canonical_publication_uses_real_schema_and_drops_account_payload(tmp_path):
@@ -333,3 +349,31 @@ def test_pilot_reservation_metrics_survive_execution_exception(tmp_path, monkeyp
     assert result['inference_requests_dispatched'] == 3
     assert result['unsettled_sent_requests'] == 1
     assert len(observed) == 1 and not observed[0].exists()
+
+
+def test_running_hub_restores_global_state_after_exception(tmp_path, monkeypatch):
+    from llm_api_hub.server import app as hub
+    from src import telemetry
+
+    private, output = tmp_path / 'private', tmp_path / 'output'
+    private.mkdir()
+    output.mkdir()
+    previous_admission = hub.admission
+    previous_log = str(tmp_path / 'previous-telemetry.jsonl')
+    monkeypatch.setattr(telemetry, 'TELEMETRY_LOG', previous_log)
+    monkeypatch.setenv('LLM_API_HUB_KEY', 'old-hub-key')
+    monkeypatch.setenv('OPENROUTER_BASE_URL', 'https://old.example/v1')
+    monkeypatch.setenv('TERMUX_TELEMETRY_LOG', 'old-telemetry-path')
+
+    with pytest.raises(RuntimeError, match='fixture abort'):
+        with mod.running_hub(private, output):
+            assert hub.admission is not previous_admission
+            assert telemetry.TELEMETRY_LOG == str(output / 'events.jsonl')
+            assert os.environ['LLM_API_HUB_KEY'] != 'old-hub-key'
+            raise RuntimeError('fixture abort')
+
+    assert hub.admission is previous_admission
+    assert telemetry.TELEMETRY_LOG == previous_log
+    assert os.environ['LLM_API_HUB_KEY'] == 'old-hub-key'
+    assert os.environ['OPENROUTER_BASE_URL'] == 'https://old.example/v1'
+    assert os.environ['TERMUX_TELEMETRY_LOG'] == 'old-telemetry-path'

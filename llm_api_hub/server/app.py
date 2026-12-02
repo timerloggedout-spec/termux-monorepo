@@ -17,6 +17,7 @@ available from this directory::
 # Termux launchers, not only through a package import.
 import hmac
 import json
+import logging
 import os
 import sys
 import time
@@ -30,7 +31,9 @@ from urllib.request import HTTPRedirectHandler, build_opener
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
-
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 try:
     from llm_api_hub.server import research_providers
     from llm_api_hub.server.admission import admission, AdmissionDenied
@@ -39,7 +42,6 @@ except ImportError:  # direct ``uvicorn app:app`` launch from server directory
     from admission import admission, AdmissionDenied  # type: ignore
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 MULTI_AI_CLI = REPO_ROOT / "multi-ai-cli"
 DEFAULT_HOST = os.environ.get("LLM_API_HUB_HOST", "127.0.0.1")
 DEFAULT_PORT = int(os.environ.get("LLM_API_HUB_PORT", "8787"))
@@ -304,9 +306,21 @@ def reported_actual_tokens(response: Any) -> Optional[int]:
     if not isinstance(usage, dict):
         return None
     total = usage.get("total_tokens")
+    input_tokens, output_tokens = usage.get("input_tokens"), usage.get("output_tokens")
+    components_reported = "input_tokens" in usage or "output_tokens" in usage
+    if components_reported:
+        if (type(input_tokens) is not int or type(output_tokens) is not int
+                or not 0 <= input_tokens <= MAX_REPORTED_TOKEN_COUNT
+                or not 0 <= output_tokens <= MAX_REPORTED_TOKEN_COUNT):
+            return None
+        combined = input_tokens + output_tokens
+        if combined > MAX_REPORTED_TOKEN_COUNT:
+            return None
+        if "total_tokens" in usage:
+            return total if type(total) is int and total == combined else None
+        return combined
     if type(total) is int and 0 <= total <= MAX_REPORTED_TOKEN_COUNT:
         return total
-    input_tokens, output_tokens = usage.get("input_tokens"), usage.get("output_tokens")
     if (type(input_tokens) is int and type(output_tokens) is int
             and 0 <= input_tokens <= MAX_REPORTED_TOKEN_COUNT
             and 0 <= output_tokens <= MAX_REPORTED_TOKEN_COUNT):
@@ -465,6 +479,9 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
     if request.max_tokens is None:
         request = request.model_copy(update={"max_tokens": 2048})
     model = request.model.strip()
+    if not model:
+        raise HubError(400, "model must not be empty", code="invalid_model")
+    request = request.model_copy(update={"model": model})
     if model.startswith("wrapper/") and request.session_id:
         sid = str(request.session_id)
         if ".." in sid or "/" in sid or "\\" in sid or os.path.isabs(sid):
@@ -500,6 +517,8 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         def dispatch():
             return completion_response(model, runtime.complete_wrapper(wrapper, request))
     elif provider in {"openrouter", "openai", "anthropic"} and "/" in model:
+        if any(not isinstance(message.content, str) for message in request.messages):
+            raise HubError(400, "upstream routes accept text-only messages until image token costs are bounded", code="invalid_messages")
         def dispatch():
             return runtime.complete_upstream(provider, request)
     elif model.partition("/")[0] in research_providers.ENDPOINTS and "/" in model:
@@ -522,6 +541,8 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         def dispatch():
             return research_providers.complete(provider, exact_model, upstream_payload, REQUEST_TIMEOUT)
     elif "/" not in model and os.environ.get("OPENROUTER_API_KEY"):
+        if any(not isinstance(message.content, str) for message in request.messages):
+            raise HubError(400, "upstream routes accept text-only messages until image token costs are bounded", code="invalid_messages")
         def dispatch():
             return runtime.complete_upstream("openrouter", request)
     else:
@@ -535,9 +556,12 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         runtime.preflight_upstream(provider)
 
     def emit(event: str, outcome: str = "UNKNOWN") -> None:
-        from src.telemetry import TermuxTelemetryLogger
-        TermuxTelemetryLogger.notify("INFO", "llm_api_hub", "bounded hub execution event",
-                                     context={**correlation, "event": event, "outcome": outcome})
+        try:
+            from src.telemetry import TermuxTelemetryLogger
+            TermuxTelemetryLogger.notify("INFO", "llm_api_hub", "bounded hub execution event",
+                                         context={**correlation, "event": event, "outcome": outcome})
+        except Exception:
+            logging.getLogger(__name__).warning("hub telemetry emission failed", exc_info=True)
 
     try:
         reservation = admission.reserve(provider, model, attempt_id=correlation["attempt_id"],

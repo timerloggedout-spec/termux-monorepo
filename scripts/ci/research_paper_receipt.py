@@ -43,6 +43,8 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
     for path in artifacts:
         if not path.is_file() or path.is_symlink():
             raise ValueError("evidence artifact must be an existing regular file")
+        if path.name in evidence:
+            raise ValueError("evidence artifacts must have unique basenames")
         evidence[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     if (git("rev-parse", "HEAD") != candidate_sha
             or git("status", "--porcelain", "--untracked-files=all")):
@@ -66,11 +68,20 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
     result["evidence_kind"] = evidence_kind
     if evidence_kind in {"live-preflight", "live-pilot"}:
         evaluation = next((path for path in artifacts if path.name == "evaluation.json"), None)
-        data = json.loads(evaluation.read_text()) if evaluation else {}
+        data = {}
+        if evaluation:
+            try:
+                decoded = json.loads(evaluation.read_text(encoding="utf-8"))
+                if isinstance(decoded, dict):
+                    data = decoded
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                pass
         count = data.get("inference_requests_dispatched")
-        result["inference"] = ("live provider requests through shared hub; see evaluation.json"
-                               if type(count) is int and count > 0 else "none established; preflight or blocked")
-        result["inference_requests_dispatched"] = count if type(count) is int and count >= 0 else None
+        if data.get("reservation_metrics_status") == "UNAVAILABLE" or type(count) is not int or count < 0:
+            count = None
+        result["inference"] = ("recorded send intents through the shared hub; see evaluation.json"
+                               if count is not None and count > 0 else "none established; preflight or blocked")
+        result["inference_requests_dispatched"] = count
         result["execution_environment"] = "Linux development experiment; not a deployment or native Android run"
     return result
 

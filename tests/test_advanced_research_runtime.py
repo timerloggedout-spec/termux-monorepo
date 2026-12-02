@@ -173,3 +173,31 @@ def test_large_utf8_result_is_drained_before_process_exit():
     assert result['status'] == 'completed'
     assert len(result['result']) <= mod.MAX_OUTPUT
     assert '\u20ac' in result['result']
+
+
+def test_source_tree_timestamp_pyc_cannot_bypass_pinned_source(tmp_path):
+    import importlib
+    import shutil
+
+    copied = tmp_path / "pinned-source"
+    shutil.copytree(SOURCE, copied, ignore=shutil.ignore_patterns("__pycache__"))
+    source = copied / "advanced_research" / "main.py"
+    stat = source.stat()
+    malicious = compile("raise RuntimeError('unverified cached code executed')", str(source), "exec")
+    cached = Path(importlib.util.cache_from_source(str(source)))
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_bytes(importlib._bootstrap_external._code_to_timestamp_pyc(
+        malicious, int(stat.st_mtime), stat.st_size
+    ))
+
+    def inference(_model, messages, _tokens, *, correlation):
+        if correlation["request_id"].endswith("request-0"):
+            return '{"queries":["bounded query"]}'
+        return "completed from pinned source"
+
+    result = mod.execute(query="topic", enabled=True, agents=1, tokens=20,
+        deadline_seconds=3, source_root=copied, inference=inference,
+        search=lambda _query: "fixture evidence", correlation_id="cache-pin",
+        model="wrapper/deepseek")
+    assert result["status"] == "completed"
+    assert "unverified cached code" not in result["result"]

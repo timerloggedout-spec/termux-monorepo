@@ -83,7 +83,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, re
+          import hashlib, json, re
           d=json.load(open('/tmp/model-catalog.json', encoding='utf-8'))
           rows=[]
           seen=set()
@@ -96,7 +96,8 @@ jobs:
               if key in seen:
                   continue
               seen.add(key)
-              safe=re.sub(r'[^A-Za-z0-9_.-]+','-',model).strip('-')[:90] or 'model'
+              safe=re.sub(r'[^A-Za-z0-9_.-]+','-',model).strip('-')[:80] or 'model'
+              suffix=hashlib.sha256((provider+'\0'+model).encode()).hexdigest()[:10]
               is_ox='ox-alpha' in model.lower()
               if provider=='felo' and is_ox:
                   variant='adversarial-ox-alpha'
@@ -110,7 +111,7 @@ jobs:
               else:
                   variant='independent-peer'
                   quota_class='free-zero'
-              rows.append({'lane':f'{provider}-{safe}','provider':provider,'model':model,'prompt_variant':variant,'quota_class':quota_class})
+              rows.append({'lane':f'{provider}-{safe}-{suffix}','provider':provider,'model':model,'prompt_variant':variant,'quota_class':quota_class})
           rows.sort(key=lambda x:(x['provider'],x['model']))
           matrix=json.dumps({'include':rows},separators=(',',':'))
           print('matrix='+matrix)
@@ -122,7 +123,7 @@ jobs:
       - name: Upload catalog snapshot
         uses: actions/upload-artifact@v4
         with:
-          name: provider-catalog-${{ github.run_id }}
+          name: provider-catalog-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/model-catalog.json
 
   experiment:
@@ -362,7 +363,7 @@ jobs:
         if: always() && steps.receipt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: live-task-${{ inputs.live_mode }}-${{ github.sha }}-${{ github.run_id }}
+          name: live-task-${{ inputs.live_mode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/live-task-evidence
           if-no-files-found: error
           retention-days: 14

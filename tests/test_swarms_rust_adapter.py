@@ -212,3 +212,17 @@ def test_cli_stdout_is_single_json_with_no_sdk():
                            "--task", "offline"], capture_output=True, text=True, check=True)
     assert json.loads(proc.stdout)["status"] == "dry_run"
     assert not proc.stderr
+
+
+def test_bare_model_uses_canonical_openrouter_provider_identity(tmp_path, monkeypatch):
+    contexts = []
+    monkeypatch.setattr(adapter.TermuxTelemetryLogger, "notify",
+                        lambda *args, **kwargs: contexts.append(kwargs.get("context", {})))
+    executable = worker(tmp_path, '''import json, pathlib
+pathlib.Path('result.json').write_text(json.dumps({'status':'complete','backend':'swarms-rs','output':'ok'}))
+''')
+
+    result = adapter.run({"task": "fixture", "model": "bare-model", "execute": True}, binary=executable)
+
+    assert result["provider"] == "openrouter"
+    assert contexts and contexts[0]["provider"] == "openrouter"

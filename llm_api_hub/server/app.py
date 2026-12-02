@@ -491,7 +491,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
     correlation.update(model=model, provider=provider)
 
     # Validate and authorize before reserving; this phase cannot make inference.
-    # Each request has exactly one selected route. There is no fallback or retry.
+    # Each request has exactly one selected route. Fallback and retries are disabled.
     if model.startswith("wrapper/"):
         wrapper = model.split("/", 1)[1]
         if wrapper not in {"deepseek", "mistral", "claude", "gemini", "colab"}:
@@ -550,7 +550,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
     sent = False
     try:
         # Durable send intent precedes inference. A crash/timeout after this point
-        # is ambiguous and must never release quota or dispatch the same attempt.
+        # is ambiguous; retain quota and prevent dispatch of the same attempt.
         admission.mark_sent(reservation)
         sent = True
         response = dispatch()
@@ -571,7 +571,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         try:
             admission.reconcile(reservation, actual=0 if not sent else None, ambiguous=sent)
         except Exception:
-            # The durable send intent remains reserved; never release on error.
+            # The durable send intent remains reserved; retain it after errors.
             bookkeeping_failed = True
         cancelled = isinstance(exc, (InterruptedError, KeyboardInterrupt))
         emit("execution_cancelled" if cancelled else "execution_failed", "CANCELLED" if cancelled else "UNKNOWN")

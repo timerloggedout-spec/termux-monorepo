@@ -210,7 +210,7 @@ def collect_tasks(gh, pairs, exclude):
 
 def _require_shared_doe_cohort():
     """Block until the existing DoE path supplies one evidenced cohort to both arms."""
-    # Registration/probe snapshots and provider catalogs do not prove current
+    # Registration/probe snapshots and provider catalogs cannot verify current
     # active, free, quota-eligible participation or a Tournament ranking.
     raise LiveBlocked('shared_doe_eligible_cohort_unavailable')
 
@@ -266,7 +266,7 @@ def publish_counter(private, payload, model):
     from llm_api_hub.server.quota_observations import publish_observation
     now = dt.datetime.now(dt.timezone.utc)
     normalized = normalize_observation('openrouter', metadata=payload, observed_at=now.isoformat(), scope='account:free_model_daily_requests')
-    # Official contract: counter is the current UTC day, not a guessed USD/reset value.
+    # Official contract: counter is the current UTC day rather than an estimated USD/reset value.
     reset = (now + dt.timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     publish_observation(private / 'observations.json', normalized, account_id='openrouter-default', provider='openrouter',
                         model=model, remaining_field='free_model_daily_remaining', reset_at=reset.isoformat(),

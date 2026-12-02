@@ -208,7 +208,7 @@ def test_actual_usage_is_reconciled_and_cancel_keeps_ambiguous_charge(boundary, 
     def fake_upstream(provider, request):
         return hub.completion_response(request.model, "ok", {"total_tokens": 7})
     monkeypatch.setattr(hub.runtime, "complete_upstream", fake_upstream)
-    # Separate exact model identity; still the real manager and no provider network.
+    # Separate exact model identity; retain the real manager with provider networking offline.
     monkeypatch.setattr(hub, "admission", seed_quota(manager.records_path, ["openrouter/fixture"]))
     request = body(model="openrouter/fixture")
     assert client.post("/v1/chat/completions", json=request).status_code == 200

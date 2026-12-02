@@ -24,9 +24,9 @@
 
 | Native issue | Candidate implementation | Validation boundary |
 |---|---|---|
-| #1522 / THUB-017.A | Hash-verified genuine pinned AdvancedResearch orchestration, dependency facades, explicit model and opt-in, bounded killable worker | Deterministic fake search/inference, not full Swarms SDK parity |
-| #1523 / THUB-017.B | Shared canonical-observation publication, account/provider/scope quota windows, atomic durable reserve/send/reconcile and cooldown | Unknown/stale/unverified quotas deny; no live provider or paid fallback |
-| #1524 / THUB-017.C | Python/Rust child lineage through actual hub, sanitized existing logger and existing 3L0 ledger ingestion | Null task dimensions, zero task confidence, no routing-weight changes |
-| #1525 / THUB-017.D | Genuine pinned source through real hub admission with deterministic fakes; replay/concurrency/reset/cooldown/cancel tests and exact-SHA Actions receipts | Linux only; native Android and deployment are not claimed |
+| #1522 / THUB-017.A | Hash-verified genuine pinned AdvancedResearch orchestration, dependency facades, explicit model and opt-in, bounded killable worker | Deterministic fake search/inference; full Swarms SDK parity remains unverified |
+| #1523 / THUB-017.B | Shared canonical-observation publication, account/provider/scope quota windows, atomic durable reserve/send/reconcile and cooldown | Unknown/stale/unverified quotas deny; live provider calls and paid fallback remain disabled |
+| #1524 / THUB-017.C | Python/Rust child lineage through actual hub, sanitized existing logger and existing 3L0 ledger ingestion | Null task dimensions, zero task confidence, routing weights unchanged |
+| #1525 / THUB-017.D | Genuine pinned source through real hub admission with deterministic fakes; replay/concurrency/reset/cooldown/cancel tests and exact-SHA Actions receipts | Linux validation only; native Android validation and deployment remain unverified |
 
-The offline planner remains a planner. This implementation builds on the #1470 foundation, merged to master as `c93413f40213f40ad84f74fb8ce788d90854c935`. The implementation notes describe candidate code and fixture-based validation; they do not claim live-provider execution, native Android validation, or production deployment. #1531 records proposals only; native issue status and execution authorization remain independently governed by their own evidence.
+The offline planner remains a planner. This implementation builds on the #1470 foundation, merged to master as `c93413f40213f40ad84f74fb8ce788d90854c935`. The implementation notes describe candidate code and fixture-based validation; live-provider execution, native Android validation, and production deployment await separate evidence. #1531 records proposals only; native issue status and execution authorization remain independently governed by their own evidence.

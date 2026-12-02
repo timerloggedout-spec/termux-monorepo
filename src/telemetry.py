@@ -8,7 +8,7 @@ import time
 TELEMETRY_LOG = os.path.abspath(os.environ.get("TERMUX_TELEMETRY_LOG", "agent_telemetry_stream.json"))
 _ALLOWED = {"run_id", "job_id", "request_id", "attempt_id", "parent_id",
             "adapter", "source_revision", "model", "provider", "outcome", "event"}
-# Correlation is metadata, not a place for prompts, credentials, or arbitrary output.
+# Correlation identifiers are metadata; keep prompts, credentials, and arbitrary output elsewhere.
 _SAFE_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,159}$")
 _ENUMS = {
     "adapter": {"swarms", "swarms-rs", "advanced-research", "hub-direct"},
@@ -40,8 +40,8 @@ class TermuxTelemetryLogger:
 
     @staticmethod
     def notify(level, agent_id, message, target_file=None, attempt=None, *, context=None):
-        # Messages are for static operational text only. Callers must not put upstream
-        # exceptions, prompts, or response bodies here.
+        # Messages carry static operational text. Keep upstream exceptions, prompts,
+        # and response bodies out of these messages.
         timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
         colors = {"INFO": "\033[94m[INFO]\033[0m", "SUCCESS": "\033[92m[SUCCESS]\033[0m",
                   "RETRY": "\033[93m[RETRY]\033[0m", "CRITICAL": "\033[91m[CRITICAL]\033[0m"}

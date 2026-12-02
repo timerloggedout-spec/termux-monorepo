@@ -207,7 +207,7 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
             except subprocess.TimeoutExpired:
                 TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker cancelled at deadline", context={**corr, "event": "cancelled", "outcome": "cancel"})
                 raise RuntimeError("Rust worker exceeded its execution deadline and was terminated") from None
-        # Worker stdout/stderr may contain prompts, credentials, or upstream output. Never forward it.
+        # Worker stdout/stderr may contain prompts, credentials, or upstream output. Keep it private.
         path = Path(state) / "result.json"
         try:
             response = json.loads(path.read_text(encoding="utf-8"))

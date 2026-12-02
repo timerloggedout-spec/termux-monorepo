@@ -48,7 +48,7 @@ def chat_completions(
     }
     if isinstance(correlation, dict):
         allowed = {"run_id", "job_id", "request_id", "attempt_id", "parent_id", "adapter", "source_revision", "model", "provider", "outcome", "event"}
-        # Dedicated headers carry only bounded scalar identifiers; never serialize arbitrary metadata.
+        # Dedicated headers carry bounded scalar identifiers; arbitrary metadata stays out.
         for key in allowed:
             value = correlation.get(key)
             if isinstance(value, str) and 0 < len(value) <= 160 and value.isascii() and value.isprintable() and not any(c in value for c in "\r\n"):

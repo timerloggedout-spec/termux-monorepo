@@ -61,11 +61,12 @@ jobs:
       - name: Termux smoke on candidate (Linux only)
         run: python3 scripts/ci/termux_smoke.py --json > /tmp/research-paper-evidence/termux-smoke.json
       - name: Bind receipt to candidate, workflow and artifact hashes
+        id: receipt
         if: always()
         run: |
           python3 scripts/ci/research_paper_receipt.py --output /tmp/research-paper-evidence/receipt.json $(find /tmp/research-paper-evidence -maxdepth 1 -type f ! -name receipt.json -printf ' --artifact %p')
       - name: Upload bounded offline validation evidence
-        if: always()
+        if: always() && steps.receipt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: research-paper-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
@@ -102,10 +103,11 @@ jobs:
       - name: Require clean candidate worktree after Rust tests
         run: test -z "$(git status --porcelain --untracked-files=all)"
       - name: Bind Rust receipt to candidate and artifacts
+        id: receipt
         if: always()
         run: python3 scripts/ci/research_paper_receipt.py --output /tmp/research-paper-rust/receipt.json $(find /tmp/research-paper-rust -maxdepth 1 -type f ! -name receipt.json -printf ' --artifact %p')
       - name: Upload attributable locked Rust evidence
-        if: always()
+        if: always() && steps.receipt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: research-paper-rust-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}

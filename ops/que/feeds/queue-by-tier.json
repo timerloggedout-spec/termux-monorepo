@@ -1,24 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-02T15:43:28Z",
+ "generated_at": "2026-12-02T15:58:23Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-02T15:42:46Z",
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-02T15:57:17Z",
    "by_workflow_queued": {
     "repo gate": 2,
-    "PR scope guard": 2
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-02T15:55:00Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -29,38 +32,43 @@
   },
   "4": {
    "tier": 4,
-   "queued": 31,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-02T15:42:34Z",
+   "queued": 77,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-02T15:51:44Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "DO Statement Style": 2,
-    "Sweep Accountability": 2,
+    "Sweep Accountability": 4,
+    "Agent PR Jules Handoff": 3,
+    "DO Statement Style": 3,
+    "PR Change Effectiveness Ledger": 1,
     "Agent Readability Source Contract": 1,
-    "Action Effectiveness Ledger": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "CellCog review": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Agent PR Jules Handoff": 1,
-    "PR production ledger": 2,
     "archwiz dangle check": 1,
-    "RECON INTEL discovery": 1,
-    "Repository development evaluation": 1,
-    "termux smoke": 2,
-    "Lane matrix event-driven inventory": 1,
+    "termux smoke": 3,
     "DeepSeek CI \u2013 Agentic Automation": 1,
-    "lane events recorder": 5,
-    "PR evidence evaluation": 1,
-    "hitl-control-plane-verify": 1,
-    "Foresight Evidence Spine": 1,
-    "Flywheel adapter validation": 1,
+    "PR production ledger": 4,
+    "CellCog review": 1,
+    "Repository development evaluation": 2,
+    "RECON INTEL discovery": 2,
+    "Lane matrix event-driven inventory": 2,
+    "PR evidence evaluation": 2,
+    "Peer review orchestrator": 1,
+    "Quota Dispatch Tree": 1,
+    "n8n SHE bridge": 1,
+    "lane events recorder": 9,
+    "Action Effectiveness Ledger": 4,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Agent Throughput Evidence": 22,
+    "Gemini review after peers": 1,
+    "telemetry-ingest": 1,
     "que-cadence-kick": 1,
-    "Agent Throughput Evidence": 1
+    "quota-allocation-planner": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Reviewer metrics collect": 1,
+    "delphi-rfp-feed-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 35,
+  "queued": 82,
   "in_progress": 18
  },
  "wedged_ancient": [
@@ -130,12 +138,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 4,
-   "2": 1,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 48,
+  "explicit_total": 7,
+  "default_t4": 93,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

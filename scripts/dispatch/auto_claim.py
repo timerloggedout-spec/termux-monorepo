@@ -27,6 +27,13 @@ from datetime import datetime, timedelta, timezone
 AUTO_CLAIM_MARKER = "<!-- auto-claim:v1 -->"
 LEASE_RELEASE_MARKER = "<!-- auto-claim-lease-release:v1 -->"
 CLAIM_FAILED_MARKER = "auto-claim-failed:"
+LEASE_CYCLE_LIMIT = 2
+BUILD_RECEIPT_MARKER = "<!-- build-dispatch-receipt:v1 -->"
+BUILD_CONVERSION_MARKER = "<!-- build-dispatch-converted:v1 -->"
+BUILD_EMPTY_MARKER = "<!-- build-dispatch-empty:v1 -->"
+CYCLE_ESCALATION_MARKER = "<!-- auto-claim-cycle-escalation:v1 -->"
+BUILD_RUN_ID_RE = re.compile(r"(?im)^[ \t]*-[ \t]*run(?:_id| id):[ \t]*(\d+)[ \t]*$")
+HOLD_CAUSE_RE = re.compile(r"(?im)^[ \t]*(?:[-*][ \t]*)?HOLD-cause:[ \t]*\S")
 STANDARD_ESCALATE_MIN = 15       # timing decision: supersedes BASE 60
 STALL_CEILING_MIN = 30           # stall-to-claim ceiling (breach = event)
 WALL_ADMISSION_MIN = 48 * 60     # wall-bound <=48h claims on admission
@@ -120,58 +127,171 @@ def failed_claim_count(comments) -> int:
 
 
 def lease_of(comments):
-    """The newest active auto-claim lease, else None.
+    """Return the latest unreleased auto-claim lease, else None.
 
-    Issue comments arrive oldest-first. Reclaim decisions must use the
-    latest claim stamp so a prior expired lease cannot poison every
-    subsequent watchdog pass.
+    Issue comments arrive oldest-first. A release marker closes the active
+    lease; a later auto-claim opens a new one.
     """
-    for c in reversed(comments):
-        m = _LEASE_RE.search(c.get("body") or "")
-        if m:
-            try:
-                expires = datetime.strptime(
-                    m.group(3), "%Y-%m-%dT%H:%M:%SZ").replace(
-                    tzinfo=timezone.utc)
-            except ValueError:
-                return None
-            return m.group(1), m.group(2), expires
-    return None
+    active = None
+    for comment in comments:
+        body = comment.get("body") or ""
+        if LEASE_RELEASE_MARKER in body:
+            active = None
+            continue
+        if "PRODUCER CLAIM" in body and AUTO_CLAIM_MARKER not in body:
+            active = None
+            continue
+        if AUTO_CLAIM_MARKER not in body:
+            continue
+        active = None
+        match = _LEASE_RE.search(body)
+        if not match:
+            continue
+        try:
+            expires = datetime.strptime(
+                match.group(3), "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        active = (match.group(1), match.group(2), expires)
+    return active
 
 
-def consecutive_lease_releases(comments) -> int:
-    """Count release cycles since the latest non-watchdog activity.
+def _comment_time(comment):
+    created = comment.get("created_at")
+    if not created:
+        return None
+    try:
+        return datetime.strptime(
+            created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (ValueError, TypeError):
+        return None
 
-    Three zero-execution releases exhaust the automatic retry budget.
-    Human/producer activity resets the counter and returns the item to
-    normal evidence-based dispatch.
-    """
-    last_activity = -1
+
+def _failed_build_run_ids(comments) -> set[str]:
+    failed = set()
+    for comment in comments:
+        body = comment.get("body") or ""
+        match = re.search(
+            r"Build dispatch run\s+(\d+)\s+FAILED at the builder step",
+            body, re.I)
+        if match:
+            failed.add(match.group(1))
+        if BUILD_EMPTY_MARKER in body:
+            match = re.search(r"(?im)^[ \t]*-[ \t]*run id:[ \t]*(\d+)[ \t]*$", body)
+            if match:
+                failed.add(match.group(1))
+    return failed
+
+
+def _execution_evidence(comments, now=None):
+    """Return indexed, positively identified execution/conversion evidence."""
+    failed_runs = _failed_build_run_ids(comments)
+    evidence = []
     for index, comment in enumerate(comments):
         body = comment.get("body") or ""
-        if LEASE_RELEASE_MARKER not in body and "dispatch-watchdog" not in body:
-            last_activity = index
+        when = _comment_time(comment)
+        if HOLD_CAUSE_RE.search(body) and re.search(
+                r"(?im)^[ \t]*-?[ \t]*arm:[ \t]*\S", body) and re.search(
+                r"(?im)^[ \t]*-?[ \t]*pre-flight state:[ \t]*\S", body):
+            evidence.append((index, when))
+            continue
+        if BUILD_CONVERSION_MARKER in body:
+            run_match = BUILD_RUN_ID_RE.search(body)
+            arm = re.search(r"(?im)^[ \t]*-[ \t]*arm:[ \t]*\S", body)
+            completion = re.search(
+                r"(?im)^[ \t]*-[ \t]*completion_evidence:[ \t]*\S", body)
+            if run_match and arm and completion:
+                evidence.append((index, when))
+            continue
+        if BUILD_RECEIPT_MARKER in body:
+            run_match = BUILD_RUN_ID_RE.search(body)
+            arm = re.search(r"(?im)^[ \t]*-[ \t]*arm:[ \t]*\S", body)
+            started = re.search(
+                r"(?im)^[ \t]*-[ \t]*started_at:[ \t]*(\S+)[ \t]*$", body)
+            deadline = re.search(
+                r"(?im)^[ \t]*-[ \t]*heartbeat_deadline:[ \t]*(\S+)[ \t]*$", body)
+            if not (run_match and arm and started and deadline):
+                continue
+            run_id = run_match.group(1)
+            if run_id in failed_runs:
+                continue
+            try:
+                started_at = datetime.strptime(
+                    started.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(
+                        tzinfo=timezone.utc)
+                heartbeat_deadline = datetime.strptime(
+                    deadline.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(
+                        tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if now is not None and now > heartbeat_deadline:
+                continue
+            evidence.append((index, started_at if started_at else when))
+    return evidence
+
+
+def consecutive_lease_releases(comments, now=None) -> int:
+    """Count zero-conversion releases since the latest valid execution proof.
+
+    Owner commentary and failed builder attempts leave the cycle count intact.
+    A live provider-start receipt, successful conversion, or stamped HOLD-cause
+    resets the count.
+    """
+    evidence = _execution_evidence(comments, now)
+    last_evidence = max((index for index, _when in evidence), default=-1)
     return sum(
         LEASE_RELEASE_MARKER in (comment.get("body") or "")
-        for comment in comments[last_activity + 1:]
+        for comment in comments[last_evidence + 1:]
     )
 
 
-def has_execution_activity(comments, claim_at: datetime) -> bool:
-    """Any non-watchdog comment after the claim = execution state
-    change (the claimant or another seat is moving the task)."""
-    for c in comments:
-        created = c.get("created_at")
-        if not created:
-            continue
-        try:
-            when = datetime.strptime(
-                created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        except (ValueError, TypeError):
-            continue
-        if when > claim_at and "dispatch-watchdog" not in (c.get("body") or ""):
+def has_execution_activity(comments, claim_at: datetime, now=None) -> bool:
+    """Recognize a live provider start, conversion artifact, or stamped HOLD.
+
+    Generic comments and failed builder runs remain non-conversion evidence.
+    """
+    for index, when in _execution_evidence(comments, now):
+        event_time = when or _comment_time(comments[index])
+        if event_time and event_time > claim_at:
             return True
     return False
+
+
+def has_release_after_claim(comments, claim_at: datetime) -> bool:
+    """Protect release writes when an earlier pass already stamped the lapse."""
+    return any(
+        LEASE_RELEASE_MARKER in (comment.get("body") or "")
+        and (_comment_time(comment) or datetime.min.replace(
+            tzinfo=timezone.utc)) > claim_at
+        for comment in comments
+    )
+
+
+def has_cycle_escalation_label(issue) -> bool:
+    return any(label.get("name") == "dispatch-escalated"
+               for label in issue.get("labels") or []
+               if isinstance(label, dict))
+
+
+def has_cycle_escalation_marker(comments) -> bool:
+    return any(
+        CYCLE_ESCALATION_MARKER in (comment.get("body") or "")
+        for comment in comments
+    )
+
+
+def lease_cycle_escalation_comment(*, issue, cycle, now) -> str:
+    stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (
+        f"[MUSEai]@{{role:{{dispatch-watchdog}}}} CONVERSION CYCLE ESCALATION — "
+        f"issue #{issue} reached {cycle} consecutive releases with zero "
+        f"successful conversion evidence ({stamp}). Claim-order demotion "
+        "and DoE-visible defect event required by QUE #5646 owner directive.\n\n"
+        f"lease-release-cycle: {cycle}\n{CYCLE_ESCALATION_MARKER}"
+    )
+
+
 
 
 def auto_claim_comment(*, claim_class, claimant, rank, score, now,
@@ -205,7 +325,7 @@ def auto_claim_comment(*, claim_class, claimant, rank, score, now,
     )
 
 
-def lease_release_comment(*, claim_class, claimant, now) -> str:
+def lease_release_comment(*, claim_class, claimant, now, cycle=None) -> str:
     stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return (
         f"[MUSEai]@{{role:{{dispatch-watchdog}}}} LEASE RELEASE — "
@@ -215,7 +335,8 @@ def lease_release_comment(*, claim_class, claimant, now) -> str:
         f"re-claim by rank; the stall reopens.\n\n"
         f"stall-event: lease-release class={claim_class} "
         f"claimant={claimant}\n"
-        f"{LEASE_RELEASE_MARKER}"
+        + (f"lease-release-cycle: {cycle}\n" if cycle is not None else "")
+        + f"{LEASE_RELEASE_MARKER}"
     )
 
 
@@ -248,35 +369,86 @@ def plan(candidates, now):
         state = verdict.get("state")
         if state == "claimed":
             lease = lease_of(comments)
-            if lease and now > lease[2]:
+            if lease is None:
+                labels = {label.get("name") for label in issue.get("labels") or []
+                          if isinstance(label, dict)}
+                released = any(
+                    LEASE_RELEASE_MARKER in (comment.get("body") or "")
+                    for comment in comments
+                )
+                if (cand.get("claim") is None and "dispatch-claimed" in labels
+                        and released):
+                    releases.append({"issue": issue["number"],
+                                     "cleanup_only": True})
+                    release_cycles = consecutive_lease_releases(comments, now)
+                    if (release_cycles >= LEASE_CYCLE_LIMIT
+                            and not has_cycle_escalation_label(issue)):
+                        exceptions.append({
+                            "issue": issue["number"],
+                            "at": now.astimezone(timezone.utc).strftime(
+                                "%Y-%m-%dT%H:%M:%SZ"),
+                            "reason": (
+                                f"{release_cycles} consecutive zero-conversion "
+                                "releases; finish the stamped claim release"
+                            ),
+                            "kind": (
+                                "lease-cycle-label-repair"
+                                if has_cycle_escalation_marker(comments)
+                                else "lease-cycle-limit"
+                            ),
+                            "cycle": release_cycles,
+                        })
+                continue
+            if now > lease[2]:
                 claim = cand.get("claim") or {}
                 claimed_at = claim.get("at_dt")
-                if claimed_at and not has_execution_activity(comments, claimed_at):
+                if (claimed_at and not has_execution_activity(comments, claimed_at, now)
+                        and not has_release_after_claim(comments, claimed_at)):
+                    release_cycle = consecutive_lease_releases(comments, now) + 1
                     releases.append({"issue": issue["number"],
                                      "claim_class": lease[0],
-                                     "claimant": lease[1]})
+                                     "claimant": lease[1],
+                                     "cycle": release_cycle})
+                    if release_cycle >= LEASE_CYCLE_LIMIT and not has_cycle_escalation_label(issue):
+                        exceptions.append({
+                            "issue": issue["number"],
+                            "at": now.astimezone(timezone.utc).strftime(
+                                "%Y-%m-%dT%H:%M:%SZ"),
+                            "reason": (
+                                f"{release_cycle} consecutive zero-conversion "
+                                "lease releases; automatic reclaim escalated"
+                            ),
+                            "kind": ("lease-cycle-label-repair"
+                                     if has_cycle_escalation_marker(comments)
+                                     else "lease-cycle-limit"),
+                            "cycle": release_cycle,
+                        })
             continue
         escalated = verdict.get("action") == "escalate" or state == "escalated"
         admission = (cand.get("wall_in_min") is not None
                      and cand["wall_in_min"] <= WALL_ADMISSION_MIN)
         if not (escalated or admission):
             continue
-        release_cycles = consecutive_lease_releases(comments)
-        if release_cycles >= 3:
-            latest_release_at = next((
-                comment.get("created_at") for comment in reversed(comments)
-                if LEASE_RELEASE_MARKER in (comment.get("body") or "")
-            ), None)
-            exceptions.append({
-                "issue": issue["number"],
-                "at": latest_release_at,
-                "reason": (
-                    f"{release_cycles} consecutive zero-execution lease "
-                    "releases; automatic reclaim held pending a named "
-                    "claimant or stamped HOLD-cause"
-                ),
-                "kind": "lease-cycle-limit",
-            })
+        release_cycles = consecutive_lease_releases(comments, now)
+        if release_cycles >= LEASE_CYCLE_LIMIT:
+            if not has_cycle_escalation_label(issue):
+                latest_release_at = next((
+                    comment.get("created_at") for comment in reversed(comments)
+                    if LEASE_RELEASE_MARKER in (comment.get("body") or "")
+                ), None)
+                exceptions.append({
+                    "issue": issue["number"],
+                    "at": latest_release_at,
+                    "reason": (
+                        f"{release_cycles} consecutive zero-conversion lease "
+                        "releases; automatic reclaim held pending a named "
+                        "claimant or stamped HOLD-cause"
+                    ),
+                    "kind": ("lease-cycle-label-repair"
+                            if has_cycle_escalation_marker(comments)
+                            else "lease-cycle-limit"),
+                    "cycle": release_cycles,
+                })
             continue
         gated = is_gated(issue, comments)
         if gated:
@@ -318,15 +490,21 @@ def gap_records(plan_result, now):
                         "claimant": claim["claimant"],
                         "trigger": claim["trigger"], "rank": claim["rank"]})
     for exc in plan_result["exceptions"]:
+        if exc["kind"] == "lease-cycle-label-repair":
+            continue
         records.append({"at": exc.get("at") or stamp,
                         "kind": "placement_failed",
                         "issue": exc["issue"], "reason": exc["reason"],
-                        "exception_kind": exc["kind"]})
+                        "exception_kind": exc["kind"],
+                        "cycle": exc.get("cycle")})
     for rel in plan_result["releases"]:
+        if rel.get("cleanup_only"):
+            continue
         records.append({"at": stamp, "kind": "lease_released",
                         "issue": rel["issue"],
                         "claim_class": rel["claim_class"],
-                        "claimant": rel["claimant"]})
+                        "claimant": rel["claimant"],
+                        "cycle": rel.get("cycle")})
     return records
 
 

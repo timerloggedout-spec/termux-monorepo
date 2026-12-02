@@ -52,6 +52,22 @@ After every material commit or steering action, re-fetch: SHA -> workflow/run ->
 
 Bind every conclusion to the SHA that produced its evidence. A newer SHA invalidates approval evidence from an older head unless the evidence is explicitly historical.
 
+## Flywheel communications wait contract
+
+Apply adaptive WAIT to append-only Flywheel coordination streams, including `cue/work-comms.jsonl`.
+
+- Establish a read cursor from the source file's blob SHA and final record position. Treat append order and the source commit as authoritative; use timestamps as descriptive metadata.
+- Read central `docs/ops/flywheel-comms/REGISTRY.json` for each channel's store, format, participants, owner seat, status, and participant-specific cadence. Treat the registered cadence as the maximum observation interval; apply adaptive backoff within that ceiling and wake earlier on a new event.
+- Preserve each channel's declared JSONL schema and required fields. Normalize common metadata for decision-making while retaining schema-specific evidence in the source record. A `proposed` channel remains pending establishment and reader proof.
+- On each observation, fetch the source and process records after the saved cursor. Normalize each event to sender, recipient, channel, referenced issue/PR, candidate SHA, evidence scope, and requested action.
+- Classify each event as actionable delta, exact-head acknowledgement, peer-reported observation, duplicate, stale-head evidence, or authority/input blocker. Preserve the distinction between firsthand verification and relayed claims.
+- Bind every acknowledgement to its exact candidate SHA and stated review scope. A new head makes prior-head acknowledgements historical. Acknowledgement confirms only its stated scope; task completion still requires independent outcome evidence.
+- Keep communication state separate from task state. A quiet channel records an unchanged cursor; task outcome remains independently evidenced.
+- Use ACTIVE while messages, reviews, or replies change the next action. Use QUIET when the cursor is unchanged and the channel remains live; increase backoff within the registered cadence ceiling. Use STALLED after repeated identical observations or an authoritative communication deadline. Use BLOCKED when a required peer, authority, credential, or input is unavailable. Resume immediately on a new append, review, head change, or explicit steering event.
+- Append one coordination receipt for a meaningful state transition or evidence delta. Include observed time, source commit/blob cursor, watched PR/issue and SHA, state, evidence IDs, delta, decision, next event trigger, and outcome. Keep polling snapshots and duplicate acknowledgements out of the stream.
+- Preserve append-only history. Fetch the latest file and its current blob SHA before every write; append the new record and use the SHA as the write precondition. Reconcile concurrent writes by re-fetching and re-appending.
+- Prefer event-driven wake conditions over fixed polling. After repeated unchanged observations, back off; after a new message or material action, re-fetch immediately. Record the reason for each cadence change.
+
 ## Disjoint-work rule
 
 While useful work is running, continue only with work that cannot mutate or invalidate the watched operation. Good disjoint work includes deterministic documentation or inventory improvements, bounded repository reconnaissance, non-invasive tests, relationship-graph queries, and review/evidence ingestion.
@@ -690,3 +706,11 @@ Session 2026-10-19 14:15 PDT / 2026-10-19 21:15 UTC:
 - Recent gates success/skipped. help-wanted execute in_progress on tip. No tip failures. Decision: QUIET / KEEP. No promote.
 - #1286 dual-gate PASS but not on tip base. Master functional. Disjoint: skills updated with recon.
 - Agent-Identity: Grok (Administrator)
+
+
+Session 2026-12-01 22:05 UTC:
+- Watched PR #5986 head `0c27b54805f4a1ca9c84e90356cbcbf2d6220046` on master `870071182b30467f6d2763b242abe9022d7f6e3f`; compare ahead 1 / behind 0.
+- Muse review found a missing-label DELETE 404 recovery edge. Added idempotent handling scoped to DELETE `/labels/*` and regression coverage preserving non-label 404 errors.
+- Content-identical predecessor passed Termux smoke: 42 dispatch/workflow tests. Current-head Termux smoke and repo gate are pending; DO Statement Style is active; CodeQL and Archwiz are queued. Vercel build-rate-limit remains advisory/non-gate.
+- Decision: ACTIVE / WAIT. Re-fetch current SHA, then inspect dual-gate jobs, steps, logs, artifacts, reviews, and task-outcome evidence.
+- Outcome: UNKNOWN pending current-head validation. Production dispatch and merge remain on hold pending task-outcome verification.

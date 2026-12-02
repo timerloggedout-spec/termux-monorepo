@@ -48,11 +48,26 @@ frame — no new governor constants). Binding on this build's landing.
    timing slots.
 6. **Lease + reclaim.** An auto-claim carries a lease (executor
    120m, seat-queue / named-executor 240m — claim-machinery windows,
-   stamped in the claim comment). A claim with no execution state
-   change (no non-watchdog comment) inside its window releases back
-   to the pool: lease-release comment + label removal, and the
-   filing re-enters ranking for re-claim. Manual claims carry no
-   lease and are never reclaimed by this machinery.
+   stamped in the claim comment). Lease evidence is typed: a live
+   `build-dispatch-receipt:v1` carrying run id + arm + started_at +
+   heartbeat_deadline proves provider start until that deadline;
+   `build-dispatch-converted:v1` proves verified completion evidence;
+   a stamped `HOLD-cause:` carrying arm + pre-flight state proves a
+   deliberate hold. Owner commentary, generic PR text and failed
+   builder attempts remain non-conversion evidence.
+   Structured receipt fields require non-empty same-line values; each
+   field is parsed within its own line. An expired lease emits one release stamp and removes the
+   claim label when valid evidence is absent. The second consecutive zero-conversion release emits
+   one cycle escalation (`dispatch-escalated` + cycle marker) and
+   blocks silent auto-reclaim until a named claim or stamped HOLD-cause.
+   Unchanged watchdog passes emit zero stamps. A release stamp with a stale
+   `dispatch-claimed` label triggers label-only cleanup; an existing cycle
+   marker retries the escalation label without duplicating its comment.
+   Before label cleanup, the watchdog refreshes issue labels and comments;
+   an active claim preserves or restores `dispatch-claimed`, while a
+   release-only state permits deletion. GitHub label DELETE is unconditional,
+   so the fresh read narrows the concurrency window.
+   Manual claims remain outside lease reclamation.
 7. **SIE gap feed.** Every auto-claim, failed placement, and lease
    release emits a record into `ops/que/feeds/stall-gap-feed.json`
    (schema `que.stall-gap/v1`, gap class `escalation-stall`, counts

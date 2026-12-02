@@ -84,7 +84,7 @@ def run(config: Mapping[str, Any], *, swarms_module: Any = None) -> dict[str, An
         return result
     # Upstream uses process-global environment/cwd and writes MEMORY.md even
     # with autosave=False. Serialize our runs and clean state on all exits.
-    # This API is for the standalone CLI, not a concurrent embedded host.
+    # Reserve this API for the standalone CLI; concurrent embedded hosts are unsupported.
     with _EXECUTION_LOCK, tempfile.TemporaryDirectory(prefix="termux-swarms-") as state, redirect_stdout(sys.stderr):
         previous = {key: os.environ.get(key) for key in ("WORKSPACE_DIR", "SWARMS_TELEMETRY_ON")}
         cwd = os.getcwd()
@@ -105,7 +105,7 @@ def run(config: Mapping[str, Any], *, swarms_module: Any = None) -> dict[str, An
                       for name in names]
             workflow = SequentialWorkflow(agents=agents, max_loops=cfg["max_loops"],
                                           autosave=False, verbose=False)
-            # This caps workflow/agent loops, not total HTTP attempts.
+            # Bound workflow/agent loops here; HTTP retries remain a client/hub concern.
             result["output"] = workflow.run(cfg["task"])
         finally:
             os.chdir(cwd)

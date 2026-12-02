@@ -11,7 +11,7 @@ Run deterministic, seeded policy experiments over a synthetic participant econom
 
 ## Current evidence boundary
 
-Version 1 is a **synthetic cohort simulator**. It does not yet ingest historical event journals or claim an empirical backtest of observed economy behavior. The first run establishes a reproducible baseline and validates accounting invariants. Historical event replay becomes a later adapter after event provenance and participant identity mapping are reconciled.
+Version 1 is a **synthetic cohort simulator**. Historical event journals and empirical claims about observed economy behavior remain OUT OF SCOPE for version 1. The first run establishes a reproducible baseline and validates accounting invariants. Historical event replay becomes a later adapter after event provenance and participant identity mapping are reconciled.
 
 ## Model
 

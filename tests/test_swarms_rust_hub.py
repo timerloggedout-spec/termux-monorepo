@@ -153,7 +153,7 @@ def test_bad_hub_auth_fails_without_inference_or_workspace_leak(monkeypatch, tmp
     monkeypatch.setattr(subprocess, "run", wrong_child_key)
     with pytest.raises(RuntimeError) as error:
         _run(monkeypatch, tmp_path, base, "fixture-input")
-    # Do not constrain upstream error wording; ensure no credential-bearing details escape.
+    # Preserve upstream error wording; verify credential-bearing details stay absent.
     assert "wrong-fixture-key" not in str(error.value)
     assert len(requests) == 1 and calls == []
     _assert_clean_workspace(tmp_path)

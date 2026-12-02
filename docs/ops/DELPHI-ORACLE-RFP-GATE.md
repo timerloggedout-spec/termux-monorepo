@@ -37,7 +37,15 @@ real runs ─▶ "/delphi confirmed|miss" or repository_dispatch ─▶ flywheel
 | ForeSight radar hit | `repository_dispatch: foresight-radar-hit` |
 | HindSight forecast miss | `repository_dispatch: hindsight-forecast-miss` (`client_payload.rfp`) → flywheel `miss` |
 | Real-run outcome | `repository_dispatch: delphi-feedback` (`rfp`, `outcome`) |
-| Liveness | `schedule` every 3 days; also re-checks parked RFPs whose `recheck_after` passed |
+| Liveness | `schedule` hourly; also re-checks parked RFPs whose `recheck_after` passed |
+
+## Burst filing protocol
+
+The concurrency group keeps only **one pending run**: during a burst of filings, each new event cancels the pending run before it starts (diagnosed 2026-10-27 on the 48-RFP research-silo burst: 38 `issues`-event runs cancelled against 4 successes; one successful run sweeps everything, but nothing guaranteed a post-burst sweep). Rules:
+
+1. **A burst ends with one tick.** Whoever files, labels, or comments on multiple `delphi:rfp` issues as one batch fires exactly one `repository_dispatch` with `event_type: "delphi-tick"` as the batch's last step (`POST /repos/{owner}/{repo}/dispatches`). One tick sweeps all open RFPs idempotently — never one tick per filing.
+2. **Backstop.** The hourly heartbeat (see the cadence table) guarantees a full sweep within the hour even if the tick is forgotten or itself cancelled, subject to the cadence governor's near-cap deferral below.
+3. Skipped runs on non-Delphi issues/comments are the label gate working as designed, not starvation — only `cancelled` runs count against this protocol.
 
 **Quota-aware scheduler** (`gate.cadence`): reads the 3L0 multipliers (`3l0.quota-weights.v1`, remaining-budget fraction ÷ remaining-time fraction). Mean ≥ 1.2 (free quota going unused before its reset) with RFPs still pending → **accelerate**: chain a `delphi-tick` dispatch, depth ≤ 3. Mean < 0.5 (near caps) → **defer** non-explicit triggers until reset. Otherwise **steady** (events + heartbeat). Each run spends at most a quarter of the registry's `github.api.github_token` budget (1000/h × 0.8 safety ÷ 6 calls per RFP ÷ 4).
 
@@ -61,3 +69,14 @@ Signed-off-by: Hark (OPERATOR) delphi-gate-2026-10-20 / project-bbf883e1
 ## Quota and attribution reconciliation (MSM-018)
 
 Generated rubric scores (including role-labeled signatures) are not independent human or provider-model ballots. The existing OpenRouter [RFP ledger](https://github.com/timerloggedout-spec/termux-monorepo/issues/1426#issuecomment-6310432412) explicitly records `via: rubric`; its result establishes rubric processing, not OpenRouter inference. A shadow award is advisory and never opens runtime admission. Key presence, `:free` names and neutral unknown-quota multipliers cannot authorize model voting. This slice preserves event/cadence behavior while removing the implicit key-to-inference path; it does not cast or alter historical votes.
+
+## Live shared-token budget and results board (2026-10-21)
+
+- **Live GitHub budget.** Each run reads `GET /rate_limit` first. That read is free, and it covers the repo-wide `GITHUB_TOKEN` budget every workflow shares. The run keeps a reserve of `max(100, cap/10)` calls for the repo's other workflows. If remaining calls are inside the reserve, the mode is `defer_api`: nothing is scored and the next event or heartbeat resumes. Otherwise, RFPs per run are capped at `(remaining − reserve) / 6`. Acceleration chaining is off while the token is below half its budget. This closes the 2026-10-20 incident: run 39552711019 got a 403 after about 2,500 runs/day had drained the shared token.
+- **Labels.** One `GET /labels` per run, and only missing labels are created. This replaces the 7 POSTs per run.
+- **Results board.** The `Delphi results board` issue (`delphi:board`) is regenerated each run, and only when its contents change. It has one row per open RFP: effective score, award, band and recheck date. Shadow awards come first. It is a read-only view; the ledger of record stays the signed comment on each RFP.
+- **Signal emitter.** Sibling workflows wake the gate through the reusable `.github/workflows/delphi-signal.yml` (`workflow_call`, `actions: write`). See the lane contract.
+
+## Radar and shadow-outcome bridge (2026-10-21)
+
+The board now also lists **Radar** candidates: surfaces with no RFP yet (`gate.radar_candidates`). Real shadow-lane runs feed the flywheel automatically through `delphi-signal-bridge.yml` and `scripts/delphi/signals.py`. See the lane contract, *Shadow outcomes and new-surface alerts*. The gate reads `data/foresight` in its sparse checkout. Nothing here selects or calls a model.

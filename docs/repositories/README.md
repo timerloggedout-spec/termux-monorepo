@@ -1,6 +1,6 @@
 # Repository Observatory
 
-The Repository Observatory maintains a provenance-aware index of repositories owned by `timerloggedout-spec` and repositories starred by the authenticated GitHub user.
+The Repository Observatory maintains a provenance-aware index of repositories owned by `timerloggedout-spec`, repositories starred by the authenticated GitHub user, and — since v2.2 — repositories the user is watching (subscriptions). The consolidated human evaluation lives in [`STARS-FORKS-WATCH.md`](./STARS-FORKS-WATCH.md); the browser-lane import catalog is [`browser-lane-imports.json`](./browser-lane-imports.json).
 
 ## Artifacts
 
@@ -17,18 +17,21 @@ The Repository Observatory maintains a provenance-aware index of repositories ow
 
 The workflow is intentionally idempotent and delta-oriented. Repository records are canonicalized, hashed with SHA-256, and sorted deterministically. The observation timestamp is retained when the repository snapshot is unchanged, preventing scheduled runs from creating commits solely because the clock changed.
 
+Since v2.3 the canonical index also carries a `delta` block — repositories added, removed, or provenance-changed versus the previous snapshot — rendered as the matrix's "Changes since previous snapshot" section, and a `watching_status` field (`ok` / `unavailable` / `not_requested`). Watching degradation is therefore visible in the payload and as a workflow warning, instead of silently reading as zero watched repositories. Delta entries are research signals only, never adoption orders.
+
 The collector uses bounded pagination (100 pages × 100 records maximum per endpoint), retries transient GitHub API failures with backoff, fails closed on authentication mismatch, and never emits credentials into repository artifacts.
 
 The workflow runs tests before polling, validates the generated artifact shape, publishes an Actions summary, and commits only changes to the canonical JSON or generated Markdown projection.
 
 ## Provenance model
 
-A repository can have one or both of these provenance values:
+A repository can carry any combination of these provenance values:
 
-- `owned` — the authenticated user's owned repository.
+- `owned` — the authenticated user's owned repository (forks are a role on the record, with upstream preserved).
 - `starred` — the authenticated user's starred repository.
+- `watching` — a repository in the authenticated user's subscriptions (`/user/subscriptions`; merged only with `--watching`, and skipped gracefully when the token cannot read them).
 
-The collector preserves both values when a repository belongs to both sets.
+The collector preserves every value when a repository belongs to several sets. Counts include `watching`, `owned_forks`, and stars/forks received on owned repositories.
 
 ## Classification model
 
@@ -57,3 +60,7 @@ No token, authorization header, or secret value is written to generated artifact
 5. Add optional semantic enrichment behind the deterministic fact layer.
 
 A starred repository is a **research signal**, not an instruction to import, execute, or trust code.
+
+## Sibling plane
+
+The X (Twitter) signal plane (Likes + Bookmarks, personal vs marketing distinction) is the Social Observatory: [`docs/social/X-OBSERVATORY.md`](../social/X-OBSERVATORY.md) — the surface map for all observation planes lives there.

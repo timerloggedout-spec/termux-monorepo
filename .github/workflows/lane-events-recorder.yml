@@ -1,27 +1,30 @@
-# Record completed runs of the help-wanted (Tribute) and SHE lanes into the
+# Record completed runs of the tribute and SHE lanes into the
 # Neon lane_events ledger (ops/lane-events/schema.sql, scripts/ops/lane_event.py).
 # Additive: observes completions via workflow_run; never edits or blocks the
 # watched workflows. No-ops (notice only) until a repo secret exists:
 #   LANE_EVENTS_DATABASE_URL (Postgres URL) or NEON_API_KEY (Neon free tier).
+# Filter: only record successful completions to reduce notification spam from
+# skipped/cancelled cascades. Failures still visible in source workflow.
 name: lane events recorder
 
 on:
+  # #5219 RE-FIX: `tribute-status-refresh` removed from the fan-in.
+  # It is itself triggered by tribute execute/followup/scout
+  # completions, so one tribute event created a recorder run directly
+  # AND another via the status-refresh completion (2x fan-out from one
+  # event; the status-refresh output is already covered by the direct
+  # tribute legs). No concurrency change: the recorder writes
+  # append-only Neon batches with no re-scan guarantee, so cancelling
+  # a run mid-write could drop a batch -- creation is cut here, not
+  # execution.
   workflow_run:
     workflows:
-      - help-wanted scout
-      - help-wanted execute
-      - help-wanted-followup
-      - help-wanted-status-refresh
+      - tribute scout
+      - tribute execute
+      - tribute-followup
       - Agent Throughput Evidence
       - n8n SHE bridge
     types: [completed]
-  workflow_dispatch:
-    inputs:
-      command:
-        description: "record (self-test event) | count | schema"
-        default: count
-        type: choice
-        options: [count, record, schema]
 
 permissions:
   contents: read
@@ -33,17 +36,31 @@ concurrency:
 
 jobs:
   record:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
     steps:
+      - name: Mint Termux Fleet Swarm token (own rate bucket)
+        # #5219 leg (a): this workflow's API calls drew the shared per-repo
+        # GITHUB_TOKEN bucket (1,000/h class) exhausted on 2026-11-12. The
+        # Swarm App installation token carries its own 12,500 bucket.
+        # Downscoped to this workflow's declared permissions.
+        id: swarm
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-actions: read
+          permission-contents: read
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             .github/actions/lane-event
             scripts/ops/lane_event.py
             ops/lane-events
-            docs/ops/generated/help-wanted-status.json
+            docs/ops/generated/tribute-status.json
           sparse-checkout-cone-mode: false
 
       - name: build events
@@ -51,14 +68,14 @@ jobs:
         if: github.event_name == 'workflow_run'
         env:
           WR: ${{ toJson(github.event.workflow_run) }}
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.swarm.outputs.token }}
         run: |
           set -uo pipefail
           python3 - <<'PY'
           import json, os, pathlib, subprocess
           wr = json.loads(os.environ["WR"])
           name = wr.get("name") or ""
-          lane = "she" if name in ("Agent Throughput Evidence", "n8n SHE bridge") else "help-wanted"
+          lane = "she" if name in ("Agent Throughput Evidence", "n8n SHE bridge") else "tribute"
           base = {"lane": lane, "workflow": name, "repo": os.environ["GITHUB_REPOSITORY"],
                   "run_id": wr.get("id"), "run_attempt": wr.get("run_attempt"),
                   "conclusion": wr.get("conclusion"), "head_sha": wr.get("head_sha"),
@@ -66,8 +83,8 @@ jobs:
           events = [dict(base, event_type="run_completed", payload={
               "event": wr.get("event"), "head_branch": wr.get("head_branch"),
               "run_started_at": wr.get("run_started_at"), "html_url": wr.get("html_url")})]
-          if name == "help-wanted-status-refresh":
-              p = pathlib.Path("docs/ops/generated/help-wanted-status.json")
+          if name == "tribute-status-refresh":
+              p = pathlib.Path("docs/ops/generated/tribute-status.json")
               try:
                   st = json.loads(p.read_text())
                   for pr in (st.get("foreign_open_prs") or [])[:100]:
@@ -78,7 +95,7 @@ jobs:
                   events.append(dict(base, event_type="status_snapshot",
                                      payload={"receipts": st.get("receipts"), "kinds": st.get("kinds"), "outcomes": st.get("outcomes")}))
               except Exception as exc:  # status file optional
-                  print(f"::notice::help-wanted-status.json unreadable: {exc}")
+                  print(f"::notice::tribute-status.json unreadable: {exc}")
           with open("lane-events.jsonl", "w") as fh:
               for e in events:
                   fh.write(json.dumps(e) + "\n")
@@ -92,19 +109,5 @@ jobs:
           lane: from-file
           workflow: ${{ github.event.workflow_run.name }}
           events-file: lane-events.jsonl
-          database-url: ${{ secrets.LANE_EVENTS_DATABASE_URL }}
-          neon-api-key: ${{ secrets.NEON_API_KEY }}
-
-      - name: manual (${{ inputs.command }})
-        if: github.event_name == 'workflow_dispatch'
-        uses: ./.github/actions/lane-event
-        with:
-          command: ${{ inputs.command }}
-          lane: selftest
-          workflow: lane events recorder
-          event-type: selftest
-          run-id: ${{ github.run_id }}
-          run-attempt: ${{ github.run_attempt }}
-          head-sha: ${{ github.sha }}
           database-url: ${{ secrets.LANE_EVENTS_DATABASE_URL }}
           neon-api-key: ${{ secrets.NEON_API_KEY }}

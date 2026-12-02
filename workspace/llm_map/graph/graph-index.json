@@ -1,0 +1,115 @@
+{
+ "builder": "termux-monorepo.cross_plane_link@1.2",
+ "counts": {
+  "edge_types": {
+   "about_topic": 12947,
+   "authored_by": 4069,
+   "competes_in": 1,
+   "entered_with": 1,
+   "fork_of": 1,
+   "in_domain": 5666,
+   "mentions_repo": 20,
+   "organizes": 10,
+   "owned": 820,
+   "same_author_as": 1,
+   "starred": 3549,
+   "submitted_to": 15,
+   "upstream": 2,
+   "watching": 129
+  },
+  "edges": 27231,
+  "entity_endpoints_by_namespace": {
+   "challenge:event": 26,
+   "challenge:organizer": 10,
+   "challenge:participant": 3,
+   "challenge:project": 16,
+   "domain": 5666,
+   "github:repository": 27193,
+   "github:research-seed": 31,
+   "github:user": 8568,
+   "research-seed": 2,
+   "topic": 12947
+  },
+  "x_actor_edges_skipped_account_unknown": 0
+ },
+ "observed_at": "2026-11-25T14:26:08.896865Z",
+ "schema_version": "graph-index/v1",
+ "snapshot_hash": "16a2da643bae5edb730144aa51320b64e73a682bfa4a88a7804d27e4a61af14f",
+ "sources": {
+  "challenge": {
+   "field_size_by_event": {
+    "challenge:event:C11": {
+     "participants": null,
+     "projects": null,
+     "status": "open_task"
+    },
+    "challenge:event:C12": {
+     "participants": null,
+     "projects": null,
+     "status": "open_task"
+    },
+    "challenge:event:D0": {
+     "participants": 252,
+     "projects": 40,
+     "status": "established"
+    },
+    "challenge:event:D1": {
+     "participants": 324,
+     "projects": 1,
+     "status": "partial"
+    },
+    "challenge:event:D2": {
+     "participants": 2302,
+     "projects": 4,
+     "status": "partial"
+    },
+    "challenge:event:D3": {
+     "participants": null,
+     "projects": null,
+     "status": "open_task"
+    },
+    "challenge:event:D4": {
+     "participants": 1909,
+     "projects": 0,
+     "status": "established"
+    },
+    "challenge:event:D5": {
+     "participants": null,
+     "projects": null,
+     "status": "open_task"
+    },
+    "challenge:event:STRANDS-DECIDER": {
+     "participants": 5917,
+     "projects": null,
+     "status": "partial"
+    }
+   },
+   "observed_at": null,
+   "path": "ops/challenge/coordinator.json",
+   "tracked_records": {
+    "events": 9,
+    "judges": 0,
+    "organizers": 10,
+    "participants": 1
+   }
+  },
+  "github": {
+   "observed_at": "2026-11-25T14:26:08.896865Z",
+   "path": "workspace/llm_map/repositories/repository-index.json",
+   "records": 4069,
+   "snapshot_hash": "7f138d845324d5e823433146c97a7471e02fc63669ce3b64957bf787a918ff59"
+  },
+  "research_seeds": {
+   "path": "docs/repositories/research-seeds",
+   "records": 4
+  },
+  "x": {
+   "observed_at": "2026-10-29T10:26:00Z",
+   "path": "workspace/llm_map/social/x-index.json",
+   "records": 0,
+   "snapshot_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "status": "awaiting_token"
+  }
+ },
+ "view_of": "existing observation-plane indexes; derived, never a source of truth"
+}

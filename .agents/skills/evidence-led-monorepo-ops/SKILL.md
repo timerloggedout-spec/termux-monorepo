@@ -13,6 +13,34 @@ RECON -> CLASSIFY -> PLAN -> ACT -> WAIT -> VALIDATE -> RE-FETCH -> RECORD -> RE
 
 The goal is a verified repository outcome, not a green-looking activity stream.
 
+## Current control-plane authority (2026-11-05)
+
+Issue #175 is closed and superseded. Treat all older #175 references in this
+append-only session history as historical evidence only; never use #175 for
+current priority, state, cadence, dispatch, or promotion.
+
+Use the repository-native authority map:
+
+- Cross-domain lane × project read model: `docs/ops/REPO-TRACKING.md` and
+  `ops/tracking/tracking.json`.
+- PR disposition projection: `docs/ops/LANE-MATRIX.md` and
+  `docs/ops/generated/lane-matrix-status.*`.
+- Dependency lifecycle / approvals:
+  `docs/agentic/dependency-phases.json` and
+  `docs/agentic/phase-approvals.json`.
+- Append-only execution evidence: `ops/lane-events`.
+- Domain registries remain authoritative within their domains.
+- Human decisions and exceptions: Desk.html or the specific owning Issue/PR;
+  no generic issue is a global hub.
+
+The Lane Matrix is PR-event-driven, not a timer sweep. The central dispatcher
+uses immediate repository/lane demand wakes plus a 30-minute clock for genuine
+time cadence. There is no generic manual Actions dispatch; force-all is an
+authenticated `/quota force all` comment on an open owning Issue, recorded by
+an idempotent receipt. Force execution never bypasses lane gates or dual-gate
+promotion authority. See `docs/ops/ADAPTIVE-DISPATCH.md`.
+
+
 ## 1. Reconstruct current state
 
 Before a consequential action, resolve:
@@ -522,7 +550,7 @@ Session 2026-10-13 12:15 PDT / 2026-10-13 19:15 UTC:
 
 Session 2026-10-13 13:16 PDT / 2026-10-13 20:16 UTC:
 - Master tip `8cf45bd077ab4eeda827eb522aeea3442211337a` (ops(help-wanted): live status refresh 2026-10-13T19:33Z). Prior tip `14a0d8346b684d9e7e6a542d0a74e6acfca96d28` same message.
-- No conclusion=failure in latest completed master window. All recent runs success or skipped/cancelled (help-wanted-dashboard-deploy 38455846450 success, status-refresh 38455806950 success, v3 38455717011 success on prior tip, help-wanted execute 38455574668 success, OpenRouter catalog 38453924751 success, DeepSeek self-integrate 38453887800 success, context audit 38453242629 success, Team MVT 38446432614 success, n8n SHE 38445449135 success, historical correlation 38444606755 success, stall watch 38441649594 success).
+- No conclusion=failure in latest completed master window. All recent runs success or skipped/cancelled (tribute-dashboard-deploy 38455846450 success, status-refresh 38455806950 success, v3 38455717011 success on prior tip, help-wanted execute 38455574668 success, OpenRouter catalog 38453924751 success, DeepSeek self-integrate 38453887800 success, context audit 38453242629 success, Team MVT 38446432614 success, n8n SHE 38445449135 success, historical correlation 38444606755 success, stall watch 38441649594 success).
 - No in-progress runs. Dual-gate remains promote authority; last push dual-gate on #1220 SHA `0d2ec8a6` success. Lane matrix (generated) 61 CANDIDATE / 215 open, observer budget HOLD for stale. No immediate dual-gate green mergeable CANDIDATE on live tip.
 - Ghost 37655538554 still queued on disabled workflow id 354842048. #903 HOLD. Do not pulse #175. #184 names-only (open, Credential Authorizations & Last-Used Evidence). Linear TER-15 Done, TER-71 In Progress — not promote authority.
 - Master functional. Priority Actions failures historical. Continue monitoring for dual-gate green mergeable extracts. Disjoint: skills updated with recon.

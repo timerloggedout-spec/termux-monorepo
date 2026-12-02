@@ -19,12 +19,12 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 
 | Role | Load first | Then |
 |------|------------|------|
-| **Admin / Grok Administrator** | `evidence-led-monorepo-ops` + `adaptive-wait` + **`stepie-stepwise-ops`** + `ml-pipeline-ops` | `review-loop` · `help-wanted-lane` · `github-pages-operator` · `icm-cctv-ops` |
+| **Admin / Grok Administrator** | `superpowers` · `evidence-led-monorepo-ops` + `adaptive-wait` + **`stepie-stepwise-ops`** + `ml-pipeline-ops` | `review-loop` · `tribute-lane` · `github-pages-operator` · `icm-cctv-ops` |
 | **Admin / Termux stewardship** | `termux-mcp-project-steward` + `adaptive-wait` | `context-relationship-graph` · `wingman-project-integration` |
-| **Wingman adaptation** | `wingman-project-integration` | `adaptive-wait` · `context-relationship-graph` | `review-loop` · `help-wanted-lane` · `github-pages-operator` · `approxination-lane` |
-| **Collaborator** | `adaptive-feedback-cycle` | dual-gate · `find-skills` |
-| **Oversight / external contrib** | `help-wanted-lane` | evidence-led + adaptive-wait · living status board |
-| **Dashboard / Pages** | `github-pages-operator` | help-wanted-lane · deploy workflow |
+| **Wingman adaptation** | `wingman-project-integration` | `adaptive-wait` · `context-relationship-graph` | `review-loop` · `tribute-lane` · `github-pages-operator` · `approxination-lane` |
+| **Collaborator** | `superpowers` · `adaptive-feedback-cycle` | dual-gate · `find-skills` |
+| **Oversight / external contrib** | `tribute-lane` | evidence-led + adaptive-wait · living status board |
+| **Dashboard / Pages** | `github-pages-operator` | tribute-lane · deploy workflow |
 | **Evaluation / DOE** | `multivariate-doe` + `blind-agent-evaluation` | `approxination-lane` · `mvt-experiment` |
 | **CI / production recon** | `production-reconciliation` | `action-effectiveness-ledger` · `workflow-orchestration` |
 
@@ -41,13 +41,15 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 | find-skills | `.agents/skills/find-skills/SKILL.md` |
 | gemini-performance-psychology | `.agents/skills/gemini-performance-psychology/SKILL.md` |
 | github-pages-operator | `.agents/skills/github-pages-operator/SKILL.md` |
-| help-wanted-lane | `.agents/skills/help-wanted-lane/SKILL.md` |
+| tribute-lane | `.agents/skills/tribute-lane/SKILL.md` |
 | **icm-cctv-ops** | `.agents/skills/icm-cctv-ops/SKILL.md` |
 | **ml-pipeline-ops** | `.agents/skills/ml-pipeline-ops/SKILL.md` |
+| plan-canvas | `.agents/skills/plan-canvas/SKILL.md` |
 | multivariate-doe | `.agents/skills/multivariate-doe/SKILL.md` |
 | review-loop | `.agents/skills/review-loop/SKILL.md` |
 | **stepie-stepwise-ops** | `.agents/skills/stepie-stepwise-ops/SKILL.md` |
 | termux-monorepo | `.agents/skills/termux-monorepo/SKILL.md` |
+| web-adapter-foundry | `.agents/skills/web-adapter-foundry/SKILL.md` |
 | termux-monorepo-agentic-governance | `.agents/skills/termux-monorepo-agentic-governance/SKILL.md` |
 | termux-mcp-project-steward | `.agents/skills/termux-mcp-project-steward/SKILL.md` |
 | wingman-project-integration | `.agents/skills/wingman-project-integration/SKILL.md` |
@@ -70,11 +72,11 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 
 | Doc | Role |
 |-----|------|
-| [`HELP-WANTED-LANE.md`](HELP-WANTED-LANE.md) | Production execute |
-| [`HELP-WANTED-PARALLEL.md`](HELP-WANTED-PARALLEL.md) | Roster + limits |
-| [`HELP-WANTED-STATUS.md`](HELP-WANTED-STATUS.md) | Living human-review surface |
-| [`HELP-WANTED-DASHBOARD.md`](HELP-WANTED-DASHBOARD.md) | Live surfaces + deploy |
-| [`HELP-WANTED-EVIDENCE-FEED.md`](HELP-WANTED-EVIDENCE-FEED.md) | Receipts → evaluation |
+| [`TRIBUTE-LANE.md`](TRIBUTE-LANE.md) | Production execute |
+| [`TRIBUTE-PARALLEL.md`](TRIBUTE-PARALLEL.md) | Roster + limits |
+| [`TRIBUTE-STATUS.md`](TRIBUTE-STATUS.md) | Living human-review surface |
+| [`TRIBUTE-DASHBOARD.md`](TRIBUTE-DASHBOARD.md) | Live surfaces + deploy |
+| [`TRIBUTE-EVIDENCE-FEED.md`](TRIBUTE-EVIDENCE-FEED.md) | Receipts → evaluation |
 
 ## Cycle snapshot (2026-09-21 15:07 PDT)
 
@@ -115,8 +117,34 @@ The treatment registry composes existing evidence, wait, relationship, and workf
 - Dual-gate PASS on `9b40e8de8a70a46d71e7af668ecd51530c049657`: repo-gate 38098247754 + termux-smoke 38098247777
 - v3 schedule 38101050389 SUCCESS
 - No new master filename-named workflow failures
-- #184 names-only. Do not pulse #175. #903 HOLD
+- #184 names-only. Issue #175 is closed/historical; do not use it for operational state or pulses. #903 HOLD
 - Ghost on disabled workflow id remains non-actionable
 - Open PRs monitored; promote only on current-SHA dual-gate + mergeable
 
 Agent-Identity: Grok (Administrator)
+
+
+## Superpowers — engineering methodology
+
+| Skill | Path | Load when |
+|---|---|---|
+| **superpowers** | `.agents/skills/superpowers/SKILL.md` | Feature work, bug fixes, refactors, design, TDD, debugging, review, verification, and branch finishing |
+
+The repository-local skill maps the upstream [obra/superpowers](https://github.com/obra/superpowers) methodology to this repository's proposal lifecycle, ICM routing, permissions, dual gates, and adaptive WAIT. It is a repository integration/bootstrap guide; the full upstream skill library and harness hooks should be installed separately for each agent harness. See [the dated design](../superpowers/specs/2026-11-02-integration-intelligence-design.md) and [implementation plan](../superpowers/plans/2026-11-02-integration-intelligence.md).
+
+## Integration Intelligence
+
+- Human-readable catalog: `docs/integrations/INTEGRATION-REGISTRY.md`
+- Machine-readable registry: `docs/integrations/registry.json`
+- Adapter contract: `docs/integrations/ADAPTER-CONTRACT.md`
+- Normalized event schema: `docs/integrations/schemas/integration-event.schema.json`
+
+Session-local tool availability is not proof of repository adapter implementation or production access.
+
+
+## Linguist / Siglary mandate
+
+- Canonical authoring contract: [`REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md).
+- Canonical notation register: [`CAVEMAN-MICRO-DENSE-V2.md`](../proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md).
+- Standard and enforcement profile: [`SIGLARY-STANDARD.md`](../proposals/active/notation-sets/SIGLARY-STANDARD.md).
+- Apply DO-first CAVEMAN-6 and class-correct Siglary notation across repository-authored instructions and skills.

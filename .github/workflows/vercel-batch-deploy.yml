@@ -17,8 +17,7 @@ name: vercel-batch-deploy
 #   and at most once per COOLDOWN_H hours (Tribute first). Deferred work is retried
 #   the hour room opens, using next_free_at (oldest deployment in window + 24 h).
 on:
-  schedule:
-    - cron: "23 * * * *"
+  # Cadence owned by quota-dispatch-tree.yml (Tier 3 tranche, issue #1573).
   workflow_dispatch:
     inputs:
       force:
@@ -41,8 +40,8 @@ jobs:
       RESERVE: "5"
       COOLDOWN_H: "6"
       PLAN: |
-        help-wanted-oversight|apps/help-wanted-dashboard|apps/help-wanted-dashboard/,docs/ops/generated/help-wanted-status.json,docs/ops/generated/lane-matrix-status.json
-        help-wanted-dash|apps/help-wanted-dashboard|apps/help-wanted-dashboard/,docs/ops/generated/help-wanted-status.json,docs/ops/generated/lane-matrix-status.json
+        tribute-oversight|apps/tribute-dashboard|apps/tribute-dashboard/,docs/ops/generated/tribute-status.json,docs/ops/generated/lane-matrix-status.json
+        tribute-dash|apps/tribute-dashboard|apps/tribute-dashboard/,docs/ops/generated/tribute-status.json,docs/ops/generated/lane-matrix-status.json
         mcp-hub|mcp-hub|mcp-hub/
         termux-monorepo|demo-portal/public|demo-portal/public/
     steps:
@@ -121,13 +120,21 @@ jobs:
             SRC=$(printf '%s\n' "$PLAN" | awk -F'|' -v p="$P" '$1==p{print $2}')
             W="$RUNNER_TEMP/deploy-$P"; rm -rf "$W"; mkdir -p "$W"; cd "$W"
             vercel link --yes --project "$P" --scope "$SCOPE" --token "$VERCEL_TOKEN" >/dev/null
-            ROOT=$(jq -r '.settings.rootDirectory // empty' .vercel/project.json 2>/dev/null || true)
+            # rootDirectory is a project setting; .vercel/project.json doesn't always carry it, so ask the API.
+            ROOT=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$P?teamId=$SCOPE" | jq -r '.rootDirectory // empty' 2>/dev/null || true)
+            [ -n "$ROOT" ] || ROOT=$(jq -r '.settings.rootDirectory // empty' .vercel/project.json 2>/dev/null || true)
+            echo "::notice title=vercel-batch-root::$P rootDirectory=${ROOT:-.}"
             DEST="$W/${ROOT:-.}"; mkdir -p "$DEST"; cp -a "$GITHUB_WORKSPACE/$SRC/." "$DEST/"
-            if [ "$SRC" = "apps/help-wanted-dashboard" ]; then
+            if [ "$SRC" = "apps/tribute-dashboard" ]; then
               mkdir -p "$DEST/data"; G="$GITHUB_WORKSPACE/docs/ops/generated"
-              [ -f "$G/help-wanted-status.json" ] && cp "$G/help-wanted-status.json" "$DEST/data/status.json"
+              [ -f "$G/tribute-status.json" ] && cp "$G/tribute-status.json" "$DEST/data/status.json"
               [ -f "$G/lane-matrix-status.json" ] && cp "$G/lane-matrix-status.json" "$DEST/data/lane-matrix-status.json"
               printf '{"source_sha":"%s","short_sha":"%s","run":"%s/%s/actions/runs/%s"}\n' "$GITHUB_SHA" "${GITHUB_SHA:0:7}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$DEST/data/build.json"
+              # Stamp the version manifest into the staged copy (Pages parity:
+              # tribute-dashboard-deploy stamps its _tribute copy) so the
+              # Vercel mirror reports channel=production + real sha/built_at
+              # instead of the committed dev+unbuilt manifest. Source stays clean.
+              python3 "$GITHUB_WORKSPACE/scripts/build_dashboard_manifest.py" --root "$DEST" --channel production --source-ref "${GITHUB_REF_NAME:-master}" --source-sha "$GITHUB_SHA" --version-prefix "1.0.1" || echo "::warning::version-manifest stamp failed for $P"
             fi
             TS=$(date +%s)
             if vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$SCOPE" > "$RUNNER_TEMP/$P.url" 2> "$RUNNER_TEMP/$P.err"; then
@@ -151,6 +158,14 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch -q origin vercel-deploy-state 2>/dev/null; then git switch -q -C vercel-deploy-state FETCH_HEAD; else git switch -q --orphan vercel-deploy-state; git rm -rqf . >/dev/null 2>&1 || true; fi
           cp "$RUNNER_TEMP/keep/state.json" "$RUNNER_TEMP/keep/ledger.jsonl" .
-          git add state.json ledger.jsonl && git commit -qm "vercel batch state ${GITHUB_SHA:0:7} [skip ci] [skip render]" && git push -q origin vercel-deploy-state
+          # The state branch is in the same Git repository connected to Vercel.
+          # Preserve each project root config on this orphan branch too:
+          # without it Vercel creates broken Git deployments on every state push.
+          # These configs set git.deploymentEnabled=false; no application source is copied.
+          mkdir -p apps/tribute-dashboard mcp-hub demo-portal/public
+          cp "$GITHUB_WORKSPACE/apps/tribute-dashboard/vercel.json" apps/tribute-dashboard/vercel.json
+          cp "$GITHUB_WORKSPACE/mcp-hub/vercel.json" mcp-hub/vercel.json
+          cp "$GITHUB_WORKSPACE/demo-portal/public/vercel.json" demo-portal/public/vercel.json
+          git add state.json ledger.jsonl apps/tribute-dashboard/vercel.json mcp-hub/vercel.json demo-portal/public/vercel.json && git commit -qm "vercel batch state ${GITHUB_SHA:0:7} [skip ci] [skip render]" && git push -q origin vercel-deploy-state
           echo "::notice title=vercel-batch::deployed=[$(jq -r --arg s "$GITHUB_SHA" '[.last|to_entries[]|select(.value.sha==$s)|.key]|join(" ")' state.json)] failed=[${FAILED# }]"
           [ -z "$FAILED" ]

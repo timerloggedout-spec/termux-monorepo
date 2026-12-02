@@ -1,0 +1,145 @@
+{
+  "collected_at": "2026-11-30T13:29:50.976881+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 46428945902,
+    "endpoint": ".../runs/46428945902/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 141883207582,
+        "run_id": 46428945902,
+        "workflow_name": "DeepSeek CI \u2013 Agentic Automation",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/46428945902",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAhCOXvng",
+        "head_sha": "d9b1e9ca91e6ebc81adfd4717dc3e2cd819e7090",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/141883207582",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46428945902/job/141883207582",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-11-30T13:29:39Z",
+        "started_at": "2026-11-30T13:29:46Z",
+        "completed_at": null,
+        "name": "deepseek-agent",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-30T13:29:46Z",
+            "completed_at": "2026-11-30T13:29:48Z"
+          },
+          {
+            "name": "Checkout repository",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-11-30T13:29:48Z",
+            "completed_at": null
+          },
+          {
+            "name": "Emit ATES task-boundary identity",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload ATES task-boundary identity",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Setup Node.js (for PoW WASM)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Setup Python",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Install Python dependencies",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Stage DeepSeek PoW WASM & solver",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Cache DeepSeek session (Account-1 / primary)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run DeepSeek CI Agent (Account-1 priority)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Failure diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload results",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/141883207582",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1002502822,
+        "runner_name": "GitHub Actions 1002502822",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

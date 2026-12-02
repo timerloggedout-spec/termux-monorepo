@@ -28,12 +28,31 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "ea3dbd5ce1c7a859b87ac8ddd0a95963477323e91f428318317dc902a5b18b86",
-  "workflow_count": 161,
+  "source_fingerprint": "d77f8687375b304fad40bd8bfa1591a715abe87f84b40c1a9da6a0d81fa89160",
+  "workflow_count": 334,
   "workflows": [
     {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "ace-watch",
+      "path": ".github/workflows/ace-watch.yml",
+      "schedules": [
+        "23 7 1 * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
-        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
       ],
       "authority": "bounded-state-write",
       "concurrency": "# Comment storms must not cancel an in-flight ledger. Cancelled zero-job # runs on issue_comment (PR #1156, 2026-10-06) are a failure mode, not a skip. # Include event_name so a /ledger comment does not cancel pull_request_target. group: action-effectiveness-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number || github.run_id }}-${{ github.event_name }} cancel-in-progress: false",
@@ -46,6 +65,7 @@
       "schedules": [],
       "triggers": [
         "issue_comment",
+        "pull_request",
         "pull_request_target",
         "workflow_dispatch"
       ]
@@ -79,13 +99,10 @@
       "jobs": [
         "reap"
       ],
-      "name": "Actions queue reaper",
+      "name": "Actinns queue reaper",
       "path": ".github/workflows/actions-queue-reaper.yml",
-      "schedules": [
-        "23 */6 * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -121,6 +138,21 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: admin-desk-vercel cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "admin-desk"
+      ],
+      "name": "admin-desk-vercel",
+      "path": ".github/workflows/admin-desk-vercel.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
       ],
@@ -132,11 +164,8 @@
       ],
       "name": "Continuous agent ops",
       "path": ".github/workflows/agent-continuous-ops.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -145,27 +174,21 @@
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
       ],
       "authority": "writer",
-      "concurrency": "group: ecc-tools-ops-${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.mode || github.run_id }} cancel-in-progress: false",
+      "concurrency": "group: ecc-tools-ops-${{ github.event.comment.id || github.event.pull_request.number || github.event.issue.number || github.run_id }} cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
         "acknowledge-ecc-pr",
         "issue-commands",
-        "matrix-cycle",
         "pr-harness-audit",
-        "pr-operator-command",
-        "sweep-prs"
+        "pr-operator-command"
       ],
-      "name": "ECC Tools comment-command ops",
+      "name": "ECC Tools demand-driven ops",
       "path": ".github/workflows/agent-ecc-tools-ops.yml",
-      "schedules": [
-        "23 6,18 * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "issue_comment",
         "issues",
-        "pull_request",
-        "schedule",
-        "workflow_dispatch"
+        "pull_request"
       ]
     },
     {
@@ -221,8 +244,8 @@
     },
     {
       "action_pins": [],
-      "authority": "bounded-state-write",
-      "concurrency": "",
+      "authority": "writer",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "handoff",
@@ -256,6 +279,22 @@
     },
     {
       "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "contract"
+      ],
+      "name": "Agent Readability Source Contract",
+      "path": ".github/workflows/agent-readability-source-contract.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "action_pins": [],
       "authority": "writer",
       "concurrency": "# Serialize only the same provider source. Distinct provider comments/reviews # on one PR must not cancel one another's feedback relay. group: agent-auto-jules-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}-${{ github.event.review.id || github.event.comment.id || github.run_id }} cancel-in-progress: false",
       "domain": "agentic-development",
@@ -285,17 +324,30 @@
       ],
       "name": "Agent Runtime Stall Watch",
       "path": ".github/workflows/agent-runtime-stall-watch.yml",
-      "schedules": [
-        "*/10 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "eval"
+      ],
+      "name": "agent-substrate-eval",
+      "path": ".github/workflows/agent-substrate-eval.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
     {
       "action_pins": [
         "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
         "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b",
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
@@ -365,11 +417,144 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ai-studio-delphi-trigger cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "gate"
+      ],
+      "name": "ai-studio-delphi-trigger",
+      "path": ".github/workflows/ai-studio-delphi-trigger.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "allocation-verification-probe",
+      "path": ".github/workflows/allocation-verification-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "finalize"
+      ],
+      "name": "apk-release-finalize",
+      "path": ".github/workflows/apk-release-finalize.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "release"
+      ],
+      "name": "apk-release",
+      "path": ".github/workflows/apk-release.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: apk-xref-exec-${{ inputs.issue_number }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "exec"
+      ],
+      "name": "apk-xref exec",
+      "path": ".github/workflows/apk-xref-exec.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "apk-xref intake",
+      "path": ".github/workflows/apk-xref-intake.yml",
+      "schedules": [],
+      "triggers": [
+        "issues"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "load"
+      ],
+      "name": "appid-control-plane-inventory",
+      "path": ".github/workflows/appid-control-plane-inventory.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: archwiz-dangle-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "dangle"
+      ],
+      "name": "archwiz dangle check",
+      "path": ".github/workflows/archwiz-dangle.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "deterministic-model"
@@ -383,12 +568,28 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: archwiz-repo-index cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "build"
+      ],
+      "name": "archwiz repo index",
+      "path": ".github/workflows/archwiz-repo-index.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744",
         "actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "mvt"
@@ -404,7 +605,7 @@
     {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
-        "actions/upload-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
       "authority": "read-only-or-advisory",
       "concurrency": "",
@@ -452,13 +653,10 @@
       ],
       "name": "Automation Documentation Continuous Refresh",
       "path": ".github/workflows/automation-docs-continuous-refresh.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "pull_request",
         "push",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -475,6 +673,57 @@
       "schedules": [],
       "triggers": [
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "standup"
+      ],
+      "name": "bonsai-endpoint",
+      "path": ".github/workflows/bonsai-endpoint.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: brain-rust-${{ github.workflow }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "rust"
+      ],
+      "name": "Root Brain Rust core",
+      "path": ".github/workflows/brain-rust.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: branch-reconciliation-${{ github.repository }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "inventory"
+      ],
+      "name": "Branch reconciliation inventory",
+      "path": ".github/workflows/branch-reconciliation.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push"
       ]
     },
     {
@@ -501,7 +750,7 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -512,6 +761,67 @@
       "triggers": [
         "pull_request",
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: bucket-headroom-watch cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "bucket-headroom-watch",
+      "path": ".github/workflows/bucket-headroom-watch.yml",
+      "schedules": [
+        "7,17,27,37,47,57 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "writer",
+      "concurrency": "group: build-arm-census-${{ github.event.pull_request.number || github.run_id }} # Superseding PR revisions cancel stale in-flight census runs to limit repeat provider spend. cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "census",
+        "live-build"
+      ],
+      "name": "🧭 Build Arm Census (",
+      "path": ".github/workflows/build-arm-census.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
+      ],
+      "authority": "writer",
+      "concurrency": "group: build-dispatch-${{ github.event.issue.number || inputs.issue_number }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "build"
+      ],
+      "name": "🔀 Build Dispatch (multi-arm)",
+      "path": ".github/workflows/build-dispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "issue_comment",
         "workflow_dispatch"
       ]
     },
@@ -528,10 +838,26 @@
       ],
       "name": "Cadence Lead/Lag",
       "path": ".github/workflows/cadence-lead-lag.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: cadence-provider-onboarding cancel-in-progress: false",
+      "domain": "peer-provider-review",
+      "jobs": [
+        "onboarding"
+      ],
+      "name": "Cadence provider onboarding",
+      "path": ".github/workflows/cadence-provider-onboarding.yml",
       "schedules": [
-        "12 */4 * * *"
+        "23 6 * * 3"
       ],
       "triggers": [
+        "push",
         "schedule",
         "workflow_dispatch"
       ]
@@ -548,12 +874,9 @@
       ],
       "name": "Engineering health (script)",
       "path": ".github/workflows/cellcog-engineering-health.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "push",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -578,6 +901,185 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: cert-coderoad-host cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "coderoad"
+      ],
+      "name": "cert-coderoad-host",
+      "path": ".github/workflows/cert-coderoad-host.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: cert-coderoad-image cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "build"
+      ],
+      "name": "cert-coderoad-image",
+      "path": ".github/workflows/cert-coderoad-image.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: cert-coderoad cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "coderoad"
+      ],
+      "name": "cert-coderoad",
+      "path": ".github/workflows/cert-coderoad.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: cert-project cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "build"
+      ],
+      "name": "cert-project",
+      "path": ".github/workflows/cert-project.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "unit"
+      ],
+      "name": "Cert unit (Route A)",
+      "path": ".github/workflows/cert-unit.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "dashboard",
+        "notify",
+        "validate"
+      ],
+      "name": "Validate Certification Requirements",
+      "path": ".github/workflows/certification-validation.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: challenge-countdowns-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "challenge-countdowns-feed-collect",
+      "path": ".github/workflows/challenge-countdowns-feed-collect.yml",
+      "schedules": [
+        "23 7 * * 2"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "refresh"
+      ],
+      "name": "challenge-countdowns-refresh",
+      "path": ".github/workflows/challenge-countdowns-refresh.yml",
+      "schedules": [
+        "6 16 * * 1"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: challenge-osint-watch cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "challenge-osint-watch",
+      "path": ".github/workflows/challenge-osint-watch.yml",
+      "schedules": [
+        "17 8 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: challenge-participant-mirror cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "mirror"
+      ],
+      "name": "challenge-participant-mirror",
+      "path": ".github/workflows/challenge-participant-mirror.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
         "actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08"
       ],
       "authority": "writer",
@@ -586,13 +1088,40 @@
       "jobs": [
         "sweep"
       ],
-      "name": "Continuous CI Sweep",
+      "name": "Cnntinunus CI Sweep",
       "path": ".github/workflows/ci-sweep.yml",
-      "schedules": [
-        "0 */6 * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "trial"
+      ],
+      "name": "classifier-trial-dispatch",
+      "path": ".github/workflows/classifier-trial-dispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: clf-lab-bootstrap-${{ inputs.family }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "bootstrap"
+      ],
+      "name": "clf-lab-bootstrap",
+      "path": ".github/workflows/clf-lab-bootstrap.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -650,6 +1179,24 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: comment-quality-sweep cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "sweep"
+      ],
+      "name": "comment-quality-sweep",
+      "path": ".github/workflows/comment-quality-sweep.yml",
+      "schedules": [
+        "17 7 * * 3"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
@@ -668,6 +1215,43 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: commit-replay-index cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "index"
+      ],
+      "name": "commit-replay-index",
+      "path": ".github/workflows/commit-replay-index.yml",
+      "schedules": [
+        "41 5 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: context-backfill-contract-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "validate"
+      ],
+      "name": "Context backfill contract",
+      "path": ".github/workflows/context-backfill-contract.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
@@ -679,9 +1263,7 @@
       ],
       "name": "Context Relationship + Lead/Lag Audit",
       "path": ".github/workflows/context-relationship-audit.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "issue_comment",
         "issues",
@@ -689,7 +1271,6 @@
         "pull_request_review",
         "pull_request_review_comment",
         "push",
-        "schedule",
         "workflow_dispatch",
         "workflow_run"
       ]
@@ -724,12 +1305,9 @@
       ],
       "name": "context relationship historical backfill",
       "path": ".github/workflows/context-relationship-backfill.yml",
-      "schedules": [
-        "23 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "push",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -746,8 +1324,11 @@
       ],
       "name": "context relationship Linear freshness",
       "path": ".github/workflows/context-relationship-linear-freshness.yml",
-      "schedules": [],
+      "schedules": [
+        "23 6 * * *"
+      ],
       "triggers": [
+        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -824,12 +1405,9 @@
       ],
       "name": "Continuous Team Evaluation",
       "path": ".github/workflows/continuous-evaluation.yml",
-      "schedules": [
-        "*/15 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "push",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -853,8 +1431,23 @@
     },
     {
       "action_pins": [],
-      "authority": "read-only-or-advisory",
+      "authority": "bounded-state-write",
       "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "Credential family probe",
+      "path": ".github/workflows/credential-family-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -869,9 +1462,31 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
+      ],
+      "authority": "writer",
+      "concurrency": "group: cross-plane-graph-master cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "link"
+      ],
+      "name": "cross-plane graph",
+      "path": ".github/workflows/cross-plane-graph.yml",
+      "schedules": [
+        "47 6 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "bounded-state-write",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "matrix-toc"
@@ -915,13 +1530,10 @@
       ],
       "name": "DeepCLI Agent Bridge Smoke",
       "path": ".github/workflows/deepcli-agent-bridge.yml",
-      "schedules": [
-        "*/30 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "pull_request",
         "push",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -950,6 +1562,21 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "deepseek-secret-probe",
+      "path": ".github/workflows/deepseek-secret-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
         "actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08"
@@ -971,6 +1598,42 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: deepwiki-import-harvest cancel-in-progress: false",
+      "domain": "reconciliation-publishing",
+      "jobs": [
+        "harvest"
+      ],
+      "name": "DeepWiki.com import harvest (ICM)",
+      "path": ".github/workflows/deepwiki-import-harvest.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "delphi-cycle"
+      ],
+      "name": "delphi-cycle",
+      "path": ".github/workflows/delphi-cycle.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "bounded-state-write",
       "concurrency": "group: delphi-gate cancel-in-progress: false",
@@ -981,8 +1644,7 @@
       "name": "delphi-gate",
       "path": ".github/workflows/delphi-gate.yml",
       "schedules": [
-        "23 11 */3 * *",
-        "the only schedule\n"
+        "23 * * * *"
       ],
       "triggers": [
         "issue_comment",
@@ -990,6 +1652,166 @@
         "push",
         "repository_dispatch",
         "schedule",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "generate"
+      ],
+      "name": "delphi-generate",
+      "path": ".github/workflows/delphi-generate.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: delphi-intake-${{ github.event.issue.number || github.event.inputs.surface_id || github.run_id }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "Delphi conversational intake",
+      "path": ".github/workflows/delphi-intake.yml",
+      "schedules": [],
+      "triggers": [
+        "issue_comment",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: delphi-ledger-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "delphi-ledger-feed-collect",
+      "path": ".github/workflows/delphi-ledger-feed-collect.yml",
+      "schedules": [
+        "47 6 * * 2"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: delphi-oracle-mvp-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "offline-mvp"
+      ],
+      "name": "Delphi Oracle offline MVP",
+      "path": ".github/workflows/delphi-oracle-mvp.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: delphi-participant-cycle cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "cycle"
+      ],
+      "name": "delphi-participant-cycle",
+      "path": ".github/workflows/delphi-participant-cycle.yml",
+      "schedules": [
+        "37 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: delphi-rfp-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "delphi-rfp-feed-collect",
+      "path": ".github/workflows/delphi-rfp-feed-collect.yml",
+      "schedules": [
+        "37 6 * * 2"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: delphi-signal-bridge cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "emit",
+        "outcome",
+        "radar"
+      ],
+      "name": "delphi-signal-bridge",
+      "path": ".github/workflows/delphi-signal-bridge.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "signal"
+      ],
+      "name": "delphi-signal",
+      "path": ".github/workflows/delphi-signal.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_call"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect",
+        "signal"
+      ],
+      "name": "delphi-tribute-ingest",
+      "path": ".github/workflows/delphi-tribute-ingest.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch",
         "workflow_run"
       ]
@@ -1048,7 +1870,7 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "validation-security",
       "jobs": [
         "validate"
@@ -1113,6 +1935,138 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "enqueue"
+      ],
+      "name": "Device Queue Enqueue",
+      "path": ".github/workflows/device-queue-enqueue.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: device-queue-install cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "install"
+      ],
+      "name": "Device Queue Install",
+      "path": ".github/workflows/device-queue-install.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "writer",
+      "concurrency": "group: dispatch-executor cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "execute"
+      ],
+      "name": "⚙️ Dispatch Executor (admitted -> claim + fire)",
+      "path": ".github/workflows/dispatch-executor.yml",
+      "schedules": [
+        "*/15 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: dispatch-stamp-fanout cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "fanout"
+      ],
+      "name": "Dispatch stamp fan-out",
+      "path": ".github/workflows/dispatch-stamp-fanout.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: dispatch-tree-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "dispatch-tree-feed-collect",
+      "path": ".github/workflows/dispatch-tree-feed-collect.yml",
+      "schedules": [
+        "7 7 * * *"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "sweep"
+      ],
+      "name": "dispatch-watchdog",
+      "path": ".github/workflows/dispatch-watchdog.yml",
+      "schedules": [
+        "*/15 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: do-statement-${{ github.event_name }}-${{ github.event.issue.number || github.event.pull_request.number || github.event.discussion.number || github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "action-first-language"
+      ],
+      "name": "DO Statement Style",
+      "path": ".github/workflows/do-statement-style.yml",
+      "schedules": [],
+      "triggers": [
+        "discussion",
+        "discussion_comment",
+        "issue_comment",
+        "issues",
+        "pull_request",
+        "pull_request_review_comment",
+        "push"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
@@ -1136,8 +2090,160 @@
     },
     {
       "action_pins": [],
-      "authority": "read-only-or-advisory",
+      "authority": "writer",
       "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "compare"
+      ],
+      "name": "doe-bf1-compare",
+      "path": ".github/workflows/doe-bf1-compare.yml",
+      "schedules": [
+        "37 6 * * 1"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "acceptance"
+      ],
+      "name": "DoE cb-1 acceptance",
+      "path": ".github/workflows/doe-cb1-acceptance.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "census"
+      ],
+      "name": "doe-cmp1-census",
+      "path": ".github/workflows/doe-cmp1-census.yml",
+      "schedules": [
+        "41 5 1 * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "audit"
+      ],
+      "name": "DoE live-1 ledger audit",
+      "path": ".github/workflows/doe-live1-audit.yml",
+      "schedules": [],
+      "triggers": [
+        "issues",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "dispatch"
+      ],
+      "name": "DoE live-3 auto-dispatch",
+      "path": ".github/workflows/doe-live3-autodispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: doe-nc1-continuous-log cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "log"
+      ],
+      "name": "doe-nc1-continuous-log",
+      "path": ".github/workflows/doe-nc1-continuous-log.yml",
+      "schedules": [
+        "41 1,7,13,19 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "evaluate"
+      ],
+      "name": "doe-nc1-eval",
+      "path": ".github/workflows/doe-nc1-eval.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "dispatch"
+      ],
+      "name": "DoE phrase dispatch (live-3)",
+      "path": ".github/workflows/doe-phrase-dispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "audit"
+      ],
+      "name": "doe-util1-audit",
+      "path": ".github/workflows/doe-util1-audit.yml",
+      "schedules": [
+        "23 6 * * 1"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -1151,12 +2257,48 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: egm-review-dispatch cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake",
+        "sweep"
+      ],
+      "name": "egm-review-dispatch",
+      "path": ".github/workflows/egm-review-dispatch.yml",
+      "schedules": [
+        "*/30 * * * *"
+      ],
+      "triggers": [
+        "issues",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ensure-pr-target-event-policy cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "apply"
+      ],
+      "name": "Ensure audited pull_request_target event policy",
+      "path": ".github/workflows/ensure-pr-target-event-policy.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "unit"
@@ -1167,6 +2309,23 @@
       "triggers": [
         "pull_request",
         "push"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: facade-smoke cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "smoke"
+      ],
+      "name": "facade smoke",
+      "path": ".github/workflows/facade-smoke.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
       ]
     },
     {
@@ -1218,6 +2377,24 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
+      "concurrency": "group: fly-hark-runner cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "fly-hark-runner",
+      "path": ".github/workflows/fly-hark-runner.yml",
+      "schedules": [
+        "*/30 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
       "concurrency": "",
       "domain": "agentic-development",
       "jobs": [
@@ -1245,6 +2422,24 @@
     },
     {
       "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: flywheel-first-ack-promoter cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "promote"
+      ],
+      "name": "Flywheel first-ACK shared promoter",
+      "path": ".github/workflows/flywheel-first-ack-promoter.yml",
+      "schedules": [
+        "*/15 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
       "authority": "read-only-or-advisory",
       "concurrency": "group: flywheel-validate-${{ github.ref }} cancel-in-progress: true",
       "domain": "agentic-development",
@@ -1256,6 +2451,7 @@
       "schedules": [],
       "triggers": [
         "pull_request",
+        "push",
         "workflow_dispatch"
       ]
     },
@@ -1283,7 +2479,7 @@
         "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "test"
@@ -1321,7 +2517,7 @@
         "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -1333,6 +2529,72 @@
         "pull_request",
         "push",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "contract"
+      ],
+      "name": "Free-Tier Use Value Board Contract",
+      "path": ".github/workflows/free-tier-value-board-contract.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "g07-profile-watch",
+      "path": ".github/workflows/g07-profile-watch.yml",
+      "schedules": [
+        "11 16 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: g4f-inference-smoke cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "smoke"
+      ],
+      "name": "g4f inference smoke",
+      "path": ".github/workflows/g4f-inference-smoke.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: game-development-dispatch-${{ github.event.workflow_run.id }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "game-development-dispatch",
+      "path": ".github/workflows/game-development-dispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_run"
       ]
     },
     {
@@ -1355,27 +2617,18 @@
       ]
     },
     {
-      "action_pins": [
-        "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
-      ],
-      "authority": "writer",
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
       "concurrency": "",
       "domain": "peer-provider-review",
       "jobs": [
-        "dispatch",
-        "invoke",
-        "review",
-        "triage"
+        "retired"
       ],
-      "name": "🔀 Gemini Dispatch (free-tier agentic)",
+      "name": "DEPRECATED — Gemini Dispatch retired",
       "path": ".github/workflows/gemini-dispatch.yml",
       "schedules": [],
       "triggers": [
-        "issue_comment",
-        "issues",
-        "pull_request",
-        "pull_request_review",
-        "pull_request_review_comment"
+        "workflow_dispatch"
       ]
     },
     {
@@ -1470,6 +2723,48 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: github-app-collector-mint-probe cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "GitHub App Collector Mint Probe",
+      "path": ".github/workflows/github-app-collector-mint-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "writer",
+      "concurrency": "group: github-app-telemetry-${{ github.event.pull_request.number || github.ref }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collector-census",
+        "validate"
+      ],
+      "name": "GitHub App fleet telemetry",
+      "path": ".github/workflows/github-app-telemetry.yml",
+      "schedules": [
+        "17 * * * *"
+      ],
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
       ],
@@ -1501,11 +2796,8 @@
       ],
       "name": "GitLab governed reconciliation",
       "path": ".github/workflows/gitlab-governed-reconciliation.yml",
-      "schedules": [
-        "23 */6 * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -1547,6 +2839,66 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: graph-matrix-census cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "census"
+      ],
+      "name": "graph-matrix-census",
+      "path": ".github/workflows/graph-matrix-census.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: graph-matrix-probe cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "graph-matrix-probe",
+      "path": ".github/workflows/graph-matrix-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "push"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: gravitee-selfhost cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "selfhost"
+      ],
+      "name": "gravitee selfhost",
+      "path": ".github/workflows/gravitee-selfhost.yml",
+      "schedules": [
+        "17 5 * * 1"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "bounded-state-write",
       "concurrency": "group: hark-enqueue-on-failure-${{ github.event.workflow_run.name }} cancel-in-progress: false",
@@ -1580,110 +2932,15 @@
     },
     {
       "action_pins": [],
-      "authority": "writer",
-      "concurrency": "group: help-wanted-dashboard-deploy cancel-in-progress: false",
-      "domain": "agentic-development",
-      "jobs": [
-        "enable-pages",
-        "pages",
-        "user-site",
-        "vercel"
-      ],
-      "name": "help-wanted-dashboard-deploy",
-      "path": ".github/workflows/help-wanted-dashboard-deploy.yml",
-      "schedules": [],
-      "triggers": [
-        "push",
-        "workflow_dispatch"
-      ]
-    },
-    {
-      "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: hark-mesh-ssh cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
-        "verify"
+        "connect",
+        "mint"
       ],
-      "name": "help-wanted diff gate",
-      "path": ".github/workflows/help-wanted-diff-gate.yml",
-      "schedules": [],
-      "triggers": [
-        "repository_dispatch",
-        "workflow_dispatch"
-      ]
-    },
-    {
-      "action_pins": [],
-      "authority": "read-only-or-advisory",
-      "concurrency": "group: help-wanted-execute cancel-in-progress: false",
-      "domain": "agentic-development",
-      "jobs": [
-        "budget",
-        "claim",
-        "contribute",
-        "fail_closed",
-        "patch-zero-72"
-      ],
-      "name": "help-wanted execute",
-      "path": ".github/workflows/help-wanted-execute.yml",
-      "schedules": [
-        "41 */4 * * *"
-      ],
-      "triggers": [
-        "repository_dispatch",
-        "schedule",
-        "workflow_dispatch"
-      ]
-    },
-    {
-      "action_pins": [],
-      "authority": "writer",
-      "concurrency": "group: help-wanted-followup cancel-in-progress: false",
-      "domain": "agentic-development",
-      "jobs": [
-        "poll"
-      ],
-      "name": "help-wanted-followup",
-      "path": ".github/workflows/help-wanted-followup.yml",
-      "schedules": [
-        "17 */2 * * *"
-      ],
-      "triggers": [
-        "repository_dispatch",
-        "schedule",
-        "workflow_dispatch"
-      ]
-    },
-    {
-      "action_pins": [],
-      "authority": "read-only-or-advisory",
-      "concurrency": "group: help-wanted-llm-assist cancel-in-progress: false",
-      "domain": "agentic-development",
-      "jobs": [
-        "assist"
-      ],
-      "name": "help-wanted-llm-assist",
-      "path": ".github/workflows/help-wanted-llm-assist.yml",
-      "schedules": [
-        "23 */6 * * *"
-      ],
-      "triggers": [
-        "repository_dispatch",
-        "schedule",
-        "workflow_dispatch"
-      ]
-    },
-    {
-      "action_pins": [],
-      "authority": "read-only-or-advisory",
-      "concurrency": "",
-      "domain": "agentic-development",
-      "jobs": [
-        "rerequest"
-      ],
-      "name": "help-wanted-rerequest",
-      "path": ".github/workflows/help-wanted-rerequest.yml",
+      "name": "hark-mesh-ssh",
+      "path": ".github/workflows/hark-mesh-ssh.yml",
       "schedules": [],
       "triggers": [
         "workflow_dispatch"
@@ -1692,56 +2949,30 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: help-wanted-scout cancel-in-progress: true",
+      "concurrency": "group: hark-vm-backup-bootstrap cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
-        "scout"
+        "bootstrap"
       ],
-      "name": "help-wanted scout",
-      "path": ".github/workflows/help-wanted-scout.yml",
-      "schedules": [
-        "17 */2 * * *"
-      ],
+      "name": "hark-vm-backup-bootstrap",
+      "path": ".github/workflows/hark-vm-backup-bootstrap.yml",
+      "schedules": [],
       "triggers": [
-        "repository_dispatch",
-        "schedule",
         "workflow_dispatch"
       ]
     },
     {
       "action_pins": [],
-      "authority": "writer",
-      "concurrency": "group: help-wanted-status-refresh cancel-in-progress: true",
-      "domain": "agentic-development",
-      "jobs": [
-        "refresh"
-      ],
-      "name": "help-wanted-status-refresh",
-      "path": ".github/workflows/help-wanted-status-refresh.yml",
-      "schedules": [
-        "7 * * * *"
-      ],
-      "triggers": [
-        "repository_dispatch",
-        "schedule",
-        "workflow_dispatch",
-        "workflow_run"
-      ]
-    },
-    {
-      "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: help-wanted-telemetry-tests-${{ github.event.pull_request.number || github.ref }} cancel-in-progress: true",
+      "concurrency": "group: hark-vm-backup-publicize cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
-        "regression"
+        "publicize"
       ],
-      "name": "Help-Wanted telemetry regression suite",
-      "path": ".github/workflows/help-wanted-telemetry-tests.yml",
+      "name": "hark-vm-backup-publicize",
+      "path": ".github/workflows/hark-vm-backup-publicize.yml",
       "schedules": [],
       "triggers": [
-        "pull_request",
-        "push",
         "workflow_dispatch"
       ]
     },
@@ -1750,7 +2981,7 @@
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "sanitize-and-publish"
@@ -1776,18 +3007,16 @@
       ],
       "name": "Historical Evaluation Correlation",
       "path": ".github/workflows/historical-evaluation-correlation.yml",
-      "schedules": [
-        "7 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "push",
-        "schedule"
+        "workflow_dispatch"
       ]
     },
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "contract"
@@ -1847,11 +3076,85 @@
       ],
       "name": "hygiene-sweep",
       "path": ".github/workflows/hygiene-sweep.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "writer",
+      "concurrency": "group: inference-availability-ledger cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "measure"
+      ],
+      "name": "Inference availability ledger",
+      "path": ".github/workflows/inference-availability-ledger.yml",
       "schedules": [
-        "0 */6 * * *"
+        "23 13 * * *"
       ],
       "triggers": [
         "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: integration-mesh-poll cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "poll"
+      ],
+      "name": "integration mesh poll",
+      "path": ".github/workflows/integration-mesh-poll.yml",
+      "schedules": [
+        "41 */6 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "validate"
+      ],
+      "name": "Integration portfolio validation",
+      "path": ".github/workflows/integration-portfolio.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ios-termux-contribute-${{ github.event.inputs.target_repo || 'credkellar/iOS-Termux' }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "contribute"
+      ],
+      "name": "iOS-Termux Contribute",
+      "path": ".github/workflows/ios-termux-contribute.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
         "workflow_dispatch"
       ]
     },
@@ -1871,6 +3174,27 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: issue-lifecycle-triage-${{ github.repository }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "triage-labels"
+      ],
+      "name": "Issue Lifecycle Triage (deterministic label pass)",
+      "path": ".github/workflows/issue-lifecycle-triage.yml",
+      "schedules": [
+        "17 7 * * 2"
+      ],
+      "triggers": [
+        "issues",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "read-only-or-advisory",
       "concurrency": "group: issue-observatory cancel-in-progress: false",
@@ -1880,12 +3204,9 @@
       ],
       "name": "Issue Observatory — similarity, refinement, lifecycle evidence",
       "path": ".github/workflows/issue-observatory.yml",
-      "schedules": [
-        "37 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "issues",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -1906,7 +3227,9 @@
       ]
     },
     {
-      "action_pins": [],
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
       "authority": "read-only-or-advisory",
       "concurrency": "group: lane-events-recorder-${{ github.event.workflow_run.id || github.run_id }}-${{ github.event.workflow_run.run_attempt || github.run_attempt }} cancel-in-progress: false",
       "domain": "agentic-development",
@@ -1917,8 +3240,58 @@
       "path": ".github/workflows/lane-events-recorder.yml",
       "schedules": [],
       "triggers": [
-        "workflow_dispatch",
         "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: latency-probe cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "latency-probe",
+      "path": ".github/workflows/latency-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: linguist-panel-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "linguist-panel-feed-collect",
+      "path": ".github/workflows/linguist-panel-feed-collect.yml",
+      "schedules": [
+        "53 6 * * 2"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "matrice"
+      ],
+      "name": "matrice-search",
+      "path": ".github/workflows/matrice-search.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
       ]
     },
     {
@@ -1950,11 +3323,8 @@
       ],
       "name": "Merge Promotion Queue v3",
       "path": ".github/workflows/merge-promotion-queue-v3.yml",
-      "schedules": [
-        "7,37 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
         "workflow_dispatch",
         "workflow_run"
       ]
@@ -1997,6 +3367,59 @@
     },
     {
       "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: mesh-request-append cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "mesh-request",
+      "path": ".github/workflows/mesh-request.yml",
+      "schedules": [],
+      "triggers": [
+        "issues",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: mesh-tailnet-probe cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "mesh-tailnet-probe",
+      "path": ".github/workflows/mesh-tailnet-probe.yml",
+      "schedules": [
+        "17 */2 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: mesh-upstash-heartbeat cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "enqueue-on-failure",
+        "heartbeat"
+      ],
+      "name": "Mesh Upstash Heartbeat",
+      "path": ".github/workflows/mesh-upstash-heartbeat.yml",
+      "schedules": [
+        "17 9 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
       "authority": "read-only-or-advisory",
       "concurrency": "group: ml-keepalive-${{ github.ref }} cancel-in-progress: true",
       "domain": "agentic-development",
@@ -2009,6 +3432,61 @@
       "triggers": [
         "pull_request",
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: ml-pr-lane-classify cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "classify"
+      ],
+      "name": "ml PR lane classify",
+      "path": ".github/workflows/ml-pr-lane-classify.yml",
+      "schedules": [
+        "37 5 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
+      "domain": "agentic-development",
+      "jobs": [
+        "compare"
+      ],
+      "name": "moneyball compare",
+      "path": ".github/workflows/moneyball-compare.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: mosaic-brain-rust-${{ github.workflow }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "rust"
+      ],
+      "name": "MOSAIC Brain Rust specialist",
+      "path": ".github/workflows/mosaic-brain.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
         "workflow_dispatch"
       ]
     },
@@ -2030,7 +3508,7 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -2041,6 +3519,58 @@
       "triggers": [
         "pull_request",
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "oracle",
+        "oracle-mathlib"
+      ],
+      "name": "nse023-oracle",
+      "path": ".github/workflows/nse023-oracle.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: observer-poller-${{ github.workflow }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "poll"
+      ],
+      "name": "Observer Poller Scheduled",
+      "path": ".github/workflows/observer-poller-scheduled.yml",
+      "schedules": [
+        "*/20 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "snapshot"
+      ],
+      "name": "openrouter-bracket-snapshot",
+      "path": ".github/workflows/openrouter-bracket-snapshot.yml",
+      "schedules": [
+        "*/15 * * * *"
+      ],
+      "triggers": [
+        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -2065,6 +3595,66 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "openrouter-free-counter-batch-probe",
+      "path": ".github/workflows/openrouter-free-counter-batch-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "openrouter-free-counter-large-probe",
+      "path": ".github/workflows/openrouter-free-counter-large-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "openrouter-free-counter-probe",
+      "path": ".github/workflows/openrouter-free-counter-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "openrouter-paid-value-probe",
+      "path": ".github/workflows/openrouter-paid-value-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
@@ -2082,6 +3672,82 @@
       ],
       "triggers": [
         "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: operator-matrix-generate cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "generate"
+      ],
+      "name": "Operator Matrix Generate",
+      "path": ".github/workflows/operator-matrix-generate.yml",
+      "schedules": [
+        "41 6 * * *"
+      ],
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: operator-variable-provision cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "provision"
+      ],
+      "name": "Operator Variable Provision",
+      "path": ".github/workflows/operator-variable-provision.yml",
+      "schedules": [],
+      "triggers": [
+        "issue_comment",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: operator-wake-${{ github.event.issue.number || github.event.inputs.command || github.run_id }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "operate"
+      ],
+      "name": "Operator wake",
+      "path": ".github/workflows/operator-wake.yml",
+      "schedules": [],
+      "triggers": [
+        "issue_comment",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: opportunity-cycle cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "cycle"
+      ],
+      "name": "opportunity-cycle",
+      "path": ".github/workflows/opportunity-cycle.yml",
+      "schedules": [
+        "17 1,7,13,19 * * *"
+      ],
+      "triggers": [
         "push",
         "schedule",
         "workflow_dispatch"
@@ -2111,36 +3777,39 @@
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
       "authority": "writer",
-      "concurrency": "group: lane-matrix-sweep cancel-in-progress: false",
+      "concurrency": "",
       "domain": "agentic-development",
       "jobs": [
-        "sweep"
+        "sweep",
+        "validate"
       ],
-      "name": "Lane matrix recursive sweep",
+      "name": "Lane matrix event-driven inventory",
       "path": ".github/workflows/ops-lane-matrix-sweep.yml",
-      "schedules": [
-        "11 */6 * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
-        "workflow_dispatch"
+        "pull_request",
+        "pull_request_target",
+        "push"
       ]
     },
     {
-      "action_pins": [],
-      "authority": "read-only-or-advisory",
-      "concurrency": "group: operator-matrix-project-sync-${{ github.repository }}-${{ github.event.issue.number || github.event.pull_request.number || 'dispatch' }} cancel-in-progress: true",
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: oracle-panel-feed-collect cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
-        "add-current",
-        "seed-hub"
+        "collect"
       ],
-      "name": "Operator Matrix Project Sync",
-      "path": ".github/workflows/ops-operator-matrix-project-sync.yml",
-      "schedules": [],
+      "name": "oracle-panel-feed-collect",
+      "path": ".github/workflows/oracle-panel-feed-collect.yml",
+      "schedules": [
+        "23 6 * * 2"
+      ],
       "triggers": [
-        "issues",
-        "pull_request_target",
+        "push",
+        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -2149,7 +3818,7 @@
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "guard"
@@ -2160,6 +3829,21 @@
       "triggers": [
         "pull_request",
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: owner-records-vercel cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "owner-records"
+      ],
+      "name": "owner-records-vercel",
+      "path": ".github/workflows/owner-records-vercel.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -2183,6 +3867,7 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
       ],
       "authority": "bounded-state-write",
@@ -2198,6 +3883,25 @@
         "issue_comment",
         "pull_request_review",
         "pull_request_target"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: phantom-secrets-audit cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "audit"
+      ],
+      "name": "Phantom secrets audit",
+      "path": ".github/workflows/phantom-secrets-audit.yml",
+      "schedules": [
+        "23 6 * * 3"
+      ],
+      "triggers": [
+        "issue_comment",
+        "schedule",
+        "workflow_dispatch"
       ]
     },
     {
@@ -2219,6 +3923,64 @@
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: pinecone-knowledge cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "pinecone"
+      ],
+      "name": "Pinecone knowledge sync",
+      "path": ".github/workflows/pinecone-knowledge.yml",
+      "schedules": [
+        "37 5 1 * *"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: platform201-support-response-check cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "nudge"
+      ],
+      "name": "platform201-support-response-check",
+      "path": ".github/workflows/platform201-support-response-check.yml",
+      "schedules": [
+        "17 13 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "crawl"
+      ],
+      "name": "podium-crawl",
+      "path": ".github/workflows/podium-crawl.yml",
+      "schedules": [
+        "23 7 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
       "authority": "writer",
       "concurrency": "group: pr-change-effectiveness-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }} cancel-in-progress: true",
       "domain": "agentic-development",
@@ -2229,13 +3991,16 @@
       "path": ".github/workflows/pr-change-effectiveness-ledger.yml",
       "schedules": [],
       "triggers": [
+        "pull_request",
         "pull_request_target",
         "workflow_dispatch"
       ]
     },
     {
-      "action_pins": [],
-      "authority": "read-only-or-advisory",
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
       "concurrency": "group: pr-evidence-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number || github.run_id }} cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
@@ -2246,6 +4011,7 @@
       "schedules": [],
       "triggers": [
         "issue_comment",
+        "pull_request",
         "pull_request_review",
         "pull_request_review_comment",
         "pull_request_target",
@@ -2254,6 +4020,7 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
       ],
       "authority": "read-only-or-advisory",
@@ -2267,6 +4034,7 @@
       "schedules": [],
       "triggers": [
         "issue_comment",
+        "pull_request",
         "pull_request_review",
         "pull_request_target"
       ]
@@ -2274,7 +4042,7 @@
     {
       "action_pins": [],
       "authority": "bounded-state-write",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "guard"
@@ -2283,13 +4051,46 @@
       "path": ".github/workflows/pr-scope-guard.yml",
       "schedules": [],
       "triggers": [
+        "pull_request",
         "pull_request_target"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: project-visibility-cell-the-living-machine cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "promote-approved-project"
+      ],
+      "name": "Project Repository Visibility",
+      "path": ".github/workflows/project-repository-visibility.yml",
+      "schedules": [],
+      "triggers": [
+        "push"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: project-task-dispatch-${{ github.event.issue.number }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "project-task-dispatch",
+      "path": ".github/workflows/project-task-dispatch.yml",
+      "schedules": [],
+      "triggers": [
+        "issues"
       ]
     },
     {
       "action_pins": [],
       "authority": "writer",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "governance-relationships",
       "jobs": [
         "validate-registry",
@@ -2305,22 +4106,18 @@
       ]
     },
     {
-      "action_pins": [
-        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
-      ],
-      "authority": "read-only-or-advisory",
-      "concurrency": "group: provider-availability cancel-in-progress: true",
-      "domain": "peer-provider-review",
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: proposals-feed-collect cancel-in-progress: false",
+      "domain": "governance-relationships",
       "jobs": [
-        "probe"
+        "collect"
       ],
-      "name": "Provider availability continuity",
-      "path": ".github/workflows/provider-availability.yml",
-      "schedules": [
-        "7 */6 * * *"
-      ],
+      "name": "proposals-feed-collect",
+      "path": ".github/workflows/proposals-feed-collect.yml",
+      "schedules": [],
       "triggers": [
-        "schedule",
+        "push",
         "workflow_dispatch"
       ]
     },
@@ -2330,12 +4127,51 @@
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
       "authority": "read-only-or-advisory",
+      "concurrency": "group: provenance-export-ingest cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "ingest"
+      ],
+      "name": "Provenance export ingest",
+      "path": ".github/workflows/provenance-export-ingest.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: provider-availability cancel-in-progress: true",
+      "domain": "peer-provider-review",
+      "jobs": [
+        "probe"
+      ],
+      "name": "Prnvider availability cnntinuity",
+      "path": ".github/workflows/provider-availability.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "bounded-state-write",
       "concurrency": "group: provider-batch-${{ github.ref }} cancel-in-progress: false",
       "domain": "peer-provider-review",
       "jobs": [
         "contracts",
+        "contracts_diagnostics",
         "diagnose",
         "observe",
+        "operational_providers",
         "private_openrouter_quota"
       ],
       "name": "Provider batch production contracts",
@@ -2349,19 +4185,40 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
         "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
       ],
       "authority": "writer",
       "concurrency": "group: provider-command-${{ github.event.inputs.pr_number || github.event.client_payload.pr_number || github.run_id }}-${{ github.event.inputs.provider || github.event.client_payload.provider || 'unknown' }}-${{ github.event.inputs.action || github.event.client_payload.action || 'unknown' }} cancel-in-progress: false",
       "domain": "peer-provider-review",
       "jobs": [
-        "dispatch"
+        "dispatch",
+        "stamp"
       ],
       "name": "Provider command dispatch",
       "path": ".github/workflows/provider-command-dispatch.yml",
       "schedules": [],
       "triggers": [
         "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "peer-provider-review",
+      "jobs": [
+        "invoke",
+        "stamp"
+      ],
+      "name": "Provider invoke (inference batch)",
+      "path": ".github/workflows/provider-invoke.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -2424,6 +4281,249 @@
     },
     {
       "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: qdesk-self-repair cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "loop"
+      ],
+      "name": "qdesk self-repair",
+      "path": ".github/workflows/qdesk-self-repair.yml",
+      "schedules": [
+        "41 */3 * * *"
+      ],
+      "triggers": [
+        "schedule"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: que-cadence-kick cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "kick"
+      ],
+      "name": "que-cadence-kick",
+      "path": ".github/workflows/que-cadence-kick.yml",
+      "schedules": [
+        "*/5 * * * *"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: que-feed-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "que-feed-collect",
+      "path": ".github/workflows/que-feed-collect.yml",
+      "schedules": [
+        "*/10 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: queue-pitcrew cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "pass"
+      ],
+      "name": "Queue pit crew",
+      "path": ".github/workflows/queue-pitcrew.yml",
+      "schedules": [
+        "7,22,37,52 * * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: quota-allocation-planner cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "plan"
+      ],
+      "name": "quota-allocation-planner",
+      "path": ".github/workflows/quota-allocation-planner.yml",
+      "schedules": [
+        "47 8 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: quota-analysis-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "analyze"
+      ],
+      "name": "quota-analysis",
+      "path": ".github/workflows/quota-analysis.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: quota-dispatch-tree cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "complete-force-request",
+        "decide",
+        "dispatch"
+      ],
+      "name": "Quota Dispatch Tree",
+      "path": ".github/workflows/quota-dispatch-tree.yml",
+      "schedules": [
+        "*/30 * * * *"
+      ],
+      "triggers": [
+        "issue_comment",
+        "pull_request_target",
+        "schedule",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: quota-event-audit cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "audit-gate",
+        "sync-twin"
+      ],
+      "name": "quota-event-audit",
+      "path": ".github/workflows/quota-event-audit.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "screenshots"
+      ],
+      "name": "quota-pages-visual",
+      "path": ".github/workflows/quota-pages-visual.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: quota-readings-promote cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "promote"
+      ],
+      "name": "quota-readings-promote",
+      "path": ".github/workflows/quota-readings-promote.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: quota-served-probe cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "quota-served-probe",
+      "path": ".github/workflows/quota-served-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: quota-usage-series-refresh cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "refresh"
+      ],
+      "name": "quota-usage-series-refresh",
+      "path": ".github/workflows/quota-usage-series-refresh.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: quota-vultr-usage cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "quota-vultr-usage",
+      "path": ".github/workflows/quota-vultr-usage.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
         "dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de"
       ],
       "authority": "read-only-or-advisory",
@@ -2439,6 +4539,23 @@
         "pull_request",
         "push",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "re-taxonomy intake",
+      "path": ".github/workflows/re-taxonomy-intake.yml",
+      "schedules": [],
+      "triggers": [
+        "issues"
       ]
     },
     {
@@ -2458,6 +4575,22 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: receiver-process cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "process"
+      ],
+      "name": "receiver-process",
+      "path": ".github/workflows/receiver-process.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
         "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3"
@@ -2471,12 +4604,10 @@
       ],
       "name": "RECON INTEL discovery",
       "path": ".github/workflows/recon-intel-discovery.yml",
-      "schedules": [
-        "*/15 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
+        "pull_request",
         "pull_request_target",
-        "schedule",
         "workflow_dispatch"
       ]
     },
@@ -2507,6 +4638,7 @@
       "concurrency": "group: reconcile-devin-wiki-access cancel-in-progress: false",
       "domain": "reconciliation-publishing",
       "jobs": [
+        "index-created-branch",
         "reconcile"
       ],
       "name": "Reconcile Devin Wiki access",
@@ -2515,6 +4647,7 @@
         "41 5 * * *"
       ],
       "triggers": [
+        "create",
         "schedule",
         "workflow_dispatch"
       ]
@@ -2550,18 +4683,15 @@
       ],
       "name": "Production Reconciliation Engine",
       "path": ".github/workflows/reconciliation-engine.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
         "workflow_dispatch"
       ]
     },
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "inventory-score"
@@ -2573,6 +4703,58 @@
       ],
       "triggers": [
         "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "watch"
+      ],
+      "name": "referral-pool-watch",
+      "path": ".github/workflows/referral-pool-watch.yml",
+      "schedules": [
+        "41 8 * * 2"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "rotate"
+      ],
+      "name": "referral-rotation",
+      "path": ".github/workflows/referral-rotation.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: registration-monikers cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "registry"
+      ],
+      "name": "Registration monikers",
+      "path": ".github/workflows/registration-monikers.yml",
+      "schedules": [
+        "41 6 * * 2"
+      ],
+      "triggers": [
         "push",
         "schedule",
         "workflow_dispatch"
@@ -2600,7 +4782,6 @@
     {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
-        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
         "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
       "authority": "read-only-or-advisory",
@@ -2611,11 +4792,9 @@
       ],
       "name": "Remote knowledge fabric",
       "path": ".github/workflows/remote-knowledge-fabric.yml",
-      "schedules": [
-        "17 6 * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
+        "push",
         "workflow_dispatch"
       ]
     },
@@ -2634,6 +4813,28 @@
         "pull_request",
         "push",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: repo-tracking-collect # #5219 leg (b): every run re-derives the full projection from source # state, so a stale in-flight refresh is worthless once a newer event # lands — cancel it instead of letting refresh runs queue up behind # the comment/event flurry. Pushes are atomic; the surviving run # re-derives and publishes the freshest projection. cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "repo-tracking-collect",
+      "path": ".github/workflows/repo-tracking-collect.yml",
+      "schedules": [
+        "23 7 * * *"
+      ],
+      "triggers": [
+        "pull_request_target",
+        "push",
+        "schedule",
+        "workflow_run"
       ]
     },
     {
@@ -2680,7 +4881,57 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
+      "concurrency": "group: repository-provisioner-${{ inputs.repo_name }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "provision"
+      ],
+      "name": "Repository Provisioner",
+      "path": ".github/workflows/repository-provisioner.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: org-private-repo-research-astute cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "provision"
+      ],
+      "name": "Research Astute Private Repository Provisioner",
+      "path": ".github/workflows/research-astute-private-repo-provisioner.yml",
+      "schedules": [],
+      "triggers": [
+        "push"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
       "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "research intake",
+      "path": ".github/workflows/research-intake.yml",
+      "schedules": [],
+      "triggers": [
+        "issue_comment",
+        "issues"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "validate"
@@ -2694,9 +4945,30 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: reviewer-metrics-collect cancel-in-progress: false # The refresh-PR step pushes a branch and opens a PR, so this job needs # write on contents + pull-requests (the first dispatched run failed at # that step on read-only permissions; collection itself is read-only).",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "Reviewer metrics collect",
+      "path": ".github/workflows/reviewer-metrics-collect.yml",
+      "schedules": [
+        "17 5 * * 1"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "",
+      "concurrency": "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }} cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}",
       "domain": "agentic-development",
       "jobs": [
         "provenance"
@@ -2728,6 +5000,25 @@
       ],
       "triggers": [
         "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "notify",
+        "sync"
+      ],
+      "name": "Sync Developer Roadmap",
+      "path": ".github/workflows/roadmap-sync.yml",
+      "schedules": [
+        "0 0 * * 1"
+      ],
+      "triggers": [
         "schedule",
         "workflow_dispatch"
       ]
@@ -2765,8 +5056,23 @@
       ],
       "name": "DeepSeek Self-Integrate",
       "path": ".github/workflows/self-integrate.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "group: shared-observer-poller cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "poll"
+      ],
+      "name": "Shared Observer Poller",
+      "path": ".github/workflows/shared-observer-poller.yml",
       "schedules": [
-        "17 */4 * * *"
+        "*/15 * * * *"
       ],
       "triggers": [
         "schedule",
@@ -2812,6 +5118,52 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "smoke"
+      ],
+      "name": "studysprint-apk-smoke",
+      "path": ".github/workflows/studysprint-apk-smoke.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "build-apk"
+      ],
+      "name": "studysprint-apk",
+      "path": ".github/workflows/studysprint-apk.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "proof"
+      ],
+      "name": "studysprint-strands-proof",
+      "path": ".github/workflows/studysprint-strands-proof.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
       ],
@@ -2828,6 +5180,44 @@
         "pull_request",
         "push",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "writer",
+      "concurrency": "group: surface-feeds-collect cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "surface-feeds-collect",
+      "path": ".github/workflows/surface-feeds-collect.yml",
+      "schedules": [
+        "41 6 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: swarm-admission-${{ github.event.issue.number }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "admit"
+      ],
+      "name": "swarm-admission",
+      "path": ".github/workflows/swarm-admission.yml",
+      "schedules": [],
+      "triggers": [
+        "issues"
       ]
     },
     {
@@ -2872,6 +5262,38 @@
       ]
     },
     {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tailscale-bridge-probe cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "tailscale-bridge-probe",
+      "path": ".github/workflows/tailscale-bridge-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: target-intake-${{ github.event.issue.number }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "intake"
+      ],
+      "name": "target intake",
+      "path": ".github/workflows/target-intake.yml",
+      "schedules": [],
+      "triggers": [
+        "issues"
+      ]
+    },
+    {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
@@ -2884,13 +5306,65 @@
       ],
       "name": "Team MVT — simultaneous provider lanes",
       "path": ".github/workflows/team-mvt.yml",
-      "schedules": [
-        "*/15 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
         "issues",
         "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: teammate-portal-status-publish cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "publish"
+      ],
+      "name": "teammate-portal-status-publish",
+      "path": ".github/workflows/teammate-portal-status-publish.yml",
+      "schedules": [
+        "17,47 * * * *"
+      ],
+      "triggers": [
+        "push",
         "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: telemetry-ingest cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "ingest"
+      ],
+      "name": "telemetry-ingest",
+      "path": ".github/workflows/telemetry-ingest.yml",
+      "schedules": [
+        "23 7 * * 3"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "engagement"
+      ],
+      "name": "temporal-engagement",
+      "path": ".github/workflows/temporal-engagement.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -2932,7 +5406,22 @@
     {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: termux-smoke-${{ github.ref }} cancel-in-progress: true",
+      "concurrency": "group: termux-remote-exec cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "exec"
+      ],
+      "name": "Termux remote exec (Hark lane)",
+      "path": ".github/workflows/termux-remote-exec.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: termux-smoke-${{ github.ref }} # Keep the validation cohort alive while automated master pushes continue. cancel-in-progress: false",
       "domain": "validation-security",
       "jobs": [
         "smoke"
@@ -2947,9 +5436,330 @@
       ]
     },
     {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tier1-engine-proof cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "proof"
+      ],
+      "name": "tier1 engine proof",
+      "path": ".github/workflows/tier1-engine-proof.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tinyfish-osint cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "tinyfish osint",
+      "path": ".github/workflows/tinyfish-osint.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
       "action_pins": [],
       "authority": "read-only-or-advisory",
-      "concurrency": "group: tribute-vercel-prod cancel-in-progress: true",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "collect"
+      ],
+      "name": "traffic-feed-collect",
+      "path": ".github/workflows/traffic-feed-collect.yml",
+      "schedules": [
+        "23 9 * * 2"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-auction-${{ github.event_name }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "delphi-emit",
+        "shadow",
+        "signals",
+        "test"
+      ],
+      "name": "tribute-auction",
+      "path": ".github/workflows/tribute-auction.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-audit-staleness cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "check"
+      ],
+      "name": "tribute-audit-staleness",
+      "path": ".github/workflows/tribute-audit-staleness.yml",
+      "schedules": [
+        "41 */2 * * *"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-dashboard-publish cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "enable-pages",
+        "pages",
+        "user-site",
+        "vercel"
+      ],
+      "name": "tribute-dashboard-deploy",
+      "path": ".github/workflows/tribute-dashboard-deploy.yml",
+      "schedules": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "publish-preview"
+      ],
+      "name": "Tribute Dashboard Preview",
+      "path": ".github/workflows/tribute-dashboard-preview.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "verify"
+      ],
+      "name": "tribute diff gate",
+      "path": ".github/workflows/tribute-diff-gate.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-execute cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "budget",
+        "claim",
+        "contribute",
+        "fail_closed",
+        "patch-zero-72"
+      ],
+      "name": "tribute execute",
+      "path": ".github/workflows/tribute-execute.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-followup cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "poll"
+      ],
+      "name": "tribute-followup",
+      "path": ".github/workflows/tribute-followup.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-llm-assist cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "assist"
+      ],
+      "name": "tribute-llm-assist",
+      "path": ".github/workflows/tribute-llm-assist.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-outcome-slo-${{ github.event_name }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "gate",
+        "test"
+      ],
+      "name": "tribute-outcome-slo",
+      "path": ".github/workflows/tribute-outcome-slo.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-participation cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "participate"
+      ],
+      "name": "tribute-participation",
+      "path": ".github/workflows/tribute-participation.yml",
+      "schedules": [
+        "23 7 * * *"
+      ],
+      "triggers": [
+        "repository_dispatch",
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "rerequest"
+      ],
+      "name": "tribute-rerequest",
+      "path": ".github/workflows/tribute-rerequest.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-scout cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "scout"
+      ],
+      "name": "tribute scout",
+      "path": ".github/workflows/tribute-scout.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-status-refresh cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "refresh"
+      ],
+      "name": "tribute-status-refresh",
+      "path": ".github/workflows/tribute-status-refresh.yml",
+      "schedules": [],
+      "triggers": [
+        "repository_dispatch",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "writer",
+      "concurrency": "group: tribute-system1-${{ github.event_name }}-${{ github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "delphi-emit",
+        "delphi-state",
+        "eval",
+        "route"
+      ],
+      "name": "tribute-system1",
+      "path": ".github/workflows/tribute-system1.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-telemetry-tests-${{ github.event.pull_request.number || github.ref }} cancel-in-progress: true",
+      "domain": "agentic-development",
+      "jobs": [
+        "regression"
+      ],
+      "name": "Tribute telemetry regression suite",
+      "path": ".github/workflows/tribute-telemetry-tests.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: tribute-vercel-prod cancel-in-progress: false",
       "domain": "agentic-development",
       "jobs": [
         "promote"
@@ -2971,11 +5781,71 @@
       ],
       "name": "Tunnel Canary",
       "path": ".github/workflows/tunnel-canary.yml",
-      "schedules": [
-        "17 * * * *"
-      ],
+      "schedules": [],
       "triggers": [
-        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "bounded-state-write",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "v2-gitlab-probe",
+      "path": ".github/workflows/v2-gitlab-probe.yml",
+      "schedules": [],
+      "triggers": []
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "",
+      "domain": "agentic-development",
+      "jobs": [
+        "pull"
+      ],
+      "name": "v2-snapshot-pull",
+      "path": ".github/workflows/v2-snapshot-pull.yml",
+      "schedules": [],
+      "triggers": []
+    },
+    {
+      "action_pins": [
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vantage-cost-report cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "report"
+      ],
+      "name": "Vantage cost report",
+      "path": ".github/workflows/vantage-cost-report.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "authority": "writer",
+      "concurrency": "group: venue-execution cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "execute"
+      ],
+      "name": "🏟️ Venue Execution (QUE",
+      "path": ".github/workflows/venue-execution.yml",
+      "schedules": [],
+      "triggers": [
+        "pull_request",
         "workflow_dispatch"
       ]
     },
@@ -2989,11 +5859,87 @@
       ],
       "name": "vercel-batch-deploy",
       "path": ".github/workflows/vercel-batch-deploy.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vercel-delphic-probe cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "probe"
+      ],
+      "name": "vercel-delphic-probe",
+      "path": ".github/workflows/vercel-delphic-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vercel-delphic-unlink cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "unlink"
+      ],
+      "name": "vercel-delphic-unlink",
+      "path": ".github/workflows/vercel-delphic-unlink.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vercel-git-unlink cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "unlink"
+      ],
+      "name": "vercel-git-unlink",
+      "path": ".github/workflows/vercel-git-unlink.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vercel-ignore-guard cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "guard"
+      ],
+      "name": "vercel-ignore-guard",
+      "path": ".github/workflows/vercel-ignore-guard.yml",
       "schedules": [
-        "23 * * * *"
+        "17 4 * * 2"
       ],
       "triggers": [
+        "push",
         "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: vercel-project-rename cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "rename"
+      ],
+      "name": "vercel-project-rename",
+      "path": ".github/workflows/vercel-project-rename.yml",
+      "schedules": [],
+      "triggers": [
         "workflow_dispatch"
       ]
     },
@@ -3007,6 +5953,23 @@
       ],
       "name": "vercel-quota-probe",
       "path": ".github/workflows/vercel-quota-probe.yml",
+      "schedules": [],
+      "triggers": [
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "bounded-state-write",
+      "concurrency": "group: video-render-${{ inputs.issue_number }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "render"
+      ],
+      "name": "video-render",
+      "path": ".github/workflows/video-render.yml",
       "schedules": [],
       "triggers": [
         "workflow_dispatch"
@@ -3035,8 +5998,7 @@
     {
       "action_pins": [
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
-        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-        "dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d"
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
       ],
       "authority": "read-only-or-advisory",
       "concurrency": "group: workflow-surface-policy-${{ github.event.pull_request.number || github.ref }} cancel-in-progress: true",
@@ -3051,6 +6013,27 @@
       "schedules": [],
       "triggers": [
         "pull_request"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+        "actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b"
+      ],
+      "authority": "writer",
+      "concurrency": "group: x-observatory-master cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "index"
+      ],
+      "name": "x observatory",
+      "path": ".github/workflows/x-observatory.yml",
+      "schedules": [
+        "23 5 * * 3"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
       ]
     }
   ]

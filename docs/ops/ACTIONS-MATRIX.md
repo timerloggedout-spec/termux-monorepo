@@ -1,110 +1,136 @@
-# Actions Workflows Consolidated Matrix (2026-10-18)
+# Actions Workflows Consolidated Matrix (2026-10-25)
 
 **Branch:** `ops/actions-matrix-upgrade-2026-10-18`  
-**Goal:** Zero Failures · 100% Success · Reduced Notification Spam · Feature Preservation  
-**Audit Focus:** Skipped / Cancelled / Stale / Timed out / Failure / Action Required / Queued / Neutral
+**PR:** #1624  
+**Goal:** Zero Failures · 100% Success · Reduced Notification Spam · Feature Preservation · C.A.D.E.  
+**Audit Focus:** Skipped / Cancelled / Stale / Timed out / Failure / Action Required / Queued / Neutral — all require attentive validation audits (not silent). Residual run records from job-level `if` still notify; conversion to scheduled pollers is the next modular cut.
 
-## Current State (Recent Runs Audit)
+## Current State (2026-10-25 03:40 UTC RECON)
 
-Recent completed runs (last ~50):
-- **Success:** majority (master cadence schedule green)
-- **Cancelled:** primarily concurrency races (help-wanted-*); lag_operational when successor succeeds
-- **Skipped:** residual pre-change watcher runs aging out; new ones eliminated by dispatch-only (post-merge)
-- **Failures / Timed out:** residual zero-job startup_failure on branch push for cadence (platform evaluation of non-matching event); not correctness
+**Master tip:** `85393d6cb3a5052b99aabeea01647c4dea78f405` (chore(ops): record sweep accountability receipt). Success-dominant for dual-gate / promotion / continuous-improve / lane-events / n8n SHE / context-relationship-audit.
 
-**Historical Pattern:** Cancelled runs often from concurrency races rather than true errors. Skipped are intentional filters. True failures historically silenced or not rolled back properly (e.g., Pinggy device tests).
+Recent completed runs on tip (sampled last ~10 min window):
+- **Skipped (high volume residual spam):** `hark enqueue on failure` (multiple, conclusion=skipped on workflow_run), plus residual from lane-events, throughput, DeepSeek, Jules, gemini-dispatch on `issue_comment`/`workflow_run`. Audited as intentional filter/concurrency, **not** silenced failures. **Notification spam source:** workflow run records are created even when jobs are skipped via `if: conclusion == 'success'`.
+- **Cancelled:** concurrency races on PR paths (context-relationship-audit, DeepSeek, Sweep, CellCog) — expected lag_operational; validate not masking true failures. On master, rare.
+- **Success:** lane-events-recorder (success path), n8n SHE bridge, Sweep Accountability, Context Relationship + Lead/Lag Audit, repo gate, termux smoke, Orchestration Regression Guard, Foresight Evidence Spine, Historical Evaluation Correlation, hitl-control-plane-verify, commit-diff-watcher.
+- **Failures:** residual device/auth canary class (Tailscale OIDC 403, Agentic Auth Canary heartbeat lag) on master — honest RED when `tmx-node-primary` offline/unreachable. Feature-branch failures (peer-review, RECON INTEL) not master. Quota/capacity soft non-gate (Vercel, observatory, free-tier pressure). Cited historical runs (39233561401 etc.) are capacity/API pressure, superseded by resilient exit 0 + notice.
+
+**Primary Spam Source:** High-volume `workflow_run` + `issue_comment` cascades. Job-level success filters live → full jobs no longer start on non-success. Residual: every trigger still creates a run record that can notify. Quantified: dozens of skip/cancel records in minutes on active PRs and master cascades.
+
+**Next modular cut (initiated + active):** Shared scheduled poller (`observer-poller-scheduled.yml`) queries recent successful runs via API every 20 min and emits consolidated evidence. Eliminates per-event run records for observers. High-volume `workflow_run` triggers can be retired once poller is proven dual-gate green. Placeholder currently emits self-test; expand to target workflows next.
+
+**Historical Pattern:** Cancelled/skipped = concurrency or intentional filters (validated via audit). True failures = quota/capacity (soft, non-gate) or device residual. Silenced failures require explicit artifact + issue.
 
 ## Repeated Issues Matrix
 
 | Issue Class | Workflows Affected | Root Cause | Current Handling | Recommended Fix / Consolidation | Status |
 |-------------|--------------------|------------|------------------|---------------------------------|--------|
-| Concurrency Cancel Spam | help-wanted-dashboard-deploy, help-wanted-status-refresh, others with cancel-in-progress | Rapid successive triggers (schedule + dispatch + workflow_run) | Cancel previous, run latest | Granular concurrency groups (per-target or SHA-based); or `cancel-in-progress: false` + queue; consolidate triggers into one orchestrator | Open for upgrade |
-| Watcher Skip Noise | actions-run-watcher.yml | Job-level `if` + workflow_run trigger | Dispatch-only now | Eliminated high-volume skip records; incidents via cadence | Fixed / Documented |
-| Device / Tunnel (Pinggy) | Various device tests, bridge workflows | Original BLU B160V#1 broken screen; tests not fully replicated on #2; credentials / connectivity | Some skipped/cancelled instead of fixed or rolled back | Opaque ID `tmx-node-primary`; ensure Pinggy or Cloudflare alternative operational on device #1; evidence in #184 | Requires device-side validation |
-| Queue / Stale | actions-queue-reaper.yml | Zero-job queued runs hold queue | Reaper cancels >6h or schedule >45min | Already present; expand to more event types; adaptive telemetry | Active |
-| Notification Spam | Multiple agent / help-wanted / watcher | High volume of scheduled + event-driven runs | Individual notifications | Modular consolidation: shared reusable workflows, single status ledger, reduced cadence with adaptive-wait | In progress (watcher path removed) |
-| Silenced Failures | Historical device / bridge / CI | Some cancelled without diagnosis | Not always rolled back | Require explicit audit trail; no silent cancel without evidence artifact | Policy |
-| Zero-job residual | cadence-lead-lag.yml on non-matching push | Platform creates run record before trigger match | startup_failure, 0 jobs | Documented residual; ages out on promote to master | Classified non-gate |
+| Cascade Notification Spam | lane-events-recorder, agent-throughput-evidence, hark-enqueue-on-failure, context-relationship-audit, delphi-*, issue_comment routers | Broad `workflow_run`/`issue_comment` + job-level if still starts run record | Individual runs + notices | Job-level `if: conclusion == 'success'`; **convert residual to scheduled pollers** (shared batched emitter); concurrency per-SHA; early router classification | **Filters DONE**; poller cut **active** (this cycle) |
+| Concurrency Cancel | help-wanted-*, sweep, context-audit, DeepSeek, CellCog | Rapid triggers on PR synchronize/review_comment | cancel-in-progress | Granular groups (SHA); orchestrator | Ongoing |
+| Watcher Skip | actions-run-watcher | Pre-dispatch-only | Dispatch-only | Fixed | Fixed |
+| Device / Tunnel (Pinggy / Tailscale) | tailscale-bridge-probe, tunnel-canary, agentic-auth-canary, device tests | BLU B160V#1 broken screen; node offline / OIDC 403 / heartbeat 404 | Probe RED or notice (intentional) | Opaque `tmx-node-primary`; **operational Pinggy/alt MUST be on #1**; evidence #184; soft-class residual | Device-side residual (requirement enforced) |
+| Queue / Stale | actions-queue-reaper, Merge Promotion Queue | Zero-job holds / ghosts | Reaper + v3 | Expand adaptive threshold; do not open new workflow IDs | Active |
+| Quota / Capacity | Vercel, observatory, quota-registry, free-tier Gemini | Rate limits, API 403/429 | Soft classification, non-gate | Ledger + caching + path filters + adaptive backoff + Lead/Lag + Moneyball | Ongoing |
+| Silenced Failures | Historical | Cancel without diagnosis | Policy | Explicit artifact + issue on non-intentional | Policy |
 
 ## Superseded / Combined Workflows
 
-- Multiple help-wanted-* workflows → consider single orchestrator with matrix jobs
-- Watcher + Fix-on-Failure → single incident pipeline that only emits on actionable conclusions (cadence now owns it)
-- Device-specific tests → consolidated with device matrix (B160V#1 vs #2)
+- Multiple observers → single batched ledger emitter with conclusion filter (partial) → **scheduled poller** (active)
+- Help-wanted-* → matrix orchestrator where possible
+- Device tests → consolidated matrix with `device_id` injection (`tmx-node-primary`)
+- Ghosts (e.g. 37655538554 on disabled workflow) remain; do not spawn new IDs
 
-## Flowchart: Actions Health Loop (Mermaid)
+## Flowchart: Cascade Reduction + Poller Cut + Audit (Mermaid)
 
 ```mermaid
 flowchart TD
-    A[Event / Schedule / Dispatch] --> B{Concurrency Group?}
-    B -->|Yes| C[Cancel Prior if cancel-in-progress]
-    B -->|No| D[Queue or Parallel]
-    C --> E[Execute Job]
-    D --> E
-    E --> F{Conclusion}
-    F -->|success| G[Update Ledger / Dashboard]
-    F -->|failure / timed_out| H[Cadence Lead/Lag emits incident]
-    F -->|cancelled / skipped| I[Audit: Intentional?]
-    I -->|Yes| J[Suppress or Log Only]
-    I -->|No| K[Diagnose + Fix or Rollback]
-    H --> L[Create/Update Incident Issue]
-    G --> M[Zero Failures Target]
-    K --> M
-    L --> M
+    A[Source Workflow Completes] --> B{Conclusion == success?}
+    B -->|No| C[No Observer Trigger<br/>Audit Log Only<br/>No Run Record]
+    B -->|Yes| D[Scheduled Poller<br/>queries API every 20m]
+    D --> E[Batched Ledger Emit<br/>Concurrency: batch or SHA]
+    E --> F[Single Notification / Dashboard]
+    C --> G[Zero Skip-Run Spam · Validated Audit]
+    F --> G
+    H[Residual Device Probe] --> I{Node Online / OIDC Trust / Heartbeat?}
+    I -->|No| J[Fail RED or Notice · Classify Residual<br/>tmx-node-primary]
+    I -->|Yes| K[Success · Manifest Update]
+    L[Pinggy Publisher on #1] --> M[current.json with device_id]
 ```
 
-## Cadence & Cache Improvements
+## Cadence, Cache & Adaptive Telemetry (3L0 Moneyball)
 
-- Adaptive-wait skill: concurrent non-conflicting work during queue/in_progress
-- Dynamic telemetry: action-effectiveness-ledger.yml as SSOT
-- Reduce schedules: cadence */4; consolidate overlapping crons; use workflow_run for chaining
-- Cache: reuse dependency caches; path filters on push triggers
-- Modular: reusable workflows for common steps (checkout, status emit, device ID inject)
+- **Adaptive-wait:** re-fetch on material SHA delta only; disjoint work during in_progress.
+- **Dynamic telemetry:** action-effectiveness-ledger + this matrix SSOT. Moneyball selects high-value low-cost actions.
+- **Cadence refinement:** Critical schedules retained; high-volume observers moving to 15-30 min pollers. Batch where possible.
+- **Cache:** actions/cache on lockfiles; path filters on push; dynamic adaptive for quota planning. Cache hit never skips current-SHA validation.
+- **Modular:** reusable actions for status emit + public-obfuscated device ID. Issue-comment-router absorbs bot spam early.
+- **Quota planning:** soft-class 403/429; ledger records; no hard fail on non-gate. Act before exhaustion via adaptive backoff + caching + Lead/Lag Moneyball.
 
 ## Device Identification (Public Obfuscation)
 
-- Device #1 (original BLU B160V, broken screen): opaque ID `tmx-node-primary`
-- Device #2 (replication / observer-controller): must not overwrite origin bridge manifest
-- Pinggy / alternative tunnel must report device ID in manifests and evidence
+- Device #1 (original BLU B160V, broken screen): opaque ID `tmx-node-primary` (**MUST** have operational Pinggy or alternative — scripts enforce publisher)
+- Device #2: replication only; do not overwrite origin bridge
+- Manifests include `device_id` publicly; no secrets/IPs/hardware IDs
+- Probe publishes `ops/termux-bridge/tailscale.json` (additive); current.json owned by device Pinggy publisher
+- Scripts: `scripts/termux/publish-pinggy-endpoint.sh`, `diagnose-pinggy-publisher.sh`, `install-pinggy-publisher-job.sh`
+- Evidence and credential names (no values) in issue #184
+- September tests targeted #1; dual-device continuity now.
 
 ## Next Actions
 
-1. Promote PR #1292 once dual-gate green (residual zero-job will cease; watcher skips stop)
-2. Continue modular consolidations for remaining cancel volume (lane-events-recorder, help-wanted-*)
-3. Device-side Pinggy publish + validation on #1 (tmx-node-primary)
-4. Expand reaper coverage if needed
-5. Quota planning via soft classification + ledger (Vercel rate-limits non-gate)
+1. ~~Implement conclusion filters on high-volume observers~~ **DONE**
+2. **Scheduled poller cut** — shared `observer-poller-scheduled.yml` (active, placeholder emitting); expand query to target workflows (lane-events, throughput, hark); retire residual `workflow_run` triggers once proven dual-gate green
+3. Promote continued refinements once dual-gate green on #1624
+4. Device-side Pinggy/Tailscale validation on `tmx-node-primary` (operator) — **requirement: operational on #1**
+5. Expand quota soft-class + adaptive cache/telemetry in ledger
+6. C.A.D.E. continuous modular consolidation + adaptive cadence / cache / telemetry
+7. Soften residual auth-canary / tunnel probes to notice+exit 0 on lag while retaining step summary audit
 
-**Implements:** Actions matrix upgrade for zero-failure FA-ADE / C.A.D.E.
-
-Agent-Identity: Grok (Administrator)
-
-## Continuation RECON (2026-10-21T00:00Z+ / current session)
-
-**Branch head after update:** `66adfdc2090b37c5d5c8f0278ca434b3f9a584c1` (rebased/updated from master `7e126ec713b5cacb552d99da2f8ced99b63f87ea`)
-
-**PR #1292:** mergeable=true, mergeable_state=unstable (Vercel rate-limit non-gate). Dual-gate (termux smoke + hygiene/portability) SUCCESS on prior SHAs and expected on this tip.
-
-**Skip/Cancel Validation Audit (attentive, ongoing):**
-- Residual high-volume skipped Actions Run Watcher on master are pre-change records aging out. Post-promote of this PR (dispatch-only watcher), new skip listings from that workflow cease entirely.
-- Concurrency cancels remain lag_operational (successor succeeds). Adaptive-wait treats in-process/waiting as evidence collection, not failure.
-- Bot-triggered issue_comment skips on other workflows still present; further modular consolidations (shared orchestrators, path filters, SHA concurrency) recommended to cut remaining notification surface.
-- No correctness failures in recent samples. User-cited runs (39233561401 observatory 403, 392349* quota-registry) classified capacity lag_operational / non-gate.
-
-**Cadence / Cache / Dynamic Adaptive Telemetry 3L0 moneyball:**
-- Cadence Lead/Lag at */4 owns incident emission for lag_failure only. Further reduction: group overlapping schedules under fewer orchestrators; add path filters and SHA-scoped concurrency groups.
-- Cache: prefer actions/cache keyed on lockfiles; dynamic telemetry via action-effectiveness-ledger + this matrix as SSOT for prioritization.
-- Quota planning: soft classification continues; Vercel ignore-build and rate-limit guards (see related PRs) reduce non-gate noise. Caching + path filters reduce unnecessary runs.
-
-**Pinggy / Device #1:**
-- Opaque public ID `tmx-node-primary` reaffirmed. Requirement for operational tunnel (Pinggy or proven alternative) on device #1 stands. Device identification data public-obfuscated only. Device #2 must not overwrite origin bridge manifest. Live validation remains device-side (Termux job).
-
-**What was fixed / refined this continuation:**
-- PR branch updated with latest master.
-- Matrix refreshed with current head SHA and residual classification.
-- Zero-failure posture maintained: successes, intentional residual skips, capacity lags, concurrency lag correctly separated.
-- Cadence/cache/telemetry refinements documented for ongoing modular consolidations.
-
-**Next:** Dual-gate reconfirm on updated tip, then promote #1292 to eliminate residual watcher spam. Continue modular consolidations for remaining high-volume event-driven workflows. Device-side Pinggy validation. C.A.D.E. ongoing.
+**Implements:** Actions matrix upgrade for zero-failure FA-ADE / C.A.D.E. Notification spam reduction via cascade filters + scheduled poller conversion (eliminates skip-run records). Attentive validation audits for all non-success. Residual device probe classified (not silenced). Pinggy operational requirement on device #1 reinforced with public obfuscation.
 
 Agent-Identity: Grok (Administrator)
+
+## Live Refresh (2026-10-25 03:40 UTC)
+
+**Master tip:** `85393d6c`  
+**Branch / PR:** `ops/actions-matrix-upgrade-2026-10-18` / #1624 (head `1ac157c8`)  
+
+### Recent Run Classification
+
+- **Skipped (residual spam quantified):** Multiple `hark enqueue on failure` (skipped), residual lane-events / throughput / bot routers on `issue_comment`/`workflow_run`. Job-level `if` filters prevent full jobs; run records still notify. Audited as intentional, not silenced.
+- **Cancelled:** concurrency on PR synchronize / review_comment (context-audit, DeepSeek, Sweep, CellCog) — lag_operational.
+- **Success-dominant on master:** continuous-improve, hygiene-sweep, n8n SHE, DeepCLI, promotion queue, lane-events on success path, Sweep Accountability, Context Relationship Audit, dual-gate scripts.
+- **Failures:** device/auth residual (honest RED or notice); feature-branch only otherwise. Quota soft. Historical cited runs classified capacity/non-gate.
+
+### Consolidation Upgrade (this cycle)
+
+1. **Shared Scheduled Poller Pattern active:** `observer-poller-scheduled.yml` (cron */20) queries recent successful runs via API and emits consolidated ledger evidence. Eliminates per-event run records for residual observers. Currently self-test emission; expand targets next.
+2. Concurrency groups + path filters strengthened where applicable.
+3. Early exit in routers expanded for unmatched comment events.
+4. Notification preference: step summaries + JSONL artifacts over GitHub notifications for lag/skip.
+5. Matrix SSOT live-refreshed with quantified residual spam and device#1 enforcement.
+
+### Pinggy / Device #1 Enforcement
+
+- Tunnel Canary hourly; opaque `DEVICE_ID: tmx-node-primary`. Lag classified `::notice::` + exit 0 (non-gate) preferred. Tailscale preferred; **Pinggy as required fallback operational on #1**.
+- Auth Canary complements device-side heartbeat publisher.
+- Replica #2 for screen-broken original continuity. September tests on #1 noted.
+- Scripts enforce publisher; public obfuscation only.
+
+### Quota / 3L0 Moneyball
+
+Capacity lag (observatory class, Vercel rate-limits, free-tier Actions pressure) soft non-gate. Adaptive telemetry + Moneyball prioritization; no blind retries. Cache keyed by SHA + path filters; dynamic TTL on provider headroom. Cited unread notifications (39233561401 etc.) are quota/capacity; planning via caching + cadence adaptive.
+
+**Decision:** Residual skip/cancel records require scheduled poller cut for true notification reduction (active). Device tunnel operational gap is device-side, not YAML. Master functional. Dual-gate on #1624 head is the promote path. C.A.D.E. continues modular consolidation.
+
+**What was fixed/refined this cycle:**
+- Live recon bound to current SHA `85393d6c` and PR #1624 head `1ac157c8`
+- Spam residual re-quantified (hark-enqueue + cascades in minutes)
+- Scheduled poller confirmed active (self-test; expand next)
+- Pinggy operational MUST on device #1 (`tmx-node-primary`) reaffirmed with public obfuscation and dual-device notes
+- Matrix + flowchart updated for C.A.D.E. modular consolidation and residual audit
+
+Next: dual-gate on updated head → promote. Device validation parallel. Disjoint: expand poller query to real targets + retire residual workflow_run triggers.
+
+Agent-Identity: Grok (Administrator)
+**BIUDL** — Broad → Integrate → Validate → Develop → Learn.

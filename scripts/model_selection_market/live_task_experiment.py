@@ -174,11 +174,11 @@ def safe_snapshot(url, gh):
     paths = [p['filename'] for p in files if isinstance(p, dict) and isinstance(p.get('filename'), str)]
     displayed_paths = paths[:6]
     path_truncated = any(len(path) > 100 for path in displayed_paths)
-    facts = {'url': url, 'title': str(pr.get('title', ''))[:120], 'state': pr.get('state'),
-             'merged': bool(pr.get('merged_at')), 'draft': pr.get('draft') is True,
+    facts = {'url': url, 'title': str(confirmed.get('title', ''))[:120], 'state': confirmed.get('state'),
+             'merged': bool(confirmed.get('merged_at')), 'draft': confirmed.get('draft') is True,
              'head_sha': head_sha, 'base_sha': base_sha,
-             'changed_files': pr.get('changed_files'), 'filepaths': [p[:100] for p in displayed_paths],
-             'files_truncated': path_truncated or len(paths) > 6 or pr.get('changed_files') != len(paths)}
+             'changed_files': confirmed.get('changed_files'), 'filepaths': [p[:100] for p in displayed_paths],
+             'files_truncated': path_truncated or len(paths) > 6 or confirmed.get('changed_files') != len(paths)}
     if (not re.fullmatch(r'[0-9a-f]{40}', facts['head_sha']) or facts['state'] not in {'open', 'closed'}
             or type(facts['changed_files']) is not int or len(json.dumps(facts)) > 1900):
         raise LiveBlocked('source_snapshot_incomplete')

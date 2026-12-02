@@ -87,7 +87,7 @@ def test_duplicate_attempt_blocks_repeat_dispatch_and_unsent_release(tmp_path):
     assert mgr.reconcile(token, actual=0) == "released"
 
 
-def test_cooldown_persists_and_refresh_does_not_release_inflight(tmp_path):
+def test_cooldown_persists_and_refresh_does_not_release_inflight(tmp_path, monkeypatch):
     records, db = evidence(tmp_path), tmp_path / "q.sqlite"
     mgr = QuotaAdmission(records, db)
     token = mgr.reserve("openrouter", "openrouter/model-fixture")
@@ -99,7 +99,10 @@ def test_cooldown_persists_and_refresh_does_not_release_inflight(tmp_path):
     with pytest.raises(AdmissionDenied, match="cooldown"):
         mgr.reserve("openrouter", "openrouter/model-fixture")
     assert mgr.reconcile(token, ambiguous=True) == "charged"
-    with pytest.raises(AdmissionDenied):
+    from llm_api_hub.server import admission as admission_module
+    real_time = admission_module.time.time
+    monkeypatch.setattr(admission_module.time, "time", lambda: real_time() + 91)
+    with pytest.raises(AdmissionDenied, match="quota_exhausted"):
         mgr.reserve("openrouter", "openrouter/model-fixture")
 
 
@@ -126,9 +129,9 @@ def test_actual_tokens_partial_and_unknown_usage_hold_reservation(tmp_path):
 def test_shared_scope_across_models_and_binding_checks():
     obs = {"status": "observed", "scope": "account", "scope_status": "caller_declared_unverified",
            "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "provider_family": "p", "signals": {"remaining_requests": 2}}
-    with pytest.raises(AdmissionDenied):
+    with pytest.raises(AdmissionDenied, match="provider_model_mapping_unverified"):
         bind_canonical_observation(obs, account_id="acct", provider="p", model="m",
-                                  remaining_field="remaining_requests", reset_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                                  remaining_field="remaining_requests", reset_at=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1)).isoformat(),
                                   verified_account=True, verified_free_account=True)
     bound = bind_canonical_observation(obs, account_id="acct", provider="p", model="m",
           remaining_field="remaining_requests", reset_at=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1)).isoformat(),

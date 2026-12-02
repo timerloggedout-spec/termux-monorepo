@@ -109,6 +109,22 @@ def test_stable_snapshot_records_head_and_base_revisions(monkeypatch):
     assert facts["head_sha"] == head and facts["base_sha"] == base
 
 
+def test_snapshot_uses_confirmed_mutable_pr_metadata(monkeypatch):
+    head, base = "a" * 40, "b" * 40
+    initial = {"base": {"repo": {"private": False}, "sha": base},
+               "head": {"sha": head}, "title": "initial title", "state": "open",
+               "merged_at": None, "draft": False, "changed_files": 1}
+    confirmed = {**initial, "title": "confirmed title", "draft": True}
+    responses = [initial, [{"filename": "src/fixture.py"}], confirmed]
+    monkeypatch.setattr(mod, "gh_json", lambda *_: responses.pop(0))
+
+    facts = mod.safe_snapshot("https://github.com/example/repo/pull/12", "gh")
+
+    assert facts["title"] == "confirmed title"
+    assert facts["draft"] is True
+    assert facts["state"] == "open" and facts["changed_files"] == 1
+
+
 def test_snapshot_flags_long_path_truncation(monkeypatch):
     head, base = "a" * 40, "b" * 40
     pr = {"base": {"repo": {"private": False}, "sha": base},
@@ -149,12 +165,6 @@ def test_runner_blocks_without_shared_doe_cohort_before_collection_or_provider_c
     monkeypatch.setattr(mod.urllib.request, 'build_opener', forbidden)
     monkeypatch.setattr(mod, 'execute_pilot', forbidden)
     catalog = tmp_path / 'catalog.json'
-    catalog.write_text(json.dumps({
-        'observed_at': dt.datetime.now(dt.timezone.utc).isoformat(),
-        'models': [{'provider': 'openrouter', 'id': 'fixture:free',
-                    'pricing_classification': 'free_zero_price',
-                    'pricing': {'prompt': '0', 'completion': '0'}}],
-    }))
     args = Namespace(output=str(tmp_path / 'out'), gh_command='gh', pairs_per_context=1,
                      exclude_pr='1541', mode='pilot', catalog=str(catalog), model='fixture:free')
     assert mod.run(args) == 0

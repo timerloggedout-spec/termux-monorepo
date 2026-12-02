@@ -1,6 +1,6 @@
 {
  "schema": "que-queue-feed/v1",
- "generated_at": "2026-12-02T15:02:39Z",
+ "generated_at": "2026-12-02T15:15:38Z",
  "provenance": {
   "producer": "optimizations-assurance (QUE lead) via que-feed-collect",
   "design_input": "Stagefoil \u2014 the desk-flow template brand (Registry issuance PR #4817) \u2014 agent-browser-clerk pattern (D2 candidate B learnings); the Desk as interactive-flow + routing template, agent-operated",
@@ -10,13 +10,10 @@
   "tiers": {
    "1": {
     "tier": 1,
-    "queued": 6,
+    "queued": 0,
     "in_progress": 2,
-    "oldest_queued_at": "2026-12-02T15:01:48Z",
-    "by_workflow_queued": {
-     "PR scope guard": 4,
-     "repo gate": 2
-    }
+    "oldest_queued_at": null,
+    "by_workflow_queued": {}
    },
    "2": {
     "tier": 2,
@@ -34,56 +31,108 @@
    },
    "4": {
     "tier": 4,
-    "queued": 89,
-    "in_progress": 9,
-    "oldest_queued_at": "2026-12-02T14:58:35Z",
+    "queued": 8,
+    "in_progress": 11,
+    "oldest_queued_at": "2026-12-02T15:14:32Z",
     "by_workflow_queued": {
-     "Agent Throughput Evidence": 28,
-     "PR evidence evaluation": 3,
-     "DO Statement Style": 5,
-     "lane events recorder": 10,
-     "Action Effectiveness Ledger": 3,
-     "Agent PR Jules Handoff": 2,
-     "Lane matrix event-driven inventory": 2,
-     "termux smoke": 2,
-     "PR Change Effectiveness Ledger": 2,
-     "Sweep Accountability": 4,
-     "Agent Readability Source Contract": 1,
-     "PR production ledger": 4,
-     "Repository development evaluation": 2,
-     "DeepSeek CI \u2013 Agentic Automation": 2,
-     "CellCog review": 2,
-     "Peer review orchestrator": 2,
-     "Agent review \u2192 auto Jules": 8,
-     "RECON INTEL discovery": 1,
-     "Workflow Surface Policy": 1,
-     "Context Relationship + Lead/Lag Audit": 2,
-     "n8n SHE bridge": 1,
-     "Reviewer metrics collect": 1,
-     "Audit Cycle \u2014 Single PR Feed-Forward": 1
+     "termux smoke": 1,
+     "Context Relationship + Lead/Lag Audit": 1,
+     "que-cadence-kick": 1,
+     "quota-allocation-planner": 1,
+     "telemetry-ingest": 1,
+     "quota-served-probe": 1,
+     "quota-analysis": 1,
+     "Quota Dispatch Tree": 1
     }
    }
   },
   "totals": {
-   "queued": 95,
-   "in_progress": 12
+   "queued": 8,
+   "in_progress": 14
   },
-  "wedged_ancient": [],
+  "wedged_ancient": [
+   {
+    "id": 45574652539,
+    "workflow": "termux smoke",
+    "created_at": "2026-11-25T08:15:08Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652539"
+   },
+   {
+    "id": 45574652261,
+    "workflow": "repo gate",
+    "created_at": "2026-11-25T08:15:08Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652261"
+   },
+   {
+    "id": 44879580896,
+    "workflow": "Agent PR Jules Handoff",
+    "created_at": "2026-11-21T07:17:51Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580896"
+   },
+   {
+    "id": 44879580866,
+    "workflow": "PR Change Effectiveness Ledger",
+    "created_at": "2026-11-21T07:17:51Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580866"
+   },
+   {
+    "id": 44879580877,
+    "workflow": "PR scope guard",
+    "created_at": "2026-11-21T07:17:51Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580877"
+   },
+   {
+    "id": 44879580844,
+    "workflow": "Advisory GitHub Actions lint",
+    "created_at": "2026-11-21T07:17:51Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580844"
+   },
+   {
+    "id": 44697056321,
+    "workflow": "DO Statement Style",
+    "created_at": "2026-11-20T07:43:25Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056321"
+   },
+   {
+    "id": 44697056380,
+    "workflow": "PR scope guard",
+    "created_at": "2026-11-20T07:43:25Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056380"
+   },
+   {
+    "id": 36803855107,
+    "workflow": "PR production ledger",
+    "created_at": "2026-10-01T02:01:22Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803855107"
+   },
+   {
+    "id": 36803852632,
+    "workflow": "Peer review orchestrator",
+    "created_at": "2026-10-01T02:01:19Z",
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803852632"
+   }
+  ],
   "tier_basis": {
    "population": "actions-runs (queued \u2227 in_progress)",
    "explicit": {
-    "1": 8,
+    "1": 2,
     "2": 1,
     "3": 0,
     "4": 0
    },
-   "explicit_total": 9,
-   "default_t4": 98,
+   "explicit_total": 3,
+   "default_t4": 19,
    "unmatched": 0,
-   "ancient_excluded": 0,
-   "operator_excluded": 0
+   "ancient_excluded": 10,
+   "operator_excluded": 1
   },
-  "operator_excluded": []
+  "operator_excluded": [
+   {
+    "id": 37655538554,
+    "workflow": "Merge Promotion Queue",
+    "class": "ghost-never-queued"
+   }
+  ]
  },
  "dispatch_claims": {
   "source": "ops/challenge/dispatch-state-feed.json",
@@ -1365,67 +1414,67 @@
  },
  "source_freshness": {
   "schema": "que.source-freshness/v1",
-  "generated_at": "2026-12-02T15:02:39Z",
+  "generated_at": "2026-12-02T15:15:38Z",
   "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
   "counts": {
-   "STALE": 3,
-   "FRESH": 1,
+   "FRESH": 2,
+   "STALE": 2,
    "UNVERIFIABLE": 1
   },
   "sources": {
    "que-feed-collect": {
     "source_ref": "ops/que/feeds/que-queue-feed.json",
-    "generated_at": "2026-12-02T15:02:39Z",
-    "observed_at": "2026-12-02T15:02:39Z",
+    "generated_at": "2026-12-02T15:15:38Z",
+    "observed_at": "2026-12-02T15:15:38Z",
     "expected_cadence_min": 10,
     "tolerance_min": 5,
-    "previous_cycle_at": "2026-12-02T14:15:25Z",
-    "cycle_gap_min": 47.2,
-    "health": "STALE",
+    "previous_cycle_at": "2026-12-02T15:02:39Z",
+    "cycle_gap_min": 13.0,
+    "health": "FRESH",
     "health_basis": "gap since previous cycle watermark",
-    "sha": "eaa6bf3ef45285493fbade7faf75838412a3dc7f",
-    "run_id": "46909407032"
+    "sha": "5c9c5fdf8abcefac10ac2baf5679109e3b82d2da",
+    "run_id": "46912323455"
    },
    "dispatch-state-feed": {
     "source_ref": "ops/challenge/dispatch-state-feed.json",
-    "observed_at": "2026-12-02T15:02:39Z",
+    "observed_at": "2026-12-02T15:15:38Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "eaa6bf3ef45285493fbade7faf75838412a3dc7f",
+    "sha": "5c9c5fdf8abcefac10ac2baf5679109e3b82d2da",
     "generated_at": "2026-12-02T13:52:44Z",
-    "age_min": 69.9,
+    "age_min": 82.9,
     "health": "STALE"
    },
    "stall-gap-feed": {
     "source_ref": "ops/que/feeds/stall-gap-feed.json",
-    "observed_at": "2026-12-02T15:02:39Z",
+    "observed_at": "2026-12-02T15:15:38Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "eaa6bf3ef45285493fbade7faf75838412a3dc7f",
+    "sha": "5c9c5fdf8abcefac10ac2baf5679109e3b82d2da",
     "generated_at": "2026-12-02T13:52:44Z",
-    "age_min": 69.9,
+    "age_min": 82.9,
     "health": "STALE"
    },
    "opportunity-priority": {
     "source_ref": "ops/que/feeds/opportunity-priority.json",
-    "observed_at": "2026-12-02T15:02:39Z",
+    "observed_at": "2026-12-02T15:15:38Z",
     "expected_cadence_min": 720,
     "tolerance_min": 0,
-    "sha": "eaa6bf3ef45285493fbade7faf75838412a3dc7f",
+    "sha": "5c9c5fdf8abcefac10ac2baf5679109e3b82d2da",
     "generated_at": "2026-12-02T04:32:31Z",
-    "age_min": 630.1,
+    "age_min": 643.1,
     "health": "FRESH"
    },
    "governor-events": {
     "source_ref": "ops/que/events/governor-events-*.jsonl",
-    "observed_at": "2026-12-02T15:02:39Z",
+    "observed_at": "2026-12-02T15:15:38Z",
     "generated_at": "2026-11-30T10:13:53Z",
-    "age_min": 3168.8,
+    "age_min": 3181.8,
     "expected_cadence_min": null,
     "tolerance_min": null,
     "health": "UNVERIFIABLE",
     "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-    "sha": "eaa6bf3ef45285493fbade7faf75838412a3dc7f"
+    "sha": "5c9c5fdf8abcefac10ac2baf5679109e3b82d2da"
    }
   }
  }

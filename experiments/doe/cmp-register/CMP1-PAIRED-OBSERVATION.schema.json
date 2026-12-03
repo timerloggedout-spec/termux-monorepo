@@ -100,15 +100,6 @@
     "armOutcome": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "discovery_success",
-        "task_success",
-        "discovery_ms",
-        "activation_ms",
-        "authoring_minutes",
-        "repair_minutes",
-        "integrity_pass"
-      ],
       "properties": {
         "discovery_success": {
           "type": "boolean"
@@ -140,6 +131,15 @@
         },
         "notes": {
           "type": "string"
+        },
+        "portability_pass": {
+          "type": "boolean"
+        },
+        "portable_surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },

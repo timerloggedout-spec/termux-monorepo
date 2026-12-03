@@ -558,6 +558,7 @@ jobs:
           SELECTION_REASON: ${{ steps.builder-generic.outputs.selection_reason || steps.arm.outputs.selection_reason }}
           QUOTA_CLASS: ${{ inputs.quota_class || 'primary' }}
         run: |
+          set -euo pipefail
           # Rotation stamp fan-out (#5151 + DoE stamp set c.6786076278):
           # the stamp lands where DoE pool accounting reads it — the
           # HindSight/Provenance path via dispatch-stamp-fanout.yml

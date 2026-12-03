@@ -44,3 +44,5 @@ The Strategy stage is the integration seam for versioned reasoning-style profile
 ## If you change this
 
 Run the standalone `termux-brain` format/check/test/Clippy workflow and preserve the extension contract and run/cycle/attempt identity semantics. See [Change and Validate](../../processes/change-and-validate.md).
+
+The companion [Cognitive Strategy Engine skill](../../../../.agents/skills/cognitive-strategy-engine/SKILL.md) defines explicit reasoning operators and reusable strategy patterns. The [operator registry](../../../ops/COGNITIVE-STRATEGY-OPERATORS.md) complements the TSO style taxonomy. The skill remains advisory: Brain's Strategy-stage contract and existing subsystem authorities govern runtime behavior.

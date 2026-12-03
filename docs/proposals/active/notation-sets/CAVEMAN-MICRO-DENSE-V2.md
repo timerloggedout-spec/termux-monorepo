@@ -371,3 +371,23 @@ The proposed `zero precedence` statement needs an operator grammar and parenthes
 The frame reuses `⊗` and `▶` in roles that need explicit alignment with their registered meanings.
 
 SG007 invokes `⊩` and `≟` before registration, which conflicts with the mandate's registered-symbol requirement. Preserve the supplied row and defer resolution to Linguist.
+
+
+## Domain notation extension — Dirac Bra–Ket (NSE-025 candidate)
+
+**Domain:** quantum mechanics · quantum information · complex linear algebra. **Disposition:** candidate notation family; Linguist class ruling pending. Full source-backed semantics, Unicode/TeX representation, FOSS survey, and acceptance tests: [BRA-KET-RESEARCH.md](BRA-KET-RESEARCH.md).
+
+| Construct | Canonical form | Typed meaning | Matrice disposition |
+|---|---|---|---|
+| Ket | &#124;ψ⟩ | vector in complex Hilbert space | candidate domain notation |
+| Bra | ⟨φ&#124; | dual vector / adjoint-associated covector | candidate domain notation |
+| Inner product | ⟨φ&#124;ψ⟩ | scalar pairing | candidate symbolic expression |
+| Outer product | &#124;ψ⟩⟨φ&#124; | linear operator | candidate symbolic expression |
+| Matrix element | ⟨φ&#124;A&#124;ψ⟩ | scalar operator matrix element | candidate symbolic expression |
+| Adjoint | A† | Hilbert-space adjoint | candidate formal operator; Linguist ruling pending |
+| Tensor product | &#124;ψ⟩ ⊗ &#124;φ⟩ | composite vector | math-register use of existing ⊗; repository Siglary meaning remains scoped separately |
+| Rank-one projector | &#124;ψ⟩⟨ψ| | projector for normalized &#124;ψ⟩ | candidate symbolic expression |
+
+**Class boundary:** ⟨, |, and ⟩ function as structural delimiters. Keep them outside the pictographic GLYPH inventory and route their formal-class assignment to Linguist. This entry preserves the current three-class Siglary taxonomy and requests Linguist ruling before any class expansion. The Nomenclature Matrix records the constructs as symbolic_notation labels; each new record remains candidate.
+
+**Register boundary:** ⊗ denotes tensor product in the mathematical register. The existing Siglary repository-register meaning “constrained combine” remains unchanged and separately scoped.

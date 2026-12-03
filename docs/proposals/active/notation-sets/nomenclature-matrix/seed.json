@@ -126,6 +126,62 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9114",
       "source_type": "standard",
       "authority": "IETF"
+    },
+    {
+      "source_id": "microsoft-quantum-dirac-notation",
+      "title": "Microsoft Quantum — Dirac notation",
+      "url": "https://quantum.microsoft.com/en-us/insights/education/concepts/dirac-notation",
+      "source_type": "technical_documentation",
+      "authority": "Microsoft Quantum"
+    },
+    {
+      "source_id": "qm-qft-bra-ket-notation",
+      "title": "Bra–Ket Notation",
+      "url": "https://qm.qft.org/learn/bra-ket-notation/",
+      "source_type": "mathematical_reference",
+      "authority": "Quantum Mechanics / QFT educational reference"
+    },
+    {
+      "source_id": "qm-qft-dirac-linear-algebra",
+      "title": "Dirac Notation as Linear Algebra",
+      "url": "https://qm.qft.org/math-toolkit/dirac-notation-as-linear-algebra/",
+      "source_type": "mathematical_reference",
+      "authority": "Quantum Mechanics / QFT educational reference"
+    },
+    {
+      "source_id": "sympy-latex-dirac-parser",
+      "title": "SymPy LaTeX parsing — bra, ket, inner and outer products",
+      "url": "https://docs.sympy.org/latest/modules/parsing.html",
+      "source_type": "open_source_technical_documentation",
+      "authority": "SymPy Development Team; BSD-3-Clause"
+    },
+    {
+      "source_id": "qutip-guide-basics",
+      "title": "QuTiP Guide — quantum objects, matrix elements, overlaps, projectors and tensor structures",
+      "url": "https://qutip.readthedocs.io/en/latest/guide/guide-basics.html",
+      "source_type": "open_source_technical_documentation",
+      "authority": "QuTiP Developers; BSD-3-Clause"
+    },
+    {
+      "source_id": "katex-bra-ket-supported",
+      "title": "KaTeX Supported Functions — Bra-ket Notation",
+      "url": "https://katex.org/docs/supported.html",
+      "source_type": "open_source_technical_documentation",
+      "authority": "KaTeX; MIT"
+    },
+    {
+      "source_id": "mathjax-tex-macros",
+      "title": "MathJax TeX macros — braket and physics macro families",
+      "url": "https://docs.mathjax.org/en/latest/input/tex/macros/index.html",
+      "source_type": "open_source_technical_documentation",
+      "authority": "MathJax Consortium; Apache-2.0"
+    },
+    {
+      "source_id": "ctan-braket",
+      "title": "CTAN braket — Dirac bra-ket and set notations",
+      "url": "https://ctan.org/pkg/braket",
+      "source_type": "open_source_package_catalogue",
+      "authority": "CTAN package record; Public Domain Software"
     }
   ],
   "concepts": [
@@ -1593,6 +1649,150 @@
         "owner-order-comms-matrices-2026-11-19",
         "issue-320",
         "rfc-9000"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.ket",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "ket",
+      "definition": "A ket denotes a vector in a complex Hilbert space. Its coordinate column is basis-dependent representation data, not the abstract vector itself.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.bra",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "bra",
+      "definition": "A bra is the dual vector associated with a ket by the Hilbert-space adjoint; under the physics convention it acts linearly on kets and is conjugate-linear in its source ket.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.inner_product",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "inner product",
+      "definition": "A bra applied to a ket yields a complex scalar; under the physics convention the expression is conjugate-linear in its bra argument and linear in its ket argument.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.outer_product",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "outer product",
+      "definition": "A ket followed by a bra denotes a linear operator; operand order determines the map and is semantically significant.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.matrix_element",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "operator matrix element",
+      "definition": "A bra, operator, and ket form a scalar matrix element with the operator acting on the ket before the bra pairing.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.adjoint",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "adjoint",
+      "definition": "The Hilbert-space adjoint conjugates and transposes a coordinate representation and reverses product order.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.tensor_product",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "tensor product",
+      "definition": "The tensor product combines vectors from component Hilbert spaces into a vector in their composite tensor-product space.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "concept_id": "dirac_notation.rank_one_projector",
+      "domain_id": "quantum_mechanics.dirac_notation",
+      "preferred_label": "rank-one projector",
+      "definition": "For a normalized ket, the ket-bra outer product defines the rank-one orthogonal projector onto the state.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
       ]
     }
   ],
@@ -3963,6 +4163,166 @@
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
         "issue-320"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-ket-form",
+      "concept_id": "dirac_notation.ket",
+      "text": "|ψ⟩",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-bra-form",
+      "concept_id": "dirac_notation.bra",
+      "text": "⟨φ|",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-inner-product-form",
+      "concept_id": "dirac_notation.inner_product",
+      "text": "⟨φ|ψ⟩",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-outer-product-form",
+      "concept_id": "dirac_notation.outer_product",
+      "text": "|ψ⟩⟨φ|",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-matrix-element-form",
+      "concept_id": "dirac_notation.matrix_element",
+      "text": "⟨φ|A|ψ⟩",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-adjoint-form",
+      "concept_id": "dirac_notation.adjoint",
+      "text": "A†",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-tensor-product-form",
+      "concept_id": "dirac_notation.tensor_product",
+      "text": "|ψ⟩ ⊗ |φ⟩",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
+      ]
+    },
+    {
+      "label_id": "lbl-dirac-rank-one-projector-form",
+      "concept_id": "dirac_notation.rank_one_projector",
+      "text": "|ψ⟩⟨ψ|",
+      "label_type": "symbolic_notation",
+      "language": "und",
+      "audience": "expert",
+      "register": "mathematical",
+      "status": "candidate",
+      "source_ids": [
+        "microsoft-quantum-dirac-notation",
+        "qm-qft-bra-ket-notation",
+        "qm-qft-dirac-linear-algebra",
+        "sympy-latex-dirac-parser",
+        "qutip-guide-basics",
+        "katex-bra-ket-supported",
+        "mathjax-tex-macros",
+        "ctan-braket"
       ]
     }
   ],

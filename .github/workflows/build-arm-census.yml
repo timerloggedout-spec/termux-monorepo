@@ -189,17 +189,17 @@ jobs:
         env:
           RECEIPT_INFERENCE_PROVIDER: "multi-provider arm census"
           RECEIPT_MODEL: "per-arm model from ops/dispatch/build-arms.json"
-          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "\${{ inputs.arm || 'all-registry-arms' }}"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "${{ inputs.arm || 'all-registry-arms' }}"
           RECEIPT_CONTEXT_AVAILABLE: "ops/dispatch/build-arms.json + bounded provider smoke results"
-          RECEIPT_ROUTING: "\${{ github.event_name }}"
+          RECEIPT_ROUTING: "${{ github.event_name }}"
           RECEIPT_PROMPT_TOOL_REFS: "scripts/ops/build_arm_census.py; ops/dispatch/build-arms.json"
         run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
       - name: Upload workflow provenance
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: workflow-provenance-\${{ github.run_id }}-\${{ github.run_attempt }}
-          path: \${{ runner.temp }}/workflow-provenance.json
+          name: workflow-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-provenance.json
           if-no-files-found: error
           retention-days: 7
 

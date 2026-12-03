@@ -121,3 +121,11 @@ def test_probe_rotation_caps_at_universe_size():
     assert selected == entries
     assert len(set(selected)) == total
     assert (start, next_offset) == (0, 0)
+
+
+def test_universe_generation_clock_does_not_change_fingerprint():
+    universe, db, probes = inputs()
+    first = build_pool(universe, db, probes, "db-sha", now=NOW)
+    refreshed = {**universe, "generated_at": "2026-12-03T11:59:00+00:00"}
+    second = build_pool(refreshed, db, probes, "db-sha", now=NOW)
+    assert first["fingerprint"] == second["fingerprint"]

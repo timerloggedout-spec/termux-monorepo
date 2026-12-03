@@ -54,7 +54,7 @@ Use the smallest repository-native skill that fills the evidence gap. If an exte
 - `termux-mcp-project-steward.skill` → adopted as `.agents/skills/termux-mcp-project-steward/SKILL.md`; its two companion templates are restored under `.agents/skills/termux-mcp-project-steward/templates/`.
 - `context-relationship-graph_2.skill` → adopted baseline for the repository relationship-graph contract; the tracked repository skill includes subsequent repository-specific extensions.
 - The older `context-relationship-graph.skill` remains an earlier reference edition.
-- Loopy bounded Observe → Choose → Act → Verify → Record → Repeat semantics are adapted into the repository-native WAIT loop.
+- Loopy bounded Observe → Choose → Act → Verify → Record → Repeat semantics map to `adaptive-feedback-cycle`; `adaptive-wait` owns observation cadence, and `RUNTIME-WATCHER-LOOP.md` owns asynchronous execution evidence.
 - `timerloggedout-spec/Wingman_fork` is pinned at `a6d5cea2d48009b5555e138c8d6b8f620388fb1b` as a reference/customization/template resource.
 
 ## Current operating chain

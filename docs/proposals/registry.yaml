@@ -1455,3 +1455,28 @@ proposals:
       - proposal-lifecycle
       - repo-gate
       - termux-smoke
+
+  - id: que-6012-environment-stats-dispatch-provenance
+    title: "Environment Stats page and dispatch-time provenance telemetry"
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/que-6012-environment-stats-dispatch-provenance/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author+executor
+        status: executing
+    related_issues:
+      - 6012
+      - 6010
+      - 5584
+    related_prs: []
+    related_branches:
+      - build/issue-6012
+    gates_required:
+      - repo-gate
+      - termux-smoke
+      - siglary-validator

@@ -73,7 +73,7 @@ def load_readings(path: Path, minimum: int, source_ref: str) -> tuple[list[dict]
     return out, sha256(raw), source_ref
 
 
-def load_replacement_events(path: Path, minimum: int) -> tuple[list[dict], str]:
+def load_replacement_events(path: Path, minimum: int, source_label: str) -> tuple[list[dict], str]:
     rows, raw = load_jsonl(path)
     events = []
     for index, row in enumerate(rows, 1):
@@ -90,7 +90,7 @@ def load_replacement_events(path: Path, minimum: int) -> tuple[list[dict], str]:
             ts = next((event_obj.get(key) for key in ("ts_utc", "occurred_at", "timestamp", "ts") if event_obj.get(key)), None)
         if not ts:
             raise ValueError(f"VM-state event {index} has no timestamp")
-        events.append({"ts_utc": parse_timestamp(str(ts)).isoformat().replace("+00:00", "Z"), "event": kind})
+        events.append({"ts_utc": parse_timestamp(str(ts)).isoformat().replace("+00:00", "Z"), "event": kind, "source": source_label})
     if sum(1 for item in events if item["event"] == "VM_REPLACED_OR_REBOOTED") < minimum:
         raise ValueError(f"Expected at least {minimum} replacement markers; found {len(events)} event markers")
     events.sort(key=lambda item: item["ts_utc"])
@@ -148,7 +148,7 @@ def replacement_chart(events: list[dict], readings: list[dict]) -> str:
         stamp = parse_timestamp(event["ts_utc"]).timestamp()
         px = left + plot_w * min(max((stamp - start) / span, 0), 1)
         py, cls = rows[event["event"]]
-        label = html.escape(event["event"] + " · " + event["ts_utc"])
+        label = html.escape(event["event"] + " · " + event["ts_utc"] + " · " + ", ".join(event.get("sources", [])))
         parts.append(f'<circle cx="{px:.1f}" cy="{py}" r="6" class="marker {cls}"><title>{label}</title></circle>')
     parts.append(f'<text x="{left}" y="174" class="tick">{html.escape(readings[0]["ts_utc"][:10])}</text>')
     parts.append(f'<text x="{width-right}" y="174" text-anchor="end" class="tick">{html.escape(readings[-1]["ts_utc"][:10])}</text>')
@@ -192,10 +192,18 @@ def render_page(data: dict, manifest: dict) -> str:
 
 def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, minimum_replacements: int, source_ref: str, max_age_minutes: int | None = 90) -> dict:
     readings, source_hash, source_ref = load_readings(availability, minimum_readings, source_ref)
-    state_events, vm_hash = load_replacement_events(vm_state, 0)
-    availability_events, _ = load_replacement_events(availability, 0)
-    event_map = {(event["ts_utc"], event["event"]): event for event in state_events + availability_events}
-    events = sorted(event_map.values(), key=lambda item: item["ts_utc"])
+    state_events, vm_hash = load_replacement_events(vm_state, 0, "vm-state.jsonl")
+    availability_events, _ = load_replacement_events(availability, 0, "availability.jsonl")
+    event_map = {}
+    for event in state_events + availability_events:
+        key = (event["ts_utc"], event["event"])
+        if key not in event_map:
+            event_map[key] = {"ts_utc": event["ts_utc"], "event": event["event"], "sources": []}
+        event_map[key]["sources"].append(event["source"])
+    events = sorted(
+        [{**event, "sources": sorted(set(event["sources"]))} for event in event_map.values()],
+        key=lambda item: item["ts_utc"],
+    )
     first_ts, last_ts = readings[0]["ts_utc"], readings[-1]["ts_utc"]
     latest_at = parse_timestamp(last_ts)
     age_minutes = (datetime.now(timezone.utc) - latest_at).total_seconds() / 60
@@ -220,6 +228,7 @@ def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, 
         "freshness_policy_minutes": max_age_minutes,
         "replacement_count": replacement_count,
         "restoration_count": sum(1 for event in events if event["event"] == "UNITS_RESTORED"),
+        "replacement_event_sources": sorted({source for event in events for source in event.get("sources", [])}),
         "first_sample_at": readings[0]["ts_utc"],
         "last_sample_at": latest_ts,
     }

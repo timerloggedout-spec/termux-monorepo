@@ -3,25 +3,25 @@
  "counts_this_cycle": {
   "auto_claimed": 2,
   "lease_released": 0,
-  "placement_failed": 67
+  "placement_failed": 66
  },
  "gap_class": "escalation-stall",
- "generated_at": "2026-12-03T17:38:11Z",
+ "generated_at": "2026-12-03T18:07:55Z",
  "records": [
   {
-   "at": "2026-12-03T17:38:11Z",
-   "claim_class": "executor",
-   "claimant": "dispatch-executor",
-   "issue": 6010,
+   "at": "2026-12-03T18:07:55Z",
+   "claim_class": "seat-queue",
+   "claimant": "qdesk-seat-queue",
+   "issue": 5591,
    "kind": "auto_claimed",
    "rank": 1,
    "trigger": "escalation"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "claim_class": "executor",
    "claimant": "dispatch-executor",
-   "issue": 6011,
+   "issue": 6012,
    "kind": "auto_claimed",
    "rank": 2,
    "trigger": "escalation"
@@ -48,7 +48,7 @@
    "reason": "307 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5888,
    "kind": "placement_failed",
@@ -62,7 +62,7 @@
    "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5881,
    "kind": "placement_failed",
@@ -97,7 +97,7 @@
    "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "unplaceable",
    "issue": 5812,
    "kind": "placement_failed",
@@ -111,7 +111,7 @@
    "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5633,
    "kind": "placement_failed",
@@ -165,13 +165,6 @@
    "issue": 5612,
    "kind": "placement_failed",
    "reason": "316 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
-  },
-  {
-   "at": "2026-12-02T21:42:32Z",
-   "exception_kind": "lease-cycle-limit",
-   "issue": 5591,
-   "kind": "placement_failed",
-   "reason": "3 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
    "at": "2026-11-30T11:15:09Z",
@@ -419,7 +412,7 @@
    "reason": "310 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5183,
    "kind": "placement_failed",
@@ -440,14 +433,14 @@
    "reason": "310 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5162,
    "kind": "placement_failed",
    "reason": "gated marker: owner-hand"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "gated",
    "issue": 5136,
    "kind": "placement_failed",
@@ -489,7 +482,7 @@
    "reason": "309 consecutive zero-execution lease releases; automatic reclaim held pending a named claimant or stamped HOLD-cause"
   },
   {
-   "at": "2026-12-03T17:38:11Z",
+   "at": "2026-12-03T18:07:55Z",
    "exception_kind": "unplaceable",
    "issue": 4077,
    "kind": "placement_failed",

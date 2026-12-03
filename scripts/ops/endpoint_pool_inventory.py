@@ -133,7 +133,10 @@ def parse_provider_config(text: str) -> list[dict[str, Any]]:
             in_endpoints = False
             continue
         if current is None:
-            continue
+            raise ValueError("provider YAML has a malformed provider declaration")
+        indentation = len(line) - len(line.lstrip(" "))
+        if 0 < indentation < 4:
+            raise ValueError("provider YAML has a malformed provider declaration")
         field_match = re.fullmatch(r"    ([A-Za-z0-9_.-]+):(?:\s*(.*))?", line)
         if field_match:
             key, raw_value = field_match.group(1), field_match.group(2) or ""

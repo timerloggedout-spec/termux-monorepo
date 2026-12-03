@@ -39,8 +39,8 @@ The monorepo already contains meaningful DoE/tournament primitives. This referen
 | deepcli/deepcli/observatory/tournament.py | campaign selection and leaderboard integration |
 | deepcli/deepcli/observatory/leaderboard.py | persistent role/task/provider/model records |
 | config/system_one_catalog.json | heterogeneous external model, adapter, runtime and directory inventory |
-| ops/classifiers/classifiers-feed.json | separate 71-unit classifier estate snapshot (43 live, 26 dormant, 2 dead; generated 2026-11-02) |
-| config/classifier_graph_registry.json | versioned local/external candidate identities and graph arms (61 model candidates; 27 infrastructure references) |
+| ops/classifiers/classifiers-feed.json | separate 72-unit classifier estate snapshot (43 live, 27 dormant, 2 dead; generated 2026-11-30) |
+| config/classifier_graph_registry.json | versioned local/external candidate identities and graph arms (61 model candidates; 28 infrastructure references) |
 | config/classifier_tournament_experiment_plan.json | staged, design-only matched-cohort experiment plan |
 | docs/ops/CLASSIFIER-GRAPH-REGISTRY.schema.json | runtime registry schema |
 | scripts/ci/classifier_graph_registry_validator.py | full catalog coverage, role, source-path, DAG and experiment-plan validator |
@@ -67,9 +67,9 @@ The canonical manager cohort schema remains authoritative. Proposed DoE design, 
 
 The monorepo remains authoritative for task identity, version lineage, evidence, acceptance and promotion. External research/compute systems remain optional adapters.
 
-The versioned classifier graph registry registers four local role implementations, all 61 model-layer candidates, and all 27 adapter/runtime/directory infrastructure references in the 88-entry System One catalog. Five model candidates retain the role mapping supported by the existing census; 56 remain explicitly unclassified pending capability qualification. A 61-node model screen is registered as design-only. The separate 71-unit estate is also summarized across its 12 source-defined operating groups with live/dormant/dead reconciliation.
+The versioned classifier graph registry registers four local role implementations, all 61 model-layer candidates, and all 28 adapter/runtime/directory infrastructure references in the 89-entry System One catalog. Five model candidates retain the role mapping supported by the existing census; 56 remain explicitly unclassified pending capability qualification. A 61-node model screen is registered as design-only. The separate 72-unit estate is also summarized across its 12 source-defined operating groups with live/dormant/dead reconciliation.
 
-A 61-node model screen is registered as design-only. Separately, the classifier-estate feed records 71 operating units (43 live, 26 dormant, 2 dead) as of 2026-11-02. The registry also records the incumbent tournament implementation and design-only SIE challenger under matched-cohort and held-out promotion gates. The validator checks inventory coverage, estate snapshot counts, role compatibility, local source paths, unique node identity, DAG acyclicity and implementation source references.
+A 61-node model screen is registered as design-only. Separately, the classifier-estate feed records 72 operating units (43 live, 27 dormant, 2 dead) as of 2026-11-02. The registry also records the incumbent tournament implementation and design-only SIE challenger under matched-cohort and held-out promotion gates. The validator checks inventory coverage, estate snapshot counts, role compatibility, local source paths, unique node identity, DAG acyclicity and implementation source references.
 
 ## Added operating-system references
 
@@ -109,7 +109,7 @@ Keep canonical state inside the monorepo. Apply correctness, security, reproduci
 
 ## Status and next evidence
 
-Reference research, operating-system contracts, full 88-entry catalog coverage and the tournament implementation competition contract are committed. Candidate alignment, inventory coverage and registry validation have regression tests committed; latest repo-gate result is tracked on the PR. Jules lifecycle is time-sensitive: official documentation says Jules became read-only after 2026-11-11 and is scheduled to wind down on 2026-12-31, so the operating system treats it as a historical/limited read-only collaborator for this snapshot rather than an assumed active write executor. Next steps: extend the registry across the complete classifier capability pool, implement candidate-specific typed-decision adapters, then run a small matched-cohort screen and graph-composition experiment.
+Reference research, operating-system contracts, full 89-entry catalog coverage and the tournament implementation competition contract are committed. Candidate alignment, inventory coverage and registry validation have regression tests committed; latest repo-gate result is tracked on the PR. Jules lifecycle is time-sensitive: official documentation says Jules became read-only after 2026-11-11 and is scheduled to wind down on 2026-12-31, so the operating system treats it as a historical/limited read-only collaborator for this snapshot rather than an assumed active write executor. Next steps: extend the registry across the complete classifier capability pool, implement candidate-specific typed-decision adapters, then run a small matched-cohort screen and graph-composition experiment.
 
 ## Provenance
 

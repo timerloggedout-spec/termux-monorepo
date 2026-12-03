@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T16:17:01Z",
+ "updated": "2026-12-03T16:19:48Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -383,13 +383,13 @@
     "manus-cue"
    ],
    "pending_participants": [
-    "techdebt (onboarding migrated from FLY-006 \u2227 first ACK on FLY-023 pending)"
+    "techdebt (onboarding migrated from FLY-006 \u2227 first ACK received line 5, 2026-12-03T15:27:48Z \u2014 promotion to participant pending parent call)"
    ],
-   "cadence": "muse-vm: Registry-driven flywheel-comms-watch (FLY-023 read proof pending) \u2227 manus-cue: on-demand via GitHub connector \u2227 techdebt: shared Registry-driven watcher, first ACK/read proof pending.",
+   "cadence": "muse-vm: Registry-driven flywheel-comms-watch (FLY-023 read proof landed 2026-12-03: FLY_023_total=9 = channel lines 9; leg reads actor-form) \u2227 manus-cue: on-demand via GitHub connector \u2227 techdebt: shared Registry-driven watcher, first ACK received (line 5, 2026-12-03T15:27:48Z).",
    "owner_seat": "muse-vm \u2227 cue (joint)",
    "status": "proposed",
    "scope": "Owner-directed techdebt onboarding only: first ACK \u2227 shared-reader cadence proof \u2227 Registry peer status promotion \u2227 unrelated coordination excluded.",
-   "established_evidence": "Owner-order=2026-11-26 \u2227 FLY-006 migration=2026-12-03 \u2227 first ACK \u2227 FLY-023 reader proof=pending."
+   "established_evidence": "Owner-order=2026-11-26 \u2227 FLY-006 migration=2026-12-03 \u2227 first ACK received (techdebt, line 5, 2026-12-03T15:27:48Z) \u2227 FLY-023 reader proof landed (watcher FLY_023_total=9 = channel lines 9, 2026-12-03) \u2227 round-trip receipt exists (techdebt first ACK line 5 + muse-vm first_ack_received lines 8\u20139, 2026-12-03T15:37:48Z). Format defect (sweep 15:27Z): lines 3\u20134 from-form stand as history; \u203a03 re-posted their content in actor-form as lines 6\u20137 (2026-12-03T15:33:00Z); watcher leg fixed to actor-form. Promotion to established pending parent call."
   },
   {
    "id": "FLY-024",
@@ -666,7 +666,7 @@
    "channels": [
     "FLY-023"
    ],
-   "status": "ONBOARDING PENDING ∧ owner-order=2026-11-26T10:37:39Z ∧ first ACK FLY-023 owed ∧ promotion=registered after ACK ∧ watcher=shared Registry-driven ∧ per-Agent runner=empty ∧ FLY-023 reader proof=pending.",
+   "status": "FIRST ACK RECEIVED ∧ owner-order=2026-11-26T10:37:39Z ∧ first ACK FLY-023 received (line 5, 2026-12-03T15:27:48Z) ∧ promotion=registered after ACK (pending parent call) ∧ watcher=shared Registry-driven (leg reads actor-form) ∧ per-Agent runner=empty ∧ FLY-023 reader proof=landed (total=9).",
    "note": "Display 'techDebt'. Profile NOT_ESTABLISHED firsthand."
   },
   {

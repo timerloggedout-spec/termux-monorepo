@@ -213,6 +213,9 @@ case "$KIND" in
     if [ -z "$REMOTE_URL" ]; then
       RC=1
       echo "origin remote unavailable" >"$WORK/git.out"
+    elif [ -z "${TMX_SYNC_REMOTE:-}" ] && [[ "$REMOTE_URL" != "https://github.com/timerloggedout-spec/termux-monorepo.git" && "$REMOTE_URL" != "https://github.com/timerloggedout-spec/termux-monorepo" && "$REMOTE_URL" != "git@github.com:timerloggedout-spec/termux-monorepo.git" && "$REMOTE_URL" != "ssh://git@github.com/timerloggedout-spec/termux-monorepo.git" ]]; then
+      RC=1
+      echo "origin remote outside approved repository" >"$WORK/git.out"
     elif [ -d "$MIRROR" ]; then
       MIRROR_REMOTE="$(git --git-dir="$MIRROR" remote get-url origin 2>/dev/null)"
       if [ "$MIRROR_REMOTE" != "$REMOTE_URL" ]; then

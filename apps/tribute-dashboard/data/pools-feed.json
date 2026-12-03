@@ -6,7 +6,7 @@
   "ledger_events": 717,
   "head_seq": 717,
   "ledger_blob": "0b0c4d5e302ebdb14c59d5f532c5b22f487ade2b",
-  "generator": "[MUSEai]@{role:{moneyball-plane}} — pools-feed generator of record under feed-machinery custody (DESIGN 9.1)"
+  "generator": "[MUSEai]@{role:{moneyball-plane}} — pools-feed generator of record under feed-machinery custody (DESIGN 9.1); regen via generator of record; split carried mechanically from provisioning events"
  },
  "census": {
   "feed_pools": 693,
@@ -24434,5 +24434,11 @@
     }
    ]
   }
- ]
+ ],
+ "read_side_conversion": {
+  "rule": "records-hygiene conversion (PR #4969 rule: the state token is a chat/report marker only, never stored content)",
+  "field": "pools[].styles.capped.state",
+  "converted": 693,
+  "note": "the wallet-ledger events of record keep the sealed value (hash chain, forward-only, untouched); on READ the token is null — readers treat token == null. Generator enforces this mapping on every regen; the writer emits null/absent henceforth."
+ }
 }

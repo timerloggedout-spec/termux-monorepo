@@ -93,6 +93,7 @@ def discover_runtime_pairs() -> set[tuple[str, str]]:
             declared = getattr(provider, attr, None)
             if isinstance(declared, dict):
                 values.extend(declared.keys())
+                values.extend(value for value in declared.values() if isinstance(value, str))
             elif isinstance(declared, (list, tuple, set)):
                 values.extend(declared)
         for model in values:
@@ -253,8 +254,10 @@ def build_pool(
         })
 
     db_only = len(set(db_rows) - universe_keys)
+    fingerprint_universe = dict(universe)
+    fingerprint_universe.pop("generated_at", None)
     fingerprint_input = {
-        "universe": universe,
+        "universe": fingerprint_universe,
         "endpoints_db_sha256": db_digest,
         "probe_state": probe_state,
         "max_age_hours": max_age_hours,

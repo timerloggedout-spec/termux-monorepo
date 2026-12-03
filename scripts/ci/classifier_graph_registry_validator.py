@@ -84,6 +84,8 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             if actual_states != expected_states:
                 errors.append(f"classifier estate.states: expected {expected_states}, observed {actual_states}")
             if isinstance(headlines, dict):
+                if headlines.get("estate_units") != len(units):
+                    errors.append("classifier estate.headlines.estate_units: mismatch with unit rows")
                 for state, count in actual_states.items():
                     if headlines.get(state) != count:
                         errors.append(f"classifier estate.headlines.{state}: mismatch with unit rows")

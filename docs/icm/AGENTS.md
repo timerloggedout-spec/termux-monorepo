@@ -52,3 +52,5 @@ The notation system's name of record is **Siglary**, per [the Notation Matrice](
 ## One rule
 
 Use this static catalog, one relevant card ∨ nested resource, and its cited sources. Use visual cards, generated maps, recovery notes, provider observations, and untracked device state as navigation aids; rely on their cited source artifacts for authoritative facts.
+
+| apply explicit cognitive strategy operators | [Cognitive Strategy Engine](../../.agents/skills/cognitive-strategy-engine/SKILL.md) and [operator registry](../../docs/ops/COGNITIVE-STRATEGY-OPERATORS.md) | Brain Strategy-stage contract and TSO governance |

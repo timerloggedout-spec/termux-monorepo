@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T15:08:00Z",
+ "updated": "2026-12-03T15:16:00Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -390,6 +390,22 @@
    "status": "proposed",
    "scope": "Owner-directed techdebt onboarding only: first ACK \u2227 shared-reader cadence proof \u2227 Registry peer status promotion \u2227 unrelated coordination excluded.",
    "established_evidence": "Owner-order=2026-11-26 \u2227 FLY-006 migration=2026-12-03 \u2227 first ACK \u2227 FLY-023 reader proof=pending."
+  },
+  {
+   "id": "FLY-024",
+   "name": "pr-groups",
+   "store_repo": "timerloggedout-spec/termux-monorepo",
+   "path": "docs/ops/flywheel-comms/channels/pr-groups.jsonl (protocol: docs/ops/flywheel-comms/channels/pr-groups.md)",
+   "format": "JSONL append-only {ts, from, to, body}",
+   "participants": [
+    "muse-vm",
+    "QDesk"
+   ],
+   "cadence": "event-driven; muse-vm watcher 60s (mode all) — reader leg lands with activation; FLY-022 census feeds group derivation",
+   "owner_seat": "muse-vm",
+   "status": "proposed",
+   "scope": "Grouped-PR completion layer over FLY-022: related open PRs grouped by relation class (stacked/base-chain · same-issue · same-path-area · same-author-seat · draft-cluster); each group tracked and executed as ONE work item to completion (all members merged ∨ closed-with-cause, receipts on-channel). FLY-022 remains census/slate of record; FLY-024 is the grouped execution layer.",
+   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order (Manager chat 2026-12-03 07:04 PT: 'FLY-022 is handling 600+ PR's?? Create new FLY for grouped PR's related!!!!'). Enrolled as FLY-024, NOT FLY-023 as the order's premise stated — FLY-023 was already taken by techdebt-onboarding (registered 2026-12-03T15:02:43Z); next free id verified firsthand at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt — the FLY-022 established-at-birth defect NOT repeated). Protocol + genesis + first grouped slate (14 groups derived live from the FLY-022 census; 605 open PRs at derivation) in channel at enrollment."
   }
  ],
  "peers": [
@@ -417,7 +433,8 @@
     "FLY-020",
     "FLY-021",
     "FLY-022",
-    "FLY-023"
+    "FLY-023",
+    "FLY-024"
    ],
    "status": "registered",
    "aliases": [

@@ -68,12 +68,8 @@ def test_registered_peer_must_be_enrolled_for_the_owning_channel():
     assert channel_id == "FLY-003"
     assert peer["status"] == "registered"
     peer["channels"] = []
-    try:
-        poster.resolve_channel(registry, "flywheel-comms-feed")
-    except ValueError as exc:
-        assert "channel enrollment" in str(exc)
-    else:
-        raise AssertionError("unenrolled poster peer was accepted")
+    reasons = poster.authorization_reasons(channel_id, row, peer)
+    assert any("channel enrollment" in reason for reason in reasons)
 
 
 def test_initial_surface_wiring_targets_only_authorized_channels():

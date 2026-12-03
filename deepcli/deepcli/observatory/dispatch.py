@@ -121,7 +121,8 @@ async def _run(args) -> dict:
                              reference=reference, task=args.task)
     if args.decide_url or args.decide:
         winner = record.get("winner") or {}
-        state = winner.get("text") or args.prompt
+        state = (record.get("laya", {}).get("synthesis")
+                 or winner.get("preview") or args.prompt)
         record["decide"] = await decide_check(
             state, rubric, base_url=args.decide_url,
             model=args.decide_model, provider=args.decide_provider)

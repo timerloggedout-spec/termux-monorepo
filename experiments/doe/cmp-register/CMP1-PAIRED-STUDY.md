@@ -46,7 +46,7 @@ Each paired observation conforms to `CMP1-PAIRED-OBSERVATION.schema.json`. The r
 
 Report paired deltas for discovery/activation latency, authoring/repair effort, integrity, portability, and task success. Stratify by host surface and asset profile. Report sample counts, missingness, and confounders beside every aggregate.
 
-A packaging winner requires repeated paired evidence across the declared review point, with task success and integrity preserved. A faster package that degrades task outcomes or asset integrity does not win. `no_selection` remains valid when evidence is mixed, underpowered, or host-specific.
+A packaging winner requires repeated paired evidence across the declared review point, with task success and integrity preserved. Award a win only when task outcomes and asset integrity are preserved. `no_selection` remains valid when evidence is mixed, underpowered, or host-specific.
 
 ## Review point
 
@@ -54,4 +54,4 @@ Preserve CMP-1's original review point: first 10 scored observations across arms
 
 ## Automation boundary
 
-`scripts/cmp1_census.py` emits a monthly inventory snapshot. The census emits inventory snapshots; paired performance observations are recorded through the schema and reviewed by the CMP register owner. Paired observations are recorded through the schema and reviewed by the CMP register owner.
+`scripts/cmp1_census.py` emits monthly inventory snapshots. Paired performance observations are recorded through the schema and reviewed by the CMP register owner.

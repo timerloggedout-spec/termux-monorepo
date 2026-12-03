@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """CMP-1 inventory census for canonical SKILL.md sources and .skill packages."""
 from __future__ import annotations
-import datetime, hashlib, json, pathlib, zipfile
-from pathlib import PurePosixPath
+import datetime, hashlib, json, pathlib, stat, zipfile
+from pathlib import PurePosixPath, PureWindowsPath
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 OUT = ROOT / "experiments/doe/cmp-register/records/cmp1-census.jsonl"
@@ -43,9 +43,14 @@ def package_inventory(path: pathlib.Path, root: pathlib.Path) -> dict:
             names = [item.filename for item in members]
             record["valid_zip"] = True
             record["safe_paths"] = all(
-                not PurePosixPath(name).is_absolute()
-                and ".." not in PurePosixPath(name).parts and "\\" not in name
-                for name in names
+                not PurePosixPath(item.filename).is_absolute()
+                and not PureWindowsPath(item.filename).is_absolute()
+                and not PureWindowsPath(item.filename).drive
+                and ".." not in PurePosixPath(item.filename).parts
+                and "\\" not in item.filename
+                and "\x00" not in item.filename
+                and not stat.S_ISLNK(item.external_attr >> 16)
+                for item in members
             )
             skill_files = [item for item in members if PurePosixPath(item.filename).name == "SKILL.md"]
             record["skill_md_count"] = len(skill_files)
@@ -64,7 +69,7 @@ def package_inventory(path: pathlib.Path, root: pathlib.Path) -> dict:
                     archive.read(skill_files[0]).decode("utf-8")
                 except UnicodeDecodeError:
                     record["integrity_error"] = "skill_md_not_utf8"
-    except (zipfile.BadZipFile, OSError) as exc:
+    except (zipfile.BadZipFile, OSError, RuntimeError) as exc:
         record["integrity_error"] = type(exc).__name__
     record["package_valid"] = bool(
         record["valid_zip"] and record["safe_paths"]

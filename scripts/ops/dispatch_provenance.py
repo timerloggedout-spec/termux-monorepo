@@ -23,6 +23,22 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def canonical_doe_instance_key(provider: str, model: str, system_prompt_sha256: str,
+                               tools_sha256: str, role: str, moniker: str, context: str) -> str:
+    sys.path.insert(0, str(ROOT))
+    from scripts.doe.instance_key import instance_key
+
+    return instance_key(
+        provider=provider,
+        model=model,
+        system_prompt_sha256=system_prompt_sha256,
+        tools_sha256_=tools_sha256,
+        role=role,
+        moniker=moniker,
+        context=context,
+    )
+
+
 def sha256_file(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
 

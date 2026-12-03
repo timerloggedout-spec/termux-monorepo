@@ -126,6 +126,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         instance_key = instance_key_for(arm, prompt_sha, tools_sha)
         prompt_refs = [
             {"ref": "scripts/ops/build_arm_harness.py#system_prompt_text", "sha256": prompt_sha},
+            {"ref": f"{args.repository}#{args.issue}:issue-title", "sha256": title_sha},
             {"ref": f"{args.repository}#{args.issue}:issue-body", "sha256": task_sha},
         ]
         tool_refs = [
@@ -277,10 +278,12 @@ def build_stamp(args: argparse.Namespace) -> dict:
             "source_ref": args.source_ref,
             "source_sha": source_sha,
             "task_ref": task_url,
+            "task_title_sha256": title_sha,
+            "task_title_bytes": title_bytes,
             "task_body_sha256": task_sha,
             "task_body_bytes": task_body_bytes,
             "reference_bytes_total": sum(ref["bytes"] for ref in refs),
-            "available_bytes_total": task_body_bytes + sum(ref["bytes"] for ref in refs),
+            "available_bytes_total": title_bytes + task_body_bytes + sum(ref["bytes"] for ref in refs),
             "refs": refs,
         },
         "prompt_refs": prompt_refs,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -77,12 +78,15 @@ def validate_receipt(
     source_sha: str,
     environment_class: str = "physical_device",
     max_age_hours: float = 72.0,
+    registered_device_status: str | None = "active",
     now: datetime | None = None,
 ) -> list[str]:
     """Return validation errors; an empty list represents a passing receipt."""
     errors: list[str] = []
-    if not isinstance(max_age_hours, (int, float)) or isinstance(max_age_hours, bool) or max_age_hours <= 0:
-        errors.append("max_age_hours must be positive")
+    if not isinstance(max_age_hours, (int, float)) or isinstance(max_age_hours, bool) or not math.isfinite(max_age_hours) or max_age_hours <= 0:
+        errors.append("max_age_hours must be finite and positive")
+    if registered_device_status != "active":
+        errors.append("target device registry status must equal active")
     if not isinstance(receipt, dict):
         return ["receipt root must be an object"]
 
@@ -141,8 +145,8 @@ def validate_receipt(
         errors.append("android_sdk must be a positive integer")
     for key in ("abi", "collector", "termux_version"):
         value = receipt.get(key)
-        if not isinstance(value, str) or not value.strip():
-            errors.append(f"{key} must be a non-empty string")
+        if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,79}", value):
+            errors.append(f"{key} must be a lowercase identifier or version string")
 
     checks = receipt.get("checks")
     if not isinstance(checks, dict):
@@ -171,6 +175,7 @@ def validate_receipt(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument("--device-registry", type=Path, default=Path("ops/devices/registry.json"))
     parser.add_argument("--target-device-id", required=True)
     parser.add_argument("--artifact-sha256", required=True)
     parser.add_argument("--source-sha", required=True)
@@ -181,8 +186,14 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        errors = [f"unable to read receipt: {exc}"]
+        registry = json.loads(args.device_registry.read_text(encoding="utf-8"))
+        nodes = registry.get("nodes")
+        if not isinstance(nodes, list):
+            raise ValueError("device registry nodes must be an array")
+        target = next((node for node in nodes if node.get("device_id") == args.target_device_id), None)
+        registry_status = target.get("status") if isinstance(target, dict) else None
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        errors = [f"unable to read device receipt or registry: {exc}"]
     else:
         errors = validate_receipt(
             receipt,
@@ -191,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
             source_sha=args.source_sha,
             environment_class=args.environment_class,
             max_age_hours=args.max_age_hours,
+            registered_device_status=registry_status,
         )
 
     payload = {"schema": SCHEMA, "ok": not errors, "errors": errors}

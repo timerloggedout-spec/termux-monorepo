@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-03T07:19:28Z` UTC  
+**Generated:** `2026-12-03T22:30:17Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 340 docs-lane branch(es)
+**Count:** 342 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -299,6 +299,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/she-ui-ux-control-plane-rebased`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/she-ui-ux-control-plane-rebased) | `0f6db19e71b8` | — | — | orphan lane |
 | [`docs/siglary-a2a-token-findings`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/siglary-a2a-token-findings) | `1f8b3c751f6a` | — | — | orphan lane |
 | [`docs/siglary-brachy-correction-2026-11-10`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/siglary-brachy-correction-2026-11-10) | `c725da35f7af` | — | — | orphan lane |
+| [`docs/siglary-current-upgrade-20261203`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/siglary-current-upgrade-20261203) | `bec19040355a` | — | — | orphan lane |
 | [`docs/siglary-issuance-2026-11-10`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/siglary-issuance-2026-11-10) | `47c7cbefd67f` | — | — | orphan lane |
 | [`docs/skill-ref-convention-class`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/skill-ref-convention-class) | `f9d31a29f957` | — | — | orphan lane |
 | [`docs/snapdeploy-confirmed-2026-11-04`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/snapdeploy-confirmed-2026-11-04) | `ed5bb8028c21` | — | — | orphan lane |
@@ -338,6 +339,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/tribute-bundle-e-tail`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tribute-bundle-e-tail) | `4482908c8b67` | — | — | orphan lane |
 | [`docs/tribute-lane-efficacy-audit-2026-10-27`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tribute-lane-efficacy-audit-2026-10-27) | `7e1ec3029a52` | — | — | orphan lane |
 | [`docs/tribute-phase2-batch2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tribute-phase2-batch2) | `e3561b93b638` | — | — | orphan lane |
+| [`docs/tso001-merge-receipt-20261203`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tso001-merge-receipt-20261203) | `23f70d399450` | [#6035](https://github.com/timerloggedout-spec/termux-monorepo/pull/6035)→`master` | — | PR without registry link |
 | [`docs/ui-surface-version-lane-map`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ui-surface-version-lane-map) | `dc4800a2ce58` | [#2978](https://github.com/timerloggedout-spec/termux-monorepo/pull/2978)→`master` (draft) | — | PR without registry link |
 | [`docs/understudy-provisioned-2026-11-17`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/understudy-provisioned-2026-11-17) | `7f20016bbdc2` | — | — | orphan lane |
 | [`docs/vercel-alternatives-failover-plan`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/vercel-alternatives-failover-plan) | `d2a830738ca1` | [#4084](https://github.com/timerloggedout-spec/termux-monorepo/pull/4084)→`master` (draft) | — | PR without registry link |

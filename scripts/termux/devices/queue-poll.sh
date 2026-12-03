@@ -27,6 +27,16 @@ if [ -f "$LOG_FILE" ] && [ "$(stat -c %s "$LOG_FILE" 2>/dev/null || echo 0)" -gt
 fi
 log() { printf '[queue-poll %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG_FILE"; }
 
+ROLE="${DEVICE_QUEUE_ROLE:-engineer}"
+REPO_ROOT_INPUT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+SYNC_ROOT="${TMX_SYNC_ROOT:-${PREFIX:-/tmp}/var/lib/tmx-device-sync}"
+WORK_ROOT="${TMX_WORK_ROOT:-$SYNC_ROOT/tmp}"
+ALLOWLIST="${TMX_QUEUE_ALLOWLIST:-$TMX_CONFIG_DIR/queue-allowlist.txt}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+[ -r "$ALLOWLIST" ] || ALLOWLIST="$SCRIPT_DIR/queue-allowlist.default.txt"
+RETRY_DELAY="${TMX_POLL_RETRY_DELAY:-30}"
+AUTH=(-H "Authorization: Bearer $DEVICE_QUEUE_DEVICE_TOKEN")
+
 if ! REPO_ROOT="$(git -C "$REPO_ROOT_INPUT" rev-parse --show-toplevel 2>/dev/null)"; then
   log "repository root unavailable; task claim deferred"
   exit 0
@@ -44,16 +54,6 @@ mkdir -p "$SYNC_ROOT" "$WORK_ROOT"
 
 SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
 DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
-
-ROLE="${DEVICE_QUEUE_ROLE:-engineer}"
-REPO_ROOT_INPUT="${TERMUX_MONOREPO_ROOT:-$HOME}"
-SYNC_ROOT="${TMX_SYNC_ROOT:-${PREFIX:-/tmp}/var/lib/tmx-device-sync}"
-WORK_ROOT="${TMX_WORK_ROOT:-$SYNC_ROOT/tmp}"
-ALLOWLIST="${TMX_QUEUE_ALLOWLIST:-$TMX_CONFIG_DIR/queue-allowlist.txt}"
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-[ -r "$ALLOWLIST" ] || ALLOWLIST="$SCRIPT_DIR/queue-allowlist.default.txt"
-RETRY_DELAY="${TMX_POLL_RETRY_DELAY:-30}"
-AUTH=(-H "Authorization: Bearer $DEVICE_QUEUE_DEVICE_TOKEN")
 
 # Expected on-device footprint per kind (MB). The pre-claim floor is
 # max(500, 2 x footprint); the heaviest kind (deepagent-run, 250) sets it: 500.

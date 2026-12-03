@@ -21,6 +21,9 @@ A rejected post emits a workflow_receipt_rejected defect stamp to the affected c
 | project-task-dispatch | FLY-001 | QUE issue #5641 comment thread |
 | flywheel-comms-feed | FLY-003 | ops/tracking/backup-relays.jsonl |
 | Provider invoke | FLY-013 | docs/ops/flywheel-comms/channels/doe-stress-test.jsonl |
+| Provider availability continuity | FLY-013 | docs/ops/flywheel-comms/channels/doe-stress-test.jsonl |
+| Provider batch diagnostics/contracts | FLY-013 | docs/ops/flywheel-comms/channels/doe-stress-test.jsonl |
+| Build arm census | FLY-013 | docs/ops/flywheel-comms/channels/doe-stress-test.jsonl |
 
 FLY-001 uses the established QUE issue store; #5641 is the queue machinery receipt thread. FLY-003 and FLY-013 use their registered append-only JSONL stores.
 

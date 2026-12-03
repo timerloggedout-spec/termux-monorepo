@@ -1,7 +1,7 @@
 # Device-targeted release evidence gate
 
 **Item:** THUB-018  
-**Status:** implementation branch; release-workflow integration awaits exact-head review.
+**Status:** PR #6015; physical-device receipt pending.
 
 ## Gate separation
 

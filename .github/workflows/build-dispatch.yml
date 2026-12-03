@@ -144,6 +144,34 @@ jobs:
                   fh.write(f"{key}={sel.get(key) or ''}\n")
           print('selected arm:', sel)
           PYEOF
+      - name: Capture task body and dispatch-time provenance
+        id: provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
+          ARM_ID: ${{ steps.arm.outputs.arm_id }}
+          SELECTION_REASON: ${{ steps.arm.outputs.selection_reason }}
+          QUOTA_CLASS: ${{ inputs.quota_class || 'primary' }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/issues/$BUILD_ISSUE" > "$RUNNER_TEMP/build-issue.json"
+          python3 scripts/ops/dispatch_provenance.py emit \
+            --registry ops/dispatch/build-arms.json \
+            --arm-id "$ARM_ID" \
+            --issue "$BUILD_ISSUE" \
+            --repository "$GITHUB_REPOSITORY" \
+            --selection-reason "$SELECTION_REASON" \
+            --quota-class "$QUOTA_CLASS" \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --workflow "$GITHUB_WORKFLOW" \
+            --trigger "$GITHUB_EVENT_NAME" \
+            --source-sha "$(git rev-parse HEAD)" \
+            --source-ref "$GITHUB_REF" \
+            --task-body-file "$RUNNER_TEMP/build-issue.json" \
+            --output /tmp/dispatch-provenance.json
+          sha256sum /tmp/dispatch-provenance.json
+          echo "Dispatch-time provenance captured before the builder starts." >> "$GITHUB_STEP_SUMMARY"
       - name: Post dispatch receipt (D-h/D-i)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -568,11 +596,23 @@ jobs:
           if status != 'completed': stamp['arm_state']='unknown'
           json.dump(stamp, open(path,'w'), indent=2)
           PYEOF
+          test -s /tmp/dispatch-provenance.json || { echo "::error::Dispatch-time provenance stamp is missing; scoring-plane fan-out held."; exit 1; }
+          python3 scripts/ops/dispatch_provenance.py merge \
+            --stamp /tmp/build-dispatch-stamp.json \
+            --preflight /tmp/dispatch-provenance.json
           STAMP="$(cat /tmp/build-dispatch-stamp.json)"
           PAYLOAD="$(STAMP="$STAMP" python3 -c 'import json, os; print(json.dumps({"ref": "master", "inputs": {"stamp": os.environ["STAMP"], "phase": "dispatch"}}))')"
           curl --fail-with-body -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/dispatch-stamp-fanout.yml/dispatches" \
             -d "$PAYLOAD" || echo "stamp fan-out dispatch failed (continue-on-error: verify verdict stands)"
+      - name: Preserve dispatch-time provenance artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dispatch-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/dispatch-provenance.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Surface builder failure on the build issue
         if: failure()
         env:

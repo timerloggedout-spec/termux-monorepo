@@ -13,7 +13,7 @@
 
 The generator validates the 537-reading baseline and emits three charts: RAM available/used, one-minute load, and VM replacement/restoration markers. RAM used is derived as `vm_ram_total_gb - vm_ram_avail_gb`.
 
-The published projection includes numeric readings, UTC timestamps, source hashes, and replacement event markers. Tailnet peer names, machine IDs, and raw host logs remain on the source VM.
+The published projection includes numeric readings, UTC timestamps, source hashes, replacement event markers, and the source file for each marker. Tailnet peer names, machine IDs, and raw host logs remain on the source VM.
 
 ## Refresh cadence
 

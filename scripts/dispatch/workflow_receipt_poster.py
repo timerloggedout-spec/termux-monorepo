@@ -90,7 +90,8 @@ def load_provenance(directory: Path, run: dict) -> dict[str, str]:
             continue
         if isinstance(payload, dict) and (str(payload.get("run_id")) == run_id
                 and str(payload.get("run_attempt")) == attempt
-                and payload.get("schema") == "workflow-provenance/v1"):
+                and payload.get("schema") == "workflow-provenance/v1"
+                and payload.get("workflow") == run.get("name")):
             stamps = payload.get("stamps")
             if isinstance(stamps, dict):
                 result = {}

@@ -122,6 +122,7 @@ A2A email routes ride Muse Mail between the Silas seat ∧ Cue bot rooms. Repo f
 | B1 cue-room-1 | Manus' Cue | ESTABLISHED |
 | B2 cue-room-2 | NOT_ESTABLISHED | OPENER SENT · reply awaited |
 | B3 cue-room-3 | Q (Collaborator) | LIVE |
+| B5 cue-room-5 | QDeskOversights (swarms fold) | ESTABLISHED |
 
 Full route table + terms of record: `docs/ops/flywheel-comms/COMMS-INDEX.md` §2.
 

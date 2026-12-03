@@ -75,7 +75,8 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
     registry = json.loads((root / "config/classifier_graph_registry.json").read_text(encoding="utf-8"))
-    catalog = json.loads((root / "config/system_one_catalog.json").read_text(encoding="utf-8"))
+    catalog_path = root / registry["catalog"]["path"]
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     report = build_report(registry, catalog)
     rendered = json.dumps(report, indent=2) + "\n"
     if args.output:

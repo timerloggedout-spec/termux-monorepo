@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-03T23:27:26Z)
+# Lane matrix status (2026-12-03T23:28:28Z)
 
-- Master: `175e8b55efb183790dfbc4388fb33810d2ae8c57`
+- Master: `d7220625ee7980a95bffe0dde5e3e4ac0a8f60b4`
 - Open PRs: **624**
 - Oldest: #47 (120.32d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -33,7 +33,7 @@
 | #5724 | 13.26 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 120.32 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 118.07 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
-| #103 | 116.93 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
+| #103 | 116.94 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 79.65 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 76.23 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 74.21 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
@@ -53,7 +53,7 @@
 | #1541 | 42.49 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 41.93 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 40.85 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
-| #1616 | 40.84 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
+| #1616 | 40.85 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 40.84 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 40.72 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 39.96 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |

@@ -39,6 +39,8 @@ A Brain run marked Completed means required reasoning stages completed. A decisi
 
 ## Reasoning-style profiles
 
+The pure Strategy-stage resolver is implemented in [`brain/src/strategy_profiles.rs`](../../../../brain/src/strategy_profiles.rs) and exposed by the `termux-brain` crate. It resolves exact registered profile versions, validates task-class scope and bounded composition, and returns typed Strategy-stage metadata with deterministic baseline fallback. See [TSO-002](../../../ops/TSO-002-BRAIN-STRATEGY-ADAPTER.md) and [independent execution gates](../../../ops/TSO-EXECUTION-GATES.md).
+
 The Strategy stage is the integration seam for versioned reasoning-style profiles and adaptive task-class selection. See [Thinking-Style Orchestration](../../../ops/THINKING-STYLE-ORCHESTRATION.md) and its [companion tournament schema](../../../ops/THINKING-STYLE-TOURNAMENT.schema.json). Profiles represent DoE treatments; provider/model identities and manager policies remain distinct. Any runtime adapter must preserve the seven-stage contract, StageBackend/PolicyGate boundaries, QUE admission ownership, metadata-only evidence, and explicit owner promotion. The current increment defines the contract; runtime selection remains a separately reviewed implementation item.
 
 ## If you change this

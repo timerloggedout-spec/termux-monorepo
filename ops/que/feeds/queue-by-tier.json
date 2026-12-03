@@ -1,13 +1,13 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-03T08:45:52Z",
+ "generated_at": "2026-12-03T09:13:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-03T08:45:20Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-03T09:12:54Z",
    "by_workflow_queued": {
     "repo gate": 1
    }
@@ -15,7 +15,7 @@
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -28,24 +28,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 9,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-03T08:45:20Z",
+   "queued": 5,
+   "in_progress": 19,
+   "oldest_queued_at": "2026-12-03T09:12:54Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 2,
-    "Gemini review after peers": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Context Relationship + Lead/Lag Audit": 1
+    "Agent Readability Source Contract": 1,
+    "hitl-control-plane-verify": 1,
+    "DO Statement Style": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "graph-matrix-probe": 1
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 17
+  "queued": 6,
+  "in_progress": 22
  },
  "wedged_ancient": [
   {
@@ -113,13 +110,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
-   "2": 1,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 2,
-  "default_t4": 25,
+  "explicit_total": 4,
+  "default_t4": 24,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -211,3 +211,16 @@ def test_sync_root_inside_checkout_defers_claim(tmp_path):
         assert "sync/work roots must remain outside the tracked checkout" in r.stderr
     finally:
         srv.shutdown()
+
+def test_work_root_must_remain_under_sync_root(tmp_path):
+    stub = Stub()
+    stub.tasks["dq-sync-1"] = queued_task("dq-sync-1", kind="git-sync")
+    srv, url = serve(stub)
+    try:
+        home, _ = sandbox(tmp_path, free_mb=5000)
+        r = run_poller(home, url, {"TMX_WORK_ROOT": str(tmp_path / "unrelated-work")})
+        assert r.returncode == 0
+        assert stub.claims == 0
+        assert "work root must remain under sync root" in r.stderr
+    finally:
+        srv.shutdown()

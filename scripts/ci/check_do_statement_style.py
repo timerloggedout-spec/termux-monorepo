@@ -20,7 +20,7 @@ IMPERATIVE = {
     "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "bound", "build", "bump", "check", "clarify", "close",
     "correct", "cover", "centralize", "default", "export", "format", "generalize", "implement", "initialize", "inject", "invoke", "isolate", "link", "normalize",
     "parse", "phrase", "pin", "recognize", "reject", "retain", "sort",
-    "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
+    "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "harden", "load", "render", "classify", "constrain", "complete", "evaluate", "gate",
     "include", "inspect", "keep", "measure", "migrate", "move", "open", "order", "preserve", "guard",
     "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
     "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",

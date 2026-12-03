@@ -33,7 +33,7 @@ The scheduled refresh remains the recovery path for missed event delivery.
 
 ## Dispatch provenance
 
-`docs/BUILD-DISPATCH-PROVENANCE.schema.json` defines the v2 union stamp. `scripts/ops/dispatch_provenance.py emit` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, available context references, prompt/tool fingerprints, and runner headroom. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
+`docs/BUILD-DISPATCH-PROVENANCE.schema.json` defines the v2 union stamp. `scripts/ops/dispatch_provenance.py emit` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, the task-body fingerprint, available context references and exact byte inventory, prompt/tool fingerprints, and runner headroom. The byte inventory identifies referenced material; it remains distinct from a token-count estimate. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
 
 The pre-flight headroom state uses runner RAM availability: HEALTHY at 20% or above, LOW from 10% to below 20%, and CRITICAL below 10%. The stamp contains references and hashes, not prompt bodies, tool payloads, provider secrets, or completions.
 

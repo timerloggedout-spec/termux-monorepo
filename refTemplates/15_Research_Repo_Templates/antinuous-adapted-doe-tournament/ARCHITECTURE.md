@@ -239,4 +239,4 @@ Tournament implementation versions compete as complete policies (manager + route
 
 ## 12. Current implementation audit
 
-Source inspection found that trial.py executes producer, critic and verifier loops sequentially. It independently filters successful artifact/Jev/Kev lists, while Laya joins them with positional zip; partial failures can therefore shift candidate alignment. The next implementation slice should introduce stable candidate IDs and keyed joins, explicit node status, and partial-evidence retention before parallel graph scheduling. This is a source-inspection finding; runtime test confirmation remains pending.
+Historical source inspection identified a positional-join defect in the original trial runner. This PR now assigns stable run-scoped candidate IDs, preserves one producer/Jev/Kev record per candidate (including failed-stage placeholders), and joins evidence by candidate identity in Laya. Focused regression tests cover partial failures and order-independent joins. Parallel graph scheduling remains a separate design-only phase; this implementation does not claim runtime execution of the wider classifier graph.

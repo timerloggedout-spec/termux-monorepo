@@ -21,7 +21,7 @@ class CandidateAdmissionTests(unittest.TestCase):
     def test_report_covers_all_model_candidates(self):
         self.assertEqual(self.report["candidate_count"], 65)
         self.assertEqual(self.report["catalog_model_count"], 61)
-        self.assertEqual(self.report["infrastructure_reference_count"], 27)
+        self.assertEqual(self.report["infrastructure_reference_count"], 28)
 
     def test_only_incumbents_and_evaluated_laya_are_trial_eligible(self):
         eligible = [row for row in self.report["candidates"]
@@ -29,6 +29,14 @@ class CandidateAdmissionTests(unittest.TestCase):
         self.assertEqual(len(eligible), 5)
         self.assertEqual(sum(row["disposition"] == "incumbent_baseline" for row in eligible), 4)
         self.assertEqual(sum(row["disposition"] == "replication_candidate" for row in eligible), 1)
+        self.assertEqual(
+            {row["candidate_id"] for row in eligible},
+            {
+                "local.deepcli.mev", "local.deepcli.jev",
+                "local.deepcli.kev", "local.deepcli.laya",
+                "catalog.S1-03",
+            },
+        )
 
     def test_unclassified_candidates_remain_out_of_trial_admission(self):
         pending = [row for row in self.report["candidates"]

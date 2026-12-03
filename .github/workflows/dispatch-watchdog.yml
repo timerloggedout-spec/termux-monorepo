@@ -104,12 +104,12 @@ jobs:
       - name: Capture dispatch-time workflow provenance
         if: always()
         env:
-          RECEIPT_INFERENCE_PROVIDER: not_applicable: watchdog
-          RECEIPT_MODEL: not_applicable: watchdog
-          RECEIPT_DOE_POOL_TOURNAMENT_ARM: not_applicable: watchdog sweep
-          RECEIPT_CONTEXT_AVAILABLE: open dispatch queue + claim timestamps + watchdog thresholds
-          RECEIPT_ROUTING: ${{ github.event_name }}
-          RECEIPT_PROMPT_TOOL_REFS: scripts/dispatch/dispatch_watchdog.py; scripts/dispatch/claim_task.py
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: watchdog"
+          RECEIPT_MODEL: "not_applicable: watchdog"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "not_applicable: watchdog sweep"
+          RECEIPT_CONTEXT_AVAILABLE: "open dispatch queue + claim timestamps + watchdog thresholds"
+          RECEIPT_ROUTING: "${{ github.event_name }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/dispatch/dispatch_watchdog.py; scripts/dispatch/claim_task.py"
         run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
       - name: Upload workflow provenance
         if: always()

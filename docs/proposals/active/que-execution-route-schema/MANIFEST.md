@@ -8,7 +8,8 @@ status: executing
 priority: P1
 reviewers:
   - timerloggedout-spec
-related_prs: []
+related_prs:
+  - 6032
 related_branches:
   - feat/que-6010-execution-route-schema
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
@@ -39,7 +40,7 @@ Make QUE completion evidence route-aware. COMPLETE requires a provider/model ide
 - [x] Registered in docs/proposals/registry.yaml
 - [ ] At least one non-author review recorded
 - [ ] Status → accepted before execution merges
-- [ ] PR cites Implements: QER-001
+- [x] PR cites Implements: QER-001
 - [ ] Gates green on merge
 - [ ] Closed + moved to closed/ when terminal
 

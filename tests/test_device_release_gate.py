@@ -5,8 +5,8 @@ import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("device_release_gate", ROOT / "scripts/ci/device_release_gate.py")

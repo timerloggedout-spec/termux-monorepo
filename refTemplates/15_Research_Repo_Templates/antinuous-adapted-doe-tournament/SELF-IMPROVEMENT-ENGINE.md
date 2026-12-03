@@ -150,8 +150,8 @@ SIE is a proposed integration architecture. This document records the target con
 The classifier registry now provides the initial SIE control-plane
 inventory:
 
-- 61 model candidates and 27 infrastructure references, preserving all
-  88 catalog entries by declared layer.
+- 61 model candidates and 28 infrastructure references, preserving all
+  89 catalog entries by declared layer.
 - Explicit `role_mapped`, `role_mapped_unverified` and
   `unclassified` capability qualification states.
 - A 61-node design-only model screen.

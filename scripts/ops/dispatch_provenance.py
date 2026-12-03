@@ -101,7 +101,8 @@ def task_content_info(path: Path) -> tuple[str, int, str, int]:
 
 def build_stamp(args: argparse.Namespace) -> dict:
     sys.path.insert(0, str(ROOT))
-    from scripts.ops.build_arm_harness import instance_key_for, system_prompt_text, tool_definitions
+    from scripts.ops.build_arm_harness import CONTEXT, MONIKER, ROLE, system_prompt_text, tool_definitions
+    from scripts.doe.instance_key import instance_key as canonical_instance_key
 
     arm = load_arm(Path(args.registry), args.arm_id)
     endpoint = arm.get("endpoint") or {}
@@ -123,7 +124,8 @@ def build_stamp(args: argparse.Namespace) -> dict:
     if arm.get("harness") == "generic-agent-loop":
         prompt_sha = sha256_bytes(system_prompt_text().encode("utf-8"))
         tools_sha = sha256_bytes(json.dumps(tool_definitions(), sort_keys=True).encode("utf-8"))
-        instance_key = instance_key_for(arm, prompt_sha, tools_sha)
+        instance_key = canonical_instance_key(provider=provider, model=model, system_prompt_sha256=prompt_sha,
+                                             tools_sha256_=tools_sha, role=ROLE, moniker=MONIKER, context=CONTEXT)
         prompt_refs = [
             {"ref": "scripts/ops/build_arm_harness.py#system_prompt_text", "sha256": prompt_sha},
             {"ref": f"{args.repository}#{args.issue}:issue-title", "sha256": title_sha},
@@ -156,7 +158,8 @@ def build_stamp(args: argparse.Namespace) -> dict:
             {"ref": action_ref, "sha256": action_sha},
             {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.configuration", "sha256": prompt_config_sha},
         ]
-        instance_key = instance_key_for(arm, prompt_sha, action_sha)
+        instance_key = canonical_instance_key(provider=provider, model=model, system_prompt_sha256=prompt_sha,
+                                             tools_sha256_=action_sha, role=ROLE, moniker=MONIKER, context=CONTEXT)
     else:
         raise ValueError(f"Unsupported build-dispatch harness: {arm.get('harness')!r}")
 
@@ -197,9 +200,9 @@ def build_stamp(args: argparse.Namespace) -> dict:
             "model": model,
             "system_prompt": {"ref": prompt_refs[0]["ref"], "sha256": prompt_refs[0]["sha256"]},
             "tools": {"ref": tool_refs[0]["ref"], "sha256": tool_refs[0]["sha256"]},
-            "role": "builder",
-            "moniker": "providers-dispatch-fix",
-            "context": "build-dispatch multi-arm (#5151)",
+            "role": ROLE,
+            "moniker": MONIKER,
+            "context": CONTEXT,
         },
         "instance_key": instance_key,
         "run": {
@@ -427,6 +430,17 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Instance system prompt must match the first prompt reference")
     if stamp["instance"]["tools"] != {key: stamp["tool_refs"][0][key] for key in ("ref", "sha256")}:
         raise ValueError("Instance tools must match the first tool reference")
+    expected_instance_key = canonical_instance_key(
+        provider=stamp["instance"]["provider"],
+        model=stamp["instance"]["model"],
+        system_prompt_sha256=stamp["instance"]["system_prompt"]["sha256"],
+        tools_sha256_=stamp["instance"]["tools"]["sha256"],
+        role=stamp["instance"]["role"],
+        moniker=stamp["instance"]["moniker"],
+        context=stamp["instance"]["context"],
+    )
+    if stamp["instance_key"] != expected_instance_key:
+        raise ValueError("Instance key must match the canonical DoE instance tuple")
     if not stamp["preflight_stamp"]["captured_at"] or not stamp["preflight_stamp"]["resources"]["headroom_state"]:
         raise ValueError("Pre-flight resource snapshot is required")
     resources = stamp["preflight_stamp"]["resources"]

@@ -81,12 +81,13 @@ class LogicalEndpointPoolTests(unittest.TestCase):
             self.pool.release_transport("missing")
 
     def test_snapshot_exposes_separate_counts_and_no_url_credentials(self):
-        self.pool.register("e1", "https://api.example.test/v1")
+        self.pool.register("e1", "https://api.example.test/private-path-segment")
         self.pool.acquire_transport("e1")
         state = self.pool.snapshot()
         self.assertEqual(state["schema"], "logical-endpoint-pool/v1")
         self.assertEqual(state["logical_endpoint_count"], 1)
         self.assertEqual(state["transport_count"], 1)
+        self.assertNotIn("private-path-segment", repr(state))
         self.assertNotIn("token", repr(state).lower())
 
 

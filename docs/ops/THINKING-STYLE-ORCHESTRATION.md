@@ -18,9 +18,9 @@ Keep four concepts separate:
 3. **Agent/provider/model** — the executor and inference implementation.
 4. **Manager policy** — the orchestration policy that admits, assigns, coordinates, and integrates executors.
 
-A strategy is not an agent identity. A profile is not a provider. A manager is not a reasoning style. This separation allows the repository to measure reasoning treatments independently from provider, model, manager, route, toolset, and environment effects.
+A strategy represents a reasoning method; an agent identity represents an executor. A profile represents a composition; a provider represents an inference service. A manager represents a coordination policy. This separation allows the repository to measure reasoning treatments independently from provider, model, manager, route, toolset, and environment effects.
 
-The first release is schema-first and observational. It documents the taxonomy, defines a companion tournament record, adds the Brain Strategy-stage integration contract, and registers the work in proposal governance and FLY-021. It does not change live routing, provider admission, queue ranking, policy gates, or Brain execution authority.
+The first release is schema-first and observational. It documents the taxonomy, defines a companion tournament record, adds the Brain Strategy-stage integration contract, and registers the work in proposal governance and FLY-021. Live routing, provider admission, queue ranking, policy gates, and Brain execution authority retain their current behavior.
 
 ## Evidence basis and qualification
 
@@ -31,9 +31,9 @@ Repository evidence establishes a strong integration surface:
 - The Brain kernel already has seven stages: Intent, Decomposition, Strategy, ExecutionDesign, Validation, Optimization, and Reflection.
 - Adaptive/Fast/Standard/Deep modes already bound reasoning depth; Adaptive selects depth from intent-stage complexity.
 - StageBackend supplies reasoning; PolicyGate delegates to existing capability/decision/completion policy.
-- Brain does not execute tools, persist memory, own policy, schedule work, or promote changes.
+- Brain supplies reasoning stages and typed decisions; tool execution, memory persistence, policy, scheduling, and promotion belong to their existing owners.
 - QUE/QDesk owns admission and lifecycle; existing dispatch, provider routing, memory, evidence, and verification systems retain their authorities.
-- DoE owns experiment design; MVT owns treatment assignment/records; ATES is the execution harness. These are nested members of the DoE family, not peer scoreboards.
+- DoE owns experiment design; MVT owns treatment assignment/records; ATES is the execution harness. These remain nested members of the DoE family.
 - Existing EXPERIMENT records carry baseline/candidate SHAs, cohort, manager policy, resolved provider/model, arm, configured-instance identity, terminal status, metrics, provenance, confidence, and evidence references.
 - QUE #5584 is an explicit multi-round DOE-NAME tournament with weighted ballots, preserved disagreement, explicit recorded promotion, Registry issuance, and a staged migration plan.
 
@@ -53,13 +53,13 @@ These existing contracts are the integration boundaries. This proposal extends t
 
 ## Non-goals and anti-goals
 
-- No raw chain-of-thought, hidden reasoning trace, private scratchpad, prompt, completion, or raw tool payload collection.
-- No provider/model leaderboard disguised as a thinking-style tournament.
-- No runtime auto-promotion based on a single score or a single cohort.
-- No mutation of live provider routes, quota, admission, queue rank, or policy gates.
-- No replacement of EXPERIMENT, ATES, MVT, DoE, QUE, SHE, or Moneyball/3L0.
-- No claim that a Brain run marked Ready means execution, correctness, completion, or promotion.
-- No conversion of missing evidence into zero or inferred success.
+- Exclude raw chain-of-thought, hidden reasoning traces, private scratchpads, prompts, completions, and raw tool payloads from collection.
+- Keep provider/model leaderboards separate from thinking-style tournament results.
+- Require multi-round evidence and an explicit owner decision for runtime promotion.
+- Preserve live provider routes, quota, admission, queue rank, and policy gates throughout this increment.
+- Extend EXPERIMENT, ATES, MVT, DoE, QUE, SHE, and Moneyball/3L0 through references and companion records.
+- Interpret Brain Ready as handoff readiness; execution, correctness, completion, and promotion retain their separate evidence states.
+- Preserve missing evidence as null/unknown with an explicit reason.
 
 ## Thinking-style taxonomy
 
@@ -78,7 +78,7 @@ The taxonomy defines method-level treatments. Each style has a distinct operatio
 | `analogical` | Analogical | Transfer a known pattern while checking structural correspondence. | Reuse, adapters, cross-domain learning. | Superficial analogy; invalid transfer. |
 | `metacognitive` | Metacognitive | Evaluate the reasoning process, calibration, and learning opportunities. | Reflection, manager evolution, postmortems. | Self-report bias; circular self-scoring. |
 
-Styles are not personality types and are not mutually exclusive. A profile is a declared ordered composition. Use one primary style and zero to two secondary styles; order is part of the treatment. Repeated use of a style does not establish its causal value.
+Styles are reasoning methods rather than personality types, and profiles may combine them. A profile is a declared ordered composition. Use one primary style and zero to two secondary styles; order is part of the treatment. Repeated use of a style alone provides no causal estimate.
 
 ## Reasoning profiles and adaptive policy
 
@@ -92,11 +92,11 @@ A profile record declares:
 - a short operational rationale;
 - owner and source references.
 
-A profile may map styles to Brain's existing stages. Example: Intent → first-principles; Decomposition → analytical; Strategy → systems + probabilistic; Validation → critical; Reflection → metacognitive. This is a design example, not a new mandatory Brain stage sequence.
+A profile may map styles to Brain's existing stages. Example: Intent → first-principles; Decomposition → analytical; Strategy → systems + probabilistic; Validation → critical; Reflection → metacognitive. This is an illustrative mapping; the existing Brain stage sequence remains authoritative.
 
 An adaptive profile is a **pre-registered routing policy** over task classes. It selects among approved profiles using declared features such as task class, risk tier, dependency count, uncertainty band, and explicit complexity. The assignment decision and its inputs are recorded as metadata. The profile remains fixed for the duration of a cohort. A changed mapping, profile composition, provider route, toolset, or task rubric starts a new cohort.
 
-The adaptive policy must abstain or fall back to the declared baseline profile when classification evidence is missing, ambiguous, or outside its registered domain. It must not learn from current-round outcomes and reassign treatments mid-cohort.
+The adaptive policy must abstain or fall back to the declared baseline profile when classification evidence is missing, ambiguous, or outside its registered domain. Freeze assignment rules for each cohort; route outcome-driven policy changes into a later cohort.
 
 ## Tournament design
 
@@ -118,11 +118,11 @@ The adaptive policy must abstain or fall back to the declared baseline profile w
 | R2 — Paired challenge | Compare leading profiles on matched, harder tasks and adversarial cases. | ≥8 new paired task blocks per continuing arm; randomized order; same environment and rubric. | Paired effect estimates, disagreement record, failure-mode analysis, calibrated confidence. |
 | R3 — Confirmation | Test the selected candidate against baseline on unseen holdout tasks. | ≥8 new holdout task blocks per arm; independent evaluator where available. | Confirmation estimate, uncertainty interval, regression/safety review, explicit promotion recommendation. |
 
-The minimums are design defaults for this proposal and may be increased before cohort launch. Reducing them requires a recorded DoE rationale before assignment. Repeated executions of one task are repeated measures, not independent task blocks. R1, R2, and R3 task sets remain distinguishable in the record.
+The minimums are design defaults for this proposal and may be increased before cohort launch. Reducing them requires a recorded DoE rationale before assignment. Treat repeated executions of one task as repeated measures; count independent task blocks separately. R1, R2, and R3 task sets remain distinguishable in the record.
 
 ### Ballot and score
 
-Each scored task receives a blind ballot from an evaluator independent of the builder where available. A ballot records dimension scores, evaluator identity/reference, confidence, disagreement notes, and evidence references. Self-evaluation is retained as a separate observation and never substituted for an independent judge score.
+Each scored task receives a blind ballot from an evaluator independent of the builder where available. A ballot records dimension scores, evaluator identity/reference, confidence, disagreement notes, and evidence references. Retain self-evaluation as a separate observation; use independent judge scores for independent evaluation.
 
 | Dimension | Weight | Scoring question |
 |---|---:|---|
@@ -136,24 +136,24 @@ Each scored task receives a blind ballot from an evaluator independent of the bu
 | Attribution confidence | 5 | Is authorship, execution route, and evidence provenance sufficiently established? |
 | **Total** | **100** | |
 
-Scores are normalized to 0–100 per dimension. The weighted total is descriptive. Safety, privacy, policy compliance, and hard contract violations are **gates**, not compensating score dimensions. A high score cannot offset a critical safety or privacy failure.
+Scores are normalized to 0–100 per dimension. The weighted total is descriptive. Safety, privacy, policy compliance, and hard contract violations are **gates**; weighted scores remain subordinate to these gates. A high score cannot offset a critical safety or privacy failure.
 
-Efficiency receives 5% weight. Quality and integrated outcome dominate. ATES/WTCV/TCV and cost metrics remain contextual throughput observations and retain their existing definitions; this tournament does not redefine them.
+Efficiency receives 5% weight. Quality and integrated outcome dominate. ATES/WTCV/TCV and cost metrics remain contextual throughput observations and retain their existing definitions; this tournament preserves their existing definitions.
 
 ### Analysis
 
 - Report per-arm distributions, medians/means as appropriate, spread, task-class strata, and missingness.
-- Use paired/block-aware comparisons for paired tasks; do not treat repeated runs as independent samples.
-- Report uncertainty intervals and practical effect sizes; descriptive score differences alone do not establish a winner.
+- Use paired/block-aware comparisons for paired tasks; classify repeated runs as repeated measures.
+- Report uncertainty intervals and practical effect sizes; require inferential support before declaring a winner.
 - Preserve evaluator disagreement and confidence rather than averaging it away.
 - Report intention-to-treat assignment and resolved execution separately.
 - Distinguish provider/model failure, orchestration/admission failure, environment failure, evaluator failure, task failure, and reasoning-treatment failure.
 - Attribute each run using workflow/run/job/step, event, SHA, configured instance, provider/model telemetry, and evidence refs. GitHub actor identity alone is insufficient.
-- A blocked, skipped, cancelled, superseded, or missing run retains its actual state and exclusion reason. It is never relabeled as success or silently dropped.
+- A blocked, skipped, cancelled, superseded, or missing run retains its actual state and exclusion reason. Preserve its actual terminal state and exclusion reason in every summary.
 
 ## Promotion rule
 
-Promotion is a recorded governance decision, never an automatic side effect of a score.
+Promotion is a recorded governance decision requiring an explicit owner action.
 
 A profile becomes **promotion-eligible** only when all conditions hold:
 
@@ -162,7 +162,7 @@ A profile becomes **promotion-eligible** only when all conditions hold:
 3. The candidate passes every safety, privacy, policy, and architecture hard gate.
 4. The candidate's paired improvement over baseline meets the preregistered practical threshold (default: +3 points on the 0–100 weighted ballot).
 5. The lower bound of the preregistered 95% uncertainty interval for the primary paired effect exceeds zero.
-6. The holdout confirmation round preserves the improvement and shows no critical regression in correctness, completeness, or integration.
+6. The holdout confirmation round preserves the improvement and shows zero critical regressions in correctness, completeness, or integration.
 7. Attribution and evaluator independence meet the preregistered confidence requirements.
 8. The report includes dissent, missingness, negative results, cost, and uncertainty.
 
@@ -197,16 +197,16 @@ Persist metadata and evidence references. Keep prompts, completions, hidden reas
 | Proposal registry | Register `adaptive-thinking-style-orchestration` with itemized deliverables and gates. |
 | FLY-021 | Record the design proposal as a DoE work item; retain channel scope and owner authority. |
 | Brain Strategy stage | Consume a versioned reasoning-profile reference through StageBackend. Brain remains provider-neutral and non-executing. |
-| QUE/QDesk | Own admission, queue lifecycle, and dispatch receipts. A tournament record does not grant queue or provider admission. |
+| QUE/QDesk | Own admission, queue lifecycle, and dispatch receipts. Queue and provider admission remain under QUE/QDesk authority; tournament records provide evidence only. |
 | DoE | Own design, randomization, blocking, replication, analysis, and promotion recommendation. |
 | MVT | Own assignment and canonical per-run EXPERIMENT records. |
 | ATES | Execute the selected arms under existing invariants and emit run evidence. |
-| SHE / Moneyball / 3L0 | Consume citations and canonical records; do not duplicate payloads or reinterpret ATES metrics. |
+| SHE / Moneyball / 3L0 | Consume citations and canonical records; retain canonical payload ownership and ATES metric definitions. |
 | #5584 DOE-NAME | Reuse its three-round, weighted-ballot, dissent-preservation, explicit-decision pattern. Keep its name-specific rubric and Registry issuance separate. |
 
 ### Brain boundary
 
-The Strategy stage may receive a profile reference and return a typed strategy selection as part of its stage record. StageBackend supplies reasoning. PolicyGate continues to delegate to existing policy owners. QUE continues to own admission and lifecycle. Brain does not dispatch arms, call providers, execute tools, write canonical memory, or promote profiles.
+The Strategy stage may receive a profile reference and return a typed strategy selection as part of its stage record. StageBackend supplies reasoning. PolicyGate continues to delegate to existing policy owners. QUE continues to own admission and lifecycle. Arm dispatch, provider calls, tool execution, canonical memory writes, and profile promotion remain with their existing owners.
 
 The first runtime adapter should be a pure mapping/validation layer with versioned profile input and deterministic fallback. Its contract and tests should be a later implementation item after this schema and tournament protocol are reviewed. This first increment makes the integration explicit without changing runtime behavior.
 
@@ -229,7 +229,7 @@ The first runtime adapter should be a pure mapping/validation layer with version
 |---|---|
 | Style labels become vague or overlap | Versioned definitions, explicit profile order, preregistered task mapping. |
 | Provider/manager differences confound style effects | Freeze or block those factors; use separate cohorts for route changes. |
-| Adaptive policy leaks outcome information across arms | Freeze mappings during cohort; no within-cohort learning or reassignment. |
+| Adaptive policy leaks outcome information across arms | Freeze mappings during cohort; freeze cohort mappings and assignments. |
 | Self-grading inflates scores | Blind independent ballots; self-scores remain separate. |
 | Activity/latency gaming | Efficiency capped at 5%; correctness and hard gates dominate. |
 | Small samples produce false winners | Three rounds, holdout tasks, paired intervals, minimum blocks, explicit inconclusive outcome. |
@@ -250,6 +250,6 @@ The first runtime adapter should be a pure mapping/validation layer with version
 - Report and companion schema: committed on the feature branch; awaiting exact-head CI/review.
 - Proposal: registered as an itemized workstream.
 - Flywheel: FLY-021 design-proposal event appended; channel remains under its existing proposed/established lifecycle state.
-- Runtime adapter: deferred to a separately reviewed item; no runtime routing behavior changed.
-- Tournament execution: designed, not dispatched.
+- Runtime adapter: deferred to a separately reviewed item; runtime routing behavior retains its current state.
+- Tournament execution: designed; dispatch awaits owner approval and preregistered evidence.
 - Promotion: pending owner decision and scored evidence.

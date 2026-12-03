@@ -53,11 +53,11 @@ cannot support a production-verification claim.
 Keep these measures distinct in reports and score inputs: provider/service
 records; provider/model pairs; wired endpoints; selectable arms;
 dispatch-qualified routes; dispatches; invocation verdicts; task-completion
-proofs; agent-loop proofs; and scored work units. An `ok` invocation does
-not prove a task completed, and a successful workflow or agent loop is not
-itself a scored outcome. Designed work follows its pre-registered treatment;
-ordinary live-directed work remains observational unless it was designed
-before dispatch.
+proofs; agent-loop proofs; and scored work units. Treat an `ok` invocation
+as request evidence only; record task completion, workflow/agent-loop
+execution, and scored outcomes separately. Designed work follows its
+pre-registered treatment; ordinary live-directed work remains observational
+unless it was designed before dispatch.
 
 ## Usage slots (EXPERIMENT schema rev 1.1, when the provider returns them)
 

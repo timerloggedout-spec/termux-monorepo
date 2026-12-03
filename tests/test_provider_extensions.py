@@ -8,12 +8,41 @@ from llm_api_hub.server import provider_extensions as extensions
 from llm_api_hub.server import research_providers as providers
 
 
-def _admission(path, provider, model):
+def _admission(monkeypatch, path, provider, model):
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    observed = now.isoformat().replace("+00:00", "Z")
+    evidence_expiry = (now + timedelta(minutes=4)).isoformat().replace("+00:00", "Z")
+    scope = f"synthetic-test-scope-{provider}"
     path.write_text(json.dumps({"schema": providers.SCHEMA, "entries": [{
         "provider": provider, "model": model, "free_account_verified": True,
         "terms_accepted": True, "data_class": "public",
-        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=1)).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "expires_at": (now + timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+        "account_scope_id": scope,
+        "account_evidence": {
+            "status": "confirmed", "account_scope_id": scope,
+            "account_type": "free", "observed_at": observed,
+            "expires_at": evidence_expiry,
+            "source_url": "https://provider.example.test/account-plan",
+        },
+        "pricing": {
+            "currency": "USD", "account_scope_id": scope,
+            "input_usd_per_1m_tokens": 0, "output_usd_per_1m_tokens": 0,
+            "observed_at": observed, "expires_at": evidence_expiry,
+            "source_url": "https://provider.example.test/pricing",
+        },
     }]}))
+    quota_path = path.with_name(path.stem + "-quota.json")
+    quota_path.write_text(json.dumps({"schema": "provider-quota-evidence/v1", "entries": [{
+        "provider": provider, "model": model, "account_scope_id": scope,
+        "quota_unit": "requests", "evidence_status": "confirmed", "horizon": "H0",
+        "limit": 10, "used": 0, "remaining": 10,
+        "observed_at": observed,
+        "reset_at": (now + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+        "expires_at": evidence_expiry,
+        "source_url": "https://provider.example.test/quota",
+    }]}))
+    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(path))
+    monkeypatch.setenv("PROVIDER_QUOTA_EVIDENCE_FILE", str(quota_path))
 
 
 def _ok_body(model):
@@ -36,7 +65,7 @@ def _ok_body(model):
 ])
 def test_complete_sends_fixed_safe_request_and_normalizes(monkeypatch, tmp_path, provider, model, key):
     policy = tmp_path / "policy.json"
-    _admission(policy, provider, model)
+    _admission(monkeypatch, policy, provider, model)
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv(key, "synthetic-key")
     captured = {}
@@ -60,30 +89,30 @@ def test_complete_sends_fixed_safe_request_and_normalizes(monkeypatch, tmp_path,
     assert result["choices"][0]["message"]["content"] == "ok"
 
 
-@pytest.mark.parametrize("provider,model,payload", [
-    ("typhoon", "typhoon-v2.5-30b-a3b-instruct", {"tools": []}),
-    ("typhoon", "typhoon-v2.5-30b-a3b-instruct", {"user": "identifier"}),
-    ("unorouter", "m/x", {}),
-    ("routeway", "m/x", {}),
-    ("requesty", "policy/nvidia/nemotron-3-super-120b-a12b", {}),
-    ("xfyun", "pro", {}),
-    ("xkiro", "m/x", {"stream": True}),
+@pytest.mark.parametrize("provider,model,payload,expected_status", [
+    ("typhoon", "typhoon-v2.5-30b-a3b-instruct", {"tools": []}, 400),
+    ("typhoon", "typhoon-v2.5-30b-a3b-instruct", {"user": "identifier"}, 400),
+    ("unorouter", "m/x", {}, 400),
+    ("routeway", "m/x", {}, 400),
+    ("requesty", "policy/nvidia/nemotron-3-super-120b-a12b", {}, 403),
+    ("xfyun", "pro", {}, 400),
+    ("xkiro", "m/x", {"stream": True}, 400),
 ])
-def test_invalid_extension_requests_denied_before_transport(monkeypatch, tmp_path, provider, model, payload):
+def test_invalid_extension_requests_denied_before_transport(monkeypatch, tmp_path, provider, model, payload, expected_status):
     policy = tmp_path / "policy.json"
-    _admission(policy, provider, model)
+    _admission(monkeypatch, policy, provider, model)
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv(extensions.ENDPOINTS[provider][1][0], "synthetic-key")
     request = {"model": model, "messages": [{"role": "user", "content": "hi"}], **payload}
     monkeypatch.setattr(providers.urllib.request, "build_opener", lambda *a: pytest.fail("network must not be called"))
     with pytest.raises(providers.ProviderAdmissionError) as error:
         providers.complete(provider, model, request, 1)
-    assert error.value.status == 400
+    assert error.value.status == expected_status
 
 
 def test_exact_model_mismatch_denied_before_network(monkeypatch, tmp_path):
     policy = tmp_path / "policy.json"
-    _admission(policy, "unorouter", "exact:free")
+    _admission(monkeypatch, policy, "unorouter", "exact:free")
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv("UNOROUTER_API_KEY", "synthetic")
     monkeypatch.setattr(providers.urllib.request, "build_opener", lambda *a: pytest.fail("network must not be called"))
@@ -99,7 +128,7 @@ def test_extension_registry_matches_fixed_urls_and_no_catalog_for_typhoon():
 def test_bad_typhoon_upstream_response_is_sanitized(monkeypatch, tmp_path):
     provider, model = "typhoon", "typhoon-v2.5-30b-a3b-instruct"
     policy = tmp_path / "policy.json"
-    _admission(policy, provider, model)
+    _admission(monkeypatch, policy, provider, model)
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv("OPENTYPHOON_API_KEY", "synthetic")
 
@@ -122,7 +151,7 @@ def test_bad_typhoon_upstream_response_is_sanitized(monkeypatch, tmp_path):
 ])
 def test_malformed_upstream_response_fails_closed_for_every_extension(monkeypatch, tmp_path, provider, model):
     policy = tmp_path / "policy.json"
-    _admission(policy, provider, model)
+    _admission(monkeypatch, policy, provider, model)
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv(extensions.ENDPOINTS[provider][1][0], "synthetic")
     class Response:
@@ -147,7 +176,7 @@ def test_new_provider_is_listed_and_called_through_actual_hub(monkeypatch, tmp_p
     from fastapi.testclient import TestClient
     hub = importlib.import_module("llm_api_hub.server.app")
     policy = tmp_path / "policy.json"
-    _admission(policy, provider, model)
+    _admission(monkeypatch, policy, provider, model)
     monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy))
     monkeypatch.setenv(extensions.ENDPOINTS[provider][1][0], "synthetic")
     called = []

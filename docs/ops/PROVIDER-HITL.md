@@ -58,15 +58,31 @@ Shared admission is enforced across native provider endpoints, model-router sele
 
 The build-arm selector and pre-POST gate require fresh cadence, matching source hashes, a valid fresh quota snapshot, and positive headroom. Current `ops/que/feeds/pool-cadence.json` was generated **2026-11-12T15:47:46Z**; it has **0/7 eligible**, `ledger_read=unavailable`, and no snapshot. Issue #5258 remains 0/7 until snapshot publication; #5459 remains open/unvalidated. Historical Actions run [44420320995](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44420320995) failed at selector, skipped both builders, and made **0** provider invocations. Baseten's prepaid-credit route cannot satisfy the $0 gate. Preserve headroom as `exact | lower_bound | zero_until_reset | unknown` and bounded probe→next-cycle semantics; no probe is authorized by this evidence.
 
-Keep the denominator unresolved: #3095 accounts for **88 invoke-wired + GitHub excluded-by-kind = 89 accounted**, not 89 qualified/selectable routes. “89 wired” remains disputed until a current full-surface roster is joined to dispatch receipts; #5587/#5928 repeat the count without reconciling the denominator. #5587's **10/0/10 `quota_unknown`** is build-executor-only, not fleet-wide; no fleet-wide gap may be claimed without the required cross-channel receipts.
+### Quota probes do not establish route admission
+
+Merged [PR #5288](https://github.com/timerloggedout-spec/termux-monorepo/pull/5288) distinguishes `exact`, `lower_bound`, `zero_until_reset`, and `unknown` headroom. A successful probe with no authoritative counter proves only a one-request `lower_bound`; a probe is not a model dispatch or proof of task completion. Merged [PR #5293](https://github.com/timerloggedout-spec/termux-monorepo/pull/5293) permits one bounded validation probe for a held `quota_unknown` arm, but the probe measures quota only and does not admit the arm for inference. Neither receipt proves a current exact provider × model × account entitlement, zero-USD price, or completed DoE work item.
 
 Evidence tiers remain separate. #3141 records 26 provider-invocation verdicts, including two `ok:true`: Cohere `c4ai-aya-expanse-32b` and Baseten `openai/gpt-oss-120b`; these historical verdicts do not establish current endpoint qualification. Six dated cert-unit completions (2 Cohere, 4 Sealion) are task proofs, not endpoint qualification. Census run **43362362482** separately records four agent-loop arms: Sealion, Cohere, Baseten, and Gemini CLI. The Nov 2 “21” is a self-counted dispatch tally, not success; a workflow exit/pass is not task completion. SiliconFlow HTTP 200 without completion text is `ok:false`; `live-3` says `model_never_invoked`; `gemini-dispatch.yml` is retired. #3443 hardened cert-unit stamp landing after fan-out loss with patch snapshots/retries against fresh master.
 
+### The historical “89” figures have different denominators
+
+Open [issue #5468](https://github.com/timerloggedout-spec/termux-monorepo/issues/5468) separates **110** distinct providers across all service lanes from **89** model-lane providers across **91** model-lane records, and separately reports **92/93** inference-wiring records accounted for (one excluded by kind). These are different, historical populations—not current selectable or qualified routes. [Issue #3095](https://github.com/timerloggedout-spec/termux-monorepo/issues/3095)'s other “89” is **88 invoke-wired records + one GitHub record excluded by kind**. [#5587](https://github.com/timerloggedout-spec/termux-monorepo/issues/5587) and [#5928](https://github.com/timerloggedout-spec/termux-monorepo/issues/5928) repeat historical counts without reconciling those denominators. Do not call any of these counts “89 qualified routes.” #5587's **10/0/10 `quota_unknown`** remains build-executor-only, not fleet-wide; no fleet-wide gap may be claimed without the required cross-channel receipts.
+
 Quota evidence nuance: pre-#5587 diagnostics distinguished request/token windows, shared pools, credits/promotions, and reset cycles. The three-bucket taxonomy is a later synthesis; `limit_diagnostic` began Nov 18. Missing/stale evidence remains `quota_unknown`/HOLD, never zero.
 
-Remaining blockers: fresh trusted exact provider/model/account free-entitlement proof, USD-zero input/output prices, and positive remaining quota bound to that account; a published fresh quota snapshot plus qualifying cadence/headroom for any build arm; provider credentials/setup where applicable; and cross-channel receipts before any fleet-wide inventory claim. Preserve the FLY-006/QDesk collision-screen hold and unresolved FLY-014 confirmation. No authorized Muse/Hark route was confirmed; messages sent and participant evidence authored by this task: **0**.
+### FLY-014 obligation and lifecycle are separate
+
+The [FLY-014 registry row](flywheel-comms/REGISTRY.json) is `status=proposed`, `class=mandatory`. The obligation is mandatory even while the channel lifecycle is proposed; under its recorded policy, a first round-trip receipt promotes `status` to `established` without changing `class`. No such receipt is evidenced here, so do not describe the channel as established or its mandatory work as optional.
+
+Remaining blockers: fresh trusted exact provider/model/account free-entitlement proof, USD-zero input/output prices, and positive remaining quota bound to that account; a published fresh quota snapshot plus qualifying cadence/headroom for any build arm; provider credentials/setup where applicable; and cross-channel receipts before any fleet-wide inventory claim. Preserve the FLY-006/QDesk collision-screen hold and complete the still-mandatory FLY-014 round trip. No authorized Muse/Hark route was confirmed; messages sent and participant evidence authored by this task: **0**.
 
 Validation on the separate revalidation branch: **171 local mock-only tests passed**; these validate mechanics only. No provider POST, quota probe, deployment, stress test, quota mutation, signup, new terms acceptance, manual workflow dispatch, or promotion occurred. The branch push automatically ran DO Statement Style, Sweep Accountability, and Devin Wiki reconciliation. Run **47136217904** completed successfully after the indexing step found `DEVIN_API_KEY` absent and recorded `not_provisioned`; no Devin API request or ACU use is evidenced. Hosted-runner billing is not reported by that workflow and is **not established**. Workspace storage after creating the additional worktree was **98% used (2.0 GB free)**; no user worktree or backup was removed, and only the test-generated catalog projection was restored.
+
+## Current integration attempt (2026-12-03)
+
+The focused provider/hub/quota-gate/catalog/router suite passed **222 tests**; build-arm/routing/registry tests passed **43 tests**. On clean live `origin/master` `9e27353a4f3aa1532f08109a7c42f7d1f352b9d2`, `tests/test_quota_allocations.py` is **19 passed, 1 failed** because `local.bonsai_llama_server` is missing from pool and exclusion mappings; the quota coverage check is stale. `test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets` fails because `proposal-lifecycle.yml` contains `pull_request_target` and `secrets.OPERATOR`; the separate SambaNova key-isolation test passes.
+
+Task-side live provider POSTs, quota probes, deployments, stress tests, quota mutations, signups, new terms acceptance, manual workflow dispatches, and promotions: **0**. Fresh exact account/model entitlement, USD-zero pricing, and positive-quota evidence are not available together. The provider-batch contracts job runs both failing tests plus the stale coverage check; `contracts_diagnostics` posts the failure tail to issue #2672 on failure. No workflow dispatch or PR creation was initiated. Run the updated quota-gated smoke only after its code reaches the trusted execution ref.
 
 ## Whole-system DoE and PR-trigger disposition (2026-12-03)
 
@@ -80,16 +96,7 @@ retain G4F/Puter and `REFERENCE_ONLY` inventory semantics. Do not collapse
 inventory, routes, dispatches, invocations, task completions, agent-loop
 proofs, or scored work into a single count.
 
-The branch changes `.github/workflows/build-arm-census.yml`, so a matching
-PR-open/synchronize event runs its bounded synthetic `Reply OK` and
-read-file census. Its request path is `chat_once` → `http_chat` →
-`arm_proof_denial` → shared `authorize_invocation`, before provider POST.
-The workflow supplies neither `LLM_API_HUB_PROVIDER_POLICY` nor
-`PROVIDER_QUOTA_EVIDENCE_FILE`; with those proofs absent, the request is
-denied before network I/O. `ENFORCE_FREE_ONLY=true` also excludes
-credit-funded arms. Any green census result is mechanics evidence only,
-not live route qualification or production DoE. The separate live-build
-job requires an `arm-live-build` label; this task does not apply that label.
+PR [#6002](https://github.com/timerloggedout-spec/termux-monorepo/pull/6002) remains **closed and unmerged**; no PR was reopened. This branch updates `build-arm-census.yml`, `build-dispatch.yml`, and `provider-invoke.yml` to enforce free-only route checks and surface admission outcomes; it applies no `arm-live-build` label. Because the PR path filter includes `build-arm-census.yml`, opening or synchronizing a PR would run the bounded census job with `ENFORCE_FREE_ONLY=true`. Without `LLM_API_HUB_PROVIDER_POLICY` and `PROVIDER_QUOTA_EVIDENCE_FILE`, shared `authorize_invocation` blocks before provider POST. The census uses a synthetic `Reply OK` and read-file check; record a green result as mechanics evidence, not live route qualification or production DoE. The separate live-build job runs only on the explicit `arm-live-build` label and checks current cadence/headroom; no label was applied.
 
 As of the checked-in latest evidence on 2026-12-03: the provider/model
 projection generated at **14:30:36Z** has **99 records and 0 positive

@@ -121,6 +121,11 @@ class EndpointPoolInventoryTests(unittest.TestCase):
             parse_provider_config('llm_providers:\n  alpha:\n    endpoints:\n      chat: "/chat"\n')
 
 
+    def test_provider_config_parser_rejects_query_and_fragment_routes(self):
+        for route in ('"/chat?token=secret"', '"/chat#fragment"'):
+            with self.subTest(route=route), self.assertRaisesRegex(ValueError, "absolute path"):
+                parse_provider_config(f'llm_providers:\n  alpha:\n    base_url: "https://alpha.example.test"\n    endpoints:\n      chat: {route}\n')
+
     def test_provider_config_parser_rejects_inline_endpoint_mapping(self):
         with self.assertRaisesRegex(ValueError, "inline endpoint mappings"):
             parse_provider_config('llm_providers:\n  alpha:\n    base_url: "https://alpha.example.test"\n    endpoints: {chat: "/chat"}\n')

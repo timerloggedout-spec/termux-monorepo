@@ -53,6 +53,9 @@ async def decide_check(state: str, rubric: dict | None = None,
                 "model": model or client.model,
                 "base_url": getattr(client, "base_url", ""),
                 "calibration": calibration,
+                "tokens_in": getattr(e, "tokens_in", None),
+                "tokens_out": getattr(e, "tokens_out", None),
+                "latency_ms": getattr(e, "latency_ms", None),
                 "error": f"{type(e).__name__}: {e}"}
     scores = {}
     for field in rubric:

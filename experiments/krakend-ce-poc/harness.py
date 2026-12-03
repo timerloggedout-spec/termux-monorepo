@@ -45,11 +45,11 @@ def call(url, body, headers, timeout):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = resp.read()
-            status, response_headers = resp.status, dict(resp.headers.items())
+            status, response_headers = resp.status, {k.lower(): v for k, v in resp.headers.items()}
         error_class = ""
     except urllib.error.HTTPError as exc:
         raw = exc.read()
-        status, response_headers = exc.code, dict(exc.headers.items())
+        status, response_headers = exc.code, {k.lower(): v for k, v in exc.headers.items()}
         error_class = "http_error"
     except Exception as exc:
         raw, status, response_headers = b"", 0, {}
@@ -59,9 +59,9 @@ def call(url, body, headers, timeout):
         "status": status, "latency_ms": round(elapsed, 3),
         "body_sha256": hashlib.sha256(raw).hexdigest(),
         "body_bytes": len(raw),
-        "content_type": response_headers.get("Content-Type", ""),
-        "request_id_echo": response_headers.get("X-Request-ID", ""),
-        "server_timing": response_headers.get("Server-Timing", ""),
+        "content_type": response_headers.get("content-type", ""),
+        "request_id_echo": response_headers.get("x-request-id", ""),
+        "server_timing": response_headers.get("server-timing", ""),
         "traceparent_present": bool(response_headers.get("traceparent")),
         "error_class": error_class
     }

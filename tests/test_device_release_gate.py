@@ -53,6 +53,9 @@ class DeviceReleaseGateTests(unittest.TestCase):
         self.bundle_members = {f"evidence/{name}.log" for name in gate.REQUIRED_CHECKS}
 
     def validate(self, value, **kwargs):
+        value = dict(value)
+        receipt_bundle_sha = kwargs.pop("receipt_bundle_sha256", self.bundle_sha)
+        value["evidence_bundle_sha256"] = receipt_bundle_sha
         options = {
             "target_device_id": DEVICE,
             "artifact_sha256": ARTIFACT,
@@ -79,6 +82,16 @@ class DeviceReleaseGateTests(unittest.TestCase):
         errors = self.validate(receipt(artifact_sha256="c" * 64, source_sha="d" * 40))
         self.assertIn("artifact_sha256 release mismatch", errors)
         self.assertIn("source_sha release mismatch", errors)
+
+    def test_evidence_bundle_digest_mismatch_fails(self):
+        errors = self.validate(receipt(), receipt_bundle_sha256="f" * 64)
+        self.assertIn("evidence bundle digest mismatch", errors)
+
+    def test_missing_archive_member_fails(self):
+        members = set(self.bundle_members)
+        members.remove("evidence/recovery.log")
+        errors = self.validate(receipt(), evidence_bundle_members=members)
+        self.assertIn("checks.recovery.evidence_ref absent from evidence bundle", errors)
 
     def test_emulator_receipt_cannot_satisfy_physical_target(self):
         errors = self.validate(receipt(environment_class="emulator"))

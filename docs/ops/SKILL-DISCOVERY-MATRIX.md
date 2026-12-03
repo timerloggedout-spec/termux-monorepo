@@ -109,7 +109,7 @@ The supplied diagnosis is historical evidence. PR [#311](https://github.com/time
 - [RECON INTEL policy](../../.github/agentic/recon-intel-policy.json) declares credential precedence, one corrective-write lane per SHA tuple, hold states, and provider permissions.
 - [Provider command dispatch](../../.github/workflows/provider-command-dispatch.yml) checks the current PR SHA, GitLab SHA, policy version, explicit `confirm_branch_write=true`, and matching `github-primary` lease before a branch-changing CodeRabbit action. Regression coverage lives in `tests/test_provider_command_library.py`.
 
-The legacy reconciliation workflow is dispatched manually; the Quota Dispatch Tree owns its admission-gated six-hour cadence. `GITHUB_ALLOW_GITLAB` has no active workflow/policy use and serves no credential role. The current discovery policy permits `OPERATOR_GITLAB_TOKEN` as its final read-only fallback after the dedicated read token and `GITLAB_TOKEN`; this remains a policy choice to revisit if strict operator-token isolation is required.
+The legacy reconciliation workflow is dispatched manually; the Quota Dispatch Tree owns its admission-gated six-hour cadence. `GITHUB_ALLOW_GITLAB` is absent from active workflow/policy references; its credential role is `none`. The current discovery policy permits `OPERATOR_GITLAB_TOKEN` as its final read-only fallback after the dedicated read token and `GITLAB_TOKEN`; this remains a policy choice to revisit if strict operator-token isolation is required.
 
 ### Notation, WAIT/WATCH, and historical backfill
 

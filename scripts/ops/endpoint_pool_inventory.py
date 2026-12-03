@@ -155,8 +155,10 @@ def parse_provider_config(text: str) -> list[dict[str, Any]]:
                 raise ValueError(f"provider {current['provider']} has a malformed endpoint declaration")
             operation = operation_match.group(1)
             route = _yaml_scalar(operation_match.group(2))
-            if not isinstance(route, str) or not route.startswith("/"):
-                raise ValueError(f"provider {current['provider']} endpoint {operation} must be an absolute path")
+            if (not isinstance(route, str) or not route.startswith("/")
+                    or "?" in route or "#" in route
+                    or any(ord(char) < 32 or char.isspace() for char in route)):
+                raise ValueError(f"provider {current['provider']} endpoint {operation} must be an absolute path without query or fragment")
             if operation in current["operations"]:
                 raise ValueError(f"provider {current['provider']} has a duplicate endpoint declaration: {operation}")
             current["operations"].append(operation)

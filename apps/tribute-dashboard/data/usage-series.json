@@ -1,7 +1,7 @@
 {
  "schema": "quota.usage-series/v1",
  "generated_by": "scripts/quota_usage_series.py",
- "generated_at": "2026-12-03T14:30:36Z",
+ "generated_at": "2026-12-03T17:52:29Z",
  "inputs_generated_at": {
   "ops/quota/quota-usage.json": "2026-11-30T13:33:07Z",
   "ops/tracking/nested-family.json": "2026-12-03T14:29:00Z"
@@ -139,10 +139,14 @@
      {
       "t": "2026-11-27T21:20:04Z",
       "v": 25447
+     },
+     {
+      "t": "2026-12-03T17:46:28Z",
+      "v": 30340
      }
     ],
     "provenance": "per-call usage records: ops/3l0/intake.jsonl usage{} + routed-dispatch record usage{} (method: fleet-self-count/response-usage; see docs/ops/QUOTA-USAGE-RECORDS.md)",
-    "last_point_at": "2026-11-27T21:20:04Z"
+    "last_point_at": "2026-12-03T17:46:28Z"
    },
    {
     "key": "cohere::consumption",
@@ -1630,10 +1634,14 @@
      {
       "t": "2026-11-27T21:20:04Z",
       "v": 5
+     },
+     {
+      "t": "2026-12-03T17:46:28Z",
+      "v": 6
      }
     ],
     "provenance": "stamped dispatch records: experiments/doe/routed-dispatch/{records,stamps} + ops/tracking/nested-family.json tasks (activity-proxy class)",
-    "last_point_at": "2026-11-27T21:20:04Z"
+    "last_point_at": "2026-12-03T17:46:28Z"
    },
    {
     "key": "NOT_ESTABLISHED",
@@ -2015,10 +2023,14 @@
      {
       "t": "2026-11-27T21:20:04Z",
       "v": 25447
+     },
+     {
+      "t": "2026-12-03T17:46:28Z",
+      "v": 30340
      }
     ],
     "provenance": "per-call usage records: ops/3l0/intake.jsonl usage{} + routed-dispatch record usage{} (method: fleet-self-count/response-usage; see docs/ops/QUOTA-USAGE-RECORDS.md)",
-    "last_point_at": "2026-11-27T21:20:04Z"
+    "last_point_at": "2026-12-03T17:46:28Z"
    }
   ],
   "events": [
@@ -2116,10 +2128,10 @@
  },
  "consumption_gap": {
   "method": "fleet-self-count: routed calls of record (3L0 intake + routed-dispatch records/stamps + nested-family carriers, dispatch_id-deduped, github-actions excluded) vs calls carrying a numeric usage value (provider-response tokens or a measured provider-native usage{} value)",
-  "routed_calls": 42,
-  "usage_stamped": 8,
+  "routed_calls": 43,
+  "usage_stamped": 9,
   "unstamped": 34,
-  "unstamped_share": 0.8095,
+  "unstamped_share": 0.7907,
   "causes": {
    "no-usage-record": 34,
    "no-usage-surface": 0
@@ -2151,8 +2163,8 @@
    },
    "baseten": {
     "provider": "baseten",
-    "calls": 6,
-    "stamped": 5,
+    "calls": 7,
+    "stamped": 6,
     "unstamped": 1
    },
    "gemini-cli": {

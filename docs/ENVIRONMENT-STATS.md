@@ -5,7 +5,7 @@
 ## Source and projection
 
 - Source of record: Muse VM `~/workspace/backend-mesh-resiliency/availability.jsonl`.
-- Replacement evidence: Muse VM `~/workspace/backend-mesh-resiliency/vm-state.jsonl`.
+- Optional replacement evidence: Muse VM `~/workspace/backend-mesh-resiliency/vm-state.jsonl`; replacement events in `availability.jsonl` are also recognized.
 - Transport: the existing `TS_AUTHKEY` + Tailscale SSH path already used by `.github/workflows/mesh-tailnet-probe.yml`.
 - Generator: `scripts/ops/build_environment_stats.py`.
 - Published projection: `apps/environment-stats/generated/`.
@@ -35,7 +35,7 @@ The scheduled refresh remains the recovery path for missed event delivery.
 
 `docs/BUILD-DISPATCH-PROVENANCE.schema.json` defines the v2 union stamp. `scripts/ops/dispatch_provenance.py emit` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, available context references, prompt/tool fingerprints, and runner headroom. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
 
-The stamp contains references and hashes, not prompt bodies, tool payloads, provider secrets, or completions.
+The pre-flight headroom state uses runner RAM availability: HEALTHY at 20% or above, LOW from 10% to below 20%, and CRITICAL below 10%. The stamp contains references and hashes, not prompt bodies, tool payloads, provider secrets, or completions.
 
 ## Naming
 

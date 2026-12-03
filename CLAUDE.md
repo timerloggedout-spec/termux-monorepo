@@ -2,6 +2,8 @@
 
 This human source pairs with the root Claude instruction surface. `scripts/linguist/agent_document_pairs.py` applies the per-lane contract; this root pair uses the registered Siglary conjunction/disjunction operators.
 
+**DO REQUIRE:** this file, all other root agent docs, ICM surfaces, skills, and repository documentation **must** be authored in Siglary form (Standard + Matrice + Mandate). An automated translation mapping pipeline (`scripts/linguist/agent_document_pairs.py`, modes `siglary-operators` / `identity`) projects each `*.hum.md` human source to its sibling machine target. Always load the newest version from [`docs/ops/SIGLARY-CURRENT.md`](docs/ops/SIGLARY-CURRENT.md).
+
 ## Agent-specific source routes
 | Role | Human source | Programmatic route |
 |---|---|---|
@@ -17,6 +19,8 @@ This human source pairs with the root Claude instruction surface. `scripts/lingu
 
 The notation system's name of record is **Siglary**, per [the Notation Matrice](docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md) ∧ [the Siglary Standard](docs/proposals/active/notation-sets/SIGLARY-STANDARD.md). Retain `CAVEMAN-MICRO-DENSE-V2.md` as the legacy Matrice path. Treat the superseded working title “Caveman Micro Dense 🧬 v2” ∧ the other repositories’ proper names “Caveman” ∧ “CEDRLang” as prior art.
 
+**Current short form (≤1500 chars):** see the compressed mandate block in [`docs/ops/SIGLARY-CURRENT.md`](docs/ops/SIGLARY-CURRENT.md). Full contract: [`docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md).
+
 For each nontrivial change, begin with [context-relationship reconnaissance](docs/icm/processes/context-relationship-reconnaissance.md) ∧ the [context-relationship graph skill](.agents/skills/context-relationship-graph/SKILL.md). Build verified evidence, then label scored **candidates** separately. Route ICM work through [`docs/icm/CLAUDE.md`](docs/icm/CLAUDE.md), its owning ICM card, and cited sources; each machine alias keeps its own sibling human source ∧ byte-identical local content.
 
 ## Governance route
@@ -25,7 +29,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 2. Follow [`docs/proposals/PROCESS.md`](docs/proposals/PROCESS.md) for proposal lifecycle.
 3. Apply [`docs/proposals/AGENTIC-PERMISSIONS.md`](docs/proposals/AGENTIC-PERMISSIONS.md) at human-authority boundaries.
 4. Use [`docs/ARCHW1Z-GATE.md`](docs/ARCHW1Z-GATE.md) for promotion evidence.
-5. Read [`docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md) ∧ the canonical Siglary/Matrice links it names.
+5. Read [`docs/ops/SIGLARY-CURRENT.md`](docs/ops/SIGLARY-CURRENT.md) ∧ [`docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md) ∧ the canonical Siglary/Matrice links they name.
 6. Use [`docs/proposals/active/notation-sets/SIGLARY-STANDARD.md`](docs/proposals/active/notation-sets/SIGLARY-STANDARD.md), [`docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`](docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md), and [`scripts/ci/validate_siglary_mandate.py`](scripts/ci/validate_siglary_mandate.py) for canonical mapping ∧ enforcement.
 7. Use the [Flywheel channel Registry](docs/ops/flywheel-comms/REGISTRY.json) for channel ∧ peer enrollment/metadata; route each active workstream through its registered FLY-NNN store ∧ protocol.
 
@@ -52,6 +56,6 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 Use BIUDL: Broad then Integrate then Validate then Develop then Learn. Execute authorized work to a verified outcome, run non-conflicting work during WAIT, and re-fetch evidence before promotion. Keep each change reviewable ∧ cite its source, test, or run.
 
-Coordinate the GVS5H DoE programme through [FLY-021 — GVS5H DoE Routing Arena](docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.md): G5DPT-004 adapter verification, the paired manager-version arena, MVT routing comparisons, candidate mixture-design work, and Linguist Notation Matrice alignment. Existing Scout, Mesh, provider registry, quota/admission, routing, EXPERIMENT, and promotion authorities remain in force.
+Coordinate the GVS5H DoE programme through [FLY-021 — GVS5H DoE Routing Arena](docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.md): G5DPT-004 adapter verification, the paired manager-version arena, MVT routing comparisons, candidate mixture-design work, and Linguist Notation Matrice alignment. Existing Scout, Mesh, provider registry, quota/budget, routing, EXPERIMENT, and promotion authorities remain in force.
 
 The session ∧ lane source of truth is [`docs/ops/LANE-MATRIX.md`](docs/ops/LANE-MATRIX.md). The ICM chart is [`docs/architecture/AGENT-TEAM-CONTROL-PLANE.md`](docs/architecture/AGENT-TEAM-CONTROL-PLANE.md). Reference pins live under `refTemplates/smods/` ∧ remain read-only inputs.

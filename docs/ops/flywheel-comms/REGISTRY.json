@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T16:41:21Z",
+ "updated": "2026-12-03T18:05:23Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -17,7 +17,9 @@
    "owner_seat": "QDesk",
    "status": "established",
    "established_evidence": "QUE #5641 routing receipt, run 45446484039 (2026-11-24)"
-  },
+  ,
+   "scope": "QUE dispatch surface: queue items, claims, and execution receipts for the monorepo work queue (GitHub issues are the store). Queue state only.",
+   "post_classes": ["dispatch", "claim", "receipt", "status_change"]},
   {
    "id": "FLY-002",
    "name": "mesh-requests",
@@ -33,7 +35,9 @@
    "status": "established",
    "established_evidence": "3 routed requests on record (#5554, #5714, #5715)",
    "path_correction": "2026-11-25: registry previously declared compute-exports/mesh-probe/REQUESTS.jsonl in the backup store - verified 404 firsthand (surfaced by ChatGPT, PR #5897). The live queue is the runtime-local file; the store carries the published cycle records."
-  },
+  ,
+   "scope": "Mesh request routing between muse-vm and hark-vm: routed work requests, ACKs, and receipts. Mesh coordination only.",
+   "post_classes": ["request", "ack", "receipt"]},
   {
    "id": "FLY-003",
    "name": "backup-relays-feed",
@@ -48,7 +52,9 @@
    "owner_seat": "backup lane (muse-vm)",
    "status": "established",
    "established_evidence": "1,590 lines at 2026-11-25; cue relay commit 7564ade1"
-  },
+  ,
+   "scope": "Backup/export relay feed: export receipts and relay state for VM backups. Confirmations of record; coordination traffic rides other channels.",
+   "post_classes": ["export_receipt", "relay_state"]},
   {
    "id": "FLY-004",
    "name": "mesh-probe-state",
@@ -63,7 +69,9 @@
    "owner_seat": "muse-vm (mesh lane)",
    "status": "established",
    "established_evidence": "2026-11-25 cycle exports at 93202ed9, 14797e05, fcf07de6"
-  },
+  ,
+   "scope": "Mesh probe state: availability readings and probe-cycle state for the compute mesh. Probe data only.",
+   "post_classes": ["probe_state", "availability_reading"]},
   {
    "id": "FLY-005",
    "name": "cue-comms",
@@ -80,8 +88,9 @@
    "established_evidence": "opened 2026-11-25: muse-vm line at 50c780c2, cue ACK at 8d03661e",
    "access": "Collaborators of record: muse-vm (operator) + manus-cue (peer). Cue holds deploy-key WRITE on the store (exports, checkpoints, cue/ tree) and read on all export prefixes + compute-exports/mesh-probe telemetry. Owner rule 2026-11-25: collaborator access to Exports + Telemetry is important — access gaps are defects, named on this row.",
    "upgrade": "2026-11-25: multi-route upgrade proposed to Cue via the channel — FLY-005 stays primary; redundant provider routes to be added as Cue confirms which it can terminate (Manus email fallback already noted).",
-   "scope": "Exports + backup coordination with Cue. Non-export pair work moved to FLY-006."
-  },
+   "scope": "Exports only: export receipts and mirror state exchanged with Cue. Non-export pair work rides Registry + A2A routes, never this channel (owner correction 2026-12-03)."
+  ,
+   "post_classes": ["export_receipt", "mirror_state"]},
   {
    "id": "FLY-006",
    "name": "cue-work-comms",
@@ -110,7 +119,8 @@
    "status": "retired",
    "established_evidence": "Opened 2026-11-25 with the Siglary/Linguist item, in the backup-repo cue/ tree. Attribution corrected 2026-12-02: the cue/ placement originated in Cue's confusion, not an owner order; the owner's Nov-25 order was Cue comms created/upgraded, FLY-005 primary. The prior established_evidence attribution ('owner order 2026-11-25: a different flywheel for work other than the exports') is RETRACTED as a false attribution. MIGRATION 2026-12-02 (owner ruling: cue/work-comms = scope creep — a registry channel does not live in a pair tree): store moved to termux-monorepo docs/ops/flywheel-comms/channels/ per the FLY-008+ pattern. Pre-migration record: cue/work-comms.jsonl in timerloggedout-spec/muse-vm-workspace-backup, 216 lines at migration (+ freeze pointer and lanes clarification); the file itself stays manus-cue's own work-comms lane — only the FLY-006 identity moved. RETIREMENT 2026-12-03 (owner directive: close FLY-006, stated several times; confirmed main chat 2026-12-03 06:45 PT + Notation & Density chat 2026-12-03 06:44 PT): status flipped to retired per registry POLICY (retirement = the only close path, by PR); row + channel file preserved as archive, never deleted; coordination continues on FLY-005 / FLY-014 + the A2A email thread with manus-cue.",
    "scope": "Non-export pair work: incidents, PR review, mappings, notation, general fleet coordination. Exports stay on FLY-005; confirmations of record stay on FLY-003."
-  },
+  ,
+   "post_classes": []},
   {
    "id": "FLY-007",
    "name": "mistralai-comms (reserved)",
@@ -128,7 +138,8 @@
    "status": "reserved",
    "established_evidence": "QUE #5905 (filed 2026-11-25) named this channel 'FLY-007 class' without a registry row - reservation registered 2026-11-25 by direct commit after the gap was caught (owner). No exception existed; the filing alone never reserved the number.",
    "scope": "MistralAI peer comms: liveness/quota readings, onboarding coordination, later fleet work with the MistralAI surface. Reserved only - no traffic until activation."
-  },
+  ,
+   "post_classes": []},
   {
    "id": "FLY-008",
    "name": "swarms-doe-issue-trace",
@@ -144,7 +155,8 @@
    "status": "established",
    "scope": "Evidence-only trace of Swarms/DoE and provider-catalog issue/PR components, gates, statuses, and source refs. Mesh is the sole existing compute/inference execution fabric. The owner-designated 172-provider registry, DoE participants, quota, admission, and routes remain authoritative. Vultr Python/TypeScript repos are only comparative model-catalog research seeds/template references; they are not compute providers, inference endpoints, or competing execution runtimes. Compare approaches and adapt useful patterns in the existing catalog implementation; neither dual-language product implementation nor cross-language parity tests are required. No admission decisions, dispatch, inference, promotion, or new gate/registry.",
    "established_evidence": "Protocol doc status: established 2026-11-25; two-party round-trip complete (trace 7 lines); muse-vm assent FLY-005 21:58:58Z + reader loop verified (flywheel-comms-watch, 300s). Registry row caught up 2026-11-25 - it lagged the protocol (stale = fail)."
-  },
+  ,
+   "post_classes": ["trace_entry", "evidence_receipt"]},
   {
    "id": "FLY-009",
    "name": "chatgpt-comms",
@@ -157,7 +169,8 @@
     "chatgpt"
    ],
    "established": "2026-11-25"
-  },
+  ,
+   "post_classes": ["coordination", "export_receipt", "recon_finding"]},
   {
    "id": "FLY-010",
    "name": "hark-comms",
@@ -173,7 +186,8 @@
    "established": "2026-11-26",
    "established_evidence": "hark-vm opened store + doc 2026-11-26T09:05:00Z addressed to muse-vm; muse-vm ACK + watcher leg landed 2026-11-26 (round-trip complete). Found via code search after owner pointer: watcher had no leg on this store. · muse-vm ACK at 0ee0a83b9301ae1d3f5eb9763cb6062084617057 (hark/comms.jsonl).",
    "cadence": "hark-vm: Hark scheduled watch 1h. muse-vm: flywheel-comms-watch (mode pair, every line wakes). manus-cue: cue watch once path added (pending cue ACK)."
-  },
+  ,
+   "post_classes": ["request", "ack", "incident", "review", "handoff"]},
   {
    "id": "FLY-011",
    "name": "grok-comms",
@@ -190,7 +204,8 @@
    "established": "2026-11-26",
    "established_evidence": "muse-vm open 2026-11-26T11:41:15Z; grok ACK 2026-11-26T11:50:00Z (commit 1ee5ac8e). Cross-linked to termux-monorepo master production coordination.",
    "scope": "Grok pair comms: recon + Approxination oversight + fleet work with grok. Established on first round-trip ACK (Policy: proposed until receipt). Landed by direct commit under owner order 2026-11-26 after the PR gate left the channel unregistered."
-  },
+  ,
+   "post_classes": ["recon_finding", "oversight", "coordination"]},
   {
    "id": "FLY-012",
    "name": "que-efficacy",
@@ -207,7 +222,8 @@
    "status": "proposed",
    "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY.",
    "scope": "QUE operational performance efficacy: per-epoch conversion counters {claims → attempts → activations}, sweep effectiveness, claim-order state. Program of record: QUE #5646."
-  },
+  ,
+   "post_classes": ["efficacy_counter", "sweep_state"]},
   {
    "id": "FLY-013",
    "name": "doe-stress-test",
@@ -224,7 +240,8 @@
    "status": "proposed",
    "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY.",
    "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26)."
-  },
+  ,
+   "post_classes": ["verdict", "failure_class", "participation_state"]},
   {
    "id": "FLY-014",
    "name": "compute-census",
@@ -241,7 +258,8 @@
    "class": "mandatory",
    "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN). Encoding normalized 2026-12-02 (L-1, expert ruling under owner delegation): lifecycle status and obligation class are separate axes — status=proposed, class=mandatory (this row previously carried status='mandatory', which broke the lifecycle axis). Promotion to established on first round-trip receipt per POLICY; the mandatory class is unaffected by lifecycle promotion.",
    "scope": "Compute census freshness: pool registry generations, probe age, endpoints-db join state, provider/participant counts by channel. STALE = FAIL applies (POLICY Rule 11): repeat-identical generations self-stamp SUSPECT."
-  },
+  ,
+   "post_classes": ["census_state", "freshness_state"]},
   {
    "id": "FLY-015",
    "name": "thub017-msm005-comparison",
@@ -256,7 +274,8 @@
    "owner_seat": "muse-vm + cue (joint)",
    "status": "proposed",
    "scope": "Dedicated evidence-only comparison of THUB-017 research and MSM-005 paper accounting across PR #1541, its open #1470 base, and merged PR #1540; work requests and replies stay in FLY-015."
-  },
+  ,
+   "post_classes": ["comparison_evidence", "work_request", "reply"]},
   {
    "id": "FLY-016",
    "name": "backup-export-recovery",
@@ -271,7 +290,8 @@
    "owner_seat": "muse-vm + cue (joint)",
    "status": "proposed",
    "scope": "Evidence-led recovery coordination for three failed VM backup staging exports; preserve all local payloads, append-only history, and the existing pressure guard; retention remains owner-reviewed."
-  },
+  ,
+   "post_classes": ["recovery_evidence", "coordination"]},
   {
    "id": "FLY-017",
    "name": "provider-catalogue-review",
@@ -289,7 +309,8 @@
    "status": "established",
    "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged.",
    "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch)."
-  },
+  ,
+   "post_classes": ["review_finding", "promotion_evidence", "coordination"]},
   {
    "id": "FLY-018",
    "name": "cadence-brain-cns",
@@ -306,7 +327,8 @@
    "status": "proposed",
    "scope": "Cadence Brain design state (QUE #5929) and CNS wiring state: rhythm-section notation mapping, collector-state design rules, EEG leg status, QUE #5641 System 1 / System 2 loop state.",
    "established_evidence": "Registered 2026-12-01 by muse-vm on owner order (register + complete); genesis line is the channel's first line."
-  },
+  ,
+   "post_classes": ["design_state", "wiring_state"]},
   {
    "id": "FLY-019",
    "name": "fleet-rename-migration",
@@ -323,7 +345,8 @@
    "status": "proposed",
    "scope": "Fleet-Swarm rename end-to-end: DoE tournament rounds and receipts (QUE #5584), Registry name issuance, staged migration receipts per surface {App 5560920, slug, TERMUX_FLEET_SWARM_* secrets/vars, workflows, docs, branding incl. Grimoire + Marketing}.",
    "established_evidence": "Registered 2026-12-01 by muse-vm on owner order (register + complete); genesis line is the channel's first line."
-  },
+  ,
+   "post_classes": ["tournament_receipt", "issuance", "migration_receipt"]},
   {
    "id": "FLY-020",
    "name": "devpost-mcp-connector",
@@ -339,7 +362,8 @@
    "status": "proposed",
    "scope": "Official Devpost MCP connector via the ChatGPT Android app: operation census + Devpost actions the flagged agent browser cannot perform. First task: D4 Kiroween registration for timerloggedout (credit request declined 2026-12-01 11:37 PT - account not registered; browser route Turnstile-blocked, QUE #1729), then credit-form resubmission by muse-vm.",
    "established_evidence": "Registered 2026-12-01T21:15:41Z by muse-vm on owner order. Genesis line = channel_open with the first-task brief; owner points ChatGPT to this channel."
-  },
+  ,
+   "post_classes": ["operation_census", "action_receipt", "coordination"]},
   {
    "id": "FLY-021",
    "name": "gvs5h-doe-routing-arena",
@@ -356,7 +380,8 @@
    "status": "proposed",
    "scope": "GVS5H DoE collaboration: G5DPT-004 adapter verification; paired manager-version arena; MVT routing-treatment comparison; candidate quota-share/route-share mixture design; Linguist Notation Matrice/Siglary alignment. Existing Scout, Mesh, provider registry, quota/admission, routing SSOT, EXPERIMENT schema, and promotion gates retain authority.",
    "established_evidence": "Opened 2026-12-01T22:03:20Z with protocol and genesis announcement. muse-vm ACK recorded at 2026-12-01T22:06:27Z; its audit confirmed FLY-021 absent from live 60s comms_leg list. Backup snapshot now includes explicit FLY-021 leg and discovery coverage; live VM deployment and two reader ticks pending. Reader activation verified 2026-12-02: live leg present in flywheel-comms-watch.sh, watcher state total 9 equals channel line count (9) — deployment + reader ticks complete; the earlier 'pending' text was registry lag."
-  },
+  ,
+   "post_classes": ["experiment_state", "verification", "design_proposal"]},
   {
    "id": "FLY-022",
    "name": "pr-completion",
@@ -372,7 +397,8 @@
    "status": "established",
    "scope": "PR completion slate: every open PR on termux-monorepo tracked to completion — merge, or close with cause recorded on-channel. Lines report per-PR state changes only (gate flips, verdicts, merge/close receipts, blocker changes).",
    "established_evidence": "Registered 2026-12-03T14:45:29Z by muse-vm on owner order 2026-12-03 ('How many PR's are still open? Get them in Flywheel for completion.'). Genesis census in channel: 603 open PRs. Reader leg live on muse-vm (flywheel-comms-watch.sh line 240, monorepo channels path, mode all; hook definition updated in the same registration pass). First tick read verified 2026-12-03T15:06:54Z: watcher state FLY_022_total=8 = channel lines 8 (genesis census 1-603 across lines 1-8)."
-  },
+  ,
+   "post_classes": ["pr_state_change", "gate_flip", "verdict", "merge_receipt", "close_receipt", "blocker_change"]},
   {
    "id": "FLY-023",
    "name": "techdebt-onboarding",
@@ -391,7 +417,8 @@
    "status": "established",
    "scope": "Owner-directed techdebt onboarding only: first ACK \u2227 shared-reader cadence proof \u2227 Registry peer status promotion \u2227 unrelated coordination excluded.",
    "established_evidence": "Owner-order=2026-11-26 \u2227 FLY-006 migration=2026-12-03 \u2227 first ACK received (techdebt, line 5, 2026-12-03T15:27:48Z) \u2227 FLY-023 reader proof landed (watcher FLY_023_total=9 = channel lines 9, 2026-12-03) \u2227 round-trip receipt exists (techdebt first ACK line 5 + muse-vm first_ack_received lines 8\u20139, 2026-12-03T15:37:48Z). Format defect (sweep 15:27Z): lines 3\u20134 from-form stand as history; \u203a03 re-posted their content in actor-form as lines 6\u20137 (2026-12-03T15:33:00Z); watcher leg fixed to actor-form. Promotion to established pending parent call. Promotion to established 2026-12-03 (parent call; POLICY conditions hold: protocol live + round-trip receipt — reader proof FLY_023_total=9 = channel lines 9, techdebt first ACK line 5, muse-vm first_ack_received lines 8–9). Techdebt peer promotion rides separately (manus-cue receipt owed per sweep); techdebt stays in pending_participants."
-  },
+  ,
+   "post_classes": ["ack", "cadence_proof", "promotion_state"]},
   {
    "id": "FLY-024",
    "name": "pr-groups",
@@ -407,7 +434,8 @@
    "status": "proposed",
    "scope": "Grouped-PR completion layer over FLY-022: related open PRs grouped by relation class (stacked/base-chain · same-issue · same-path-area · same-author-seat · draft-cluster); each group tracked and executed as ONE work item to completion (all members merged ∨ closed-with-cause, receipts on-channel). FLY-022 remains census/slate of record; FLY-024 is the grouped execution layer.",
    "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order (Manager chat 2026-12-03 07:04 PT: 'FLY-022 is handling 600+ PR's?? Create new FLY for grouped PR's related!!!!'). Enrolled as FLY-024, NOT FLY-023 as the order's premise stated — FLY-023 was already taken by techdebt-onboarding (registered 2026-12-03T15:02:43Z); next free id verified firsthand at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt — the FLY-022 established-at-birth defect NOT repeated). Protocol + genesis + first grouped slate (14 groups derived live from the FLY-022 census; 605 open PRs at derivation) in channel at enrollment. Reader leg landed + first tick verified 2026-12-03: watcher state FLY_024_total=15 = channel lines 15 (genesis + 14 group lines). Round-trip receipt (a second participant's line on-channel) still owed for establishment."
-  },
+  ,
+   "post_classes": ["group_state", "member_state_change", "completion_receipt"]},
   {
    "id": "FLY-025",
    "name": "pr-5503",
@@ -420,7 +448,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5503, linked to Brain/CNS issue #5501 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-026",
    "name": "pr-5531",
@@ -433,7 +462,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5531, linked to Brain/CNS issue #5501 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-027",
    "name": "pr-5709",
@@ -446,7 +476,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5709, linked to Brain/CNS issues #5688 and #5703 by GitHub issue-timeline cross-references. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-028",
    "name": "pr-5713",
@@ -459,7 +490,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5713, linked to Brain/CNS issue #5501 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-029",
    "name": "pr-5741",
@@ -472,7 +504,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5741, linked to Brain/CNS issue #5699 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-030",
    "name": "pr-5742",
@@ -485,7 +518,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5742, linked to Brain/CNS issue #5699 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-031",
    "name": "pr-5801",
@@ -498,7 +532,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5801, linked to Brain/CNS issues #5501, #5588, and #5693 by GitHub issue-timeline cross-references. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-032",
    "name": "pr-5986",
@@ -511,7 +546,8 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5986, linked to Brain/CNS issue #5641 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
-  },
+  ,
+   "post_classes": ["pr_state_change", "ack", "coordination"]},
   {
    "id": "FLY-033",
    "name": "issue-groups",
@@ -527,7 +563,8 @@
    "status": "proposed",
    "scope": "Issue census + grouped layer for termux-monorepo issues (issues are FLY-001/QUE native; this channel gives them the census/group treatment PRs got in FLY-022/FLY-024): ALL open issues counted true (issues API, pull_request entries excluded), grouped by relation class (same-lane · same-program · claim-state); each group tracked as one work item. Claim-state groups cross-ref the ›04 claims census classes (claimed / label-stale / unclaimed-expired). FLY-001 and QUE keep execution; FLY-033 is census + grouping only.",
    "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order via main (2026-12-03 07:23 PT: issues mapping — issues carry no census/group layer as PRs now have). Enrolled as FLY-033, NOT FLY-025 as the order's expectation stated — FLY-025…032 were taken by the per-PR channels (landed 2026-12-03T15:26:00Z); next free computed from the live registry at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Genesis census 2026-12-03: 1,406 open items via issues API (paginated), 605 pull_request entries excluded → 801 true open issues; first slate 19 groups in channel at enrollment. Reader leg landed + first tick verified 2026-12-03: watcher state FLY_033_total=20 = channel lines 20 (genesis + 19 group lines). G-018 wording corrected 2026-12-03 (›04 verify): class keys on claim-expiry (unclaimed-expired, label-stale) — claimed+queued co-occurrence is the claim convention (record 2026-11-03, #4164), never a contradiction by itself; correction line on-channel (line 21, commit 8a4bbbfb) + protocol definition amended (commit 12e0bb37). Round-trip receipt (a second participant's line on-channel) still owed for establishment."
-  }
+  ,
+   "post_classes": ["census_state", "group_state", "member_state_change"]}
  ],
  "peers": [
   {

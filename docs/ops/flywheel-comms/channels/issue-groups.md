@@ -34,10 +34,13 @@ numbers, so the count is reproducible.
 - `claim-state` — issues by claim lifecycle, cross-referencing the
   FLYⁿ ›04 claims census classes: `claimed` (dispatch-claimed) ·
   `queued-unclaimed` (dispatch-queued without claimed) · `escalated`
-  (dispatch-escalated) · `intake-incomplete` · `stale-label` (claimed AND
-  queued at once — a label contradiction, flagged for ›04) ·
-  `unclaimed-expired` (no dispatch label, no assignee, >30d, zero
-  comments).
+  (dispatch-escalated) · `intake-incomplete` · `label-stale`
+  (dispatch-claimed whose underlying claim has expired — class
+  `unclaimed-expired`, claim-expiry-keyed per ›04 verify 2026-12-03;
+  the claim convention adds dispatch-claimed while leaving
+  dispatch-queued in place, record 2026-11-03 #4164, so claimed+queued
+  co-occurrence alone is the convention) · `unclaimed-idle` (no
+  dispatch label, no assignee, >30d, zero comments).
 
 An issue may appear in several groups (classes are lenses, not
 partitions).

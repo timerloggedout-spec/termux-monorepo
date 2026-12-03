@@ -23,43 +23,45 @@ class PressurePolicyTests(unittest.TestCase):
         self.assertEqual(pressure["level"], "ok")
         self.assertFalse(pressure["blocks_export"])
 
-    def test_disk_warning_pauses_export_below_hard_block(self):
+    def test_disk_warning_notifies_without_pausing_export(self):
         pressure = backup.assess_pressure(
             100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
         self.assertEqual(pressure["level"], "warning")
         self.assertFalse(pressure["blocks_export"])
-        self.assertTrue(pressure["pauses_export"])
+        self.assertFalse(pressure["pauses_export"])
         self.assertIn("disk_free<=20GiB", pressure["pressure_reasons"])
 
-    def test_inode_warning_pauses_export(self):
+    def test_inode_warning_notifies_without_pausing_export(self):
         pressure = backup.assess_pressure(
             100 * backup.GIB, 30 * backup.GIB, 100_000, 19_000)
         self.assertEqual(pressure["level"], "warning")
         self.assertFalse(pressure["blocks_export"])
-        self.assertTrue(pressure["pauses_export"])
+        self.assertFalse(pressure["pauses_export"])
         self.assertIn("inode_used>=80%", pressure["pressure_reasons"])
 
-    def test_export_resumes_when_all_warning_triggers_clear(self):
+    def test_warning_pressure_does_not_pause_export(self):
         warning = backup.assess_pressure(
             100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
         healthy = backup.assess_pressure(
             100 * backup.GIB, 30 * backup.GIB, 100_000, 30_000)
-        self.assertTrue(warning["pauses_export"])
+        self.assertFalse(warning["pauses_export"])
         self.assertFalse(healthy["pauses_export"])
         self.assertEqual(healthy["pressure_reasons"], [])
 
-    def test_pause_logs_action_and_trigger_reason(self):
+    def test_warning_logs_allowed_action_and_trigger_reason(self):
         pressure = backup.assess_pressure(
             100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
         output = io.StringIO()
         with redirect_stdout(output):
-            backup.emit_status("PAUSED_PRESSURE", pressure)
-        self.assertIn("action=exports_paused", output.getvalue())
+            backup.emit_status("RESERVATION_OK", pressure,
+                               note="local_reservation=ok")
+        self.assertIn("PRESSURE_WARNING", output.getvalue())
+        self.assertIn("action=exports_allowed", output.getvalue())
         self.assertIn("disk_free<=20GiB", output.getvalue())
 
-    def test_main_pauses_before_worktree_scan_even_with_force(self):
+    def test_main_blocks_critical_pressure_before_worktree_scan_even_with_force(self):
         pressure = backup.assess_pressure(
-            100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
+            100 * backup.GIB, 9 * backup.GIB, 100_000, 30_000)
         with tempfile.TemporaryDirectory(prefix="cue-pause-test-") as temp:
             test_backup = Path(temp) / "backup"
             with mock.patch.object(backup, "BK", test_backup), \
@@ -71,8 +73,60 @@ class PressurePolicyTests(unittest.TestCase):
                 with redirect_stdout(output):
                     result = backup.main()
         self.assertEqual(result, 0)
-        self.assertIn("PAUSED_PRESSURE", output.getvalue())
+        self.assertIn("BLOCKED_PRESSURE", output.getvalue())
+        self.assertIn("action=exports_paused", output.getvalue())
         self.assertFalse((test_backup / "staging").exists())
+
+    def test_main_warns_and_reaches_destination_when_reservation_suffices(self):
+        pressure = backup.assess_pressure(
+            100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
+        with tempfile.TemporaryDirectory(prefix="cue-warning-test-") as temp:
+            root = Path(temp)
+            test_backup = root / "backup"
+            staging = test_backup / "staging"
+            with mock.patch.object(backup, "BK", test_backup), \
+                 mock.patch.object(backup, "STAGE_ROOT", staging), \
+                 mock.patch.object(backup, "pressure_snapshot", return_value=pressure), \
+                 mock.patch.object(backup, "export_reservation_bytes",
+                                   return_value={"required_free_bytes": 4 * backup.GIB}), \
+                 mock.patch.object(backup, "configured_destination",
+                                   return_value={"ready": False, "reason": "test_only"}) as destination, \
+                 mock.patch.object(backup, "worktrees",
+                                   side_effect=AssertionError("export continued past destination gate")), \
+                 mock.patch.object(sys, "argv", ["cue_backup.py", "--force"]):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    result = backup.main()
+        self.assertEqual(result, 0)
+        destination.assert_called_once_with()
+        self.assertIn("RESERVATION_OK", output.getvalue())
+        self.assertIn("PRESSURE_WARNING", output.getvalue())
+        self.assertIn("action=exports_allowed", output.getvalue())
+        self.assertFalse(staging.exists())
+
+    def test_main_still_pauses_when_local_reservation_is_insufficient(self):
+        pressure = backup.assess_pressure(
+            100 * backup.GIB, 19 * backup.GIB, 100_000, 30_000)
+        with tempfile.TemporaryDirectory(prefix="cue-reserve-test-") as temp:
+            root = Path(temp)
+            test_backup = root / "backup"
+            staging = test_backup / "staging"
+            with mock.patch.object(backup, "BK", test_backup), \
+                 mock.patch.object(backup, "STAGE_ROOT", staging), \
+                 mock.patch.object(backup, "pressure_snapshot", return_value=pressure), \
+                 mock.patch.object(backup, "export_reservation_bytes",
+                                   return_value={"required_free_bytes": 20 * backup.GIB}), \
+                 mock.patch.object(backup, "configured_destination") as destination, \
+                 mock.patch.object(sys, "argv", ["cue_backup.py", "--force"]):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    result = backup.main()
+        self.assertEqual(result, 0)
+        destination.assert_not_called()
+        self.assertIn("PAUSED_RESERVE", output.getvalue())
+        self.assertIn("action=exports_paused", output.getvalue())
+        self.assertIn("export_reserve<=20.00GiB", output.getvalue())
+        self.assertFalse(staging.exists())
 
     def test_low_disk_space_blocks_export(self):
         pressure = backup.assess_pressure(

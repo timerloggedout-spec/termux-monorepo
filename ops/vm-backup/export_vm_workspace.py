@@ -97,7 +97,7 @@ def assess_pressure(disk_total, disk_available, inode_total, inode_available):
     return {
         "level": "blocked" if block else "warning" if warning else "ok",
         "blocks_export": block,
-        "pauses_export": block or warning,
+        "pauses_export": block,
         "pressure_reasons": reasons,
         "disk_total_bytes": disk_total,
         "disk_available_bytes": disk_available,
@@ -145,11 +145,15 @@ def emit_status(status, pressure, note=None):
         fields.append("error=" + pressure["error"].replace(" ", "_"))
     if note:
         fields.append(note)
+    reasons = pressure.get("pressure_reasons") or []
     if pressure.get("pauses_export", pressure.get("blocks_export", True)):
         fields.append("action=exports_paused")
-        fields.append("reason=" + ",".join(pressure.get("pressure_reasons") or ["pressure_threshold"]))
+        if not reasons:
+            reasons = ["pressure_threshold"]
     else:
         fields.append("action=exports_allowed")
+    if reasons:
+        fields.append("reason=" + ",".join(reasons))
     print(" ".join(fields))
 
 
@@ -552,7 +556,7 @@ def main():
     BK.mkdir(parents=True, exist_ok=True)
     pressure = pressure_snapshot(BK)
     # Fail closed before worktree scans, fingerprints, or staging writes.
-    if pressure.get("pauses_export", pressure["blocks_export"]):
+    if pressure.get("blocks_export", True):
         status = "PAUSED_PRESSURE" if pressure["level"] == "warning" else "BLOCKED_PRESSURE"
         emit_status(status, pressure)
         return 0
@@ -567,6 +571,9 @@ def main():
         emit_status("PAUSED_RESERVE", pressure,
                     note=f"required_free_gib={reservation['required_free_bytes'] / GIB:.2f}")
         return 0
+
+    if pressure["level"] == "warning":
+        emit_status("RESERVATION_OK", pressure, note="local_reservation=ok")
 
     destination = configured_destination()
     if not destination["ready"]:

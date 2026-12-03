@@ -69,7 +69,7 @@ An emulator receipt passes only when the requested target class is `emulator`. A
 
 Use opaque device IDs from `ops/devices/registry.json`. Keep model, serial, IMEI, MAC, Android ID, build fingerprint, account data, credentials, and private session material in their existing sealed/local authorities. The public receipt schema carries the opaque ID and runtime compatibility fields only.
 
-The validator establishes structural validity and exact receipt binding. Trusted on-device collection and the retained evidence archive establish the provenance of the observations. The validator does not manufacture a physical-device observation.
+The validator establishes structural validity and exact receipt binding. Trusted on-device collection and the retained evidence archive establish the provenance of the observations. Physical-device observations originate from trusted on-device collection.
 
 ## Release interpretation
 

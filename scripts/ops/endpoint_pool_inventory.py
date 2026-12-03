@@ -138,12 +138,15 @@ def parse_provider_config(text: str) -> list[dict[str, Any]]:
             continue
         if in_endpoints:
             operation_match = re.fullmatch(r"      ([A-Za-z0-9_.-]+):\s*(.+?)\s*", line)
-            if operation_match:
-                operation = operation_match.group(1)
-                route = _yaml_scalar(operation_match.group(2))
-                if not isinstance(route, str) or not route.startswith("/"):
-                    raise ValueError(f"provider {current['provider']} endpoint {operation} must be an absolute path")
-                current["operations"].append(operation)
+            if not operation_match:
+                raise ValueError(f"provider {current['provider']} has a malformed endpoint declaration")
+            operation = operation_match.group(1)
+            route = _yaml_scalar(operation_match.group(2))
+            if not isinstance(route, str) or not route.startswith("/"):
+                raise ValueError(f"provider {current['provider']} endpoint {operation} must be an absolute path")
+            if operation in current["operations"]:
+                raise ValueError(f"provider {current['provider']} has a duplicate endpoint declaration: {operation}")
+            current["operations"].append(operation)
     if not in_section:
         raise ValueError("provider YAML is missing llm_providers section")
     finish()
@@ -241,7 +244,9 @@ def build_inventory(
     universe = g4f.get("universe", {}) if isinstance(g4f, dict) else {}
     endpoints = g4f.get("endpoints", []) if isinstance(g4f, dict) else []
     providers_ok = g4f.get("providers_ok", {}) if isinstance(g4f, dict) else {}
-    if not isinstance(universe, dict) or not isinstance(endpoints, list) or not isinstance(providers_ok, dict):
+    if (not isinstance(universe, dict) or not isinstance(endpoints, list)
+            or any(not isinstance(row, dict) for row in endpoints)
+            or not isinstance(providers_ok, dict)):
         raise ValueError("G4F snapshot has an invalid shape")
 
     config_provider_states: dict[str, Any] = {}

@@ -1,10 +1,10 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-03T21:58:57Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-03T23:03:21Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-03T21:58:56Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`121564` read_at=`2026-12-03T21:58:56Z`
+Sources: PR feed read_at=`2026-12-03T23:03:20Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`122126` read_at=`2026-12-03T23:03:20Z`
 
-Rows: 22 · by_state: closed=1 · in-flight=10 · landed=1 · quiet=1 · unknown=9
+Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
 | domain | lane | project | state | last-merge | next |
 |---|---|---|---|---|---|
@@ -14,11 +14,11 @@ Rows: 22 · by_state: closed=1 · in-flight=10 · landed=1 · quiet=1 · unknown
 | challenges | `challenge-entries-d2` | D2 Vultr Agent Rush | unknown | NOT_ESTABLISHED | Queue leg CLOSED (WAF spec struck, owner direct 2026-11-01) · D2 production target DECIDED 2026-11-04 00:51 PT: B — Quarantine Browser Clerk (C1·B) · kickoff mechanics stand OUTSIDE batch @2026-11-03T15:00Z: {new repo ∧ new AppID via 7075f9c0 ∧ Vultr account + $200 gift code (gate D2-NOCARD) ∧ team} · kickoff mechanics FIRE on the decision (pick stage done → spec active) · ROUTE Δ (D2 seat, 2026-11-01): kickoff routing = DeepSeek + command-dispatch until recovery probe PASS; Jules-primary suspended ¬ deleted; ∅ silent reroute beyond this named pair · ARMS Δ (2026-11-01, manager/Swarm): DeepSeek tunnel DOWN (tunnel-unresolved skip ×2, agent ∅ invoked — runs 41301295882/41321691938) ⇒ live arms @kickoff 2026-11-03 = command-dispatch ALONE {Jules DOWN · Gemini OUT · DeepSeek DOWN}; restoration ⇒ desk flags D2 seat same-turn · LANDING TARGET Nov 7 (wall: submission ≤ Nov 8 15:00 PT). OWNER BUFFER RULE (2026-11-02): wall ≠ landing — desk dispatch planning consumes the LANDING TARGET; final stretch = buffer + submission mechanics only, ∅ build dispatch into it. |
 | challenges | `challenge-entries-d3` | D3 ListingLens (Builder.io) | landed | NOT_ESTABLISHED | Nov 1 checkpoint met build-side (landed 2026-10-30); submission deadline 2026-11-09 · ROUTE Δ (D3 seat, 2026-11-01): batch B1–B5 trigger route = DeepSeek + command-dispatch until recovery probe PASS (Jules DOWN (created 3/completed 0/errored 3, Swarm 2026-11-01; opportunistic OFF) ∧ Gemini-CLI build leg OUT); producer-naming req unchanged · LANDING TARGET Nov 8 (wall: submission Nov 9 23:59 PT). OWNER BUFFER RULE (2026-11-02): wall ≠ landing — desk dispatch planning consumes the LANDING TARGET; final stretch = buffer + submission mechanics only, ∅ build dispatch into it. |
 | challenges | `challenge-entries-d4` | D4 Kiroween (skeleton-crew) | unknown | NOT_ESTABLISHED | BATCH QUEUED (owner batch order 2026-11-01, priority ↑) · dispatch AT build window >2026-11-08, ∅ fire before window · AppID owed at build start via AppID lane 7075f9c0 (owner rule 2026-11-01) — flagged for dispatch · gate D4-ACCOUNTS still open (Kiro ID, ≤2026-12-01T12:00PT) · submit 2026-12-04 14:00 PT · PROVIDER Δ (2026-11-01): Jules DOWN (created 3/completed 0/errored 3, Swarm 2026-11-01; opportunistic OFF) + Gemini build leg OUT (Swarm via manager) — at build window, route re-selects per manager rule {DeepSeek + command-dispatch} unless recovery probe PASS first · LANDING TARGET Dec 2 (wall: submit Dec 4 14:00 PT). OWNER BUFFER RULE (2026-11-02): wall ≠ landing — desk dispatch planning consumes the LANDING TARGET; final stretch = buffer + submission mechanics only, ∅ build dispatch into it. |
-| challenges | `challenge-entries-d5` | D5 Aha! AI Builder Day | in-flight | #5582 `c4159225e3da` 2026-11-17T16:29:57Z | kickoff 2026-11-17 09:00 PT · on Registry issuance ⇒ repo+AppID dispatch (AppID lane 7075f9c0) ⇒ spec ⇒ Desk QUE filing ⇒ Swarm build (claim-free construction; submission claim OFF — ruling issued; reinstatement pre-wall re-opens it; appeal in flight) · landing Nov 18 EOD · wall 2026-11-19 12:00 PT SUBMIT-ONCE (claim gated) · awards 2026-11-20 11:30 PT |
+| challenges | `challenge-entries-d5` | D5 Aha! AI Builder Day | quiet | #5582 `c4159225e3da` 2026-11-17T16:29:57Z | kickoff 2026-11-17 09:00 PT · on Registry issuance ⇒ repo+AppID dispatch (AppID lane 7075f9c0) ⇒ spec ⇒ Desk QUE filing ⇒ Swarm build (claim-free construction; submission claim OFF — ruling issued; reinstatement pre-wall re-opens it; appeal in flight) · landing Nov 18 EOD · wall 2026-11-19 12:00 PT SUBMIT-ONCE (claim gated) · awards 2026-11-20 11:30 PT |
 | classifiers | `tier-1` | Tier-1 classifier engine | in-flight | NOT_ESTABLISHED | land/close PR #5681 — feat(capabilities): nested skill/plugin/tool discovery and progressive activation |
 | desk | `contribution-desk` | Contribution Desk + desk-feed | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | desk | `ops` | Lane-events Neon ledger | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| doe | `doe` | DoE campaigns (lab-1 / pilot-1 / live waves) | in-flight | #5648 `c9648146400d` 2026-11-19T09:11:31Z | land/close PR #6031 — feat(doe): add adaptive thinking-style orchestration contract |
+| doe | `doe` | DoE campaigns (lab-1 / pilot-1 / live waves) | in-flight | #6033 `97be5ffcb023` 2026-12-03T22:20:52Z | land/close PR #6019 — docs(doe): add GVS5H tournament adaptation spec |
 | doe | `doe-nc1` | DoE nc-1 notation-compliance | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | marketing | `marketing` | FB Pages MVT + challenge promo | in-flight | #5914 `d5783ed994df` 2026-11-26T11:18:42Z | land/close PR #5721 — Skills selective-promote: #5667 payload to master (QUE #5669) |
 | marketing | `marketing-social` | Social connectors (Meta Pages / WhatsApp) | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
@@ -75,4 +75,4 @@ Campaigns: 19 · joined: 2 · distinct instances: 18 · providers: Muse, baseten
 
 ## Gaps (named, never synthesized)
 
-- merged PRs unclassified by seed match rules: 115/150 (extend ops/tracking/projects.json match rules)
+- merged PRs unclassified by seed match rules: 114/150 (extend ops/tracking/projects.json match rules)

@@ -491,7 +491,8 @@ def build_stamp(*, arm: dict, run_id: str | None, ts: str, issue: str | int | No
 
 # ------------------------------------------------------------- HTTP layer
 
-def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT) -> tuple[int, dict]:
+def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT,
+              *, request_guard=None) -> tuple[int, dict]:
     endpoint = arm["endpoint"]
     if (os.environ.get("ENFORCE_FREE_ONLY", "false").lower() == "true" and
             (arm.get("budget") or {}).get("class") != "free-tier"):
@@ -507,6 +508,10 @@ def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT) -> tuple[in
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                  "Accept": "application/json", "User-Agent": "build-arm-harness/1"},
         method="POST")
+    if request_guard is not None:
+        denial = request_guard.authorize(arm)
+        if denial:
+            raise ArmFailure(f"blocked: #5587 endpoint gate HOLD ({denial})")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, json.loads(resp.read().decode("utf-8", "replace"))
@@ -519,7 +524,7 @@ def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT) -> tuple[in
 
 
 def chat_once(arm: dict, messages: list[dict], tools: list[dict] | None,
-              max_tokens: int = 2048) -> dict:
+              max_tokens: int = 2048, *, request_guard=None) -> dict:
     """One completion, protocol-normalized to an OpenAI-shaped message:
     {content: str|None, tool_calls: [{id, name, arguments: dict}], usage}."""
     protocol = arm["endpoint"].get("protocol")
@@ -529,7 +534,7 @@ def chat_once(arm: dict, messages: list[dict], tools: list[dict] | None,
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
-        _, body = http_chat(arm, payload)
+        _, body = http_chat(arm, payload, request_guard=request_guard)
         choices = body.get("choices") or []
         if not choices:
             raise ArmFailure("response carried no choices")
@@ -549,7 +554,7 @@ def chat_once(arm: dict, messages: list[dict], tools: list[dict] | None,
         payload = {"model": model, "messages": messages, "max_tokens": max_tokens}
         if tools:
             payload["tools"] = tools
-        _, body = http_chat(arm, payload)
+        _, body = http_chat(arm, payload, request_guard=request_guard)
         msg = body.get("message") or {}
         calls = []
         for tc in msg.get("tool_calls") or []:
@@ -659,7 +664,8 @@ def run_tool(root: Path, name: str, args: dict) -> str:
 
 # --------------------------------------------------------------- agent loop
 
-def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int) -> dict:
+def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int,
+                   *, request_guard=None) -> dict:
     messages = [{"role": "system", "content": system_prompt_text()},
                 {"role": "user", "content": task_text}]
     tools = tool_definitions()
@@ -669,7 +675,10 @@ def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int) -> dic
     started = time.time()
     while turns < max_turns:
         turns += 1
-        reply = chat_once(arm, messages, tools)
+        if request_guard is None:
+            reply = chat_once(arm, messages, tools)
+        else:
+            reply = chat_once(arm, messages, tools, request_guard=request_guard)
         u = reply.get("usage") or {}
         cohere_tokens = u.get("tokens") or {}
         tin = u.get("prompt_tokens", u.get("input_tokens", cohere_tokens.get("input_tokens")))
@@ -705,6 +714,13 @@ def today_utc() -> str:
 
 def now_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def public_usage_projection(issue: str | int | None, usage: dict) -> dict:
+    """Withhold provider consumption details from public #5587 telemetry."""
+    if str(issue or "") == "5587":
+        return {"status": "not_established"}
+    return usage
 
 
 def today_pt() -> str:
@@ -746,6 +762,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     harden_process()
+    request_guard = None
     try:
         registry = load_registry(args.registry)
         census = load_census(args.census)
@@ -756,6 +773,27 @@ def main(argv=None) -> int:
             quota_registry_path=args.quota_registry,
             require_exact_evidence=True, free_only=args.free_only,
         )
+        if str(args.issue or "") == "5587":
+            if __package__:
+                from scripts.ops.doe_endpoint_gate import EndpointGateSession
+            else:
+                from doe_endpoint_gate import EndpointGateSession
+            request_guard = EndpointGateSession.from_environment("5587")
+            gate_verdict = request_guard.preflight(arm)
+            if gate_verdict.get("decision") != "READY":
+                reason = str(gate_verdict.get("reason") or "provider_evidence_unverified")
+                blocked = {"arm_status": "blocked", "arm_id": arm.get("arm_id", ""),
+                           "harness": arm.get("harness", ""),
+                           "provider": "", "model": "",
+                           "selection_reason": "#5587 endpoint gate HOLD (" + reason + ")"}
+                _write_selection_outputs(blocked)
+                print("DOE_ENDPOINT_GATE " + json.dumps(
+                    {"decision": "HOLD", "reason": reason, "provider_call_made": False},
+                    sort_keys=True))
+                return 2
+            print("DOE_ENDPOINT_GATE " + json.dumps(
+                {"decision": "READY", "reason": gate_verdict.get("reason"),
+                 "provider_call_made": False}, sort_keys=True))
     except (ArmFailure, OSError, ValueError) as exc:
         blocked = {"arm_status": "blocked", "arm_id": "", "harness": "",
                    "provider": "", "model": "", "selection_reason": str(exc)}
@@ -795,7 +833,7 @@ def main(argv=None) -> int:
     # free-tier arm it is driven by its own step (#5160 clause 5).
     # Explicit requests remain single-arm.
     candidates = [arm]
-    if args.arm == "auto":
+    if args.arm == "auto" and request_guard is None:
         eligible = eligible_arms(
             registry, census, today_pt(), cadence=cadence,
             registry_path=args.registry, census_source_path=args.source_census,
@@ -831,7 +869,8 @@ def main(argv=None) -> int:
         budget = candidate.get("budget") or {}
         max_turns = min(args.max_turns, int(budget["max_build_turns"])) if budget.get("max_build_turns") else args.max_turns
         try:
-            result = run_agent_loop(candidate, task_text, root, max_turns)
+            result = run_agent_loop(candidate, task_text, root, max_turns,
+                                    request_guard=request_guard)
             status = result["status"]
             usage = result.get("usage") or {"status": "not_established"}
             attempts.append({"arm_id": candidate["arm_id"], "status": status})
@@ -869,6 +908,9 @@ def main(argv=None) -> int:
     print("ARM_FINAL_SELECTION " + json.dumps({"arm_id": chosen_arm["arm_id"],
                                                 "selection_reason": chosen_reason,
                                                 "attempts": attempts}))
+    usage = public_usage_projection(args.issue, usage)
+    if str(args.issue or "") == "5587" and isinstance(result, dict):
+        result["usage"] = usage
     stamp = build_stamp(arm=chosen_arm, run_id=run_id, ts=now_iso(), issue=args.issue,
                         trigger=args.trigger, selection_reason=chosen_reason,
                         outcome_status=status,

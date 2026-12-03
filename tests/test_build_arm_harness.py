@@ -9,8 +9,11 @@ the prime-suspect protocol correction.
 
 Run: python3 -m pytest tests/test_build_arm_harness.py
 """
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts" / "ops"))
 import build_arm_census as census  # noqa: E402
@@ -121,3 +124,84 @@ def test_checked_in_stale_pool_projection_is_not_selectable():
     assert allowed is False
     assert "quota_unknown" in reason
     assert "ledger_snapshot_unavailable_or_stale" in reason
+
+
+def test_endpoint_gate_denial_prevents_provider_post(monkeypatch):
+    arm = {"arm_id": "fixture-arm", "model": "fixture-model",
+           "budget": {"class": "free-tier"},
+           "endpoint": {"provider": "fixture", "protocol": "openai",
+                        "secret_env": "FIXTURE_ARM_KEY",
+                        "url": "https://fixture.example/chat/completions"}}
+    monkeypatch.setenv("FIXTURE_ARM_KEY", "synthetic-credential")
+    monkeypatch.setattr(harness, "arm_proof_denial", lambda _arm: None)
+
+    class DeniedGuard:
+        def authorize(self, _arm):
+            return "work_item_unverified"
+
+    def forbidden_urlopen(*_args, **_kwargs):
+        raise AssertionError("denied gate reached provider transport")
+
+    monkeypatch.setattr(harness.urllib.request, "urlopen", forbidden_urlopen)
+    with pytest.raises(harness.ArmFailure, match="#5587 endpoint gate HOLD"):
+        harness.http_chat(arm, {"model": "fixture-model"}, request_guard=DeniedGuard())
+
+
+def test_agent_loop_passes_guard_to_each_provider_post(monkeypatch):
+    arm = {"arm_id": "fixture-arm", "model": "fixture-model",
+           "budget": {"class": "free-tier"},
+           "endpoint": {"provider": "fixture", "protocol": "openai",
+                        "secret_env": "FIXTURE_ARM_KEY",
+                        "url": "https://fixture.example/chat/completions"}}
+    monkeypatch.setenv("FIXTURE_ARM_KEY", "synthetic-credential")
+    monkeypatch.setattr(harness, "arm_proof_denial", lambda _arm: None)
+    replies = iter([
+        {"choices": [{"message": {"content": None, "tool_calls": [
+            {"id": "call-1", "function": {"name": "list_files",
+                                             "arguments": '{"path":"."}'}}
+        ]}}]},
+        {"choices": [{"message": {"content": "done", "tool_calls": []}}], "usage": {}},
+    ])
+
+    class FakeResponse:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return json.dumps(next(replies)).encode("utf-8")
+
+    transport_calls = []
+
+    def fake_urlopen(request, timeout):
+        transport_calls.append((request, timeout))
+        return FakeResponse()
+
+    monkeypatch.setattr(harness.urllib.request, "urlopen", fake_urlopen)
+
+    class AllowedGuard:
+        def __init__(self):
+            self.authorized = []
+
+        def authorize(self, candidate):
+            self.authorized.append(candidate["arm_id"])
+            return None
+
+    guard = AllowedGuard()
+    result = harness.run_agent_loop(arm, "synthetic task", ROOT, 2, request_guard=guard)
+
+    assert result["status"] == "completed"
+    assert len(transport_calls) == 2
+    assert guard.authorized == ["fixture-arm", "fixture-arm"]
+
+
+def test_5587_public_usage_projection_withholds_provider_consumption():
+    usage = {"status": "measured", "tokens_in": 123, "tokens_out": 45,
+             "cost": 0, "latency_ms": 250, "retries": 0}
+
+    assert harness.public_usage_projection("5587", usage) == {"status": "not_established"}
+    assert harness.public_usage_projection(5176, usage) is usage

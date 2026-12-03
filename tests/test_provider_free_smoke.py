@@ -200,6 +200,66 @@ def test_error_no_retry_no_body_no_token():
     assert "private" not in json.dumps(report) and "never-leak" not in json.dumps(report)
 
 
+def test_get_only_collects_key_quota_and_exact_catalog_price_without_inference():
+    with patch.object(smoke.provider_quota_service, "observe_service",
+                      return_value=quota_observation()) as quota_reader:
+        with patch.object(smoke, "request", return_value={"data": [model()]}) as request:
+            evidence = smoke.observe_get_only("private-key")
+
+    quota_reader.assert_called_once_with("openrouter.key", "private-key", scope="key:primary")
+    request.assert_called_once_with("/models", "private-key")
+    assert evidence["quota"]["verified"] is True
+    assert evidence["quota"]["positive_remaining"] is True
+    assert evidence["quota"]["remaining"] == 8
+    assert evidence["pricing"]["verified"] is True
+    assert evidence["pricing"]["prompt"] == "0"
+    assert evidence["pricing"]["completion"] == "0"
+    assert evidence["scope"]["account_identity_status"] == "unverified"
+    assert evidence["scope"]["source_scope_status"] == "credential_selected_key_account_identity_unverified"
+    assert evidence["qualification"]["decision"] == "HOLD"
+    assert evidence["qualification"]["reason"] == "account_identity_and_endpoint_headroom_unverified"
+    assert "private-key" not in json.dumps(evidence)
+
+
+def test_get_only_cli_writes_owner_private_evidence_and_logs_status_only(
+        tmp_path, monkeypatch, capsys):
+    tmp_path.chmod(0o700)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "never-print-this-key")
+    output = tmp_path / "status.json"
+    private_output = tmp_path / "private-evidence.json"
+    with patch.object(smoke.provider_quota_service, "observe_service",
+                      return_value=quota_observation()):
+        with patch.object(smoke, "request", return_value={"data": [model()]}) as request:
+            assert smoke.main(["--get-only", "--output", str(output),
+                               "--private-output", str(private_output)]) == 0
+
+    request.assert_called_once_with("/models", "never-print-this-key")
+    status = json.loads(output.read_text())
+    private = json.loads(private_output.read_text())
+    stdout = capsys.readouterr().out
+    assert status == {"decision": "HOLD", "get_only": True,
+                      "inference_attempted": False,
+                      "reason": "account_identity_and_endpoint_headroom_unverified"}
+    assert json.loads(stdout) == status
+    assert "never-print-this-key" not in stdout
+    assert "remaining" not in stdout and smoke.MODEL not in stdout
+    assert private["quota"]["remaining"] == 8
+    assert private["pricing"]["prompt"] == "0"
+    assert private_output.stat().st_mode & 0o777 == 0o600
+
+
+def test_get_only_without_secret_makes_no_request(tmp_path, monkeypatch):
+    tmp_path.chmod(0o700)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with patch.object(smoke.provider_quota_service, "observe_service") as quota_reader:
+        with patch.object(smoke, "request") as request:
+            evidence = smoke.observe_get_only(None)
+    quota_reader.assert_not_called()
+    request.assert_not_called()
+    assert evidence["qualification"]["reason"] == "missing_secret"
+    assert evidence["qualification"]["decision"] == "HOLD"
+
+
 def test_account_labels_balances_and_quota_counts_are_not_persisted():
     observation = quota_observation()
     observation["private_label"] = "PRIVATE_ACCOUNT_LABEL"

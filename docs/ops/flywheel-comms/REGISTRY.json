@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-02T21:11:25Z",
+ "updated": "2026-12-03T00:09:32Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -238,8 +238,9 @@
    ],
    "cadence": "muse-vm watcher 60s; owner seat on genre cadence",
    "owner_seat": "Cadence",
-   "status": "mandatory",
-   "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY.",
+   "status": "proposed",
+   "class": "mandatory",
+   "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN). Encoding normalized 2026-12-02 (L-1, expert ruling under owner delegation): lifecycle status and obligation class are separate axes \u2014 status=proposed, class=mandatory (this row previously carried status='mandatory', which broke the lifecycle axis). Promotion to established on first round-trip receipt per POLICY; the mandatory class is unaffected by lifecycle promotion.",
    "scope": "Compute census freshness: pool registry generations, probe age, endpoints-db join state, provider/participant counts by channel. STALE = FAIL applies (POLICY Rule 11): repeat-identical generations self-stamp SUSPECT."
   },
   {

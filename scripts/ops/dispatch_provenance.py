@@ -134,8 +134,12 @@ def build_stamp(args: argparse.Namespace) -> dict:
         workflow_text = workflow_path.read_text(encoding="utf-8")
         prompt_start = workflow_text.index("- name: Run Gemini CLI builder")
         prompt_end = workflow_text.index("- name: Commit and open PR for Gemini builder")
-        prompt_sha = sha256_bytes(workflow_text[prompt_start:prompt_end].encode("utf-8"))
-        action_ref = "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
+        prompt_step = workflow_text[prompt_start:prompt_end]
+        prompt_sha = sha256_bytes(prompt_step.encode("utf-8"))
+        action_ref = next((line.split("uses:", 1)[1].strip().split(" #", 1)[0]
+                           for line in prompt_step.splitlines() if "uses:" in line), None)
+        if not action_ref:
+            raise ValueError("Gemini builder action reference is missing from build-dispatch.yml")
         action_sha = sha256_bytes(action_ref.encode("utf-8"))
         prompt_refs = [
             {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.prompt", "sha256": prompt_sha},

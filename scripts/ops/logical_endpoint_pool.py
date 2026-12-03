@@ -7,7 +7,7 @@ admit each resource class independently.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from threading import RLock
 from urllib.parse import urlsplit

@@ -121,7 +121,7 @@ class LiveTaskDoe(DspyDoeStub):
                "attempt": attempt, "source_sha": source_sha, "arm_id": arm_id,
                "outcome": outcome, "observed_at": datetime.now(timezone.utc).isoformat()}
         self.runs.append(rec)
-        return rec
+        return copy.deepcopy(rec)
 
     def analyze(self, *, look: int) -> dict[str, Any]:
         plan = self._check_plan()
@@ -140,6 +140,7 @@ class LiveTaskDoe(DspyDoeStub):
                 if set(arms) != {plan["control_arm"], plan["candidate_arm"]}:
                     incomplete += 1; continue
                 vals = {}
+                pair_keys = {}
                 invalid = False
                 for arm, attempts in arms.items():
                     outcomes = [r["outcome"] for r in attempts if type(r.get("repetition")) is int]
@@ -147,6 +148,12 @@ class LiveTaskDoe(DspyDoeStub):
                     if len(outcomes) != 1:
                         invalid = True; break
                     vals[arm] = outcomes[0]
+                    only = next(r for r in attempts if type(r.get("repetition")) is int)
+                    pair_keys[arm] = (only.get("repetition"), only.get("attempt"))
+                if not invalid and len(set(pair_keys.values())) != 1:
+                    # Both arms must match on repetition and attempt; a mismatched
+                    # pair is censored, never counted as a completed pair or a win.
+                    invalid = True
                 if invalid or any(v not in {"PASS", "FAIL"} for v in vals.values()):
                     censored += 1; continue
                 completed += 1

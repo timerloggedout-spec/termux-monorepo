@@ -17,7 +17,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: workflow-receipt-poster-\${{ github.event.workflow_run.id }}-\${{ github.event.workflow_run.run_attempt }}
+  group: workflow-receipt-poster-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
   cancel-in-progress: false
 
 jobs:
@@ -30,9 +30,9 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
         with:
-          app-id: \${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
-          private-key: \${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
-          repositories: \${{ github.event.repository.name }}
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
           permission-actions: read
           permission-contents: write
           permission-issues: write
@@ -41,15 +41,15 @@ jobs:
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
         with:
           ref: master
-          token: \${{ steps.app-token.outputs.token }}
+          token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true
           fetch-depth: 1
 
       - name: Download dispatch-time provenance artifact
         env:
-          GH_TOKEN: \${{ steps.app-token.outputs.token }}
-          SOURCE_RUN_ID: \${{ github.event.workflow_run.id }}
-          SOURCE_RUN_ATTEMPT: \${{ github.event.workflow_run.run_attempt }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/workflow-provenance"
@@ -63,8 +63,8 @@ jobs:
       - name: Enforce Rule 12 and post receipt
         id: poster
         env:
-          GH_TOKEN: \${{ steps.app-token.outputs.token }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           python3 scripts/dispatch/workflow_receipt_poster.py \
@@ -75,7 +75,7 @@ jobs:
       - name: Commit append-only channel records with the App identity
         if: always()
         env:
-          GH_TOKEN: \${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
           git config user.name "termux-fleet-swarm[bot]"
@@ -86,7 +86,7 @@ jobs:
             echo "issue comment posted or channel files unchanged"
             exit 0
           fi
-          git commit -m "flywheel(workflow-receipt): record run \${{ github.event.workflow_run.id }}"
+          git commit -m "flywheel(workflow-receipt): record run ${{ github.event.workflow_run.id }}"
           for attempt in 1 2 3; do
             git fetch origin master
             git rebase origin/master

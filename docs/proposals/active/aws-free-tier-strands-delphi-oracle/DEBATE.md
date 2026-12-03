@@ -126,7 +126,7 @@ Track these independently:
 
 ```text
 INVITED -> DISPATCHED -> RECEIVED -> VALIDATED -> INCLUDED_IN_ANALYSIS
-                     \\-> TIMEOUT / FAILED / INVALID / DUPLICATE / REDACTED
+                     \-> TIMEOUT / FAILED / INVALID / DUPLICATE / REDACTED
 ```
 
 Only `VALIDATED` records are eligible for analysis. `INCLUDED_IN_ANALYSIS` means the result contributed to a named analysis, not that it was a vote. Human ballots, model outputs, baseline measurements, and CI gates have separate denominators.

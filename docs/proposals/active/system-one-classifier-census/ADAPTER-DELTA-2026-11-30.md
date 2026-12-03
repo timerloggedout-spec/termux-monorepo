@@ -33,9 +33,9 @@ https://ai.google.dev/gemini-api/docs/structured-output
 
 ## Cost and failure boundaries
 
-- Serialized decision input is capped at 32,000 characters.
-- Generated output is capped at 512 tokens.
-- Prompt/completion token counts and latency are retained in the decision record.
+- Input admission estimates serialized request tokens and compares them with model context capability and measured available-memory headroom; a conservative minimum headroom protects small valid requests.
+- Output tokens scale with requested answer types, model output capability, and measured memory headroom.
+- Prompt/completion token counts and latency are retained in success and post-response parse/validation failure records; transport failures retain usage as unknown.
 - Provider invocation is single-shot. HTTP 404 / 429 / 5xx, malformed JSON, schema mismatch, and out-of-range values become recorded decision-stage failures; each failure preserves the original trial result and produces no decision score.
 
 ## Admission path

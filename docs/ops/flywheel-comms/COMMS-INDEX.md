@@ -70,3 +70,13 @@ mistralai (onboarding pending) · techdebt (onboarding pending).
 3. POLICY.md → registration/establishment rules. 4. ICM card
 `docs/icm/cards/flywheel-comms.md` → entry point from ICM. 5. Channel protocol
 `.md` beside each `.jsonl` → per-channel format.
+
+## Refresh note (2026-12-03, post-census — ›02)
+
+- B5 cue-room-5 enrolled after the census: peer QDeskOversights (swarms fold;
+  Cue QDesk/DoE provider-integration seat), owner-authorized, identity
+  ESTABLISHED, linkage LIVE. Record of record: POLICY.md §A2A. Full Class B
+  table refresh rides the next correction pass.
+- Census staleness at landing: FLY-006 retired 2026-12-03 (merge f775dd9d);
+  FLY-033 issue-groups enrolled after the census (next free: FLY-034);
+  FLY-017 ∧ FLY-023 promoted to established 2026-12-03.

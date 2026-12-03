@@ -92,10 +92,11 @@ def load_arm(registry_path: Path, arm_id: str) -> dict:
     return matches[0]
 
 
-def task_body_info(path: Path) -> tuple[str, int]:
+def task_body_info(path: Path) -> tuple[str, int, str, int]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     body_bytes = (payload.get("body") or "").encode("utf-8")
-    return sha256_bytes(body_bytes), len(body_bytes)
+    title_bytes = (payload.get("title") or "").encode("utf-8")
+    return sha256_bytes(body_bytes), len(body_bytes), sha256_bytes(title_bytes), len(title_bytes)
 
 
 def build_stamp(args: argparse.Namespace) -> dict:
@@ -109,7 +110,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
     model_version = arm.get("model_version") or model
     task_ref = f"{args.repository}#{args.issue}"
     task_url = f"https://github.com/{args.repository}/issues/{args.issue}"
-    task_sha, task_body_bytes = task_body_info(Path(args.task_body_file))
+    task_sha, task_body_bytes, title_sha, title_bytes = task_body_info(Path(args.task_body_file))
     workflow_path = Path(".github/workflows/build-dispatch.yml")
     workflow_sha = sha256_file(workflow_path)
     arm_registry_sha = sha256_file(Path(args.registry))

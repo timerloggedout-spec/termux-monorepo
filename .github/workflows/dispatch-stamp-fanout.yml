@@ -144,12 +144,12 @@ jobs:
       - name: Capture dispatch-time workflow provenance
         if: always()
         env:
-          RECEIPT_INFERENCE_PROVIDER: not_applicable: stamp-fanout
-          RECEIPT_MODEL: not_applicable: stamp-fanout
-          RECEIPT_DOE_POOL_TOURNAMENT_ARM: phase:${{ inputs.phase || 'dispatch' }}
-          RECEIPT_CONTEXT_AVAILABLE: workflow_dispatch stamp or packet input
-          RECEIPT_ROUTING: workflow_dispatch
-          RECEIPT_PROMPT_TOOL_REFS: scripts/dispatch/stamp_fanout.py; ops/3l0/intake.jsonl; ops/moneyball/routed-dispatch
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: stamp-fanout"
+          RECEIPT_MODEL: "not_applicable: stamp-fanout"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "phase:${{ inputs.phase || 'dispatch' }}"
+          RECEIPT_CONTEXT_AVAILABLE: "workflow_dispatch stamp or packet input"
+          RECEIPT_ROUTING: "workflow_dispatch"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/dispatch/stamp_fanout.py; ops/3l0/intake.jsonl; ops/moneyball/routed-dispatch"
         run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
       - name: Upload workflow provenance
         if: always()

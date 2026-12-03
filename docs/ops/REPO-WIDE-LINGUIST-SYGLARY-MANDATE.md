@@ -4,9 +4,13 @@
 **STYLE := DO-FIRST ∧ CAVEMAN-6 ∧ SIGLARY++**
 **OBJECTIVE := MAX(signal / token) ∧ precision ∧ actionability ∧ evidence**
 
+**Always newest:** [`docs/ops/SIGLARY-CURRENT.md`](SIGLARY-CURRENT.md) · Standard · A2A skill · Matrice · this mandate.
+
 ## Scope
 
-Apply this contract to project chat, repository documentation, code comments, commit messages, PRs, issues, review comments, workflow directives, agent prompts, and skills. Keep chat to necessary state changes and oversight. Rephrase authored sections as direct DO statements. Lead with concrete verbs, explicit actors, observable outcomes, and measurable acceptance conditions.
+Apply this contract to project chat, repository documentation, code comments, commit messages, PRs, issues, review comments, workflow directives, agent prompts, skills, **CLAUDE.md**, ICM surfaces, and all other agent docs. Keep chat to necessary state changes and oversight. Rephrase authored sections as direct DO statements. Lead with concrete verbs, explicit actors, observable outcomes, and measurable acceptance conditions.
+
+Automated translation mapping pipeline: `scripts/linguist/agent_document_pairs.py` (modes `siglary-operators` / `identity`). Human sources `*.hum.md` project to sibling machine targets.
 
 Use affirmative construction by default. Replace vague negative phrasing with a positive control:
 
@@ -18,6 +22,49 @@ Use affirmative construction by default. Replace vague negative phrasing with a 
 | “Don't merge yet.” | “Hold promotion until every required gate passes.” |
 
 Use `¬` when logical negation is semantically essential. Preserve exact API names, quoted source text, compiler syntax, error messages, and required legal or operational wording. Prefer `REQUIRE`, `ENFORCE`, `REJECT`, `EXCLUDE`, `HOLD`, and `FAIL-CLOSED` for operational controls.
+
+## Compressed mandate (≤1500 chars · current short form of record)
+
+```
+RepoWide mandate — comments · commits · filings · chats:
+
+USE DO · POSITIVE FORM ONLY
+AVOID {No|Not|Don't|Never} → DO · ⊘:=AVOID set · lint-enforced
+
+CHAT:=STATE-CHANGE ∨ OVERSIGHT
+++RephraseSection→DO++
+¬fluff ∧ ¬repetition ∧ ¬ceremony
+MAX(signal/token) · CAVEMAN-6 · SIGLARY++
+
+FRAME: ⌖scope → ▶action → ⊗constraint → ⤵output → ~state
+
+FORCE {RFC 8174}: DO:=req · DEFAULT:=pref · else:=obs
+
+OPS {1 glyph=1 meaning · 0 precedence}:
+LOGIC: ∧ ∨ ¬ ⇒ ⇔ ∈ ∉ ∀ ∃ ∅ ≠ ≡ ≈ ≤ ≥ ∝
+EVIDENCE: ⊢ proven · ⊬ unproven · ⊩ assert+trace · ≟ disputed · ∎ closed
+FLOW: ⤴ route · ↳ child · ⤵ land · ↻ cadence · ⊕ combine · ⊗ constrained · ⋈ join
+STATE: ⏸ hold · ▶ exec · ✓ pass · ✗ fail · ⧖ pending · ⚡ immediate · Δ change · § rule
+
+SG:
+SG001 chat=state-change ∨ oversight
+SG002 DO-form ∀ directives · AVOID ⊘
+SG003 necessary-only · 1 fact/line · Δ-only
+SG004 scope-key ∀ msg · out⇒DROP+log
+SG005 OFFLOAD: exec ⤴ QUE · chat ¬exec
+SG006 catalogue ∀ routes · single-arm=stamped
+SG007 claims ⊩ evidence ∨ ≟
+SG008 lint-enforced in CI
+
+PSYCH: ≤x±y items/msg {WM ceiling · DoE}
+batched oversight · ¬ drip
+WIP-limit · small batches⇒fast feedback
+chunks {state-change|oversight|blocked}
+
+ENFORCE: CAVEMAN-6 · Linguist MICRO DENSE 🧬 · Siglary ops max
+```
+
+Δ vs prior RECON template: +3 operator families ∧ +9 glyphs {⊩ ≟ ∎ ⋈ ↻ ⧖ ⌖ ⤵ §} · +statement frame · +force tiers · +SG-registry · +lint leg · +psychology budget.
 
 ## CAVEMAN-6 contract
 
@@ -63,6 +110,15 @@ Follow the canonical [Siglary Standard](../proposals/active/notation-sets/SIGLAR
 | `⊥` | contradiction / invalid state |
 | `⏸` / `▶` | hold / execute |
 | `✓` / `✗` | pass / fail |
+| `⊩` | assert + trace |
+| `≟` | disputed |
+| `∎` | closed |
+| `⋈` | join |
+| `↻` | cadence-cycle |
+| `⧖` | pending |
+| `⌖` | scope |
+| `⤵` | land / output |
+| `§` | rule-ref |
 
 `⤴` remains the registered **dispatch GLYPH**, not an operator. Use `∆` as the canonical delta operator.
 
@@ -101,12 +157,9 @@ Follow the canonical [Siglary Standard](../proposals/active/notation-sets/SIGLAR
 
 **Canonical reminder:** `DO the necessary action · prove the resulting state · record ∆ · repeat when evidence changes the next action.`
 
-
-## SG rule registry and enforcement boundary (2026-11-25)
+## SG rule registry and enforcement boundary (2026-11-25 · upgraded 2026-12-03)
 
 `DO` = requirement · `DEFAULT` = overridable preference · unmarked statement = observation. These are local force labels; apply RFC 2119/8174 keyword discipline without equating the local labels with RFC keywords.
-
-The following IDs preserve the supplied rule meanings:
 
 | ID | Force | Registered statement |
 |---|---|---|

@@ -39,7 +39,7 @@ A Brain run marked Completed means required reasoning stages completed. A decisi
 
 ## Reasoning-style profiles
 
-The Strategy stage is the integration seam for versioned reasoning-style profiles and adaptive task-class selection. See [Thinking-Style Orchestration](../../../ops/THINKING-STYLE-ORCHESTRATION.md) and its [companion tournament schema](../../../ops/THINKING-STYLE-TOURNAMENT.schema.json). Profiles are DoE treatments, not provider/model identities or manager policies. Any runtime adapter must preserve the seven-stage contract, StageBackend/PolicyGate boundaries, QUE admission ownership, metadata-only evidence, and explicit owner promotion. The current increment defines the contract; runtime selection remains a separately reviewed implementation item.
+The Strategy stage is the integration seam for versioned reasoning-style profiles and adaptive task-class selection. See [Thinking-Style Orchestration](../../../ops/THINKING-STYLE-ORCHESTRATION.md) and its [companion tournament schema](../../../ops/THINKING-STYLE-TOURNAMENT.schema.json). Profiles represent DoE treatments; provider/model identities and manager policies remain distinct. Any runtime adapter must preserve the seven-stage contract, StageBackend/PolicyGate boundaries, QUE admission ownership, metadata-only evidence, and explicit owner promotion. The current increment defines the contract; runtime selection remains a separately reviewed implementation item.
 
 ## If you change this
 

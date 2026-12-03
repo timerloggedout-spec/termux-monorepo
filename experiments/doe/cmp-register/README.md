@@ -15,3 +15,13 @@ Open entries:
   routed via the dedicated channel created 2026-11-01.
 
 New examples append as CMP-n entries by amendment PR.
+
+## CMP-1 measurement protocol
+
+The monthly census records source/package counts, SHA-256 identities, byte sizes, sibling asset carriage, and archive integrity. It measures adoption and package shape; it does not execute skills or measure task effectiveness.
+
+- Paired study: [CMP1-PAIRED-STUDY.md](CMP1-PAIRED-STUDY.md)
+- Observation schema: [CMP1-PAIRED-OBSERVATION.schema.json](CMP1-PAIRED-OBSERVATION.schema.json)
+- Census runner: [scripts/cmp1_census.py](scripts/cmp1_census.py)
+
+Paired observations hold skill content and assets constant, randomize arm order, and record discovery, activation, task outcome, authoring/repair effort, integrity, and portability. The original ten-observation review point remains in force; reports distinguish paired observations from unpaired arm uses.

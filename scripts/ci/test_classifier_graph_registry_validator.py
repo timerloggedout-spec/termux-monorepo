@@ -59,7 +59,7 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         expected = {entry["id"] for entry in self.catalog["entries"]
                     if entry["layer"] != "model"}
         registered = {item["catalog_entry_id"] for item in self.registry["infrastructure"]}
-        self.assertEqual(len(expected), 27)
+        self.assertEqual(len(expected), 28)
         self.assertEqual(registered, expected)
 
     def test_unclassified_models_remain_out_of_role_claims(self):
@@ -96,7 +96,7 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         registered_infrastructure = {item["catalog_entry_id"]
                                       for item in self.registry["infrastructure"]}
         self.assertEqual(len(model_ids), 61)
-        self.assertEqual(len(infrastructure_ids), 27)
+        self.assertEqual(len(infrastructure_ids), 28)
         self.assertEqual(registered_models, model_ids)
         self.assertEqual(registered_infrastructure, infrastructure_ids)
 

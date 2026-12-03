@@ -368,6 +368,8 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Top-level and DoE arm identities must agree")
     if stamp["harness"] != stamp["doe_arm"]["harness"] or stamp["set_index"] != stamp["doe_arm"]["set_index"] or stamp["cumulative_n"] != stamp["doe_arm"]["cumulative_n"]:
         raise ValueError("Top-level and DoE arm execution metadata must agree")
+    if stamp["selection_reason"] == NOT_ESTABLISHED:
+        raise ValueError("DoE selection reason must be resolved at dispatch")
     if stamp["selection_reason"] != stamp["doe_arm"]["selection_reason"] or stamp["quota_class"] != stamp["doe_arm"]["quota_class"]:
         raise ValueError("Top-level and DoE arm selection metadata must agree")
     if stamp["selection"]["arm"] != stamp["arm_id"] or stamp["selection"]["basis"] != stamp["selection_reason"]:
@@ -395,7 +397,7 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Actions workflow reference must agree across the stamp")
 
     context = stamp["context_available"]
-    if not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_title_sha256"]) != 64 or len(context["task_body_sha256"]) != 64:
+    if not context["repository"] or not context["source_ref"] or not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_title_sha256"]) != 64 or len(context["task_body_sha256"]) != 64:
         raise ValueError("Task title/body and source context fingerprints are required at dispatch")
     if context["task_title_bytes"] <= 0 or context["task_body_bytes"] <= 0 or context["reference_bytes_total"] <= 0:
         raise ValueError("Task title/body and repository context must have positive byte sizes")

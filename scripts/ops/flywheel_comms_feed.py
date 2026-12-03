@@ -82,8 +82,9 @@ def main() -> int:
 
         latest = []
         path = row.get("path") or ""
-        fname = path.rsplit("/", 1)[-1]
-        if fname.endswith(".jsonl") and fname in files:
+        m = re.search(r"channels/([\w.-]+\.jsonl)", path) or re.search(r"([\w.-]+\.jsonl)", path)
+        fname = m.group(1) if m else ""
+        if fname in files:
             lines = files[fname].read_text(encoding="utf-8").splitlines()
             for raw in reversed(lines):
                 if len(latest) >= MAX_LINES:

@@ -54,6 +54,24 @@ channel lands as registry row + store + broadcast announcement in one
 pass; PRs are for policy-text changes and retirements only. Retiring flips
 `status` to `retired`; rows and channel files are never deleted.
 
+## Priority extension — QUE ranking on Registry rows (owner question via main, 2026-12-03)
+
+A registry row MAY carry an optional `priority` object, additive to the base fields:
+
+| Field | Content |
+|---|---|
+| `score` | aggregate priority of the channel's linked QUE items |
+| `rank_basis` | the inputs behind the score (highest-ranked open item · blocker flags · open count) |
+| `queue_refs[]` | the QUE issue ids the score aggregates |
+| `scored_at` | timestamp of the computation |
+| `scorer` | the computing seat (`QDesk`) |
+
+`score` aggregates the channel's linked QUE items under the QUE #5646 rubric: the highest-ranked open item, plus blocker flags, plus open-item count. QDesk machinery computes every score; scores are machinery output, always — hand-set scores are invalid filings.
+
+Freshness (anti-fossil): a `priority` object whose `scored_at` is older than one QDesk watchdog cycle renders STALE in every reading, with its `scored_at` shown; a stale score reads as stale in every surface (Rule 11 applies).
+
+Scorer of record: QDesk computes ∧ refreshes. DoE countersigns rubric changes only. One ranking system, two surfaces: the #5646 rubric governs QUE ∧ Registry alike; a Registry-local rubric fork is a defect.
+
 ## Rules
 
 1. **Append-only.** Corrections are new lines that supersede, never edits

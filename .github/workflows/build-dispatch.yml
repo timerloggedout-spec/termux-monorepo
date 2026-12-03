@@ -167,7 +167,7 @@ jobs:
             --workflow "$GITHUB_WORKFLOW" \
             --trigger "$GITHUB_EVENT_NAME" \
             --source-sha "$(git rev-parse HEAD)" \
-            --source-ref "$GITHUB_REF" \
+            --source-ref "$(git branch --show-current)" \
             --task-body-file "$RUNNER_TEMP/build-issue.json" \
             --output /tmp/dispatch-provenance.json
           sha256sum /tmp/dispatch-provenance.json

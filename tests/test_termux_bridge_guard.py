@@ -54,12 +54,22 @@ def test_pinggy_publisher_rejects_secondary_observer(tmp_path):
     (config / "identity.env").write_text(
         "TERMUX_DEVICE_ID=tmx-node-55619bd5\nTERMUX_DEVICE_ROLE=observer\n"
     )
-        "TERMUX_DEVICE_ID=tmx-node-55619bd5\\nTERMUX_DEVICE_ROLE=observer\\n"
-    )
     env = {**os.environ, "HOME": str(tmp_path), "TMX_CONFIG_DIR": str(config)}
     result = subprocess.run(["bash", str(PUBLISHER)], capture_output=True, text=True, env=env, timeout=20)
     assert result.returncode != 0
     assert "publisher requires bridge role" in result.stderr
+
+
+def test_pinggy_publisher_rejects_non_origin_bridge_identity(tmp_path):
+    config = tmp_path / ".config/tmx-device"
+    config.mkdir(parents=True)
+    (config / "identity.env").write_text(
+        "TERMUX_DEVICE_ID=tmx-node-55619bd5\nTERMUX_DEVICE_ROLE=bridge\n"
+    )
+    env = {**os.environ, "HOME": str(tmp_path), "TMX_CONFIG_DIR": str(config)}
+    result = subprocess.run(["bash", str(PUBLISHER)], capture_output=True, text=True, env=env, timeout=20)
+    assert result.returncode != 0
+    assert "publisher requires Origin device identity" in result.stderr
 
 
 def test_live_bridge_connector_rejects_expired_endpoint(tmp_path):

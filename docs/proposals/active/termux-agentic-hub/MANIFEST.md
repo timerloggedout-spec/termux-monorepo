@@ -10,7 +10,7 @@ reviewers:
   - id: user
     role: operator+approver
     status: accepted
-related_prs: [221]
+related_prs: [221, 6015]
 related_branches:
   - feature/termux-agentic-hub
 gates_required: [repo-gate, termux-smoke]
@@ -102,3 +102,12 @@ Establish a Termux-first Agentic Hub for the BLU B160V by adding the approved us
 - Kye Python Swarms is canonical parity origin; Rust remains a separate primary/parallel test candidate. Termux controls remote Linux WorkSpaces/Codespaces/Actions. Merge and deployment authorization status: EXCLUDED from this continuation.
 - Register AdvancedResearch as the likely research-system source; tie wallet/bidding/wagering research to existing MSM-005 observational contracts. Keep the existing ledger; exclude secret custody, mainnet calls, signing, real-money wagers, provider inference, and upstream research-runtime activation.
 - Run remote CI as fixed-fixture offline validation with read-only permissions; keep secrets out. Treat dependency downloads separately from service entitlement; free entitlement status: UNVERIFIED.
+
+
+### 2026-12-03 — ChatGPT — THUB-019 Origin sync isolation
+
+- Disposition: implementation submitted on `fix/termux-sync-isolation-20261203`; PR review pending.
+- Evidence: issue #5532 records the 2026-10-22 bridge sync overwrite pause. The device pull-queue `git-sync` handler refreshed the active checkout with `git pull --ff-only`; the publisher accepted fallback Origin identity values; the connector checked active status without enforcing endpoint expiry or Origin role.
+- Change: sidecar bare mirror + isolated scratch under Termux PREFIX; resolved-path preflight; Origin-only publisher identity; connector role/TTL validation; offline regression coverage.
+- Authority: preserve the existing P1 device pull queue, QUE/QDesk dispatch, Origin bridge/session ownership, secondary observer/controller, and pinned SSH host key. Device-side recovery remains pending a fresh live receipt.
+- Sequencing: device-release gate PR #6015 is the prior THUB-018 slice; promote this THUB-019 slice after #6015 lands so the item registry remains ordered.

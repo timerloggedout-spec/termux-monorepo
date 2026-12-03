@@ -5,6 +5,13 @@ mod shared_brain;
 
 pub use shared_brain::*;
 
+pub mod strategy_profiles;
+pub use strategy_profiles::{
+    resolve_strategy_profile, ProfileFallbackReason, ProfileReference, ProfileResolution,
+    ProfileResolutionError, ProfileValidationError, ReasoningProfile, StrategyProfileSelection,
+    StrategyStageMetadata, ThinkingStyle,
+};
+
 pub mod extensions;
 pub use extensions::{
     invoke_extension, BrainExtension, ExtensionContext, ExtensionContractError,

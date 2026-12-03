@@ -355,8 +355,20 @@ def validate_stamp(stamp: dict) -> None:
             raise ValueError(f"provider_model.{field} is required at dispatch")
     if stamp["provider"] != provider_model["provider"] or stamp["model"] != provider_model["model"]:
         raise ValueError("Top-level and provider_model identities must agree")
+    if stamp["model_version"] != f"{stamp['model']}@{provider_model['version']}":
+        raise ValueError("Top-level model version must agree with provider_model.version")
+    if stamp["instance"]["provider"] != provider_model["provider"] or stamp["instance"]["model"] != provider_model["model"]:
+        raise ValueError("Instance and provider_model identities must agree")
     if stamp["arm_id"] != stamp["doe_arm"]["arm_id"] or stamp["arm"] != stamp["doe_arm"]["arm_id"]:
         raise ValueError("Top-level and DoE arm identities must agree")
+    if stamp["harness"] != stamp["doe_arm"]["harness"] or stamp["set_index"] != stamp["doe_arm"]["set_index"] or stamp["cumulative_n"] != stamp["doe_arm"]["cumulative_n"]:
+        raise ValueError("Top-level and DoE arm execution metadata must agree")
+    if stamp["selection_reason"] != stamp["doe_arm"]["selection_reason"] or stamp["quota_class"] != stamp["doe_arm"]["quota_class"]:
+        raise ValueError("Top-level and DoE arm selection metadata must agree")
+    if stamp["selection"]["arm"] != stamp["arm_id"] or stamp["selection"]["basis"] != stamp["selection_reason"]:
+        raise ValueError("Selection metadata must agree with the selected arm and reason")
+    if stamp["quota"]["slice"] != stamp["quota_class"] or stamp["routing"]["selection_reason"] != stamp["selection_reason"]:
+        raise ValueError("Quota and routing metadata must agree with the selected arm")
     if stamp["endpoint"] != stamp["routing"]["endpoint_id"] or stamp["route_endpoint_id"] != stamp["routing"]["endpoint_id"]:
         raise ValueError("Top-level and routing endpoint identities must agree")
     if not stamp["routing"]["route"] or not stamp["routing"]["route_class"] or stamp["routing"]["endpoint_id"] == NOT_ESTABLISHED:
@@ -374,6 +386,8 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Actions run identity must agree across the stamp")
     if stamp["run"]["run_attempt"] != first_run["run_attempt"] or first_run["run_attempt"] < 1:
         raise ValueError("Actions run attempt must agree across the stamp")
+    if stamp["run"]["workflow"] != first_run["workflow"] or stamp["run"]["url"] != first_run["url"]:
+        raise ValueError("Actions workflow reference must agree across the stamp")
 
     context = stamp["context_available"]
     if not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_body_sha256"]) != 64:

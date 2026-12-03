@@ -71,7 +71,8 @@ class QuotaAdmission:
     def __init__(self, records_path=None, db_path=None, *, max_age=300):
         configured = records_path or os.environ.get("LLM_API_HUB_QUOTA_RECORDS")
         self.records_path = Path(configured) if configured else None
-        self.db_path = Path(db_path or os.environ.get("LLM_API_HUB_QUOTA_DB", str(Path.home()/".cache/termux-hub-quota.sqlite3")))
+        configured_db = db_path or os.environ.get("LLM_API_HUB_QUOTA_DB")
+        self.db_path = Path(configured_db) if configured_db else Path.home() / ".cache/termux-hub-quota.sqlite3"
         if isinstance(max_age, bool) or not isinstance(max_age, (int, float)) or not math.isfinite(max_age) or max_age < 0:
             raise ValueError("max_age must be finite and nonnegative")
         self.max_age = float(max_age)

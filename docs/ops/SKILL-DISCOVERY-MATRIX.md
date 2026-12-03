@@ -92,3 +92,46 @@ The following uploads were inspected directly. SHA-256 values identify the suppl
 | `Notation Registry Proposal.txt` | `577fc56b5d7702b24579c8586dc9726687822976c8c2eaa057522335e7d08f8e` | WAIT/WATCH/RE-FETCH, watcher, and evidence-progression source |
 
 The steward archive's embedded `SKILL.md` SHA-256 is `89d1946ee73155ab5569848ebe2100731e7d7a17e9b189b69dd8e380bd36d72b`, identical to the separately uploaded `termux-mcp-project-steward.SKILL.md`. The archive also supplied the two restored template files.
+
+
+## Live-state reconciliation of collaborative diagnostics — 2026-12-03
+
+### Routing architecture
+
+The routing diagnosis's manager/router/specialist/evidence-collector model maps to [Agent Team Orchestration](AGENT-TEAM-ORCHESTRATION.md) and [Agent Observability & Complexity Research](AGENT-OBSERVABILITY-RESEARCH-MATRIX.md). The current model optimizes integrated team outcomes, attribution confidence, conflict/retry cost, useful feedback cycles, and human intervention. These documents establish architecture and measurement contracts; runtime capability still depends on each declared execution adapter.
+
+### GitHub ↔ GitLab synchronization
+
+The supplied diagnosis is historical evidence. PR [#311](https://github.com/timerloggedout-spec/termux-monorepo/pull/311) is closed and unmerged. Its governed one-way reconciliation concepts are represented by the current successor workflows and RECON INTEL policy:
+
+- [GitLab governed reconciliation](../../.github/workflows/gitlab-governed-reconciliation.yml) compares canonical GitHub `master` with the selected GitLab ref, requires authenticated `GITLAB_TOKEN` fetch, and proposes review through a normal GitHub PR.
+- [RECON INTEL discovery](../../.github/workflows/recon-intel-discovery.yml) performs read-only, SHA-bound topology discovery and publishes a lease check.
+- [RECON INTEL policy](../../.github/agentic/recon-intel-policy.json) declares credential precedence, one corrective-write lane per SHA tuple, hold states, and provider permissions.
+- [Provider command dispatch](../../.github/workflows/provider-command-dispatch.yml) checks the current PR SHA, GitLab SHA, policy version, explicit `confirm_branch_write=true`, and matching `github-primary` lease before a branch-changing CodeRabbit action. Regression coverage lives in `tests/test_provider_command_library.py`.
+
+The legacy reconciliation workflow is dispatched manually; the Quota Dispatch Tree owns its admission-gated six-hour cadence. `GITHUB_ALLOW_GITLAB` has no active workflow/policy use and serves no credential role. The current discovery policy permits `OPERATOR_GITLAB_TOKEN` as its final read-only fallback after the dedicated read token and `GITLAB_TOKEN`; this remains a policy choice to revisit if strict operator-token isolation is required.
+
+### Notation, WAIT/WATCH, and historical backfill
+
+The notation proposal's WAIT/WATCH/RE-FETCH/COMPARE/CLASSIFY/RECORD cycle maps to [Runtime Watcher Loop](RUNTIME-WATCHER-LOOP.md), the [adaptive-wait skill](../../.agents/skills/adaptive-wait/SKILL.md), and the current backfill observer. PR [#523](https://github.com/timerloggedout-spec/termux-monorepo/pull/523) is closed and unmerged; the current master carries the bounded collector and watcher as separate workflows.
+
+**Canonical corpus evidence:** manifest blob `bcd13129b3ebd283df920ae18cf1426fb0d8ba85`, latest observation `2026-10-26T13:04:26.270236Z`:
+
+- 35,221 nodes; 57,358 edges; 52,416 verified and 4,942 candidate edges.
+- 120 unresolved internal references; 12 parser failures; 1,392 excluded files.
+- History coverage `PARTIAL_CONTINUATION_REQUIRED`; page 1 recorded; `next_start_page=2`; issue and PR families incomplete.
+- `checkpoint_eligible=false`.
+
+**Open implementation evidence:**
+
+- PR [#5056](https://github.com/timerloggedout-spec/termux-monorepo/pull/5056) and #5055 are closed/unmerged. The page-one baseline uses 50 issue/PR records per family; current workflow-dispatch defaults remain `max_items=100` and `max_commits=100`. Page-size continuity therefore remains a data-integrity concern.
+- PR [#5084](https://github.com/timerloggedout-spec/termux-monorepo/pull/5084) is open/draft and mergeability is false. It separates per-PR file (3,000), per-PR commit (250), and per-item timeline (1,000) limits from history-page bounds. Its observed checks include repo-gate and archwiz-dangle failures.
+- PR [#5662](https://github.com/timerloggedout-spec/termux-monorepo/pull/5662) is open and mergeability is false. It proposes independent 75-minute completion-age recovery for hourly reconciliation/backfill lanes. Its observed checks include DO Statement Style and archwiz-dangle failures; repo gate and Termux smoke passed.
+- The Quota Dispatch Tree currently routes backfill through the shared hourly tranche. The per-lane staleness recovery remains proposed in #5662.
+- The latest issue #522 evidence inspected in this pass is its 2026-11-19 cadence-recovery update. The checked-in manifest remains at the 2026-10-26 observation.
+
+**Runtime disposition:** run [#40058473861](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40058473861) reached build deferral after GitHub API HTTP 403 and then failed source-SHA validation. Run [#39962654795](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39962654795) completed successfully with the build and coverage-summary steps skipped. Neither receipt proves page-2 advancement. The current workflow contains a deferred-build guard; a fresh page-2 run and validated manifest update remain the acceptance evidence.
+
+### Source-use boundary
+
+Preserve the routing, GitLab, notation, and Jules uploads as collaborative research provenance. Apply their ideas through the current canonical contracts and exact-head evidence. Historical source wording and prior branch/PR states remain attributable to their original observation windows.

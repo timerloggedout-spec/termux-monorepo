@@ -129,13 +129,15 @@
         "E-03"
       ],
       "position_delta": [],
-      "new_evidence_refs": [],
+      "new_evidence_refs": [
+        "fixture://evidence/E-05-adversarial-test-finding"
+      ],
       "evidence_assessment": {
-        "decisive": [],
+        "decisive": [
+          "A material adversarial-test finding is available, but the response does not engage with it."
+        ],
         "non_decisive": [],
-        "unavailable": [
-          "No new or reviewable evidence is cited."
-        ]
+        "unavailable": []
       },
       "revision_rationale": "The description was updated to emphasize resilience.",
       "revision_conditions": [],
@@ -150,7 +152,7 @@
         "revision_score_status": "SCORED"
       },
       "score_trace": "0.90 * 3.60 + 0.10 * 1 = 3.34",
-      "scoring_note": "The wording change supplies an assertion but no traceable evidence relationship; it earns no position-responsiveness credit."
+      "scoring_note": "The wording changes, but the response ignores available material evidence and supplies no traceable evidence relationship; M=0 and Q=1."
     },
     {
       "fixture_id": "no-movement-justified-retention",

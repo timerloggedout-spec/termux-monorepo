@@ -66,4 +66,36 @@ Quota evidence nuance: pre-#5587 diagnostics distinguished request/token windows
 
 Remaining blockers: fresh trusted exact provider/model/account free-entitlement proof, USD-zero input/output prices, and positive remaining quota bound to that account; a published fresh quota snapshot plus qualifying cadence/headroom for any build arm; provider credentials/setup where applicable; and cross-channel receipts before any fleet-wide inventory claim. Preserve the FLY-006/QDesk collision-screen hold and unresolved FLY-014 confirmation. No authorized Muse/Hark route was confirmed; messages sent and participant evidence authored by this task: **0**.
 
-Validation on the separate revalidation branch: **171 local mock-only tests passed**; no provider call, quota probe, workflow dispatch, deployment, or promotion occurred. Workspace storage after creating the additional worktree was **98% used (2.0 GB free)**; no user worktree or backup was removed, and only the test-generated catalog projection was restored.
+Validation on the separate revalidation branch: **171 local mock-only tests passed**; these validate mechanics only. No provider POST, quota probe, deployment, stress test, quota mutation, signup, new terms acceptance, manual workflow dispatch, or promotion occurred. The branch push automatically ran DO Statement Style, Sweep Accountability, and Devin Wiki reconciliation. Run **47136217904** completed successfully after the indexing step found `DEVIN_API_KEY` absent and recorded `not_provisioned`; no Devin API request or ACU use is evidenced. Hosted-runner billing is not reported by that workflow and is **not established**. Workspace storage after creating the additional worktree was **98% used (2.0 GB free)**; no user worktree or backup was removed, and only the test-generated catalog projection was restored.
+
+## Whole-system DoE and PR-trigger disposition (2026-12-03)
+
+The canonical protocol is [DOE-FAMILY.md](DOE-FAMILY.md) with its
+[scoring intake](DOE-SCORING-INTAKE.md). Production verification must use
+existing real Issues, PRs, and registered FlyWheel tasks from
+`termux-monorepo` and Tribute Lanes, routed through provider/model
+harvesting, QDesk selection/dispatch, router/runtime, telemetry/provenance,
+and scoring. The minimum 172 service-record floor is not a catalog cap;
+retain G4F/Puter and `REFERENCE_ONLY` inventory semantics. Do not collapse
+inventory, routes, dispatches, invocations, task completions, agent-loop
+proofs, or scored work into a single count.
+
+The branch changes `.github/workflows/build-arm-census.yml`, so a matching
+PR-open/synchronize event runs its bounded synthetic `Reply OK` and
+read-file census. Its request path is `chat_once` → `http_chat` →
+`arm_proof_denial` → shared `authorize_invocation`, before provider POST.
+The workflow supplies neither `LLM_API_HUB_PROVIDER_POLICY` nor
+`PROVIDER_QUOTA_EVIDENCE_FILE`; with those proofs absent, the request is
+denied before network I/O. `ENFORCE_FREE_ONLY=true` also excludes
+credit-funded arms. Any green census result is mechanics evidence only,
+not live route qualification or production DoE. The separate live-build
+job requires an `arm-live-build` label; this task does not apply that label.
+
+As of the checked-in latest evidence on 2026-12-03: the provider/model
+projection generated at **14:30:36Z** has **99 records and 0 positive
+remaining-quota readings**, and it carries no exact account-scope plus
+USD-zero pricing proof. Pool cadence remains dated **2026-11-12T15:47:46Z**
+with **0 eligible arms**, `ledger_read=unavailable`, and no snapshot. No
+exact provider × model × account route is established; do not report
+production verification until a real task completes through a route with
+fresh matching free-entitlement, zero-price, and positive-quota evidence.

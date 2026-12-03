@@ -202,6 +202,39 @@ control is run to anchor a comparison, never as the main body of
 evidence about production. Campaigns declare `suite_type` in
 their design (`control` | `live`); lab-1 is `control`.
 
+### Whole-system provider-routing DoE (owner direction, 2026-12-03)
+
+Production evidence comes from existing, real, live-directed development
+work in `termux-monorepo` and Tribute Lanes: actual Issues, PRs, and
+registered FlyWheel tasks. Exercise the whole path on that work: provider
+and model harvesting/projection across the growing catalog; QDesk selection
+and dispatch; router/runtime; telemetry and provenance; and DoE scoring.
+Keep the source lane and durable work-item ID attached to dispatch and
+outcome evidence. A synthetic issue, canned prompt, mock fixture, or census
+smoke is never a substitute for completion of a real task. Preserve lane
+ownership and the FLY-006/QDesk collision-screen hold; do not repurpose
+FLY-006 for generic coordination.
+
+The provider inventory is a growing universe, not a fixed list or a routing
+allowlist. The owner-mandated floor of 172 service records is a minimum, not
+a cap; retain harvested G4F and Puter records and preserve `REFERENCE_ONLY`
+semantics. Such records remain visible in discovery and inventory, but their
+presence or a static free-tier label does not make them callable. Keep
+service records, provider/model pairs, wired endpoints, selectable arms,
+dispatch-qualified routes, dispatches, invocation verdicts, task-completion
+proofs, agent-loop proofs, and scored work units as separate counts.
+
+Before any provider POST, the exact provider × model × account must have
+fresh, source-linked proof of a free account entitlement, exactly USD 0 for
+both input and output pricing, and positive remaining quota bound to that
+same account scope. Unknown, stale, paid, mismatched, ambiguous, or exhausted
+routes are denied before POST; no fallback or retry can turn a denial into
+admission. A route is production-qualified only while all three proofs are
+current. An invocation verdict is not task completion; a dispatch or
+agent-loop result is not a scored outcome unless the real work item and its
+close evidence are attributable to that run. Mock-only and synthetic runs
+validate mechanics, never production availability or task success.
+
 ### Mandatory provider phrases in experiments (owner, 2026-10-31)
 
 The fleet's provider phrase sets are mandatory prompt content,

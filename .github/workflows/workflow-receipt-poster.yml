@@ -1,0 +1,118 @@
+name: Workflow receipt poster
+
+# QUE #6014: observe only the registered workflow set. This workflow
+# checks out trusted master, never the triggering run's head, and applies
+# the live Registry Rule-12 gate before any receipt post.
+on:
+  workflow_run:
+    workflows:
+      - "⚙️ Dispatch Executor (admitted -> claim + fire)"
+      - "Dispatch stamp fan-out"
+      - "dispatch-watchdog"
+      - "project-task-dispatch"
+      - "flywheel-comms-feed"
+      - "Provider invoke (inference batch)"
+      - "Prnvider availability cnntinuity"
+      - "Provider batch production contracts"
+      - "🧭 Build Arm Census (#5151)"
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: workflow-receipt-poster
+  cancel-in-progress: false
+
+jobs:
+  post-receipt:
+    if: github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'master' && contains(fromJSON('["schedule", "workflow_dispatch", "issues", "push"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Mint Termux Fleet Swarm App token
+        id: app-token
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-actions: read
+          permission-contents: write
+          permission-issues: write
+
+      - name: Checkout trusted poster implementation
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          ref: master
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Download dispatch-time provenance artifact
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/workflow-provenance"
+          artifact="workflow-provenance-$SOURCE_RUN_ID-$SOURCE_RUN_ATTEMPT"
+          gh run download "$SOURCE_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$artifact" \
+            --dir "$RUNNER_TEMP/workflow-provenance" \
+            || echo "provenance artifact unavailable; poster will stamp every field explicitly"
+
+      - name: Enforce Rule 12 and post receipt
+        id: poster
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dispatch/workflow_receipt_poster.py \
+            --event "$GITHUB_EVENT_PATH" \
+            --provenance-dir "$RUNNER_TEMP/workflow-provenance" \
+            --root .
+
+      - name: Commit append-only channel records with the App identity
+        if: always()
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "termux-fleet-swarm[bot]"
+          git config user.email "termux-fleet-swarm[bot]@users.noreply.github.com"
+          # Reconcile the idempotent poster before every commit attempt. This
+          # preserves concurrent append-only receipts without rebase conflicts.
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              git fetch origin master
+              git reset --hard origin/master
+            fi
+            set +e
+            python3 scripts/dispatch/workflow_receipt_poster.py \
+              --event "$GITHUB_EVENT_PATH" \
+              --provenance-dir "$RUNNER_TEMP/workflow-provenance" \
+              --root .
+            poster_status=$?
+            set -e
+            if [ "$poster_status" -ne 0 ] && [ "$poster_status" -ne 2 ]; then
+              exit "$poster_status"
+            fi
+            git add -- ops/tracking/backup-relays.jsonl \
+              docs/ops/flywheel-comms/channels/doe-stress-test.jsonl
+            if git diff --cached --quiet; then
+              echo "issue comment posted or channel files unchanged"
+              exit 0
+            fi
+            git commit -m "flywheel(workflow-receipt): record run ${{ github.event.workflow_run.id }}"
+            if git push origin HEAD:master; then
+              echo "App-authored receipt commit pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "master advanced during receipt push; retrying from latest master"
+          done
+          echo "receipt commit could not be published after three attempts" >&2
+          exit 1

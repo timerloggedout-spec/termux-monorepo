@@ -168,5 +168,14 @@ class ImplementationCompetitionTests(unittest.TestCase):
                          ["held_out_validation", "owner_approval", "rollback_target"])
 
 
+    def test_non_finite_paired_delta_remains_unestimated(self):
+        self.receipts[0]["metrics"]["task_quality"] = -1e308
+        self.receipts[1]["metrics"]["task_quality"] = 1e308
+        report = compare_implementations(self.receipts)
+        metric = report["metrics"]["task_quality"]
+        self.assertEqual(metric["interval_status"], "non_finite_endpoint")
+        self.assertEqual(metric["non_finite_pair_count"], 1)
+        self.assertEqual(metric["sample_count"], 2)
+
 if __name__ == "__main__":
     unittest.main()

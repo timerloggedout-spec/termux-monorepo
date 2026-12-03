@@ -396,3 +396,31 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
 
         run: python3 scripts/ops/provider_operational_check.py --catalogs
+  receipt-provenance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          ref: master
+          persist-credentials: false
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: diagnostics and contract checks"
+          RECEIPT_MODEL: "not_applicable: diagnostics and contract checks"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "provider-batch diagnostic selection"
+          RECEIPT_CONTEXT_AVAILABLE: "provider contract catalog + workflow_dispatch diagnostic flags"
+          RECEIPT_ROUTING: "${{ github.event_name }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/provider_model_catalog.py; scripts/provider_extension_catalogs.py; scripts/ops/provider_operational_check.py; .github/workflows/provider-batch.yml"
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+

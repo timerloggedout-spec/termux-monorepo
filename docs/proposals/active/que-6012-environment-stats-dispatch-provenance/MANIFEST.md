@@ -34,7 +34,7 @@ Build a read-only Environment Stats Page from the Muse VM availability history a
 ### 2026-12-03 — ChatGPT
 
 - Disposition: executing
-- Notes: PR #6028 opened; dispatch title/body fingerprints, reconciled context byte inventory, full v2 stamp validation, dual-stamp artifact retention, replacement-event source attribution, and a 90-minute freshness gate are implemented. Runtime evidence gates remain active.
+- Notes: PR #6028 opened; dispatch title/body fingerprints, reconciled context byte inventory, full v2 stamp validation with canonical DoE instance-key parity, dual-stamp artifact retention, replacement-event source attribution, and a 90-minute freshness gate are implemented. Runtime evidence gates remain active.
 
 
 ### 2026-12-03 — timerloggedout-spec

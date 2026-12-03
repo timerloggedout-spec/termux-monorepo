@@ -50,7 +50,8 @@ fn catalog() -> Vec<ReasoningProfile> {
 fn exact_registered_profile_resolves_with_typed_strategy_metadata() {
     let requested = reference("systems-deep", "v1");
     let baseline = reference("baseline", "v1");
-    let result = resolve_strategy_profile(&requested, "architecture", &catalog(), &baseline).unwrap();
+    let result =
+        resolve_strategy_profile(&requested, "architecture", &catalog(), &baseline).unwrap();
 
     assert_eq!(result.profile.reference, requested);
     assert_eq!(result.metadata.stage, BrainStage::Strategy);
@@ -105,7 +106,8 @@ fn invalid_profile_composition_uses_baseline() {
         &["architecture"],
     ));
 
-    let result = resolve_strategy_profile(&requested, "architecture", &profiles, &baseline).unwrap();
+    let result =
+        resolve_strategy_profile(&requested, "architecture", &profiles, &baseline).unwrap();
     assert_eq!(result.profile.reference, baseline);
     assert_eq!(
         result.metadata.resolution,

@@ -36,7 +36,7 @@ Make QUE completion evidence route-aware. COMPLETE requires a provider/model ide
 ## Checklist (process)
 
 - [x] ITEMS.md itemized
-- [ ] Registered in docs/proposals/registry.yaml
+- [x] Registered in docs/proposals/registry.yaml
 - [ ] At least one non-author review recorded
 - [ ] Status → accepted before execution merges
 - [ ] PR cites Implements: QER-001

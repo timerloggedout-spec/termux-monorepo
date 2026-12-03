@@ -21,7 +21,7 @@ The published projection includes numeric readings, UTC timestamps, source hashe
 - Freshness gate: latest reading age ≤90 minutes, allowing three missed 30-minute probe cycles.
 - Event-driven refresh: `repository_dispatch` event `mesh-availability-updated`.
 - Manual refresh: workflow dispatch of `Environment Stats refresh`.
-- Deterministic output: source hashes and latest source timestamps determine the published projection; unchanged inputs produce no commit.
+- Deterministic output: source hashes and latest source timestamps determine the published projection; unchanged inputs leave the published projection current.
 
 The scheduled hash check detects source changes within 15 minutes. Configure the VM probe with this optional immediate event hook after it appends a record:
 
@@ -36,7 +36,7 @@ The scheduled refresh remains the recovery path for missed event delivery.
 
 `docs/BUILD-DISPATCH-PROVENANCE.schema.json` defines the v2 union stamp. `scripts/ops/dispatch_provenance.py emit` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, the task-body fingerprint, available context references and exact byte inventory, prompt/tool fingerprints, and runner headroom. The byte inventory identifies referenced material; it remains distinct from a token-count estimate. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
 
-The pre-flight headroom state uses runner RAM availability: HEALTHY at 20% or above, LOW from 10% to below 20%, and CRITICAL below 10%. The stamp contains references and hashes, not prompt bodies, tool payloads, provider secrets, or completions.
+The pre-flight headroom state uses runner RAM availability: HEALTHY at 20% or above, LOW from 10% to below 20%, and CRITICAL below 10%. The stamp stores references and hashes; prompt bodies, tool payloads, provider secrets, and completions remain outside the evidence plane.
 
 ## Naming
 

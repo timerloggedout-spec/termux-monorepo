@@ -18,7 +18,7 @@ New examples append as CMP-n entries by amendment PR.
 
 ## CMP-1 measurement protocol
 
-The monthly census records source/package counts, SHA-256 identities, byte sizes, sibling asset carriage, and archive integrity. It measures adoption and package shape; it does not execute skills or measure task effectiveness.
+The monthly census records source/package counts, SHA-256 identities, byte sizes, sibling asset carriage, and archive integrity. It measures adoption and package shape; paired observations measure execution performance and task effectiveness.
 
 - Paired study: [CMP1-PAIRED-STUDY.md](CMP1-PAIRED-STUDY.md)
 - Observation schema: [CMP1-PAIRED-OBSERVATION.schema.json](CMP1-PAIRED-OBSERVATION.schema.json)

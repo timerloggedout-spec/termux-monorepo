@@ -14,7 +14,7 @@ reviewers:
     role: author+executor
     status: executing
 related_issues: [5584]
-related_prs: [6031]
+related_prs: [6033]
 related_branches: [feat/adaptive-thinking-style-orchestration-20261203]
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
 ---

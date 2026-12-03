@@ -1455,3 +1455,27 @@ proposals:
       - proposal-lifecycle
       - repo-gate
       - termux-smoke
+
+  - id: adaptive-thinking-style-orchestration
+    title: "Adaptive Thinking-Style Orchestration — versioned profiles, DoE tournament, and Brain Strategy integration"
+    author: ChatGPT
+    status: accepted
+    priority: P1
+    path: active/adaptive-thinking-style-orchestration/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author+executor
+        status: executing
+    related_issues:
+      - 5584
+    related_prs:
+      - 6031
+    related_branches:
+      - feat/adaptive-thinking-style-orchestration-20261203-r2
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

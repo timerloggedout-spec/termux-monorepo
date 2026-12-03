@@ -66,7 +66,7 @@ The graph is a plan with declared dependency edges. The scheduler admits indepen
 ## 2A. Classifier estate and operational status
 
 The repository's classifier estate feed records **72 operating units** in
-its 2026-11-02 snapshot: 43 live, 27 dormant and 2 dead. Its units span
+its 2026-11-30 snapshot: 43 live, 27 dormant and 2 dead. Its units span
 observatory, ML pipelines, model selection/routing, Delphi, repo gates,
 workflow review, intake, repository observatory, dashboards, provider
 substrate and external surfaces. This is the operating estate census;

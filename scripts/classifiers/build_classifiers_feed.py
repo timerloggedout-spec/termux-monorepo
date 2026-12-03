@@ -239,7 +239,7 @@ QUARTET = {
     "leaderboard": "leaderboard.py ranks trials; tournament.py runs bracket comparisons",
     "dispatch": "dispatch.py + llm/adapters: free-only gate FREE_PROVIDERS={gemini, openrouter}; optional native System One or Gemini structured-output typed-decision stage; Gemini scores remain uncalibrated and provider entitlement is unverified",
     "hindsight": "trial records are retained toward HindSight; live retain currently fails at the HindSight deployment surface (payloads persist in-repo) — GAP, see gaps[]",
-    "coded_quirk": "trial.run_trial filters failed jev/kev entries before zipping with artifacts in laya.synthesize — mid-list failures can mispair verdicts (as-coded, unfixed)",
+    "coded_quirk": "trial.py preserves one stage record per candidate and Laya joins by candidate_id; producer, critic and verifier execution remains sequential",
     "variance_requirement": {
         "owner_requirement": "2026-11-02: the weighted merger requires variances for optimizations — the 0.7 Jev / 0.3 Kev weights are constants today; optimizing them requires per-source variance data.",
         "required_fields_per_trial_population": ["jev_score_variance", "kev_score_variance", "jev_kev_covariance", "jev_kev_disagreement_rate"],
@@ -284,13 +284,17 @@ def main() -> int:
     }
     feed = {
         "schema": "classifiers-feed/v1",
-        "generated_at": "2026-11-02",
+        "generated_at": "2026-11-30",
         "generator": "scripts/classifiers/build_classifiers_feed.py (single writer: tier1-classifiers steward)",
         "baseline": "docs/ops/TIER1-CLASSIFIER-RECON-2026-10-28.md + steward-verified deltas",
         "headlines": headlines,
-        "correction_note": ("Recount from the explicit unit list: estate 71 / live 43. The earlier "
-                            "census headline (72 / live 44) carried +1 arithmetic errors; dormant 26, "
-                            "dead 2, converged 3, multi-output 18 verified unaffected."),
+        "correction_note": (
+            f"Current snapshot: estate {headlines['estate_units']} / live {headlines['live']} / "
+            f"dormant {headlines['dormant']} / dead {headlines['dead']}. "
+            "Historical 2026-11-02 baseline: 71 units / 43 live / 26 dormant / 2 dead. "
+            f"Converged {headlines['converged']} and multi-output {headlines['multi_output']} "
+            "are recomputed from the explicit unit rows."
+        ),
         "honesty": {"shares": "class shares are SHARES, not confidences",
                     "winner_pct": "winner % names MoneyBall winprob only; MoneyBall is PARKED (owner, 2026-10-28)"},
         "groups": GROUPS,

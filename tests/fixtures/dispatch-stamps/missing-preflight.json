@@ -1,0 +1,150 @@
+{
+  "dispatch_id": "fixture-dispatch-001",
+  "schema": "build-dispatch-stamp/v2",
+  "ts": "2026-12-03T19:00:00Z",
+  "dispatch_timestamp": "2026-12-03T19:00:00Z",
+  "task_class": "entry-build",
+  "entry": "issue-6012",
+  "task_ref": "timerloggedout-spec/termux-monorepo#6012",
+  "trigger": "workflow_dispatch",
+  "provider": "fixture-provider",
+  "model": "fixture-model",
+  "model_version": "fixture-model@v1",
+  "endpoint": "fixture-route",
+  "route_endpoint_id": "fixture-route",
+  "arm": "fixture-arm",
+  "arm_id": "fixture-arm",
+  "harness": "generic-agent-loop",
+  "moniker": "fixture-builder",
+  "role": "builder",
+  "context": "fixture-context",
+  "instance": {
+    "provider": "fixture-provider",
+    "model": "fixture-model",
+    "system_prompt": {
+      "ref": "fixture-prompt",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "tools": {
+      "ref": "fixture-tools",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "role": "builder",
+    "moniker": "fixture-builder",
+    "context": "fixture-context"
+  },
+  "instance_key": "c850ca161c800742f4fcb8e781b12ad931963272073b5549fe07a2de769333b9",
+  "run": {
+    "session_id": null,
+    "workflow": "build-dispatch.yml",
+    "run_id": "900001",
+    "run_attempt": 1,
+    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/900001"
+  },
+  "run_id": "900001",
+  "set_index": 1,
+  "cumulative_n": 1,
+  "selection_reason": "fixture selected arm",
+  "selection": {
+    "arm": "fixture-arm",
+    "basis": "fixture selected arm",
+    "manager": "build-dispatch",
+    "request": "fixture"
+  },
+  "outcome": {
+    "status": "dispatched",
+    "summary": "pending provider execution",
+    "artifact": null,
+    "evidence_ref": "fixture-dispatch-001",
+    "origin": "live",
+    "corroboration_state": "single-leg",
+    "gate_call": null,
+    "confirmed": null
+  },
+  "usage": {
+    "status": "not_established",
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens": null,
+    "cost": null,
+    "latency_ms": null,
+    "retries": 0,
+    "bucket_slice_id": "fixture-arm:primary"
+  },
+  "quota": {
+    "pool": "fixture-provider",
+    "slice": "primary",
+    "cost_class": "standard"
+  },
+  "quota_class": "primary",
+  "origin": "live",
+  "arm_state": "selected",
+  "provider_model": {
+    "provider": "fixture-provider",
+    "model": "fixture-model",
+    "version": "v1"
+  },
+  "doe_arm": {
+    "tournament_id": "fixture-tournament",
+    "tournament_issue": 6012,
+    "arm_id": "fixture-arm",
+    "harness": "generic-agent-loop",
+    "set_index": 1,
+    "cumulative_n": 1,
+    "selection_reason": "fixture selected arm",
+    "quota_class": "primary"
+  },
+  "actions_run_ids": [
+    {
+      "workflow": "build-dispatch.yml",
+      "run_id": "900001",
+      "run_attempt": 1,
+      "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/900001"
+    }
+  ],
+  "routing": {
+    "route": "build-dispatch",
+    "route_class": "runtime-selected-provider-arm",
+    "endpoint_id": "fixture-route",
+    "selection_reason": "fixture selected arm"
+  },
+  "context_available": {
+    "repository": "timerloggedout-spec/termux-monorepo",
+    "source_ref": "chatgpt/que-6012-telemetry",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "task_ref": "https://github.com/timerloggedout-spec/termux-monorepo/issues/6012",
+    "task_title_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "task_title_bytes": 10,
+    "task_body_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "task_body_bytes": 24,
+    "reference_bytes_total": 100,
+    "available_bytes_total": 134,
+    "refs": [
+      {
+        "ref": "CLAUDE.md",
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "bytes": 100
+      }
+    ]
+  },
+  "prompt_refs": [
+    {
+      "ref": "fixture-prompt",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "ref": "timerloggedout-spec/termux-monorepo#6012:issue-title",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "ref": "timerloggedout-spec/termux-monorepo#6012:issue-body",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "tool_refs": [
+    {
+      "ref": "fixture-tools",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

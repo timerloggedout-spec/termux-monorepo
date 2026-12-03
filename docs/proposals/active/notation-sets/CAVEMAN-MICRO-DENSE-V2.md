@@ -392,7 +392,7 @@ gap closed below.
 | ↻ | recurrence | repeats on cadence (↻15m = every 15 minutes) |
 | › | hierarchy-path | descends one level in a named hierarchy (›01 Watcher) |
 
-All seven were live in fleet lines before registration
+All six were live in fleet lines before registration
 (⌖/⤵/› on FLY-006 channel lines 2026-12-03; ∥/⋈/↻
 across QUE + main lines) — registration follows usage.
 ⊢ was already covered by the 2026-11-18 expanded
@@ -417,6 +417,10 @@ D3. **Ids ride inline**: PR#/issue#/SHA/comment-id sit
 adjacent to their claim (nc-1 adjacency semantics).
 D4. **State-change only**: a line reports a delta, a
 verdict, or a blocker — ∅ status narration.
+ker D4: standing-context narration (state a reader
+needs without a delta) is excluded by design; the
+records layer carries state — D4 governs comms lines,
+records carry the standing picture.
 D5. **DO-form for directives**: verb-first, object,
 gate/deadline as suffix (QUE stamp form).
 
@@ -424,12 +428,19 @@ gate/deadline as suffix (QUE stamp form).
 
 Source: `docs/ops/flywheel-comms/channels/cue-work-comms.jsonl`.
 
-- BEFORE (112 chars): `⌖PR #1541 @2089bd62 → exact-head
+- BEFORE (115 chars): `⌖PR #1541 @2089bd62 → exact-head
   rewrite pushed under lease; backup/pr1541-pre-rewrite-335622ba=@335622ba verified.`
-  AFTER (58 chars): `⌖#1541 @2089bd62 → rewrite ✓
-  pushed (lease) · backup @335622ba 👁`
-  Same facts {target · head · action · backup · verified};
-  −48% chars, ∅ fact loss.
+  AFTER (103 chars): `⌖#1541 @2089bd62 → exact-head
+  rewrite ✓ pushed (lease) · backup/pr1541-pre-rewrite-335622ba=@335622ba 👁`
+  Same facts {target · head · exact-head qualifier ·
+  action · full backup ref (retrievable pointer, D3) ·
+  verified}; −10% chars, ∅ fact loss. Correction
+  (Notation review F1, 2026-12-03): the first-published
+  AFTER (58 chars, −48%) bought its density with 2
+  losses — full backup ref collapsed to a bare hash ∧
+  exact-head dropped — plus a 3-char count slip in
+  BEFORE. Density bought by fact loss = principle ⑤
+  violation; honest figure = −10%.
 - Live line already at density (rewrite-free):
   `⌖ENFORCEMENT — REGISTRY IS THE ENROLLMENT SURFACE
   (owner directive, 2026-12-03 06:18 PT, via ›03) → ALL

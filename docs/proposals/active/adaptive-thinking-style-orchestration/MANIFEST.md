@@ -12,10 +12,10 @@ reviewers:
     status: accepted
   - id: ChatGPT
     role: author+executor
-    status: executing
+    status: complete
 related_issues: [5584]
-related_prs: [6033]
-related_branches: [feat/adaptive-thinking-style-orchestration-20261203]
+related_prs: [6033, 6037, 6039]
+related_branches: [feat/adaptive-thinking-style-orchestration-20261203-r3, feat/tso002-brain-strategy-adapter-20261203]
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
 ---
 
@@ -41,6 +41,22 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 
 - Disposition: accepted
 - Notes: Operator instruction authorizes the high-detail report, proposal registration, bounded documentation/schema implementation, and FLY-021 filing. Acceptance covers TSO-001; TSO-002 through TSO-004 retain their proposed status pending domain-owner review.
+
+### 2026-12-03 — merge receipt
+
+- Disposition: complete
+- PR: #6033
+- Production commit: `97be5ffcb023146b46cd63f47e188b046ea34f2b`
+- Evidence: exact-head repo gate, DO-statement style, proposal-lifecycle, Flywheel adapter validation, Termux smoke, repository development evaluation, orchestration regression guard, PR scope guard, PR production ledger, and sweep accountability completed successfully.
+- Scope: TSO-001 documentation/schema increment merged to `master`; TSO-002 through TSO-004 remain proposed.
+
+### 2026-12-03 — TSO-002 adapter candidate
+
+- Disposition: submitted as draft PR #6039 for owner review; TSO-002 remains proposed.
+- Implementation: pure Strategy-stage profile resolver, exact profile-version matching, task-class validation, bounded composition, deterministic baseline fallback, and typed metadata.
+- Evidence: `https://github.com/timerloggedout-spec/termux-monorepo/pull/6039` at head `5a6ab1b8a64f8a07e2fe38987010e51115793edf`.
+- Required review: Brain, QUE/QDesk, DoE, Routing, and Linguist owners.
+- Device availability: independent gate for device-bound work; pure Brain crate checks remain device-independent.
 
 ## Canonical dependencies
 

@@ -314,65 +314,97 @@ def merge_stamp(stamp_path: Path, preflight_path: Path) -> dict:
 
 
 def validate_stamp(stamp: dict) -> None:
+    def require_keys(value: dict, keys: tuple[str, ...], label: str) -> None:
+        if not isinstance(value, dict):
+            raise ValueError(f"{label} must be an object")
+        missing = [key for key in keys if key not in value]
+        if missing:
+            raise ValueError(f"{label} missing required fields: " + ", ".join(missing))
+
     required = (
-        "dispatch_id", "schema", "dispatch_timestamp", "provider_model", "doe_arm",
-        "actions_run_ids", "routing", "context_available", "prompt_refs", "tool_refs",
-        "preflight_stamp",
+        "dispatch_id", "schema", "ts", "dispatch_timestamp", "task_class", "entry", "task_ref",
+        "trigger", "provider", "model", "model_version", "endpoint", "route_endpoint_id", "arm",
+        "arm_id", "harness", "moniker", "role", "context", "instance", "instance_key", "run",
+        "run_id", "set_index", "cumulative_n", "selection_reason", "selection", "outcome", "usage",
+        "quota", "quota_class", "origin", "arm_state", "provider_model", "doe_arm",
+        "actions_run_ids", "routing", "context_available", "prompt_refs", "tool_refs", "preflight_stamp",
     )
     missing = [key for key in required if key not in stamp or stamp[key] in (None, "", [], {})]
     if missing:
         raise ValueError("Dispatch stamp missing required fields: " + ", ".join(missing))
     if stamp["schema"] != SCHEMA:
         raise ValueError(f"Dispatch stamp schema must be {SCHEMA}")
+
+    require_keys(stamp["instance"], ("provider", "model", "system_prompt", "tools", "role", "moniker", "context"), "instance")
+    require_keys(stamp["run"], ("session_id", "workflow", "run_id", "run_attempt", "url"), "run")
+    require_keys(stamp["selection"], ("arm", "basis", "manager", "request"), "selection")
+    require_keys(stamp["outcome"], ("status", "summary", "artifact", "evidence_ref", "origin", "corroboration_state", "gate_call", "confirmed"), "outcome")
+    require_keys(stamp["usage"], ("status", "tokens_in", "tokens_out", "tokens", "cost", "latency_ms", "retries", "bucket_slice_id"), "usage")
+    require_keys(stamp["quota"], ("pool", "slice", "cost_class"), "quota")
+    require_keys(stamp["provider_model"], ("provider", "model", "version"), "provider_model")
+    require_keys(stamp["doe_arm"], ("tournament_id", "tournament_issue", "arm_id", "harness", "set_index", "cumulative_n", "selection_reason", "quota_class"), "doe_arm")
+    require_keys(stamp["routing"], ("route", "route_class", "endpoint_id", "selection_reason"), "routing")
+    require_keys(stamp["context_available"], ("repository", "source_ref", "source_sha", "task_ref", "task_body_sha256", "task_body_bytes", "reference_bytes_total", "available_bytes_total", "refs"), "context_available")
+    require_keys(stamp["preflight_stamp"], ("captured_at", "host", "resources"), "preflight_stamp")
+    require_keys(stamp["preflight_stamp"]["host"], ("hostname", "os", "release", "runner_os", "runner_arch"), "preflight_stamp.host")
+    require_keys(stamp["preflight_stamp"]["resources"], ("ram_total_kb", "ram_available_kb", "disk_total_bytes", "disk_free_bytes", "load1", "headroom_ratio", "headroom_state"), "preflight_stamp.resources")
+
+    provider_model = stamp["provider_model"]
     for field in ("provider", "model", "version"):
-        value = stamp["provider_model"].get(field)
-        if not value or value == NOT_ESTABLISHED:
+        if not provider_model.get(field) or provider_model[field] == NOT_ESTABLISHED:
             raise ValueError(f"provider_model.{field} is required at dispatch")
-    if not stamp["doe_arm"].get("tournament_id") or not stamp["doe_arm"].get("arm_id"):
-        raise ValueError("DoE tournament and arm identity are required at dispatch")
-    if not stamp["routing"].get("route") or not stamp["routing"].get("route_class"):
-        raise ValueError("Routing decision is required at dispatch")
-    if not stamp["routing"].get("endpoint_id") or stamp["routing"].get("endpoint_id") == NOT_ESTABLISHED:
-        raise ValueError("Resolved routing endpoint is required at dispatch")
+    if stamp["provider"] != provider_model["provider"] or stamp["model"] != provider_model["model"]:
+        raise ValueError("Top-level and provider_model identities must agree")
+    if stamp["arm_id"] != stamp["doe_arm"]["arm_id"] or stamp["arm"] != stamp["doe_arm"]["arm_id"]:
+        raise ValueError("Top-level and DoE arm identities must agree")
+    if stamp["endpoint"] != stamp["routing"]["endpoint_id"] or stamp["route_endpoint_id"] != stamp["routing"]["endpoint_id"]:
+        raise ValueError("Top-level and routing endpoint identities must agree")
+    if not stamp["routing"]["route"] or not stamp["routing"]["route_class"] or stamp["routing"]["endpoint_id"] == NOT_ESTABLISHED:
+        raise ValueError("Resolved routing decision is required at dispatch")
+    if not stamp["instance_key"] or stamp["instance_key"] == NOT_ESTABLISHED:
+        raise ValueError("Resolved provider/model instance key is required at dispatch")
+
+    action_runs = stamp["actions_run_ids"]
+    if not isinstance(action_runs, list) or not action_runs:
+        raise ValueError("At least one Actions run identity is required")
+    for action_run in action_runs:
+        require_keys(action_run, ("workflow", "run_id", "run_attempt", "url"), "actions_run_ids[]")
+    first_run = action_runs[0]
+    if stamp["run_id"] != first_run["run_id"] or stamp["run"]["run_id"] != first_run["run_id"]:
+        raise ValueError("Actions run identity must agree across the stamp")
+    if stamp["run"]["run_attempt"] != first_run["run_attempt"] or first_run["run_attempt"] < 1:
+        raise ValueError("Actions run attempt must agree across the stamp")
+
     context = stamp["context_available"]
-    if not context.get("task_ref") or not context.get("source_sha") or not context.get("task_body_sha256"):
+    if not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_body_sha256"]) != 64:
         raise ValueError("Task and source context fingerprints are required at dispatch")
-    if not isinstance(context.get("task_body_bytes"), int) or not isinstance(context.get("available_bytes_total"), int):
-        raise ValueError("Available context byte counts are required at dispatch")
-    if context["task_body_bytes"] <= 0 or context.get("reference_bytes_total", 0) <= 0:
+    if context["task_body_bytes"] <= 0 or context["reference_bytes_total"] <= 0:
         raise ValueError("Task body and repository context must have positive byte sizes")
-    if not context.get("refs") or not all(row.get("ref") and len(row.get("sha256", "")) == 64 and isinstance(row.get("bytes"), int) for row in context["refs"]):
-        raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
+    if not isinstance(context["refs"], list) or not context["refs"]:
+        raise ValueError("Available context references are required")
+    for row in context["refs"]:
+        require_keys(row, ("ref", "sha256", "bytes"), "context_available.refs[]")
+        if len(row["sha256"]) != 64 or row["bytes"] < 0:
+            raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
     reference_bytes = sum(row["bytes"] for row in context["refs"])
     if reference_bytes != context["reference_bytes_total"] or context["available_bytes_total"] != context["task_body_bytes"] + reference_bytes:
         raise ValueError("Available context byte totals must reconcile to the referenced files")
-    if not stamp["actions_run_ids"][0].get("run_id") or not stamp["actions_run_ids"][0].get("run_attempt"):
-        raise ValueError("Actions run id and attempt are required at dispatch")
-    action_run = stamp["actions_run_ids"][0]
-    if not stamp.get("instance_key") or stamp["instance_key"] == NOT_ESTABLISHED:
-        raise ValueError("Resolved provider/model instance key is required at dispatch")
-    if stamp.get("provider") != stamp["provider_model"]["provider"] or stamp.get("model") != stamp["provider_model"]["model"]:
-        raise ValueError("Top-level and provider_model identities must agree")
-    if stamp.get("arm_id") != stamp["doe_arm"]["arm_id"] or stamp.get("arm") != stamp["doe_arm"]["arm_id"]:
-        raise ValueError("Top-level and DoE arm identities must agree")
-    if stamp.get("endpoint") != stamp["routing"]["endpoint_id"] or stamp.get("route_endpoint_id") != stamp["routing"]["endpoint_id"]:
-        raise ValueError("Top-level and routing endpoint identities must agree")
-    if stamp.get("run_id") != action_run["run_id"] or stamp.get("run", {}).get("run_id") != action_run["run_id"]:
-        raise ValueError("Actions run identity must agree across the stamp")
-    if stamp.get("run", {}).get("run_attempt") != action_run["run_attempt"]:
-        raise ValueError("Actions run attempt must agree across the stamp")
+
+    for field in ("prompt_refs", "tool_refs"):
+        refs = stamp[field]
+        if not isinstance(refs, list) or not refs:
+            raise ValueError(f"{field} must contain at least one fingerprint")
+        for row in refs:
+            require_keys(row, ("ref", "sha256"), f"{field}[]")
+            if not row["ref"] or len(row["sha256"]) != 64:
+                raise ValueError(f"{field} entries require a reference and SHA-256 fingerprint")
     if not any(row["sha256"] == context["task_body_sha256"] and row["ref"].endswith(":issue-body") for row in stamp["prompt_refs"]):
         raise ValueError("Prompt references must include the dispatch-time issue-body fingerprint")
-    if stamp.get("instance", {}).get("system_prompt") != {key: stamp["prompt_refs"][0][key] for key in ("ref", "sha256")}:
+    if stamp["instance"]["system_prompt"] != {key: stamp["prompt_refs"][0][key] for key in ("ref", "sha256")}:
         raise ValueError("Instance system prompt must match the first prompt reference")
-    if stamp.get("instance", {}).get("tools") != {key: stamp["tool_refs"][0][key] for key in ("ref", "sha256")}:
+    if stamp["instance"]["tools"] != {key: stamp["tool_refs"][0][key] for key in ("ref", "sha256")}:
         raise ValueError("Instance tools must match the first tool reference")
-    if not stamp["prompt_refs"] or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in stamp["prompt_refs"]):
-        raise ValueError("Prompt references require a ref and SHA-256 fingerprint")
-    if not stamp["tool_refs"] or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in stamp["tool_refs"]):
-        raise ValueError("Tool references require a ref and SHA-256 fingerprint")
-    resources = stamp["preflight_stamp"].get("resources") or {}
-    if not stamp["preflight_stamp"].get("captured_at") or not resources.get("headroom_state"):
+    if not stamp["preflight_stamp"]["captured_at"] or not stamp["preflight_stamp"]["resources"]["headroom_state"]:
         raise ValueError("Pre-flight resource snapshot is required")
 
 

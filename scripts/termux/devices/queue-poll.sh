@@ -27,13 +27,31 @@ if [ -f "$LOG_FILE" ] && [ "$(stat -c %s "$LOG_FILE" 2>/dev/null || echo 0)" -gt
 fi
 log() { printf '[queue-poll %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG_FILE"; }
 
+if ! REPO_ROOT="$(git -C "$REPO_ROOT_INPUT" rev-parse --show-toplevel 2>/dev/null)"; then
+  log "repository root unavailable; task claim deferred"
+  exit 0
+fi
+python3 - "$REPO_ROOT" "$SYNC_ROOT" "$WORK_ROOT" <<'PY' || { log "sync/work roots must remain outside the tracked checkout"; exit 0; }
+from pathlib import Path
+import sys
+repo = Path(sys.argv[1]).resolve()
+for label, value in (("sync", sys.argv[2]), ("work", sys.argv[3])):
+    path = Path(value).resolve()
+    if path == repo or repo in path.parents:
+        raise SystemExit(f"{label} root overlaps tracked checkout")
+PY
+mkdir -p "$SYNC_ROOT" "$WORK_ROOT"
+
+SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
+DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
+
 ROLE="${DEVICE_QUEUE_ROLE:-engineer}"
-REPO_ROOT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+REPO_ROOT_INPUT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+SYNC_ROOT="${TMX_SYNC_ROOT:-${PREFIX:-/tmp}/var/lib/tmx-device-sync}"
+WORK_ROOT="${TMX_WORK_ROOT:-$SYNC_ROOT/tmp}"
 ALLOWLIST="${TMX_QUEUE_ALLOWLIST:-$TMX_CONFIG_DIR/queue-allowlist.txt}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -r "$ALLOWLIST" ] || ALLOWLIST="$SCRIPT_DIR/queue-allowlist.default.txt"
-SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
-DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
 RETRY_DELAY="${TMX_POLL_RETRY_DELAY:-30}"
 AUTH=(-H "Authorization: Bearer $DEVICE_QUEUE_DEVICE_TOKEN")
 
@@ -84,7 +102,7 @@ if [ "$FREE_MB" -lt "$FLOOR_MB" ]; then
 fi
 
 # Step 3: claim one task (20 s timeout, one retry after a pause).
-WORK="$(mktemp -d "$TMX_STATE_DIR/qp.XXXXXX")"; trap 'rm -rf "$WORK"' EXIT
+WORK="$(mktemp -d "$WORK_ROOT/qp.XXXXXX")"; trap 'rm -rf "$WORK"' EXIT
 claim_once() {
   curl -s -o "$WORK/claim.json" -w '%{http_code}' --max-time 20 \
     "$DEVICE_QUEUE_URL/tasks/next?role=$ROLE" "${AUTH[@]}" 2>/dev/null
@@ -189,7 +207,33 @@ case "$KIND" in
       make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json"
     fi ;;
   git-sync)
-    set +e; ( cd "$REPO_ROOT" && git pull --ff-only ) >"$WORK/git.out" 2>&1; RC=$?; set -e
+    set +e
+    REMOTE_URL="${TMX_SYNC_REMOTE:-$(git -C "$REPO_ROOT" remote get-url origin 2>/dev/null)}"
+    MIRROR="$SYNC_ROOT/termux-monorepo.git"
+    if [ -z "$REMOTE_URL" ]; then
+      RC=1
+      echo "origin remote unavailable" >"$WORK/git.out"
+    elif [ -d "$MIRROR" ]; then
+      MIRROR_REMOTE="$(git --git-dir="$MIRROR" remote get-url origin 2>/dev/null)"
+      if [ "$MIRROR_REMOTE" != "$REMOTE_URL" ]; then
+        RC=1
+        echo "sidecar mirror origin mismatch" >"$WORK/git.out"
+      else
+        git --git-dir="$MIRROR" remote update --prune >"$WORK/git.out" 2>&1
+        RC=$?
+      fi
+    else
+      TMP_PARENT="$(mktemp -d "$SYNC_ROOT/mirror.XXXXXX")"
+      if git clone --mirror "$REMOTE_URL" "$TMP_PARENT/repo.git" >"$WORK/git.out" 2>&1; then
+        mv "$TMP_PARENT/repo.git" "$MIRROR"
+        rmdir "$TMP_PARENT"
+        RC=0
+      else
+        RC=$?
+        rm -rf "$TMP_PARENT"
+      fi
+    fi
+    set -e
     make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json" ;;
   git-commit-push)
     MSG="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("message",""))' "$WORK/payload.json")"

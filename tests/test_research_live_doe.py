@@ -52,11 +52,18 @@ class LiveDoeTests(unittest.TestCase):
         self.assertAlmostEqual(out["task_level_effect"], 9/99)
 
     def test_screening_never_claims_winner(self):
-        d = self.make(screening=True)
-        for unit in ("a", "b"):
-            self.record(d, unit, "A", "FAIL")
-            self.record(d, unit, "B", "PASS")
-        self.assertIsNone(d.analyze(look=2)["contexts"]["termux-development"]["winner"])
+        # Six matching pairs with six candidate wins qualify at alpha .05
+        # without the screening guard (p = .03125), so this fixture can tell
+        # the screening check apart from ordinary qualification.
+        units = ("a", "b", "c", "d", "e", "f")
+        plain = self.make(planned_looks=[6], sample_cap=6)
+        screened = self.make(screening=True, planned_looks=[6], sample_cap=6)
+        for doe in (plain, screened):
+            for unit in units:
+                self.record(doe, unit, "A", "FAIL")
+                self.record(doe, unit, "B", "PASS")
+        self.assertEqual(plain.analyze(look=6)["contexts"]["termux-development"]["winner"], "B")
+        self.assertIsNone(screened.analyze(look=6)["contexts"]["termux-development"]["winner"])
 
     def test_requires_hashes_context_and_prespecified_look(self):
         d = self.make()

@@ -201,8 +201,8 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
                 source_ref = candidate.get("source_ref")
                 if not isinstance(source_ref, str) or not source_ref:
                     errors.append(f"{prefix}.source_ref: expected repository path")
-                elif not (root / source_ref).is_file():
-                    errors.append(f"{prefix}.source_ref: local source file is missing: {source_ref}")
+                elif not _repo_file(root, source_ref):
+                    errors.append(f"{prefix}.source_ref: local source must resolve to a file inside the repository: {source_ref}")
             else:
                 errors.append(f"{prefix}.kind: expected local or catalog")
 
@@ -263,22 +263,22 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             errors.append("registry.implementation_competition.canonical_cohort: expected manager.tournament.v1")
         comparator = implementation.get("comparison_engine", {})
         comparator_source = comparator.get("source_ref") if isinstance(comparator, dict) else None
-        if not isinstance(comparator_source, str) or not (root / comparator_source).is_file():
-            errors.append(f"registry.implementation_competition.comparison_engine: missing source {comparator_source!r}")
+        if not _repo_file(root, comparator_source):
+            errors.append(f"registry.implementation_competition.comparison_engine: missing or external source {comparator_source!r}")
         comparator_cli = comparator.get("cli_source_ref") if isinstance(comparator, dict) else None
-        if not isinstance(comparator_cli, str) or not (root / comparator_cli).is_file():
-            errors.append(f"registry.implementation_competition.comparison_engine: missing CLI source {comparator_cli!r}")
+        if not _repo_file(root, comparator_cli):
+            errors.append(f"registry.implementation_competition.comparison_engine: missing or external CLI source {comparator_cli!r}")
         receipt_schema = comparator.get("receipt_schema_ref") if isinstance(comparator, dict) else None
-        if not isinstance(receipt_schema, str) or not (root / receipt_schema).is_file():
-            errors.append(f"registry.implementation_competition.comparison_engine: missing receipt schema {receipt_schema!r}")
+        if not _repo_file(root, receipt_schema):
+            errors.append(f"registry.implementation_competition.comparison_engine: missing or external receipt schema {receipt_schema!r}")
         incumbent = implementation.get("incumbent", {})
         components = incumbent.get("components", []) if isinstance(incumbent, dict) else []
         if not components:
             errors.append("registry.implementation_competition.incumbent.components: expected non-empty list")
         for component in components:
             source_ref = component.get("source_ref") if isinstance(component, dict) else None
-            if not isinstance(source_ref, str) or not (root / source_ref).is_file():
-                errors.append(f"registry.implementation_competition.incumbent: missing component source {source_ref!r}")
+            if not _repo_file(root, source_ref):
+                errors.append(f"registry.implementation_competition.incumbent: missing or external component source {source_ref!r}")
         challengers = implementation.get("challengers", [])
         if not isinstance(challengers, list) or not challengers:
             errors.append("registry.implementation_competition.challengers: expected non-empty list")
@@ -286,7 +286,7 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             for challenger in challengers:
                 source_ref = challenger.get("source_ref") if isinstance(challenger, dict) else None
                 if not isinstance(source_ref, str) or not (root / source_ref).is_file():
-                    errors.append(f"registry.implementation_competition.challengers: missing source {source_ref!r}")
+                    errors.append(f"registry.implementation_competition.challengers: missing or external source {source_ref!r}")
         protocol = implementation.get("protocol", {})
         for gate in ("matched_cohort_required", "held_out_required", "independent_evaluator_required",
                      "immutable_receipts_required", "rollback_target_required", "owner_approval_for_production"):

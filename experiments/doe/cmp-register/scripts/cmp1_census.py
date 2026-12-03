@@ -17,10 +17,10 @@ def sha256_file(path: pathlib.Path) -> str:
 def skill_source_inventory(root: pathlib.Path) -> list[dict]:
     records = []
     for path in sorted(root.rglob("SKILL.md")):
-        if ".git" in path.parts or not path.is_file():
+        if ".git" in path.parts or path.is_symlink() or not path.is_file():
             continue
         siblings = sorted(item for item in path.parent.rglob("*")
-                          if item.is_file() and item != path and ".git" not in item.parts)
+                          if item.is_file() and not item.is_symlink() and item != path and ".git" not in item.parts)
         records.append({
             "path": path.relative_to(root).as_posix(),
             "size_bytes": path.stat().st_size,
@@ -81,7 +81,7 @@ def collect_inventory(root: pathlib.Path, observed_at: str | None = None) -> dic
     root = root.resolve()
     sources = skill_source_inventory(root)
     packages = sorted((p for p in root.rglob("*.skill")
-                       if ".git" not in p.parts and p.is_file()), key=lambda p: p.as_posix())
+                       if ".git" not in p.parts and not p.is_symlink() and p.is_file()), key=lambda p: p.as_posix())
     package_records = [package_inventory(p, root) for p in packages]
     return {
         "campaign_id": "cmp-register", "entry": "CMP-1",

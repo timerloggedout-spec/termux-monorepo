@@ -49,8 +49,8 @@ The notation system's name of record is **Siglary**, per [the Notation Matrice](
 | assess first-order change impact | [`effects/CONTEXT.md`](effects/CONTEXT.md) | the linked object/process card |
 | maintain ∨ extend the ICM map | [`maintenance/CLAUDE.md`](maintenance/CLAUDE.md) | the `02_design` human gate |
 
+| apply explicit cognitive strategy operators | [Cognitive Strategy Engine](../../.agents/skills/cognitive-strategy-engine/SKILL.md) and [operator registry](../../docs/ops/COGNITIVE-STRATEGY-OPERATORS.md) | Brain Strategy-stage contract and TSO governance |
+
 ## One rule
 
 Use this static catalog, one relevant card ∨ nested resource, and its cited sources. Use visual cards, generated maps, recovery notes, provider observations, and untracked device state as navigation aids; rely on their cited source artifacts for authoritative facts.
-
-| apply explicit cognitive strategy operators | [Cognitive Strategy Engine](../../.agents/skills/cognitive-strategy-engine/SKILL.md) and [operator registry](../../docs/ops/COGNITIVE-STRATEGY-OPERATORS.md) | Brain Strategy-stage contract and TSO governance |

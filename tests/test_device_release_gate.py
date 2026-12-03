@@ -53,12 +53,12 @@ class DeviceReleaseGateTests(unittest.TestCase):
         self.assertEqual(self.validate(receipt()), [])
 
     def test_target_device_mismatch_fails(self):
-        self.assertIn("device_id does not match requested target", self.validate(receipt(device_id="tmx-node-secondary")))
+        self.assertIn("device_id target mismatch", self.validate(receipt(device_id="tmx-node-secondary")))
 
     def test_artifact_and_source_mismatch_fail(self):
         errors = self.validate(receipt(artifact_sha256="c" * 64, source_sha="d" * 40))
-        self.assertIn("artifact_sha256 does not match release artifact", errors)
-        self.assertIn("source_sha does not match release source", errors)
+        self.assertIn("artifact_sha256 release mismatch", errors)
+        self.assertIn("source_sha release mismatch", errors)
 
     def test_emulator_receipt_cannot_satisfy_physical_target(self):
         errors = self.validate(receipt(environment_class="emulator"))

@@ -137,3 +137,61 @@ def test_probe_state_refresh_clock_does_not_change_fingerprint():
     refreshed = {**probes, "updated_at": "2026-12-03T12:00:00+00:00"}
     second = build_pool(universe, db, refreshed, "db-sha", now=NOW)
     assert first["fingerprint"] == second["fingerprint"]
+
+
+def test_consecutive_runs_add_one_joined_candidate_when_inputs_grow():
+    universe, db, probes = inputs()
+    first = build_pool(universe, db, probes, "db-sha-a", now=NOW)
+
+    # Run 2: one runtime pair, its endpoints-db row, and a fresh successful probe arrive.
+    expanded_universe = {
+        **universe,
+        "pairs": universe["pairs"] + [
+            {"provider": "Gamma", "model": "m3", "source": "upstream-g4f"}
+        ],
+    }
+    expanded_db = {
+        **db,
+        ("gamma", "m3"): {"provider": "Gamma", "model": "m3", "limit": "75"},
+    }
+    expanded_probes = {
+        **probes,
+        "endpoints": {
+            **probes["endpoints"],
+            "gamma::m3": {
+                "provider": "Gamma",
+                "model": "m3",
+                "observed_at": "2026-12-03T11:45:00+00:00",
+                "inference_ok": True,
+            },
+        },
+    }
+    second = build_pool(expanded_universe, expanded_db, expanded_probes, "db-sha-b", now=NOW)
+
+    assert first["counts"] == {
+        "universe_pairs": 2,
+        "endpoints_db_rows": 2,
+        "endpoints_db_joined": 2,
+        "endpoints_db_unmatched": 0,
+        "endpoints_db_only": 0,
+        "probe_fresh_ok": 2,
+        "probe_fresh_failed": 0,
+        "probe_stale": 0,
+        "probe_unknown": 0,
+        "candidates": 2,
+    }
+    assert second["counts"] == {
+        "universe_pairs": 3,
+        "endpoints_db_rows": 3,
+        "endpoints_db_joined": 3,
+        "endpoints_db_unmatched": 0,
+        "endpoints_db_only": 0,
+        "probe_fresh_ok": 3,
+        "probe_fresh_failed": 0,
+        "probe_stale": 0,
+        "probe_unknown": 0,
+        "candidates": 3,
+    }
+    assert second["fingerprint"] != first["fingerprint"]
+    assert second["pairs"][2]["provider"] == "Gamma"
+    assert second["pairs"][2]["candidate"] is True

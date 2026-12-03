@@ -17,7 +17,7 @@ on:
           - invoke
           - catalog
       model:
-        description: "Optional exact model id (per-model shard); blank = first catalog chat model"
+        description: "Exact model ID required for invoke; catalog mode may leave this blank (no inference fallback)"
         required: false
         type: string
       provider:
@@ -60,6 +60,10 @@ permissions: {}
 
 jobs:
   invoke:
+    outputs:
+      invoke_outcome: ${{ steps.invoke.outputs.invoke_outcome }}
+      admission_status: ${{ steps.invoke.outputs.admission_status }}
+      admission_reason: ${{ steps.invoke.outputs.admission_reason }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -122,6 +126,23 @@ jobs:
           python3 - <<'PYEOF'
           import json
           v = json.load(open('/tmp/verdict.json'))
+          admission = v.get('admission') or {}
+          if 'models' in v:
+              invoke_outcome, admission_status, admission_reason = 'catalog_only', 'not_evaluated', ''
+          elif v.get('ok'):
+              invoke_outcome, admission_status, admission_reason = 'completed', 'qualified', ''
+          elif admission.get('status') == 'blocked':
+              invoke_outcome, admission_status = 'blocked', 'blocked'
+              admission_reason = admission.get('reason') or 'current route evidence not verified'
+          else:
+              invoke_outcome, admission_status = 'failed', admission.get('status') or 'unknown'
+              admission_reason = admission.get('reason') or ''
+          with open(__import__('os').environ['GITHUB_OUTPUT'], 'a') as out:
+              for key, value in (('invoke_outcome', invoke_outcome),
+                                 ('admission_status', admission_status),
+                                 ('admission_reason', admission_reason)):
+                  value = str(value).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  out.write(f'{key}={value}\n')
           with open('/tmp/invoke-comment.md', 'w') as f:
               if 'models' in v:
                   f.write('[MUSEai]@{role:{optimizations-assurance}} ENDPOINT CENSUS — provider **%s**: %s\n\n' % (
@@ -157,10 +178,21 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           UPSTREAM_RESULT: ${{ needs.invoke.result }}
+          INVOKE_OUTCOME: ${{ needs.invoke.outputs.invoke_outcome }}
+          ADMISSION_STATUS: ${{ needs.invoke.outputs.admission_status }}
+          ADMISSION_REASON: ${{ needs.invoke.outputs.admission_reason }}
         run: |
           export TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           STAMP=$(python3 - <<'PYEOF'
           import json, os
+          mode = "${{ inputs.mode }}"
+          admission_status = os.environ.get("ADMISSION_STATUS") or "unknown"
+          invoke_outcome = os.environ.get("INVOKE_OUTCOME") or "not_established"
+          if mode == "catalog":
+            invoke_outcome, admission_status = "catalog_only", "not_evaluated"
+          upstream = os.environ.get("UPSTREAM_RESULT")
+          if invoke_outcome == "not_established" and upstream != "success":
+            invoke_outcome = "failed"
           stamp = {
             "dispatch_id": "provider-invoke-${{ github.run_id }}",
             "ts": os.environ.get("TS"),
@@ -173,10 +205,14 @@ jobs:
             "moniker": "optimizations-assurance",
             "context": "provider-invoke mode=${{ inputs.mode }}",
             "run": {"workflow": "provider-invoke.yml", "run_id": "${{ github.run_id }}", "session_id": None},
-            "outcome": {"status": "completed" if os.environ.get("UPSTREAM_RESULT") == "success" else "failed",
-                        "summary": "provider-invoke.yml run ${{ github.run_id }} result=" + str(os.environ.get("UPSTREAM_RESULT")),
+            "outcome": {"status": invoke_outcome,
+                        "summary": "provider-invoke.yml run ${{ github.run_id }} outcome=" + invoke_outcome + "; job=" + str(upstream),
                         "artifact": "actions run ${{ github.run_id }}", "gate_call": None, "confirmed": None},
-            "quota": {"pool": "${{ inputs.provider }}", "cost_class": "free-tier", "slice": None},
+            "production_admission": {"status": admission_status,
+                                     "reason": os.environ.get("ADMISSION_REASON") or None},
+            "quota": {"pool": "${{ inputs.provider }}",
+                      "cost_class": "free-tier" if admission_status == "qualified" else "unknown",
+                      "slice": None},
           }
           print(json.dumps(stamp))
           PYEOF

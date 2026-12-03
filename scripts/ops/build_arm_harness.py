@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import hashlib
 import json
@@ -78,6 +78,161 @@ def load_census(path: str | Path | None) -> dict:
         return {"schema": "arm-census/v1", "arms": []}
 
 
+def load_cadence(path: str | Path | None) -> dict:
+    if not path:
+        return {}
+    try:
+        value = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def _parse_timestamp(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def _file_sha256(path: str | Path) -> str | None:
+    try:
+        target = Path(path)
+        if target.is_symlink() or not target.is_file():
+            return None
+        digest = hashlib.sha256()
+        with target.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(65536), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+    except OSError:
+        return None
+
+
+def cadence_gate(arm_id: str, cadence: dict, *, registry_path: str | Path,
+                 census_source_path: str | Path, quota_registry_path: str | Path,
+                 now: datetime | None = None) -> tuple[bool, str]:
+    """Require a fresh published cadence snapshot bound to current source SHAs."""
+    if not isinstance(cadence, dict):
+        return False, "quota_unknown: pool-cadence feed missing or invalid"
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if now.tzinfo is None or now.utcoffset() is None:
+        return False, "cadence_clock_invalid"
+    now = now.astimezone(timezone.utc)
+    if cadence.get("schema") != "pool-cadence/v1":
+        return False, "quota_unknown: pool-cadence feed missing or invalid"
+
+    issues: list[str] = []
+    generated = _parse_timestamp(cadence.get("generated_at"))
+    if generated is None or generated > now or (now - generated).total_seconds() > 48 * 3600:
+        issues.append("cadence_stale")
+    census_info = cadence.get("census")
+    if not isinstance(census_info, dict):
+        census_info = {}
+    census_generated = _parse_timestamp(census_info.get("generated_at"))
+    max_age_hours = census_info.get("max_age_hours")
+    if (census_info.get("fresh") is not True or census_generated is None or
+            census_generated > now or isinstance(max_age_hours, bool) or
+            not isinstance(max_age_hours, (int, float)) or
+            not 0 < max_age_hours <= 48 or
+            (now - census_generated).total_seconds() > max_age_hours * 3600):
+        issues.append("census_stale")
+
+    sources = cadence.get("sources")
+    if not isinstance(sources, dict):
+        sources = {}
+    source_files = {
+        "arms": (registry_path, "arms_sha256"),
+        "census": (census_source_path, "census_sha256"),
+        "registry": (quota_registry_path, "registry_sha256"),
+    }
+    for name, (path, digest_key) in source_files.items():
+        expected = sources.get(digest_key)
+        actual = _file_sha256(path)
+        if not isinstance(expected, str) or len(expected) != 64 or actual != expected:
+            issues.append(f"cadence_{name}_source_stale")
+
+    ledger = cadence.get("ledger_read")
+    if not isinstance(ledger, dict):
+        ledger = {}
+    snapshot_path = sources.get("snapshot")
+    snapshot_sha = sources.get("snapshot_sha256")
+    snapshot_ok = False
+    if ledger.get("status") == "available" and isinstance(snapshot_path, str) and snapshot_path:
+        snapshot_file = Path(snapshot_path)
+        if not snapshot_file.is_absolute():
+            snapshot_file = Path.cwd() / snapshot_file
+        actual_snapshot_sha = _file_sha256(snapshot_file)
+        if actual_snapshot_sha and actual_snapshot_sha == snapshot_sha:
+            try:
+                snapshot = json.loads(snapshot_file.read_text(encoding="utf-8"))
+            except (OSError, ValueError, UnicodeError):
+                snapshot = {}
+            snapshot_generated = _parse_timestamp(snapshot.get("generated_at")) if isinstance(snapshot, dict) else None
+            snapshot_age = ((now - snapshot_generated).total_seconds()
+                            if snapshot_generated is not None else float("inf"))
+            snapshot_ok = (isinstance(snapshot, dict) and
+                           snapshot.get("schema") == "ledger-snapshot/v1" and
+                           snapshot_generated is not None and 0 <= snapshot_age <= 3600)
+    if not snapshot_ok:
+        issues.append("ledger_snapshot_unavailable_or_stale")
+
+    pool = cadence.get("pool")
+    if not isinstance(pool, dict):
+        pool = {}
+    eligible_ids = pool.get("eligible")
+    raw_arms = cadence.get("arms")
+    if not isinstance(raw_arms, list):
+        raw_arms = []
+    rows = {row.get("arm_id"): row for row in raw_arms
+            if isinstance(row, dict)}
+    if (not isinstance(eligible_ids, list) or
+            pool.get("eligible_count") != len(eligible_ids)):
+        issues.append("cadence_pool_invalid")
+    elif arm_id not in eligible_ids:
+        issues.append("arm_not_in_cadence_pool")
+    row = rows.get(arm_id) or {}
+    headroom = row.get("headroom")
+    if (row.get("status") != "eligible" or
+            isinstance(headroom, bool) or not isinstance(headroom, int) or headroom < 1 or
+            row.get("reset_window") in (None, "unknown") or
+            row.get("reset_tz") in (None, "unknown")):
+        issues.append("quota_unknown_or_no_positive_headroom")
+
+    if issues:
+        count = pool.get("eligible_count", 0)
+        total = len(raw_arms)
+        return False, f"quota_unknown: {';'.join(dict.fromkeys(issues))}; pool={count}/{total}; ledger_read={ledger.get('status', 'unknown')}"
+    return True, "fresh pool-cadence snapshot and source hashes verified"
+
+
+def arm_proof_denial(arm: dict) -> str | None:
+    """Check exact account, zero-USD pricing, positive H0 quota and credentials."""
+    endpoint = arm.get("endpoint") or {}
+    provider = endpoint.get("provider")
+    if provider == "google":
+        provider = "gemini"
+    secret_env = endpoint.get("secret_env")
+    secret_names = (secret_env,) if isinstance(secret_env, str) else tuple(secret_env or ())
+    if not provider or not secret_names:
+        return "provider_route_or_credential_mapping_missing"
+    try:
+        from scripts.ops.provider_invoke import authorize_invocation
+    except ImportError:
+        return "shared_admission_gate_unavailable"
+    _, denial = authorize_invocation(
+        provider, arm.get("model"), secret_names,
+        os.environ.get("PROVIDER_QUOTA_EVIDENCE_FILE"),
+    )
+    return denial
+
+
 def census_verdicts(census: dict) -> dict[str, dict]:
     return {row.get("arm_id"): row for row in census.get("arms", []) if isinstance(row, dict)}
 
@@ -88,7 +243,12 @@ def arm_is_quota_terminal(arm_id: str, census: dict, today: str) -> bool:
     return bool(term.get("terminal") and str(term.get("date") or "")[:10] == today)
 
 
-def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
+def eligible_arms(registry: dict, census: dict, today: str, *, cadence: dict | None = None,
+                  registry_path: str | Path = "ops/dispatch/build-arms.json",
+                  census_source_path: str | Path = "ops/que/feeds/arm-census.json",
+                  quota_registry_path: str | Path = "ops/quota/registry.json",
+                  require_exact_evidence: bool = False,
+                  free_only: bool = False) -> list[dict]:
     """Selectable arms whose census verdict is eligible, free-tier first.
 
     Registry order is the rotation order within a budget class. Arms
@@ -101,17 +261,34 @@ def eligible_arms(registry: dict, census: dict, today: str) -> list[dict]:
     for arm in registry.get("arms", []):
         if not arm.get("selectable"):
             continue
+        if free_only and (arm.get("budget") or {}).get("class") != "free-tier":
+            continue
         if arm_is_quota_terminal(arm.get("arm_id"), census, today):
             continue
         verdict = (verdicts.get(arm.get("arm_id")) or {}).get("verdict")
         if verdict == "eligible" or arm.get("status") == "eligible":
+            if cadence is not None:
+                passed, _ = cadence_gate(
+                    arm.get("arm_id"), cadence, registry_path=registry_path,
+                    census_source_path=census_source_path,
+                    quota_registry_path=quota_registry_path,
+                )
+                if not passed:
+                    continue
+            if require_exact_evidence and arm_proof_denial(arm):
+                continue
             out.append(arm)
     out.sort(key=lambda a: 0 if (a.get("budget") or {}).get("class") == "free-tier" else 1)
     return out
 
 
 def select_arm(registry: dict, census: dict, today: str,
-               requested: str = "auto") -> tuple[dict, str]:
+               requested: str = "auto", *, cadence: dict | None = None,
+               registry_path: str | Path = "ops/dispatch/build-arms.json",
+               census_source_path: str | Path = "ops/que/feeds/arm-census.json",
+               quota_registry_path: str | Path = "ops/quota/registry.json",
+               require_exact_evidence: bool = False,
+               free_only: bool = False) -> tuple[dict, str]:
     """Return (arm, selection_reason). Runtime selection, never plan-time."""
     arms = {a.get("arm_id"): a for a in registry.get("arms", [])}
     if requested and requested != "auto":
@@ -121,10 +298,31 @@ def select_arm(registry: dict, census: dict, today: str,
         if not arm.get("selectable"):
             raise ArmFailure(f"requested arm is not selectable: {requested} "
                              f"(status={arm.get('status')})")
+        if free_only and (arm.get("budget") or {}).get("class") != "free-tier":
+            raise ArmFailure(f"blocked: requested arm is not free-tier: {requested}")
         if arm_is_quota_terminal(requested, census, today):
             raise ArmFailure(f"requested arm is quota-terminal for the PT arm-day: {requested}")
+        verdict = (census_verdicts(census).get(requested) or {}).get("verdict")
+        if verdict != "eligible" and arm.get("status") != "eligible":
+            raise ArmFailure(f"blocked: requested arm lacks a current eligible census verdict: {requested}")
+        if cadence is not None:
+            passed, reason = cadence_gate(
+                requested, cadence, registry_path=registry_path,
+                census_source_path=census_source_path,
+                quota_registry_path=quota_registry_path,
+            )
+            if not passed:
+                raise ArmFailure(f"blocked: {requested}: {reason}")
+        if require_exact_evidence:
+            denial = arm_proof_denial(arm)
+            if denial:
+                raise ArmFailure(f"blocked: {requested}: {denial}")
         return arm, "explicit-request"
-    pool = eligible_arms(registry, census, today)
+    pool = eligible_arms(
+        registry, census, today, cadence=cadence, registry_path=registry_path,
+        census_source_path=census_source_path, quota_registry_path=quota_registry_path,
+        require_exact_evidence=require_exact_evidence, free_only=free_only,
+    )
     # #5160 clause 5: every arm competes on the same gate. Eligible
     # free-tier arms in registry order, then credit-funded -- no harness-
     # class preference, no Gemini fallback-of-record. Gemini is selected
@@ -135,6 +333,14 @@ def select_arm(registry: dict, census: dict, today: str,
         return free_pool[0], "rotation: first eligible free-tier arm (registry order)"
     if pool:
         return pool[0], "rotation: first eligible arm (registry order)"
+    if cadence is not None:
+        pool_info = cadence.get("pool") or {}
+        ledger = cadence.get("ledger_read") or {}
+        raise ArmFailure(
+            f"blocked: no arm cleared current census/cadence/account/price/quota gates; "
+            f"pool={pool_info.get('eligible_count', 0)}/{len(cadence.get('arms', []))}; "
+            f"ledger_read={ledger.get('status', 'unknown')}; quota_unknown"
+        )
     raise ArmFailure("no eligible arm: every arm is candidate, failed, or quota-terminal today")
 
 
@@ -287,6 +493,12 @@ def build_stamp(*, arm: dict, run_id: str | None, ts: str, issue: str | int | No
 
 def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT) -> tuple[int, dict]:
     endpoint = arm["endpoint"]
+    if (os.environ.get("ENFORCE_FREE_ONLY", "false").lower() == "true" and
+            (arm.get("budget") or {}).get("class") != "free-tier"):
+        raise ArmFailure("blocked: credit-funded arm is disallowed by the $0 route policy")
+    denial = arm_proof_denial(arm)
+    if denial:
+        raise ArmFailure(f"blocked: exact provider/model/account free, zero-price, and current-quota evidence required ({denial})")
     token = os.environ.get(endpoint.get("secret_env") or "", "")
     if not token:
         raise ArmFailure(f"missing secret env {endpoint.get('secret_env')}")
@@ -499,10 +711,27 @@ def today_pt() -> str:
     return datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 
 
+def _write_selection_outputs(selection: dict) -> None:
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if not output_path:
+        return
+    with open(output_path, "a", encoding="utf-8") as output:
+        for key in ("arm_status", "arm_id", "harness", "provider", "model", "selection_reason"):
+            value = selection.get(key) or ""
+            value = str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            output.write(f"{key}={value}\n")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--registry", default="ops/dispatch/build-arms.json")
     ap.add_argument("--census", default="ops/que/feeds/arm-census.json")
+    ap.add_argument("--source-census", default="ops/que/feeds/arm-census.json",
+                    help="base census file whose SHA the cadence projection records")
+    ap.add_argument("--cadence", default="ops/que/feeds/pool-cadence.json")
+    ap.add_argument("--quota-registry", default="ops/quota/registry.json")
+    ap.add_argument("--free-only", action="store_true",
+                    help="exclude credit-funded arms from this selection and rotation")
     ap.add_argument("--select", action="store_true", help="select an arm and print the selection JSON")
     ap.add_argument("--arm", default="auto", help="arm_id or auto")
     ap.add_argument("--task-file", help="build task text (agent-loop mode)")
@@ -517,19 +746,30 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     harden_process()
-    registry = load_registry(args.registry)
-    census = load_census(args.census)
     try:
-        arm, reason = select_arm(registry, census, today_pt(), args.arm)
-    except ArmFailure as exc:
-        print(f"ARM_SELECTION_FAILED {exc}")
+        registry = load_registry(args.registry)
+        census = load_census(args.census)
+        cadence = load_cadence(args.cadence)
+        arm, reason = select_arm(
+            registry, census, today_pt(), args.arm, cadence=cadence,
+            registry_path=args.registry, census_source_path=args.source_census,
+            quota_registry_path=args.quota_registry,
+            require_exact_evidence=True, free_only=args.free_only,
+        )
+    except (ArmFailure, OSError, ValueError) as exc:
+        blocked = {"arm_status": "blocked", "arm_id": "", "harness": "",
+                   "provider": "", "model": "", "selection_reason": str(exc)}
+        _write_selection_outputs(blocked)
+        print("ARM_SELECTION_FAILED " + json.dumps(blocked))
         return 2
     selection = {"arm_id": arm["arm_id"], "harness": arm["harness"],
                  "provider": (arm.get("endpoint") or {}).get("provider"),
                  "model": arm.get("model"), "selection_reason": reason,
-                 "budget_class": (arm.get("budget") or {}).get("class")}
+                 "budget_class": (arm.get("budget") or {}).get("class"),
+                 "arm_status": "selected"}
     print("ARM_SELECTION " + json.dumps(selection))
     if args.select:
+        _write_selection_outputs(selection)
         return 0
 
     if arm["harness"] != "generic-agent-loop":
@@ -556,7 +796,12 @@ def main(argv=None) -> int:
     # Explicit requests remain single-arm.
     candidates = [arm]
     if args.arm == "auto":
-        eligible = eligible_arms(registry, census, today_pt())
+        eligible = eligible_arms(
+            registry, census, today_pt(), cadence=cadence,
+            registry_path=args.registry, census_source_path=args.source_census,
+            quota_registry_path=args.quota_registry,
+            require_exact_evidence=True, free_only=args.free_only,
+        )
         candidates = [candidate for candidate in eligible
                       if candidate.get("harness") == "generic-agent-loop"
                       and (candidate.get("budget") or {}).get("class") == "free-tier"]
@@ -613,10 +858,14 @@ def main(argv=None) -> int:
     result["attempts"] = attempts
     if status != "completed":
         status = "failed"
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-            output.write(f"arm_id={chosen_arm['arm_id']}\n")
-            output.write(f"selection_reason={chosen_reason}\n")
+    _write_selection_outputs({
+        "arm_status": "completed" if status == "completed" else "failed",
+        "arm_id": chosen_arm["arm_id"],
+        "harness": chosen_arm.get("harness"),
+        "provider": (chosen_arm.get("endpoint") or {}).get("provider"),
+        "model": chosen_arm.get("model"),
+        "selection_reason": chosen_reason,
+    })
     print("ARM_FINAL_SELECTION " + json.dumps({"arm_id": chosen_arm["arm_id"],
                                                 "selection_reason": chosen_reason,
                                                 "attempts": attempts}))

@@ -300,6 +300,32 @@ def increment_usage(provider, model):
     return new_usage
 
 
+def current_route_admission(provider, model):
+    """Check exact account, USD-zero pricing, fresh H0 quota and credential evidence.
+
+    Public catalog rows and the local counter are discovery/pacing inputs only.
+    This pure local gate never contacts a provider.
+    """
+    if isinstance(model, str) and model.lower().startswith(("auto/", "router/", "policy/")):
+        return {"status": "blocked", "reason": "exact_model_identity_required"}
+    try:
+        from scripts.provider_model_catalog import RESOLVE_SECRET_NAMES
+        from scripts.ops.provider_invoke import authorize_invocation
+    except ImportError:
+        return {"status": "blocked", "reason": "shared_admission_gate_unavailable"}
+    names = tuple(RESOLVE_SECRET_NAMES.get(provider) or ())
+    if provider == "omni":
+        names = tuple(dict.fromkeys((*names, "OMNIROUTE_API_KEY")))
+    if not names:
+        return {"status": "blocked", "reason": "provider_not_admitted"}
+    _, denial = authorize_invocation(
+        provider, model, names, os.environ.get("PROVIDER_QUOTA_EVIDENCE_FILE")
+    )
+    if denial:
+        return {"status": "blocked", "reason": denial}
+    return {"status": "qualified", "reason": None}
+
+
 def write_output(name, value):
     value = str(value)
     print(f"::set-output name={name}::{value}")
@@ -356,6 +382,7 @@ def emit_decision(
         if key in seen:
             continue
         seen.add(key)
+        runtime_admission = current_route_admission(provider, model)
         candidates.append(
             capability_spine.make_candidate(
                 provider=provider,
@@ -366,6 +393,7 @@ def emit_decision(
                 provenance={
                     "declared_source": "llm-peers.yaml/model-success-matrix.yaml",
                     "trusted": True,
+                    "runtime_admission": runtime_admission,
                 },
                 policy_enabled=True,
                 requires_current_sha=bool(target_sha),
@@ -434,6 +462,7 @@ def main():
     )
     models_dict = success_matrix.get("models", {})
 
+    blocked_reasons = {}
     for provider, models in pools:
         if not provider_flags.get(provider, False):
             continue
@@ -446,6 +475,11 @@ def main():
                 if model not in permitted_openrouter_models:
                     continue
             seen.add(key)
+            admission = current_route_admission(provider, model)
+            if admission["status"] != "qualified":
+                reason = admission.get("reason") or "quota_unknown"
+                blocked_reasons[reason] = blocked_reasons.get(reason, 0) + 1
+                continue
             model_entry = models_dict.get(model) or {}
             role_suitability = model_entry.get("role_suitability") or {}
             score = model_entry.get("elo", 1000) * role_suitability.get(role, 1.0)
@@ -465,6 +499,8 @@ def main():
         write_output("model", selected["model"])
         write_output("skip", "false")
         write_output("routing_mode", routing_mode)
+        write_output("admission_state", "qualified")
+        write_output("admission_reason", "exact provider/model/account free, USD-zero, and positive-current-quota evidence verified")
         write_output("reason", f"role={role} mode={routing_mode} selected={selected['provider']}/{selected['model']} score={selected['score']} usage={new_used}/{selected['limit']} candidates={len(candidates)}")
         return
 
@@ -472,7 +508,14 @@ def main():
     write_output("model", "")
     write_output("skip", "true")
     write_output("routing_mode", routing_mode)
-    write_output("reason", f"no eligible candidate for role={role} mode={routing_mode}; admission/catalog/quota evidence exhausted")
+    write_output("admission_state", "blocked")
+    if blocked_reasons:
+        summary = ",".join(f"{key}:{blocked_reasons[key]}" for key in sorted(blocked_reasons))
+        reason = f"no candidate passed exact provider/model/account free, USD-zero, current-quota admission; blocked={summary}"
+    else:
+        reason = "no candidate passed exact provider/model/account free, USD-zero, current-quota admission; quota_unknown"
+    write_output("admission_reason", reason)
+    write_output("reason", f"no eligible candidate for role={role} mode={routing_mode}; {reason}")
 
 
 if __name__ == "__main__":

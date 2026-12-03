@@ -134,6 +134,10 @@ jobs:
           exec python3 scripts/ops/build_arm_harness.py --select \
             --registry ops/dispatch/build-arms.json \
             --census /tmp/arm-census-effective.json \
+            --source-census ops/que/feeds/arm-census.json \
+            --cadence ops/que/feeds/pool-cadence.json \
+            --quota-registry ops/quota/registry.json \
+            --free-only \
             --arm "$ARM_REQUEST" | tee /tmp/arm-selection.log
           python3 - <<'PYEOF'
           import json
@@ -210,6 +214,7 @@ jobs:
         id: builder-generic
         if: steps.arm.outputs.harness == 'generic-agent-loop'
         env:
+          ENFORCE_FREE_ONLY: 'true'
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           SEALION_API_KEY: ${{ secrets.SEALION_API_KEY }}
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
@@ -223,6 +228,10 @@ jobs:
           exec python3 scripts/ops/build_arm_harness.py \
             --registry ops/dispatch/build-arms.json \
             --census /tmp/arm-census-effective.json \
+            --source-census ops/que/feeds/arm-census.json \
+            --cadence ops/que/feeds/pool-cadence.json \
+            --quota-registry ops/quota/registry.json \
+            --free-only \
             --arm "$ARM_REQUEST" --selection-reason "$SELECTION_REASON" --task-file /tmp/build-task.md \
             --issue "$BUILD_ISSUE" --trigger "${{ github.event_name }}" \
             --quota-class "$QUOTA_CLASS" \
@@ -578,4 +587,4 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          gh issue comment "${{ github.event.issue.number || inputs.issue_number }}" --body "Build dispatch run ${{ github.run_id }} FAILED at the builder step (arm: ${{ steps.arm.outputs.arm_id }}) (see Actions run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Recorded by build-dispatch error surfacing (optimizations-assurance fix, 2026-11-01; monorepo port #5108)."
+          gh issue comment "${{ github.event.issue.number || inputs.issue_number }}" --body "Build dispatch run ${{ github.run_id }} FAILED/BLOCKED (selection: ${{ steps.arm.outputs.arm_status || 'unknown' }}; arm: ${{ steps.arm.outputs.arm_id || 'none' }}; reason: ${{ steps.arm.outputs.selection_reason || 'selection outputs unavailable' }}) (see Actions run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."

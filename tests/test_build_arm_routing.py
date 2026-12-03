@@ -34,6 +34,19 @@ def registry():
     return json.loads(REGISTRY.read_text(encoding="utf-8"))
 
 
+def selectable_test_registry():
+    data = registry()
+    selectable = {"mistral-codestral", "sealion-llama",
+                  "cohere-command-a", "gemini-cli", "baseten-gpt-oss"}
+    for arm in data["arms"]:
+        arm["selectable"] = arm["arm_id"] in selectable
+        if arm["arm_id"] == "gemini-cli":
+            arm["status"] = "eligible"
+        elif arm["arm_id"] in selectable:
+            arm["status"] = "candidate"
+    return data
+
+
 def arms_by_id():
     return {a["arm_id"]: a for a in registry()["arms"]}
 
@@ -64,11 +77,13 @@ def test_registry_arms_are_the_census_seeded_set_plus_gemini():
     assert arms["sealion-llama"]["model"] == "aisingapore/Llama-SEA-LION-v3-70B-IT"
     assert arms["cohere-command-a"]["model"] == "command-a-03-2025"
     assert arms["baseten-gpt-oss"]["model"] == "openai/gpt-oss-120b"
-    for arm_id in ("mistral-codestral", "sealion-llama", "cohere-command-a", "baseten-gpt-oss"):
+    for arm_id in ("mistral-codestral", "sealion-llama", "cohere-command-a"):
         assert arms[arm_id]["status"] in ("candidate", "eligible"), (
             "arms seed as CANDIDATE until the tool round-trip leg passes (c.6786217937)")
         assert arms[arm_id]["harness"] == "generic-agent-loop"
-        assert arms[arm_id]["selectable"] is True
+        assert arms[arm_id]["selectable"] is False
+    assert arms["baseten-gpt-oss"]["selectable"] is True
+    assert arms["gemini-cli"]["selectable"] is False
 
 
 def test_gemini_arm_budget_is_the_ledger_record_of_record():
@@ -113,7 +128,7 @@ def test_selection_picks_gemini_as_first_eligible_free_tier_when_only_gemini_pas
     # #5160 clause 5: Gemini is selected as the first eligible free-tier
     # arm in registry order -- never as a fallback-of-record.
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": a["arm_id"], "verdict": "failed"} for a in reg["arms"]]}
     arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
@@ -126,7 +141,7 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
     # Mistral is earlier in registry order than Gemini; when both pass,
     # the registry-order arm wins -- Gemini has no precedence.
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": a["arm_id"],
          "verdict": "eligible" if a["arm_id"] in ("mistral-codestral", "gemini-cli")
@@ -138,7 +153,7 @@ def test_selection_prefers_registry_order_free_tier_over_gemini():
 
 def test_selection_prefers_eligible_generic_free_tier_over_credit_funded():
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "baseten-gpt-oss", "verdict": "eligible"},
         {"arm_id": "sealion-llama", "verdict": "eligible"}]}
@@ -148,7 +163,7 @@ def test_selection_prefers_eligible_generic_free_tier_over_credit_funded():
 
 def test_eligible_free_tier_gemini_precedes_credit_funded_generic_arm():
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "baseten-gpt-oss", "verdict": "eligible"}]}
     arm, reason = harness.select_arm(reg, census, "2026-11-11", "auto")
@@ -162,17 +177,21 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
     harness = load_harness()
     reg_path = tmp_path / "registry.json"
     feed_path = tmp_path / "census.json"
+    cadence_path = tmp_path / "cadence.json"
     task_path = tmp_path / "task.md"
     stamp_path = tmp_path / "stamp.json"
     result_path = tmp_path / "result.json"
     output_path = tmp_path / "github-output"
-    reg_path.write_text(json.dumps(registry()), encoding="utf-8")
+    reg_path.write_text(json.dumps(selectable_test_registry()), encoding="utf-8")
     feed_path.write_text(json.dumps({"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible"},
         {"arm_id": "sealion-llama", "verdict": "eligible"}]}), encoding="utf-8")
+    cadence_path.write_text(json.dumps({"schema": "pool-cadence/v1", "arms": []}), encoding="utf-8")
     task_path.write_text("test task", encoding="utf-8")
     output_path.write_text("", encoding="utf-8")
     monkeypatch.setattr(harness, "harden_process", lambda: None)
+    monkeypatch.setattr(harness, "arm_proof_denial", lambda arm: None)
+    monkeypatch.setattr(harness, "cadence_gate", lambda *args, **kwargs: (True, "synthetic-test-cadence"))
     calls = []
 
     def fake_run(arm, task, root, max_turns):
@@ -186,6 +205,8 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
     monkeypatch.setenv("GITHUB_OUTPUT", str(output_path))
     rc = harness.main([
         "--registry", str(reg_path), "--census", str(feed_path),
+        "--source-census", str(feed_path), "--cadence", str(cadence_path),
+        "--free-only",
         "--arm", "auto", "--task-file", str(task_path),
         "--stamp-out", str(stamp_path), "--result-out", str(result_path),
     ])
@@ -195,10 +216,10 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
     assert stamp["arm_id"] == "sealion-llama"
     assert "quota-terminal rotation" in stamp["selection_reason"]
     output_text = output_path.read_text(encoding="utf-8")
-    assert output_text.splitlines() == [
-        "arm_id=sealion-llama",
-        f"selection_reason={stamp['selection_reason']}",
-    ]
+    output_values = dict(line.split("=", 1) for line in output_text.splitlines())
+    assert output_values["arm_id"] == "sealion-llama"
+    assert output_values["arm_status"] == "completed"
+    assert output_values["selection_reason"] == stamp["selection_reason"]
     assert r"\n" not in output_text, "GITHUB_OUTPUT requires real newline delimiters"
     assert stamp["rotation_attempts"] == [
         {"arm_id": "mistral-codestral", "status": "quota_terminal"},
@@ -208,7 +229,7 @@ def test_auto_build_rotates_after_quota_terminal_to_next_free_generic(tmp_path, 
 
 def test_selection_skips_quota_terminal_arm_day():
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible",
          "quota_terminal": {"terminal": True, "date": "2026-11-11"}},
@@ -224,7 +245,7 @@ def test_selection_skips_quota_terminal_arm_day():
 
 def test_explicit_selection_rejects_arm_terminal_for_pt_day():
     harness = load_harness()
-    reg = registry()
+    reg = selectable_test_registry()
     census = {"schema": "arm-census/v1", "arms": [
         {"arm_id": "mistral-codestral", "verdict": "eligible",
          "quota_terminal": {"terminal": True, "date": "2026-11-11"}}]}

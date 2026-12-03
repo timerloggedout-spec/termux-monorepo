@@ -18,11 +18,30 @@ def client():
 
 
 def entry(**updates):
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    observed = now.isoformat().replace("+00:00", "Z")
+    evidence_expiry = (now + timedelta(minutes=4)).isoformat().replace("+00:00", "Z")
+    provider = updates.get("provider", "groq")
+    model = updates.get("model", "llama-3.3-70b-versatile")
+    scope = f"synthetic-test-scope-{provider}"
     value = {
-        "provider": "groq", "model": "llama-3.3-70b-versatile",
+        "provider": provider, "model": model,
         "free_account_verified": True, "terms_accepted": True,
         "data_class": "public",
         "expires_at": (datetime.now(timezone.utc) + timedelta(hours=2)).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "account_scope_id": scope,
+        "account_evidence": {
+            "status": "confirmed", "account_scope_id": scope,
+            "account_type": "free", "observed_at": observed,
+            "expires_at": evidence_expiry,
+            "source_url": "https://provider.example/account-plan",
+        },
+        "pricing": {
+            "currency": "USD", "account_scope_id": scope,
+            "input_usd_per_1m_tokens": 0, "output_usd_per_1m_tokens": 0,
+            "observed_at": observed, "expires_at": evidence_expiry,
+            "source_url": "https://provider.example/pricing",
+        },
     }
     value.update(updates)
     return value
@@ -34,13 +53,33 @@ def policy_file(tmp_path, entries):
     return path
 
 
+def configure_evidence(monkeypatch, tmp_path, entries):
+    policy_path = policy_file(tmp_path, entries)
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    observed = now.isoformat().replace("+00:00", "Z")
+    expires = (now + timedelta(minutes=4)).isoformat().replace("+00:00", "Z")
+    quota_entries = [{
+        "provider": row["provider"], "model": row["model"],
+        "account_scope_id": row["account_scope_id"], "quota_unit": "requests",
+        "evidence_status": "confirmed", "horizon": "H0", "limit": 10,
+        "used": 0, "remaining": 10, "observed_at": observed,
+        "reset_at": (now + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+        "expires_at": expires, "source_url": "https://provider.example/quota",
+    } for row in entries]
+    quota_path = tmp_path / "quota.json"
+    quota_path.write_text(json.dumps({"schema": "provider-quota-evidence/v1", "entries": quota_entries}))
+    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_path))
+    monkeypatch.setenv("PROVIDER_QUOTA_EVIDENCE_FILE", str(quota_path))
+    return policy_path, quota_path
+
+
 def request_body(model="groq/llama-3.3-70b-versatile", **kwargs):
     return {"model": model, "messages": [{"role": "user", "content": "hello"}], **kwargs}
 
 
 def test_exact_admission_invokes_pinned_transport_and_supports_sse(client, monkeypatch, tmp_path):
     monkeypatch.setenv("GROQ_API_KEY", "do-not-leak")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry()])))
+    configure_evidence(monkeypatch, tmp_path, [entry()])
     calls = []
 
     def fake(url, payload, key, timeout):
@@ -94,7 +133,7 @@ def test_provider_prefix_does_not_fall_through_openrouter(client, monkeypatch):
 @pytest.mark.parametrize("status,expected", [(401, "upstream_auth_error"), (429, "upstream_rate_limited")])
 def test_upstream_errors_are_sanitized(client, monkeypatch, tmp_path, status, expected):
     monkeypatch.setenv("GROQ_API_KEY", "super-secret-token")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry()])))
+    configure_evidence(monkeypatch, tmp_path, [entry()])
 
     def fail(*args):
         raise providers.ProviderAdmissionError(502 if status == 401 else status, "native provider authentication failed" if status == 401 else "native provider rate limit reached", expected)
@@ -119,7 +158,7 @@ RESEARCH_GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3
 @pytest.mark.parametrize("model", RESEARCH_GROQ_MODELS)
 def test_actual_qualified_research_ids_admitted_at_endpoint(client, monkeypatch, tmp_path, model):
     monkeypatch.setenv("GROQ_API_KEY", "secret")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry(model=model)])))
+    configure_evidence(monkeypatch, tmp_path, [entry(model=model)])
     monkeypatch.setattr(providers, "post_json", lambda *args: {"choices": [{"message": {"content": "ok"}}]})
     response = client.post("/v1/chat/completions", json=request_body("groq/" + model))
     assert response.status_code == 200
@@ -156,7 +195,7 @@ def test_non_text_tool_payload_rejected(client, monkeypatch, tmp_path):
 
 def test_retry_after_preserved_safely(client, monkeypatch, tmp_path):
     monkeypatch.setenv("GROQ_API_KEY", "secret")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry()])))
+    configure_evidence(monkeypatch, tmp_path, [entry()])
     monkeypatch.setattr(providers, "post_json", lambda *a: (_ for _ in ()).throw(providers.ProviderAdmissionError(429, "limited", "upstream_rate_limited", "17")))
     r = client.post("/v1/chat/completions", json=request_body())
     assert r.status_code == 429 and r.headers["retry-after"] == "17"
@@ -169,7 +208,7 @@ def test_retry_after_preserved_safely(client, monkeypatch, tmp_path):
 def test_new_provider_uses_fixed_endpoint_and_exact_admission(client, monkeypatch, tmp_path, provider, model, secret, expected_url):
     monkeypatch.setenv(secret, "not-for-output")
     admitted = entry(provider=provider, model=model)
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [admitted])))
+    configure_evidence(monkeypatch, tmp_path, [admitted])
     calls = []
     monkeypatch.setattr(providers, "post_json", lambda url, payload, key, timeout: calls.append((url, payload["model"], key)) or {"choices": [{"message": {"content": "ok"}}]})
     response = client.post("/v1/chat/completions", json=request_body(f"{provider}/{model}"))
@@ -187,7 +226,7 @@ def test_new_provider_uses_fixed_endpoint_and_exact_admission(client, monkeypatc
 ])
 def test_nvidia_research_ids_use_gated_native_route(client, monkeypatch, tmp_path, model):
     monkeypatch.setenv("NVIDIA_NIM_API_KEY", "nim-alias-key")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry(provider="nvidia", model=model)])))
+    configure_evidence(monkeypatch, tmp_path, [entry(provider="nvidia", model=model)])
     calls = []
     monkeypatch.setattr(providers, "post_json", lambda url, payload, key, timeout: calls.append((url, payload["model"], key)) or {"choices": [{"message": {"content": "ok"}}]})
     response = client.post("/v1/chat/completions", json=request_body("nvidia/" + model))
@@ -204,7 +243,7 @@ def test_nvidia_research_ids_use_gated_native_route(client, monkeypatch, tmp_pat
 ])
 def test_remaining_openai_compatible_routes_use_fixed_official_endpoint(client, monkeypatch, tmp_path, provider, model, secret, expected_url):
     monkeypatch.setenv(secret, "not-for-output")
-    monkeypatch.setenv("LLM_API_HUB_PROVIDER_POLICY", str(policy_file(tmp_path, [entry(provider=provider, model=model)])))
+    configure_evidence(monkeypatch, tmp_path, [entry(provider=provider, model=model)])
     calls = []
     monkeypatch.setattr(providers, "post_json", lambda url, payload, key, timeout: calls.append((url, payload["model"], key)) or {"choices": [{"message": {"content": "ok"}}]})
     response = client.post("/v1/chat/completions", json=request_body(f"{provider}/{model}"))

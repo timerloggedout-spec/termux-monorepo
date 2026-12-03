@@ -11,7 +11,7 @@ reviewers:
     role: operator-authorizer
     status: accepted
 related_issues: [6012, 6010, 5584]
-related_prs: []
+related_prs: [6028]
 related_branches: [build/issue-6012]
 gates_required: [repo-gate, termux-smoke, siglary-validator]
 ---
@@ -31,6 +31,12 @@ Build a read-only Environment Stats Page from the Muse VM availability history a
 
 ## Review log
 
+### 2026-12-03 — ChatGPT
+
+- Disposition: executing
+- Notes: PR #6028 opened; runtime evidence gates remain active.
+
+
 ### 2026-12-03 — timerloggedout-spec
 
 - Disposition: accepted
@@ -40,6 +46,7 @@ Build a read-only Environment Stats Page from the Muse VM availability history a
 
 - [x] Registered in `docs/proposals/registry.yaml`
 - [x] ITEMS.md itemized
+- [x] PR #6028 opened
 - [ ] Exact-head repo-gate, termux-smoke, and Siglary validation
 - [ ] Dispatch artifact and fan-out read-back
 - [ ] Pages deployment and route verification

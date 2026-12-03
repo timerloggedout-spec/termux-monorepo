@@ -192,7 +192,10 @@ def render_page(data: dict, manifest: dict) -> str:
 
 def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, minimum_replacements: int, source_ref: str) -> dict:
     readings, source_hash, source_ref = load_readings(availability, minimum_readings, source_ref)
-    events, vm_hash = load_replacement_events(vm_state, minimum_replacements)
+    state_events, vm_hash = load_replacement_events(vm_state, 0)
+    availability_events, _ = load_replacement_events(availability, 0)
+    event_map = {(event["ts_utc"], event["event"]): event for event in state_events + availability_events}
+    events = sorted(event_map.values(), key=lambda item: item["ts_utc"])
     first_ts, last_ts = readings[0]["ts_utc"], readings[-1]["ts_utc"]
     events = [event for event in events if first_ts <= event["ts_utc"] <= last_ts]
     replacement_count = sum(1 for event in events if event["event"] == "VM_REPLACED_OR_REBOOTED")

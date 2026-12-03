@@ -20,7 +20,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: workflow-receipt-poster-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  group: workflow-receipt-poster
   cancel-in-progress: false
 
 jobs:
@@ -84,21 +84,35 @@ jobs:
           set -euo pipefail
           git config user.name "termux-fleet-swarm[bot]"
           git config user.email "termux-fleet-swarm[bot]@users.noreply.github.com"
-          git add -- ops/tracking/backup-relays.jsonl \
-            docs/ops/flywheel-comms/channels/doe-stress-test.jsonl
-          if git diff --cached --quiet; then
-            echo "issue comment posted or channel files unchanged"
-            exit 0
-          fi
-          git commit -m "flywheel(workflow-receipt): record run ${{ github.event.workflow_run.id }}"
+          # Reconcile the idempotent poster before every commit attempt. This
+          # preserves concurrent append-only receipts without rebase conflicts.
           for attempt in 1 2 3; do
-            git fetch origin master
-            git rebase origin/master
+            if [ "$attempt" -gt 1 ]; then
+              git fetch origin master
+              git reset --hard origin/master
+            fi
+            set +e
+            python3 scripts/dispatch/workflow_receipt_poster.py \
+              --event "$GITHUB_EVENT_PATH" \
+              --provenance-dir "$RUNNER_TEMP/workflow-provenance" \
+              --root .
+            poster_status=$?
+            set -e
+            if [ "$poster_status" -ne 0 ] && [ "$poster_status" -ne 2 ]; then
+              exit "$poster_status"
+            fi
+            git add -- ops/tracking/backup-relays.jsonl \
+              docs/ops/flywheel-comms/channels/doe-stress-test.jsonl
+            if git diff --cached --quiet; then
+              echo "issue comment posted or channel files unchanged"
+              exit 0
+            fi
+            git commit -m "flywheel(workflow-receipt): record run ${{ github.event.workflow_run.id }}"
             if git push origin HEAD:master; then
               echo "App-authored receipt commit pushed on attempt $attempt"
               exit 0
             fi
-            echo "master advanced during receipt push; retrying"
+            echo "master advanced during receipt push; retrying from latest master"
           done
           echo "receipt commit could not be published after three attempts" >&2
           exit 1

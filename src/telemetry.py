@@ -7,7 +7,7 @@ import time
 
 TELEMETRY_LOG = os.path.abspath(os.environ.get("TERMUX_TELEMETRY_LOG", "agent_telemetry_stream.json"))
 _ALLOWED = {"run_id", "job_id", "request_id", "attempt_id", "parent_id",
-            "adapter", "source_revision", "model", "provider", "outcome", "event"}
+            "adapter", "source_revision", "model", "provider", "outcome", "event", "denial_reason"}
 # Correlation identifiers are metadata; keep prompts, credentials, and arbitrary output elsewhere.
 _SAFE_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,159}$")
 _ENUMS = {

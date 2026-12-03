@@ -349,7 +349,7 @@ def validate_stamp(stamp: dict) -> None:
     require_keys(stamp["provider_model"], ("provider", "model", "version"), "provider_model")
     require_keys(stamp["doe_arm"], ("tournament_id", "tournament_issue", "arm_id", "harness", "set_index", "cumulative_n", "selection_reason", "quota_class"), "doe_arm")
     require_keys(stamp["routing"], ("route", "route_class", "endpoint_id", "selection_reason"), "routing")
-    require_keys(stamp["context_available"], ("repository", "source_ref", "source_sha", "task_ref", "task_body_sha256", "task_body_bytes", "reference_bytes_total", "available_bytes_total", "refs"), "context_available")
+    require_keys(stamp["context_available"], ("repository", "source_ref", "source_sha", "task_ref", "task_title_sha256", "task_title_bytes", "task_body_sha256", "task_body_bytes", "reference_bytes_total", "available_bytes_total", "refs"), "context_available")
     require_keys(stamp["preflight_stamp"], ("captured_at", "host", "resources"), "preflight_stamp")
     require_keys(stamp["preflight_stamp"]["host"], ("hostname", "os", "release", "runner_os", "runner_arch"), "preflight_stamp.host")
     require_keys(stamp["preflight_stamp"]["resources"], ("ram_total_kb", "ram_available_kb", "disk_total_bytes", "disk_free_bytes", "load1", "headroom_ratio", "headroom_state"), "preflight_stamp.resources")
@@ -395,10 +395,10 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Actions workflow reference must agree across the stamp")
 
     context = stamp["context_available"]
-    if not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_body_sha256"]) != 64:
-        raise ValueError("Task and source context fingerprints are required at dispatch")
-    if context["task_body_bytes"] <= 0 or context["reference_bytes_total"] <= 0:
-        raise ValueError("Task body and repository context must have positive byte sizes")
+    if not context["task_ref"] or len(context["source_sha"]) != 40 or len(context["task_title_sha256"]) != 64 or len(context["task_body_sha256"]) != 64:
+        raise ValueError("Task title/body and source context fingerprints are required at dispatch")
+    if context["task_title_bytes"] <= 0 or context["task_body_bytes"] <= 0 or context["reference_bytes_total"] <= 0:
+        raise ValueError("Task title/body and repository context must have positive byte sizes")
     if not isinstance(context["refs"], list) or not context["refs"]:
         raise ValueError("Available context references are required")
     for row in context["refs"]:
@@ -406,7 +406,7 @@ def validate_stamp(stamp: dict) -> None:
         if len(row["sha256"]) != 64 or row["bytes"] < 0:
             raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
     reference_bytes = sum(row["bytes"] for row in context["refs"])
-    if reference_bytes != context["reference_bytes_total"] or context["available_bytes_total"] != context["task_body_bytes"] + reference_bytes:
+    if reference_bytes != context["reference_bytes_total"] or context["available_bytes_total"] != context["task_title_bytes"] + context["task_body_bytes"] + reference_bytes:
         raise ValueError("Available context byte totals must reconcile to the referenced files")
 
     for field in ("prompt_refs", "tool_refs"):
@@ -417,6 +417,8 @@ def validate_stamp(stamp: dict) -> None:
             require_keys(row, ("ref", "sha256"), f"{field}[]")
             if not row["ref"] or len(row["sha256"]) != 64:
                 raise ValueError(f"{field} entries require a reference and SHA-256 fingerprint")
+    if not any(row["sha256"] == context["task_title_sha256"] and row["ref"].endswith(":issue-title") for row in stamp["prompt_refs"]):
+        raise ValueError("Prompt references must include the dispatch-time issue-title fingerprint")
     if not any(row["sha256"] == context["task_body_sha256"] and row["ref"].endswith(":issue-body") for row in stamp["prompt_refs"]):
         raise ValueError("Prompt references must include the dispatch-time issue-body fingerprint")
     if stamp["instance"]["system_prompt"] != {key: stamp["prompt_refs"][0][key] for key in ("ref", "sha256")}:

@@ -1,0 +1,119 @@
+name: KrakenD CE 3.0.6 POC
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/krakend-ce-poc.yml"
+      - "experiments/krakend-ce-poc/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-and-measurement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pull pinned KrakenD CE image
+        run: docker pull krakend:3.0.6
+
+      - name: Validate config with KrakenD CE 3.0.6
+        working-directory: experiments/krakend-ce-poc
+        run: |
+          set -o pipefail
+          docker run --rm \
+            -v "$PWD:/etc/krakend:ro" \
+            krakend:3.0.6 check --lint -t -d -c /etc/krakend/krakend.json \
+            2>&1 | tee "$RUNNER_TEMP/krakend-check.log"
+
+      - name: Start deterministic upstream fixtures
+        working-directory: experiments/krakend-ce-poc
+        run: |
+          python3 mock_upstreams.py > "$RUNNER_TEMP/krakend-mock-upstreams.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/krakend-mock-upstreams.pid"
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:9001/health >/dev/null \
+              && curl --silent --fail http://127.0.0.1:8000/health >/dev/null \
+              && curl --silent --fail http://127.0.0.1:3000/health >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/krakend-mock-upstreams.log"
+          exit 1
+
+      - name: Start KrakenD container
+        working-directory: experiments/krakend-ce-poc
+        run: |
+          set -euo pipefail
+          docker run --detach --name krakend-poc \
+            --add-host=host.docker.internal:host-gateway \
+            --publish 8080:8080 \
+            --volume "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
+            krakend:3.0.6 run --config /etc/krakend/krakend.json
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8080/__health >/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              docker logs krakend-poc
+              exit 1
+            fi
+            sleep 2
+          done
+          mkdir -p results
+          docker image inspect krakend:3.0.6 \
+            --format='image={{index .RepoDigests 0}}' > results/runtime.txt
+          sha256sum krakend.json harness.py mock_upstreams.py verify_results.py \
+            >> results/runtime.txt
+          docker logs krakend-poc > results/krakend-startup.log 2>&1
+
+      - name: Run five alternating measurement blocks
+        working-directory: experiments/krakend-ce-poc
+        run: |
+          set -euo pipefail
+          for block in 1 2 3 4 5; do
+            case "$block" in
+              1|3) order=direct-first ;;
+              2|4) order=proxy-first ;;
+              5) order="$(python3 -c 'import random; print(random.choice(["direct-first", "proxy-first"]))')" ;;
+            esac
+            echo "block=$block order=$order"
+            python3 harness.py \
+              --target all --mode both --order "$order" \
+              --requests 50 --warmup-requests 10 --concurrency 1 \
+              --container krakend-poc --out "results/block-$block"
+          done
+          python3 verify_results.py results
+          docker logs krakend-poc > results/krakend-final.log 2>&1
+
+      - name: Capture diagnostics
+        if: always()
+        run: |
+          mkdir -p experiments/krakend-ce-poc/results
+          docker logs krakend-poc > experiments/krakend-ce-poc/results/krakend-on-exit.log 2>&1 || true
+          cat "$RUNNER_TEMP/krakend-mock-upstreams.log" > experiments/krakend-ce-poc/results/mock-upstreams.log 2>/dev/null || true
+          docker rm --force krakend-poc >/dev/null 2>&1 || true
+          if [ -f "$RUNNER_TEMP/krakend-mock-upstreams.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/krakend-mock-upstreams.pid")" 2>/dev/null || true
+          fi
+
+      - name: Upload runtime and measurement receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: krakend-ce-3.0.6-ci-\${{ github.run_id }}
+          path: |
+            experiments/krakend-ce-poc/results/
+            \${{ runner.temp }}/krakend-check.log
+          if-no-files-found: warn
+          retention-days: 30

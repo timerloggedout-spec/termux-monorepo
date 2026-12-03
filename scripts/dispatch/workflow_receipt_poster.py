@@ -84,8 +84,12 @@ def load_provenance(directory: Path, run: dict) -> dict[str, str]:
     for candidate in candidates:
         if not candidate.is_file():
             continue
-        payload = json.loads(candidate.read_text(encoding="utf-8"))
-        if (str(payload.get("run_id")) == run_id and str(payload.get("run_attempt")) == attempt
+        try:
+            payload = json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(payload, dict) and (str(payload.get("run_id")) == run_id
+                and str(payload.get("run_attempt")) == attempt
                 and payload.get("schema") == "workflow-provenance/v1"):
             stamps = payload.get("stamps")
             if isinstance(stamps, dict):
@@ -104,6 +108,8 @@ def build_receipt(run: dict, provenance: dict[str, str]) -> dict:
     conclusion, head = run.get("conclusion"), run.get("head_sha")
     if not workflow or not run_id or not attempt or not conclusion or not head:
         raise ValueError("workflow_run payload lacks workflow, run id/attempt, conclusion, or head SHA")
+    if not isinstance(head, str) or len(head) != 40 or any(char not in "0123456789abcdef" for char in head.lower()):
+        raise ValueError("workflow_run head SHA is malformed")
     missing = [field for field in PROVENANCE_FIELDS if not str(provenance.get(field, "")).strip()]
     if missing:
         raise ValueError("provenance fields are incomplete: " + ", ".join(missing))

@@ -59,9 +59,10 @@ jobs:
           if "SIGNING_MODE: release-keystore" not in (d.get("body") or ""):
               raise SystemExit("production promotion requires release-keystore signing")
           apks=[a for a in d.get("assets",[]) if a.get("name","").endswith(".apk") and a.get("name","").startswith("fleet-")]
-          if len(apks) != 1:
-              raise SystemExit("target release must contain exactly one fleet APK")
-          print("release candidate: prerelease + release-keystore + one APK")
+          bundles=[a for a in d.get("assets",[]) if a.get("name","").startswith("device-evidence-") and a.get("name","").endswith(".zip")]
+          if len(apks) != 1 or len(bundles) != 1:
+              raise SystemExit("target release must contain one fleet APK and one device evidence ZIP")
+          print("release candidate: prerelease + release-keystore + APK + evidence ZIP")
           '
 
       - name: Bind tag to exact source commit
@@ -82,10 +83,11 @@ jobs:
           set -euo pipefail
           ASSET_DIR="$RUNNER_TEMP/release-assets"
           mkdir -p "$ASSET_DIR"
-          gh release download "$TAG" --pattern 'fleet-*.apk' --dir "$ASSET_DIR"
+          gh release download "$TAG" --pattern 'fleet-*.apk' --pattern 'device-evidence-*.zip' --dir "$ASSET_DIR"
           mapfile -t APK_FILES < <(find "$ASSET_DIR" -maxdepth 1 -type f -name 'fleet-*.apk' -print)
-          test "${#APK_FILES[@]}" -eq 1 || {
-            echo "::error::expected exactly one fleet APK asset"
+          mapfile -t EVIDENCE_FILES < <(find "$ASSET_DIR" -maxdepth 1 -type f -name 'device-evidence-*.zip' -print)
+          test "${#APK_FILES[@]}" -eq 1 && test "${#EVIDENCE_FILES[@]}" -eq 1 || {
+            echo "::error::expected one fleet APK and one device evidence ZIP"
             exit 1
           }
           ARTIFACT_SHA="$(sha256sum "${APK_FILES[0]}" | awk '{print $1}')"
@@ -93,6 +95,7 @@ jobs:
           python3 -B -m unittest discover -s tests -p 'test_device_release_gate.py' -v
           python3 scripts/ci/device_release_gate.py \
             --receipt "$RUNNER_TEMP/device-release-evidence.json" \
+            --evidence-bundle "${EVIDENCE_FILES[0]}" \
             --device-registry ops/devices/registry.json \
             --target-device-id "$TARGET_DEVICE_ID" \
             --artifact-sha256 "$ARTIFACT_SHA" \

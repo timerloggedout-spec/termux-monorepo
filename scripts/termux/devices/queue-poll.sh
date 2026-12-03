@@ -54,7 +54,7 @@ for label, path in (("sync", sync), ("work", work)):
 if sync != work and sync not in work.parents:
     raise SystemExit("work root must remain under sync root")
 PY
-mkdir -p "$SYNC_ROOT" "$WORK_ROOT"
+mkdir -p "$SYNC_ROOT" "$WORK_ROOT" || { log "sync/work roots unavailable; task claim deferred"; exit 0; }
 
 SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
 DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
@@ -106,7 +106,8 @@ if [ "$FREE_MB" -lt "$FLOOR_MB" ]; then
 fi
 
 # Step 3: claim one task (20 s timeout, one retry after a pause).
-WORK="$(mktemp -d "$WORK_ROOT/qp.XXXXXX")"; trap 'rm -rf "$WORK"' EXIT
+WORK="$(mktemp -d "$WORK_ROOT/qp.XXXXXX")" || { log "task scratch unavailable; task claim deferred"; exit 0; }
+trap 'rm -rf "$WORK"' EXIT
 claim_once() {
   curl -s -o "$WORK/claim.json" -w '%{http_code}' --max-time 20 \
     "$DEVICE_QUEUE_URL/tasks/next?role=$ROLE" "${AUTH[@]}" 2>/dev/null
@@ -234,14 +235,22 @@ case "$KIND" in
         RC=$?
       fi
     else
-      TMP_PARENT="$(mktemp -d "$SYNC_ROOT/mirror.XXXXXX")"
-      if git clone --mirror "$REMOTE_URL" "$TMP_PARENT/repo.git" >"$WORK/git.out" 2>&1; then
-        mv "$TMP_PARENT/repo.git" "$MIRROR"
-        rmdir "$TMP_PARENT"
-        RC=0
+      if TMP_PARENT="$(mktemp -d "$SYNC_ROOT/mirror.XXXXXX")"; then
+        if git clone --mirror "$REMOTE_URL" "$TMP_PARENT/repo.git" >"$WORK/git.out" 2>&1; then
+          if mv "$TMP_PARENT/repo.git" "$MIRROR"; then
+            rmdir "$TMP_PARENT" 2>/dev/null || true
+            RC=0
+          else
+            RC=1
+            rm -rf "$TMP_PARENT"
+          fi
+        else
+          RC=$?
+          rm -rf "$TMP_PARENT"
+        fi
       else
-        RC=$?
-        rm -rf "$TMP_PARENT"
+        RC=1
+        echo "sidecar scratch unavailable" >"$WORK/git.out"
       fi
     fi
     set -e

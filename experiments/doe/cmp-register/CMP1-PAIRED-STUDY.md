@@ -54,4 +54,4 @@ Preserve CMP-1's original review point: first 10 scored observations across arms
 
 ## Automation boundary
 
-`scripts/cmp1_census.py` emits a monthly inventory snapshot. It does not run skills or generate paired performance observations. Paired observations are recorded through the schema and reviewed by the CMP register owner.
+`scripts/cmp1_census.py` emits a monthly inventory snapshot. The census emits inventory snapshots; paired performance observations are recorded through the schema and reviewed by the CMP register owner. Paired observations are recorded through the schema and reviewed by the CMP register owner.

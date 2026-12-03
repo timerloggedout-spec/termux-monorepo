@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Keep software correctness, repository validation, local-device availability, experiment admission, and promotion as independent gates. Each gate owns its own evidence and terminal state. A pass in one gate does not imply a pass in another.
+Keep software correctness, repository validation, local-device availability, experiment admission, and promotion as independent gates. Each gate owns its own evidence and terminal state. Each gate result remains independent from every other gate.
 
 ## Gate matrix
 
@@ -27,7 +27,7 @@ Repository evidence is historical context only:
 - `ops/termux-bridge/current.json` records the primary node as `stale`, with its last observed endpoint timestamped 2026-10-22.
 - The `device-heartbeat` branch lookup for the primary and secondary heartbeat records returned 404 during this pass.
 - `docs/icm/objects/platform/blu-b160v-free-services.md` explicitly classifies its device constraint as an operator constraint rather than a live health assertion.
-- This ChatGPT session has no direct Termux/ADB/SSH device-control connector. No live device probe was performed.
+- Direct Termux/ADB/SSH control is unavailable in this ChatGPT session; live device probing remains pending.
 
 The operator observation and repository snapshot therefore establish a degraded availability gate, while the current live device state remains unverified. A fresh device-side status receipt can change that gate independently.
 
@@ -36,9 +36,9 @@ The operator observation and repository snapshot therefore establish a degraded 
 - Pure Brain adapter tests are device-independent. Set the device gate to `not_applicable` for these runs.
 - Repository CI runs on GitHub-hosted infrastructure. Its result is independent of B160V reachability.
 - Device-bound integration checks require a fresh device-originated receipt and a successful transport handshake.
-- Device outages produce `blocked` or `deferred` records with an explicit `device_unavailable` reason. Preserve the assigned treatment and cohort; do not reclassify the event as a reasoning-style failure.
+- Device outages produce `blocked` or `deferred` records with an explicit `device_unavailable` reason. Preserve the assigned treatment and cohort; classify the event as infrastructure availability, distinct from reasoning-style performance.
 - Keep device identity, Android/Termux environment fingerprint, transport path, observation time, and heartbeat freshness separate from provider/model identity.
-- A recovery observation opens the device gate for subsequent work; it does not retroactively pass earlier blocked runs.
+- A recovery observation opens the device gate for subsequent work; earlier blocked runs retain their original terminal state.
 
 ## TSO-003 schema requirement
 
@@ -50,7 +50,7 @@ Add independent gate receipts to the tournament companion envelope. Each receipt
 - optional device identity, transport path, freshness interval, and reason;
 - exact source run or commit identity.
 
-Keep the per-run canonical EXPERIMENT record authoritative. Gate receipts are companion metadata and do not replace EXPERIMENT, ATES, MVT, DoE, QUE/QDesk, or promotion records.
+Keep the per-run canonical EXPERIMENT record authoritative. Gate receipts complement EXPERIMENT, ATES, MVT, DoE, QUE/QDesk, and promotion records.
 
 ## Promotion invariant
 

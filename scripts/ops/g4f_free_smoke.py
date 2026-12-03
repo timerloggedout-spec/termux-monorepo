@@ -74,8 +74,9 @@ def main():
     universe_total = len(entries)
     if universe_total:
         start = args.offset % universe_total
-        entries = (entries + entries)[start : start + args.limit]
-        next_offset = (start + len(entries)) % universe_total
+        count = min(args.limit, universe_total)
+        entries = [entries[(start + index) % universe_total] for index in range(count)]
+        next_offset = (start + count) % universe_total
     else:
         start = 0
         entries = []

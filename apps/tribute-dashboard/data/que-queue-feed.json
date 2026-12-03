@@ -1,6 +1,6 @@
 {
  "schema": "que-queue-feed/v1",
- "generated_at": "2026-12-03T02:25:36Z",
+ "generated_at": "2026-12-03T02:40:46Z",
  "provenance": {
   "producer": "optimizations-assurance (QUE lead) via que-feed-collect",
   "design_input": "Stagefoil \u2014 the desk-flow template brand (Registry issuance PR #4817) \u2014 agent-browser-clerk pattern (D2 candidate B learnings); the Desk as interactive-flow + routing template, agent-operated",
@@ -11,7 +11,7 @@
    "1": {
     "tier": 1,
     "queued": 0,
-    "in_progress": 1,
+    "in_progress": 2,
     "oldest_queued_at": null,
     "by_workflow_queued": {}
    },
@@ -31,17 +31,21 @@
    },
    "4": {
     "tier": 4,
-    "queued": 1,
-    "in_progress": 11,
-    "oldest_queued_at": "2026-12-03T02:25:08Z",
+    "queued": 5,
+    "in_progress": 15,
+    "oldest_queued_at": "2026-12-03T02:39:41Z",
     "by_workflow_queued": {
+     "n8n SHE bridge": 1,
+     "graph-matrix-probe": 1,
+     "que-cadence-kick": 1,
+     "DO Statement Style": 1,
      "Quota Dispatch Tree": 1
     }
    }
   },
   "totals": {
-   "queued": 1,
-   "in_progress": 13
+   "queued": 5,
+   "in_progress": 18
   },
   "wedged_ancient": [
    {
@@ -108,13 +112,13 @@
   "tier_basis": {
    "population": "actions-runs (queued \u2227 in_progress)",
    "explicit": {
-    "1": 1,
+    "1": 2,
     "2": 1,
     "3": 0,
     "4": 0
    },
-   "explicit_total": 2,
-   "default_t4": 12,
+   "explicit_total": 3,
+   "default_t4": 20,
    "unmatched": 0,
    "ancient_excluded": 10,
    "operator_excluded": 1
@@ -1407,67 +1411,67 @@
  },
  "source_freshness": {
   "schema": "que.source-freshness/v1",
-  "generated_at": "2026-12-03T02:25:36Z",
+  "generated_at": "2026-12-03T02:40:46Z",
   "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
   "counts": {
-   "FRESH": 3,
-   "STALE": 1,
+   "STALE": 2,
+   "FRESH": 2,
    "UNVERIFIABLE": 1
   },
   "sources": {
    "que-feed-collect": {
     "source_ref": "ops/que/feeds/que-queue-feed.json",
-    "generated_at": "2026-12-03T02:25:36Z",
-    "observed_at": "2026-12-03T02:25:36Z",
+    "generated_at": "2026-12-03T02:40:46Z",
+    "observed_at": "2026-12-03T02:40:46Z",
     "expected_cadence_min": 10,
     "tolerance_min": 5,
-    "previous_cycle_at": "2026-12-03T02:12:02Z",
-    "cycle_gap_min": 13.6,
-    "health": "FRESH",
+    "previous_cycle_at": "2026-12-03T02:25:36Z",
+    "cycle_gap_min": 15.2,
+    "health": "STALE",
     "health_basis": "gap since previous cycle watermark",
-    "sha": "640b87ce123be3bd3dc328e4674238fda1d71b66",
-    "run_id": "47019547980"
+    "sha": "3b4e156b1436f83b0fbff9261e29b2a9d4cbb8f7",
+    "run_id": "47021587583"
    },
    "dispatch-state-feed": {
     "source_ref": "ops/challenge/dispatch-state-feed.json",
-    "observed_at": "2026-12-03T02:25:36Z",
+    "observed_at": "2026-12-03T02:40:46Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "640b87ce123be3bd3dc328e4674238fda1d71b66",
+    "sha": "3b4e156b1436f83b0fbff9261e29b2a9d4cbb8f7",
     "generated_at": "2026-12-03T02:20:44Z",
-    "age_min": 4.9,
+    "age_min": 20.0,
     "health": "FRESH"
    },
    "stall-gap-feed": {
     "source_ref": "ops/que/feeds/stall-gap-feed.json",
-    "observed_at": "2026-12-03T02:25:36Z",
+    "observed_at": "2026-12-03T02:40:46Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "640b87ce123be3bd3dc328e4674238fda1d71b66",
+    "sha": "3b4e156b1436f83b0fbff9261e29b2a9d4cbb8f7",
     "generated_at": "2026-12-03T02:20:44Z",
-    "age_min": 4.9,
+    "age_min": 20.0,
     "health": "FRESH"
    },
    "opportunity-priority": {
     "source_ref": "ops/que/feeds/opportunity-priority.json",
-    "observed_at": "2026-12-03T02:25:36Z",
+    "observed_at": "2026-12-03T02:40:46Z",
     "expected_cadence_min": 720,
     "tolerance_min": 0,
-    "sha": "640b87ce123be3bd3dc328e4674238fda1d71b66",
+    "sha": "3b4e156b1436f83b0fbff9261e29b2a9d4cbb8f7",
     "generated_at": "2026-12-02T04:32:31Z",
-    "age_min": 1313.1,
+    "age_min": 1328.3,
     "health": "STALE"
    },
    "governor-events": {
     "source_ref": "ops/que/events/governor-events-*.jsonl",
-    "observed_at": "2026-12-03T02:25:36Z",
+    "observed_at": "2026-12-03T02:40:46Z",
     "generated_at": "2026-11-30T10:13:53Z",
-    "age_min": 3851.7,
+    "age_min": 3866.9,
     "expected_cadence_min": null,
     "tolerance_min": null,
     "health": "UNVERIFIABLE",
     "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-    "sha": "640b87ce123be3bd3dc328e4674238fda1d71b66"
+    "sha": "3b4e156b1436f83b0fbff9261e29b2a9d4cbb8f7"
    }
   }
  }

@@ -123,3 +123,9 @@ fresh matching free-entitlement, zero-price, and positive-quota evidence.
 The in-scope quota-allocation defect is resolved by explicitly mapping `local.bonsai_llama_server` under `excluded_services`. Its registry classification is `limit_diagnostic.class=not-a-quota`; host RAM/CPU remains the capacity basis, while provider-quota allocation stays reserved for provider-side entitlements. The generated quota-coverage projection gains the missing Bonsai `service_resources` row. The proposal-workflow assertion remains a separate, unrelated provider-batch blocker.
 
 ⌖validation → ▶ run focused allocation/coverage/dashboard tests and projection checks → ⊗ mechanics evidence only; provider traffic=0 → ⤵ tests=91 passed; allocation=60 pools/169 services/4 excluded; coverage `--check`=PASS; allocation validation=PASS; `git diff --check`=PASS.
+
+⌖account-read evidence → ▶ inspect local and connector paths → ⊗ local credential=missing; Actions-secret-list API=403; repository visibility=public → ⤵ free-account/quota status=`UNPROVEN`; pinned model=`unavailable` (official page, latest provider-served 2026-11-13).
+
+⌖workflow safety → ▶ classify existing diagnostic paths → ⊗ `provider-batch` auto-comment path to #2672; free-counter probes send paid POSTs; bracket snapshot prints usage/credits and stores a 90-day artifact → ⤵ provider-batch/counter/bracket dispatches=held; availability workflow=metadata-only; exact-commit runs=DO Statement Style + Sweep Accountability; provider-batch runs=0; PRs opened=0.
+
+⌖owner action → ▶ supply current OpenRouter key through secure form or provide a private sanitized account-read lane → ⊗ keep credential bytes out of logs → ⤵ verify `is_free_tier=true`, currently served model prompt/completion price=`USD 0`, same-scope remaining quota>0, fresh observed/expiry times; then route existing #3141 through guarded provider-invoke.

@@ -25,6 +25,10 @@ The plan itself was committed as `019f34282f559884bf4c503a346393dbd4a061bf`. A f
 
 The Moneyball PR remains `ahead=19`, `behind=0`, with its current `Validate feeds` run successful. Its separate pytest execution remains outstanding.
 
+## Latest metadata re-fetch
+
+At the latest re-fetch, the monorepo branch is at `d98c4ec5b4cfc3757f3849b971b5534e5ea0c94f`; compare remains `ahead=10`, `behind=66`, with merge base `acf0ab25bf4899e6a2054ec17b38501c66ec4bc5`. The PR metadata currently reports `mergeable=true` (it briefly reported false during recalculation after the documentation push). The behind count and diverged compare remain the synchronization requirement; the mergeable flag is a transient GitHub mergeability assessment and does not replace rebase or validation.
+
 ## Synchronization order
 
 1. **Freeze and re-fetch both refs.** Record the current PR heads, base heads, and the canonical monorepo wallet-ledger blob/hash. Re-run the compare immediately before mutation.

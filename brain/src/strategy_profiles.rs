@@ -214,10 +214,15 @@ pub fn resolve_strategy_profile(
             baseline_profile,
             ProfileResolution::BaselineFallback(reason),
         ),
-        None => (
-            requested_profile.expect("validated requested profile is present"),
-            ProfileResolution::Registered,
-        ),
+        None => match requested_profile {
+            Some(profile) => (profile, ProfileResolution::Registered),
+            None => (
+                baseline_profile,
+                ProfileResolution::BaselineFallback(
+                    ProfileFallbackReason::UnregisteredProfile,
+                ),
+            ),
+        },
     };
 
     let profile = selected.clone();

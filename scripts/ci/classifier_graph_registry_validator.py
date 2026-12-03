@@ -83,7 +83,9 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             }
             if actual_states != expected_states:
                 errors.append(f"classifier estate.states: expected {expected_states}, observed {actual_states}")
-            if isinstance(headlines, dict):
+            if not isinstance(headlines, dict):
+                errors.append("classifier estate.headlines: expected object")
+            else:
                 if headlines.get("estate_units") != len(units):
                     errors.append("classifier estate.headlines.estate_units: mismatch with unit rows")
                 for state, count in actual_states.items():
@@ -97,18 +99,28 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
                 actual_groups.setdefault(name, {"units": 0, "live": 0, "dormant": 0, "dead": 0})
                 actual_groups[name]["units"] += 1
                 state = unit.get("state")
-                if state in {"live", "dormant", "dead"}:
+                if isinstance(state, str) and state in {"live", "dormant", "dead"}:
                     actual_groups[name][state] += 1
             group_rows = estate_ref.get("groups", [])
-            group_names = [item.get("group_name") for item in group_rows if isinstance(item, dict)]
-            if not isinstance(group_rows, list) or len(group_names) != len(group_rows) or not _unique(group_names):
-                errors.append("classifier estate.groups: require unique group names")
+            if not isinstance(group_rows, list):
+                errors.append("classifier estate.groups: expected list")
+                group_rows = []
+            group_names = [
+                item.get("group_name") for item in group_rows
+                if isinstance(item, dict) and isinstance(item.get("group_name"), str)
+            ]
+            if len(group_names) != len(group_rows) or not _unique(group_names):
+                errors.append("classifier estate.groups: require unique string group names")
             expected_groups = {
-                item.get("group_name"): {key: item.get(key) for key in ("units", "live", "dormant", "dead")}
-                for item in group_rows if isinstance(item, dict)
+                item["group_name"]: {key: item.get(key) for key in ("units", "live", "dormant", "dead")}
+                for item in group_rows
+                if isinstance(item, dict) and isinstance(item.get("group_name"), str)
             }
             if actual_groups != expected_groups:
                 errors.append("classifier estate.groups: group counts mismatch with source rows")
+            if sum(group.get("units", 0) for group in expected_groups.values()
+                   if isinstance(group.get("units"), int)) != len(units):
+                errors.append("classifier estate.groups: grouped unit total must match estate unit rows")
         generated_date = _iso_date(estate.get("generated_at"))
         snapshot_date = _iso_date(estate_ref.get("snapshot_date"))
         if generated_date is None or snapshot_date is None or generated_date != snapshot_date:
@@ -135,7 +147,9 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             errors.append("experiment plan.phases: require five uniquely identified phases with non-empty string IDs")
         expected_units = {"classifier_capability", "routing_policy", "composition_graph", "tournament_implementation"}
         comparison_units = plan.get("comparison_units")
-        if not isinstance(comparison_units, list) or set(comparison_units) != expected_units:
+        if (not isinstance(comparison_units, list)
+                or any(not isinstance(value, str) for value in comparison_units)
+                or set(comparison_units) != expected_units):
             errors.append("experiment plan.comparison_units: all four comparison units are required")
         analysis = plan.get("analysis", {})
         if not isinstance(analysis, dict) or analysis.get("missing_observation") != "null" or analysis.get("raw_objectives_preserved") is not True:
@@ -209,7 +223,7 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
                     if not isinstance(role_id, str) or role_id not in role_ids:
                         errors.append(f"{prefix}.roles: unknown role {role_id!r}")
             qualification_state = candidate.get("qualification_state")
-            if qualification_state not in {"role_mapped", "role_mapped_unverified", "unclassified"}:
+            if not isinstance(qualification_state, str) or qualification_state not in {"role_mapped", "role_mapped_unverified", "unclassified"}:
                 errors.append(f"{prefix}.qualification_state: unknown or missing state {qualification_state!r}")
             elif qualification_state == "unclassified" and candidate_roles != ["unclassified"]:
                 errors.append(f"{prefix}.qualification_state: unclassified candidates must use only the unclassified role")
@@ -227,7 +241,7 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             kind = candidate.get("kind")
             if kind == "catalog":
                 catalog_id = candidate.get("catalog_entry_id")
-                if catalog_id not in catalog_ids:
+                if not isinstance(catalog_id, str) or catalog_id not in catalog_ids:
                     errors.append(f"{prefix}.catalog_entry_id: unknown catalog entry {catalog_id!r}")
                 elif catalog_by_id[catalog_id].get("layer") != "model":
                     errors.append(f"{prefix}.catalog_entry_id: model candidate must reference a model-layer catalog entry")

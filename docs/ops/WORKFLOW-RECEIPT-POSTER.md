@@ -33,7 +33,7 @@ Each source workflow writes a workflow-provenance/v1 artifact at dispatch with e
 
 ## Security and idempotency
 
-The workflow_run workflow checks out only master, mints the Termux Fleet Swarm GitHub App token, and reads the completed run's provenance artifact. It never checks out or executes the triggering run's head. The App token grants actions:read, contents:write, and issues:write; commits and issue comments are App-authored.
+The workflow_run workflow accepts only trusted master runs from schedule, workflow_dispatch, issues, and push events. Pull-request run artifacts are excluded. The poster checks out only master, mints the Termux Fleet Swarm GitHub App token, and reads the completed run's provenance artifact. It never checks out or executes the triggering run's head. The App token grants actions:read, contents:write, and issues:write; commits and issue comments are App-authored.
 
 A marker keyed by run_id + run_attempt makes retries idempotent. JSONL channels append one line per run attempt. FLY-001 comments carry the same marker.
 

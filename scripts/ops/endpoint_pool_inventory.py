@@ -21,6 +21,11 @@ from typing import Any, Mapping
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+PROVIDER_FIELDS = frozenset({
+    "enabled", "api_key_env", "auth_method", "base_url", "rate_limit", "timeout",
+    "retry_attempts", "retry_delay", "max_tokens", "temperature", "top_p",
+    "models", "features", "headers", "endpoints", "notes", "thinking_mode", "pow_solver",
+})
 
 
 def _yaml_scalar(value: str) -> Any:
@@ -132,6 +137,14 @@ def parse_provider_config(text: str) -> list[dict[str, Any]]:
         field_match = re.fullmatch(r"    ([A-Za-z0-9_.-]+):(?:\s*(.*))?", line)
         if field_match:
             key, raw_value = field_match.group(1), field_match.group(2) or ""
+            if key not in PROVIDER_FIELDS:
+                raise ValueError(f"provider {current['provider']} has an unsupported field: {key}")
+            if key == "endpoints" and raw_value.strip():
+                raise ValueError(f"provider {current['provider']} inline endpoint mappings are unsupported")
+            if in_endpoints and raw_value.strip():
+                candidate = _yaml_scalar(raw_value)
+                if isinstance(candidate, str) and candidate.startswith("/"):
+                    raise ValueError(f"provider {current['provider']} has a malformed endpoint declaration")
             in_endpoints = key == "endpoints" and not raw_value.strip()
             if key in {"base_url", "enabled"}:
                 current[key] = _yaml_scalar(raw_value)
@@ -275,8 +288,8 @@ def build_inventory(
             raise ValueError("G4F snapshot providers_ok keys must be strings")
         _snapshot_count(count, f"providers_ok.{provider}")
     for row in endpoints:
-        if (not isinstance(row, dict) or not isinstance(row.get("provider"), str)
-                or not isinstance(row.get("model"), str)):
+        if (not isinstance(row, dict) or not isinstance(row.get("provider"), str) or not row["provider"]
+                or not isinstance(row.get("model"), str) or not row["model"]):
             raise ValueError("G4F snapshot has an invalid endpoint row")
 
     config_provider_states: dict[str, Any] = {}

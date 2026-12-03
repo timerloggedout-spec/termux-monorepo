@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 import tempfile
 import threading
@@ -12,6 +13,10 @@ from contextlib import redirect_stdout
 from typing import Any, Mapping
 
 _ALLOWED = {"task", "model", "max_loops", "number_agents", "execute", "run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision", "provider"}
+# Same type/character rules as sanitize_correlation in src/telemetry.py: a value
+# that telemetry would silently drop must be rejected here instead.
+_CORRELATION_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,159}$")
+_CORRELATION_FIELDS = ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "source_revision")
 _EXECUTION_LOCK = threading.Lock()
 SOURCE_REVISION = "8ec7948ce6e8ab28c4454d6c2c3187a735672067"
 
@@ -43,6 +48,10 @@ def validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
     for name, value, upper in (("max_loops", loops, 3), ("number_agents", agents, 2)):
         if type(value) is not int or not 1 <= value <= upper:
             raise ValueError(f"{name} must be an integer from 1 to {upper}")
+    for name in _CORRELATION_FIELDS:
+        value = config.get(name)
+        if value is not None and (not isinstance(value, str) or not _CORRELATION_VALUE.fullmatch(value)):
+            raise ValueError(f"{name} must be a string matching the telemetry correlation pattern")
     execute = config.get("execute", False)
     if type(execute) is not bool:
         raise TypeError("execute must be bool")

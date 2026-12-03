@@ -54,6 +54,7 @@ class EndpointPoolInventoryTests(unittest.TestCase):
             (root / ".github/connectors/llm_providers.yaml").write_text(
                 'llm_providers:\n  alpha:\n    enabled: true\n    base_url: "https://shared.example.test/v1"\n    endpoints:\n      chat: "/chat"\n', encoding="utf-8")
             (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({
+                "schema": "g4f-working-endpoints/v1",
                 "probed_at": "2026-11-01T00:00:00Z",
                 "universe": {"providers_total": 3, "fork_pairs_distinct": 42, "upstream_pairs": 48, "pairs_total": 90},
                 "attempted": 90,
@@ -85,7 +86,11 @@ class EndpointPoolInventoryTests(unittest.TestCase):
             (root / ".github/connectors").mkdir(parents=True)
             (root / "data/g4f-working").mkdir(parents=True)
             (root / ".github/connectors/llm_providers.yaml").write_text("llm_providers:\n", encoding="utf-8")
-            (root / "data/g4f-working/working-endpoints.json").write_text("{}", encoding="utf-8")
+            (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({
+                "schema": "g4f-working-endpoints/v1", "probed_at": "2026-11-01T00:00:00Z",
+                "universe": {"providers_total": 0, "fork_pairs_distinct": 0, "upstream_pairs": 0, "pairs_total": 0},
+                "attempted": 0, "inference_ok": 0, "providers_ok": {}, "endpoints": [],
+            }), encoding="utf-8")
             result = build_inventory(root, catalog_endpoints={}, admission_endpoints={}, runtime_snapshot={
                 "schema": "runtime-transport-observation/v1",
                 "observed_at": "2026-12-03T20:00:00Z",
@@ -116,13 +121,27 @@ class EndpointPoolInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "endpoint declaration"):
             parse_provider_config('llm_providers:\n  alpha:\n    base_url: "https://alpha.example.test"\n    endpoints:\n       chat: "/chat"\n')
 
+    def test_g4f_snapshot_rejects_missing_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".github/connectors").mkdir(parents=True)
+            (root / "data/g4f-working").mkdir(parents=True)
+            (root / ".github/connectors/llm_providers.yaml").write_text("llm_providers:\n", encoding="utf-8")
+            (root / "data/g4f-working/working-endpoints.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "G4F snapshot schema"):
+                build_inventory(root, catalog_endpoints={}, admission_endpoints={})
+
     def test_g4f_snapshot_rejects_non_object_endpoint_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / ".github/connectors").mkdir(parents=True)
             (root / "data/g4f-working").mkdir(parents=True)
             (root / ".github/connectors/llm_providers.yaml").write_text("llm_providers:\n", encoding="utf-8")
-            (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({"endpoints": [None]}), encoding="utf-8")
+            (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({
+                "schema": "g4f-working-endpoints/v1", "probed_at": "2026-11-01T00:00:00Z",
+                "universe": {"providers_total": 0, "fork_pairs_distinct": 0, "upstream_pairs": 0, "pairs_total": 0},
+                "attempted": 0, "inference_ok": 0, "providers_ok": {}, "endpoints": [None],
+            }), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "G4F snapshot"):
                 build_inventory(root, catalog_endpoints={}, admission_endpoints={})
 

@@ -9,6 +9,7 @@ from deepcli.llm.adapters.gemini import (
     _decision_schema,
 )
 from deepcli.observatory.decide import decide_check, rubric_questions
+from deepcli.observatory.dispatch import assert_decision_free_only
 
 
 def _transport(url, headers, payload):
@@ -103,6 +104,18 @@ def test_gemini_decide_rejects_oversized_input_before_transport():
             "x" * (MAX_DECISION_INPUT_CHARS + 1),
             {"quality": {"type": "score"}},
         ))
+
+
+def test_decision_free_only_rejects_unapproved_provider_and_custom_endpoint():
+    with pytest.raises(SystemExit, match="outside the approved free-tier"):
+        assert_decision_free_only("systemone", "", "", False)
+    with pytest.raises(SystemExit, match="custom decision endpoints"):
+        assert_decision_free_only("gemini", "", "https://custom.example", False)
+
+
+def test_decision_free_only_accepts_allowlisted_gemini_models():
+    assert_decision_free_only("gemini", "gemini-2.5-flash", "", False)
+    assert_decision_free_only("gemini", "gemini-2.0-flash", "", False)
 
 
 def test_decide_check_records_provider_failure_without_retry(monkeypatch):

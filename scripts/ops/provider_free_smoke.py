@@ -10,7 +10,6 @@ import os
 from pathlib import Path
 import sys
 import tempfile
-import urllib.error
 import urllib.request
 
 BASE = "https://openrouter.ai/api/v1"
@@ -32,13 +31,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def request(path, token, payload=None):
-    if path not in {"/key", "/models", "/chat/completions"}:
-        raise ValueError("invalid_endpoint")
+    if path != "/models" or payload is not None:
+        raise ValueError("get_only_endpoint_required")
     req = urllib.request.Request(
-        BASE + path, data=None if payload is None else json.dumps(payload).encode(),
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json",
-                 "Content-Type": "application/json", "User-Agent": "provider-free-smoke/1"},
-        method="GET" if payload is None else "POST")
+        BASE + path, headers={"Authorization": f"Bearer {token}", "Accept": "application/json",
+                              "User-Agent": "provider-free-smoke/1"}, method="GET")
     with urllib.request.build_opener(NoRedirect).open(req, timeout=TIMEOUT) as response:
         body = response.read(MAX_BYTES + 1)
         if len(body) > MAX_BYTES:
@@ -93,10 +90,20 @@ def quota_decision(observation, now=None):
             or observation.get("provider_family") != "openrouter"
             or observation.get("source") != provider_quota_service.OPENROUTER_KEY_URL
             or observation.get("scope") != "key:primary"
-            or observation.get("scope_status") != "credential_selected_key_account_identity_unverified"
             or observation.get("status") != "observed"
             or observation.get("request_quota") != "observed"):
         return "quota_observation_unverified", False, False, False
+    identity = observation.get("account_identity")
+    if (observation.get("scope_status") != "credential_selected_key_provider_identity_verified"
+            or not isinstance(identity, dict)
+            or identity.get("status") != "confirmed"
+            or not isinstance(identity.get("account_scope_id"), str)
+            or not identity["account_scope_id"].startswith("hmac-sha256:")
+            or len(identity["account_scope_id"]) != len("hmac-sha256:") + 64
+            or any(char not in "0123456789abcdef" for char in identity["account_scope_id"].removeprefix("hmac-sha256:"))
+            or identity.get("source_url") != provider_quota_service.OPENROUTER_KEY_URL
+            or identity.get("observed_at") != observation.get("observed_at")):
+        return "independent_account_identity_unverified", False, False, False
     signals = observation.get("signals")
     if not isinstance(signals, dict) or signals.get("openrouter_is_free_tier") is not True:
         return "free_account_unverified", False, False, False
@@ -126,7 +133,7 @@ def _apply_quota_observation(report, observation):
 
 
 def observe_get_only(token):
-    """Read exact catalog pricing and key-level quota; never infer account identity."""
+    """Read exact catalog pricing and key-level quota; retain identity only as a private opaque scope."""
     observed_at = dt.datetime.now(dt.timezone.utc)
     evidence = {
         "schema": "provider-get-only-evidence/v1",
@@ -136,7 +143,8 @@ def observe_get_only(token):
         "scope": {"kind": "credential_selected_key",
                   "alias": "key:primary",
                   "source_scope_status": None,
-                  "account_identity_status": "unverified"},
+                  "account_identity_status": "unverified",
+                  "account_scope_id": None},
         "free_tier": {"status": "unverified", "is_free_tier": None,
                        "source_url": provider_quota_service.OPENROUTER_KEY_URL,
                        "observed_at": None},
@@ -145,11 +153,20 @@ def observe_get_only(token):
                   "source_url": provider_quota_service.OPENROUTER_KEY_URL,
                   "observed_at": None, "valid_until": None,
                   "used": None, "limit": None, "remaining": None},
+        "endpoint_headroom": {"verified": False,
+                              "endpoint_url": BASE + "/chat/completions",
+                              "bucket_key": "free_model_daily_requests",
+                              "unit": "requests", "source_url": provider_quota_service.OPENROUTER_KEY_URL,
+                              "observed_at": None,
+                              "reason": "shared_free_model_pool_is_not_endpoint_specific"},
         "pricing": {"verified": False, "currency": "USD",
                     "source_url": BASE + "/models", "observed_at": None,
                     "prompt": None, "completion": None},
         "qualification": {"decision": "HOLD",
                           "missing_fields": ["independent_account_identity",
+                                             "free_account_entitlement",
+                                             "usd_zero_input_output_prices",
+                                             "same_scope_positive_request_quota",
                                              "endpoint_specific_request_headroom"]},
     }
     if not token:
@@ -163,6 +180,13 @@ def observe_get_only(token):
             if isinstance(quota, dict) else None
         evidence["free_tier"]["observed_at"] = quota.get("observed_at") if isinstance(quota, dict) else None
         signals = quota.get("signals") if isinstance(quota, dict) else None
+        identity = quota.get("account_identity") if isinstance(quota, dict) else None
+        if (isinstance(identity, dict) and identity.get("status") == "confirmed"
+                and isinstance(identity.get("account_scope_id"), str)):
+            evidence["scope"].update(account_identity_status="confirmed",
+                                     account_scope_id=identity["account_scope_id"])
+        if isinstance(quota, dict) and isinstance(quota.get("observed_at"), str):
+            evidence["endpoint_headroom"]["observed_at"] = quota["observed_at"]
         if isinstance(signals, dict) and type(signals.get("openrouter_is_free_tier")) is bool:
             evidence["free_tier"].update(status="observed",
                                          is_free_tier=signals["openrouter_is_free_tier"])
@@ -197,13 +221,22 @@ def observe_get_only(token):
     except (OSError, ValueError, TypeError, KeyError):
         evidence["qualification"].setdefault("reason", "catalog_observation_unavailable")
 
-    if (evidence["free_tier"]["is_free_tier"] is True
-            and evidence["quota"]["verified"]
-            and evidence["pricing"]["verified"]
-            and evidence["quota"]["positive_remaining"]):
-        evidence["qualification"]["reason"] = "account_identity_and_endpoint_headroom_unverified"
+    missing = evidence["qualification"]["missing_fields"]
+    if evidence["scope"]["account_identity_status"] == "confirmed":
+        missing.remove("independent_account_identity")
+    if evidence["free_tier"]["is_free_tier"] is True:
+        missing.remove("free_account_entitlement")
+    if evidence["pricing"]["verified"]:
+        missing.remove("usd_zero_input_output_prices")
+    if evidence["quota"]["verified"] and evidence["quota"]["positive_remaining"]:
+        missing.remove("same_scope_positive_request_quota")
+    if evidence["free_tier"]["is_free_tier"] is True and evidence["quota"]["verified"] \
+            and evidence["quota"]["positive_remaining"] and evidence["pricing"]["verified"]:
+        evidence["qualification"]["reason"] = "endpoint_specific_request_headroom_unverified"
     elif evidence["quota"]["verified"] and not evidence["quota"]["positive_remaining"]:
         evidence["qualification"]["reason"] = "free_model_quota_exhausted"
+    elif evidence["scope"]["account_identity_status"] != "confirmed" and "reason" not in evidence["qualification"]:
+        evidence["qualification"]["reason"] = "independent_account_identity_unverified"
     return evidence
 
 
@@ -215,6 +248,7 @@ def get_only_status(evidence):
 
 
 def observe(token, execute=False):
+    """Legacy inference switch is held; production work must use the #5587 gate."""
     report = {"schema": "provider-free-smoke/v2", "provider": "openrouter",
               "credential_environment": "OPENROUTER_API_KEY", "credential_present": bool(token),
               "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -229,65 +263,15 @@ def observe(token, execute=False):
     if not token:
         report["reason"] = "missing_secret"
         return report
-    stage = "quota"
-    try:
-        first_quota = provider_quota_service.observe_service("openrouter.key", token, scope="key:primary")
-        quota_reason = _apply_quota_observation(report, first_quota)
-        if quota_reason:
-            report["reason"] = quota_reason
-            return report
-        # Do not persist labels, balances, quotas, identifiers, or account responses.
-        stage = "catalog"
-        models = request("/models", token).get("data")
-        matches = [row for row in models if isinstance(row, dict) and row.get("id") == MODEL] if isinstance(models, list) else []
-        if len(matches) != 1 or not free_model(matches[0]):
-            report["reason"] = "exact_zero_price_model_unverified"
-            return report
-        report["zero_price_verified"] = True
-        # Re-read immediately before the POST: no reservation exists, and another
-        # job may consume the credential-scoped daily free-model request pool.
-        stage = "quota"
-        final_quota = provider_quota_service.observe_service("openrouter.key", token, scope="key:primary")
-        quota_reason = _apply_quota_observation(report, final_quota)
-        if quota_reason:
-            report["reason"] = quota_reason
-            return report
-        payload = {"model": MODEL, "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
-                   "max_tokens": 16, "stream": False,
-                   "provider": {"allow_fallbacks": False, "require_parameters": True,
-                                "max_price": {"prompt": 0, "completion": 0, "request": 0, "image": 0}}}
-        stage = "inference"
-        report.update(inference_attempted=True, completion_requests=1)
-        value = request("/chat/completions", token, payload)
-        # Never persist a response body or any provider-supplied identifiers.
-        choices = value.get("choices")
-        content = choices[0].get("message", {}).get("content") if isinstance(choices, list) and choices and isinstance(choices[0], dict) and isinstance(choices[0].get("message"), dict) else None
-        usage = value.get("usage")
-        if value.get("error") or value.get("model") not in {MODEL, MODEL.removesuffix(":free")} or not isinstance(content, str) or content.strip() != "OK":
-            report["reason"] = "inference_response_unverified"
-            return report
-        if not isinstance(usage, dict) or not zero(usage.get("cost")):
-            report["reason"] = "inference_zero_cost_receipt_unverified"
-            return report
-        report.update(inference_ok=True, reason="verified_zero_cost_smoke", observed_cost_zero=True)
-    except urllib.error.HTTPError as exc:
-        report["reason"] = f"{stage}_http_{exc.code}"
-        if exc.code == 429:
-            # The original receipt lost the cause. Never persist raw error data.
-            if __package__:
-                from scripts.ops.provider_free_diagnostics import classify_http_error
-            else:
-                from provider_free_diagnostics import classify_http_error
-            report["rate_limit_diagnostic"] = classify_http_error(exc)
-    except (OSError, ValueError, TypeError, KeyError, IndexError):
-        report["reason"] = f"{stage}_transport_or_response_failure"
+    report["reason"] = "endpoint_specific_request_headroom_unverified"
     return report
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--execute", action="store_true")
+    modes.add_argument("--execute", action="store_true",
+                       help="deprecated; returns HOLD and never sends inference")
     modes.add_argument("--get-only", action="store_true",
                        help="read /key and /models only; never post inference")
     parser.add_argument("--output", required=True)

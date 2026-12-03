@@ -34,21 +34,47 @@ rule 5), never as designed results.
 ## Production workload and admission evidence
 
 Production DoE uses existing, real, live-directed work from
-`termux-monorepo` and Tribute Lanes: their Issues, PRs, and registered
-FlyWheel tasks. Dispatch the actual task through QDesk selection, the
-router/runtime, and the normal telemetry path. The existing `entry`,
+`termux-monorepo` and Tribute Lanes: their actual Issues, PRs, and registered
+FlyWheel tasks only. Exercise the whole path from growing provider/model
+catalog harvesting and projection, through QDesk selection and dispatch,
+router/runtime, telemetry and provenance, to DoE scoring. Dispatch the actual
+task through QDesk selection, the router/runtime, and the normal telemetry
+path. Inventory is not runtime qualification; retain all inventory rows,
+including G4F, Puter, and `REFERENCE_ONLY`, without treating their presence
+or free-tier labels as callable endpoints. The existing `entry`,
 `task_ref`, `trigger`, and `evidence_ref` must resolve the source lane and
 durable work-item ID through dispatch and close. Do not invent synthetic
 work items or count a mock/fixture/census smoke as production completion.
-
-Before each provider POST, admission must bind the exact provider and model
-to one account scope and cite fresh proof of (a) free-account entitlement,
-(b) USD 0 input and output prices, and (c) positive remaining quota in that
-same scope. Keep source, observed/expiry times, quota unit/window, and
-admission outcome in the linked evidence record; retain no provider secrets.
-Missing or stale proof is blocked/`NOT_ESTABLISHED`, not a zero-cost or
-zero-quota inference. A dispatch without attributable admission evidence
-cannot support a production-verification claim.
+The trusted default-branch `provider-batch.yml` observer derives catalog
+providers from `scripts.provider_model_catalog.ENDPOINTS` (29 provider-level
+catalog adapters/URLs at this revision). This transport-observer set is
+distinct from the provider×model endpoint census and the service inventory.
+Manual runs remain GET-only; preserve G4F, Puter, and every `REFERENCE_ONLY`
+row as metadata. Current production router callers omit the optional
+`provider-model-catalog/v5` projection, so observed catalog rows do not select
+or qualify a route.
+No production run or provider POST is permitted until every applicable exact
+endpoint gate passes. Before each POST, admission must bind the exact
+reviewed endpoint and exact provider/model to one account scope, establish
+explicit suitability for the intended role, and cite fresh proof of (a)
+free-account entitlement, (b) exactly USD 0 input and output prices, (c)
+positive H0 quota, and (d) positive endpoint-specific request headroom for the
+resolved HTTPS endpoint in that same scope. Headroom must be fresh and
+source-linked, based on a live read or a coverage-stamped upper bound; a
+shared account/provider pool is insufficient. Keep source, observed/expiry
+times, quota unit/window, endpoint identity, and admission outcome in the
+linked evidence record; retain no provider secrets. OpenRouter `/key` can return
+`creator_user_id`, `organization_id`, and `workspace_id`, but they may be
+absent or null and do not alone establish route qualification.
+`free_model_daily_requests` is a shared free-model pool, not endpoint-specific
+request headroom. These route-admission requirements apply to every provider
+POST. For #5587, also require pre-registration, source-bound receipts, and its
+attempt rules; shared-pool figures cannot satisfy the endpoint-headroom gate.
+Missing, stale, ambiguous, or mismatched proof is blocked/`NOT_ESTABLISHED`,
+not a zero-cost or zero-quota inference.
+A dispatch without attributable admission evidence cannot support a
+production-verification claim. Mock/synthetic tests validate mechanics only,
+not provider availability or task success.
 
 Keep these measures distinct in reports and score inputs: provider/service
 records; provider/model pairs; wired endpoints; selectable arms;

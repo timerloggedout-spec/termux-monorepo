@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
+import hmac
 import json
 import math
 from collections.abc import Callable, Mapping
@@ -64,7 +66,7 @@ def _valid_transport(api_key: str, request: Callable[..., Any], timeout: float) 
 
 def observe_openrouter_key(api_key: str, request: Callable[..., Any], *,
                            observed_at: str, scope: str, timeout: float = 5.0) -> dict[str, Any]:
-    """Keep only documented counters and explicit monetary budget fields."""
+    """Keep counters and reduce any provider-returned account IDs to a private HMAC scope."""
     unknown = _unknown(observed_at, scope, "openrouter")
     if not _valid_transport(api_key, request, timeout):
         return unknown
@@ -81,6 +83,33 @@ def observe_openrouter_key(api_key: str, request: Callable[..., Any], *,
         data = payload.get("data")
         if not isinstance(data, Mapping):
             return unknown
+        identity_fields: dict[str, str] = {}
+        for field in ("creator_user_id", "organization_id", "workspace_id"):
+            value = data.get(field)
+            if type(value) is int and value >= 0:
+                text = str(value)
+            elif isinstance(value, str):
+                text = value.strip()
+            else:
+                continue
+            if (text and len(text) <= 256
+                    and not any(ord(char) < 32 or ord(char) == 127 for char in text)):
+                identity_fields[field] = text
+        account_identity = None
+        if identity_fields:
+            canonical = json.dumps(identity_fields, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+            digest = hmac.new(
+                api_key.encode("ascii"),
+                b"openrouter-account-scope/v1\0" + canonical.encode("utf-8"),
+                hashlib.sha256,
+            ).hexdigest()
+            account_identity = {
+                "status": "confirmed",
+                "account_scope_id": "hmac-sha256:" + digest,
+                "identity_fields": sorted(identity_fields),
+                "source_url": OPENROUTER_KEY_URL,
+                "observed_at": observed_at,
+            }
         signals: dict[str, Any] = {}
         counters = data.get("free_model_daily_requests")
         if isinstance(counters, Mapping):
@@ -110,10 +139,16 @@ def observe_openrouter_key(api_key: str, request: Callable[..., Any], *,
         tier = data.get("is_free_tier")
         if type(tier) is bool:
             signals["openrouter_is_free_tier"] = tier
-        substantive = any(value is not None for key, value in signals.items()
-                          if key != "openrouter_effective_budget_resets_at")
-        return {"provider_family": "openrouter", "observed_at": observed_at,
-                "scope": scope, "scope_status": "caller_declared_unverified", "signals": signals,
-                "status": "observed" if substantive else "unknown"}
+        substantive = (account_identity is not None or any(
+            value is not None for key, value in signals.items()
+            if key != "openrouter_effective_budget_resets_at"))
+        result = {"provider_family": "openrouter", "observed_at": observed_at,
+                  "scope": scope,
+                  "scope_status": ("credential_selected_key_provider_identity_verified"
+                                   if account_identity else "caller_declared_unverified"),
+                  "signals": signals, "status": "observed" if substantive else "unknown"}
+        if account_identity:
+            result["account_identity"] = account_identity
+        return result
     except Exception:
         return unknown

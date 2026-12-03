@@ -185,49 +185,9 @@ def _valid_endpoint_headroom(
     endpoint_url: str,
     now: dt.datetime,
 ) -> tuple[bool, str]:
-    if (not isinstance(quota_document, dict)
-            or quota_document.get("schema") != "provider-quota-evidence/v1"
-            or not isinstance(quota_document.get("entries"), list)):
-        return False, "headroom_unverified"
-    rows = [row for row in quota_document["entries"] if isinstance(row, dict)
-            and row.get("provider") == provider and row.get("model") == model]
-    if len(rows) != 1:
-        return False, "headroom_unverified"
-    quota = rows[0]
-    headroom = quota.get("endpoint_headroom")
-    if (quota.get("account_scope_id") != account_scope_id
-            or not isinstance(headroom, dict)
-            or headroom.get("endpoint_url") != endpoint_url
-            or headroom.get("account_scope_id") != account_scope_id
-            or headroom.get("unit") != "requests"
-            or not _nonempty_text(headroom.get("bucket_key"), limit=240)
-            or not _fresh_source(headroom, now)):
-        return False, "headroom_unverified"
-    remaining = headroom.get("remaining_requests")
-    quota_remaining = quota.get("remaining")
-    if (type(remaining) is not int or remaining < 1
-            or type(quota_remaining) is not int or remaining > quota_remaining):
-        return False, "headroom_unverified"
-    basis = headroom.get("basis")
-    if basis == "live":
-        if (remaining != quota_remaining or headroom.get("source_url") != quota.get("source_url")
-                or headroom.get("observed_at") != quota.get("observed_at")):
-            return False, "headroom_unverified"
-        return True, ""
-    if basis != "coverage_stamped_upper_bound":
-        return False, "headroom_unverified"
-    stamp = headroom.get("coverage_stamp")
-    upper_bound = stamp.get("upper_bound_requests") if isinstance(stamp, dict) else None
-    if (not isinstance(stamp, dict) or stamp.get("status") != "confirmed"
-            or stamp.get("endpoint_url") != endpoint_url
-            or stamp.get("account_scope_id") != account_scope_id
-            or stamp.get("unit") != "requests"
-            or type(upper_bound) is not int or upper_bound != remaining
-            or not _fresh_source(stamp, now)
-            or not isinstance(stamp.get("sha256"), str)
-            or re.fullmatch(r"[0-9a-fA-F]{64}", stamp["sha256"]) is None):
-        return False, "headroom_unverified"
-    return True, ""
+    return provider_invoke.valid_endpoint_headroom(
+        quota_document, provider, model, account_scope_id, endpoint_url, now
+    )
 
 
 def _valid_attempt_one_receipt(
@@ -379,6 +339,14 @@ class EndpointGateSession:
                 or prereg_endpoint.get("provider") != provider
                 or prereg_endpoint.get("model") != model):
             return {"decision": "HOLD", "reason": "preregistration_endpoint_mismatch"}
+        try:
+            resolved_url, secret_names, _, _ = provider_invoke.resolve_provider(provider)
+        except Exception:
+            resolved_url, secret_names = None, ()
+        if (not isinstance(endpoint, Mapping) or endpoint.get("url") != resolved_url
+                or not isinstance(secret_names, (tuple, list))
+                or endpoint.get("secret_env") not in secret_names):
+            return {"decision": "HOLD", "reason": "provider_route_unverified"}
         return evaluate_gate(
             self.preregistration, self.quota_document, attempt=self.attempt,
             receipt=self.receipt, quota_path=self.quota_path,

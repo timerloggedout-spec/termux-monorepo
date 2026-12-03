@@ -48,6 +48,10 @@ inputs:
     description: 'Topology policy: single | series | dynamic | parallel | nested | co-working | volley'
     required: false
     default: 'single'
+  catalog-file:
+    description: 'Optional local provider-model-catalog/v5 JSON projection input'
+    required: false
+    default: ''
 
 outputs:
   provider:
@@ -108,6 +112,7 @@ runs:
         TARGET_SHA: ${{ inputs.target-sha }}
         CURRENT_SHA: ${{ inputs.current-sha }}
         ROUTING_MODE: ${{ inputs.routing-mode }}
+        MODEL_ROUTER_CATALOG_FILE: ${{ inputs.catalog-file }}
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
         FELO_AI_API: ${{ inputs.felo-api-key }}
         OMNI_API_KEY: ${{ inputs.omni-api-key }}

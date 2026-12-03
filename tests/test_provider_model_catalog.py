@@ -229,6 +229,27 @@ def test_authorized_hf_token_alias_retains_precedence():
     assert "secrets.HF_API_TOKEN || secrets.HF_TOKEN" in workflow
 
 
+def test_manual_observer_tracks_full_dynamic_endpoint_registry_without_inference():
+    from pathlib import Path
+    import yaml
+
+    workflow = yaml.safe_load(Path(".github/workflows/provider-batch.yml").read_text())
+    observer = next(
+        step
+        for step in workflow["jobs"]["observe"]["steps"]
+        if step.get("name") == "Observe official catalogs without inference or routing changes"
+    )
+    required_secret_env = {
+        provider_model_catalog.RESOLVE_SECRET_NAMES[provider][0]
+        for provider in provider_model_catalog.ENDPOINTS
+    }
+    assert required_secret_env <= set(observer["env"])
+    assert "from scripts.provider_model_catalog import ENDPOINTS" in observer["run"]
+    assert 'provider_model_catalog.py --providers "$providers"' in observer["run"]
+    assert "chat/completions" not in observer["run"]
+    assert "model_router" not in observer["run"]
+
+
 def test_new_official_catalog_endpoints_are_pinned_and_exact():
     assert provider_model_catalog.ENDPOINTS["aion"] == "https://api.aionlabs.ai/v1/models"
     assert provider_model_catalog.ENDPOINTS["llm7"] == "https://api.llm7.io/v1/models"

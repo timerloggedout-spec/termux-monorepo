@@ -218,22 +218,50 @@ FLY-006 for generic coordination.
 The provider inventory is a growing universe, not a fixed list or a routing
 allowlist. The owner-mandated floor of 172 service records is a minimum, not
 a cap; retain harvested G4F and Puter records and preserve `REFERENCE_ONLY`
-semantics. Such records remain visible in discovery and inventory, but their
-presence or a static free-tier label does not make them callable. Keep
-service records, provider/model pairs, wired endpoints, selectable arms,
+semantics. Inventory is not runtime qualification: such records remain
+visible in discovery and inventory, but their presence or a static free-tier
+label does not make them callable. Runtime entry requires an exact reviewed
+endpoint, fresh exact provider/model/account free-entitlement evidence,
+exactly USD 0 input and output prices, positive quota in that same account
+scope, fresh positive endpoint-specific request headroom bound to the exact
+reviewed HTTPS endpoint and same account scope, and explicit suitability for
+the intended role. Keep service records, provider/model pairs, wired endpoints, selectable arms,
 dispatch-qualified routes, dispatches, invocation verdicts, task-completion
 proofs, agent-loop proofs, and scored work units as separate counts.
 
-Before any provider POST, the exact provider × model × account must have
-fresh, source-linked proof of a free account entitlement, exactly USD 0 for
-both input and output pricing, and positive remaining quota bound to that
-same account scope. Unknown, stale, paid, mismatched, ambiguous, or exhausted
-routes are denied before POST; no fallback or retry can turn a denial into
-admission. A route is production-qualified only while all three proofs are
-current. An invocation verdict is not task completion; a dispatch or
-agent-loop result is not a scored outcome unless the real work item and its
-close evidence are attributable to that run. Mock-only and synthetic runs
-validate mechanics, never production availability or task success.
+The trusted default-branch `provider-batch.yml` observer derives its provider
+list from `scripts.provider_model_catalog.ENDPOINTS` (29 provider-level catalog
+adapters/URLs at this revision). This transport-observer set is distinct from
+the provider×model endpoint census and the 173-row provider-service inventory.
+Manual dispatch performs catalog GETs only; preserve every service record,
+including G4F, Puter, and `REFERENCE_ONLY`, as eligible metadata. The optional
+`provider-model-catalog/v5` projection remains outside current production
+router callers; catalog prices and capabilities remain metadata until exact
+route admission passes.
+
+No production run or provider POST is permitted until every applicable exact
+endpoint gate passes. Before POST, the exact reviewed endpoint and provider ×
+model × account must have fresh, source-linked proof of a free account
+entitlement, exactly USD 0 for both input and output pricing, positive
+remaining H0 quota and positive endpoint-specific request headroom bound to
+the resolved HTTPS endpoint and that same account scope, and explicit positive
+finite suitability for the declared role. Headroom must be fresh and source-
+linked under either a live read or a coverage-stamped upper bound; a shared
+provider/account pool does not establish endpoint headroom. Unknown, stale,
+paid, mismatched, ambiguous, or exhausted routes are denied before POST; no
+fallback or retry can turn a denial into admission. A route is production-
+qualified only while every gate remains current. OpenRouter `/key` may return
+account identifiers such as `creator_user_id`, `organization_id`, or
+`workspace_id`, but any may be absent or null; these fields alone do not
+qualify an account, route, or endpoint.
+`free_model_daily_requests` is a shared free-model request pool, not
+endpoint-specific headroom and cannot prove it. These endpoint-headroom rules
+apply to every production provider POST, not only #5587. For #5587, also
+require pre-registration and source-bound receipts under its attempt rules;
+shared-pool totals are not a substitute. An invocation verdict is not task
+completion; a dispatch or agent-loop result is not a scored outcome unless the
+real work item and its close evidence are attributable to that run. Mock-only and synthetic runs
+validate mechanics only, never production availability or task success.
 
 ### Mandatory provider phrases in experiments (owner, 2026-10-31)
 

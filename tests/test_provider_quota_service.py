@@ -152,6 +152,32 @@ def test_public_projection_is_allowlisted_and_drops_private_canaries():
         assert canary not in serialized
 
 
+def test_openrouter_identity_is_private_and_never_enters_public_projection():
+    raw_user = "PRIVATE USER IDENTIFIER"
+    raw_org = "PRIVATE ORGANIZATION IDENTIFIER"
+    payload = {"data": {
+        "creator_user_id": raw_user,
+        "organization_id": raw_org,
+        "is_free_tier": True,
+        "free_model_daily_requests": {"used": 2, "limit": 10, "remaining": 8},
+    }}
+    result = service.observe_service(
+        "openrouter.key", "synthetic-key", scope="key:primary", now=NOW,
+        request=lambda **_kwargs: Response(payload),
+    )
+
+    identity = result["account_identity"]
+    assert result["scope_status"] == "credential_selected_key_provider_identity_verified"
+    assert identity["status"] == "confirmed"
+    assert identity["account_scope_id"].startswith("hmac-sha256:")
+    assert raw_user not in json.dumps(result) and raw_org not in json.dumps(result)
+    public = service.public_status(result)
+    assert set(public) == {"service_id", "provider_family", "status", "observed_at", "request_quota"}
+    encoded = json.dumps(public)
+    for private in (raw_user, raw_org, "hmac-sha256:", "account_identity", "scope_status"):
+        assert private not in encoded
+
+
 def private_observation():
     return {
         "schema": "provider-quota-service-observation/v1",

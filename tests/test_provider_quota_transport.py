@@ -1,4 +1,6 @@
 import json
+import hashlib
+import hmac
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -91,6 +93,58 @@ class OllamaQuotaTests(unittest.TestCase):
             result = transport.observe_ollama_balance("secret", lambda **kw: SimpleNamespace(status_code=200, json=lambda: payload), observed_at=NOW, scope="x")
             self.assertEqual(result["status"], "unknown")
             self.assertEqual(result["signals"], {})
+
+
+class OpenRouterIdentityTests(unittest.TestCase):
+    def test_account_identifiers_are_reduced_to_a_credential_keyed_hmac(self):
+        key = "synthetic-openrouter-key"
+        identifiers = {"creator_user_id": " user-17 ", "organization_id": 42}
+        payload = {"data": {**identifiers, "workspace_id": None,
+                            "is_free_tier": True}}
+        calls = []
+
+        def request(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(status_code=200, json=lambda: payload)
+
+        result = transport.observe_openrouter_key(
+            key, request, observed_at=NOW, scope="key:primary"
+        )
+
+        normalized = {"creator_user_id": "user-17", "organization_id": "42"}
+        canonical = json.dumps(normalized, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        expected = hmac.new(
+            key.encode("ascii"),
+            b"openrouter-account-scope/v1\0" + canonical.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
+        self.assertEqual(result["scope_status"], "credential_selected_key_provider_identity_verified")
+        self.assertEqual(result["account_identity"]["account_scope_id"], "hmac-sha256:" + expected)
+        self.assertEqual(result["account_identity"]["identity_fields"],
+                         ["creator_user_id", "organization_id"])
+        encoded = json.dumps(result)
+        for raw in ("user-17", "organization_id\\\": 42", key):
+            self.assertNotIn(raw, encoded)
+        self.assertEqual(calls[0]["method"], "GET")
+        self.assertEqual(calls[0]["url"], transport.OPENROUTER_KEY_URL)
+
+    def test_absent_null_and_empty_identifiers_remain_unverified(self):
+        for data in (
+            {"is_free_tier": True},
+            {"creator_user_id": None, "organization_id": None, "workspace_id": None,
+             "is_free_tier": True},
+            {"creator_user_id": "  ", "organization_id": [], "workspace_id": False,
+             "is_free_tier": True},
+        ):
+            result = transport.observe_openrouter_key(
+                "synthetic-key",
+                lambda **kwargs: SimpleNamespace(status_code=200,
+                                                  json=lambda: {"data": data}),
+                observed_at=NOW, scope="key:primary",
+            )
+            self.assertNotIn("account_identity", result)
+            self.assertEqual(result["scope_status"], "caller_declared_unverified")
+            self.assertEqual(result["status"], "observed")
 
 
 if __name__ == "__main__":

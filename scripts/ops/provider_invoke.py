@@ -12,7 +12,8 @@ Inference requires an explicit exact model and two local evidence documents:
 * --quota-evidence-file (or PROVIDER_QUOTA_EVIDENCE_FILE) points to a
   provider-quota-evidence/v1 document with exactly one matching provider,
   model and account_scope_id. It must prove fresh H0 request quota with at
-  least one remaining request, an unexpired reset, and an HTTPS source.
+  least one remaining request and an unexpired reset, plus fresh positive
+  request headroom bound to the exact resolved endpoint and same scope.
 
 The two proofs must bind to the same account scope. Missing, stale, ambiguous,
 malformed, mismatched, non-free or exhausted evidence blocks before POST.
@@ -52,10 +53,26 @@ except Exception:  # pragma: no cover - catalog protocols are an optional resolv
 PRICE_EVIDENCE_TTL_SECONDS = 300
 QUOTA_EVIDENCE_TTL_SECONDS = 300
 MAX_TOKENS = 4096
+OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
+DIRECT_ACTION_ROUTES = {
+    "omni": ("https://cloud.omniroute.online/v1/chat/completions",
+             ("OMNI_API_KEY", "OMNIROUTE_API_KEY"),
+             "https://cloud.omniroute.online/v1/models"),
+    "felo": ("https://openapi.felo.ai/api/v1/chat/completions",
+             ("FELO_AI_API",), "https://openapi.felo.ai/api/v1/models"),
+    "huggingface": ("https://router.huggingface.co/v1/chat/completions",
+                    ("HUGGINGFACE_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_API_TOKEN", "HF_TOKEN"),
+                    "https://router.huggingface.co/v1/models"),
+}
 
 
 def resolve_provider(name: str):
     """Return (chat_url, secret_env_names, catalog_url_or_None, note)."""
+    if name == "openrouter":
+        return OPENROUTER_CHAT_URL, ("OPENROUTER_API_KEY",), OPENROUTER_MODELS_URL, ""
+    if name in DIRECT_ACTION_ROUTES:
+        return (*DIRECT_ACTION_ROUTES[name], "")
     if name in research_providers.ENDPOINTS:
         url, secrets = research_providers.ENDPOINTS[name]
         return url, secrets, url.replace("/chat/completions", "/models"), ""
@@ -143,6 +160,62 @@ def _read_quota_document(path: str | None) -> Mapping[str, Any] | None:
     except (OSError, ValueError, UnicodeError):
         return None
     return value if isinstance(value, dict) else None
+
+
+def valid_endpoint_headroom(
+    quota_document: Any,
+    provider: str,
+    model: str,
+    account_scope_id: str,
+    endpoint_url: str,
+    now: dt.datetime,
+) -> tuple[bool, str]:
+    """Validate fresh positive request headroom for this exact route and scope."""
+    if (not isinstance(quota_document, dict)
+            or quota_document.get("schema") != "provider-quota-evidence/v1"
+            or not isinstance(quota_document.get("entries"), list)):
+        return False, "headroom_unverified"
+    rows = [row for row in quota_document["entries"] if isinstance(row, dict)
+            and row.get("provider") == provider and row.get("model") == model]
+    if len(rows) != 1:
+        return False, "headroom_unverified"
+    quota = rows[0]
+    headroom = quota.get("endpoint_headroom")
+    if (quota.get("account_scope_id") != account_scope_id
+            or not isinstance(headroom, dict)
+            or headroom.get("endpoint_url") != endpoint_url
+            or headroom.get("account_scope_id") != account_scope_id
+            or headroom.get("unit") != "requests"
+            or not isinstance(headroom.get("bucket_key"), str)
+            or not headroom.get("bucket_key").strip()
+            or len(headroom.get("bucket_key")) > 240
+            or not _fresh_source(headroom, now, QUOTA_EVIDENCE_TTL_SECONDS)):
+        return False, "headroom_unverified"
+    remaining = headroom.get("remaining_requests")
+    quota_remaining = quota.get("remaining")
+    if (type(remaining) is not int or remaining < 1
+            or type(quota_remaining) is not int or remaining > quota_remaining):
+        return False, "headroom_unverified"
+    basis = headroom.get("basis")
+    if basis == "live":
+        if (remaining != quota_remaining or headroom.get("source_url") != quota.get("source_url")
+                or headroom.get("observed_at") != quota.get("observed_at")):
+            return False, "headroom_unverified"
+        return True, ""
+    if basis != "coverage_stamped_upper_bound":
+        return False, "headroom_unverified"
+    stamp = headroom.get("coverage_stamp")
+    upper_bound = stamp.get("upper_bound_requests") if isinstance(stamp, dict) else None
+    if (not isinstance(stamp, dict) or stamp.get("status") != "confirmed"
+            or stamp.get("endpoint_url") != endpoint_url
+            or stamp.get("account_scope_id") != account_scope_id
+            or stamp.get("unit") != "requests"
+            or type(upper_bound) is not int or upper_bound != remaining
+            or not _fresh_source(stamp, now, QUOTA_EVIDENCE_TTL_SECONDS)
+            or not isinstance(stamp.get("sha256"), str)
+            or re.fullmatch(r"[0-9a-fA-F]{64}", stamp["sha256"]) is None):
+        return False, "headroom_unverified"
+    return True, ""
 
 
 def authorize_invocation(
@@ -239,6 +312,22 @@ def authorize_invocation(
     if quota_check.get("admit") != "allow":
         return None, "quota_" + str(quota_check.get("reason", "unverified"))
 
+    try:
+        endpoint_url, canonical_secret_names, _catalog_url, _note = resolve_provider(provider)
+        parsed_endpoint = urllib.parse.urlsplit(endpoint_url or "")
+    except (TypeError, ValueError):
+        return None, "provider_route_unverified"
+    if (parsed_endpoint.scheme != "https" or not parsed_endpoint.hostname
+            or parsed_endpoint.username is not None or parsed_endpoint.password is not None
+            or not isinstance(canonical_secret_names, (tuple, list))
+            or not set(secret_names).intersection(canonical_secret_names)):
+        return None, "provider_route_unverified"
+    headroom_ok, _headroom_reason = valid_endpoint_headroom(
+        quota_doc, provider, model, account_scope_id, endpoint_url, now
+    )
+    if not headroom_ok:
+        return None, "endpoint_headroom_unverified"
+
     credential = next((os.environ.get(name) for name in secret_names if os.environ.get(name)), None)
     if not credential:
         return None, "provider_credential_missing"
@@ -311,6 +400,12 @@ def main() -> int:
                 cverdict["models"] = len(ids)
                 cverdict["sample"] = ids[:3]
         print("CATALOG_VERDICT " + json.dumps(cverdict))
+        return 0
+
+    if provider == "openrouter":
+        verdict["diagnosis"] = "blocked: OpenRouter inference is reserved for the #5587 endpoint-gated harness"
+        verdict["admission"] = {"status": "blocked", "reason": "endpoint_specific_headroom_required"}
+        print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
 
     model = args.model or os.environ.get("INVOKE_MODEL")

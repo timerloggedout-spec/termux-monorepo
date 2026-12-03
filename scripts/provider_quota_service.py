@@ -3,6 +3,8 @@
 
 Ollama balance and OpenRouter key observations are explicit opt-in only. USD pools
 and legacy percentages are not request counts, account identity, entitlement, or admission.
+OpenRouter account identifiers are optional; when returned, only a credential-keyed
+opaque scope digest and source-field names are retained privately.
 
 Registered exception (owner decision, 2026-10-28): scripts/quota_poll.py's
 openrouter_key_reader may call observe_service in-process when
@@ -46,7 +48,7 @@ SERVICES = {
         "provider_family": "openrouter",
         "source": OPENROUTER_KEY_URL,
         "credential_env": "OPENROUTER_API_KEY",
-        "scope": "credential-selected key; account identity unverified",
+        "scope": "credential-selected key; provider identity is opaque and may be absent",
         "activation": "explicit_private_observation_only",
     },
 }
@@ -153,6 +155,25 @@ def observe_service(service_id: str, api_key: str, *, scope: str,
     if service_id == "openrouter.key":
         counters = {"free_model_daily_used", "free_model_daily_limit", "free_model_daily_remaining"}
         result.update(status="observed", reason="sanitized_key_observation", signals=signals)
+        identity = observation.get("account_identity")
+        if (isinstance(identity, dict)
+                and identity.get("status") == "confirmed"
+                and isinstance(identity.get("account_scope_id"), str)
+                and re.fullmatch(r"hmac-sha256:[0-9a-f]{64}", identity["account_scope_id"])
+                and identity.get("source_url") == OPENROUTER_KEY_URL
+                and identity.get("observed_at") == _iso(now)
+                and isinstance(identity.get("identity_fields"), list)
+                and identity["identity_fields"]
+                and all(field in {"creator_user_id", "organization_id", "workspace_id"}
+                        for field in identity["identity_fields"])):
+            result["account_identity"] = {
+                "status": "confirmed",
+                "account_scope_id": identity["account_scope_id"],
+                "identity_fields": sorted(set(identity["identity_fields"])),
+                "source_url": OPENROUTER_KEY_URL,
+                "observed_at": _iso(now),
+            }
+            result["scope_status"] = "credential_selected_key_provider_identity_verified"
         if counters <= signals.keys():
             result["request_quota"] = "observed"
         reset = signals.get("openrouter_effective_budget_resets_at")

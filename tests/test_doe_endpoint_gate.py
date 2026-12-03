@@ -313,9 +313,36 @@ def test_session_consumes_evidenced_headroom_and_holds_before_extra_request(
         prereg, quota_doc, quota_path=str(quota_path),
         expected_work_item=prereg["work_item"], now=NOW,
     )
-    arm = {"model": MODEL, "endpoint": {"provider": PROVIDER}}
+    resolved_url, secret_names, _, _ = provider_invoke.resolve_provider(PROVIDER)
+    arm = {"model": MODEL, "endpoint": {"provider": PROVIDER,
+                                           "url": resolved_url,
+                                           "secret_env": secret_names[0]}}
 
     assert session.preflight(arm) == {"decision": "READY", "reason": "evidence_qualified"}
     assert session.authorize(arm) is None
     assert session.authorize(arm) == "endpoint_headroom_consumed"
     assert session.requests_authorized == 1
+
+
+@pytest.mark.parametrize("field,value", [
+    ("url", "https://unreviewed.example/chat/completions"),
+    ("secret_env", "UNREVIEWED_PROVIDER_KEY"),
+])
+def test_session_holds_when_arm_route_or_credential_differs_from_reviewed_route(
+        tmp_path, monkeypatch, field, value):
+    _, quota_doc = evidence_docs()
+    quota_path = configure_private_environment(tmp_path, monkeypatch, quota=quota_doc)
+    monkeypatch.setattr(provider_invoke, "http_json", forbid_network)
+    prereg = preregistration()
+    resolved_url, secret_names, _, _ = provider_invoke.resolve_provider(PROVIDER)
+    endpoint = {"provider": PROVIDER, "url": resolved_url,
+                "secret_env": secret_names[0]}
+    endpoint[field] = value
+    session = gate.EndpointGateSession(
+        prereg, quota_doc, quota_path=str(quota_path),
+        expected_work_item=prereg["work_item"], now=NOW,
+    )
+
+    assert session.preflight({"model": MODEL, "endpoint": endpoint}) == {
+        "decision": "HOLD", "reason": "provider_route_unverified"
+    }

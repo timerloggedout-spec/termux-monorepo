@@ -74,6 +74,16 @@ class HttpLlmInvokeUsageContractTests(unittest.TestCase):
                 )
                 self.assertEqual(json.loads(result.stdout), expected)
 
+    def test_direct_action_requires_exact_admission_before_provider_post(self):
+        self.assertIn("provider-policy-file", self.action)
+        self.assertIn("quota-evidence-file", self.action)
+        self.assertIn("provider_invoke.authorize_invocation", self.action)
+        self.assertIn("model_router._positive_role_suitability", self.action)
+        self.assertIn('if [ "$ADMISSION_ALLOWED" != "true" ]', self.action)
+        self.assertIn('requests_used:0', self.action)
+        self.assertIn('if [[ "$RAW/chat/completions" != "$CANONICAL_CHAT_URL" ]]', self.action)
+        self.assertLess(self.action.index("ADMISSION_JSON="), self.action.index("curl -sS --connect-timeout 15"))
+
 
 if __name__ == "__main__":
     unittest.main()

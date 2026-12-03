@@ -147,6 +147,49 @@ def test_endpoint_gate_denial_prevents_provider_post(monkeypatch):
         harness.http_chat(arm, {"model": "fixture-model"}, request_guard=DeniedGuard())
 
 
+def test_openrouter_payload_forbids_fallback_and_sets_every_price_ceiling_to_zero(monkeypatch):
+    arm = {"arm_id": "openrouter-fixture", "model": "fixture/model:free",
+           "budget": {"class": "free-tier"},
+           "endpoint": {"provider": "openrouter", "protocol": "openai",
+                        "secret_env": "OPENROUTER_API_KEY",
+                        "url": "https://openrouter.ai/api/v1/chat/completions"}}
+    monkeypatch.setenv("OPENROUTER_API_KEY", "synthetic-credential")
+    monkeypatch.setattr(harness, "arm_proof_denial", lambda _arm: None)
+
+    class FakeResponse:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return b'{"choices":[]}'
+
+    requests = []
+    def fake_urlopen(request, timeout):
+        requests.append((request, timeout))
+        return FakeResponse()
+
+    monkeypatch.setattr(harness.urllib.request, "urlopen", fake_urlopen)
+    status, _ = harness.http_chat(
+        arm, {"model": arm["model"], "messages": [{"role": "user", "content": "synthetic"}]}
+    )
+
+    assert status == 200
+    assert len(requests) == 1
+    request, _ = requests[0]
+    payload = json.loads(request.data.decode("utf-8"))
+    assert request.get_method() == "POST"
+    assert payload["provider"]["allow_fallbacks"] is False
+    assert payload["provider"]["require_parameters"] is True
+    assert payload["provider"]["max_price"] == {
+        "prompt": 0, "completion": 0, "request": 0, "image": 0
+    }
+
+
 def test_agent_loop_passes_guard_to_each_provider_post(monkeypatch):
     arm = {"arm_id": "fixture-arm", "model": "fixture-model",
            "budget": {"class": "free-tier"},

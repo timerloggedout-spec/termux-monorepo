@@ -494,6 +494,12 @@ def build_stamp(*, arm: dict, run_id: str | None, ts: str, issue: str | int | No
 def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT,
               *, request_guard=None) -> tuple[int, dict]:
     endpoint = arm["endpoint"]
+    if endpoint.get("provider") == "openrouter":
+        payload = {**payload, "provider": {
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "max_price": {"prompt": 0, "completion": 0, "request": 0, "image": 0},
+        }}
     if (os.environ.get("ENFORCE_FREE_ONLY", "false").lower() == "true" and
             (arm.get("budget") or {}).get("class") != "free-tier"):
         raise ArmFailure("blocked: credit-funded arm is disallowed by the $0 route policy")

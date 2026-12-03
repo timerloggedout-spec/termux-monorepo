@@ -4,6 +4,8 @@ import sys
 import urllib.request
 from unittest.mock import MagicMock
 
+import pytest
+
 # Add scripts to path so we can import model_router
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import scripts.model_router as mr
@@ -351,3 +353,134 @@ def test_secure_permissions_and_creation(tmp_path, monkeypatch):
     assert cache_file.exists()
     mode = os.stat(cache_file).st_mode
     assert stat.S_IMODE(mode) == 0o600
+
+
+def _catalog_v5(observed_at, provider_observed_at, rows):
+    return {
+        "schema": "provider-model-catalog/v5",
+        "observed_at": observed_at,
+        "provider_observations": {"groq": {"catalog_observed_at": provider_observed_at}},
+        "models": rows,
+    }
+
+
+def test_local_catalog_rejects_missing_and_stale_observations(tmp_path):
+    import datetime as dt
+
+    now = dt.datetime.now(dt.timezone.utc)
+    fresh = now.isoformat()
+    stale = (now - dt.timedelta(minutes=10)).isoformat()
+    matrix = {"models": {"llama-3.1-8b": {"role_suitability": {"triage": 1.2}}}}
+    path = tmp_path / "catalog.json"
+    row = [{"provider": "groq", "id": "llama-3.1-8b", "pricing_classification": "free_zero_price"}]
+    path.write_text(json.dumps(_catalog_v5(stale, fresh, row)))
+    assert mr.local_catalog_routes(str(path), "triage", matrix) == []
+    path.write_text(json.dumps(_catalog_v5(fresh, stale, row)))
+    assert mr.local_catalog_routes(str(path), "triage", matrix) == []
+    path.write_text(json.dumps({**_catalog_v5(fresh, fresh, row), "provider_observations": {}}))
+    assert mr.local_catalog_routes(str(path), "triage", matrix) == []
+
+
+def test_local_catalog_requires_exact_resolution_admission_and_explicit_suitability(tmp_path, monkeypatch):
+    import datetime as dt
+    from scripts.ops import provider_invoke
+
+    timestamp = dt.datetime.now(dt.timezone.utc).isoformat()
+    path = tmp_path / "catalog.json"
+    inventory_rows = [
+        {"provider": "groq", "id": "llama-3.1-8b", "pricing_classification": "free_zero_price"},
+        {"provider": "groq", "id": "catalog-only", "pricing_classification": "free_zero_price"},
+    ]
+    path.write_text(json.dumps(_catalog_v5(timestamp, timestamp, inventory_rows)))
+    matrix = {"models": {
+        "llama-3.1-8b": {"elo": 1200, "role_suitability": {"triage": 1.5}},
+        "catalog-only": {"elo": 9999},
+    }}
+    resolved = []
+    monkeypatch.setattr(provider_invoke, "resolve_provider", lambda provider: (resolved.append(provider) or "https://api.groq.com/openai/v1/chat/completions", ("GROQ_API_KEY",), "https://api.groq.com/openai/v1/models", ""))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified" if model == "llama-3.1-8b" else "blocked"})
+    routes = mr.local_catalog_routes(str(path), "triage", matrix)
+    assert routes == [{"provider": "groq", "model": "llama-3.1-8b", "score": 1800.0}]
+    assert resolved == ["groq"]
+    # Projecting candidates must not prune or rewrite the catalog inventory.
+    assert json.loads(path.read_text())["models"] == inventory_rows
+
+
+def test_local_catalog_rejects_boolean_nonpositive_and_nonfinite_suitability(tmp_path, monkeypatch):
+    import datetime as dt
+    from scripts.ops import provider_invoke
+
+    timestamp = dt.datetime.now(dt.timezone.utc).isoformat()
+    path = tmp_path / "catalog.json"
+    rows = [{"provider": "groq", "id": "llama-3.1-8b"}]
+    path.write_text(json.dumps(_catalog_v5(timestamp, timestamp, rows)))
+    monkeypatch.setattr(provider_invoke, "resolve_provider", lambda _provider: (
+        "https://api.groq.com/openai/v1/chat/completions", ("GROQ_API_KEY",), None, ""))
+    monkeypatch.setattr(mr, "current_route_admission", lambda *_args: {"status": "qualified"})
+
+    for score in (True, 0, -0.1, float("inf"), float("nan"), "1.5"):
+        matrix = {"models": {"llama-3.1-8b": {"role_suitability": {"triage": score}}}}
+        assert mr.local_catalog_routes(str(path), "triage", matrix) == []
+
+
+def test_optional_catalog_does_not_replace_static_routes(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("ROLE", "triage")
+    monkeypatch.setenv("HAS_OMNI", "false")
+    monkeypatch.setenv("HAS_OPENROUTER", "false")
+    monkeypatch.setenv("HAS_GEMINI", "true")
+    monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "false")
+    monkeypatch.setenv("MODEL_ROUTER_CATALOG_FILE", str(tmp_path / "missing.json"))
+    monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified", "reason": None})
+    output = tmp_path / "output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    mr.main()
+    assert "provider=gemini" in output.read_text()
+    assert "skip=false" in output.read_text()
+
+
+@pytest.mark.parametrize("suitability", [None, True, 0, -0.1, float("inf"), float("nan"), "1.5"])
+def test_static_routes_require_explicit_positive_finite_suitability(
+        tmp_path, monkeypatch, suitability):
+    monkeypatch.setenv("ROLE", "triage")
+    monkeypatch.setenv("HAS_OMNI", "false")
+    monkeypatch.setenv("HAS_OPENROUTER", "false")
+    monkeypatch.setenv("HAS_GEMINI", "true")
+    monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "false")
+    monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    entry = {"elo": 1300}
+    if suitability is not None:
+        entry["role_suitability"] = {"triage": suitability}
+    monkeypatch.setattr(mr, "parse_yaml", lambda _path: {"models": {"gemini-3.1-flash-lite": entry}})
+    monkeypatch.setattr(mr, "current_route_admission", lambda *_args: {"status": "qualified", "reason": None})
+    output = tmp_path / "output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+
+    mr.main()
+
+    outputs = output.read_text()
+    assert "provider=none" in outputs
+    assert "skip=true" in outputs
+    assert "role_suitability_unverified" in outputs
+
+
+def test_static_route_selects_with_explicit_positive_suitability(tmp_path, monkeypatch):
+    monkeypatch.setenv("ROLE", "triage")
+    monkeypatch.setenv("HAS_OMNI", "false")
+    monkeypatch.setenv("HAS_OPENROUTER", "false")
+    monkeypatch.setenv("HAS_GEMINI", "true")
+    monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "false")
+    monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "parse_yaml", lambda _path: {"models": {
+        "gemini-3.1-flash-lite": {"elo": 1300, "role_suitability": {"triage": 1.25}}
+    }})
+    monkeypatch.setattr(mr, "current_route_admission", lambda *_args: {"status": "qualified", "reason": None})
+    output = tmp_path / "output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+
+    mr.main()
+
+    outputs = output.read_text()
+    assert "provider=gemini" in outputs
+    assert "model=gemini-3.1-flash-lite" in outputs
+    assert "skip=false" in outputs

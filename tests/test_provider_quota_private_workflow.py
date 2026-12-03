@@ -27,7 +27,7 @@ def test_private_quota_is_manual_default_off_and_no_schedule():
     events = doc.get("on", doc.get(True))  # YAML 1.1 treats 'on' as a boolean.
     assert "schedule" not in events
     assert events["workflow_dispatch"]["inputs"]["observe_openrouter_quota"] == {
-        "description": "One private read-only OpenRouter current-key GET; status only, no inference or artifacts",
+        "description": "Private read-only OpenRouter /key and /models GETs; status only, no inference or artifacts",
         "type": "boolean", "default": False,
     }
     job = doc["jobs"]["private_openrouter_quota"]
@@ -51,18 +51,21 @@ def test_all_flag_combinations_isolate_private_read_from_other_provider_jobs():
                     assert not active["diagnose"] and not active["observe"] and not active["operational_providers"]
 
 
-def test_private_job_has_one_get_cli_no_artifact_and_ephemeral_private_output():
+def test_private_job_runs_get_only_collector_without_artifact_or_inference():
     job = workflow()["jobs"]["private_openrouter_quota"]
     assert len(job["steps"]) == 2
     step = job["steps"][1]
     assert step["env"] == {"OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}"}
+    assert step["name"] == "Collect private GET-only OpenRouter quota and catalog evidence"
     run = step["run"]
     assert "umask 077" in run and "mktemp -d" in run
     assert "trap 'rm -rf -- \"$private_dir\"' EXIT" in run
-    assert run.count("provider_quota_service.py") == 1
-    assert "--service openrouter.key" in run and "--observe" in run
-    assert '--private-out "$private_dir/observation.json"' in run
-    for forbidden in ("cat ", "upload-artifact", "GITHUB_STEP_SUMMARY", "provider_free_smoke", "quota_poll", "curl", "tee "):
+    assert run.count("provider_free_smoke.py") == 1
+    assert "--get-only" in run
+    assert '--output "$private_dir/status.json"' in run
+    assert '--private-output "$private_dir/evidence.json"' in run
+    for forbidden in ("cat ", "upload-artifact", "GITHUB_STEP_SUMMARY", "provider_quota_service.py",
+                      "quota_poll", "curl", "tee ", "--execute", "--post"):
         assert forbidden not in run
     assert "secrets." not in str(workflow()["jobs"]["contracts"])
 

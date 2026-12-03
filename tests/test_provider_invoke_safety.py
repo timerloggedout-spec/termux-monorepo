@@ -59,6 +59,17 @@ def evidence_docs(*, price_updates=None, quota_updates=None):
         "reset_at": iso(now + dt.timedelta(hours=1)),
         "expires_at": iso(now + dt.timedelta(minutes=4)),
         "source_url": "https://provider.example/quota",
+        "endpoint_headroom": {
+            "endpoint_url": provider_invoke.resolve_provider("groq")[0],
+            "account_scope_id": SCOPE,
+            "bucket_key": "groq/llama-3.3-70b-versatile/h0",
+            "unit": "requests",
+            "basis": "live",
+            "remaining_requests": 8,
+            "observed_at": iso(now),
+            "expires_at": iso(now + dt.timedelta(minutes=4)),
+            "source_url": "https://provider.example/quota",
+        },
     }
     admission["pricing"].update(price_updates or {})
     quota.update(quota_updates or {})
@@ -99,7 +110,11 @@ def run_invoke(tmp_path, monkeypatch, capsys, *, policy_doc=None, quota_doc=None
     return verdict, calls, tmp_path / "out.txt"
 
 
-@pytest.mark.parametrize("case", ["missing", "stale", "mismatched", "nonzero_price", "exhausted"])
+@pytest.mark.parametrize("case", [
+    "missing", "stale", "mismatched", "nonzero_price", "exhausted",
+    "missing_endpoint_headroom", "stale_endpoint_headroom",
+    "mismatched_endpoint", "mismatched_endpoint_scope", "exhausted_endpoint_headroom",
+])
 def test_invalid_or_incomplete_evidence_blocks_before_post(tmp_path, monkeypatch, capsys, case):
     policy, quota = evidence_docs()
     if case == "missing":
@@ -116,6 +131,19 @@ def test_invalid_or_incomplete_evidence_blocks_before_post(tmp_path, monkeypatch
         policy["entries"][0]["pricing"]["output_usd_per_1m_tokens"] = 0.0001
     elif case == "exhausted":
         quota["entries"][0].update({"used": 10, "remaining": 0})
+    elif case == "missing_endpoint_headroom":
+        quota["entries"][0].pop("endpoint_headroom")
+    elif case == "stale_endpoint_headroom":
+        old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=10)
+        quota["entries"][0]["endpoint_headroom"].update({
+            "observed_at": iso(old), "expires_at": iso(old + dt.timedelta(minutes=1))
+        })
+    elif case == "mismatched_endpoint":
+        quota["entries"][0]["endpoint_headroom"]["endpoint_url"] = "https://api.groq.com/v1/chat/completions"
+    elif case == "mismatched_endpoint_scope":
+        quota["entries"][0]["endpoint_headroom"]["account_scope_id"] = "different-account-scope"
+    elif case == "exhausted_endpoint_headroom":
+        quota["entries"][0]["endpoint_headroom"]["remaining_requests"] = 0
 
     verdict, calls, _ = run_invoke(tmp_path, monkeypatch, capsys,
                                    policy_doc=policy_doc, quota_doc=quota)
@@ -158,3 +186,16 @@ def test_http_error_or_empty_response_is_not_retried(tmp_path, monkeypatch, caps
     assert len(calls) == 1
     assert calls[0][0] == "POST"
     assert verdict["ok"] is False
+
+
+@pytest.mark.parametrize("provider,url,secret", [
+    ("omni", "https://cloud.omniroute.online/v1/chat/completions", "OMNI_API_KEY"),
+    ("felo", "https://openapi.felo.ai/api/v1/chat/completions", "FELO_AI_API"),
+    ("huggingface", "https://router.huggingface.co/v1/chat/completions", "HUGGINGFACE_TOKEN"),
+])
+def test_direct_action_routes_resolve_to_canonical_endpoint(provider, url, secret):
+    resolved_url, secret_names, catalog_url, note = provider_invoke.resolve_provider(provider)
+    assert resolved_url == url
+    assert secret in secret_names
+    assert catalog_url.startswith("https://")
+    assert note == ""

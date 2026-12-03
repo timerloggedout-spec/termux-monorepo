@@ -8,6 +8,8 @@ concern and is recorded as experiment metadata rather than encoded as provider r
 """
 
 import json
+import datetime as dt
+import math
 import os
 import re
 import sys
@@ -301,7 +303,7 @@ def increment_usage(provider, model):
 
 
 def current_route_admission(provider, model):
-    """Check exact account, USD-zero pricing, fresh H0 quota and credential evidence.
+    """Check exact account, USD-zero pricing, fresh quota/headroom and credential evidence.
 
     Public catalog rows and the local counter are discovery/pacing inputs only.
     This pure local gate never contacts a provider.
@@ -324,6 +326,83 @@ def current_route_admission(provider, model):
     if denial:
         return {"status": "blocked", "reason": denial}
     return {"status": "qualified", "reason": None}
+
+
+def _fresh_catalog_timestamp(value, now=None):
+    """Catalog observations are projection hints only and expire after five minutes."""
+    if not isinstance(value, str):
+        return False
+    try:
+        observed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if observed.tzinfo is None:
+        return False
+    now = now or dt.datetime.now(dt.timezone.utc)
+    age = (now - observed.astimezone(dt.timezone.utc)).total_seconds()
+    return 0 <= age <= 300
+
+
+def _positive_role_suitability(entry, role):
+    """Return explicit positive finite suitability, or None when unproven."""
+    suitability = entry.get("role_suitability") if isinstance(entry, dict) else None
+    if not isinstance(suitability, dict) or role not in suitability:
+        return None
+    value = suitability[role]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    score = float(value)
+    return score if math.isfinite(score) and score > 0 else None
+
+
+def local_catalog_routes(path, role, success_matrix):
+    """Project eligible rows from a fresh local v5 catalog; never invoke providers."""
+    if not path:
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            document = json.load(handle)
+    except (OSError, ValueError, UnicodeError):
+        return []
+    if not isinstance(document, dict) or document.get("schema") != "provider-model-catalog/v5":
+        return []
+    if not _fresh_catalog_timestamp(document.get("observed_at")):
+        return []
+    observations = document.get("provider_observations")
+    rows = document.get("models")
+    if not isinstance(observations, dict) or not isinstance(rows, list):
+        return []
+    matrix = success_matrix.get("models", {})
+    routes = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        provider, model = row.get("provider"), row.get("id")
+        observation = observations.get(provider)
+        if (not isinstance(provider, str) or not isinstance(model, str)
+                or not isinstance(observation, dict)
+                or not _fresh_catalog_timestamp(observation.get("catalog_observed_at"))):
+            continue
+        # Catalog metadata is not evidence of free access or suitability.
+        entry = matrix.get(model)
+        suitability_score = _positive_role_suitability(entry, role)
+        if suitability_score is None:
+            continue
+        try:
+            from scripts.ops.provider_invoke import resolve_provider
+            resolved_url, secret_names, _catalog_url, _note = resolve_provider(provider)
+        except Exception:
+            continue
+        if not resolved_url or not secret_names or not current_route_admission(provider, model).get("status") == "qualified":
+            continue
+        try:
+            elo = float(entry.get("elo", 1000))
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(elo):
+            continue
+        routes.append({"provider": provider, "model": model, "score": elo * suitability_score})
+    return routes
 
 
 def write_output(name, value):
@@ -462,6 +541,9 @@ def main():
     )
     models_dict = success_matrix.get("models", {})
 
+    # Optional local projection augments, but never replaces or filters, static routes.
+    catalog_routes = local_catalog_routes(os.environ.get("MODEL_ROUTER_CATALOG_FILE"), role, success_matrix)
+
     blocked_reasons = {}
     for provider, models in pools:
         if not provider_flags.get(provider, False):
@@ -481,8 +563,24 @@ def main():
                 blocked_reasons[reason] = blocked_reasons.get(reason, 0) + 1
                 continue
             model_entry = models_dict.get(model) or {}
-            role_suitability = model_entry.get("role_suitability") or {}
-            score = model_entry.get("elo", 1000) * role_suitability.get(role, 1.0)
+            suitability_score = _positive_role_suitability(model_entry, role)
+            if suitability_score is None:
+                blocked_reasons["role_suitability_unverified"] = (
+                    blocked_reasons.get("role_suitability_unverified", 0) + 1
+                )
+                continue
+            try:
+                score = float(model_entry.get("elo", 1000)) * suitability_score
+            except (TypeError, ValueError):
+                blocked_reasons["role_suitability_unverified"] = (
+                    blocked_reasons.get("role_suitability_unverified", 0) + 1
+                )
+                continue
+            if not math.isfinite(score):
+                blocked_reasons["role_suitability_unverified"] = (
+                    blocked_reasons.get("role_suitability_unverified", 0) + 1
+                )
+                continue
             limit_entry = LIMITS.get(model if provider == "gemini" else f"{provider}/{model}") or {}
             limit = limit_entry.get(role, 40)
             used = get_usage(provider, model)
@@ -490,6 +588,16 @@ def main():
                 sys.stderr.write(f"Candidate soft budget exhausted: {provider}/{model} ({used}/{limit})\n")
                 continue
             candidates.append({"provider": provider, "model": model, "score": score, "used": used, "limit": limit})
+
+    for route in catalog_routes:
+        key = (route["provider"], route["model"])
+        if key in seen:
+            continue
+        seen.add(key)
+        used = get_usage(*key)
+        limit = (LIMITS.get(route["model"] if key[0] == "gemini" else f"{key[0]}/{key[1]}") or {}).get(role, 40)
+        if used < limit:
+            candidates.append({**route, "used": used, "limit": limit})
 
     candidates.sort(key=lambda item: (-item["score"], item["provider"], item["model"]))
     if candidates:
@@ -500,7 +608,7 @@ def main():
         write_output("skip", "false")
         write_output("routing_mode", routing_mode)
         write_output("admission_state", "qualified")
-        write_output("admission_reason", "exact provider/model/account free, USD-zero, and positive-current-quota evidence verified")
+        write_output("admission_reason", "exact provider/model/account free, USD-zero, and positive endpoint-headroom evidence verified")
         write_output("reason", f"role={role} mode={routing_mode} selected={selected['provider']}/{selected['model']} score={selected['score']} usage={new_used}/{selected['limit']} candidates={len(candidates)}")
         return
 
@@ -511,9 +619,9 @@ def main():
     write_output("admission_state", "blocked")
     if blocked_reasons:
         summary = ",".join(f"{key}:{blocked_reasons[key]}" for key in sorted(blocked_reasons))
-        reason = f"no candidate passed exact provider/model/account free, USD-zero, current-quota admission; blocked={summary}"
+        reason = f"no candidate passed exact provider/model/account free, USD-zero, and endpoint-headroom admission; blocked={summary}"
     else:
-        reason = "no candidate passed exact provider/model/account free, USD-zero, current-quota admission; quota_unknown"
+        reason = "no candidate passed exact provider/model/account free, USD-zero, and endpoint-headroom admission; quota_unknown"
     write_output("admission_reason", reason)
     write_output("reason", f"no eligible candidate for role={role} mode={routing_mode}; {reason}")
 

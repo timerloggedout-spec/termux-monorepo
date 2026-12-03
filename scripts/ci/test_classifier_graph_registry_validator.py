@@ -275,5 +275,19 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
         self.assertFalse(any("snapshot_date" in error for error in errors))
 
+    def test_null_estate_groups_returns_validation_errors(self):
+        registry = copy.deepcopy(self.registry)
+        registry["classifier_estate"]["groups"] = None
+        errors = self.validate(registry)
+        self.assertTrue(any("classifier estate.groups: expected list" in error for error in errors))
+
+    def test_null_candidate_roles_returns_validation_errors_for_referenced_graph_node(self):
+        registry = copy.deepcopy(self.registry)
+        candidate = next(item for item in registry["candidates"] if item["kind"] == "local")
+        candidate["roles"] = None
+        errors = self.validate(registry)
+        self.assertTrue(any("expected non-empty list" in error for error in errors))
+        self.assertTrue(any("invalid roles collection" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()

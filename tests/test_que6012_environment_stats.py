@@ -56,8 +56,8 @@ class DispatchProvenanceTests(unittest.TestCase):
                 "ts": full["dispatch_timestamp"], "provider": "provider-a", "model": "model-b",
                 "model_version": "v1", "endpoint": "provider-a::model-b", "route_endpoint_id": "provider-a::model-b",
                 "arm": "arm-a", "arm_id": "arm-a", "harness": "generic-agent-loop", "task_ref": "https://github.com/example/repo/issues/1",
-                "trigger": "workflow_dispatch", "selection_reason": "eligible arm", "selection": {},
-                "run": {}, "run_id": "123", "set_index": 1, "cumulative_n": 1, "quota": {},
+                "trigger": "workflow_dispatch", "selection_reason": "eligible arm", "selection": {"arm": "arm-a", "basis": "eligible arm", "manager": "build-dispatch", "request": "1"},
+                "run": {"session_id": "session-1", "workflow": "build-dispatch.yml", "run_id": "123"}, "run_id": "123", "set_index": 1, "cumulative_n": 1, "quota": {},
                 "quota_class": "primary", "instance": {}, "instance_key": "instance-a", "moniker": "builder",
                 "role": "builder", "context": "build-dispatch", "task_class": "entry-build",
                 "entry": "issue-1", "origin": "live", "arm_state": "unknown",
@@ -70,6 +70,29 @@ class DispatchProvenanceTests(unittest.TestCase):
             self.assertEqual(merged["dispatch_timestamp"], "2026-12-03T19:00:00Z")
             self.assertEqual(merged["outcome"]["status"], "completed")
             self.assertEqual(merged["usage"]["status"], "measured")
+            self.assertEqual(merged["run"]["session_id"], "session-1")
+            self.assertEqual(merged["selection"]["arm"], "arm-a")
+
+    def test_emit_builds_real_baseten_and_gemini_dispatch_stamps(self):
+        import argparse
+        with tempfile.TemporaryDirectory() as tmp:
+            body = Path(tmp) / "issue.json"
+            body.write_text(json.dumps({"body": "QUE #6012 acceptance task"}))
+            for arm_id in ("baseten-gpt-oss", "gemini-cli"):
+                args = argparse.Namespace(
+                    registry=str(ROOT / "ops/dispatch/build-arms.json"),
+                    arm_id=arm_id, issue="6012", repository="timerloggedout-spec/termux-monorepo",
+                    task_body_file=str(body), selection_reason="eligible arm", quota_class="primary",
+                    run_id="47171154225", run_attempt="2", trigger="workflow_dispatch",
+                    source_sha="a" * 40, source_ref="build/issue-6012",
+                    server_url="https://github.com", workflow="build-dispatch",
+                )
+                stamp = dispatch.build_stamp(args)
+                dispatch.validate_stamp(stamp)
+                self.assertEqual(stamp["actions_run_ids"][0]["run_attempt"], 2)
+                self.assertEqual(stamp["provider_model"]["provider"], "baseten" if arm_id.startswith("baseten") else "google")
+                self.assertEqual(stamp["doe_arm"]["arm_id"], arm_id)
+                self.assertTrue(stamp["preflight_stamp"]["captured_at"])
 
     def test_incomplete_provider_is_rejected(self):
         stamp = self.stamp()
@@ -148,6 +171,14 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("availability.jsonl", workflow)
         self.assertIn("vm-state.jsonl", workflow)
         self.assertIn("--min-readings 537", workflow)
+
+    def test_dispatch_schema_is_closed_and_requires_union_fields(self):
+        schema = json.loads((ROOT / "docs/BUILD-DISPATCH-PROVENANCE.schema.json").read_text())
+        self.assertFalse(schema["additionalProperties"])
+        self.assertFalse(schema["properties"]["instance"]["additionalProperties"])
+        required = set(schema["required"])
+        self.assertTrue({"provider_model", "doe_arm", "actions_run_ids", "routing",
+                         "context_available", "prompt_refs", "tool_refs", "preflight_stamp"}.issubset(required))
 
     def test_canonical_pages_publisher_includes_environment_stats(self):
         workflow = (ROOT / ".github/workflows/tribute-dashboard-deploy.yml").read_text()

@@ -1,39 +1,39 @@
 # Environment Stats
 
-**Page route:** \`/environment-stats/\` on the repository GitHub Pages site.
+**Page route:** `/environment-stats/` on the repository GitHub Pages site.
 
 ## Source and projection
 
-- Source of record: Muse VM \`~/workspace/backend-mesh-resiliency/availability.jsonl\`.
-- Replacement evidence: Muse VM \`~/workspace/backend-mesh-resiliency/vm-state.jsonl\`.
-- Transport: the existing \`TS_AUTHKEY\` + Tailscale SSH path already used by \`.github/workflows/mesh-tailnet-probe.yml\`.
-- Generator: \`scripts/ops/build_environment_stats.py\`.
-- Published projection: \`apps/environment-stats/generated/\`.
-- Publisher: \`.github/workflows/tribute-dashboard-deploy.yml\`, the existing \`gh-pages\` publisher.
+- Source of record: Muse VM `~/workspace/backend-mesh-resiliency/availability.jsonl`.
+- Replacement evidence: Muse VM `~/workspace/backend-mesh-resiliency/vm-state.jsonl`.
+- Transport: the existing `TS_AUTHKEY` + Tailscale SSH path already used by `.github/workflows/mesh-tailnet-probe.yml`.
+- Generator: `scripts/ops/build_environment_stats.py`.
+- Published projection: `apps/environment-stats/generated/`.
+- Publisher: `.github/workflows/tribute-dashboard-deploy.yml`, the existing `gh-pages` publisher.
 
-The generator validates the 537-reading baseline and emits three charts: RAM available/used, one-minute load, and VM replacement/restoration markers. RAM used is derived as \`vm_ram_total_gb - vm_ram_avail_gb\`.
+The generator validates the 537-reading baseline and emits three charts: RAM available/used, one-minute load, and VM replacement/restoration markers. RAM used is derived as `vm_ram_total_gb - vm_ram_avail_gb`.
 
 The published projection includes numeric readings, UTC timestamps, source hashes, and replacement event markers. Tailnet peer names, machine IDs, and raw host logs remain on the source VM.
 
 ## Refresh cadence
 
 - Scheduled source check: every 15 minutes.
-- Event-driven refresh: \`repository_dispatch\` event \`mesh-availability-updated\`.
-- Manual refresh: workflow dispatch of \`Environment Stats refresh\`.
+- Event-driven refresh: `repository_dispatch` event `mesh-availability-updated`.
+- Manual refresh: workflow dispatch of `Environment Stats refresh`.
 - Deterministic output: source hashes and latest source timestamps determine the published projection; unchanged inputs produce no commit.
 
 The VM probe can request immediate publication after appending a record:
 
-\`\`\`sh
+```sh
 gh api repos/timerloggedout-spec/termux-monorepo/dispatches \\
   -f event_type=mesh-availability-updated
-\`\`\`
+```
 
 The scheduled refresh remains the recovery path for missed event delivery.
 
 ## Dispatch provenance
 
-\`docs/BUILD-DISPATCH-PROVENANCE.schema.json\` defines the v2 union stamp. \`scripts/ops/dispatch_provenance.py emit\` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, available context references, prompt/tool fingerprints, and runner headroom. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
+`docs/BUILD-DISPATCH-PROVENANCE.schema.json` defines the v2 union stamp. `scripts/ops/dispatch_provenance.py emit` runs after arm selection and before the dispatch receipt. It records the actual provider/model, DoE arm, Actions run ID/attempt, routing, available context references, prompt/tool fingerprints, and runner headroom. The completion step merges those immutable fields into the existing DoE stamp before scoring-plane fan-out.
 
 The stamp contains references and hashes, not prompt bodies, tool payloads, provider secrets, or completions.
 

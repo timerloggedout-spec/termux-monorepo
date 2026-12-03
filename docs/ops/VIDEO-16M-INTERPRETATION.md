@@ -285,3 +285,13 @@ The video does not prescribe a wholesale rewrite of the MonoRepo networking stac
 - Operator-supplied caption-derived transcript and listening corrections: normalized in §2.2 and §2.3.
 - All MonoRepo subsystem mappings, invariants, proposed contracts, implementation stages, and benchmark criteria in §§4–8 are architectural interpretation and recommendations, not quotations from the video.
 - Transcript confidence: MEDIUM. The transcript panel was blocked; auto-captions, listening, description, and slides were cross-checked as described above.
+
+## 10. First implementation slice
+
+The first P0 implementation establishes Endpoint Pool's identity/transport boundary as a metadata-only reference implementation:
+
+- `scripts/ops/logical_endpoint_pool.py` — bounded logical endpoint registry with lazy, origin-scoped shared transport leases.
+- `tests/test_logical_endpoint_pool.py` — unit coverage for independent capacities, same-origin sharing, idempotency, release, unregister, and URL hygiene.
+- `docs/ops/ENDPOINT-POOL-VIRTUALIZATION.md` — lifecycle contract, invariants, test command, and integration boundary.
+
+This slice creates no sockets or network traffic and does not alter production provider routing. It proves the data-model boundary before wiring it into existing endpoint resolution or dispatch. See the dedicated implementation note for the next integration step.

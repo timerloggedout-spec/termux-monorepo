@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T16:31:03Z",
+ "updated": "2026-12-03T16:41:21Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -286,9 +286,9 @@
    ],
    "cadence": "chatgpt-github task-driven; manus-cue on-demand via GitHub connector; muse-vm reader leg live 2026-12-01 (flywheel-comms-watch, mode all, monorepo channels path) + hourly DISCOVERY2 coverage leg; watermark seeded at 6 on leg addition, 7 after the on-channel review ACK",
    "owner_seat": "muse-vm + manus-cue (joint)",
-   "status": "proposed",
+   "status": "established",
    "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged.",
-   "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017)."
+   "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch)."
   },
   {
    "id": "FLY-018",

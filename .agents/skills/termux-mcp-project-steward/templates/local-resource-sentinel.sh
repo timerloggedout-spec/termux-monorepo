@@ -17,6 +17,6 @@ if command -v termux-notification >/dev/null 2>&1; then
       termux-notification --id "$JOB_ID" --title "Termux resource pressure" --content "Memory ${MEMORY:-?} MiB; swap ${SWAP:-?} MiB; storage ${STORAGE:-?}. Review before heavy work."
     fi
   else
-    termux-notification --id "$JOB_ID" --title "Termux sentinel unavailable" --content "Resource snapshot script is missing or not executable."
+    termux-notification --id "$JOB_ID" --title "Termux sentinel unavailable" --content "Resource snapshot script is unavailable or lacks execute permission."
   fi
 fi

@@ -39,8 +39,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          AVAIL_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/availability.jsonl\"; [ -s \"\$p\" ] || p=\"\$AVAILABILITY_REMOTE\"; test -s \"\$p\"; cat \"\$p\""
-          STATE_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/vm-state.jsonl\"; [ -s \"\$p\" ] || p=\"\$VM_STATE_REMOTE\"; test -s \"\$p\"; cat \"\$p\""
+          AVAIL_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/availability.jsonl\"; [ -s \"\$p\" ] || p=\"/home/hatch/workspace/backend-mesh-resiliency/availability.jsonl\"; test -s \"\$p\"; cat \"\$p\""
+          STATE_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/vm-state.jsonl\"; [ -s \"\$p\" ] || p=\"/home/hatch/workspace/backend-mesh-resiliency/vm-state.jsonl\"; test -s \"\$p\"; cat \"\$p\""
           timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$AVAIL_REMOTE" > "$RUNNER_TEMP/availability.jsonl"
           timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$STATE_REMOTE" > "$RUNNER_TEMP/vm-state.jsonl"
           test -s "$RUNNER_TEMP/availability.jsonl"

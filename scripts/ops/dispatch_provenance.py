@@ -127,7 +127,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
     model_version = arm.get("model_version") or model
     task_ref = f"{args.repository}#{args.issue}"
     task_url = f"https://github.com/{args.repository}/issues/{args.issue}"
-    task_sha, task_body_bytes, title_sha, title_bytes = task_body_info(Path(args.task_body_file))
+    task_sha, task_body_bytes, title_sha, title_bytes = task_content_info(Path(args.task_body_file))
     workflow_path = Path(".github/workflows/build-dispatch.yml")
     workflow_sha = sha256_file(workflow_path)
     arm_registry_sha = sha256_file(Path(args.registry))
@@ -336,9 +336,6 @@ def merge_stamp(stamp_path: Path, preflight_path: Path) -> dict:
 
 
 def validate_stamp(stamp: dict) -> None:
-    sys.path.insert(0, str(ROOT))
-    from scripts.doe.instance_key import instance_key as canonical_instance_key
-
     def require_keys(value: dict, keys: tuple[str, ...], label: str) -> None:
         if not isinstance(value, dict):
             raise ValueError(f"{label} must be an object")

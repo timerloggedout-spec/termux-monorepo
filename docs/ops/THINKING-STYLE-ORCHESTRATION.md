@@ -24,7 +24,7 @@ The first release is schema-first and observational. It documents the taxonomy, 
 
 ## Evidence basis and qualification
 
-The initial taxonomy in the project conversation proposed ten styles: first-principles, analytical, systems, lateral, critical, divergent, convergent, probabilistic, analogical, and metacognitive thinking. The linked YouTube Short's transcript was unavailable during this work. Accordingly, this report treats those ten labels as a **working engineering taxonomy**, not as a verified extraction of the video's contents.
+The initial taxonomy in the project conversation proposed ten styles: first-principles, analytical, systems, lateral, critical, divergent, convergent, probabilistic, analogical, and metacognitive thinking. The linked YouTube Short's transcript was unavailable during this work. Accordingly, this report treats those ten labels as a **working engineering taxonomy**; video-derived claims await transcript verification.
 
 Repository evidence establishes a strong integration surface:
 
@@ -222,6 +222,25 @@ The first runtime adapter should be a pure mapping/validation layer with version
 8. Run a shadow cohort before any routing activation.
 9. Run the three-round tournament; publish receipts and the final decision.
 10. Activate only the explicitly promoted profile version and monitor rollback triggers.
+
+## Execution loop — adaptive wait and Loopy
+
+Use the bounded Observe → Choose → Act → Verify → Record → Repeat cycle for implementation and tournament operations.
+
+1. **Observe:** re-fetch the exact PR head, workflow runs, jobs, steps, review state, and artifacts.
+2. **Choose:** select the highest-value in-scope action from the current evidence.
+3. **Act:** make one bounded, reversible change or produce one candidate.
+4. **Verify:** run the same acceptance checks against the exact candidate SHA.
+5. **Record:** append commit, run, job, artifact, outcome, and remaining-work references.
+6. **Repeat or stop:** continue while measurable progress changes the next action.
+
+Adaptive wait schedule: wait 15 seconds after dispatch; use 30 seconds while jobs initialize; use 60 seconds for steady in-progress observation. Reset to 15 seconds after a state transition. Track the same run ID and SHA throughout each cycle. After five unchanged observations at the 60-second cadence, classify the work as `stagnated` or `blocked` from the available evidence and preserve the pending run for later observation.
+
+Terminal states: `success`, `clean_noop`, `blocked`, `approval_required`, `exhausted`, and `stagnated`. Preserve errors, cancellations, cooldowns, and pending provider reviews as their actual states.
+
+Reusable Loopy prompt:
+
+> Observe the exact PR SHA and fresh checks; choose one high-value in-scope action; make one bounded change; verify the same SHA; record run/job/artifact evidence; repeat while progress is measurable. Wait adaptively at 15s → 30s → 60s and reset on state transitions. Stop with a named terminal state; obtain the required owner decision before production promotion.
 
 ## Risks and controls
 

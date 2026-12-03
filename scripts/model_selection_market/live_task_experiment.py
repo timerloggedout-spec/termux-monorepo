@@ -95,6 +95,18 @@ def expected(facts):
     return {'head_sha': facts['head_sha'], 'status': status, 'next_action': action}
 
 
+def _loads_strict(text):
+    """json.loads variant that rejects duplicate object keys in model claims."""
+    def build(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate key in model claim")
+            obj[key] = value
+        return obj
+    return json.loads(text, object_pairs_hook=build)
+
+
 def parse_claim(text):
     """Bounded JSON parsing, including the pinned runtime's serialized result wrappers."""
     candidates = []
@@ -115,14 +127,14 @@ def parse_claim(text):
                 visit(child, depth + 1)
         elif isinstance(value, str):
             try:
-                parsed = json.loads(value)
+                parsed = _loads_strict(value)
             except (ValueError, TypeError):
                 parsed = None
             if parsed is not None and parsed != value:
                 visit(parsed, depth + 1)
             for match in re.finditer(r'\{[^{}]*\}', value[:8000], re.S):
                 try:
-                    obj = json.loads(match.group())
+                    obj = _loads_strict(match.group())
                 except ValueError:
                     continue
                 if isinstance(obj, dict):
@@ -343,6 +355,8 @@ def reservation_metrics(private, prefix=None):
         return {'states': {}, 'sent': 0, 'reserved_token_budget': 0, 'unsettled_sent_requests': 0}
     where, values = (' WHERE attempt_id LIKE ?', (prefix + '%',)) if prefix else ('', ())
     with sqlite3.connect(path) as db:
+        # One read transaction: states and sent/unsettled must describe the same snapshot.
+        db.execute('BEGIN')
         if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reservations'").fetchone():
             return {'states': {}, 'sent': 0, 'reserved_token_budget': 0, 'unsettled_sent_requests': 0}
         states = dict(db.execute('SELECT state,COUNT(*) FROM reservations' + where + ' GROUP BY state', values))

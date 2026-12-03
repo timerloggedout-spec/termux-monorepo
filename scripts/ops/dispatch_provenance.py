@@ -171,7 +171,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         "trigger": args.trigger,
         "provider": provider,
         "model": model,
-        "model_version": model_version,
+        "model_version": f"{model}@{model_version}",
         "endpoint": route_id,
         "route_endpoint_id": route_id,
         "arm": args.arm_id,

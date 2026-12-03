@@ -14,7 +14,7 @@ from pathlib import Path
 
 PROMPT = "Reply with exactly: OK"
 
-def probe(entry):
+def probe(entry, timeout=90):
     import g4f
     from g4f.client import Client
     provider_id, model = entry
@@ -26,7 +26,8 @@ def probe(entry):
         for name in dir(g4f.Provider):
             if name.lower() == provider_id.lower():
                 provider = getattr(g4f.Provider, name); break
-        kwargs = {"model": model, "messages": [{"role": "user", "content": PROMPT}]}
+        kwargs = {"model": model, "messages": [{"role": "user", "content": PROMPT}],
+                  "timeout": timeout}
         if provider is not None:
             kwargs["provider"] = provider
         proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
@@ -68,8 +69,8 @@ def main():
     ap.add_argument("--timeout", type=int, default=90, help="per-call timeout seconds")
     ap.add_argument("--deadline", type=int, default=1500, help="global wall-clock deadline seconds; stragglers recorded as DeadlineExceeded and the receipt still writes")
     args = ap.parse_args()
-    if args.limit < 1 or args.offset < 0 or args.workers < 1 or args.deadline < 1:
-        ap.error("--limit, --workers, and --deadline must be positive; --offset must be non-negative")
+    if args.limit < 1 or args.offset < 0 or args.workers < 1 or args.deadline < 1 or args.timeout < 1:
+        ap.error("--limit, --workers, --timeout, and --deadline must be positive; --offset must be non-negative")
 
     if args.source == "working":
         doc = json.loads(Path(args.working).read_text())
@@ -89,7 +90,7 @@ def main():
 
     results = []
     ex = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)
-    futures = {ex.submit(probe, e): e for e in entries}
+    futures = {ex.submit(probe, e, args.timeout): e for e in entries}
     done, not_done = concurrent.futures.wait(futures, timeout=args.deadline)
     for fut in done:
         try:

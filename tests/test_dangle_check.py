@@ -96,6 +96,20 @@ class CensusFixture(unittest.TestCase):
             [("dangling-link", "missing.html?version=${version}")],
         )
 
+    def test_missing_local_script_src_is_reported(self):
+        write(self.root, "apps/site/scripts.html",
+              '<script src="./present.js"></script>'
+              '<script src="./retired.js"></script>\\n')
+        write(self.root, "apps/site/present.js", "window.ready = true;\\n")
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/scripts.html"
+        ]
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "./retired.js")],
+        )
+
     def test_feed_descriptions_and_globs_are_ignored(self):
         write(self.root, "apps/site/data/feed.json", json.dumps({
             "composite": "docs/a.md + scripts/b.py",

@@ -2,6 +2,7 @@
 import datetime as dt
 
 from scripts.ops.g4f_live_pool import build_pool
+from scripts.ops.g4f_free_smoke import rotating_slice
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
@@ -103,3 +104,20 @@ def test_missing_universe_timestamp_blocks_every_candidate():
     result = build_pool(universe, db, probes, "db-sha", now=NOW)
     assert result["freshness"]["universe_fresh"] is False
     assert result["counts"]["candidates"] == 0
+
+
+def test_probe_rotation_advances_and_wraps_without_duplicates():
+    entries = [("p", str(index)) for index in range(5)]
+    selected, start, next_offset, total = rotating_slice(entries, 3, 4)
+    assert selected == [("p", "4"), ("p", "0"), ("p", "1")]
+    assert (start, next_offset, total) == (4, 2, 5)
+    selected_again, _, _, _ = rotating_slice(entries, 3, next_offset)
+    assert selected_again == [("p", "2"), ("p", "3"), ("p", "4")]
+
+
+def test_probe_rotation_caps_at_universe_size():
+    entries = [("p", "a"), ("p", "b")]
+    selected, start, next_offset, total = rotating_slice(entries, 100, 0)
+    assert selected == entries
+    assert len(set(selected)) == total
+    assert (start, next_offset) == (0, 0)

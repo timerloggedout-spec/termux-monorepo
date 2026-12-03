@@ -21,6 +21,11 @@ WORKFLOW_CHANNELS = {
 }
 CHANNEL_FILES = {"FLY-003": "ops/tracking/backup-relays.jsonl",
                  "FLY-013": "docs/ops/flywheel-comms/channels/doe-stress-test.jsonl"}
+CHANNEL_SCOPE_TERMS = {
+    "FLY-001": ("que dispatch", "queue"),
+    "FLY-003": ("backup", "export"),
+    "FLY-013": ("endpoint diagnostics", "stress tests"),
+}
 QUE_CHANNEL_ISSUE = 5641
 
 def utc_now() -> str:
@@ -59,6 +64,12 @@ def resolve_channel(registry: dict, workflow: str) -> tuple[str, dict, dict]:
 
 def authorization_reasons(row: dict) -> list[str]:
     reasons = []
+    scope = str(row.get("scope") or "").strip().lower()
+    expected_scope = CHANNEL_SCOPE_TERMS.get(str(row.get("id")), ())
+    if not scope:
+        reasons.append("channel scope is missing")
+    elif expected_scope and not any(term in scope for term in expected_scope):
+        reasons.append("channel scope does not match the workflow routing surface")
     if POSTER not in row.get("participants", []):
         reasons.append("poster github-actions-workflows is absent from channel participants")
     if "workflow_receipt" not in row.get("post_classes", []):

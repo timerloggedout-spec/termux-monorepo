@@ -335,8 +335,13 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Task and source context fingerprints are required at dispatch")
     if not isinstance(context.get("task_body_bytes"), int) or not isinstance(context.get("available_bytes_total"), int):
         raise ValueError("Available context byte counts are required at dispatch")
+    if context["task_body_bytes"] <= 0 or context.get("reference_bytes_total", 0) <= 0:
+        raise ValueError("Task body and repository context must have positive byte sizes")
     if not context.get("refs") or not all(row.get("ref") and len(row.get("sha256", "")) == 64 and isinstance(row.get("bytes"), int) for row in context["refs"]):
         raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
+    reference_bytes = sum(row["bytes"] for row in context["refs"])
+    if reference_bytes != context["reference_bytes_total"] or context["available_bytes_total"] != context["task_body_bytes"] + reference_bytes:
+        raise ValueError("Available context byte totals must reconcile to the referenced files")
     if not stamp["actions_run_ids"][0].get("run_id") or not stamp["actions_run_ids"][0].get("run_attempt"):
         raise ValueError("Actions run id and attempt are required at dispatch")
     action_run = stamp["actions_run_ids"][0]

@@ -12,7 +12,7 @@ reviewers:
     status: accepted
   - id: ChatGPT
     role: author+executor
-    status: executing
+    status: complete
 related_issues: [5584]
 related_prs: [6033]
 related_branches: [feat/adaptive-thinking-style-orchestration-20261203]
@@ -41,6 +41,14 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 
 - Disposition: accepted
 - Notes: Operator instruction authorizes the high-detail report, proposal registration, bounded documentation/schema implementation, and FLY-021 filing. Acceptance covers TSO-001; TSO-002 through TSO-004 retain their proposed status pending domain-owner review.
+
+### 2026-12-03 — merge receipt
+
+- Disposition: complete
+- PR: #6033
+- Production commit: `97be5ffcb023146b46cd63f47e188b046ea34f2b`
+- Evidence: exact-head repo gate, DO-statement style, proposal-lifecycle, Flywheel adapter validation, Termux smoke, repository development evaluation, orchestration regression guard, PR scope guard, PR production ledger, and sweep accountability completed successfully.
+- Scope: TSO-001 documentation/schema increment merged to `master`; TSO-002 through TSO-004 remain proposed.
 
 ## Canonical dependencies
 

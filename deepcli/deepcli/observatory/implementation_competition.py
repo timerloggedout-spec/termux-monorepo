@@ -52,6 +52,10 @@ REQUIRED_HARD_GATES = (
     "deterministic_checks",
 )
 
+INTEGER_METRICS = {
+    "context_tokens", "retry_count", "integration_conflicts", "policy_violations",
+}
+
 T_CRITICAL_95 = {
     1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571,
     6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
@@ -116,6 +120,9 @@ def _validate_receipts(receipts: list[dict[str, Any]]) -> dict[str, Any]:
         for metric, value in receipt["metrics"].items():
             if value is not None and not _number(value):
                 raise ValueError(f"receipt[{index}] metric {metric} must be finite numeric or null")
+            if metric in INTEGER_METRICS and value is not None and (
+                    isinstance(value, bool) or not isinstance(value, int)):
+                raise ValueError(f"receipt[{index}] metric {metric} must be integer or null")
         metric_sets.add(tuple(sorted(metric_set)))
         grouped[implementation][task_id] = receipt
         fingerprints.add(receipt["environment_fingerprint"])
@@ -193,8 +200,12 @@ def _metric_summary(incumbent: dict[str, dict[str, Any]],
             degrees_of_freedom = len(improvements) - 1
             critical_value = T_CRITICAL_95.get(degrees_of_freedom, 1.96)
             margin = critical_value * sample_sd / math.sqrt(len(improvements))
-            ci95 = [mean - margin, mean + margin]
-            interval_status = "estimated"
+            lower, upper = mean - margin, mean + margin
+            if math.isfinite(lower) and math.isfinite(upper):
+                ci95 = [lower, upper]
+                interval_status = "estimated"
+            else:
+                interval_status = "non_finite_interval"
         else:
             interval_status = "zero_observed_variance"
     return {

@@ -60,10 +60,11 @@ class DispatchProvenanceTests(unittest.TestCase):
             "context_available": {
                 "repository": "example/repo", "source_ref": "build/issue-1", "source_sha": "a" * 40,
                 "task_ref": "https://github.com/example/repo/issues/1", "task_body_sha256": "d" * 64,
-                "task_body_bytes": 24, "reference_bytes_total": 100, "available_bytes_total": 124,
+                "task_title_sha256": "e" * 64, "task_title_bytes": 10, "task_body_bytes": 24, "reference_bytes_total": 100, "available_bytes_total": 134,
                 "refs": [{"ref": "CLAUDE.md", "sha256": "a" * 64, "bytes": 100}],
             },
             "prompt_refs": [{"ref": "prompt", "sha256": "b" * 64},
+                            {"ref": "example/repo#1:issue-title", "sha256": "e" * 64},
                             {"ref": "example/repo#1:issue-body", "sha256": "d" * 64}],
             "tool_refs": [{"ref": "tools", "sha256": "c" * 64}],
             "preflight_stamp": {
@@ -102,7 +103,7 @@ class DispatchProvenanceTests(unittest.TestCase):
         import argparse
         with tempfile.TemporaryDirectory() as tmp:
             body = Path(tmp) / "issue.json"
-            body.write_text(json.dumps({"body": "QUE #6012 acceptance task"}))
+            body.write_text(json.dumps({"title": "QUE #6012", "body": "QUE #6012 acceptance task"}))
             for arm_id in ("baseten-gpt-oss", "gemini-cli"):
                 args = argparse.Namespace(
                     registry=str(ROOT / "ops/dispatch/build-arms.json"),
@@ -122,7 +123,7 @@ class DispatchProvenanceTests(unittest.TestCase):
                 self.assertTrue(stamp["tool_refs"][0]["sha256"])
                 self.assertTrue(stamp["preflight_stamp"]["captured_at"])
                 context = stamp["context_available"]
-                self.assertEqual(context["available_bytes_total"], context["task_body_bytes"] + context["reference_bytes_total"])
+                self.assertEqual(context["available_bytes_total"], context["task_title_bytes"] + context["task_body_bytes"] + context["reference_bytes_total"])
 
     def test_incomplete_provider_is_rejected(self):
         stamp = self.stamp()

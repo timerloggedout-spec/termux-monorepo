@@ -283,6 +283,6 @@ Do not create a competing `agentic-agile.yaml` or duplicate claim/idempotency pr
 
 ## Self-improvement and classifier graph tournament
 
-The DoE Tournament operating system separates classifier capability, routing/graph composition and complete tournament implementation competitions. The 70+ classifier population is a lateral capability pool; Mev/Jev/Kev/Laya are current producer/critic/verifier/merger roles and a baseline adapter. Candidate graphs use parallel fan-out/fan-in and stable candidate-ID joins. SIE (Self-Improvement Engine) owns the bounded evidence-to-challenger cycle. See [research slot](../../refTemplates/15_Research_Repo_Templates/antinuous-adapted-doe-tournament/OPERATING-SYSTEM.md).
+The DoE Tournament operating system separates classifier capability, routing/graph composition and complete tournament implementation competitions. The 70+ classifier population is a lateral capability pool; Mev/Jev/Kev/Laya are current producer/critic/verifier/merger roles and a baseline adapter. Stable candidate-ID joins and per-candidate failure records are implemented in the incumbent trial. Parallel graph scheduling and the SIE control plane remain proposed, design-only execution paths. See [research slot](../../refTemplates/15_Research_Repo_Templates/antinuous-adapted-doe-tournament/OPERATING-SYSTEM.md).
 
 Jules lifecycle source: https://jules.google/docs/changelog/ (read-only after 2026-11-11; wind-down 2026-12-31; checked 2026-11-22).

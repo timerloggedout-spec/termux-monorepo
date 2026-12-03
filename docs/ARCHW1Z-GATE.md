@@ -6,9 +6,11 @@
 ## Two gates, one constitution
 
 ```
-repo-gate          hygiene / portability / secrets / ratchet
+repo-gate             hygiene / portability / secrets / ratchet
        ↓
-termux-smoke       agent runtime surface is alive
+termux-smoke           portable runtime surface
+       ↓
+device-release-evidence  target-specific install / launch / health / recovery
        ↓
 language / provider gates (later)
        ↓
@@ -80,6 +82,21 @@ Full docs: [`docs/TERMUX-SMOKE.md`](TERMUX-SMOKE.md)
 - termux-api presence note
 
 ---
+
+
+
+---
+
+## Gate 3 — device-targeted release evidence
+
+Contract: [`docs/ops/DEVICE-RELEASE-GATE.md`](ops/DEVICE-RELEASE-GATE.md)  
+Validator: `scripts/ci/device_release_gate.py`  
+Workflow: `.github/workflows/device-release-evidence.yml`  
+Tests: `tests/test_device_release_gate.py`
+
+Use this gate for releases whose acceptance includes a specific physical device. Bind the receipt to the exact source SHA, artifact SHA-256, opaque device ID, execution class, freshness window, and required install/launch/health/recovery checks.
+
+Hosted CI and portable Termux smoke results remain independent evidence. Emulator evidence is classified as emulator evidence; physical-device acceptance requires a physical-device receipt. The portable smoke report explicitly marks device release validation as `unperformed_by_portable_smoke`.
 
 ## Integration order (ArchW1z)
 

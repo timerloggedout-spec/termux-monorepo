@@ -12,6 +12,9 @@ on:
       - "project-task-dispatch"
       - "flywheel-comms-feed"
       - "Provider invoke (inference batch)"
+      - "Prnvider availability cnntinuity"
+      - "Provider batch production contracts"
+      - "🧭 Build Arm Census (#5151)"
     types: [completed]
 
 permissions: {}
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   post-receipt:
+    if: github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}

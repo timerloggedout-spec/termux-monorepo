@@ -21,8 +21,6 @@ jobs:
     env:
       TARGET: muse
       SSH_USER: root
-      AVAILABILITY_REMOTE: /home/hatch/workspace/backend-mesh-resiliency/availability.jsonl
-      VM_STATE_REMOTE: /home/hatch/workspace/backend-mesh-resiliency/vm-state.jsonl
     steps:
       - name: Checkout master
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0

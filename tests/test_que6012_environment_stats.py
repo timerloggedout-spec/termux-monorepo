@@ -226,6 +226,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("availability.jsonl", workflow)
         self.assertIn("vm-state.jsonl", workflow)
         self.assertIn("--min-readings 537", workflow)
+        self.assertIn("--max-age-minutes 90", workflow)
 
     def test_dispatch_schema_is_closed_and_requires_union_fields(self):
         schema = json.loads((ROOT / "docs/BUILD-DISPATCH-PROVENANCE.schema.json").read_text())

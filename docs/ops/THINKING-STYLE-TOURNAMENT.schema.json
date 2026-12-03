@@ -51,6 +51,7 @@
       "maxItems": 3,
       "items": { "$ref": "#/$defs/round" }
     },
+    "ballots": { "type": "array", "items": { "$ref": "#/$defs/ballot" } },
     "promotion": {
       "type": "object",
       "additionalProperties": false,

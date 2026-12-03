@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T16:24:37Z",
+ "updated": "2026-12-03T16:30:15Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -525,8 +525,8 @@
    "cadence": "event-driven; muse-vm watcher 60s (mode all) — reader leg LIVE (flywheel-comms-watch.sh line 242); census refresh rides QUE issue cycles",
    "owner_seat": "muse-vm",
    "status": "proposed",
-   "scope": "Issue census + grouped layer for termux-monorepo issues (issues are FLY-001/QUE native; this channel gives them the census/group treatment PRs got in FLY-022/FLY-024): ALL open issues counted true (issues API, pull_request entries excluded), grouped by relation class (same-lane · same-program · claim-state); each group tracked as one work item. Claim-state groups cross-ref the ›04 claims census classes (claimed / stale-label / unclaimed-expired). FLY-001 and QUE keep execution; FLY-033 is census + grouping only.",
-   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order via main (2026-12-03 07:23 PT: issues mapping — issues carry no census/group layer as PRs now have). Enrolled as FLY-033, NOT FLY-025 as the order's expectation stated — FLY-025…032 were taken by the per-PR channels (landed 2026-12-03T15:26:00Z); next free computed from the live registry at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Genesis census 2026-12-03: 1,406 open items via issues API (paginated), 605 pull_request entries excluded → 801 true open issues; first slate 19 groups in channel at enrollment. Reader leg landed + first tick verified 2026-12-03: watcher state FLY_033_total=20 = channel lines 20 (genesis + 19 group lines). Round-trip receipt (a second participant's line on-channel) still owed for establishment."
+   "scope": "Issue census + grouped layer for termux-monorepo issues (issues are FLY-001/QUE native; this channel gives them the census/group treatment PRs got in FLY-022/FLY-024): ALL open issues counted true (issues API, pull_request entries excluded), grouped by relation class (same-lane · same-program · claim-state); each group tracked as one work item. Claim-state groups cross-ref the ›04 claims census classes (claimed / label-stale / unclaimed-expired). FLY-001 and QUE keep execution; FLY-033 is census + grouping only.",
+   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order via main (2026-12-03 07:23 PT: issues mapping — issues carry no census/group layer as PRs now have). Enrolled as FLY-033, NOT FLY-025 as the order's expectation stated — FLY-025…032 were taken by the per-PR channels (landed 2026-12-03T15:26:00Z); next free computed from the live registry at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Genesis census 2026-12-03: 1,406 open items via issues API (paginated), 605 pull_request entries excluded → 801 true open issues; first slate 19 groups in channel at enrollment. Reader leg landed + first tick verified 2026-12-03: watcher state FLY_033_total=20 = channel lines 20 (genesis + 19 group lines). G-018 wording corrected 2026-12-03 (›04 verify): class keys on claim-expiry (unclaimed-expired, label-stale) — claimed+queued co-occurrence is the claim convention (record 2026-11-03, #4164), never a contradiction by itself; correction line on-channel (line 21, commit 8a4bbbfb) + protocol definition amended (commit 12e0bb37). Round-trip receipt (a second participant's line on-channel) still owed for establishment."
   }
  ],
  "peers": [

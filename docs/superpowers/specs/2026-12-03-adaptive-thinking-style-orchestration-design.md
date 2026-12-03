@@ -49,7 +49,7 @@ The repository already has a provider-neutral Brain kernel with a Strategy stage
 - Existing EXPERIMENT schema remains canonical for per-run records.
 - MVT/DoE/ATES nesting and counting rules remain unchanged.
 - FLY-021 is the coordination channel; its existing participant, cadence, owner, and post-class boundaries remain authoritative.
-- QUE #5584 remains a separate DOE-NAME tournament; its three-round and explicit-decision pattern is precedent, not a shared scoring rubric.
+- QUE #5584 remains a separate DOE-NAME tournament; its three-round and explicit-decision pattern is precedent, while its scoring rubric remains name-specific.
 - Privacy boundary is metadata-only.
 - Repo gates and Siglary validation run on the exact candidate SHA.
 
@@ -64,4 +64,4 @@ This increment publishes the report, companion schema, Brain reference, proposal
 - Brain kernel documentation points to the strategy-profile contract.
 - FLY-021 contains a design-proposal event with evidence refs and unresolved owner decisions.
 - Exact-head CI validates proposal registry, JSON, Siglary, repo gate, and Termux smoke.
-- No live route, queue, provider admission, or runtime strategy behavior changes.
+- Preserve live route, queue, provider admission, and runtime strategy behavior throughout this increment.

@@ -50,22 +50,26 @@ def load_registry(path: Path) -> dict:
         raise ValueError("Registry channels/peers shape is invalid")
     return registry
 
-def resolve_channel(registry: dict, workflow: str) -> tuple[str, dict, dict]:
+def resolve_channel(registry: dict, workflow: str) -> tuple[str, dict | None, dict | None]:
     channel_id = WORKFLOW_CHANNELS.get(workflow)
     if channel_id is None:
         raise ValueError("workflow is outside the wired set: " + workflow)
     peer = next((p for p in registry["peers"] if p.get("name") == POSTER), None)
     row = next((c for c in registry["channels"] if c.get("id") == channel_id), None)
-    if peer is None or peer.get("status") != "registered" or channel_id not in peer.get("channels", []):
-        raise ValueError("poster peer is absent or unregistered in Registry channel enrollment: " + channel_id)
-    if row is None:
-        raise ValueError("owning channel row is missing: " + channel_id)
     return channel_id, row, peer
 
-def authorization_reasons(row: dict) -> list[str]:
+def authorization_reasons(channel_id: str, row: dict | None, peer: dict | None) -> list[str]:
     reasons = []
+    if row is None:
+        reasons.append("owning channel Registry row is missing")
+    if peer is None:
+        reasons.append("poster peer github-actions-workflows is missing from Registry peers")
+    elif peer.get("status") != "registered" or channel_id not in peer.get("channels", []):
+        reasons.append("poster peer is absent or unregistered in Registry channel enrollment")
+    if row is None:
+        return reasons
     scope = str(row.get("scope") or "").strip().lower()
-    expected_scope = CHANNEL_SCOPE_TERMS.get(str(row.get("id")), ())
+    expected_scope = CHANNEL_SCOPE_TERMS.get(channel_id, ())
     if not scope:
         reasons.append("channel scope is missing")
     elif expected_scope and not any(term in scope for term in expected_scope):
@@ -208,9 +212,13 @@ def main() -> int:
     channel_id = WORKFLOW_CHANNELS.get(workflow)
     if channel_id is None:
         raise SystemExit("unwired workflow; no receipt emitted: " + workflow)
-    registry = load_registry(root / args.registry)
+    try:
+        registry = load_registry(root / args.registry)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        post_defect(repo, token, root, channel_id, workflow, run, ["Registry unavailable or malformed: " + str(exc)])
+        return 2
     resolved_channel, row, _peer = resolve_channel(registry, workflow)
-    reasons = authorization_reasons(row)
+    reasons = authorization_reasons(resolved_channel, row, _peer)
     if reasons:
         post_defect(repo, token, root, resolved_channel, workflow, run, reasons)
         print(json.dumps({"status": "rejected", "channel": resolved_channel, "reasons": reasons}))

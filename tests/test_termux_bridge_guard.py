@@ -30,10 +30,10 @@ def connector_run(tmp_path, manifest):
     bindir.mkdir(parents=True, exist_ok=True)
     marker = tmp_path / "ssh-called"
     gh = bindir / "gh"
-    gh.write_text("#!/bin/sh\\nprintf '%s' \"$MANIFEST_B64\"\\n")
+    gh.write_text("#!/bin/sh\nprintf '%s' \"$MANIFEST_B64\"\n")
     gh.chmod(0o755)
     ssh = bindir / "ssh"
-    ssh.write_text(f"#!/bin/sh\\nprintf called > '{marker}'\\n")
+    ssh.write_text(f"#!/bin/sh\nprintf called > '{marker}'\n")
     ssh.chmod(0o755)
     key = tmp_path / "termux_mcp_client"
     key.write_text("fixture-key")
@@ -52,6 +52,8 @@ def test_pinggy_publisher_rejects_secondary_observer(tmp_path):
     config = tmp_path / ".config/tmx-device"
     config.mkdir(parents=True)
     (config / "identity.env").write_text(
+        "TERMUX_DEVICE_ID=tmx-node-55619bd5\nTERMUX_DEVICE_ROLE=observer\n"
+    )
         "TERMUX_DEVICE_ID=tmx-node-55619bd5\\nTERMUX_DEVICE_ROLE=observer\\n"
     )
     env = {**os.environ, "HOME": str(tmp_path), "TMX_CONFIG_DIR": str(config)}

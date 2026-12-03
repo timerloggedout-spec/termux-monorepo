@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CMP-1 inventory census for canonical SKILL.md sources and .skill packages."""
 from __future__ import annotations
-import datetime, hashlib, json, pathlib, stat, zipfile
+import datetime, hashlib, json, os, pathlib, stat, zipfile
 from pathlib import PurePosixPath, PureWindowsPath
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
@@ -14,13 +14,26 @@ def sha256_file(path: pathlib.Path) -> str:
             digest.update(chunk)
     return digest.hexdigest()
 
-def skill_source_inventory(root: pathlib.Path) -> list[dict]:
+def iter_repo_files(root: pathlib.Path):
+    skipped = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
+    for current, directories, filenames in os.walk(root, followlinks=False):
+        current_path = pathlib.Path(current)
+        directories[:] = sorted(
+            name for name in directories
+            if name not in skipped and not (current_path / name).is_symlink()
+        )
+        for name in sorted(filenames):
+            path = current_path / name
+            if not path.is_symlink():
+                yield path
+
+def skill_source_inventory(root: pathlib.Path, files: list[pathlib.Path]) -> list[dict]:
     records = []
-    for path in sorted(root.rglob("SKILL.md")):
-        if ".git" in path.parts or path.is_symlink() or not path.is_file():
-            continue
-        siblings = sorted(item for item in path.parent.rglob("*")
-                          if item.is_file() and not item.is_symlink() and item != path and ".git" not in item.parts)
+    for path in (item for item in files if item.name == "SKILL.md"):
+        siblings = [
+            item for item in files
+            if item != path and path.parent in item.parents and item.name != "SKILL.md"
+        ]
         records.append({
             "path": path.relative_to(root).as_posix(),
             "size_bytes": path.stat().st_size,
@@ -79,9 +92,9 @@ def package_inventory(path: pathlib.Path, root: pathlib.Path) -> dict:
 
 def collect_inventory(root: pathlib.Path, observed_at: str | None = None) -> dict:
     root = root.resolve()
-    sources = skill_source_inventory(root)
-    packages = sorted((p for p in root.rglob("*.skill")
-                       if ".git" not in p.parts and not p.is_symlink() and p.is_file()), key=lambda p: p.as_posix())
+    files = list(iter_repo_files(root))
+    sources = skill_source_inventory(root, files)
+    packages = sorted((p for p in files if p.suffix == ".skill"), key=lambda p: p.as_posix())
     package_records = [package_inventory(p, root) for p in packages]
     return {
         "campaign_id": "cmp-register", "entry": "CMP-1",

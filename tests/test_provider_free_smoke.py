@@ -110,7 +110,10 @@ def test_zero_remaining_quota_blocks_before_catalog_or_inference():
     assert report["reason"] == "free_model_quota_exhausted"
     assert report["free_model_quota_verified"]
     assert not report["positive_remaining_quota_verified"]
-    assert "10" not in json.dumps(report)
+    serialized = json.dumps(report)
+    assert all(counter not in serialized for counter in (
+        "free_model_daily_used", "free_model_daily_limit", "free_model_daily_remaining"
+    ))
 
 
 def test_stale_or_expired_quota_evidence_blocks_before_catalog_or_inference():

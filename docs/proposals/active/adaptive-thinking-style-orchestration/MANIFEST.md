@@ -32,7 +32,7 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 - DoE owns design and analysis; MVT owns assignment and canonical per-run EXPERIMENT records; ATES remains the execution harness.
 - Existing EXPERIMENT, ATES, MVT, DoE, SHE, Moneyball/3L0, and provider-routing contracts remain canonical.
 - Raw prompts, completions, hidden reasoning traces, raw tool payloads, secrets, and private session content remain outside tournament evidence.
-- No runtime route, quota, admission, queue-rank, or policy changes in this increment.
+- Preserve runtime route, quota, admission, queue-rank, and policy behavior throughout this increment.
 - Promotion remains an explicit owner decision.
 
 ## Canonical dependencies

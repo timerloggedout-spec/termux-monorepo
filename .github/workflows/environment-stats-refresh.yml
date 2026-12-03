@@ -89,7 +89,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(environment-stats): refresh VM telemetry projection"
+          git commit -m "chore(environment-stats): refresh VM telemetry projection" -m "Implements: QUE6012-02"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraheader="$AUTH_HEADER" fetch origin master
           git rebase origin/master

@@ -1,0 +1,105 @@
+{
+  "schema_version": "sweep.accountability.v1",
+  "sweep_id": "8b4f6eb8-a7a3-4577-aa80-9b02523a4372",
+  "parent_sweep_id": null,
+  "sweep_version": "v1",
+  "iteration": 0,
+  "mode": "CONTINUOUS",
+  "scope": {
+    "repository": "timerloggedout-spec/termux-monorepo",
+    "ref": "master",
+    "from": "",
+    "to": "2026-12-03T00:24:32Z",
+    "query": "event=schedule; historical census when requested",
+    "cursor": null,
+    "sources": [
+      "git://repository",
+      "github://event/schedule",
+      "github://actions/47002814189"
+    ]
+  },
+  "started_at": "2026-12-03T00:24:32Z",
+  "completed_at": "2026-12-03T00:24:32Z",
+  "status": "SUCCESS",
+  "coverage": {
+    "state": "COMPLETE",
+    "observed": 44235,
+    "expected": null,
+    "next_cursor": null,
+    "reason": "Git history is complete for the checked-out ref; external source census is explicit and retained when HISTORICAL mode is requested."
+  },
+  "provenance": {
+    "actor_type": "workflow",
+    "actor": "timerloggedout-spec",
+    "tool": "GitHub Actions",
+    "workflow": "Sweep Accountability",
+    "run_id": "47002814189",
+    "event": "schedule",
+    "source_refs": [
+      "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47002814189"
+    ],
+    "source_shas": [
+      "6a6b8eaa9919b04f1d6950a58bf155a2bf7436ad",
+      "ebe3e0ca504cb35ef61832b0b1b1576a1a0d44fb"
+    ],
+    "input_sha256": "bbe1872f487f212e54e9151e17f1820f801d8d982dfa0b5607690aab76f3c10c"
+  },
+  "findings": [
+    {
+      "id": "repository-head",
+      "classification": "OBSERVED",
+      "statement": "HEAD=6a6b8eaa9919b04f1d6950a58bf155a2bf7436ad",
+      "evidence_refs": [
+        "git://commit/6a6b8eaa9919b04f1d6950a58bf155a2bf7436ad"
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "repository-commit-count",
+      "classification": "OBSERVED",
+      "statement": "reachable commits=44235",
+      "evidence_refs": [
+        "git://rev-list"
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "trigger-event",
+      "classification": "OBSERVED",
+      "statement": "sweep trigger=schedule",
+      "evidence_refs": [
+        "github://event"
+      ],
+      "confidence": 1
+    }
+  ],
+  "actions": [
+    {
+      "id": "sweep-47002814189",
+      "type": "accountability-sweep",
+      "status": "SUCCEEDED",
+      "actor": "timerloggedout-spec",
+      "tool": "GitHub Actions",
+      "target": "timerloggedout-spec/termux-monorepo"
+    }
+  ],
+  "effects": [
+    {
+      "id": "effect-47002814189",
+      "type": "accountability-receipt",
+      "after": {
+        "head_sha": "6a6b8eaa9919b04f1d6950a58bf155a2bf7436ad",
+        "reachable_commits": 44235,
+        "trigger_event": "schedule",
+        "run_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47002814189"
+      }
+    }
+  ],
+  "errors": [],
+  "next": {
+    "sweep_version": "v1",
+    "iteration": 1,
+    "cursor": null,
+    "start": "2026-12-03T00:24:32Z"
+  }
+}

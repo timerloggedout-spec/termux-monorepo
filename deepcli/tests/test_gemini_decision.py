@@ -5,8 +5,7 @@ import json
 import pytest
 
 from deepcli.llm.adapters.gemini import (
-    Adapter, MAX_DECISION_INPUT_CHARS, MAX_DECISION_OUTPUT_TOKENS,
-    _decision_schema,
+    Adapter, _decision_budgets, _decision_schema,
 )
 from deepcli.observatory.decide import decide_check, rubric_questions
 from deepcli.observatory.dispatch import assert_decision_free_only
@@ -17,9 +16,10 @@ def _transport(url, headers, payload):
     assert headers["x-goog-api-key"] == "test-key"
     config = payload["generationConfig"]
     assert config["responseMimeType"] == "application/json"
-    assert config["maxOutputTokens"] == MAX_DECISION_OUTPUT_TOKENS
     assert "responseJsonSchema" in config
     request = json.loads(payload["contents"][0]["parts"][0]["text"])
+    assert config["maxOutputTokens"] == _decision_budgets(
+        "gemini-2.5-flash", request["questions"])[1]
     assert request["state"] == "candidate text"
     assert request["questions"]["quality"]["type"] == "score"
     return {
@@ -94,16 +94,41 @@ def test_gemini_decide_rejects_extra_answer_fields():
         )
 
 
-def test_gemini_decide_rejects_oversized_input_before_transport():
-    def forbidden_transport(*args, **kwargs):
-        raise AssertionError("oversized input reached provider transport")
+def test_gemini_decide_admits_small_input_under_low_memory_headroom(monkeypatch):
+    import deepcli.llm.adapters.gemini as gemini
 
+    monkeypatch.setattr(gemini, "_memory_headroom_ratio", lambda: 0.1)
+    adapter = Adapter(transport=_transport, api_key="test-key")
+    decision = asyncio.run(adapter.decide(
+        "candidate text", rubric_questions({"quality": "0..1 quality"})))
+    assert decision.answers["quality"]["score"] == 0.8
+
+
+def test_gemini_decide_rejects_input_above_measured_memory_budget(monkeypatch):
+    import deepcli.llm.adapters.gemini as gemini
+
+    def forbidden_transport(*args, **kwargs):
+        raise AssertionError("over-budget input reached provider transport")
+
+    monkeypatch.setattr(gemini, "_memory_headroom_ratio", lambda: 0.1)
     adapter = Adapter(transport=forbidden_transport, api_key="test-key")
-    with pytest.raises(ValueError, match="exceeds"):
+    with pytest.raises(ValueError, match="measured-memory admission budget"):
         asyncio.run(adapter.decide(
-            "x" * (MAX_DECISION_INPUT_CHARS + 1),
+            "x" * 120_000,
             {"quality": {"type": "score"}},
         ))
+
+
+def test_gemini_output_budget_scales_with_answer_set_and_memory_headroom():
+    questions = {
+        "quality": {"type": "score"},
+        "grounding": {"type": "score"},
+        "route": {"type": "choice", "criteria": ["allow", "defer"]},
+    }
+    low = _decision_budgets("gemini-2.5-flash", questions, pressure_ratio=0.2)[1]
+    high = _decision_budgets("gemini-2.5-flash", questions, pressure_ratio=0.9)[1]
+    assert low >= 128
+    assert high > low
 
 
 def test_decision_parse_failure_preserves_provider_usage_and_latency(monkeypatch):

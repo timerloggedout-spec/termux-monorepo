@@ -547,7 +547,6 @@ jobs:
           exit 1
       - name: Emit rotation stamp to the scoring planes
         if: always() && steps.arm.outputs.arm_id != ''
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           ARM_ID: ${{ steps.builder-generic.outputs.arm_id || steps.arm.outputs.arm_id }}
@@ -604,7 +603,7 @@ jobs:
           PAYLOAD="$(STAMP="$STAMP" python3 -c 'import json, os; print(json.dumps({"ref": "master", "inputs": {"stamp": os.environ["STAMP"], "phase": "dispatch"}}))')"
           curl --fail-with-body -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/dispatch-stamp-fanout.yml/dispatches" \
-            -d "$PAYLOAD" || echo "stamp fan-out dispatch failed (continue-on-error: verify verdict stands)"
+            -d "$PAYLOAD"
       - name: Preserve dispatch-time provenance artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -614,7 +613,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Surface builder failure on the build issue
-        if: failure()
+        if: failure() && (steps.builder.outcome == 'failure' || steps.builder-generic.outcome == 'failure')
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |

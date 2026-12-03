@@ -553,12 +553,17 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
 
     if provider in {"openrouter", "openai", "anthropic"}:
         runtime.preflight_upstream(provider)
+    elif model.startswith("wrapper/"):
+        runtime._get_dispatcher()  # fails with HubError before any quota is reserved
 
-    def emit(event: str, outcome: str = "UNKNOWN") -> None:
+    def emit(event: str, outcome: str = "UNKNOWN", *, denial_reason=None) -> None:
         try:
             from src.telemetry import TermuxTelemetryLogger
+            context = {**correlation, "event": event, "outcome": outcome}
+            if denial_reason is not None:
+                context["denial_reason"] = denial_reason
             TermuxTelemetryLogger.notify("INFO", "llm_api_hub", "bounded hub execution event",
-                                         context={**correlation, "event": event, "outcome": outcome})
+                                         context=context)
         except Exception:
             logging.getLogger(__name__).warning("hub telemetry emission failed", exc_info=True)
 
@@ -566,8 +571,8 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
         reservation = admission.reserve(provider, model, attempt_id=correlation["attempt_id"],
                                         token_budget=quota_token_budget(request),
                                         token_output_bound=not model.startswith("wrapper/"))
-    except AdmissionDenied:
-        emit("admission_denied", "DENIED")
+    except AdmissionDenied as exc:
+        emit("admission_denied", "DENIED", denial_reason=str(exc))
         raise HubError(429, "provider quota admission denied", code="quota_denied") from None
     emit("admission_reserved")
     sent = False
@@ -589,7 +594,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
                 emit("admission_denied", "UNKNOWN")
                 raise HubError(503, "quota bookkeeping unavailable; reservation release is uncertain",
                                code="quota_state_unavailable") from None
-            emit("admission_denied", "DENIED")
+            emit("admission_denied", "DENIED", denial_reason=str(exc))
             raise HubError(429, "provider quota admission denied", code="quota_denied") from None
         status = getattr(exc, "status", getattr(exc, "status_code", None))
         bookkeeping_failed = False

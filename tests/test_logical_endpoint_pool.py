@@ -48,7 +48,7 @@ class LogicalEndpointPoolTests(unittest.TestCase):
     def test_transport_capacity_is_independent_of_endpoint_capacity(self):
         self.pool.register("e1", "https://one.example.test")
         self.pool.register("e2", "https://two.example.test")
-        self.pool.register("e3", "https://one.example.test/other")
+        self.pool.register("e3", "https://three.example.test/other")
         self.pool.acquire_transport("e1")
         self.pool.acquire_transport("e2")
         with self.assertRaisesRegex(RuntimeError, "transport capacity"):

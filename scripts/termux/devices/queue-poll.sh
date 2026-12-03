@@ -29,6 +29,7 @@ log() { printf '[queue-poll %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$
 
 ROLE="${DEVICE_QUEUE_ROLE:-engineer}"
 REPO_ROOT_INPUT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+# Mirror and task scratch live under Termux PREFIX, outside the tracked checkout.
 SYNC_ROOT="${TMX_SYNC_ROOT:-${PREFIX:-/tmp}/var/lib/tmx-device-sync}"
 WORK_ROOT="${TMX_WORK_ROOT:-$SYNC_ROOT/tmp}"
 ALLOWLIST="${TMX_QUEUE_ALLOWLIST:-$TMX_CONFIG_DIR/queue-allowlist.txt}"
@@ -45,10 +46,13 @@ python3 - "$REPO_ROOT" "$SYNC_ROOT" "$WORK_ROOT" <<'PY' || { log "sync/work root
 from pathlib import Path
 import sys
 repo = Path(sys.argv[1]).resolve()
-for label, value in (("sync", sys.argv[2]), ("work", sys.argv[3])):
-    path = Path(value).resolve()
+sync = Path(sys.argv[2]).resolve()
+work = Path(sys.argv[3]).resolve()
+for label, path in (("sync", sync), ("work", work)):
     if path == repo or repo in path.parents:
         raise SystemExit(f"{label} root overlaps tracked checkout")
+if sync != work and sync not in work.parents:
+    raise SystemExit("work root must remain under sync root")
 PY
 mkdir -p "$SYNC_ROOT" "$WORK_ROOT"
 
@@ -207,6 +211,7 @@ case "$KIND" in
       make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json"
     fi ;;
   git-sync)
+    # Refresh a bare sidecar mirror; keep the active device checkout untouched.
     set +e
     REMOTE_URL="${TMX_SYNC_REMOTE:-$(git -C "$REPO_ROOT" remote get-url origin 2>/dev/null)}"
     MIRROR="$SYNC_ROOT/termux-monorepo.git"

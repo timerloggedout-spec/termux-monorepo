@@ -163,11 +163,15 @@ def _metric_summary(incumbent: dict[str, dict[str, Any]],
                     metric: str,
                     direction: str) -> dict[str, Any]:
     pairs = []
+    non_finite_pairs = 0
     for task_id in sorted(set(incumbent) & set(challenger)):
         left = incumbent[task_id]["metrics"].get(metric)
         right = challenger[task_id]["metrics"].get(metric)
         if _number(left) and _number(right):
             raw_delta = float(right) - float(left)
+            if not math.isfinite(raw_delta):
+                non_finite_pairs += 1
+                continue
             pairs.append({"task_id": task_id, "incumbent": float(left),
                           "challenger": float(right), "delta": raw_delta,
                           "improvement": raw_delta if direction == "max" else -raw_delta})
@@ -175,7 +179,8 @@ def _metric_summary(incumbent: dict[str, dict[str, Any]],
         return {"direction": direction, "sample_count": 0, "incumbent_mean": None,
                 "challenger_mean": None, "paired_delta_mean": None,
                 "improvement_mean": None, "ci95": None,
-                "interval_status": "no_observations", "pairs": []}
+                "interval_status": "non_finite_endpoint" if non_finite_pairs else "no_observations",
+                "non_finite_pair_count": non_finite_pairs, "pairs": []}
     incumbent_values = [item["incumbent"] for item in pairs]
     challenger_values = [item["challenger"] for item in pairs]
     improvements = [item["improvement"] for item in pairs]
@@ -201,6 +206,7 @@ def _metric_summary(incumbent: dict[str, dict[str, Any]],
         "improvement_mean": mean,
         "ci95": ci95,
         "interval_status": interval_status,
+        "non_finite_pair_count": non_finite_pairs,
         "pairs": pairs,
     }
 

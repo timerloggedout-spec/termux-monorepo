@@ -18,6 +18,7 @@ The published projection includes numeric readings, UTC timestamps, source hashe
 ## Refresh cadence
 
 - Scheduled source check: every 15 minutes.
+- Freshness gate: latest reading age ≤90 minutes, allowing three missed 30-minute probe cycles.
 - Event-driven refresh: `repository_dispatch` event `mesh-availability-updated`.
 - Manual refresh: workflow dispatch of `Environment Stats refresh`.
 - Deterministic output: source hashes and latest source timestamps determine the published projection; unchanged inputs produce no commit.

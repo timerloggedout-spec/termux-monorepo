@@ -108,7 +108,11 @@ class EndpointPoolInventoryTests(unittest.TestCase):
             (root / ".github/connectors").mkdir(parents=True)
             (root / "data/g4f-working").mkdir(parents=True)
             (root / ".github/connectors/llm_providers.yaml").write_text("llm_providers:\n", encoding="utf-8")
-            (root / "data/g4f-working/working-endpoints.json").write_text("{}", encoding="utf-8")
+            (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({
+                "schema": "g4f-working-endpoints/v1", "probed_at": "2026-11-01T00:00:00Z",
+                "universe": {"providers_total": 0, "fork_pairs_distinct": 0, "upstream_pairs": 0, "pairs_total": 0},
+                "attempted": 0, "inference_ok": 0, "providers_ok": {}, "endpoints": [],
+            }), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "runtime snapshot"):
                 build_inventory(root, catalog_endpoints={}, admission_endpoints={}, runtime_snapshot={"active_socket_count": -1})
 

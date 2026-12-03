@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T15:16:00Z",
+ "updated": "2026-12-03T15:22:00Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -401,11 +401,11 @@
     "muse-vm",
     "QDesk"
    ],
-   "cadence": "event-driven; muse-vm watcher 60s (mode all) — reader leg lands with activation; FLY-022 census feeds group derivation",
+   "cadence": "event-driven; muse-vm watcher 60s (mode all) — reader leg LIVE (flywheel-comms-watch.sh line 241); FLY-022 census feeds group derivation",
    "owner_seat": "muse-vm",
    "status": "proposed",
    "scope": "Grouped-PR completion layer over FLY-022: related open PRs grouped by relation class (stacked/base-chain · same-issue · same-path-area · same-author-seat · draft-cluster); each group tracked and executed as ONE work item to completion (all members merged ∨ closed-with-cause, receipts on-channel). FLY-022 remains census/slate of record; FLY-024 is the grouped execution layer.",
-   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order (Manager chat 2026-12-03 07:04 PT: 'FLY-022 is handling 600+ PR's?? Create new FLY for grouped PR's related!!!!'). Enrolled as FLY-024, NOT FLY-023 as the order's premise stated — FLY-023 was already taken by techdebt-onboarding (registered 2026-12-03T15:02:43Z); next free id verified firsthand at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt — the FLY-022 established-at-birth defect NOT repeated). Protocol + genesis + first grouped slate (14 groups derived live from the FLY-022 census; 605 open PRs at derivation) in channel at enrollment."
+   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order (Manager chat 2026-12-03 07:04 PT: 'FLY-022 is handling 600+ PR's?? Create new FLY for grouped PR's related!!!!'). Enrolled as FLY-024, NOT FLY-023 as the order's premise stated — FLY-023 was already taken by techdebt-onboarding (registered 2026-12-03T15:02:43Z); next free id verified firsthand at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt — the FLY-022 established-at-birth defect NOT repeated). Protocol + genesis + first grouped slate (14 groups derived live from the FLY-022 census; 605 open PRs at derivation) in channel at enrollment. Reader leg landed + first tick verified 2026-12-03: watcher state FLY_024_total=15 = channel lines 15 (genesis + 14 group lines). Round-trip receipt (a second participant's line on-channel) still owed for establishment."
   }
  ],
  "peers": [

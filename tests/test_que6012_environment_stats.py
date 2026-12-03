@@ -22,34 +22,58 @@ stats = load_module("build_environment_stats", ROOT / "scripts/ops/build_environ
 class DispatchProvenanceTests(unittest.TestCase):
     def stamp(self):
         return {
-            "dispatch_id": "dispatch-1",
-            "schema": dispatch.SCHEMA,
-            "dispatch_timestamp": "2026-12-03T19:00:00Z",
-            "provider": "provider-a", "model": "model-b", "arm": "arm-a", "arm_id": "arm-a",
-            "endpoint": "provider-a::model-b", "route_endpoint_id": "provider-a::model-b",
-            "run_id": "123", "run": {"run_id": "123", "run_attempt": 1},
-            "instance_key": "instance-a",
-            "instance": {"provider": "provider-a", "model": "model-b",
-                         "system_prompt": {"ref": "prompt", "sha256": "b" * 64},
-                         "tools": {"ref": "tools", "sha256": "c" * 64},
-                         "role": "builder", "moniker": "builder", "context": "build-dispatch"},
+            "dispatch_id": "dispatch-1", "schema": dispatch.SCHEMA,
+            "ts": "2026-12-03T19:00:00Z", "dispatch_timestamp": "2026-12-03T19:00:00Z",
+            "task_class": "entry-build", "entry": "issue-1", "task_ref": "example/repo#1",
+            "trigger": "workflow_dispatch", "provider": "provider-a", "model": "model-b",
+            "model_version": "model-b@v1", "endpoint": "provider-a::model-b",
+            "route_endpoint_id": "provider-a::model-b", "arm": "arm-a", "arm_id": "arm-a",
+            "harness": "generic-agent-loop", "moniker": "builder", "role": "builder",
+            "context": "build-dispatch", "instance_key": "instance-a",
+            "instance": {
+                "provider": "provider-a", "model": "model-b",
+                "system_prompt": {"ref": "prompt", "sha256": "b" * 64},
+                "tools": {"ref": "tools", "sha256": "c" * 64},
+                "role": "builder", "moniker": "builder", "context": "build-dispatch",
+            },
+            "run": {"session_id": None, "workflow": "build-dispatch.yml", "run_id": "123",
+                    "run_attempt": 1, "url": "https://github.com/example/repo/actions/runs/123"},
+            "run_id": "123", "set_index": 1, "cumulative_n": 1,
+            "selection_reason": "eligible arm",
+            "selection": {"arm": "arm-a", "basis": "eligible arm", "manager": "build-dispatch", "request": "1"},
+            "outcome": {"status": "dispatched", "summary": "pending", "artifact": None,
+                        "evidence_ref": "example/repo#1", "origin": "live",
+                        "corroboration_state": "single-leg", "gate_call": None, "confirmed": None},
+            "usage": {"status": "not_established", "tokens_in": None, "tokens_out": None,
+                      "tokens": None, "cost": None, "latency_ms": None, "retries": 0,
+                      "bucket_slice_id": "arm-a:primary"},
+            "quota": {"pool": "provider-a", "slice": "primary", "cost_class": "standard"},
+            "quota_class": "primary", "origin": "live", "arm_state": "unknown",
             "provider_model": {"provider": "provider-a", "model": "model-b", "version": "v1"},
-            "doe_arm": {"tournament_id": "build-arm-pool-v1", "arm_id": "arm-a"},
+            "doe_arm": {"tournament_id": "build-arm-pool-v1", "tournament_issue": 5151,
+                        "arm_id": "arm-a", "harness": "generic-agent-loop", "set_index": 1,
+                        "cumulative_n": 1, "selection_reason": "eligible arm", "quota_class": "primary"},
             "actions_run_ids": [{"workflow": "build-dispatch.yml", "run_id": "123", "run_attempt": 1,
                                  "url": "https://github.com/example/repo/actions/runs/123"}],
             "routing": {"route": "build-dispatch", "route_class": "runtime-selected-provider-arm",
                         "endpoint_id": "provider-a::model-b", "selection_reason": "eligible arm"},
             "context_available": {
-                "task_ref": "https://github.com/example/repo/issues/1",
-                "source_sha": "a" * 40,
-                "task_body_sha256": "d" * 64,
+                "repository": "example/repo", "source_ref": "build/issue-1", "source_sha": "a" * 40,
+                "task_ref": "https://github.com/example/repo/issues/1", "task_body_sha256": "d" * 64,
                 "task_body_bytes": 24, "reference_bytes_total": 100, "available_bytes_total": 124,
                 "refs": [{"ref": "CLAUDE.md", "sha256": "a" * 64, "bytes": 100}],
             },
-            "prompt_refs": [{"ref": "prompt", "sha256": "b" * 64}, {"ref": "example/repo#1:issue-body", "sha256": "d" * 64}],
+            "prompt_refs": [{"ref": "prompt", "sha256": "b" * 64},
+                            {"ref": "example/repo#1:issue-body", "sha256": "d" * 64}],
             "tool_refs": [{"ref": "tools", "sha256": "c" * 64}],
-            "preflight_stamp": {"captured_at": "2026-12-03T19:00:00Z",
-                                "resources": {"headroom_state": "HEALTHY"}},
+            "preflight_stamp": {
+                "captured_at": "2026-12-03T19:00:00Z",
+                "host": {"hostname": "runner", "os": "Linux", "release": "6.x",
+                         "runner_os": "Linux", "runner_arch": "X64"},
+                "resources": {"ram_total_kb": 1000000, "ram_available_kb": 700000,
+                              "disk_total_bytes": 1000000000, "disk_free_bytes": 700000000,
+                              "load1": 1.0, "headroom_ratio": 0.7, "headroom_state": "HEALTHY"},
+            },
         }
 
     def test_union_stamp_requires_filled_dispatch_fields(self):
@@ -61,20 +85,12 @@ class DispatchProvenanceTests(unittest.TestCase):
             preflight = root / "preflight.json"
             target = root / "stamp.json"
             full = self.stamp()
-            full.update({
-                "ts": full["dispatch_timestamp"], "provider": "provider-a", "model": "model-b",
-                "model_version": "v1", "endpoint": "provider-a::model-b", "route_endpoint_id": "provider-a::model-b",
-                "arm": "arm-a", "arm_id": "arm-a", "harness": "generic-agent-loop", "task_ref": "https://github.com/example/repo/issues/1",
-                "trigger": "workflow_dispatch", "selection_reason": "eligible arm", "selection": {"arm": "arm-a", "basis": "eligible arm", "manager": "build-dispatch", "request": "1"},
-                "run": {"session_id": "session-1", "workflow": "build-dispatch.yml", "run_id": "123"}, "run_id": "123", "set_index": 1, "cumulative_n": 1, "quota": {},
-                "quota_class": "primary", "moniker": "builder",
-                "role": "builder", "context": "build-dispatch", "task_class": "entry-build",
-                "entry": "issue-1", "origin": "live", "arm_state": "unknown",
-            })
             preflight.write_text(json.dumps(full))
-            target.write_text(json.dumps({"dispatch_id": "dispatch-1",
-                                          "outcome": {"status": "completed"},
-                                          "usage": {"status": "measured"}}))
+            builder_stamp = self.stamp()
+            builder_stamp["run"]["session_id"] = "session-1"
+            builder_stamp["outcome"]["status"] = "completed"
+            builder_stamp["usage"]["status"] = "measured"
+            target.write_text(json.dumps(builder_stamp))
             merged = dispatch.merge_stamp(target, preflight)
             self.assertEqual(merged["dispatch_timestamp"], "2026-12-03T19:00:00Z")
             self.assertEqual(merged["outcome"]["status"], "completed")

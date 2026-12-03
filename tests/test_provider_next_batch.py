@@ -72,12 +72,38 @@ def test_sambanova_official_catalog_preserves_exact_metadata(monkeypatch):
 def test_sambanova_requires_separate_provider_key_even_with_admin_access(monkeypatch, tmp_path):
     model = 'Meta-Llama-3.3-70B-Instruct'
     path = tmp_path / 'synthetic-admission.json'
+    now = datetime.now(timezone.utc)
+    observed = now.isoformat().replace('+00:00', 'Z')
+    expiry = (now + timedelta(minutes=4)).isoformat().replace('+00:00', 'Z')
+    scope = 'synthetic-sambanova-account'
     path.write_text(json.dumps({'schema': runtime.SCHEMA, 'entries': [{
         'provider': 'sambanova', 'model': model, 'free_account_verified': True,
         'terms_accepted': True, 'data_class': 'public',
-        'expires_at': (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat().replace('+00:00', 'Z'),
+        'expires_at': (now + timedelta(hours=1)).isoformat().replace('+00:00', 'Z'),
+        'account_scope_id': scope,
+        'account_evidence': {
+            'status': 'confirmed', 'account_scope_id': scope, 'account_type': 'free',
+            'observed_at': observed, 'expires_at': expiry,
+            'source_url': 'https://provider.example.test/account-plan',
+        },
+        'pricing': {
+            'currency': 'USD', 'account_scope_id': scope,
+            'input_usd_per_1m_tokens': 0, 'output_usd_per_1m_tokens': 0,
+            'observed_at': observed, 'expires_at': expiry,
+            'source_url': 'https://provider.example.test/pricing',
+        },
+    }]}))
+    quota_path = tmp_path / 'synthetic-quota.json'
+    quota_path.write_text(json.dumps({'schema': 'provider-quota-evidence/v1', 'entries': [{
+        'provider': 'sambanova', 'model': model, 'account_scope_id': scope,
+        'quota_unit': 'requests', 'evidence_status': 'confirmed', 'horizon': 'H0',
+        'limit': 10, 'used': 0, 'remaining': 10,
+        'observed_at': observed,
+        'reset_at': (now + timedelta(hours=1)).isoformat().replace('+00:00', 'Z'),
+        'expires_at': expiry, 'source_url': 'https://provider.example.test/quota',
     }]}))
     monkeypatch.setenv('LLM_API_HUB_PROVIDER_POLICY', str(path))
+    monkeypatch.setenv('PROVIDER_QUOTA_EVIDENCE_FILE', str(quota_path))
     monkeypatch.setenv('GH_TOKEN', 'synthetic-administrator-key')
     monkeypatch.delenv('SAMBANOVA_API_KEY', raising=False)
     with pytest.raises(runtime.ProviderAdmissionError) as error:

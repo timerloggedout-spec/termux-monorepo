@@ -201,5 +201,605 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "task_quality"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "task_quality"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "task_quality"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "task_quality"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "acceptance_rate"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "acceptance_rate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "acceptance_rate"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "acceptance_rate"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "grounding"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "grounding"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "grounding"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "grounding"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "calibration"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "calibration"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "calibration"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "calibration"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "reproducibility"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "reproducibility"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "reproducibility"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "reproducibility"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "latency_ms"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "latency_ms"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "latency_ms"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "latency_ms"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "compute_cost"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "compute_cost"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "compute_cost"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "compute_cost"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "inference_cost"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "inference_cost"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "inference_cost"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "inference_cost"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "human_effort"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "human_effort"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "human_effort"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "human_effort"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "context_tokens"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "context_tokens"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "context_tokens"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "context_tokens"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "retry_count"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "retry_count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "retry_count"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "retry_count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "integration_conflicts"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "integration_conflicts"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "integration_conflicts"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "integration_conflicts"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metric_set"
+        ],
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "policy_violations"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "required": [
+              "policy_violations"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "required": [
+              "policy_violations"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metric_set": {
+            "contains": {
+              "const": "policy_violations"
+            }
+          }
+        }
+      }
+    }
+  ]
 }

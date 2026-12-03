@@ -185,5 +185,16 @@ class ImplementationCompetitionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be integer or null"):
             compare_implementations(self.receipts)
 
+    def test_overflowing_confidence_endpoints_remain_unestimated(self):
+        receipts = self.receipts[:4]
+        receipts[0]["metrics"]["task_quality"] = 0.0
+        receipts[1]["metrics"]["task_quality"] = 0.0
+        receipts[2]["metrics"]["task_quality"] = 1e308
+        receipts[3]["metrics"]["task_quality"] = 0.0
+        report = compare_implementations(receipts)
+        metric = report["metrics"]["task_quality"]
+        self.assertIsNone(metric["ci95"])
+        self.assertEqual(metric["interval_status"], "non_finite_interval")
+
 if __name__ == "__main__":
     unittest.main()

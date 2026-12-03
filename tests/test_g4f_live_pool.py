@@ -50,7 +50,8 @@ def test_two_runs_change_when_endpoints_db_changes():
     changed[("alpha", "m1")] = {**db[("alpha", "m1")], "limit": "250"}
     second = build_pool(universe, changed, probes, "db-sha-b", now=NOW)
     assert first["fingerprint"] != second["fingerprint"]
-    assert first["pairs"][0] != second["pairs"][0] or first["fingerprint"] != second["fingerprint"]
+    assert first["pairs"][0]["endpoints_db_record"]["limit"] == "100"
+    assert second["pairs"][0]["endpoints_db_record"]["limit"] == "250"
 
 
 def test_new_universe_pair_changes_fingerprint_and_count():

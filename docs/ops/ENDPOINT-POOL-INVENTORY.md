@@ -45,6 +45,8 @@ A provider with multiple configured operations contributes one logical declarati
 
 Origins are normalized to lowercase scheme and host, with default HTTP/HTTPS ports removed. Non-default ports remain. Output includes origins but omits URL paths, credentials, query strings, fragments, secret environment variable names, and model IDs.
 
+The provider-config parser accepts the repository's current indented mapping shape and fails closed on unsupported provider fields, malformed endpoint indentation, inline endpoint mappings, duplicate operations, or invalid routes. The G4F input must use `g4f-working-endpoints/v1`; its timestamp, non-negative counters, provider counts, and provider/model row shapes are validated before any values are reported.
+
 ## Runtime observation contract
 
 Static declarations provide no evidence of active sockets or transports. Supply a separate observer-generated JSON document with this exact schema to attach live counts:
@@ -83,7 +85,7 @@ The observer must measure actual active resources from the runtime it names. It 
 python -m unittest tests.test_endpoint_pool_inventory tests.test_logical_endpoint_pool -v
 ```
 
-Tests cover YAML operation extraction, URL normalization and rejection, source-separated counts, origin deduplication, string/tuple endpoint maps, G4F pair separation, runtime snapshot validation, and output redaction.
+Tests cover YAML operation extraction and fail-closed parsing, URL normalization and rejection, source-separated counts, origin deduplication, string/tuple endpoint maps, G4F schema/count/row validation, runtime snapshot validation, and output redaction.
 
 ## Integration boundary
 

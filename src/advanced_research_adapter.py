@@ -215,8 +215,10 @@ def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, m
         )
         result = runtime.run(task=query)
         out.put({"ok": True, "result": str(result)[:MAX_OUTPUT], "calls": counts})
+    except PolicyError as exc:
+        out.put({"ok": False, "error": str(exc), "calls": counts})
     except BaseException:
-        out.put({"ok": False, "error": "pinned runtime failed"})
+        out.put({"ok": False, "error": "pinned runtime failed", "calls": counts})
 
 
 def execute(*, query: str, enabled: bool = False, agents: int = 1,
@@ -295,7 +297,7 @@ def execute(*, query: str, enabled: bool = False, agents: int = 1,
             process.join(min(0.05, max(0, deadline - time.monotonic())))
             ensure_live()
             if not data.get("ok"):
-                raise RuntimeError("isolated pinned runtime failed")
+                raise RuntimeError(f"isolated pinned runtime failed: {data.get('error')}")
             result = {"status": "completed", "correlation_id": correlation_id,
                       "source_revision": PIN, "result": data["result"],
                       "search_calls": data["calls"]["search"],

@@ -9,7 +9,7 @@
     "dispatch_id": {"type":"string","minLength":1},
     "schema": {"const":"build-dispatch-stamp/v2"},
     "ts": {"type":"string","format":"date-time"},
-    "dispatch_timestamp": {"type":"string","format":"date-time"},
+    "dispatch_timestamp": {"type":"string","format":"date-time","description":"Captured after arm selection and before provider execution."},
     "task_class": {"type":"string"},
     "entry": {"type":"string"},
     "task_ref": {"type":"string","minLength":1},
@@ -64,6 +64,7 @@
       "properties":{"route":{"type":"string"},"route_class":{"type":"string"},"endpoint_id":{"type":"string"},"selection_reason":{"type":"string"}}
     },
     "context_available": {
+      "description":"Dispatch-time task and repository reference inventory. Byte counts measure source bytes, not model tokens.",
       "type":"object","additionalProperties":false,"required":["repository","source_ref","source_sha","task_ref","task_body_sha256","task_body_bytes","reference_bytes_total","available_bytes_total","refs"],
       "properties":{
         "repository":{"type":"string"},"source_ref":{"type":"string"},"source_sha":{"type":"string","pattern":"^[a-f0-9]{40}$"},
@@ -74,6 +75,7 @@
     "prompt_refs":{"$ref":"#/$defs/fingerprints"},
     "tool_refs":{"$ref":"#/$defs/fingerprints"},
     "preflight_stamp": {
+      "description":"Runner resource snapshot captured before provider execution and copied unchanged into the completion stamp.",
       "type":"object","additionalProperties":false,"required":["captured_at","host","resources"],
       "properties":{
         "captured_at":{"type":"string","format":"date-time"},

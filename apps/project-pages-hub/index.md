@@ -1,7 +1,7 @@
 ---
 title: Termux Monorepo — Project Hub
 description: A thin project navigation hub for the termux-monorepo, with links to the authoritative source repository, operations documentation, dashboards, and project surfaces.
-last_updated: 2026-11-18
+last_updated: 2026-12-03
 ---
 
 # Termux Monorepo — Project Hub
@@ -13,6 +13,7 @@ last_updated: 2026-11-18
 - [Marketing and referrals](https://timerloggedout-spec.github.io/)
 - [Tribute operations dashboard](https://timerloggedout-spec.github.io/tribute/)
 - [Brain Operations dashboard](https://timerloggedout-spec.github.io/termux-monorepo/brain-ops/) — live CI health, performance and specialist coverage
+- [Storage accountability audit](https://timerloggedout-spec.github.io/termux-monorepo/storage-accountability/) — complete event log, watcher samples, and feedback
 - [LANE-MATRIX live board](https://timerloggedout-spec.github.io/matrix/)
 - [Termux Monorepo source repository](https://github.com/timerloggedout-spec/termux-monorepo)
 - [Vercel preview portal](https://termux-monorepo.vercel.app/)

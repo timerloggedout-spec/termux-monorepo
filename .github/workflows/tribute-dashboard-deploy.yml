@@ -117,8 +117,10 @@ jobs:
       - name: Prepare project hub + matrix page
         run: |
           mkdir -p _site/data _site/brain-ops
+          mkdir -p _site/storage-accountability
           cp apps/project-pages-hub/index.html _site/index.html
           cp -a apps/project-pages-hub/brain-ops/. _site/brain-ops/
+          cp -a apps/project-pages-hub/storage-accountability/. _site/storage-accountability/
           cp apps/project-pages-hub/index.md _site/index.md
           cp apps/tribute-dashboard/matrix.html _site/matrix.html
           cp apps/tribute-dashboard/matrix.md _site/matrix.md

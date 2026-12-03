@@ -1,6 +1,6 @@
 # Skills Inventory (termux-monorepo)
 
-**Version:** 2026-11-25 UTC · **Master base:** `bdabbd68` · **Active branch:** `feat/enterprise-org-preservation-20261125b`
+**Version:** 2026-12-03 UTC · **Master base tip at branch cut:** see PR
 **Primary agent entry:** [`CLAUDE.md`](../../CLAUDE.md)
 **Collaborator short entry:** [`SKILLS.md`](../../SKILLS.md)
 
@@ -48,6 +48,7 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 | plan-canvas | `.agents/skills/plan-canvas/SKILL.md` |
 | multivariate-doe | `.agents/skills/multivariate-doe/SKILL.md` |
 | review-loop | `.agents/skills/review-loop/SKILL.md` |
+| **siglary-a2a** | `.agents/skills/siglary-a2a/SKILL.md` |
 | **stepie-stepwise-ops** | `.agents/skills/stepie-stepwise-ops/SKILL.md` |
 | termux-monorepo | `.agents/skills/termux-monorepo/SKILL.md` |
 | web-adapter-foundry | `.agents/skills/web-adapter-foundry/SKILL.md` |
@@ -79,16 +80,6 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 | [`TRIBUTE-DASHBOARD.md`](TRIBUTE-DASHBOARD.md) | Live surfaces + deploy |
 | [`TRIBUTE-EVIDENCE-FEED.md`](TRIBUTE-EVIDENCE-FEED.md) | Receipts → evaluation |
 
-## Cycle snapshot (2026-09-21 15:07 PDT)
-
-- New skill: **stepie-stepwise-ops** — Stepie as production planning surface (goal 2087).
-- Preferred extract: #713 slim ML pipelines; #682 remains EXTRACT/WAIT.
-- Dual-gate contract unchanged; Vercel rate-limit non-gate.
-- Credential inventory: issue **#184** (notes only; no secret values).
-
-Agent-Identity: Grok (Administrator)
-
-
 ## Adaptive-wait + evidence-led cluster
 
 - adaptive-wait — evidence-driven asynchronous cadence, stall detection, disjoint work, terminal states.
@@ -102,7 +93,6 @@ Agent-Identity: Grok (Administrator)
 
 See `docs/ops/SKILL-DISCOVERY-MATRIX.md` for focused discovery and session-scoped .skill provenance.
 
-
 ## Native orchestration contracts
 
 - orchestration-treatment-registry — comparable orchestration-pattern registry spanning TUI, CLI, GitHub, Devin, MCP, and agent surfaces.
@@ -110,20 +100,6 @@ See `docs/ops/SKILL-DISCOVERY-MATRIX.md` for focused discovery and session-scope
 - Architecture: `docs/ops/ORCHESTRATION-CONTRACTS.md`.
 
 The treatment registry composes existing evidence, wait, relationship, and workflow contracts; it does not replace them.
-
-
-## Session 2026-10-11 01:20 UTC
-
-- Master tip: `1bba84f2ac3ef1ecdd6fc628ddcf90ae6bfc02f9`
-- Dual-gate PASS on `9b40e8de8a70a46d71e7af668ecd51530c049657`: repo-gate 38098247754 + termux-smoke 38098247777
-- v3 schedule 38101050389 SUCCESS
-- No new master filename-named workflow failures
-- #184 names-only. Issue #175 is closed/historical; do not use it for operational state or pulses. #903 HOLD
-- Ghost on disabled workflow id remains non-actionable
-- Open PRs monitored; promote only on current-SHA dual-gate + mergeable
-
-Agent-Identity: Grok (Administrator)
-
 
 ## Superpowers — engineering methodology
 
@@ -142,14 +118,14 @@ The repository-local skill maps the upstream [obra/superpowers](https://github.c
 
 Session-local tool availability is not proof of repository adapter implementation or production access.
 
-
 ## Linguist / Siglary mandate
 
+- **Always newest:** [`SIGLARY-CURRENT.md`](SIGLARY-CURRENT.md)
 - Canonical authoring contract: [`REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md).
 - Canonical notation register: [`CAVEMAN-MICRO-DENSE-V2.md`](../proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md).
 - Standard and enforcement profile: [`SIGLARY-STANDARD.md`](../proposals/active/notation-sets/SIGLARY-STANDARD.md).
-- Apply DO-first CAVEMAN-6 and class-correct Siglary notation across repository-authored instructions and skills.
-
+- A2A skill: [`.agents/skills/siglary-a2a/SKILL.md`](../../.agents/skills/siglary-a2a/SKILL.md).
+- Apply DO-first CAVEMAN-6 and class-correct Siglary notation across repository-authored instructions and skills. **CLAUDE.md**, ICM, and all docs are in scope; automated mapping pipeline: `scripts/linguist/agent_document_pairs.py`.
 
 ## GitHub Enterprise organization preservation
 

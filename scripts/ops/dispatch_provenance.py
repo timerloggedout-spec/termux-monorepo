@@ -133,9 +133,13 @@ def build_stamp(args: argparse.Namespace) -> dict:
     elif arm.get("harness") == "run-gemini-cli":
         workflow_text = workflow_path.read_text(encoding="utf-8")
         prompt_start = workflow_text.index("- name: Run Gemini CLI builder")
-        prompt_end = workflow_text.index("- name: Commit and open PR for Gemini builder")
+        prompt_end = workflow_text.index("- name: Fetch the build task (generic arm)", prompt_start)
         prompt_step = workflow_text[prompt_start:prompt_end]
-        prompt_sha = sha256_bytes(prompt_step.encode("utf-8"))
+        prompt_marker = "          prompt: |\\n"
+        prompt_body_start = workflow_text.index(prompt_marker, prompt_start) + len(prompt_marker)
+        prompt_text = workflow_text[prompt_body_start:prompt_end]
+        prompt_sha = sha256_bytes(prompt_text.encode("utf-8"))
+        prompt_config_sha = sha256_bytes(prompt_step.encode("utf-8"))
         action_ref = next((line.split("uses:", 1)[1].strip().split(" #", 1)[0]
                            for line in prompt_step.splitlines() if "uses:" in line), None)
         if not action_ref:
@@ -147,7 +151,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         ]
         tool_refs = [
             {"ref": action_ref, "sha256": action_sha},
-            {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.configuration", "sha256": prompt_sha},
+            {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.configuration", "sha256": prompt_config_sha},
         ]
         instance_key = instance_key_for(arm, prompt_sha, action_sha)
     else:

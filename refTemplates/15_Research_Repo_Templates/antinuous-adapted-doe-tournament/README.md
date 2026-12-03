@@ -69,7 +69,7 @@ The monorepo remains authoritative for task identity, version lineage, evidence,
 
 The versioned classifier graph registry registers four local role implementations, all 61 model-layer candidates, and all 28 adapter/runtime/directory infrastructure references in the 89-entry System One catalog. Five model candidates retain the role mapping supported by the existing census; 56 remain explicitly unclassified pending capability qualification. A 61-node model screen is registered as design-only. The separate 72-unit estate is also summarized across its 12 source-defined operating groups with live/dormant/dead reconciliation.
 
-A 61-node model screen is registered as design-only. Separately, the classifier-estate feed records 72 operating units (43 live, 27 dormant, 2 dead) as of 2026-11-02. The registry also records the incumbent tournament implementation and design-only SIE challenger under matched-cohort and held-out promotion gates. The validator checks inventory coverage, estate snapshot counts, role compatibility, local source paths, unique node identity, DAG acyclicity and implementation source references.
+A 61-node model screen is registered as design-only. Separately, the classifier-estate feed records 72 operating units (43 live, 27 dormant, 2 dead) as of 2026-11-30. The registry also records the incumbent tournament implementation and design-only SIE challenger under matched-cohort and held-out promotion gates. The validator checks inventory coverage, estate snapshot counts, role compatibility, local source paths, unique node identity, DAG acyclicity and implementation source references.
 
 ## Added operating-system references
 

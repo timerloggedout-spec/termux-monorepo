@@ -28,6 +28,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 5. Read [`docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md) and the canonical Siglary/Matrice links it names.
 6. Use [`docs/proposals/active/notation-sets/SIGLARY-STANDARD.md`](docs/proposals/active/notation-sets/SIGLARY-STANDARD.md), [`docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`](docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md), and [`scripts/ci/validate_siglary_mandate.py`](scripts/ci/validate_siglary_mandate.py) for canonical mapping and enforcement.
 7. Use the [Flywheel channel Registry](docs/ops/flywheel-comms/REGISTRY.json) for channel and peer enrollment/metadata; route each active workstream through its registered FLY-NNN store and protocol.
+8. Use the [A2A Comms Index](docs/ops/flywheel-comms/COMMS-INDEX.md) as the discovery entry point for every agent-to-agent route (classes A–F; Class B = A2A email, label-only in repo files).
 
 ## Flywheel issue and PR routes
 

@@ -21,6 +21,9 @@ stats = load_module("build_environment_stats", ROOT / "scripts/ops/build_environ
 
 class DispatchProvenanceTests(unittest.TestCase):
     def stamp(self):
+        instance_key = dispatch.canonical_doe_instance_key(
+            "provider-a", "model-b", "b" * 64, "c" * 64, "builder", "builder", "build-dispatch"
+        )
         return {
             "dispatch_id": "dispatch-1", "schema": dispatch.SCHEMA,
             "ts": "2026-12-03T19:00:00Z", "dispatch_timestamp": "2026-12-03T19:00:00Z",
@@ -29,7 +32,7 @@ class DispatchProvenanceTests(unittest.TestCase):
             "model_version": "model-b@v1", "endpoint": "provider-a::model-b",
             "route_endpoint_id": "provider-a::model-b", "arm": "arm-a", "arm_id": "arm-a",
             "harness": "generic-agent-loop", "moniker": "builder", "role": "builder",
-            "context": "build-dispatch", "instance_key": "instance-a",
+            "context": "build-dispatch", "instance_key": instance_key,
             "instance": {
                 "provider": "provider-a", "model": "model-b",
                 "system_prompt": {"ref": "prompt", "sha256": "b" * 64},

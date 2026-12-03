@@ -153,6 +153,8 @@ class EnvironmentStatsTests(unittest.TestCase):
             self.assertIn("Replacement cycle markers", page)
             self.assertNotIn("private-peer", json.dumps(data))
             self.assertNotIn("private-id", json.dumps(data))
+            self.assertNotIn("private-peer", page)
+            self.assertNotIn("private-id", page)
 
     def test_minimum_reading_cohort_is_enforced(self):
         with tempfile.TemporaryDirectory() as tmp:

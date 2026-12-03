@@ -57,6 +57,8 @@ Design choices, decided here so the builder doesn't have to:
   posture (`termux-bridge-connect.yml` refuses arbitrary commands; so do we):
   `deepagent-run`, `git-commit-push`, `git-sync`, `shell-allowlisted`
   (params must match an on-device allowlist file), `heartbeat-only`.
+
+- `git-sync` refreshes a bare sidecar mirror at `$PREFIX/var/lib/tmx-device-sync/termux-monorepo.git`. Task scratch lives under the same sidecar root. The preflight resolves real paths, keeps both roots outside the active checkout, and keeps the work root beneath the sync root. Mirror fetch updates remote refs while the active device checkout stays unchanged. `git-commit-push` remains a separate queue kind with its existing admission and receipt contract.
   **No free-form remote shell in v1.** The Hark remote-exec lane keeps that
   job, with its owner-only dispatch guard.
 - **Receipts reuse the existing format.** `scripts/termux/run-deepagent-task.sh`

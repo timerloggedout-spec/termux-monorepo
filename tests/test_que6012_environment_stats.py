@@ -109,7 +109,7 @@ class EnvironmentStatsTests(unittest.TestCase):
     def sources(self, root, count=537, replacement=True):
         availability = root / "availability.jsonl"
         vm_state = root / "vm-state.jsonl"
-        start = datetime(2026, 11, 20, tzinfo=timezone.utc)
+        start = datetime.now(timezone.utc) - timedelta(minutes=30 * (count - 1) + 15)
         rows = []
         for index in range(count):
             ts = (start + timedelta(minutes=30 * index)).isoformat().replace("+00:00", "Z")
@@ -149,6 +149,12 @@ class EnvironmentStatsTests(unittest.TestCase):
             availability, vm_state = self.sources(Path(tmp), count=536)
             with self.assertRaisesRegex(ValueError, "at least 537"):
                 stats.build(availability, vm_state, Path(tmp) / "site", 537, 1, "Muse VM: availability.jsonl")
+
+    def test_stale_source_window_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            availability, vm_state = self.sources(Path(tmp))
+            with self.assertRaisesRegex(ValueError, "stale"):
+                stats.build(availability, vm_state, Path(tmp) / "site", 537, 1, "Muse VM: availability.jsonl", 0)
 
     def test_replacement_marker_is_required(self):
         with tempfile.TemporaryDirectory() as tmp:

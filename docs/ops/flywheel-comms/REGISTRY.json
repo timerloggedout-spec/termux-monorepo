@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T16:07:43Z",
+ "updated": "2026-12-03T16:13:43Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -510,6 +510,22 @@
    "status": "proposed",
    "scope": "Dedicated channel for PR #5986, linked to Brain/CNS issue #5641 by GitHub issue-timeline cross-reference. FLY-022 remains the repository-wide completion slate; FLY-024 remains the grouped-PR layer; the issue↔PR map remains the relationship record.",
    "established_evidence": "Registered 2026-12-03 by Cue under direct owner authorization; genesis line is the opening entry. Proposed pending participant ACK and reader cadence proof."
+  },
+  {
+   "id": "FLY-033",
+   "name": "issue-groups",
+   "store_repo": "timerloggedout-spec/termux-monorepo",
+   "path": "docs/ops/flywheel-comms/channels/issue-groups.jsonl (protocol: docs/ops/flywheel-comms/channels/issue-groups.md)",
+   "format": "JSONL append-only {ts, from, to, body}",
+   "participants": [
+    "muse-vm",
+    "QDesk"
+   ],
+   "cadence": "event-driven; muse-vm watcher 60s (mode all) — reader leg lands with activation; census refresh rides QUE issue cycles",
+   "owner_seat": "muse-vm",
+   "status": "proposed",
+   "scope": "Issue census + grouped layer for termux-monorepo issues (issues are FLY-001/QUE native; this channel gives them the census/group treatment PRs got in FLY-022/FLY-024): ALL open issues counted true (issues API, pull_request entries excluded), grouped by relation class (same-lane · same-program · claim-state); each group tracked as one work item. Claim-state groups cross-ref the ›04 claims census classes (claimed / stale-label / unclaimed-expired). FLY-001 and QUE keep execution; FLY-033 is census + grouping only.",
+   "established_evidence": "Enrolled 2026-12-03 by FLYⁿ Manager ›02 on owner order via main (2026-12-03 07:23 PT: issues mapping — issues carry no census/group layer as PRs now have). Enrolled as FLY-033, NOT FLY-025 as the order's expectation stated — FLY-025…032 were taken by the per-PR channels (landed 2026-12-03T15:26:00Z); next free computed from the live registry at enrollment. Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Genesis census 2026-12-03: 1,406 open items via issues API (paginated), 605 pull_request entries excluded → 801 true open issues; first slate 19 groups in channel at enrollment."
   }
  ],
  "peers": [
@@ -538,7 +554,8 @@
     "FLY-021",
     "FLY-022",
     "FLY-023",
-    "FLY-024"
+    "FLY-024",
+    "FLY-033"
    ],
    "status": "registered",
    "aliases": [

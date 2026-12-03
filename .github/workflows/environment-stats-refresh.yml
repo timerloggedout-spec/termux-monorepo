@@ -55,6 +55,7 @@ jobs:
             --out apps/environment-stats/generated \
             --min-readings 537 \
             --min-replacements 1 \
+            --max-age-minutes 90 \
             --source-ref "Muse VM: ~/workspace/backend-mesh-resiliency/availability.jsonl"
           python3 - <<'PY'
           import json

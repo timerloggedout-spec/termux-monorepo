@@ -391,8 +391,12 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
                     candidate = candidate_by_id.get(candidate_id) if isinstance(candidate_id, str) else None
                     if candidate is None:
                         errors.append(f"{node_prefix}.candidate_id: unknown candidate {candidate_id!r}")
-                    elif role_id not in candidate.get("roles", []):
-                        errors.append(f"{node_prefix}: candidate {candidate_id!r} does not implement role {role_id!r}")
+                    else:
+                        candidate_roles = candidate.get("roles")
+                        if not isinstance(candidate_roles, list):
+                            errors.append(f"{node_prefix}: candidate {candidate_id!r} has invalid roles collection")
+                        elif role_id not in candidate_roles:
+                            errors.append(f"{node_prefix}: candidate {candidate_id!r} does not implement role {role_id!r}")
             for node_id, node in node_by_id.items():
                 dependencies = node.get("depends_on")
                 if not isinstance(dependencies, list):

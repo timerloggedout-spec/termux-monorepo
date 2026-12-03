@@ -39,8 +39,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          AVAIL_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/availability.jsonl\"; [ -s \"\$p\" ] || p=\"/home/hatch/workspace/backend-mesh-resiliency/availability.jsonl\"; test -s \"\$p\"; cat \"\$p\""
-          STATE_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/vm-state.jsonl\"; [ -s \"\$p\" ] || p=\"/home/hatch/workspace/backend-mesh-resiliency/vm-state.jsonl\"; if [ -s \"\$p\" ]; then cat \"\$p\"; fi"
+          AVAIL_REMOTE="p1=\"\$HOME/workspace/backend-mesh-resiliency/availability.jsonl\"; p2=\"/home/hatch/workspace/backend-mesh-resiliency/availability.jsonl\"; p=\"\"; [ -s \"\$p1\" ] && p=\"\$p1\"; if [ -s \"\$p2\" ] && { [ -z \"\$p\" ] || [ \"\$p2\" -nt \"\$p\" ]; }; then p=\"\$p2\"; fi; test -n \"\$p\"; cat \"\$p\""
+          STATE_REMOTE="p1=\"\$HOME/workspace/backend-mesh-resiliency/vm-state.jsonl\"; p2=\"/home/hatch/workspace/backend-mesh-resiliency/vm-state.jsonl\"; p=\"\"; [ -s \"\$p1\" ] && p=\"\$p1\"; if [ -s \"\$p2\" ] && { [ -z \"\$p\" ] || [ \"\$p2\" -nt \"\$p\" ]; }; then p=\"\$p2\"; fi; if [ -n \"\$p\" ]; then cat \"\$p\"; fi"
           timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$AVAIL_REMOTE" > "$RUNNER_TEMP/availability.jsonl"
           timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$STATE_REMOTE" > "$RUNNER_TEMP/vm-state.jsonl"
           test -s "$RUNNER_TEMP/availability.jsonl"

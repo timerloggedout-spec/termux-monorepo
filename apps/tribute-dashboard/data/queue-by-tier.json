@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-03T01:15:39Z",
+ "generated_at": "2026-12-03T01:30:06Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-03T01:15:33Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-03T01:15:11Z",
+   "oldest_queued_at": "2026-12-03T01:29:36Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -33,18 +31,18 @@
    "tier": 4,
    "queued": 5,
    "in_progress": 14,
-   "oldest_queued_at": "2026-12-03T01:14:44Z",
+   "oldest_queued_at": "2026-12-03T01:29:01Z",
    "by_workflow_queued": {
-    "Agent Readability Source Contract": 1,
-    "quota-served-probe": 1,
-    "DO Statement Style": 1,
+    "n8n SHE bridge": 1,
     "termux smoke": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "DO Statement Style": 1,
     "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 8,
+  "queued": 7,
   "in_progress": 16
  },
  "wedged_ancient": [
@@ -113,12 +111,12 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
+  "explicit_total": 4,
   "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 10,

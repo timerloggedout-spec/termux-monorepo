@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,34 @@ def _unique(values: list[Any]) -> bool:
         return len(values) == len(set(values))
     except TypeError:
         return False
+
+
+
+def _repo_file(root: Path, reference: Any) -> bool:
+    if not isinstance(reference, str) or not reference:
+        return False
+    relative = Path(reference)
+    if relative.is_absolute():
+        return False
+    resolved_root = root.resolve()
+    resolved_path = (resolved_root / relative).resolve()
+    try:
+        resolved_path.relative_to(resolved_root)
+    except ValueError:
+        return False
+    return resolved_path.is_file()
+
+
+def _iso_date(value: Any) -> date | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError:
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            return None
 
 
 def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan: Any) -> list[str]:
@@ -78,8 +107,10 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
             }
             if actual_groups != expected_groups:
                 errors.append("classifier estate.groups: group counts mismatch with source rows")
-        if estate.get("generated_at") != estate_ref.get("snapshot_date"):
-            errors.append("classifier estate.snapshot_date: generated_at mismatch")
+        generated_date = _iso_date(estate.get("generated_at"))
+        snapshot_date = _iso_date(estate_ref.get("snapshot_date"))
+        if generated_date is None or snapshot_date is None or generated_date != snapshot_date:
+            errors.append("classifier estate.snapshot_date: generated_at date mismatch or invalid ISO date")
 
     if not isinstance(plan, dict) or plan.get("schema") != "classifier.tournament-experiment-plan.v1":
         errors.append("experiment plan: expected classifier.tournament-experiment-plan.v1")
@@ -90,9 +121,16 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
         if plan.get("execution_ready") is not False or plan.get("status") != "design_only":
             errors.append("experiment plan: execution remains design_only until qualification gates pass")
         phases = plan.get("phases", [])
-        phase_ids = [phase.get("phase_id") for phase in phases if isinstance(phase, dict)]
-        if len(phase_ids) != len(phases) or not _unique(phase_ids) or len(phases) < 5:
-            errors.append("experiment plan.phases: require five uniquely identified phases")
+        phase_ids = [phase.get("phase_id") for phase in phases if isinstance(phase, dict)] if isinstance(phases, list) else []
+        valid_phase_ids = (
+            isinstance(phases, list)
+            and len(phase_ids) == len(phases)
+            and all(isinstance(value, str) and value.strip() for value in phase_ids)
+            and _unique(phase_ids)
+            and len(phases) >= 5
+        )
+        if not valid_phase_ids:
+            errors.append("experiment plan.phases: require five uniquely identified phases with non-empty string IDs")
         expected_units = {"classifier_capability", "routing_policy", "composition_graph", "tournament_implementation"}
         comparison_units = plan.get("comparison_units")
         if not isinstance(comparison_units, list) or set(comparison_units) != expected_units:

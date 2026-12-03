@@ -62,6 +62,8 @@ def assess_completion(record: Any) -> dict[str, Any]:
         return {"classification": "INVALID", "valid": False, "reason_codes": ["completion-status-invalid"]}
 
     reasons: list[str] = []
+    if not _nonempty(record.get("completion_id")) or not _nonempty(record.get("task_ref")):
+        reasons.append("missing-completion-identity")
     route_class = record.get("route_class")
     if route_class == "seat-executed":
         reasons.append("seat-executed")
@@ -98,6 +100,8 @@ def assess_completion(record: Any) -> dict[str, Any]:
             reasons.append("preflight-provider-mismatch")
         if preflight.get("model") != model:
             reasons.append("preflight-model-mismatch")
+        if not _nonempty(preflight.get("quota_class")):
+            reasons.append("preflight-quota-class-missing")
         preflight_run_id = preflight.get("workflow_run_id")
         if (type(preflight_run_id) is not int or preflight_run_id <= 0
                 or not isinstance(run_ids, list) or preflight_run_id not in run_ids):
@@ -131,7 +135,7 @@ def assess_completion(record: Any) -> dict[str, Any]:
     try:
         _timestamp(record.get("completed_at"), "completed-at")
     except ValueError:
-        reasons.append("completed-at-invalid")
+        reasons.append("invalid-completion-timestamp")
 
     if reasons:
         return {"classification": "DEVIATION", "valid": False,

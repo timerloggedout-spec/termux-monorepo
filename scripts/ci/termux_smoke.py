@@ -95,7 +95,7 @@ def detect_environment() -> dict:
         "machine": platform.machine(),
         "is_termux": is_termux,
         "execution_plane": execution_plane,
-        "device_release_validation": "not_run_by_portable_smoke",
+        "device_release_validation": "unperformed_by_portable_smoke",
         "prefix": prefix or None,
         "home": str(Path.home()),
         "cwd": str(Path.cwd()),

@@ -57,12 +57,12 @@ jobs:
       - name: Capture dispatch-time workflow provenance
         if: always()
         env:
-          RECEIPT_INFERENCE_PROVIDER: not_applicable: feed generator
-          RECEIPT_MODEL: not_applicable: feed generator
-          RECEIPT_DOE_POOL_TOURNAMENT_ARM: not_applicable: feed generation
-          RECEIPT_CONTEXT_AVAILABLE: REGISTRY.json + channels/*.jsonl + POLICY.md
-          RECEIPT_ROUTING: ${{ github.event_name }}
-          RECEIPT_PROMPT_TOOL_REFS: scripts/ops/flywheel_comms_feed.py
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: feed generator"
+          RECEIPT_MODEL: "not_applicable: feed generator"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "not_applicable: feed generation"
+          RECEIPT_CONTEXT_AVAILABLE: "REGISTRY.json + channels/*.jsonl + POLICY.md"
+          RECEIPT_ROUTING: "${{ github.event_name }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/ops/flywheel_comms_feed.py"
         run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
       - name: Upload workflow provenance
         if: always()

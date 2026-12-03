@@ -141,7 +141,7 @@ def receipt_body(channel_id: str, receipt: dict) -> str:
 def defect_record(channel_id: str, workflow: str, run: dict, reasons: list[str]) -> dict:
     return {"ts": utc_now(), "from": POSTER, "event": "workflow_receipt_rejected", "channel": channel_id,
             "workflow": workflow, "run_id": run.get("id"), "run_attempt": run.get("run_attempt"),
-            "head": run.get("head_sha"), "reasons": reasons, "rule": "FLY-001 Rule 12"}
+            "head": run.get("head_sha"), "reasons": reasons, "rule": "Rule 12"}
 
 def post_defect(repo: str, token: str, root: Path, channel_id: str, workflow: str, run: dict, reasons: list[str]) -> None:
     record = defect_record(channel_id, workflow, run, reasons)

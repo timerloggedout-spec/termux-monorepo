@@ -171,7 +171,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         "trigger": args.trigger,
         "provider": provider,
         "model": model,
-        "model_version": f"{model}@{model_version}",
+        "model_version": model_version,
         "endpoint": route_id,
         "route_endpoint_id": route_id,
         "arm": args.arm_id,
@@ -285,10 +285,14 @@ def merge_stamp(stamp_path: Path, preflight_path: Path) -> dict:
         "actions_run_ids", "routing", "context_available", "prompt_refs", "tool_refs",
         "preflight_stamp", "provider", "model", "model_version", "endpoint", "route_endpoint_id",
         "arm", "arm_id", "harness", "task_ref", "trigger", "selection_reason", "selection",
-        "run", "run_id", "set_index", "cumulative_n", "quota", "quota_class", "instance",
+        "run_id", "set_index", "cumulative_n", "quota", "quota_class", "instance",
         "instance_key", "moniker", "role", "context", "task_class", "entry", "origin",
     ):
         stamp[key] = dispatch[key]
+    prior_run = stamp.get("run") or {}
+    merged_run = dict(prior_run)
+    merged_run.update({key: value for key, value in dispatch["run"].items() if value is not None})
+    stamp["run"] = merged_run
     stamp["schema"] = SCHEMA
     stamp.setdefault("outcome", dispatch["outcome"])
     stamp.setdefault("usage", dispatch["usage"])

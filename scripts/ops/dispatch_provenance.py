@@ -427,6 +427,14 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Instance tools must match the first tool reference")
     if not stamp["preflight_stamp"]["captured_at"] or not stamp["preflight_stamp"]["resources"]["headroom_state"]:
         raise ValueError("Pre-flight resource snapshot is required")
+    resources = stamp["preflight_stamp"]["resources"]
+    if resources["headroom_state"] not in {"HEALTHY", "LOW", "CRITICAL", "UNMEASURED"}:
+        raise ValueError("Pre-flight headroom state must use the registered classification")
+    if resources["ram_total_kb"] is not None and resources["ram_available_kb"] is not None:
+        if resources["ram_available_kb"] > resources["ram_total_kb"]:
+            raise ValueError("Pre-flight available RAM must fit within total RAM")
+    if resources["disk_free_bytes"] > resources["disk_total_bytes"]:
+        raise ValueError("Pre-flight free disk must fit within total disk")
 
 
 def main(argv: list[str] | None = None) -> int:

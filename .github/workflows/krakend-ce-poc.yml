@@ -23,6 +23,14 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Compile harness and validate JSON syntax
+        run: |
+          python -m py_compile \
+            experiments/krakend-ce-poc/harness.py \
+            experiments/krakend-ce-poc/mock_upstreams.py \
+            experiments/krakend-ce-poc/verify_results.py
+          python -c 'import json; json.load(open("experiments/krakend-ce-poc/krakend.json", encoding="utf-8"))'
+
       - name: Pull pinned KrakenD CE image
         run: docker pull krakend:3.0.6
 

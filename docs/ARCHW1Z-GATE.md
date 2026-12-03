@@ -3,7 +3,7 @@
 > **Status:** LIVE
 > **Branches:** `master-staging` (hygiene) · `termux-smoke` (runtime surface)
 
-## Two gates, one constitution
+## Three gates, one constitution
 
 ```
 repo-gate             hygiene / portability / secrets / ratchet
@@ -17,7 +17,7 @@ language / provider gates (later)
 master
 ```
 
-Every change that wants to reach `master` should survive both gates.
+Every change that wants to reach `master` should survive the repository and portable runtime gates. Device-certified releases add Gate 3.
 
 ---
 
@@ -83,10 +83,6 @@ Full docs: [`docs/TERMUX-SMOKE.md`](TERMUX-SMOKE.md)
 
 ---
 
-
-
----
-
 ## Gate 3 — device-targeted release evidence
 
 Contract: [`docs/ops/DEVICE-RELEASE-GATE.md`](ops/DEVICE-RELEASE-GATE.md)  
@@ -122,8 +118,8 @@ P2  DeepForge ↔ Rust protocol
 
 1. Branch off `master-staging` or `termux-smoke`.
 2. Smallest atomic change that preserves invariants.
-3. Push → both gates run on PR.
-4. Green on both → candidate for `master`.
+3. Push → repository and portable runtime gates run on PR.
+4. Green baseline gates → candidate for `master`; device-certified publication also requires Gate 3.
 
 Do **not** treat `master` as the integration point for large TER-*
 branches.

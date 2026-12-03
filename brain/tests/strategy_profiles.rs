@@ -67,7 +67,8 @@ fn exact_registered_profile_resolves_with_typed_strategy_metadata() {
 fn unregistered_profile_version_uses_registered_baseline() {
     let requested = reference("systems-deep", "v2");
     let baseline = reference("baseline", "v1");
-    let result = resolve_strategy_profile(&requested, "architecture", &catalog(), &baseline).unwrap();
+    let result =
+        resolve_strategy_profile(&requested, "architecture", &catalog(), &baseline).unwrap();
 
     assert_eq!(result.profile.reference, baseline);
     assert_eq!(
@@ -136,7 +137,9 @@ fn duplicate_catalog_reference_is_rejected_deterministically() {
     );
     assert_eq!(
         result,
-        Err(ProfileResolutionError::DuplicateCatalogReference(reference("baseline", "v1")))
+        Err(ProfileResolutionError::DuplicateCatalogReference(
+            reference("baseline", "v1")
+        ))
     );
 }
 

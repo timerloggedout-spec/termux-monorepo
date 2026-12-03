@@ -82,4 +82,4 @@ Remote CI remains the reproducible build and deterministic validation plane. Ter
 
 ## Integration boundary
 
-This slice adds the receipt validator and portable-plane reporting. Existing release publication workflows retain their current behavior until the exact-head review authorizes a caller-specific integration. The next integration step is a reusable evidence job consumed by device-certified release workflows after the artifact digest is known and before publication.
+The reusable workflow `.github/workflows/device-release-evidence.yml` validates receipts through manual dispatch or `workflow_call`. Release callers remain to be wired with the exact artifact digest, source SHA, device ID, and receipt before publication. Existing release publication behavior remains unchanged in this slice.

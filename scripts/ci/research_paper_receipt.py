@@ -17,6 +17,9 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
     def git(*args: str) -> str:
         return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
+    def git_raw(*args: str) -> str:
+        return subprocess.check_output(["git", "-C", str(root), *args], text=True)
+
     candidate_sha = git("rev-parse", "HEAD")
     if git("status", "--porcelain", "--untracked-files=all"):
         raise ValueError("clean candidate worktree required for SHA attribution")
@@ -34,19 +37,22 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         "termux-multi-agent/src/__init__.py", "termux-multi-agent/src/telemetry.py",
         "tests/conftest.py",
     )
-    tracked = git("ls-files").splitlines()
+    tracked = [name for name in git_raw("ls-files", "-z").split("\0") if name]
     sources = {}
     for name in tracked:
         path = root / name
         if name.startswith(patterns) and path.is_file() and not path.is_symlink():
             sources[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     evidence = {}
+    artifact_bytes = {}
     for path in artifacts:
         if not path.is_file() or path.is_symlink():
             raise ValueError("evidence artifact must be an existing regular file")
         if path.name in evidence:
             raise ValueError("evidence artifacts must have unique basenames")
-        evidence[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        raw = path.read_bytes()
+        artifact_bytes[path.name] = raw
+        evidence[path.name] = hashlib.sha256(raw).hexdigest()
     if (git("rev-parse", "HEAD") != candidate_sha
             or git("status", "--porcelain", "--untracked-files=all")):
         raise ValueError("candidate worktree changed during receipt generation")
@@ -73,10 +79,10 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         data = {}
         if evaluation:
             try:
-                decoded = json.loads(evaluation.read_text(encoding="utf-8"))
+                decoded = json.loads(artifact_bytes[evaluation.name].decode("utf-8"))
                 if isinstance(decoded, dict):
                     data = decoded
-            except (OSError, UnicodeError, json.JSONDecodeError):
+            except (UnicodeError, json.JSONDecodeError):
                 pass
         count = data.get("inference_requests_dispatched")
         if data.get("reservation_metrics_status") == "UNAVAILABLE" or type(count) is not int or count < 0:
@@ -95,6 +101,10 @@ def main() -> int:
     parser.add_argument("--evidence-kind", choices=["fake-fixture", "live-preflight", "live-pilot"], default="fake-fixture")
     parser.add_argument("--validation-status", choices=["success", "failure", "cancelled", "UNKNOWN"], default="UNKNOWN")
     args = parser.parse_args()
+    for artifact in args.artifact:
+        if args.output.resolve() == artifact.resolve() or (
+                args.output.exists() and artifact.exists() and os.path.samefile(args.output, artifact)):
+            parser.error("--output must not alias an evidence artifact")
     result = receipt(ROOT, args.artifact, args.evidence_kind, args.validation_status)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

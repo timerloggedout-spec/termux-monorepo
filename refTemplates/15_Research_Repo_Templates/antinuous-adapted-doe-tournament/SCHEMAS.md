@@ -318,7 +318,7 @@ while preserving each declared layer:
 | Layer | Count | Registry treatment |
 |---|---:|---|
 | Model | 61 | Candidate records; 56 explicitly unclassified pending capability qualification |
-| Adapter | 16 | Infrastructure references |
+| Adapter | 17 | Infrastructure references |
 | Runtime | 7 | Infrastructure references |
 | Directory | 4 | Infrastructure references |
 

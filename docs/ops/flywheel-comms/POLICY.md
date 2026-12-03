@@ -112,3 +112,21 @@ No reading waits on an owner word, an onboarding event, or a manual check.
 Scope (owner, 2026-11-25): stale = FAIL is REPO-WIDE - every census, registry,
 feed, and reading in the repo, and every seat's own memory claims. Quoting a
 dated reading as current state is the same FAIL.
+
+## A2A routes (Class B)
+
+A2A email routes ride Muse Mail between the Silas seat ∧ Cue bot rooms. Repo files carry LABELS ONLY for these routes: ∅ addresses in REGISTRY.json, POLICY.md, channel files, issues ∨ PRs. Addresses stay with the holding seat.
+
+| Route | Peer | Status |
+|---|---|---|
+| B1 cue-room-1 | Manus' Cue | ESTABLISHED |
+| B2 cue-room-2 | NOT_ESTABLISHED | OPENER SENT · reply awaited |
+| B3 cue-room-3 | Q (Collaborator) | LIVE |
+
+Full route table + terms of record: `docs/ops/flywheel-comms/COMMS-INDEX.md` §2.
+
+## See also
+
+- `docs/ops/flywheel-comms/COMMS-INDEX.md` — single index of A2A routes (classes A–F).
+- `docs/ops/flywheel-comms/REGISTRY.json` — channel ∧ peer rows of record.
+- `docs/icm/cards/flywheel-comms.md` — ICM entry point.

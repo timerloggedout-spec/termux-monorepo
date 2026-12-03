@@ -40,6 +40,25 @@ class Cmp1CensusTests(unittest.TestCase):
             self.assertEqual(record["observed_at"], "2026-12-03T00:00:00Z")
             json.dumps(record)
 
+    def test_census_prunes_git_generated_and_symlink_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            skill_dir = root / ".agents/skills/sample"
+            skill_dir.mkdir(parents=True)
+            canonical = skill_dir / "SKILL.md"
+            canonical.write_text(GOOD, encoding="utf-8")
+            hidden = root / ".git"
+            hidden.mkdir()
+            (hidden / "SKILL.md").write_text(GOOD, encoding="utf-8")
+            generated = root / ".venv"
+            generated.mkdir()
+            (generated / "SKILL.md").write_text(GOOD, encoding="utf-8")
+            linked = root / "linked.skill"
+            linked.symlink_to(canonical)
+            record = CMP1.collect_inventory(root, "2026-12-03T00:00:00Z")
+            self.assertEqual(record["skill_md_count"], 1)
+            self.assertEqual(record["dot_skill_count"], 0)
+
     def test_package_inventory_marks_traversal_as_invalid(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

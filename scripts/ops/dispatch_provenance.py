@@ -149,6 +149,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         action_sha = sha256_bytes(action_ref.encode("utf-8"))
         prompt_refs = [
             {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.prompt", "sha256": prompt_sha},
+            {"ref": f"{args.repository}#{args.issue}:issue-title", "sha256": title_sha},
             {"ref": f"{args.repository}#{args.issue}:issue-body", "sha256": task_sha},
         ]
         tool_refs = [

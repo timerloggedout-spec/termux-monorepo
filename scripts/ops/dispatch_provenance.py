@@ -457,6 +457,15 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Instance key must match the canonical DoE instance tuple")
     if not stamp["preflight_stamp"]["captured_at"] or not stamp["preflight_stamp"]["resources"]["headroom_state"]:
         raise ValueError("Pre-flight resource snapshot is required")
+    try:
+        dispatch_at = datetime.fromisoformat(stamp["dispatch_timestamp"].replace("Z", "+00:00"))
+        preflight_at = datetime.fromisoformat(stamp["preflight_stamp"]["captured_at"].replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Dispatch and pre-flight timestamps must be valid ISO-8601 timestamps") from exc
+    if dispatch_at.tzinfo is None or preflight_at.tzinfo is None:
+        raise ValueError("Dispatch and pre-flight timestamps must include a timezone")
+    if preflight_at > dispatch_at:
+        raise ValueError("Pre-flight snapshot must be captured at or before dispatch timestamp; post-hoc preflight is invalid")
     resources = stamp["preflight_stamp"]["resources"]
     if resources["headroom_state"] not in {"HEALTHY", "LOW", "CRITICAL", "UNMEASURED"}:
         raise ValueError("Pre-flight headroom state must use the registered classification")

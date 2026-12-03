@@ -200,7 +200,8 @@ def build_pool(
 ) -> dict[str, Any]:
     now = now or now_utc()
     universe_at = parse_time(universe.get("generated_at"))
-    universe_fresh = bool(universe_at and (now - universe_at).total_seconds() <= max_age_hours * 3600)
+    universe_age = (now - universe_at).total_seconds() if universe_at else None
+    universe_fresh = bool(universe_age is not None and 0 <= universe_age <= max_age_hours * 3600)
     probe_rows = probe_state.get("endpoints", {})
     pairs = universe.get("pairs", [])
     pool_rows = []

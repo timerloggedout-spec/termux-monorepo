@@ -141,6 +141,25 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 scripts/dispatch/feed_health_snapshot.py --force
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: not_applicable: stamp-fanout
+          RECEIPT_MODEL: not_applicable: stamp-fanout
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: phase:${{ inputs.phase || 'dispatch' }}
+          RECEIPT_CONTEXT_AVAILABLE: workflow_dispatch stamp or packet input
+          RECEIPT_ROUTING: workflow_dispatch
+          RECEIPT_PROMPT_TOOL_REFS: scripts/dispatch/stamp_fanout.py; ops/3l0/intake.jsonl; ops/moneyball/routed-dispatch
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: \${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Snapshot emitted intake changes
         if: always()
         run: |

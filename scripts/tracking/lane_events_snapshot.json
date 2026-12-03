@@ -1,9 +1,36 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-03T13:35:46Z",
+ "read_at": "2026-12-03T13:37:19Z",
  "status": "ok",
- "count": 118333,
+ "count": 118336,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "04b506c6d79580d7d0eb70da20adc4177af37001",
+   "occurred_at": "2026-12-03 13:36:30+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "640eafc28a3f08d0e6b26efd9fff55c49e8377bf",
+   "occurred_at": "2026-12-03 13:36:00+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "ff0cdce2294dade46413f2ee09a9ae00be11e9bb",
+   "occurred_at": "2026-12-03 13:35:35+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -888,7 +915,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -897,7 +924,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1378,7 +1405,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "c0b9effc9551c3961fb0f2416c91fd76a814b59a",
+   "head_sha": "14b89f1c0b4b292819383ab6488f9f97d20f1d62",
    "occurred_at": "2026-12-03 12:27:14+00"
   },
   {
@@ -1387,7 +1414,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "14b89f1c0b4b292819383ab6488f9f97d20f1d62",
+   "head_sha": "c0b9effc9551c3961fb0f2416c91fd76a814b59a",
    "occurred_at": "2026-12-03 12:27:14+00"
   },
   {
@@ -1776,33 +1803,6 @@
    "subject_url": null,
    "head_sha": "5f26159a81a961292aaf0766586afd13de354e2a",
    "occurred_at": "2026-12-03 12:03:04+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "5f26159a81a961292aaf0766586afd13de354e2a",
-   "occurred_at": "2026-12-03 12:02:27+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "a6cfe4ded1cf5b1f66829cc6137b011c44d6573e",
-   "occurred_at": "2026-12-03 12:01:58+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "a6cfe4ded1cf5b1f66829cc6137b011c44d6573e",
-   "occurred_at": "2026-12-03 12:01:47+00"
   }
  ]
 }

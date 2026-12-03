@@ -143,12 +143,12 @@ jobs:
       - name: Capture dispatch-time workflow provenance
         if: always()
         env:
-          RECEIPT_INFERENCE_PROVIDER: ${{ inputs.provider }}
-          RECEIPT_MODEL: ${{ inputs.model || 'catalog-resolved' }}
-          RECEIPT_DOE_POOL_TOURNAMENT_ARM: provider:${{ inputs.provider }}
-          RECEIPT_CONTEXT_AVAILABLE: docs/ops/tasks/inference-batch-ww3.md
-          RECEIPT_ROUTING: workflow_dispatch:mode=${{ inputs.mode || 'invoke' }}
-          RECEIPT_PROMPT_TOOL_REFS: scripts/ops/provider_invoke.py; docs/ops/tasks/inference-batch-ww3.md
+          RECEIPT_INFERENCE_PROVIDER: "${{ inputs.provider }}"
+          RECEIPT_MODEL: "${{ inputs.model || 'catalog-resolved' }}"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "provider:${{ inputs.provider }}"
+          RECEIPT_CONTEXT_AVAILABLE: "docs/ops/tasks/inference-batch-ww3.md"
+          RECEIPT_ROUTING: "workflow_dispatch:mode=${{ inputs.mode || 'invoke' }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/ops/provider_invoke.py; docs/ops/tasks/inference-batch-ww3.md"
         run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
       - name: Upload workflow provenance
         if: always()

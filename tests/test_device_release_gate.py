@@ -1,10 +1,12 @@
 """Offline contract tests for device-targeted release evidence."""
+import hashlib
 import importlib.util
 import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("device_release_gate", ROOT / "scripts/ci/device_release_gate.py")
@@ -25,6 +27,7 @@ def receipt(**overrides):
         "observed_at": "2026-12-03T19:00:00Z",
         "source_sha": SOURCE,
         "artifact_sha256": ARTIFACT,
+        "evidence_bundle_sha256": "0" * 64,
         "android_sdk": 35,
         "abi": "arm64-v8a",
         "termux_version": "0.118.3",
@@ -39,10 +42,22 @@ def receipt(**overrides):
 
 
 class DeviceReleaseGateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.bundle = Path(self.temp.name) / "evidence.zip"
+        with zipfile.ZipFile(self.bundle, "w") as archive:
+            for name in gate.REQUIRED_CHECKS:
+                archive.writestr(f"evidence/{name}.log", f"{name}: pass\\n")
+        self.bundle_sha = hashlib.sha256(self.bundle.read_bytes()).hexdigest()
+        self.bundle_members = {f"evidence/{name}.log" for name in gate.REQUIRED_CHECKS}
+
     def validate(self, value, **kwargs):
         options = {
             "target_device_id": DEVICE,
             "artifact_sha256": ARTIFACT,
+            "evidence_bundle_sha256": self.bundle_sha,
+            "evidence_bundle_members": self.bundle_members,
             "source_sha": SOURCE,
             "now": NOW,
             "registered_device_status": "active",
@@ -103,13 +118,16 @@ class DeviceReleaseGateTests(unittest.TestCase):
         self.assertIn("observed_at must include a timezone", self.validate(receipt(observed_at="2026-12-03T19:00:00")))
 
     def test_cli_reads_receipt_and_emits_json(self):
+        value = receipt(evidence_bundle_sha256=self.bundle_sha)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "receipt.json"
-            path.write_text(json.dumps(receipt()), encoding="utf-8")
+            bundle = Path(tmp) / "evidence.zip"
+            path.write_text(json.dumps(value), encoding="utf-8")
+            bundle.write_bytes(self.bundle.read_bytes())
             rc = gate.main([
-                "--receipt", str(path), "--target-device-id", DEVICE,
-                "--artifact-sha256", ARTIFACT, "--source-sha", SOURCE,
-                "--json",
+                "--receipt", str(path), "--evidence-bundle", str(bundle),
+                "--target-device-id", DEVICE, "--artifact-sha256", ARTIFACT,
+                "--source-sha", SOURCE, "--json",
             ])
             self.assertEqual(rc, 0)
 

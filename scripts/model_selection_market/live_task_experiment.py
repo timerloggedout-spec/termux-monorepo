@@ -110,6 +110,7 @@ def _loads_strict(text):
 def parse_claim(text):
     """Bounded JSON parsing, including the pinned runtime's serialized result wrappers."""
     candidates = []
+    terminal = []
 
     def visit(value, depth=0):
         if depth > 4:
@@ -128,7 +129,14 @@ def parse_claim(text):
         elif isinstance(value, str):
             try:
                 parsed = _loads_strict(value)
-            except (ValueError, TypeError):
+            except ValueError as exc:
+                parsed = None
+                if 'duplicate key' in str(exc):
+                    # A wrapper rejected for duplicate keys is a terminal parse
+                    # failure: its contents stay unrecovered.
+                    terminal.append(True)
+                    return
+            except TypeError:
                 parsed = None
             if parsed is not None and parsed != value:
                 visit(parsed, depth + 1)
@@ -141,6 +149,8 @@ def parse_claim(text):
                     visit(obj, depth + 1)
 
     visit(str(text or '')[:8000])
+    if terminal:
+        return None
     unique = {json.dumps(v, sort_keys=True) for v in candidates}
     return json.loads(next(iter(unique))) if len(unique) == 1 else None
 
@@ -207,9 +217,10 @@ def collect_tasks(gh, pairs, exclude):
         if not valid_pr_url(url) or row.get('state') != 'open':
             continue
         repo = '/'.join(urlparse(url).path.strip('/').split('/')[:2])
-        if repo != REPOSITORY and repo not in repos:
+        canonical = repo.lower()
+        if canonical != REPOSITORY.lower() and canonical not in repos:
             tribute.append(url)
-            repos.add(repo)
+            repos.add(canonical)
     tasks, errors = [], []
     for context, urls in zip(CONTEXTS, (dev, tribute)):
         for url in urls[:pairs]:
@@ -264,6 +275,7 @@ def fetch_counter(key):
     if not key:
         raise LiveBlocked('provider_credential_missing')
     req = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={'Authorization': 'Bearer ' + key})
+    started_at = dt.datetime.now(dt.timezone.utc)
     try:
         with urllib.request.build_opener(NoRedirect).open(req, timeout=15) as response:
             raw = response.read(65537)
@@ -273,6 +285,8 @@ def fetch_counter(key):
             payload = json.loads(raw)
     except (urllib.error.URLError, OSError, ValueError):
         raise LiveBlocked('authenticated_counter_unavailable') from None
+    if started_at.date() != fetched_at.date():
+        raise LiveBlocked('authenticated_counter_day_ambiguous')
     return payload, parse_daily_counter(payload), fetched_at
 
 
@@ -326,8 +340,14 @@ def running_hub(private, output):
             server.should_exit = True
         if thread is not None:
             thread.join(5)
+            if thread.is_alive():
+                # Shared hub state restoration waits for full server exit: a live
+                # thread may still settle a reservation and emit telemetry.
+                thread.join(60)
         if sock is not None:
             sock.close()
+        if thread is not None and thread.is_alive():
+            raise LiveBlocked('local_hub_thread_still_running')
         hub.admission = previous_admission
         telemetry.TermuxTelemetryLogger.configure(previous_telemetry_log)
         for key, value in previous_env.items():

@@ -251,10 +251,11 @@ def test_expired_window_requires_observation_after_that_window(tmp_path):
     manager.reserve('openrouter', 'openrouter/model-fixture')
     # Simulate passage of the known window, while the source is still an old
     # observation with an incorrectly extended future reset.
+    reference = time.time()
     with sqlite3.connect(manager.db_path) as db:
-        db.execute('UPDATE quota_windows SET reset_at=?', (time.time()-1,))
+        db.execute('UPDATE quota_windows SET reset_at=?', (reference-1,))
     doc = json.loads(path.read_text())
-    doc['records'][0]['observed_at'] = (dt.datetime.now(dt.timezone.utc)-dt.timedelta(seconds=2)).isoformat()
+    doc['records'][0]['observed_at'] = dt.datetime.fromtimestamp(reference-2, dt.timezone.utc).isoformat()
     path.write_text(json.dumps(doc))
     with pytest.raises(AdmissionDenied, match='quota_reset_refresh_required'):
         manager.reserve('openrouter', 'openrouter/model-fixture')

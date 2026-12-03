@@ -75,6 +75,24 @@ class HubServerTests(unittest.TestCase):
             {"role": "assistant", "content": "deepseek:ok"},
         )
 
+    def test_wrapper_preflight_failure_precedes_quota_reservation(self):
+        module = load_app()
+        client = self.client(module)
+
+        def missing_runtime():
+            raise module.HubError(500, "multi-ai-cli directory is missing", code="runtime_missing")
+
+        module.runtime.preflight_wrapper = missing_runtime
+        module.runtime.complete_wrapper = lambda *_args: self.fail("dispatched past a failed wrapper preflight")
+        response = client.post(
+            "/v1/chat/completions",
+            json={
+                "model": "wrapper/deepseek",
+                "messages": [{"role": "user", "content": "hello"}],
+            },
+        )
+        self.assertEqual(response.status_code, 500)
+
     def test_wrapper_provider_429_is_preserved_for_cooldown_handling(self):
         from types import SimpleNamespace
 

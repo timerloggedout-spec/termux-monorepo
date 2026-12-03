@@ -115,6 +115,10 @@ class HubRuntime:
                 ) from exc
         return self._dispatcher
 
+    def preflight_wrapper(self) -> None:
+        """Raise HubError ahead of quota reservation when the wrapper runtime fails to load."""
+        self._get_dispatcher()
+
     @staticmethod
     def preflight_upstream(provider: str) -> None:
         key_names = {
@@ -554,7 +558,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
     if provider in {"openrouter", "openai", "anthropic"}:
         runtime.preflight_upstream(provider)
     elif model.startswith("wrapper/"):
-        runtime._get_dispatcher()  # fails with HubError before any quota is reserved
+        runtime.preflight_wrapper()
 
     def emit(event: str, outcome: str = "UNKNOWN", *, denial_reason=None) -> None:
         try:

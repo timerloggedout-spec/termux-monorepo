@@ -324,7 +324,7 @@ jobs:
   # Actions quota accounting: every preflight/pilot dispatch runs this
   # dispatch-only job (30-minute ceiling) and counts against the shared
   # Actions quota, including runs that only produce a BLOCKED receipt.
-  # The job stays dispatch-only; no scheduled trigger is added.
+  # The job runs only on manual dispatch.
   live-task-experiment:
     needs: discover
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.live_mode == 'preflight' || inputs.live_mode == 'pilot') }}

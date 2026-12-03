@@ -87,6 +87,10 @@ def receipt(root: Path, artifacts: list[Path], evidence_kind: str = "fake-fixtur
         count = data.get("inference_requests_dispatched")
         if data.get("reservation_metrics_status") == "UNAVAILABLE" or type(count) is not int or count < 0:
             count = None
+        experiment_status = data.get("status")
+        result["experiment_status"] = experiment_status if isinstance(experiment_status, str) and experiment_status else "UNKNOWN"
+        block_reason = data.get("reason")
+        result["experiment_block_reason"] = block_reason if isinstance(block_reason, str) and block_reason else "UNKNOWN"
         result["inference"] = ("recorded send intents through the shared hub; see evaluation.json"
                                if count is not None and count > 0 else "none established; preflight or blocked")
         result["inference_requests_dispatched"] = count
@@ -101,6 +105,9 @@ def main() -> int:
     parser.add_argument("--evidence-kind", choices=["fake-fixture", "live-preflight", "live-pilot"], default="fake-fixture")
     parser.add_argument("--validation-status", choices=["success", "failure", "cancelled", "UNKNOWN"], default="UNKNOWN")
     args = parser.parse_args()
+    resolved_output = args.output.resolve()
+    if resolved_output == ROOT or ROOT in resolved_output.parents:
+        parser.error("--output must stay outside the attributed worktree")
     for artifact in args.artifact:
         if args.output.resolve() == artifact.resolve() or (
                 args.output.exists() and artifact.exists() and os.path.samefile(args.output, artifact)):

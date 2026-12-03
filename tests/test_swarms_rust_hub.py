@@ -53,6 +53,7 @@ def live_hub(monkeypatch, tmp_path):
     monkeypatch.setattr(hub.runtime, "complete_wrapper", complete)
     monkeypatch.setattr(hub.runtime, "complete_upstream", forbidden)
     monkeypatch.setattr(hub.runtime, "_get_dispatcher", forbidden)
+    monkeypatch.setattr(hub.runtime, "preflight_wrapper", lambda: None)
     monkeypatch.setattr(hub.research_providers, "complete", forbidden)
 
     async def recorder(scope, receive, send):

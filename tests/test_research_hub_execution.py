@@ -47,6 +47,7 @@ def boundary(tmp_path, monkeypatch):
     monkeypatch.setattr(hub.runtime, "complete_upstream", forbidden)
     monkeypatch.setattr(hub.research_providers, "complete", forbidden)
     monkeypatch.setattr(hub.runtime, "_get_dispatcher", forbidden)
+    monkeypatch.setattr(hub.runtime, "preflight_wrapper", lambda: None)
     return TestClient(hub.app), manager, log
 
 

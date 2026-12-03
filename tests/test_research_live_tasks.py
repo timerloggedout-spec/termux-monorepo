@@ -38,6 +38,7 @@ def test_claim_requires_head_bound_unambiguous_json_including_serialized_wrapper
     assert mod.parse_claim(text + json.dumps({**claim, 'head_sha': 'b' * 40})) is None
     assert mod.parse_claim(json.dumps({**claim, 'head_sha': 'abc'})) is None
     assert mod.parse_claim(json.dumps({**claim, 'status': 'SUCCESS'})) is None
+    assert mod.parse_claim('{"result": ' + text + ', "result": null}') is None
 
 
 def test_catalog_never_selects_first_free_and_requires_fresh_explicit_zero_price_model(tmp_path):
@@ -57,8 +58,8 @@ def test_catalog_never_selects_first_free_and_requires_fresh_explicit_zero_price
         with pytest.raises(ValueError):
             mod.get_free_catalog(path, model)
     mod.write_json(path, {'observed_at': '2020-01-01T00:00:00Z', 'models': rows})
-    with pytest.raises(ValueError):
-        mod.get_free_catalog(path)
+    with pytest.raises(ValueError, match='catalog_not_fresh'):
+        mod.get_free_catalog(path, 'vendor/ok:free')
 
 
 def test_private_github_source_is_rejected_before_file_metadata_or_inference(monkeypatch):

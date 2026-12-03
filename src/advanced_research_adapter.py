@@ -175,11 +175,6 @@ def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, m
         return (result if isinstance(result, str) else str(result))[:2000]
 
     sys.modules["swarms_tools"].exa_search = fake_search
-    real_executor = concurrent.futures.ThreadPoolExecutor
-    concurrent.futures.ThreadPoolExecutor = lambda max_workers=None, **kw: real_executor(
-        max_workers=min(agents, max_workers or agents), **kw
-    )
-    concurrent.futures.as_completed = lambda futures: iter(list(futures))
     try:
         verify_source(Path(root))
         package_dir = Path(workdir) / "verified-source" / "advanced_research"
@@ -203,6 +198,20 @@ def _worker(root, workdir, query, agents, tokens, callbacks, correlation, ids, m
         sys.modules.pop("advanced_research.prompts", None)
         sys.modules["advanced_research"] = package
         from advanced_research import main as upstream
+
+        # Private futures facade for the pinned runtime: capped workers plus
+        # submission-order completion, scoped to the upstream module. Callback
+        # code keeps the standard library module and its full API surface.
+        real_futures = concurrent.futures
+        futures_facade = types.ModuleType("advanced_research_futures_facade")
+        futures_facade.__dict__.update(vars(real_futures))
+        futures_facade.ThreadPoolExecutor = lambda max_workers=None, **kw: real_futures.ThreadPoolExecutor(
+            max_workers=min(agents, max_workers or agents), **kw
+        )
+        futures_facade.as_completed = lambda futures, **kw: iter(list(futures))
+        concurrent_facade = types.ModuleType("advanced_research_concurrent_facade")
+        concurrent_facade.futures = futures_facade
+        upstream.concurrent = concurrent_facade
 
         upstream.schema.worker_max_tokens = per
         runtime = upstream.AdvancedResearch(

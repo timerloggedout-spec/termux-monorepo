@@ -33,6 +33,7 @@ class SeededQuotaClient(TestClient):
         self.quota_path = Path(directory) / "quota.json"
         self.models = set()
         module.admission = seed_quota(self.quota_path, [])
+        module.runtime.preflight_wrapper = lambda: None
         super().__init__(module.app)
 
     def request(self, method, url, **kwargs):

@@ -9,17 +9,36 @@ def workflow():
     return yaml.load((ROOT / '.github/workflows/continuous-evaluation.yml').read_text(), Loader=yaml.BaseLoader)
 
 
+def _condition(expression, *, event_name, live_mode):
+    text = expression.strip()
+    assert text.startswith('${{') and text.endswith('}}')
+    text = text[3:-2]
+    text = text.replace('github.event_name', repr(event_name))
+    text = text.replace('inputs.live_mode', repr(live_mode))
+    text = text.replace('&&', ' and ').replace('||', ' or ')
+    return eval(text, {'__builtins__': {}}, {})
+
+
 def test_live_mode_never_runs_the_legacy_broad_matrix():
     d = workflow()
     inputs = d['on']['workflow_dispatch']['inputs']
     assert inputs['live_mode']['default'] == 'catalog'
     assert inputs['live_mode']['options'] == ['catalog', 'preflight', 'pilot']
     assert inputs['task_pairs']['default'] == '2'
-    assert "inputs.live_mode != 'preflight'" in d['jobs']['experiment']['if']
-    assert "inputs.live_mode != 'pilot'" in d['jobs']['experiment']['if']
-    live = d['jobs']['live-task-experiment']
-    assert "github.event_name == 'workflow_dispatch'" in live['if']
-    assert 'inputs.live_mode' in live['if']
+    experiment_if = d['jobs']['experiment']['if']
+    live_if = d['jobs']['live-task-experiment']['if']
+    assert ' '.join(experiment_if.split()) == "${{ inputs.live_mode != 'preflight' && inputs.live_mode != 'pilot' }}"
+    assert ' '.join(live_if.split()) == "${{ github.event_name == 'workflow_dispatch' && (inputs.live_mode == 'preflight' || inputs.live_mode == 'pilot') }}"
+    # Truth table across dispatch modes plus a push event lacking dispatch inputs.
+    cases = [
+        ('workflow_dispatch', 'catalog', True, False),
+        ('workflow_dispatch', 'preflight', False, True),
+        ('workflow_dispatch', 'pilot', False, True),
+        ('push', '', True, False),
+    ]
+    for event_name, live_mode, experiment_runs, live_runs in cases:
+        assert _condition(experiment_if, event_name=event_name, live_mode=live_mode) is experiment_runs
+        assert _condition(live_if, event_name=event_name, live_mode=live_mode) is live_runs
 
 
 def test_live_job_keeps_credentials_out_of_installs_and_artifacts():

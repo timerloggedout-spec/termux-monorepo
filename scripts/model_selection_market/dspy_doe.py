@@ -73,10 +73,12 @@ class LiveTaskDoe(DspyDoeStub):
                 "meaningful_effect": meaningful_effect, "planned_looks": list(planned_looks),
                 "sample_cap": sample_cap, "alpha": alpha, "power_target": power_target,
                 "treatment_order_seed": treatment_order_seed, "control_arm": control.arm_id,
-                "candidate_arm": candidate.arm_id, "screening": screening}
+                "candidate_arm": candidate.arm_id, "control_signature": control.signature,
+                "candidate_signature": candidate.signature, "screening": screening}
         self._plan_json = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
         self._plan_hash = hashlib.sha256(self._plan_json.encode()).hexdigest()
-        self.runs = runs if runs is not None else []
+        # Ingest deep-copies supplied rows, mirroring the record_task copy discipline.
+        self.runs = copy.deepcopy(runs) if runs is not None else []
 
     @property
     def plan(self) -> dict[str, Any]:
@@ -151,8 +153,8 @@ class LiveTaskDoe(DspyDoeStub):
                     only = next(r for r in attempts if type(r.get("repetition")) is int)
                     pair_keys[arm] = (only.get("repetition"), only.get("attempt"))
                 if not invalid and len(set(pair_keys.values())) != 1:
-                    # Both arms must match on repetition and attempt; a mismatched
-                    # pair is censored, never counted as a completed pair or a win.
+                    # Both arms must match on repetition and attempt; only matching
+                    # pairs count toward completed pairs and wins. A mismatched pair is censored.
                     invalid = True
                 if invalid or any(v not in {"PASS", "FAIL"} for v in vals.values()):
                     censored += 1; continue

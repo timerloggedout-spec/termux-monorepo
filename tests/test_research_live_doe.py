@@ -67,9 +67,14 @@ class LiveDoeTests(unittest.TestCase):
 
     def test_requires_hashes_context_and_prespecified_look(self):
         d = self.make()
+        valid = dict(task_url="https://example.test/one", source_snapshot_hash="a"*64, task_contract_hash="b"*64,
+            context="termux-development", task_unit_id="x", repetition=1, attempt=1,
+            source_sha="c"*40, arm_id="A", outcome="PASS")
         with self.assertRaises(ValueError):
-            d.record_task(task_url="", source_snapshot_hash="a"*64, task_contract_hash="b"*64, context="termux-development",
-                task_unit_id="x", repetition=1, attempt=1, source_sha="c"*40, arm_id="A", outcome="PASS")
+            d.record_task(**{**valid, "task_url": ""})
+        for field in ("source_snapshot_hash", "task_contract_hash", "source_sha"):
+            with self.assertRaises(ValueError):
+                d.record_task(**{**valid, field: "z" * len(valid[field])})
         with self.assertRaises(ValueError): d.analyze(look=1)
         with self.assertRaises(ValueError): self.make(contexts=["other"])
         for rep, att in ((True, 1), (1, False)):
@@ -88,6 +93,26 @@ class LiveDoeTests(unittest.TestCase):
         self.record(d, "c", "B", "PASS")
         with self.assertRaises(ValueError): d.analyze(look=8)
         with self.assertRaises(ValueError): d.analyze(look=2)
+
+    def test_changed_treatment_signature_starts_a_fresh_plan(self):
+        rows = []
+        first = self.make(runs=rows)
+        self.record(first, "one", "A", "FAIL")
+        self.record(first, "one", "B", "PASS")
+        changed = self.make(candidate=DoeArm("B", "candidate-v2"), runs=rows)
+        self.assertNotEqual(first.plan["candidate_signature"], changed.plan["candidate_signature"])
+        out = changed.analyze(look=2)["contexts"]["termux-development"]
+        self.assertEqual(out["eligible_pairs"], 0)
+
+    def test_supplied_runs_are_copied_on_ingest(self):
+        rows = []
+        d = self.make(runs=rows)
+        self.record(d, "one", "A", "FAIL")
+        self.assertEqual(rows, [])
+        rows.append({"lane": "dspy_doe_live_task", "context": "termux-development", "task_unit_id": "forged",
+                     "arm_id": "B", "outcome": "PASS", "repetition": 1, "attempt": 1, "plan_sha256": d._plan_hash})
+        out = d.analyze(look=2)["contexts"]["termux-development"]
+        self.assertEqual(out["eligible_pairs"], 0)
 
     def test_one_source_cannot_be_aliased_or_changed_between_arms(self):
         d = self.make()

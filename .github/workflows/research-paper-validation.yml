@@ -29,6 +29,10 @@ permissions:
 concurrency:
   group: research-paper-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+# Actions quota accounting: both jobs below run on each matching pull request
+# or manual dispatch and count against the shared Actions quota. Their timeout
+# ceilings total 40 runner-minutes per run (15 + 25); that is a ceiling, not
+# measured usage. The removed push trigger is not restored.
 jobs:
   bounded-offline:
     name: Pinned Research and MSM-005 offline evidence

@@ -234,7 +234,18 @@ Receipt interpretation: all three are terminal `passed` examples. Each has the s
 
 ### Ballot detail
 
-| Arm | Evaluator | Outcome /20 | Correctness /30 | Integration /20 | Regression /15 | Routing /10 | Resource /5 | Total /100 |
+Ballot version for every row: `gvs5h-manager-rubric-v1`. Confidence: high for eval-a/eval-b and medium for eval-c. The evaluator keys below are illustrative SHA-256-shaped identifiers; the fixture does not establish evaluator provider diversity, so ATES judge metrics remain null in the receipts.
+
+| incumbent-native | eval-a | `1111111111111111111111111111111111111111111111111111111111111111` | `R1-A` | 4 | 4 | 4 | 4 | 4 | 3 | 79 |
+| incumbent-native | eval-b | `2222222222222222222222222222222222222222222222222222222222222222` | `R1-A` | 4 | 4 | 3 | 4 | 4 | 3 | 75 |
+| incumbent-native | eval-c | `3333333333333333333333333333333333333333333333333333333333333333` | `R1-A` | 4 | 4 | 4 | 3 | 4 | 3 | 76 |
+| gvs5h-ledger-v1 | eval-a | `1111111111111111111111111111111111111111111111111111111111111111` | `R1-B` | 5 | 4 | 5 | 4 | 5 | 4 | 90 |
+| gvs5h-ledger-v1 | eval-b | `2222222222222222222222222222222222222222222222222222222222222222` | `R1-B` | 5 | 4 | 4 | 4 | 5 | 4 | 86 |
+| gvs5h-ledger-v1 | eval-c | `3333333333333333333333333333333333333333333333333333333333333333` | `R1-B` | 4 | 4 | 5 | 4 | 5 | 4 | 86 |
+| challenger-v1 | eval-a | `1111111111111111111111111111111111111111111111111111111111111111` | `R1-C` | 4 | 4 | 4 | 4 | 3 | 5 | 79 |
+| challenger-v1 | eval-b | `2222222222222222222222222222222222222222222222222222222222222222` | `R1-C` | 4 | 4 | 4 | 3 | 3 | 5 | 76 |
+| challenger-v1 | eval-c | `3333333333333333333333333333333333333333333333333333333333333333` | `R1-C` | 4 | 5 | 4 | 4 | 3 | 5 | 85 |
+| Arm | Evaluator | Evaluator instance key (fixture) | Run ref | Outcome /20 | Correctness /30 | Integration /20 | Regression /15 | Routing /10 | Resource /5 | Total /100 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | incumbent-native | eval-a | 4 | 4 | 4 | 4 | 4 | 3 | 79 |
 | incumbent-native | eval-b | 4 | 4 | 3 | 4 | 4 | 3 | 75 |

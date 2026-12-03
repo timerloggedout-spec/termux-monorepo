@@ -37,6 +37,10 @@ The root Brain is a shared cognitive kernel, not a policy or orchestration autho
 
 A Brain run marked Completed means required reasoning stages completed. A decision marked Ready means ready for handoff only. Neither means the task executed, passed its outcome checks, or was promoted.
 
+## Reasoning-style profiles
+
+The Strategy stage is the integration seam for versioned reasoning-style profiles and adaptive task-class selection. See [Thinking-Style Orchestration](../../../ops/THINKING-STYLE-ORCHESTRATION.md) and its [companion tournament schema](../../../ops/THINKING-STYLE-TOURNAMENT.schema.json). Profiles represent DoE treatments; provider/model identities and manager policies remain distinct. Any runtime adapter must preserve the seven-stage contract, StageBackend/PolicyGate boundaries, QUE admission ownership, metadata-only evidence, and explicit owner promotion. The current increment defines the contract; runtime selection remains a separately reviewed implementation item.
+
 ## If you change this
 
 Run the standalone `termux-brain` format/check/test/Clippy workflow and preserve the extension contract and run/cycle/attempt identity semantics. See [Change and Validate](../../processes/change-and-validate.md).

@@ -17,7 +17,7 @@ Implement StageBackend for the selected model/deterministic provider and PolicyG
 
 ## Reasoning-style profile adapter
 
-The pure Strategy-stage profile resolver is exposed through `strategy_profiles`. It validates exact registered profile versions, task-class scope, and bounded style composition; unknown or out-of-scope requests select a registered baseline and return typed metadata. Invalid baseline configuration fails closed. The resolver performs no provider, tool, network, filesystem, admission, scheduling, memory, or promotion side effects. See [`TSO-002 Brain Strategy adapter`](../docs/ops/TSO-002-BRAIN-STRATEGY-ADAPTER.md) and [`TSO execution gates`](../docs/ops/TSO-EXECUTION-GATES.md).
+The pure Strategy-stage profile resolver is exposed through `strategy_profiles`. It validates exact registered profile versions, task-class scope, and bounded style composition; unknown or out-of-scope requests select a registered baseline and return typed metadata. Invalid baseline configuration fails closed. The resolver is a pure data transformation with zero provider, tool, network, filesystem, admission, scheduling, memory, or promotion side effects. See [`TSO-002 Brain Strategy adapter`](../docs/ops/TSO-002-BRAIN-STRATEGY-ADAPTER.md) and [`TSO execution gates`](../docs/ops/TSO-EXECUTION-GATES.md).
 
 ## Specialist extensions
 

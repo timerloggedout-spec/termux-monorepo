@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
 Direct-vs-KrakenD POC harness. Python 3.10+, standard library only.
-The script sends identical requests to direct and proxied targets, then writes
-one JSONL event per request plus an aggregate CSV. It intentionally records
-metadata and hashes, never Authorization values or response bodies.
+Writes per-request JSONL and per-cohort CSV. It records hashes and metadata,
+never response bodies or bearer-token values.
 """
 from __future__ import annotations
 import argparse, concurrent.futures, csv, hashlib, json, os, statistics, subprocess
@@ -83,6 +82,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", choices=[*TARGETS, "all"], default="all")
     ap.add_argument("--mode", choices=["direct", "proxy", "both"], default="both")
+    ap.add_argument("--order", choices=["direct-first", "proxy-first"], default="direct-first",
+                    help="Order of complete direct/proxy cohorts when --mode=both")
     ap.add_argument("--proxy-base", default=os.getenv("KRAKEND_BASE_URL", "http://127.0.0.1:8080"))
     ap.add_argument("--requests", type=int, default=50)
     ap.add_argument("--concurrency", type=int, default=1)
@@ -97,7 +98,7 @@ def main():
         ap.error("--requests and --concurrency must be >= 1")
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid.uuid4().hex[:8]
     jsonl = out / f"krakend-poc-{stamp}.jsonl"
     aggregate = out / f"krakend-poc-{stamp}-summary.csv"
     token = os.getenv(args.token_env, "")
@@ -108,7 +109,10 @@ def main():
     with jsonl.open("w") as jf:
         for target, spec in targets.items():
             direct_url = os.getenv(spec["direct_env"], spec["default_direct"])
-            for mode in (["direct", "proxy"] if args.mode == "both" else [args.mode]):
+            modes = ["direct", "proxy"] if args.order == "direct-first" else ["proxy", "direct"]
+            if args.mode != "both":
+                modes = [args.mode]
+            for mode in modes:
                 url = direct_url if mode == "direct" else args.proxy_base.rstrip("/") + spec["proxy_path"]
                 body = body_override if body_override is not None else spec["default_body"]
                 results = []
@@ -120,15 +124,13 @@ def main():
                     }
                     if token: headers["Authorization"] = "Bearer " + token
                     result = call(url, body, headers, args.timeout)
-                    row = {
+                    return {
                         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
                         "run_id": stamp, "target": target, "mode": mode,
-                        "request_index": i, "request_id": rid,
+                        "request_index": i,
                         "request_body_sha256": hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest(),
-                        "auth_configured": bool(token), "auth_forwarded": bool(token),
-                        "client_id": args.client_id, **result
+                        "auth_configured": bool(token), "client_id": args.client_id, **result
                     }
-                    return row
                 with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
                     for row in pool.map(one, range(args.requests)):
                         results.append(row); jf.write(json.dumps(row) + "\n")
@@ -155,8 +157,8 @@ def main():
     with aggregate.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
     print(f"events: {jsonl}\nsummary: {aggregate}")
-    print("Fidelity is computed by joining direct/proxy event rows on target + request_index; compare status, body_sha256 and content_type.")
-    print("Auth result is upstream-dependent: supply the same POC_AUTH_TOKEN for both paths and verify upstream auth outcomes/logs.")
+    print("Pair direct/proxy JSONL rows on run_id + target + request_index; compare status, body_sha256, and content_type.")
+    print("Auth receipt and acceptance require upstream logs; auth_configured means the harness sent a token.")
 
 if __name__ == "__main__":
     main()

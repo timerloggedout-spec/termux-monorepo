@@ -9,142 +9,61 @@
     {
       "endpoint": "/poc/mocker",
       "method": "POST",
-      "input_headers": [
-        "Authorization",
-        "Content-Type",
-        "Accept",
-        "X-Client-ID",
-        "X-Request-ID"
-      ],
-      "input_query_strings": [
-        "*"
-      ],
+      "input_headers": ["Authorization", "Content-Type", "Accept", "X-Client-ID", "X-Request-ID"],
+      "input_query_strings": ["*"],
       "output_encoding": "no-op",
-      "backend": [
-        {
-          "host": [
-            "http://host.docker.internal:9001"
-          ],
-          "url_pattern": "/",
-          "method": "POST",
-          "encoding": "no-op",
-          "extra_config": {
-            "qos/ratelimit/proxy": {
-              "max_rate": 100,
-              "capacity": 100
-            },
-            "qos/circuit-breaker": {
-              "interval": 30,
-              "timeout": 5,
-              "max_errors": 5,
-              "name": "poc-mocker",
-              "log_status_change": true
-            }
-          }
+      "backend": [{
+        "host": ["http://host.docker.internal:9001"],
+        "url_pattern": "/",
+        "method": "POST",
+        "encoding": "no-op",
+        "extra_config": {
+          "qos/ratelimit/proxy": {"max_rate": 100, "capacity": 100, "every": "1s"},
+          "qos/circuit-breaker": {"interval": 30, "timeout": 5, "max_errors": 5, "name": "poc-mocker", "log_status_change": true}
         }
-      ],
+      }],
       "extra_config": {
-        "qos/ratelimit/router": {
-          "client_max_rate": 10,
-          "client_capacity": 10,
-          "every": "1s",
-          "strategy": "header",
-          "key": "X-Client-ID"
-        }
+        "qos/ratelimit/router": {"client_max_rate": 10, "client_capacity": 10, "every": "1s", "strategy": "header", "key": "X-Client-ID"}
       }
     },
     {
       "endpoint": "/poc/llm_api_hub",
       "method": "POST",
-      "input_headers": [
-        "Authorization",
-        "Content-Type",
-        "Accept",
-        "X-Client-ID",
-        "X-Request-ID"
-      ],
-      "input_query_strings": [
-        "*"
-      ],
+      "input_headers": ["Authorization", "Content-Type", "Accept", "X-Client-ID", "X-Request-ID"],
+      "input_query_strings": ["*"],
       "output_encoding": "no-op",
-      "backend": [
-        {
-          "host": [
-            "http://host.docker.internal:8000"
-          ],
-          "url_pattern": "/v1/chat/completions",
-          "method": "POST",
-          "encoding": "no-op",
-          "extra_config": {
-            "qos/ratelimit/proxy": {
-              "max_rate": 100,
-              "capacity": 100
-            },
-            "qos/circuit-breaker": {
-              "interval": 30,
-              "timeout": 5,
-              "max_errors": 5,
-              "name": "poc-llm-api-hub",
-              "log_status_change": true
-            }
-          }
+      "backend": [{
+        "host": ["http://host.docker.internal:8000"],
+        "url_pattern": "/v1/chat/completions",
+        "method": "POST",
+        "encoding": "no-op",
+        "extra_config": {
+          "qos/ratelimit/proxy": {"max_rate": 100, "capacity": 100, "every": "1s"},
+          "qos/circuit-breaker": {"interval": 30, "timeout": 5, "max_errors": 5, "name": "poc-llm-api-hub", "log_status_change": true}
         }
-      ],
+      }],
       "extra_config": {
-        "qos/ratelimit/router": {
-          "client_max_rate": 10,
-          "client_capacity": 10,
-          "every": "1s",
-          "strategy": "header",
-          "key": "X-Client-ID"
-        }
+        "qos/ratelimit/router": {"client_max_rate": 10, "client_capacity": 10, "every": "1s", "strategy": "header", "key": "X-Client-ID"}
       }
     },
     {
       "endpoint": "/poc/mcp",
       "method": "POST",
-      "input_headers": [
-        "Authorization",
-        "Content-Type",
-        "Accept",
-        "X-Client-ID",
-        "X-Request-ID"
-      ],
-      "input_query_strings": [
-        "*"
-      ],
+      "input_headers": ["Authorization", "Content-Type", "Accept", "X-Client-ID", "X-Request-ID"],
+      "input_query_strings": ["*"],
       "output_encoding": "no-op",
-      "backend": [
-        {
-          "host": [
-            "http://host.docker.internal:3000"
-          ],
-          "url_pattern": "/mcp",
-          "method": "POST",
-          "encoding": "no-op",
-          "extra_config": {
-            "qos/ratelimit/proxy": {
-              "max_rate": 100,
-              "capacity": 100
-            },
-            "qos/circuit-breaker": {
-              "interval": 30,
-              "timeout": 5,
-              "max_errors": 5,
-              "name": "poc-mcp",
-              "log_status_change": true
-            }
-          }
+      "backend": [{
+        "host": ["http://host.docker.internal:3000"],
+        "url_pattern": "/mcp",
+        "method": "POST",
+        "encoding": "no-op",
+        "extra_config": {
+          "qos/ratelimit/proxy": {"max_rate": 100, "capacity": 100, "every": "1s"},
+          "qos/circuit-breaker": {"interval": 30, "timeout": 5, "max_errors": 5, "name": "poc-mcp", "log_status_change": true}
         }
-      ],
+      }],
       "extra_config": {
-        "qos/ratelimit/router": {
-          "client_max_rate": 10,
-          "client_capacity": 10,
-          "every": "1s",
-          "strategy": "header",
-          "key": "X-Client-ID"
-        }
+        "qos/ratelimit/router": {"client_max_rate": 10, "client_capacity": 10, "every": "1s", "strategy": "header", "key": "X-Client-ID"}
       }
     }
   ]

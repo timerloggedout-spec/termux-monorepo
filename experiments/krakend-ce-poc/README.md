@@ -1,85 +1,57 @@
 # KrakenD CE 3.0.6 POC
 
-## Scope and architecture
+## Scope
 
-Compare direct and KrakenD-proxied calls to:
-1. local mocker
-2. \`llm_api_hub\`
-3. existing MCP endpoint
+Compare direct and KrakenD-proxied calls to the local mocker, `llm_api_hub`, and existing MCP endpoint. The existing model-router remains authoritative for model/provider selection, fallback, policy, and routing. KrakenD is evaluated as a gateway layer only. Bifrost remains a separate evaluation candidate.
 
-KrakenD is a gateway experiment only. The existing model-router remains authoritative for model selection, provider selection, fallback, policy, and routing. KrakenD forwards requests to the already-selected upstream. Bifrost is a separate candidate and is excluded from this POC's implementation and results.
+## Pinned runtime and config
 
-## Pinned runtime
+Use image `krakend:3.0.6`. KrakenD CE 3.x requires config syntax `"version": 4`. The config references the official v3.0 JSON schema. CE 3.0 removes Go plugin support; this POC uses native components.
 
-Use the official image \`krakend:3.0.6\`. The config uses KrakenD v3's configuration \`version: 4\`. CE 3.0 removes plugin support; this POC uses native endpoint/backend features only.
+Upstreams in `krakend.json` are placeholders:
+- mocker: `http://host.docker.internal:9001/`
+- llm_api_hub: `http://host.docker.internal:8000/v1/chat/completions`
+- MCP: `http://host.docker.internal:3000/mcp`
 
-## Configure upstreams
+On Linux, `host.docker.internal` may require `--add-host=host.docker.internal:host-gateway`. In Compose/Kubernetes, use service DNS.
 
-Edit \`krakend.json\` host and \`url_pattern\` values to match the local deployment:
-- mocker: \`http://host.docker.internal:9001/\`
-- llm_api_hub: \`http://host.docker.internal:8000/v1/chat/completions\`
-- MCP: \`http://host.docker.internal:3000/mcp\`
-
-On Linux, \`host.docker.internal\` may require \`--add-host=host.docker.internal:host-gateway\`. In Kubernetes or Compose, use service DNS names.
-
-The sample exposes POST routes:
-- \`POST /poc/mocker\`
-- \`POST /poc/llm_api_hub\`
-- \`POST /poc/mcp\`
-
-The sample MCP route assumes a JSON-RPC POST transport at \`/mcp\`. For SSE or Streamable HTTP variations, align method, path, and headers with the actual MCP endpoint before measuring.
+The sample MCP route assumes JSON-RPC POST at `/mcp`. Confirm the actual MCP transport/path and headers before interpreting results; SSE/Streamable HTTP requires a separate compatibility test.
 
 ## Run
 
-\`\`\`bash
-docker run --rm --name krakend-poc \\
-  --add-host=host.docker.internal:host-gateway \\
-  -p 8080:8080 \\
-  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \\
+```bash
+docker run --rm --name krakend-poc \
+  --add-host=host.docker.internal:host-gateway \
+  -p 8080:8080 \
+  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
   krakend:3.0.6
 
-# Validate configuration in a second terminal
-docker run --rm --add-host=host.docker.internal:host-gateway \\
-  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \\
+# Validate with the pinned CE runtime
+docker run --rm --add-host=host.docker.internal:host-gateway \
+  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
   krakend:3.0.6 check --config /etc/krakend/krakend.json
 
-# Compare direct and proxied requests
 export POC_AUTH_TOKEN='short-lived-test-token'
-python3 harness.py --target all --mode both --requests 50 --concurrency 1 --container krakend-poc
-\`\`\`
+python3 harness.py --target all --mode both --order direct-first \
+  --requests 50 --concurrency 1 --container krakend-poc
+```
 
-Set \`MOCKER_DIRECT_URL\`, \`LLM_API_HUB_DIRECT_URL\`, and \`MCP_DIRECT_URL\` to override direct URLs. Set \`KRAKEND_BASE_URL\` to override the gateway URL. The harness records response hashes and metadata, never response bodies or bearer-token values.
+Set `MOCKER_DIRECT_URL`, `LLM_API_HUB_DIRECT_URL`, and `MCP_DIRECT_URL` to override direct URLs. Set `KRAKEND_BASE_URL` to override the gateway URL. The harness records response hashes and metadata, never response bodies or bearer-token values. Use the `--order` option to alternate which path runs first across measurement blocks.
 
-## Test protocol
+## Benchmark plan
 
-1. Record image tag and immutable image digest, OS/kernel, CPU/memory limits, network topology, upstream versions, and config SHA-256.
-2. Run a warm-up cohort, discard it, then execute at least 5 measured cohorts per target and mode.
-3. Use paired identical payloads, headers, auth credentials, and concurrency. Randomize direct/proxy order between cohorts to reduce order bias.
-4. Use concurrency tiers 1, 5, 10, 25, 50 (adjust to upstream safe capacity). Avoid cross-target concurrency until isolated baselines are complete.
-5. Run separate valid-token, invalid-token, and missing-token cohorts. The sample forwards Authorization; upstream remains the authentication authority. Add KrakenD JWT validation only if gateway-level auth is an explicit requirement and the issuer/JWKS contract is known.
-6. Probe client rate limiting with a stable \`X-Client-ID\` and a burst above the configured 10 requests/second. The sample router limiter is per client; backend proxy limiter caps aggregate traffic at 100 requests/second. KrakenD's in-memory counters are per instance.
-7. Run fault cohorts: upstream 500, connection refusal, delayed response, malformed response, and recovery. Record breaker effects separately from raw upstream errors.
-8. Correlate event JSONL, gateway logs, upstream logs, and OpenTelemetry collector data. Populate telemetry coverage fields from those sources; response trace headers alone do not prove trace export completeness.
-9. Compare body hashes only for deterministic endpoints. For stochastic LLM responses, compare schema/semantic invariants and provider/model metadata; exact body equality is not a valid fidelity criterion.
-10. Preserve raw event JSONL, aggregate CSV, config, image digest, and run notes as one immutable experiment artifact.
+See [benchmark-plan.md](benchmark-plan.md) for ordered comparisons, sample sizes, test controls, and metric-specific gates.
 
-## Metrics and decision rules
+## Config validation findings
 
-- Latency: p50/p95/p99 and mean; report absolute and percentage overhead (\`proxy - direct\`).
-- Errors: transport errors and status histogram; separate gateway-generated 429/503 from upstream errors.
-- Fidelity: status, content-type, body hash (deterministic targets), selected headers, and MCP JSON-RPC envelope validity.
-- Auth: valid/invalid/missing credential outcomes and upstream-observed Authorization propagation. Never place tokens in result files.
-- Rate limiting: enforcement accuracy, rejection status, false positives, and recovery after token refill.
-- Resources: KrakenD and upstream CPU/memory at matched load; also capture open connections and container restarts externally.
-- Telemetry completeness: request correlation, gateway access-log coverage, trace coverage, metric coverage, and required-field completeness.
+See [krakend-validation.md](krakend-validation.md) for the official schema review, verified configuration fields, CE runtime-validation status, and behavior caveats.
 
-Suggested acceptance gates (agree before running): zero unexpected auth/fidelity regressions; proxy error-rate increase <= 0.2 percentage points; p95 overhead <= 10 ms or <= 10% (whichever is larger); rate-limit false positives = 0; telemetry completeness >= 95%; and no material upstream resource regression. These are proposed POC thresholds, not observed results.
+## Operational caveats
 
-## CE 3.0.6 constraints / caveats
-
-- CE 3.0 uses config \`version: 4\`.
-- CE 3.0 no longer supports Go plugins. Keep the POC native-config only.
-- Use OpenTelemetry for traces/metrics; legacy OpenCensus and Influx components were removed in v3.
-- This starter config deliberately does not claim gateway-side JWT validation. It passes Authorization through and measures the upstream auth contract.
-- The sample's \`X-Client-ID\` rate-limit identity is a test convenience. Production identity should use a validated identity (for example a JWT claim/header established by trusted middleware), not an arbitrary client-controlled header.
-- Streaming/SSE and long-lived MCP sessions require a dedicated compatibility test; the sample POST JSON-RPC route is not proof of streaming support.
+- Router rate limits apply per endpoint/client. The sample identifies clients by `X-Client-ID`; this is a lab convenience. Production identity should come from a trusted, validated identity source.
+- Backend proxy rate-limit counters are per backend entry; the configured 100 requests/second applies independently to each of the three backend entries.
+- The sample uses `no-op` encoding to preserve opaque upstream payloads. KrakenD's standard circuit breaker therefore detects connectivity/network, timeout, security, and component failures, but does not count ordinary upstream HTTP 500 responses as circuit-breaker errors. Test HTTP 500 pass-through separately. A status-aware HTTP circuit breaker is an Enterprise feature.
+- The config forwards Authorization and does not validate JWTs at the gateway. The upstream remains the authentication authority.
+- OpenTelemetry exporter configuration is intentionally left to the deployment environment. Validate actual gateway logs, traces, and metrics; a response trace header alone does not prove export completeness.
+- Resource sampling in the original harness is a single Docker stats snapshot at the end of each cohort. Capture time-series gateway and upstream resource metrics externally for benchmark decisions.
+- For deterministic mocker/MCP responses, compare body hashes. For stochastic LLM responses, compare JSON/schema validity, selected model/provider metadata, and a defined semantic rubric rather than exact body equality.

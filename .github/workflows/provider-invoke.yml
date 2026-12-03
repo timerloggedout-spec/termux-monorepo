@@ -140,24 +140,24 @@ jobs:
         run: |
           GH_TOKEN="${{ github.token }}" gh issue comment "3141" --repo timerloggedout-spec/termux-monorepo --body-file /tmp/invoke-comment.md
 
-        - name: Capture dispatch-time workflow provenance
-          if: always()
-          env:
-            RECEIPT_INFERENCE_PROVIDER: ${{ inputs.provider }}
-            RECEIPT_MODEL: ${{ inputs.model || 'catalog-resolved' }}
-            RECEIPT_DOE_POOL_TOURNAMENT_ARM: provider:${{ inputs.provider }}
-            RECEIPT_CONTEXT_AVAILABLE: docs/ops/tasks/inference-batch-ww3.md
-            RECEIPT_ROUTING: workflow_dispatch:mode=${{ inputs.mode || 'invoke' }}
-            RECEIPT_PROMPT_TOOL_REFS: scripts/ops/provider_invoke.py; docs/ops/tasks/inference-batch-ww3.md
-          run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
-        - name: Upload workflow provenance
-          if: always()
-          uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-          with:
-            name: workflow-provenance-\${{ github.run_id }}-\${{ github.run_attempt }}
-            path: \${{ runner.temp }}/workflow-provenance.json
-            if-no-files-found: error
-            retention-days: 7
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: ${{ inputs.provider }}
+          RECEIPT_MODEL: ${{ inputs.model || 'catalog-resolved' }}
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: provider:${{ inputs.provider }}
+          RECEIPT_CONTEXT_AVAILABLE: docs/ops/tasks/inference-batch-ww3.md
+          RECEIPT_ROUTING: workflow_dispatch:mode=${{ inputs.mode || 'invoke' }}
+          RECEIPT_PROMPT_TOOL_REFS: scripts/ops/provider_invoke.py; docs/ops/tasks/inference-batch-ww3.md
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
 
   stamp:
     needs: [invoke]

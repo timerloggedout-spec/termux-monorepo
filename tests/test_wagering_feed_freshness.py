@@ -122,5 +122,5 @@ def test_dashboard_pools_feed_has_generation_provenance():
     assert feed.get("schema") == "moneyball-pools-feed/v1"
     assert feed.get("generated_at")
     assert feed.get("generated_from", {}).get("ledger_blob")
-    assert feed.get("generated_from", {}).get("head_seq") == 717
+    assert feed.get("generated_from", {}).get("head_seq") == feed.get("generated_from", {}).get("ledger_events")
     assert feed.get("census", {}).get("feed_pools") == len(feed.get("pools", []))

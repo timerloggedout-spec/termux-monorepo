@@ -107,7 +107,8 @@ def build_stamp(args: argparse.Namespace) -> dict:
     provider = endpoint.get("provider") or NOT_ESTABLISHED
     model = arm.get("model") or NOT_ESTABLISHED
     model_version = arm.get("model_version") or model
-    task_ref = f"https://github.com/{args.repository}/issues/{args.issue}"
+    task_ref = f"{args.repository}#{args.issue}"
+    task_url = f"https://github.com/{args.repository}/issues/{args.issue}"
     task_sha, task_body_bytes = task_body_info(Path(args.task_body_file))
     workflow_path = Path(".github/workflows/build-dispatch.yml")
     workflow_sha = sha256_file(workflow_path)
@@ -266,7 +267,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
             "repository": args.repository,
             "source_ref": args.source_ref,
             "source_sha": source_sha,
-            "task_ref": task_ref,
+            "task_ref": task_url,
             "task_body_sha256": task_sha,
             "task_body_bytes": task_body_bytes,
             "reference_bytes_total": sum(ref["bytes"] for ref in refs),

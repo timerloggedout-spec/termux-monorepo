@@ -610,7 +610,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dispatch-provenance-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/dispatch-provenance.json
+          path: |
+            /tmp/dispatch-provenance.json
+            /tmp/build-dispatch-stamp.json
           if-no-files-found: ignore
           retention-days: 90
       - name: Surface builder failure on the build issue

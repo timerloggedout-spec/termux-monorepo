@@ -322,6 +322,9 @@ def merge_stamp(stamp_path: Path, preflight_path: Path) -> dict:
 
 
 def validate_stamp(stamp: dict) -> None:
+    sys.path.insert(0, str(ROOT))
+    from scripts.doe.instance_key import instance_key as canonical_instance_key
+
     def require_keys(value: dict, keys: tuple[str, ...], label: str) -> None:
         if not isinstance(value, dict):
             raise ValueError(f"{label} must be an object")

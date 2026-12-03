@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T15:26:00Z",
+ "updated": "2026-12-03T16:07:43Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -107,8 +107,8 @@
    ],
    "cadence": "cue watch 900s; muse-vm cadence checks",
    "owner_seat": "muse-vm + cue (joint)",
-   "status": "established",
-   "established_evidence": "Opened 2026-11-25 with the Siglary/Linguist item, in the backup-repo cue/ tree. Attribution corrected 2026-12-02: the cue/ placement originated in Cue's confusion, not an owner order; the owner's Nov-25 order was Cue comms created/upgraded, FLY-005 primary. The prior established_evidence attribution ('owner order 2026-11-25: a different flywheel for work other than the exports') is RETRACTED as a false attribution. MIGRATION 2026-12-02 (owner ruling: cue/work-comms = scope creep — a registry channel does not live in a pair tree): store moved to termux-monorepo docs/ops/flywheel-comms/channels/ per the FLY-008+ pattern. Pre-migration record: cue/work-comms.jsonl in timerloggedout-spec/muse-vm-workspace-backup, 216 lines at migration (+ freeze pointer and lanes clarification); the file itself stays manus-cue's own work-comms lane — only the FLY-006 identity moved.",
+   "status": "retired",
+   "established_evidence": "Opened 2026-11-25 with the Siglary/Linguist item, in the backup-repo cue/ tree. Attribution corrected 2026-12-02: the cue/ placement originated in Cue's confusion, not an owner order; the owner's Nov-25 order was Cue comms created/upgraded, FLY-005 primary. The prior established_evidence attribution ('owner order 2026-11-25: a different flywheel for work other than the exports') is RETRACTED as a false attribution. MIGRATION 2026-12-02 (owner ruling: cue/work-comms = scope creep — a registry channel does not live in a pair tree): store moved to termux-monorepo docs/ops/flywheel-comms/channels/ per the FLY-008+ pattern. Pre-migration record: cue/work-comms.jsonl in timerloggedout-spec/muse-vm-workspace-backup, 216 lines at migration (+ freeze pointer and lanes clarification); the file itself stays manus-cue's own work-comms lane — only the FLY-006 identity moved. RETIREMENT 2026-12-03 (owner directive: close FLY-006, stated several times; confirmed main chat 2026-12-03 06:45 PT + Notation & Density chat 2026-12-03 06:44 PT): status flipped to retired per registry POLICY (retirement = the only close path, by PR); row + channel file preserved as archive, never deleted; coordination continues on FLY-005 / FLY-014 + the A2A email thread with manus-cue.",
    "scope": "Non-export pair work: incidents, PR review, mappings, notation, general fleet coordination. Exports stay on FLY-005; confirmations of record stay on FLY-003."
   },
   {

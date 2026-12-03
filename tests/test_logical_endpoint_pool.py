@@ -70,7 +70,7 @@ class LogicalEndpointPoolTests(unittest.TestCase):
 
     def test_invalid_or_credential_bearing_targets_are_rejected(self):
         for target in ("", "/relative", "ftp://api.example.test", "https://user:pass@example.test",
-                       "https://api.example.test/path#fragment", "https://example.test:bad"):
+                       "https://api.example.test/path#fragment", "https://api.example.test/path?token=secret", "https://example.test:bad"):
             with self.subTest(target=target), self.assertRaises(ValueError):
                 self.pool.register("e1", target)
 

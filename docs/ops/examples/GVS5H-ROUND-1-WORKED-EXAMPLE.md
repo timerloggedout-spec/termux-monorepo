@@ -74,9 +74,9 @@ These are three schema-shaped EXPERIMENT fixtures, one per arm run. Each uses th
   "metrics": {
     "ates_outcome": "PASS",
     "deterministic_score": 0.90,
-    "judge_score": 0.79,
-    "judge_weight": 0.20,
-    "net_score": 0.878,
+    "judge_score": null,
+    "judge_weight": null,
+    "net_score": null,
     "wrong_commit_penalty": 0,
     "trace_id": "11111111111111111111111111111111",
     "task_fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
@@ -136,9 +136,9 @@ These are three schema-shaped EXPERIMENT fixtures, one per arm run. Each uses th
   "metrics": {
     "ates_outcome": "PASS",
     "deterministic_score": 0.96,
-    "judge_score": 0.88,
-    "judge_weight": 0.20,
-    "net_score": 0.944,
+    "judge_score": null,
+    "judge_weight": null,
+    "net_score": null,
     "wrong_commit_penalty": 0,
     "trace_id": "22222222222222222222222222222222",
     "task_fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
@@ -198,9 +198,9 @@ These are three schema-shaped EXPERIMENT fixtures, one per arm run. Each uses th
   "metrics": {
     "ates_outcome": "PASS",
     "deterministic_score": 0.93,
-    "judge_score": 0.81,
-    "judge_weight": 0.20,
-    "net_score": 0.906,
+    "judge_score": null,
+    "judge_weight": null,
+    "net_score": null,
     "wrong_commit_penalty": 0,
     "trace_id": "33333333333333333333333333333333",
     "task_fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
@@ -260,7 +260,7 @@ Receipt interpretation: all three are terminal `passed` examples. Each has the s
 | challenger-v1 | eval-b | Clear explanation and good migration narrative | Parser differences and implicit typing need explicit constraints |
 | challenger-v1 | eval-c | Strong compatibility discussion and valid output | YAML's flexibility adds schema-governance burden |
 
-All nine ballots reference the corresponding receipt IDs in this example's fixture ledger: `R1-A`, `R1-B`, or `R1-C`. Evaluator identities are `eval-a-instance`, `eval-b-instance`, and `eval-c-instance`; these are fixture labels, not actual instance hashes. Ballots use `gvs5h-manager-rubric-v1`.
+All nine ballots reference the corresponding receipt IDs in this example's fixture ledger: `R1-A`, `R1-B`, or `R1-C`. Evaluator identities are `eval-a-instance`, `eval-b-instance`, and `eval-c-instance`; these are fixture labels, not actual instance hashes. Ballots use `gvs5h-manager-rubric-v1`. The ATES `judge_score`, `judge_weight`, and `net_score` fields remain null because this fixture does not establish a judge provider distinct from the builder provider; the independent tournament ballots remain the scored review layer.
 
 ## 4. Round scorecard
 
@@ -276,12 +276,12 @@ All nine ballots reference the corresponding receipt IDs in this example's fixtu
 
 ## 5. Promotion outcome
 
-<badge>R1 leader — provisional</badge>
+**R1 leader — provisional**
 
 **Decision:** `HOLD — NO PROMOTION`.
 
 - `gvs5h-ledger-v1` advances as the provisional leader to Round 2 challenge/perturbation.
-- `challenger-v1` remains eligible; its stronger resource rating and evaluator-c variance warrant further comparison.
+- `challenger-v1` remains eligible; its stronger resource rating and eval-c variance warrant further comparison.
 - `incumbent-native` remains the baseline and is retained for the next round.
 - No arm is promoted, culled, merged, or archived on this one-round evidence.
 

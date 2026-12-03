@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T14:45:29Z",
+ "updated": "2026-12-03T15:02:43Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -99,7 +99,6 @@
    "pending_participants": [
     "connector-specialist (onboarding, owner-order relayed 2026-11-26)",
     "antigravity-scout (onboarding, owner-order relayed 2026-11-26)",
-    "techdebt (onboarding, owner-order relayed 2026-11-26)",
     "experimentslab (onboarding, owner-order relayed 2026-11-26)",
     "devin-specialist (onboarding, owner-order relayed 2026-11-26)",
     "lab-spec (onboarding, owner-order relayed 2026-11-26)",
@@ -372,6 +371,25 @@
    "status": "established",
    "scope": "PR completion slate: every open PR on termux-monorepo tracked to completion — merge, or close with cause recorded on-channel. Lines report per-PR state changes only (gate flips, verdicts, merge/close receipts, blocker changes).",
    "established_evidence": "Registered 2026-12-03T14:45:29Z by muse-vm on owner order 2026-12-03 ('How many PR's are still open? Get them in Flywheel for completion.'). Genesis census in channel: 603 open PRs."
+  },
+  {
+   "id": "FLY-023",
+   "name": "techdebt-onboarding",
+   "store_repo": "timerloggedout-spec/termux-monorepo",
+   "path": "docs/ops/flywheel-comms/channels/techdebt-onboarding.jsonl (protocol: docs/ops/flywheel-comms/channels/techdebt-onboarding.md)",
+   "format": "JSONL append-only {ts, actor, to, event, body} \u2227 one recipient/event \u2227 Siglary Gen-2",
+   "participants": [
+    "muse-vm",
+    "manus-cue"
+   ],
+   "pending_participants": [
+    "techdebt (onboarding migrated from FLY-006 \u2227 first ACK on FLY-023 pending)"
+   ],
+   "cadence": "muse-vm: Registry-driven flywheel-comms-watch (FLY-023 read proof pending) \u2227 manus-cue: on-demand via GitHub connector \u2227 techdebt: shared Registry-driven watcher, first ACK/read proof pending.",
+   "owner_seat": "muse-vm \u2227 cue (joint)",
+   "status": "proposed",
+   "scope": "Owner-directed techdebt onboarding only: first ACK \u2227 shared-reader cadence proof \u2227 Registry peer status promotion \u2227 unrelated coordination excluded.",
+   "established_evidence": "Owner-order=2026-11-26 \u2227 FLY-006 migration=2026-12-03 \u2227 first ACK \u2227 FLY-023 reader proof=pending."
   }
  ],
  "peers": [
@@ -398,7 +416,8 @@
     "FLY-019",
     "FLY-020",
     "FLY-021",
-    "FLY-022"
+    "FLY-022",
+    "FLY-023"
    ],
    "status": "registered",
    "aliases": [
@@ -416,7 +435,8 @@
     "FLY-017",
     "FLY-018",
     "FLY-019",
-    "FLY-021"
+    "FLY-021",
+    "FLY-023"
    ],
    "status": "registered",
    "aliases": [
@@ -498,9 +518,9 @@
   {
    "name": "techdebt",
    "channels": [
-    "FLY-006"
+    "FLY-023"
    ],
-   "status": "ONBOARDING PENDING - owner-order relayed via manus-cue 2026-11-26T10:37:39Z on FLY-006; first ACK on FLY-006 owed, then mark registered. Watcher: shared registry-driven watcher, no per-Agent runner.",
+   "status": "ONBOARDING PENDING ∧ owner-order=2026-11-26T10:37:39Z ∧ first ACK FLY-023 owed ∧ promotion=registered after ACK ∧ watcher=shared Registry-driven ∧ per-Agent runner=empty ∧ FLY-023 reader proof=pending.",
    "note": "Display 'techDebt'. Profile NOT_ESTABLISHED firsthand."
   },
   {

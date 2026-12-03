@@ -105,6 +105,8 @@ class DispatchProvenanceTests(unittest.TestCase):
                 self.assertTrue(stamp["prompt_refs"][0]["sha256"])
                 self.assertTrue(stamp["tool_refs"][0]["sha256"])
                 self.assertTrue(stamp["preflight_stamp"]["captured_at"])
+                context = stamp["context_available"]
+                self.assertEqual(context["available_bytes_total"], context["task_body_bytes"] + context["reference_bytes_total"])
 
     def test_incomplete_provider_is_rejected(self):
         stamp = self.stamp()

@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "a449ed57b85bd46f010b1d4fc1746bf856e0ac3d4793dd4b0bbc332556a64c55",
-  "workflow_count": 338,
+  "source_fingerprint": "bb401a026c81d0f60f529ac3e6843393b8a67d98b9475f9c88b81b91810a7b53",
+  "workflow_count": 339,
   "workflows": [
     {
       "action_pins": [],
@@ -2465,6 +2465,27 @@
       "path": ".github/workflows/fly-ssh-diag.yml",
       "schedules": [],
       "triggers": []
+    },
+    {
+      "action_pins": [
+        "actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e"
+      ],
+      "authority": "read-only-or-advisory",
+      "concurrency": "group: flywheel-comms-feed cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "feed"
+      ],
+      "name": "flywheel-comms-feed",
+      "path": ".github/workflows/flywheel-comms-feed.yml",
+      "schedules": [
+        "17 */6 * * *"
+      ],
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ]
     },
     {
       "action_pins": [],

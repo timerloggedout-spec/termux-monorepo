@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-03T05:26:07Z",
+ "generated_at": "2026-12-03T05:38:20Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -13,7 +13,7 @@
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 3,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -26,25 +26,15 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-03T05:25:55Z",
-   "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "que-cadence-kick": 1,
-    "quota-allocation-planner": 1,
-    "Foresight Evidence Spine": 1,
-    "termux smoke": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1
-   }
+   "queued": 0,
+   "in_progress": 14,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   }
  },
  "totals": {
-  "queued": 11,
-  "in_progress": 21
+  "queued": 0,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -113,12 +103,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 2,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 28,
+  "explicit_total": 5,
+  "default_t4": 14,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

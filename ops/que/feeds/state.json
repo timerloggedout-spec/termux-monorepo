@@ -1,12 +1,26 @@
 {
- "watermark": "2026-12-03T21:27:40Z",
+ "watermark": "2026-12-03T21:39:55Z",
  "active": {
-  "47206672537": {
+  "47209000268": {
    "status": "queued",
-   "workflow": "Quota Dispatch Tree",
+   "workflow": "quota-analysis",
    "tier": 4,
-   "created_at": "2026-12-03T21:26:40Z",
-   "run_started_at": "2026-12-03T21:26:40Z"
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000200": {
+   "status": "queued",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47208923470": {
+   "status": "queued",
+   "workflow": "tribute-dashboard-deploy",
+   "tier": 2,
+   "created_at": "2026-12-03T21:39:19Z",
+   "run_started_at": "2026-12-03T21:39:19Z"
   },
   "45574652539": {
    "status": "queued",
@@ -78,82 +92,124 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "47206824647": {
+  "47209005698": {
    "status": "in_progress",
-   "workflow": "tribute-status-refresh",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:32Z",
-   "run_started_at": "2026-12-03T21:27:32Z"
+   "workflow": "pages build and deployment",
+   "tier": 2,
+   "created_at": "2026-12-03T21:39:46Z",
+   "run_started_at": "2026-12-03T21:39:46Z"
   },
-  "47206794885": {
-   "status": "in_progress",
-   "workflow": "que-feed-collect",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:21Z",
-   "run_started_at": "2026-12-03T21:27:21Z"
-  },
-  "47206771632": {
-   "status": "in_progress",
-   "workflow": "quota-usage-series-refresh",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
-  },
-  "47206771509": {
-   "status": "in_progress",
-   "workflow": "Sweep Accountability",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
-  },
-  "47206771522": {
-   "status": "in_progress",
-   "workflow": "repo gate",
-   "tier": 1,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
-  },
-  "47206771709": {
-   "status": "in_progress",
-   "workflow": "DO Statement Style",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
-  },
-  "47206771498": {
-   "status": "in_progress",
-   "workflow": "telemetry-ingest",
-   "tier": 4,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
-  },
-  "47206772052": {
+  "47209000178": {
    "status": "in_progress",
    "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
    "tier": 4,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
   },
-  "47206771460": {
+  "47209000090": {
    "status": "in_progress",
-   "workflow": "tribute-dashboard-deploy",
-   "tier": 2,
-   "created_at": "2026-12-03T21:27:13Z",
-   "run_started_at": "2026-12-03T21:27:13Z"
+   "workflow": "Agent Readability Source Contract",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
   },
-  "47206578227": {
+  "47208999970": {
+   "status": "in_progress",
+   "workflow": "Orchestration Regression Guard",
+   "tier": 1,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000164": {
+   "status": "in_progress",
+   "workflow": "hitl-control-plane-verify",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000181": {
+   "status": "in_progress",
+   "workflow": "termux smoke",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000143": {
+   "status": "in_progress",
+   "workflow": "quota-allocation-planner",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000260": {
+   "status": "in_progress",
+   "workflow": "que-cadence-kick",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209002571": {
+   "status": "in_progress",
+   "workflow": "Quota Dispatch Tree",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47209000111": {
+   "status": "in_progress",
+   "workflow": "Foresight Evidence Spine",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:45Z",
+   "run_started_at": "2026-12-03T21:39:45Z"
+  },
+  "47208964898": {
+   "status": "in_progress",
+   "workflow": "que-feed-collect",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:33Z",
+   "run_started_at": "2026-12-03T21:39:33Z"
+  },
+  "47208923204": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:19Z",
+   "run_started_at": "2026-12-03T21:39:19Z"
+  },
+  "47208923280": {
    "status": "in_progress",
    "workflow": "Context Relationship + Lead/Lag Audit",
    "tier": 4,
-   "created_at": "2026-12-03T21:26:08Z",
-   "run_started_at": "2026-12-03T21:26:08Z"
+   "created_at": "2026-12-03T21:39:19Z",
+   "run_started_at": "2026-12-03T21:39:19Z"
   },
-  "47205821130": {
+  "47208923185": {
+   "status": "in_progress",
+   "workflow": "Sweep Accountability",
+   "tier": 4,
+   "created_at": "2026-12-03T21:39:19Z",
+   "run_started_at": "2026-12-03T21:39:19Z"
+  },
+  "47208613841": {
+   "status": "in_progress",
+   "workflow": "telemetry-ingest",
+   "tier": 4,
+   "created_at": "2026-12-03T21:37:36Z",
+   "run_started_at": "2026-12-03T21:37:36Z"
+  },
+  "47208226801": {
+   "status": "in_progress",
+   "workflow": "dispatch-watchdog",
+   "tier": 1,
+   "created_at": "2026-12-03T21:35:24Z",
+   "run_started_at": "2026-12-03T21:35:24Z"
+  },
+  "47207295127": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-03T21:21:50Z",
-   "run_started_at": "2026-12-03T21:21:50Z"
+   "created_at": "2026-12-03T21:30:12Z",
+   "run_started_at": "2026-12-03T21:30:12Z"
   },
   "47204433736": {
    "status": "in_progress",

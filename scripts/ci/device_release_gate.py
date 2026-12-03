@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
+import stat
 import sys
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -18,7 +21,7 @@ GIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 REQUIRED_CHECKS = ("install", "launch", "health", "recovery")
 TOP_LEVEL_KEYS = {
     "schema", "device_id", "environment_class", "observed_at",
-    "source_sha", "artifact_sha256", "android_sdk", "abi",
+    "source_sha", "artifact_sha256", "evidence_bundle_sha256", "android_sdk", "abi",
     "termux_version", "collector", "checks",
 }
 CHECK_KEYS = {"status", "evidence_ref"}
@@ -70,11 +73,36 @@ def _validate_evidence_ref(value: Any, check_name: str) -> None:
         raise ReceiptError(f"checks.{check_name}.evidence_ref must be a safe relative path")
 
 
+def read_evidence_bundle(path: Path) -> tuple[str, set[str]]:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    members: set[str] = set()
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+        for info in infos:
+            if info.is_dir():
+                continue
+            _validate_evidence_ref(info.filename, "bundle")
+            mode = info.external_attr >> 16
+            if stat.S_ISLNK(mode):
+                raise ReceiptError(f"evidence bundle symlink excluded: {info.filename}")
+            if info.filename in members:
+                raise ReceiptError(f"duplicate evidence bundle member: {info.filename}")
+            members.add(info.filename)
+    if not members:
+        raise ReceiptError("evidence bundle must contain files")
+    return digest.hexdigest(), members
+
+
 def validate_receipt(
     receipt: dict[str, Any],
     *,
     target_device_id: str,
     artifact_sha256: str,
+    evidence_bundle_sha256: str,
+    evidence_bundle_members: set[str],
     source_sha: str,
     environment_class: str = "physical_device",
     max_age_hours: float = 72.0,
@@ -119,6 +147,11 @@ def validate_receipt(
         errors.append("expected artifact SHA-256 must contain 64 lowercase hex characters")
     elif receipt.get("artifact_sha256") != artifact_sha256:
         errors.append("artifact_sha256 release mismatch")
+
+    if not isinstance(evidence_bundle_sha256, str) or not SHA256_RE.fullmatch(evidence_bundle_sha256):
+        errors.append("evidence bundle SHA-256 must contain 64 lowercase hex characters")
+    elif receipt.get("evidence_bundle_sha256") != evidence_bundle_sha256:
+        errors.append("evidence bundle digest mismatch")
 
     if not isinstance(source_sha, str) or not GIT_SHA_RE.fullmatch(source_sha):
         errors.append("expected source SHA must contain 40 lowercase hex characters")
@@ -166,7 +199,10 @@ def validate_receipt(
             if result.get("status") != "pass":
                 errors.append(f"checks.{name}.status must equal pass")
             try:
-                _validate_evidence_ref(result.get("evidence_ref"), name)
+                evidence_ref = result.get("evidence_ref")
+                _validate_evidence_ref(evidence_ref, name)
+                if evidence_ref not in evidence_bundle_members:
+                    errors.append(f"checks.{name}.evidence_ref absent from evidence bundle")
             except ReceiptError as exc:
                 errors.append(str(exc))
     return errors
@@ -175,6 +211,7 @@ def validate_receipt(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument("--evidence-bundle", required=True, type=Path)
     parser.add_argument("--device-registry", type=Path, default=Path("ops/devices/registry.json"))
     parser.add_argument("--target-device-id", required=True)
     parser.add_argument("--artifact-sha256", required=True)
@@ -192,13 +229,16 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("device registry nodes must be an array")
         target = next((node for node in nodes if node.get("device_id") == args.target_device_id), None)
         registry_status = target.get("status") if isinstance(target, dict) else None
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        errors = [f"unable to read device receipt or registry: {exc}"]
+        bundle_sha256, bundle_members = read_evidence_bundle(args.evidence_bundle)
+    except (OSError, json.JSONDecodeError, ValueError, zipfile.BadZipFile, ReceiptError) as exc:
+        errors = [f"unable to read device receipt, registry, or evidence bundle: {exc}"]
     else:
         errors = validate_receipt(
             receipt,
             target_device_id=args.target_device_id,
             artifact_sha256=args.artifact_sha256,
+            evidence_bundle_sha256=bundle_sha256,
+            evidence_bundle_members=bundle_members,
             source_sha=args.source_sha,
             environment_class=args.environment_class,
             max_age_hours=args.max_age_hours,

@@ -17,7 +17,7 @@ on:
           - invoke
           - catalog
       model:
-        description: "Optional exact model id (per-model shard); blank = first catalog chat model"
+        description: "Exact model ID required for invoke; catalog mode may leave this blank (no inference fallback)"
         required: false
         type: string
       provider:

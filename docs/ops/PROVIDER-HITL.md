@@ -45,3 +45,17 @@ DeepAgent task dispatch, role/transport changes, worker claims, and origin-devic
 ## Current disposition
 
 Direct code repairs, tests, deployment, existing-credential use, and routine signup steps within the user's authorization are executable work, not blanket human-only gates. Remaining human inputs are a usable Agent-owned signup contact/verification where required, any genuinely missing credentials or first-time permission grants, and an authorized reachable Origin device. Exact-model no-cost admission still requires account evidence; catalog success alone does not activate inference. The voting record separately awaits real independent ballots, never synthetic votes or inferred consent.
+
+## 2026-12-03 live activation evidence and blockers
+
+The active registry floor remains intact: `ops/quota/registry.json` contains **173 service records**. The public projection retains all 61 G4F-related records; 60 are explicitly `REFERENCE_ONLY` with `runtime_eligible=false`. Those reference records remain separate from callable routes.
+
+`ops/quota/swarm-feed.json` was generated at **2026-12-03T14:21:40Z**. It reports 97 distinct provider labels and 99 provider/model records (2 populated records, 95 gaps). Across those 99 records, positive remaining-quota readings: **0**; account-level values are withheld/unknown in the public projection. The currently evidenced active count is **0 provider × model × account combinations**. Catalog presence, populated status, registry service membership, or a public free-tier claim cannot establish exact-account $0 pricing and current remaining quota. Live inference, probes, deployments, stress tests, quota mutations, signups, and new terms acceptance performed in this task: **0**.
+
+The separate availability ledger is stale: `ops/inference/availability-ledger.json` was generated at **2026-11-18T09:10:44Z** and records 0 providers with recent success and 0 measured calls in 24 hours. The Nov 18 ledger remains historical context; the Dec 3 quota feed is the current evidence.
+
+MSM-025 adds a local fail-closed guard to `scripts/ops/provider_invoke.py`. An invocation requires an explicit exact model, existing free-account/terms/public-data admission, fresh source-linked free-account proof, fresh USD-zero input/output prices, and fresh positive request quota bound to the same opaque account scope. Missing, stale, ambiguous, mismatched, nonzero-price, exhausted, or invalid evidence blocks before the inference POST. Catalog-only mode stays a separate catalog-read path. Invocation has one POST maximum; catalog/default model choice, alternate-model fallback, and retry were removed. Provider activation awaits qualifying evidence supplied through approved runtime evidence surfaces.
+
+Remaining blockers: fresh exact provider/model/account $0 price and free-plan evidence; current positive quota for the matching scope; provider credentials/setup where applicable; and verified authorized coordination/access. Tailscale was previously observed network-down. Muse appeared in the peer listing, while its SSH alias/key route remains unverified. Hark was absent from the online report. The Flywheel messaging interface and an authorized Muse/Hark route were unavailable in this session. Messages sent: **0**; participant evidence authored on behalf of Muse/Hark: **0**. Preserve the FLY-006/QDesk collision-screen hold; FLY-014 participant confirmation remains unresolved.
+
+Storage: `/workspace` usage is **93% (5.7 GB free)**. Existing worktrees and backups remain intact; cleanup performed: **0**.

@@ -1,38 +1,56 @@
 #!/usr/bin/env python3
-"""Bounded per-provider invoke for the class-corrected inference batch.
+"""Bounded provider invoke with exact, fresh free-account and quota admission.
 
-Resolves the provider's chat endpoint + secret env names from the repo's own
-reviewed sources at runtime (llm_api_hub research_providers / provider_extensions
-/ provider_protocols + the MSM catalog secret map) — no hard-pinned routes, so
-the wiring can move without touching this script. Picks a chat model from the
-provider's live /models catalog (dispatch-time resolution), fires ONE bounded
-chat completion carrying a production-work prompt, and emits a verdict line:
+Inference requires an explicit exact model and two local evidence documents:
 
-  INVOKE_VERDICT {"provider": ..., "ok": bool, "diagnosis": ..., ...}
+* LLM_API_HUB_PROVIDER_POLICY (research-provider-admission/v1) contains exactly
+  one provider/model entry with the existing free-account, terms, public-data,
+  credential and expiry assertions, plus a fresh source-linked
+  `account_evidence` object and opaque account_scope_id. Its `pricing` object
+  must bind to that same scope and prove zero USD input and output prices.
+  Account and pricing evidence must each be observed within five minutes.
+* --quota-evidence-file (or PROVIDER_QUOTA_EVIDENCE_FILE) points to a
+  provider-quota-evidence/v1 document with exactly one matching provider,
+  model and account_scope_id. It must prove fresh H0 request quota with at
+  least one remaining request, an unexpired reset, and an HTTPS source.
 
-Exit code is 0 whenever a verdict was produced (provider outcomes live in the
-verdict, not the exit code); nonzero only on harness misuse.
+The two proofs must bind to the same account scope. Missing, stale, ambiguous,
+malformed, mismatched, non-free or exhausted evidence blocks before POST.
+Catalog-only mode remains a separate catalog read and never invokes a model.
+Inference makes at most one POST: no catalog/default model selection, fallback
+model, retry or budget increase.
+
+Verdicts are emitted as INVOKE_VERDICT or CATALOG_VERDICT JSON lines. Provider
+outcomes live in the verdict; a verdict-producing block is not a harness error.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
+import math
 import os
 import sys
 import time
-import urllib.request
 import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any, Mapping
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 from llm_api_hub.server import research_providers, provider_extensions, provider_protocols
+from scripts import provider_quota_coverage
 
 try:
     from scripts import provider_catalog_protocols
 except Exception:  # pragma: no cover - catalog protocols are an optional resolver aid
     provider_catalog_protocols = None
 
-NON_CHAT_HINTS = ("embed", "whisper", "tts", "rerank", "moderation", "asr", "translate")
+PRICE_EVIDENCE_TTL_SECONDS = 300
+QUOTA_EVIDENCE_TTL_SECONDS = 300
+MAX_TOKENS = 4096
 
 
 def resolve_provider(name: str):
@@ -70,31 +88,187 @@ def http_json(method: str, url: str, token: str, payload=None, timeout=90):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, json.loads(resp.read().decode("utf-8", "replace"))
-    except urllib.error.HTTPError as e:
+    except urllib.error.HTTPError as exc:
         try:
-            body = json.loads(e.read().decode("utf-8", "replace"))
+            body = json.loads(exc.read().decode("utf-8", "replace"))
         except Exception:
             body = {}
-        return e.code, body
-    except Exception as e:  # DNS, TLS, egress blocks, timeouts
-        return None, {"transport_error": f"{type(e).__name__}: {e}"}
+        return exc.code, body
+    except Exception as exc:  # DNS, TLS, egress blocks, timeouts
+        return None, {"transport_error": f"{type(exc).__name__}: {exc}"}
 
 
-def pick_model(catalog: dict) -> str | None:
-    ids = [m.get("id") for m in catalog.get("data", []) if isinstance(m, dict) and m.get("id")]
-    chat = [i for i in ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-    return (chat or ids or [None])[0]
+def _timestamp(value: Any) -> dt.datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        result = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if result.tzinfo is None or result.utcoffset() is None:
+        return None
+    return result.astimezone(dt.timezone.utc)
+
+
+def _fresh_source(evidence: Mapping[str, Any], now: dt.datetime, max_age: int) -> bool:
+    observed = _timestamp(evidence.get("observed_at"))
+    expires = _timestamp(evidence.get("expires_at"))
+    source = evidence.get("source_url")
+    if observed is None or expires is None or observed > now or expires <= now:
+        return False
+    if (now - observed).total_seconds() > max_age:
+        return False
+    try:
+        parsed = urllib.parse.urlsplit(source)
+    except (TypeError, ValueError):
+        return False
+    return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password
+
+
+def _opaque_scope(value: Any) -> bool:
+    return (isinstance(value, str) and bool(value.strip()) and len(value) <= 160
+            and not any(ord(char) < 32 or ord(char) == 127 for char in value))
+
+
+def _finite_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _read_quota_document(path: str | None) -> Mapping[str, Any] | None:
+    if not path:
+        return None
+    try:
+        value = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def authorize_invocation(
+    provider: str,
+    model: str,
+    secret_names: tuple[str, ...],
+    quota_path: str | None,
+    *,
+    now: dt.datetime | None = None,
+) -> tuple[str | None, str | None]:
+    """Return (credential, denial_reason); never makes a provider request."""
+    if now is None:
+        now = dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None or now.utcoffset() is None:
+        return None, "invalid_guard_clock"
+    now = now.astimezone(dt.timezone.utc)
+    if provider not in research_providers.ENDPOINTS:
+        return None, "provider_not_admitted"
+    if not isinstance(model, str) or not research_providers._valid_model(model):
+        return None, "explicit_exact_model_required"
+
+    try:
+        policy = research_providers._policy()
+    except research_providers.ProviderAdmissionError as exc:
+        return None, exc.code
+    matches = [entry for entry in policy.get("entries", [])
+               if isinstance(entry, dict) and entry.get("provider") == provider and entry.get("model") == model]
+    if len(matches) != 1 or not research_providers._entry_valid(matches[0]):
+        return None, "provider_model_admission_missing_or_ambiguous"
+    admission = matches[0]
+    try:
+        research_providers._validate_entry(admission, provider, model, now)
+    except research_providers.ProviderAdmissionError as exc:
+        return None, exc.code
+
+    account_scope_id = admission.get("account_scope_id")
+    if not _opaque_scope(account_scope_id):
+        return None, "account_scope_missing_or_invalid"
+    account_evidence = admission.get("account_evidence")
+    if (not isinstance(account_evidence, dict)
+            or account_evidence.get("status") != "confirmed"
+            or account_evidence.get("account_scope_id") != account_scope_id
+            or account_evidence.get("account_type") not in {"free", "free_tier", "free_account", "active_free"}):
+        return None, "fresh_free_account_evidence_missing_or_mismatched"
+    if not _fresh_source(account_evidence, now, PRICE_EVIDENCE_TTL_SECONDS):
+        return None, "stale_or_unverifiable_free_account_evidence"
+    pricing = admission.get("pricing")
+    if (not isinstance(pricing, dict) or pricing.get("currency") != "USD"
+            or pricing.get("account_scope_id") != account_scope_id):
+        return None, "exact_usd_pricing_evidence_missing"
+    for key in ("input_usd_per_1m_tokens", "output_usd_per_1m_tokens"):
+        price = pricing.get(key)
+        if not _finite_number(price):
+            return None, "exact_usd_pricing_evidence_missing"
+        if price != 0:
+            return None, "nonzero_model_price"
+    if not _fresh_source(pricing, now, PRICE_EVIDENCE_TTL_SECONDS):
+        return None, "stale_or_unverifiable_model_price"
+
+    quota_doc = _read_quota_document(quota_path)
+    if not isinstance(quota_doc, dict) or quota_doc.get("schema") != "provider-quota-evidence/v1":
+        return None, "quota_evidence_missing_or_invalid"
+    quota_rows = quota_doc.get("entries")
+    if not isinstance(quota_rows, list):
+        return None, "quota_evidence_missing_or_invalid"
+    quota_matches = [row for row in quota_rows
+                     if isinstance(row, dict) and row.get("provider") == provider and row.get("model") == model]
+    if len(quota_matches) != 1:
+        return None, "quota_evidence_missing_or_ambiguous"
+    quota = quota_matches[0]
+    if quota.get("account_scope_id") != account_scope_id:
+        return None, "quota_account_scope_mismatch"
+    if quota.get("quota_unit") != "requests" or not _opaque_scope(quota.get("account_scope_id")):
+        return None, "quota_scope_or_unit_unverified"
+    if quota.get("evidence_status") != "confirmed" or quota.get("horizon") != "H0":
+        return None, "quota_evidence_not_currently_confirmed"
+    if not _fresh_source(quota, now, QUOTA_EVIDENCE_TTL_SECONDS):
+        return None, "stale_or_unverifiable_quota_evidence"
+    limit, used, remaining = quota.get("limit"), quota.get("used"), quota.get("remaining")
+    if any(isinstance(value, bool) or not isinstance(value, int) for value in (limit, used, remaining)):
+        return None, "quota_numeric_evidence_invalid"
+    if limit <= 0 or used < 0 or remaining != limit - used:
+        return None, "quota_remaining_inconsistent"
+    if remaining < 1:
+        return None, "quota_exhausted"
+
+    quota_check = provider_quota_coverage.evaluate(
+        provider, model, [quota], now=now, safety=1.0, cooldown_seconds=0,
+        max_age_seconds=QUOTA_EVIDENCE_TTL_SECONDS,
+    )
+    if quota_check.get("admit") != "allow":
+        return None, "quota_" + str(quota_check.get("reason", "unverified"))
+
+    credential = next((os.environ.get(name) for name in secret_names if os.environ.get(name)), None)
+    if not credential:
+        return None, "provider_credential_missing"
+    return credential, None
+
+
+def _catalog_ids(provider: str, catalog: Any) -> list[str]:
+    if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
+        try:
+            return [row["id"] for row in provider_catalog_protocols.normalize_models(provider, catalog)]
+        except Exception:
+            return []
+    if not isinstance(catalog, dict):
+        return []
+    ids = [row.get("id") for row in catalog.get("data", [])
+           if isinstance(row, dict) and isinstance(row.get("id"), str)]
+    if not ids and isinstance(catalog.get("models"), list):
+        ids = [row.get("id") or row.get("name") for row in catalog["models"]
+               if isinstance(row, dict) and isinstance(row.get("id") or row.get("name"), str)]
+    return ids
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", required=True)
-    ap.add_argument("--prompt-file", required=True)
-    ap.add_argument("--out", default="/tmp/invoke-completion.md")
-    ap.add_argument("--max-tokens", type=int, default=300)
-    ap.add_argument("--catalog-only", action="store_true",
-                    help="Count the provider's live catalog instead of invoking")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--provider", required=True)
+    parser.add_argument("--model", help="Exact model ID; required for inference (or set INVOKE_MODEL)")
+    parser.add_argument("--prompt-file", required=True)
+    parser.add_argument("--out", default="/tmp/invoke-completion.md")
+    parser.add_argument("--max-tokens", type=int, default=300)
+    parser.add_argument("--quota-evidence-file", default=os.environ.get("PROVIDER_QUOTA_EVIDENCE_FILE"),
+                        help="Path to provider-quota-evidence/v1 JSON; never loaded for catalog-only mode")
+    parser.add_argument("--catalog-only", action="store_true",
+                        help="Read the provider catalog only; this mode never invokes inference")
+    args = parser.parse_args()
 
     provider = args.provider
     verdict = {"provider": provider, "ok": False, "diagnosis": "", "model": None,
@@ -104,138 +278,94 @@ def main() -> int:
         verdict["diagnosis"] = note or "unresolved provider"
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
-    token, token_name = "", ""
-    for name in secret_names:
-        if os.environ.get(name):
-            token, token_name = os.environ[name], name
-            break
-    if not token:
-        if args.catalog_only:
+
+    if args.catalog_only:
+        token = next((os.environ.get(name) for name in secret_names if os.environ.get(name)), None)
+        if not token:
             print("CATALOG_VERDICT " + json.dumps(
                 {"provider": provider, "credential": None, "catalog_http": None, "models": None,
-                 "sample": [], "diagnosis": f"no-credential: none of {list(secret_names)} present in job env"}))
+                 "sample": [], "diagnosis": "provider credential missing"}))
             return 0
-        verdict["diagnosis"] = f"no-credential: none of {list(secret_names)} present in job env"
-        print("INVOKE_VERDICT " + json.dumps(verdict))
-        return 0
-    verdict["credential"] = token_name
-
-    candidates: list = []
-    if args.catalog_only:
-        cverdict = {"provider": provider, "credential": token_name, "catalog_http": None,
-                    "models": None, "sample": []}
-        if catalog_url is None and provider in provider_catalog_protocols.PROVIDERS:
-            pass  # catalog stays None: counted as not countable from CI
+        cverdict = {"provider": provider, "credential": next(
+            (name for name in secret_names if os.environ.get(name)), None),
+            "catalog_http": None, "models": None, "sample": []}
         if catalog_url:
             if provider == "cloudflare":
-                status, cat = http_json("POST", catalog_url, token, {"page": 1, "per_page": 100})
+                status, catalog = http_json("POST", catalog_url, token, {"page": 1, "per_page": 100})
             else:
-                status, cat = http_json("GET", catalog_url, token)
+                status, catalog = http_json("GET", catalog_url, token)
             cverdict["catalog_http"] = status
             if status != 200 and provider == "cohere":
-                status2, cat2 = http_json("GET", "https://api.cohere.com/v2/models", token)
+                status2, catalog2 = http_json("GET", "https://api.cohere.com/v2/models", token)
                 cverdict["catalog_http_v2"] = status2
                 if status2 == 200:
-                    status, cat = status2, cat2
+                    status, catalog = status2, catalog2
             if status == 200:
-                ids = None
-                if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
-                    try:
-                        ids = [r["id"] for r in provider_catalog_protocols.normalize_models(provider, cat)]
-                    except Exception:
-                        ids = None
-                if ids is None:
-                    ids = [m.get("id") for m in cat.get("data", []) if isinstance(m, dict) and m.get("id")]
-                    if not ids and isinstance(cat.get("models"), list):
-                        ids = [m.get("id") or m.get("name") for m in cat["models"] if isinstance(m, dict)]
+                ids = _catalog_ids(provider, catalog)
                 cverdict["models"] = len(ids)
                 cverdict["sample"] = ids[:3]
         print("CATALOG_VERDICT " + json.dumps(cverdict))
         return 0
 
-    model = os.environ.get("INVOKE_MODEL") or None
-    if model is None and catalog_url:
-        if provider == "cloudflare":
-            status, cat = http_json("POST", catalog_url, token, {"page": 1, "per_page": 50})
-        else:
-            status, cat = http_json("GET", catalog_url, token)
-        verdict["catalog_http"] = status
-        if status != 200 and provider == "cohere":
-            # v1 models catalog refused; the v2 catalog is the same key's other door.
-            status2, cat2 = http_json("GET", "https://api.cohere.com/v2/models", token)
-            verdict["catalog_http_v2"] = status2
-            if status2 == 200:
-                status, cat = status2, cat2
-        if status == 200:
-            if provider_catalog_protocols is not None and provider in provider_catalog_protocols.PROVIDERS:
-                try:
-                    ids = [r["id"] for r in provider_catalog_protocols.normalize_models(provider, cat)]
-                    chat = [i for i in ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-                    candidates = chat or ids
-                    model = (candidates or [None])[0]
-                except Exception:
-                    model = None
-            else:
-                data_ids = [m.get("id") for m in cat.get("data", []) if isinstance(m, dict) and m.get("id")]
-                chat = [i for i in data_ids if not any(h in i.lower() for h in NON_CHAT_HINTS)]
-                candidates = chat or data_ids
-                model = (candidates or [None])[0]
-    if model is None:
-        model = "default"
-        verdict["model_note"] = "catalog unresolved; provider default attempted"
+    model = args.model or os.environ.get("INVOKE_MODEL")
     verdict["model"] = model
+    if not model:
+        verdict["diagnosis"] = "blocked: an explicit exact model is required"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    if isinstance(args.max_tokens, bool) or not 1 <= args.max_tokens <= MAX_TOKENS:
+        verdict["diagnosis"] = f"blocked: max_tokens must be between 1 and {MAX_TOKENS}"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
 
-    prompt = open(args.prompt_file).read()
-    attempts = [m for m in dict.fromkeys([model] + candidates[:2]) if m] or ["default"]
-    status, body = None, {}
-    for attempt_model in attempts:
-        verdict["model"] = attempt_model
-        for budget in (args.max_tokens, 1024):
-            payload = {"model": attempt_model, "max_tokens": budget,
-                       "messages": [{"role": "user", "content": prompt}]}
-            t0 = time.time()
-            status, body = http_json("POST", url, token, payload)
-            verdict["latency_ms"] = int((time.time() - t0) * 1000)
-            verdict["http"] = status
-            if status != 200:
-                break
-            text = ""
-            try:
-                text = body["choices"][0]["message"]["content"]
-            except Exception:
-                pass
-            if not text:
-                # Cohere v2/chat shape: message.content = [{type: text, text: ...}]
-                try:
-                    parts = body["message"]["content"]
-                    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
-                except Exception:
-                    text = ""
-            if text:
-                verdict["ok"] = True
-                verdict["diagnosis"] = "invoke succeeded"
-                with open(args.out, "w") as f:
-                    f.write(text)
-                break
-            # empty content (e.g. reasoning budget consumed it): retry once, bigger budget
-        if verdict["ok"]:
-            break
-        if status is None:
-            verdict["diagnosis"] = "transport: " + str(body.get("transport_error"))[:200]
-            break
-        if status == 404 and attempt_model != attempts[-1]:
-            continue  # catalog/serving skew: fall over to the next catalog model
-        err = body.get("error") if isinstance(body, dict) else None
-        msg = (err.get("message") if isinstance(err, dict) else None) or ""
-        if status == 200:
-            verdict["diagnosis"] = f"http 200 but no completion text at max_tokens 1024 (response shape {sorted(body.keys())})"
-        else:
-            verdict["diagnosis"] = f"http {status}: {str(msg)[:200]}"
-        break
+    token, denial = authorize_invocation(provider, model, secret_names, args.quota_evidence_file)
+    if denial:
+        verdict["diagnosis"] = "blocked: " + denial
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+    verdict["credential"] = next((name for name in secret_names if os.environ.get(name)), None)
+
+    try:
+        prompt = Path(args.prompt_file).read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        verdict["diagnosis"] = f"harness: prompt file unavailable ({type(exc).__name__})"
+        print("INVOKE_VERDICT " + json.dumps(verdict))
+        return 0
+
+    payload = {"model": model, "max_tokens": args.max_tokens,
+               "messages": [{"role": "user", "content": prompt}]}
+    started = time.time()
+    status, body = http_json("POST", url, token, payload)
+    verdict["latency_ms"] = int((time.time() - started) * 1000)
+    verdict["http"] = status
+    if status is None:
+        verdict["diagnosis"] = "transport: " + str(body.get("transport_error"))[:200]
+    elif status != 200:
+        error = body.get("error") if isinstance(body, dict) else None
+        message = (error.get("message") if isinstance(error, dict) else None) or ""
+        verdict["diagnosis"] = f"http {status}: {str(message)[:200]}"
     else:
-        err = body.get("error") if isinstance(body, dict) else None
-        msg = (err.get("message") if isinstance(err, dict) else None) or ""
-        verdict["diagnosis"] = f"http {status}: {str(msg)[:200]}"
+        text = ""
+        try:
+            candidate = body["choices"][0]["message"]["content"]
+            if isinstance(candidate, str):
+                text = candidate
+        except (KeyError, IndexError, TypeError):
+            pass
+        if not text:
+            try:
+                parts = body["message"]["content"]
+                text = "".join(part.get("text", "") for part in parts if isinstance(part, dict))
+            except (KeyError, TypeError):
+                text = ""
+        if text:
+            verdict["ok"] = True
+            verdict["diagnosis"] = "invoke succeeded"
+            Path(args.out).write_text(text, encoding="utf-8")
+        else:
+            keys = sorted(body.keys()) if isinstance(body, dict) else []
+            verdict["diagnosis"] = f"http 200 but no completion text at max_tokens {args.max_tokens} (response shape {keys})"
+
     print("INVOKE_VERDICT " + json.dumps(verdict))
     return 0
 

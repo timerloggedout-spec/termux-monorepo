@@ -323,7 +323,7 @@ def validate_registry(root: Path, registry: Any, catalog: Any, estate: Any, plan
         else:
             for challenger in challengers:
                 source_ref = challenger.get("source_ref") if isinstance(challenger, dict) else None
-                if not isinstance(source_ref, str) or not (root / source_ref).is_file():
+                if not _repo_file(root, source_ref):
                     errors.append(f"registry.implementation_competition.challengers: missing or external source {source_ref!r}")
         protocol = implementation.get("protocol", {})
         for gate in ("matched_cohort_required", "held_out_required", "independent_evaluator_required",

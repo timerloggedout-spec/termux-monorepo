@@ -22,7 +22,7 @@ The published projection includes numeric readings, UTC timestamps, source hashe
 - Manual refresh: workflow dispatch of `Environment Stats refresh`.
 - Deterministic output: source hashes and latest source timestamps determine the published projection; unchanged inputs produce no commit.
 
-The VM probe can request immediate publication after appending a record:
+The scheduled hash check detects source changes within 15 minutes. Configure the VM probe with this optional immediate event hook after it appends a record:
 
 ```sh
 gh api repos/timerloggedout-spec/termux-monorepo/dispatches \\

@@ -64,6 +64,11 @@ def test_catalog_min_peer_score(monkeypatch) -> None:
 
 
 def test_load_eligible_one_pass_grouping(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(
+        mod, "_runtime_admission",
+        lambda _provider, _model: {"status": "blocked", "reason": "no_current_exact_evidence"},
+    )
+
     def fake_poll(provider: str):
         if provider == "openrouter":
             return [
@@ -78,6 +83,9 @@ def test_load_eligible_one_pass_grouping(tmp_path, monkeypatch) -> None:
     feed = mod.load_eligible(providers=["openrouter", "felo", "omni"], cache_dir=str(tmp_path))
     assert feed["catalog_state"] == "live"
     assert [r["id"] for r in feed["eligible"]] == ["qwen/coder:free", "ox-alpha"]
+    assert [r["id"] for r in feed["catalog_eligible"]] == ["qwen/coder:free", "ox-alpha"]
+    assert feed["runtime_qualified"] == []
+    assert mod.peer_candidates_for_role("review", feed) == []
     assert feed["eligible_ids_by_provider"] == {
         "openrouter": ["qwen/coder:free"],
         "felo": ["ox-alpha"],
@@ -95,11 +103,36 @@ def test_load_eligible_respects_zero_ttl(tmp_path, monkeypatch) -> None:
     def fake_poll(provider: str):
         return [mod._row(provider, f"{provider}/fresh:free", True, None, 1, f"{provider}:/v1/models")], "live"
 
+    monkeypatch.setattr(
+        mod, "_runtime_admission",
+        lambda _provider, _model: {"status": "blocked", "reason": "no_current_exact_evidence"},
+    )
     monkeypatch.setenv("CATALOG_TTL_SEC", "0")
     monkeypatch.setattr(mod, "poll_provider", fake_poll)
     feed = mod.load_eligible(providers=["openrouter"], cache_dir=str(tmp_path))
     assert feed["catalog_state"] == "live"
     assert feed["eligible"][0]["id"] == "openrouter/fresh:free"
+    assert feed["runtime_qualified"] == []
+    assert mod.peer_candidates_for_role("review", feed) == []
+
+
+def test_cached_discovery_is_not_runtime_qualified_without_current_evidence(tmp_path, monkeypatch) -> None:
+    cache = tmp_path / "live_catalog_feed.json"
+    cache.write_text(json.dumps({
+        "timestamp": 9_999_999_999,
+        "models": [mod._row("openrouter", "qwen/coder:free", True, None, 1, "cache")],
+    }), encoding="utf-8")
+    monkeypatch.setattr(
+        mod, "_runtime_admission",
+        lambda _provider, _model: {"status": "blocked", "reason": "no_current_exact_evidence"},
+    )
+    monkeypatch.setattr(mod, "poll_provider", lambda _provider: (_ for _ in ()).throw(AssertionError("cache should be used")))
+
+    feed = mod.load_eligible(providers=["openrouter"], cache_dir=str(tmp_path))
+    assert feed["catalog_state"] == "cached"
+    assert [r["id"] for r in feed["eligible"]] == ["qwen/coder:free"]
+    assert feed["runtime_qualified"] == []
+    assert mod.peer_candidates_for_role("review", feed) == []
 
 
 def test_peer_score_code_roles() -> None:
@@ -123,14 +156,26 @@ def test_rank_eligible_scores_once_and_does_not_mutate() -> None:
     assert ranked[0]["role_score"] > ranked[1]["role_score"]
 
 
+def _mock_qualified_rows(monkeypatch, rows):
+    monkeypatch.setattr(
+        mod, "_runtime_admission",
+        lambda _provider, _model: {"status": "qualified", "reason": None},
+    )
+    qualified = []
+    for row in rows:
+        admission = mod._runtime_admission(row["provider"], row["id"])
+        qualified.append({**row, "runtime_admission": admission})
+    return qualified
+
+
 def test_peer_candidates_prefer_coder(monkeypatch) -> None:
-    monkeypatch.setattr(mod, "_token", lambda _p: None)
+    rows = _mock_qualified_rows(monkeypatch, [
+        {"provider": "openrouter", "id": "meta/llama-3:free"},
+        {"provider": "felo", "id": "ox-alpha"},
+        {"provider": "openrouter", "id": "qwen/coder:free"},
+    ])
     feed = {
-        "eligible": [
-            {"provider": "openrouter", "id": "meta/llama-3:free"},
-            {"provider": "felo", "id": "ox-alpha"},
-            {"provider": "openrouter", "id": "qwen/coder:free"},
-        ]
+        "runtime_qualified": rows
     }
     peers = mod.peer_candidates_for_role("review", feed)
     assert peers[0] == ("openrouter", "qwen/coder:free")
@@ -140,15 +185,15 @@ def test_peer_candidates_prefer_coder(monkeypatch) -> None:
 
 
 def test_peer_candidates_honor_limit(monkeypatch) -> None:
-    monkeypatch.setattr(mod, "_token", lambda _p: None)
+    rows = _mock_qualified_rows(monkeypatch, [
+        {"provider": "openrouter", "id": "qwen/coder:free"},
+        {"provider": "felo", "id": "ox-alpha"},
+        {"provider": "openrouter", "id": "meta/llama-3:free"},
+        {"provider": "omni", "id": "gemma-free"},
+    ])
     feed = {
         "peer_limit": 2,
-        "eligible": [
-            {"provider": "openrouter", "id": "qwen/coder:free"},
-            {"provider": "felo", "id": "ox-alpha"},
-            {"provider": "openrouter", "id": "meta/llama-3:free"},
-            {"provider": "omni", "id": "gemma-free"},
-        ],
+        "runtime_qualified": rows,
     }
     peers = mod.peer_candidates_for_role("review", feed)
     assert len(peers) == 2
@@ -156,13 +201,24 @@ def test_peer_candidates_honor_limit(monkeypatch) -> None:
 
 
 def test_peer_candidates_honor_min_score(monkeypatch) -> None:
-    monkeypatch.setattr(mod, "_token", lambda _p: None)
     unnamed = {"provider": "omni", "id": "mystery-model"}
     coder = {"provider": "openrouter", "id": "qwen/coder:free"}
+    rows = _mock_qualified_rows(monkeypatch, [unnamed, coder])
     assert mod.peer_score("chat", unnamed) == 8
     feed = {
         "min_peer_score": 20,
-        "eligible": [unnamed, coder],
+        "runtime_qualified": rows,
     }
     peers = mod.peer_candidates_for_role("chat", feed)
     assert peers == [("openrouter", "qwen/coder:free")]
+
+
+def test_catalog_only_eligible_rows_are_never_route_candidates() -> None:
+    feed = {
+        "eligible": [
+            {"provider": "openrouter", "id": "qwen/coder:free"},
+            {"provider": "felo", "id": "ox-alpha"},
+        ],
+        "runtime_qualified": [],
+    }
+    assert mod.peer_candidates_for_role("review", feed) == []

@@ -66,11 +66,17 @@ def _valid_model(model: Any) -> bool:
             all(part not in ("", ".", "..") for part in model.split("/")))
 
 
+def _valid_exact_model(model: Any) -> bool:
+    """Reject dynamic routing aliases; evidence must name one concrete model."""
+    return (_valid_model(model) and
+            not model.lower().startswith(("auto/", "router/", "policy/")))
+
+
 def _entry_valid(entry: Any) -> bool:
     if not isinstance(entry, dict):
         return False
     provider, model = entry.get("provider"), entry.get("model")
-    return isinstance(provider, str) and provider in ENDPOINTS and _valid_model(model)
+    return isinstance(provider, str) and provider in ENDPOINTS and _valid_exact_model(model)
 
 
 def admitted_models() -> list[str]:
@@ -87,10 +93,10 @@ def admitted_models() -> list[str]:
         if not _entry_valid(entry):
             continue
         provider, model = entry["provider"], entry["model"]
-        if (provider, model) in duplicates or not any(os.environ.get(k) for k in ENDPOINTS[provider][1]):
+        if (provider, model) in duplicates:
             continue
         try:
-            _validate_entry(entry, provider, model, now)
+            authorize(provider, model)
         except ProviderAdmissionError:
             continue
         result.append(f"{provider}/{model}")
@@ -98,7 +104,8 @@ def admitted_models() -> list[str]:
 
 
 def _validate_entry(entry: Mapping[str, Any], provider: str, model: str, now: datetime) -> None:
-    if entry.get("provider") != provider or entry.get("model") != model:
+    if (entry.get("provider") != provider or entry.get("model") != model
+            or not _valid_exact_model(model)):
         raise ProviderAdmissionError(403, "native provider model is not admitted", "provider_not_admitted")
     if entry.get("free_account_verified") is not True or entry.get("terms_accepted") is not True or entry.get("data_class") != "public":
         raise ProviderAdmissionError(403, "native provider admission requirements are not satisfied", "provider_not_admitted")
@@ -125,16 +132,24 @@ def _validate_entry(entry: Mapping[str, Any], provider: str, model: str, now: da
 
 
 def authorize(provider: str, model: str) -> str:
-    if not isinstance(provider, str) or provider not in ENDPOINTS or not _valid_model(model):
+    if not isinstance(provider, str) or provider not in ENDPOINTS or not _valid_exact_model(model):
         raise ProviderAdmissionError(403, "native provider model is not admitted", "provider_not_admitted")
-    entries = _policy()["entries"]
-    matches = [e for e in entries if isinstance(e, dict) and e.get("provider") == provider and e.get("model") == model]
-    if len(matches) != 1:
-        raise ProviderAdmissionError(403, "native provider model is not admitted", "provider_not_admitted")
-    _validate_entry(matches[0], provider, model, datetime.now(timezone.utc))
-    key = next((os.environ.get(k) for k in ENDPOINTS[provider][1] if os.environ.get(k)), None)
-    if not key:
-        raise ProviderAdmissionError(503, "native provider credential is not configured", "provider_unconfigured")
+    try:
+        from scripts.ops.provider_invoke import authorize_invocation
+    except ImportError:
+        raise ProviderAdmissionError(403, "exact provider quota admission is unavailable", "provider_not_admitted")
+    key, denial = authorize_invocation(
+        provider, model, ENDPOINTS[provider][1],
+        os.environ.get("PROVIDER_QUOTA_EVIDENCE_FILE"),
+    )
+    if denial:
+        if denial in {"provider_credential_missing", "provider_unconfigured"}:
+            raise ProviderAdmissionError(503, "native provider credential is not configured", "provider_unconfigured")
+        raise ProviderAdmissionError(
+            403,
+            "native provider exact free-account, zero-price, and current-quota evidence is not verified",
+            "provider_not_admitted",
+        )
     return key
 
 

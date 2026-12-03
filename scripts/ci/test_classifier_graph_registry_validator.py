@@ -263,5 +263,11 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         errors = self.validate(registry)
         self.assertTrue(any("missing or external source" in error for error in errors))
 
+    def test_estate_headline_total_matches_unit_rows(self):
+        estate = copy.deepcopy(self.estate)
+        estate["headlines"]["estate_units"] = len(estate["units"]) + 1
+        errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
+        self.assertTrue(any("headlines.estate_units" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()

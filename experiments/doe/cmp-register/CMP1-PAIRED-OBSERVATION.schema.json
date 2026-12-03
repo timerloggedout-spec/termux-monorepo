@@ -8,6 +8,7 @@
     "entry",
     "observation_id",
     "observed_at",
+    "observation_status",
     "task_class",
     "skill_sha256",
     "arm_order",
@@ -84,6 +85,15 @@
     },
     "reviewer_blind": {
       "type": "boolean"
+    },
+    "observation_status": {
+      "enum": [
+        "completed",
+        "incomplete"
+      ]
+    },
+    "acceptance_criteria_id": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -132,6 +142,91 @@
           "type": "string"
         }
       }
+    },
+    "completedArmOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovery_success",
+        "task_success",
+        "discovery_ms",
+        "activation_ms",
+        "authoring_minutes",
+        "repair_minutes",
+        "integrity_pass",
+        "portability_pass",
+        "portable_surfaces"
+      ],
+      "properties": {
+        "discovery_success": {
+          "type": "boolean"
+        },
+        "task_success": {
+          "type": "boolean"
+        },
+        "discovery_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "activation_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "authoring_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repair_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "integrity_pass": {
+          "type": "boolean"
+        },
+        "portability_pass": {
+          "type": "boolean"
+        },
+        "portable_surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failure_class": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observation_status": {
+            "const": "completed"
+          }
+        },
+        "required": [
+          "observation_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcomes": {
+            "properties": {
+              "skill_md": {
+                "$ref": "#/$defs/completedArmOutcome"
+              },
+              "dot_skill": {
+                "$ref": "#/$defs/completedArmOutcome"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

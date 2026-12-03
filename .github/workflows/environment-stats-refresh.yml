@@ -1,0 +1,100 @@
+name: Environment Stats refresh
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [mesh-availability-updated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: environment-stats-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET: muse
+      SSH_USER: root
+      AVAILABILITY_REMOTE: /home/hatch/workspace/backend-mesh-resiliency/availability.jsonl
+      VM_STATE_REMOTE: /home/hatch/workspace/backend-mesh-resiliency/vm-state.jsonl
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: master
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Join the existing Muse tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+          tags: tag:mesh
+
+      - name: Fetch source-of-record JSONL from Muse
+        shell: bash
+        run: |
+          set -euo pipefail
+          AVAIL_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/availability.jsonl\"; [ -s \"\$p\" ] || p=\"\$AVAILABILITY_REMOTE\"; test -s \"\$p\"; cat \"\$p\""
+          STATE_REMOTE="p=\"\$HOME/workspace/backend-mesh-resiliency/vm-state.jsonl\"; [ -s \"\$p\" ] || p=\"\$VM_STATE_REMOTE\"; test -s \"\$p\"; cat \"\$p\""
+          timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$AVAIL_REMOTE" > "$RUNNER_TEMP/availability.jsonl"
+          timeout 90 tailscale ssh "$SSH_USER@$TARGET" -- "$STATE_REMOTE" > "$RUNNER_TEMP/vm-state.jsonl"
+          test -s "$RUNNER_TEMP/availability.jsonl"
+          test -s "$RUNNER_TEMP/vm-state.jsonl"
+          echo "Muse source files retrieved over the established Tailscale SSH route."
+
+      - name: Build the sanitized Environment Stats page
+        run: |
+          set -euo pipefail
+          python3 scripts/ops/build_environment_stats.py \
+            --availability "$RUNNER_TEMP/availability.jsonl" \
+            --vm-state "$RUNNER_TEMP/vm-state.jsonl" \
+            --out apps/environment-stats/generated \
+            --min-readings 537 \
+            --min-replacements 1 \
+            --source-ref "Muse VM: ~/workspace/backend-mesh-resiliency/availability.jsonl"
+          python3 - <<'PY'
+          import json
+          m=json.load(open('apps/environment-stats/generated/manifest.json'))
+          print('samples:',m['sample_count'])
+          print('replacement markers:',m['replacement_count'])
+          print('source sha256:',m['source_sha256'])
+          print('latest sample:',m['last_sample_at'])
+          PY
+          cat apps/environment-stats/generated/manifest.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Mint repository writer token
+        id: app-token
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+
+      - name: Commit changed static projection to master
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          git add apps/environment-stats/generated/index.html \
+            apps/environment-stats/generated/environment-stats.json \
+            apps/environment-stats/generated/manifest.json
+          if git diff --cached --quiet; then
+            echo "Environment Stats source fingerprints are unchanged; publish remains current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(environment-stats): refresh VM telemetry projection"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$AUTH_HEADER" fetch origin master
+          git rebase origin/master
+          git -c http.extraheader="$AUTH_HEADER" push origin HEAD:refs/heads/master
+          echo "Sanitized Environment Stats projection committed; canonical Pages publisher will deploy it."

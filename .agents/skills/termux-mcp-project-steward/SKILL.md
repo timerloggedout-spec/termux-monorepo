@@ -55,7 +55,7 @@ Keep reporting scoped to the target repository. Summarize unrelated personal fil
 
 Use [the local resource sentinel template](templates/local-resource-sentinel.sh) as an on-device scheduled payload. It invokes the tracked snapshot and sends a Termux notification only when the result is `PRESSURE`.
 
-Choose a conservative six-hour cadence when scheduling is explicitly requested and battery conditions permit. Inspect pending jobs before replacing one. Use the Android job scheduler for deterministic resource checks; keep AI recurring tasks for repository/project stewardship.
+Invoke the template with `sh <template-path>` or set its executable permission when installing a direct job payload. Choose a conservative six-hour cadence when scheduling is explicitly requested and battery conditions permit. Inspect pending jobs before replacing one. Use the Android job scheduler for deterministic resource checks; keep AI recurring tasks for repository/project stewardship.
 
 ## Daily AI stewardship schedule
 

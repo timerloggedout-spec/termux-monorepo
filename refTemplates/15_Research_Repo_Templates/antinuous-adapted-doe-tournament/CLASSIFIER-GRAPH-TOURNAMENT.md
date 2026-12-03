@@ -8,7 +8,7 @@
 
 The tournament's primary competitor is a **versioned implementation**: a manager policy, routing policy, graph topology, classifier selection, evaluator configuration and execution contract treated as one reproducible candidate.
 
-The System One catalog is the source inventory for the wider classifier work: the current catalog document reports 88 entries (61 model families, 16 adapters, 7 runtimes and 4 directories). The model and adapter entries form the relevant capability population; runtimes execute other entries and directories index them. The 70+ shorthand refers to the broader classifier ecosystem. This inventory describes capability and integration surfaces; the tournament leaderboard records measured cohort outcomes. A classifier can compete alone, serve a specialist node, participate in an ensemble, or be selected conditionally by a router.
+The System One catalog is the source inventory for the wider classifier work: the current catalog document reports 89 entries (61 model families, 17 adapters, 7 runtimes and 4 directories). The model and adapter entries form the relevant capability population; runtimes execute other entries and directories index them. The 70+ shorthand refers to the broader classifier ecosystem. This inventory describes capability and integration surfaces; the tournament leaderboard records measured cohort outcomes. A classifier can compete alone, serve a specialist node, participate in an ensemble, or be selected conditionally by a router.
 
 Compare three distinct levels:
 
@@ -65,15 +65,15 @@ The graph is a plan with declared dependency edges. The scheduler admits indepen
 
 ## 2A. Classifier estate and operational status
 
-The repository's classifier estate feed records **71 operating units** in
-its 2026-11-02 snapshot: 43 live, 26 dormant and 2 dead. Its units span
+The repository's classifier estate feed records **72 operating units** in
+its 2026-11-02 snapshot: 43 live, 27 dormant and 2 dead. Its units span
 observatory, ML pipelines, model selection/routing, Delphi, repo gates,
 workflow review, intake, repository observatory, dashboards, provider
 substrate and external surfaces. This is the operating estate census;
 each row is an operating unit; model candidates remain in the System One catalog.
 
-The System One catalog is a separate inventory: 88 entries across 61
-model families, 16 adapters, 7 runtimes and 4 directories. Preserve the
+The System One catalog is a separate inventory: 89 entries across 61
+model families, 17 adapters, 7 runtimes and 4 directories. Preserve the
 layer distinction when deriving candidate pools.
 
 | Operating group | Units | Live | Dormant | Dead |
@@ -90,7 +90,7 @@ layer distinction when deriving candidate pools.
 | provider substrate | 4 | 3 | 1 | 0 |
 | external surfaces | 6 | 6 | 0 | 0 |
 | post-recon steward builds | 2 | 1 | 1 | 0 |
-| **Total** | **71** | **43** | **26** | **2** |
+| **Total** | **72** | **43** | **27** | **2** |
 
 **Jev status is scope-dependent:**
 
@@ -200,7 +200,7 @@ These are design and benchmark references; transferability to this repository's 
 
 ## 9. Canonical classifier inventory
 
-Use `config/system_one_catalog.json` (schema `system-one-catalog/1`) and `docs/ops/SYSTEM-ONE-CATALOG.md` as the existing inventory authority. The catalog document reports 88 entries: 61 model families, 16 adapters, 7 runtimes and 4 directories. Track lifecycle as referenced → catalogued → trial_candidate → evaluated, with firsthand evidence at each transition. Count each entry in exactly one layer. Treat directory entries as discovery aids, runtime entries as execution surfaces, adapters as techniques and model entries as model families. The trial quartet's local roles remain separate from same-named external projects.
+Use `config/system_one_catalog.json` (schema `system-one-catalog/1`) and `docs/ops/SYSTEM-ONE-CATALOG.md` as the existing inventory authority. The catalog document reports 89 entries: 61 model families, 17 adapters, 7 runtimes and 4 directories. Track lifecycle as referenced → catalogued → trial_candidate → evaluated, with firsthand evidence at each transition. Count each entry in exactly one layer. Treat directory entries as discovery aids, runtime entries as execution surfaces, adapters as techniques and model entries as model families. The trial quartet's local roles remain separate from same-named external projects.
 
 ## 2B. Full catalog screening boundary
 
@@ -211,8 +211,8 @@ existing census/trial evidence. The remaining 56 are explicitly
 provenance, while task capability and runnable adapter remain open
 qualification work.
 
-The 27 adapter, runtime and directory entries are recorded in a separate
-infrastructure collection. The 71-unit classifier-estate feed remains a
+The 28 adapter, runtime and directory entries are recorded in a separate
+infrastructure collection. The 72-unit classifier-estate feed remains a
 third inventory, describing operating systems and workflow surfaces.
 These three inventories have different counting units and stay separate.
 

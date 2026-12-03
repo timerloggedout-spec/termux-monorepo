@@ -78,7 +78,7 @@ The taxonomy defines method-level treatments. Each style has a distinct operatio
 | `analogical` | Analogical | Transfer a known pattern while checking structural correspondence. | Reuse, adapters, cross-domain learning. | Superficial analogy; invalid transfer. |
 | `metacognitive` | Metacognitive | Evaluate the reasoning process, calibration, and learning opportunities. | Reflection, manager evolution, postmortems. | Self-report bias; circular self-scoring. |
 
-Styles are reasoning methods rather than personality types, and profiles may combine them. A profile is a declared ordered composition. Use one primary style and zero to two secondary styles; order is part of the treatment. Repeated use of a style alone provides no causal estimate.
+Styles are reasoning methods rather than personality types, and profiles may combine them. A profile is a declared ordered composition. Use one primary style and zero to two secondary styles; order is part of the treatment. Causal attribution requires controlled comparison across task blocks.
 
 ## Reasoning profiles and adaptive policy
 

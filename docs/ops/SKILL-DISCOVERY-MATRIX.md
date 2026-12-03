@@ -38,12 +38,12 @@ Three uploaded `.skill` packages were inspected in this session:
 - `context-relationship-graph.skill` — metadata-only evidence graph; exact-root querying, verified/candidate separation, and bounded historical collection.
 - `context-relationship-graph_2.skill` — a second package with the same skill name and a newer-looking contract that adds timeline events, direct review/comment permalink resolution, and bounded file-review timelines.
 
-These uploaded packages are **session evidence, not repository SSOT**. They should not be installed or copied into the repo without an explicit provenance/adoption decision.
+Treat uploaded packages as provenance-bearing session evidence. Promote each package through the repository's source, version, scope, permission, overlap, maintenance, and owner-decision review.
 
 ## External candidate references supplied with this session
 
-- **Loopy API / Loop Library Skill** — describes bounded Observe -> Choose -> Act -> Verify -> Record -> Repeat workflows, explicit terminal states, and run receipts. Candidate adaptation only; no repository adoption is implied.
-- **Google Jules skill/workflow references** — supplied material describes `skills/<skill-name>/SKILL.md`, issue automation, PR review, test-driven development, and subagent-driven development. Candidate ecosystem evidence only; no external policy is imported automatically.
+- **Loopy API / Loop Library Skill** — source export describes bounded Observe -> Choose -> Act -> Verify -> Record -> Repeat workflows, explicit terminal states, routes, and run receipts. Its lifecycle semantics map to adaptive-wait and production-reconciliation; API/catalog integrations remain separate candidates.
+- **Google Jules skill/workflow references** — the supplied PDF describes directory-based skills, issue automation, PR review, test-driven development, subagent development, and VM setup. Preserve its reusable patterns as historical ecosystem research. Google's October 29, 2026 notice moved Jules to read-only after November 11 and scheduled wind-down for December 31, 2026; keep Jules-specific execution workflows historical. [Official Jules notice](https://jules.google/docs/changelog/2026-10-29).
 
 ## Adoption rule
 
@@ -51,9 +51,9 @@ Use the smallest repository-native skill that fills the evidence gap. If an exte
 
 ## Adopted session skills and Wingman
 
-- `termux-mcp-project-steward.skill` → adopted as `.agents/skills/termux-mcp-project-steward/SKILL.md`.
-- `context-relationship-graph_2.skill` → current repository relationship-graph contract.
-- The older duplicate `context-relationship-graph.skill` remains reference-only.
+- `termux-mcp-project-steward.skill` → adopted as `.agents/skills/termux-mcp-project-steward/SKILL.md`; its two companion templates are restored under `.agents/skills/termux-mcp-project-steward/templates/`.
+- `context-relationship-graph_2.skill` → adopted baseline for the repository relationship-graph contract; the tracked repository skill includes subsequent repository-specific extensions.
+- The older `context-relationship-graph.skill` remains an earlier reference edition.
 - Loopy bounded Observe → Choose → Act → Verify → Record → Repeat semantics are adapted into the repository-native WAIT loop.
 - `timerloggedout-spec/Wingman_fork` is pinned at `a6d5cea2d48009b5555e138c8d6b8f620388fb1b` as a reference/customization/template resource.
 
@@ -74,3 +74,21 @@ Promotion remains downstream of current-SHA task-outcome verification and the re
 | Orchestration contract | receipt schema | `docs/ops/ORCHESTRATION-RECEIPT.schema.json` | shared execution-state/outcome/promotion projection |
 
 External loop/framework material remains candidate pattern evidence until explicit schema mapping, bounded implementation, deterministic validation, evidence capture, and promotion.
+
+
+## Recovered collaborative source inventory
+
+The following uploads were inspected directly. SHA-256 values identify the supplied source artifacts and support later provenance checks.
+
+| Source artifact | SHA-256 | Disposition |
+|---|---|---|
+| `termux-mcp-project-steward.skill` | `f17a523e0769582c8a142cb94491b978483a399a38873ad745a63aa29ebe7cf2` | Adopted; companion templates restored |
+| `context-relationship-graph.skill` | `93ce1437c0c0eaa7684ae354f10c3713e68337c500f75b583a50b8d0b65f1c27` | Earlier reference edition |
+| `context-relationship-graph_2.skill` | `6a22393e62d46febc87767a99caf537e93fc0c585420256988dd92aeae7340f0` | Adopted baseline; repository copy carries later extensions |
+| `skill-loopy-api-loop-library-skill.json` | `72347107e69427a55f0ec21e2dffcad02bc67e09ea931331d3025128e8ca75b6` | Pattern source mapped to native wait/reconciliation contracts |
+| `Awesome Jules Skills Actions and Workflows for GitHub Development.` | `52635bbcdf130f66ba0a63108817920cdad4e380b92f2927036147bc2d185049` | Historical ecosystem reference; service lifecycle supersedes runnable Jules examples |
+| `Diagnose Routing Architecture.txt` | `6505bcef7d0c40525a763e66c3874e7f6d05ffd1a6ad203064f207405e87188a` | Team orchestration, agent attribution, and integrated-outcome measurement source |
+| `Implement GitLab Sync Diagnosis.txt` | `bece5c5075b9c08f8e066ba818141a2715a9e6cd5e023a9d2fd3a0a84c9e1e2d` | Historical credential topology, synchronization-pair, and single-writer review diagnosis |
+| `Notation Registry Proposal.txt` | `577fc56b5d7702b24579c8586dc9726687822976c8c2eaa057522335e7d08f8e` | WAIT/WATCH/RE-FETCH, watcher, and evidence-progression source |
+
+The steward archive's embedded `SKILL.md` SHA-256 is `89d1946ee73155ab5569848ebe2100731e7d7a17e9b189b69dd8e380bd36d72b`, identical to the separately uploaded `termux-mcp-project-steward.SKILL.md`. The archive also supplied the two restored template files.

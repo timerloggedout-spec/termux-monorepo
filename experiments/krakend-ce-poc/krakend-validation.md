@@ -38,9 +38,8 @@ Run from this directory on a Docker host:
 
 ```bash
 docker run --rm \
-  --add-host=host.docker.internal:host-gateway \
-  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
-  krakend:3.0.6 check --config /etc/krakend/krakend.json
+  -v "$PWD:/etc/krakend:ro" \
+  krakend:3.0.6 check --lint -t -d -c /etc/krakend/krakend.json
 ```
 
-Then start the same image with the config and run smoke requests against all three routes. Record the exact image digest and command output in the experiment run record. This validation was not executed in the authoring environment because Docker and the KrakenD binary were unavailable; schema review is not represented as a successful container check.
+The flags request online official-schema lint (`--lint`), Gin route-collision testing (`-t`), and an interpreted config summary (`-d`). For offline schema lint, use `--lint-no-network` instead of `--lint`. The GitHub Actions workflow runs this exact check in a GitHub-hosted Docker runner, then starts the same pinned image and executes the deterministic integration measurement protocol. See [runtime-runbook.md](runtime-runbook.md). The earlier authoring environment lacked Docker; runtime validation is delegated to the PR workflow and its retained run artifact.

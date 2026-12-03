@@ -32,6 +32,17 @@ Checked against GitHub on 2026-12-03 15:15 UTC. Each relation below is a GitHub 
 
 - [Issue #5584](https://github.com/timerloggedout-spec/termux-monorepo/issues/5584) → [FLY-019 protocol](channels/fleet-rename-migration.md): [PR #5927](https://github.com/timerloggedout-spec/termux-monorepo/pull/5927) merged, cross-reference only. Its title and body concern the QUE #5646 rubric amendment and cite #5584 as context; GitHub's `closingIssuesReferences` field was empty, and the scan found zero open Fleet-rename PRs.
 
-## Scoped open PRs
+## Per-PR channels — proposed
 
-The open PRs cross-referenced from the Brain/CNS issues are [#5503](https://github.com/timerloggedout-spec/termux-monorepo/pull/5503), [#5531](https://github.com/timerloggedout-spec/termux-monorepo/pull/5531), [#5709](https://github.com/timerloggedout-spec/termux-monorepo/pull/5709), [#5713](https://github.com/timerloggedout-spec/termux-monorepo/pull/5713), [#5741](https://github.com/timerloggedout-spec/termux-monorepo/pull/5741), [#5742](https://github.com/timerloggedout-spec/termux-monorepo/pull/5742), [#5801](https://github.com/timerloggedout-spec/termux-monorepo/pull/5801), and [#5986](https://github.com/timerloggedout-spec/termux-monorepo/pull/5986). This eight-PR set is scoped to per-PR channel creation and remains separate from the repository-wide FLY-022 census.
+| PR | Related issue(s) | Registered channel | Status |
+|---|---|---|---|
+| [#5503](https://github.com/timerloggedout-spec/termux-monorepo/pull/5503) | #5501 | [FLY-025 `pr-5503`](channels/pr-5503.md) | proposed |
+| [#5531](https://github.com/timerloggedout-spec/termux-monorepo/pull/5531) | #5501 | [FLY-026 `pr-5531`](channels/pr-5531.md) | proposed |
+| [#5709](https://github.com/timerloggedout-spec/termux-monorepo/pull/5709) | #5688, #5703 | [FLY-027 `pr-5709`](channels/pr-5709.md) | proposed |
+| [#5713](https://github.com/timerloggedout-spec/termux-monorepo/pull/5713) | #5501 | [FLY-028 `pr-5713`](channels/pr-5713.md) | proposed |
+| [#5741](https://github.com/timerloggedout-spec/termux-monorepo/pull/5741) | #5699 | [FLY-029 `pr-5741`](channels/pr-5741.md) | proposed |
+| [#5742](https://github.com/timerloggedout-spec/termux-monorepo/pull/5742) | #5699 | [FLY-030 `pr-5742`](channels/pr-5742.md) | proposed |
+| [#5801](https://github.com/timerloggedout-spec/termux-monorepo/pull/5801) | #5501, #5588, #5693 | [FLY-031 `pr-5801`](channels/pr-5801.md) | proposed |
+| [#5986](https://github.com/timerloggedout-spec/termux-monorepo/pull/5986) | #5641 | [FLY-032 `pr-5986`](channels/pr-5986.md) | proposed |
+
+Each channel has a dedicated protocol, Registry row, and Cue-authored genesis store entry. Proposed status awaits a QDesk round-trip ACK and reader cadence proof. These eight channels are scoped to the issue↔PR set; FLY-022 remains the repository-wide completion census and FLY-024 remains the grouped execution layer.

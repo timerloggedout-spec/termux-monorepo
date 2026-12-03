@@ -92,10 +92,10 @@ def load_arm(registry_path: Path, arm_id: str) -> dict:
     return matches[0]
 
 
-def task_body_fingerprint(path: Path) -> str:
+def task_body_info(path: Path) -> tuple[str, int]:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    body = payload.get("body") or ""
-    return sha256_bytes(body.encode("utf-8"))
+    body_bytes = (payload.get("body") or "").encode("utf-8")
+    return sha256_bytes(body_bytes), len(body_bytes)
 
 
 def build_stamp(args: argparse.Namespace) -> dict:
@@ -108,7 +108,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
     model = arm.get("model") or NOT_ESTABLISHED
     model_version = arm.get("model_version") or model
     task_ref = f"https://github.com/{args.repository}/issues/{args.issue}"
-    task_sha = task_body_fingerprint(Path(args.task_body_file))
+    task_sha, task_body_bytes = task_body_info(Path(args.task_body_file))
     workflow_path = Path(".github/workflows/build-dispatch.yml")
     workflow_sha = sha256_file(workflow_path)
     arm_registry_sha = sha256_file(Path(args.registry))
@@ -155,10 +155,10 @@ def build_stamp(args: argparse.Namespace) -> dict:
     source_sha = args.source_sha or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     route_id = endpoint.get("route_id") or NOT_ESTABLISHED
     refs = [
-        {"ref": "CLAUDE.md", "sha256": claude_sha},
-        {"ref": args.registry, "sha256": arm_registry_sha},
-        {"ref": str(harness_path), "sha256": harness_sha},
-        {"ref": str(workflow_path), "sha256": workflow_sha},
+        {"ref": "CLAUDE.md", "sha256": claude_sha, "bytes": claude_path.stat().st_size},
+        {"ref": args.registry, "sha256": arm_registry_sha, "bytes": Path(args.registry).stat().st_size},
+        {"ref": str(harness_path), "sha256": harness_sha, "bytes": harness_path.stat().st_size},
+        {"ref": str(workflow_path), "sha256": workflow_sha, "bytes": workflow_path.stat().st_size},
     ]
     return {
         "dispatch_id": dispatch_id,
@@ -268,6 +268,9 @@ def build_stamp(args: argparse.Namespace) -> dict:
             "source_sha": source_sha,
             "task_ref": task_ref,
             "task_body_sha256": task_sha,
+            "task_body_bytes": task_body_bytes,
+            "reference_bytes_total": sum(ref["bytes"] for ref in refs),
+            "available_bytes_total": task_body_bytes + sum(ref["bytes"] for ref in refs),
             "refs": refs,
         },
         "prompt_refs": prompt_refs,
@@ -325,8 +328,10 @@ def validate_stamp(stamp: dict) -> None:
     context = stamp["context_available"]
     if not context.get("task_ref") or not context.get("source_sha") or not context.get("task_body_sha256"):
         raise ValueError("Task and source context fingerprints are required at dispatch")
-    if not context.get("refs") or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in context["refs"]):
-        raise ValueError("Available context references require SHA-256 fingerprints")
+    if not isinstance(context.get("task_body_bytes"), int) or not isinstance(context.get("available_bytes_total"), int):
+        raise ValueError("Available context byte counts are required at dispatch")
+    if not context.get("refs") or not all(row.get("ref") and len(row.get("sha256", "")) == 64 and isinstance(row.get("bytes"), int) for row in context["refs"]):
+        raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
     if not stamp["actions_run_ids"][0].get("run_id") or not stamp["actions_run_ids"][0].get("run_attempt"):
         raise ValueError("Actions run id and attempt are required at dispatch")
     if not stamp["prompt_refs"] or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in stamp["prompt_refs"]):

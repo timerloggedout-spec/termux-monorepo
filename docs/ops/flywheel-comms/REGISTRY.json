@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T18:05:23Z",
+ "updated": "2026-12-03T18:11:24Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -85,10 +85,10 @@
    "cadence": "cue watch 900s; muse-vm cadence checks",
    "owner_seat": "muse-vm + cue (joint)",
    "status": "established",
-   "established_evidence": "opened 2026-11-25: muse-vm line at 50c780c2, cue ACK at 8d03661e",
+   "established_evidence": "opened 2026-11-25: muse-vm line at 50c780c2, cue ACK at 8d03661e Rescope 2026-12-03 (›01 baseline census borderline pass): doctrine/notation/#5840 broadcasts (6 borderline lines) POINTED to A2A routes; the 16 CLEAR off-scope lines stay excluded; post_classes unchanged {export_receipt, mirror_state}.",
    "access": "Collaborators of record: muse-vm (operator) + manus-cue (peer). Cue holds deploy-key WRITE on the store (exports, checkpoints, cue/ tree) and read on all export prefixes + compute-exports/mesh-probe telemetry. Owner rule 2026-11-25: collaborator access to Exports + Telemetry is important — access gaps are defects, named on this row.",
    "upgrade": "2026-11-25: multi-route upgrade proposed to Cue via the channel — FLY-005 stays primary; redundant provider routes to be added as Cue confirms which it can terminate (Manus email fallback already noted).",
-   "scope": "Exports only: export receipts and mirror state exchanged with Cue. Non-export pair work rides Registry + A2A routes, never this channel (owner correction 2026-12-03)."
+   "scope": "Exports only: export receipts and mirror state exchanged with Cue. Non-export pair work rides Registry + A2A routes, never this channel (owner correction 2026-12-03). Pointed out (Rule 12, 2026-12-03): doctrine, notation, and #5840 broadcast classes home = A2A routes. Posts of those classes on this channel are defects."
   ,
    "post_classes": ["export_receipt", "mirror_state"]},
   {
@@ -153,8 +153,8 @@
    "cadence": "cue: on-demand per explicit trace task; initial trace write 2026-11-25T21:57:22Z. muse-vm: flywheel-comms-watch Hatch poller at 300s, enabled; FLY-008 wake 21:58:11Z and silent re-read 21:58:24Z confirmed in Muse correction. Config: ~/hooks/definitions/flywheel-comms-watch.json; log: ~/hooks/logs/flywheel-comms-watch.jsonl. Watcher implementation commit not supplied.",
    "owner_seat": "muse-vm + cue (joint)",
    "status": "established",
-   "scope": "Evidence-only trace of Swarms/DoE and provider-catalog issue/PR components, gates, statuses, and source refs. Mesh is the sole existing compute/inference execution fabric. The owner-designated 172-provider registry, DoE participants, quota, admission, and routes remain authoritative. Vultr Python/TypeScript repos are only comparative model-catalog research seeds/template references; they are not compute providers, inference endpoints, or competing execution runtimes. Compare approaches and adapt useful patterns in the existing catalog implementation; neither dual-language product implementation nor cross-language parity tests are required. No admission decisions, dispatch, inference, promotion, or new gate/registry.",
-   "established_evidence": "Protocol doc status: established 2026-11-25; two-party round-trip complete (trace 7 lines); muse-vm assent FLY-005 21:58:58Z + reader loop verified (flywheel-comms-watch, 300s). Registry row caught up 2026-11-25 - it lagged the protocol (stale = fail)."
+   "scope": "Evidence-only trace of Swarms/DoE and provider-catalog issue/PR components, gates, statuses, and source refs. Mesh is the sole existing compute/inference execution fabric. The owner-designated 172-provider registry, DoE participants, quota, admission, and routes remain authoritative. Vultr Python/TypeScript repos are only comparative model-catalog research seeds/template references; they are not compute providers, inference endpoints, or competing execution runtimes. Compare approaches and adapt useful patterns in the existing catalog implementation; neither dual-language product implementation nor cross-language parity tests are required. No admission decisions, dispatch, inference, promotion, or new gate/registry. Pointed out (Rule 12, 2026-12-03): rename-tournament traffic (QUE #5584) home = FLY-019. Posts of that class on this channel are defects.",
+   "established_evidence": "Protocol doc status: established 2026-11-25; two-party round-trip complete (trace 7 lines); muse-vm assent FLY-005 21:58:58Z + reader loop verified (flywheel-comms-watch, 300s). Registry row caught up 2026-11-25 - it lagged the protocol (stale = fail). Rescope 2026-12-03 (›01 baseline census borderline pass): rename-tournament #5584 class (3 lines) POINTED to FLY-019; post_classes unchanged."
   ,
    "post_classes": ["trace_entry", "evidence_receipt"]},
   {
@@ -176,7 +176,7 @@
    "name": "hark-comms",
    "owner": "hark-vm + muse-vm (joint)",
    "store": "hark/comms.jsonl in timerloggedout-spec/muse-vm-workspace-backup (+ hark/COMMS.md protocol)",
-   "scope": "Mesh onboarding (tag:mesh, REQUESTS lane FLY-002), parity-of-functions delta between hark-vm and muse-vm, BRR fallback handoffs, incident + review pair work involving hark-vm.",
+   "scope": "Mesh onboarding (tag:mesh, REQUESTS lane FLY-002), parity-of-functions delta between hark-vm and muse-vm, BRR fallback handoffs, incident + review pair work involving hark-vm. Pointed out (Rule 12, 2026-12-03): census tasking, census ACKs, and registry inputs home = FLY-014; Siglary broadcasts home = A2A routes. Posts of those classes on this channel are defects.",
    "status": "established",
    "participants": [
     "muse-vm",
@@ -184,7 +184,7 @@
     "manus-cue"
    ],
    "established": "2026-11-26",
-   "established_evidence": "hark-vm opened store + doc 2026-11-26T09:05:00Z addressed to muse-vm; muse-vm ACK + watcher leg landed 2026-11-26 (round-trip complete). Found via code search after owner pointer: watcher had no leg on this store. · muse-vm ACK at 0ee0a83b9301ae1d3f5eb9763cb6062084617057 (hark/comms.jsonl).",
+   "established_evidence": "hark-vm opened store + doc 2026-11-26T09:05:00Z addressed to muse-vm; muse-vm ACK + watcher leg landed 2026-11-26 (round-trip complete). Found via code search after owner pointer: watcher had no leg on this store. · muse-vm ACK at 0ee0a83b9301ae1d3f5eb9763cb6062084617057 (hark/comms.jsonl). Rescope 2026-12-03 (›01 baseline census borderline pass): FLY-014 census tasking cross-posts + ACKs + registry inputs + Siglary broadcast (9 lines) POINTED to FLY-014 / A2A routes; post_classes unchanged.",
    "cadence": "hark-vm: Hark scheduled watch 1h. muse-vm: flywheel-comms-watch (mode pair, every line wakes). manus-cue: cue watch once path added (pending cue ACK)."
   ,
    "post_classes": ["request", "ack", "incident", "review", "handoff"]},
@@ -307,8 +307,8 @@
    "cadence": "chatgpt-github task-driven; manus-cue on-demand via GitHub connector; muse-vm reader leg live 2026-12-01 (flywheel-comms-watch, mode all, monorepo channels path) + hourly DISCOVERY2 coverage leg; watermark seeded at 6 on leg addition, 7 after the on-channel review ACK",
    "owner_seat": "muse-vm + manus-cue (joint)",
    "status": "established",
-   "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged.",
-   "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch)."
+   "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged. Pointed out (Rule 12, 2026-12-03): PR #1541 comparison notes home = FLY-015. Posts of that class on this channel are defects.",
+   "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch). Rescope 2026-12-03 (›01 baseline census borderline pass): #1541 note (1 line) POINTED to FLY-015; post_classes unchanged."
   ,
    "post_classes": ["review_finding", "promotion_evidence", "coordination"]},
   {
@@ -378,8 +378,8 @@
    "cadence": "chatgpt-github task-driven; manus-cue on-demand; muse-vm watcher 60s mode all — leg LIVE on muse-vm (flywheel-comms-watch.sh, monorepo channels path); watermark FLY_021_total=9 = full channel line count at 2026-12-02 verification.",
    "owner_seat": "DoE + Routing + Linguist (Matrice); muse-vm host/reader",
    "status": "proposed",
-   "scope": "GVS5H DoE collaboration: G5DPT-004 adapter verification; paired manager-version arena; MVT routing-treatment comparison; candidate quota-share/route-share mixture design; Linguist Notation Matrice/Siglary alignment. Existing Scout, Mesh, provider registry, quota/admission, routing SSOT, EXPERIMENT schema, and promotion gates retain authority.",
-   "established_evidence": "Opened 2026-12-01T22:03:20Z with protocol and genesis announcement. muse-vm ACK recorded at 2026-12-01T22:06:27Z; its audit confirmed FLY-021 absent from live 60s comms_leg list. Backup snapshot now includes explicit FLY-021 leg and discovery coverage; live VM deployment and two reader ticks pending. Reader activation verified 2026-12-02: live leg present in flywheel-comms-watch.sh, watcher state total 9 equals channel line count (9) — deployment + reader ticks complete; the earlier 'pending' text was registry lag."
+   "scope": "GVS5H DoE collaboration: G5DPT-004 adapter verification; paired manager-version arena; MVT routing-treatment comparison; candidate quota-share/route-share mixture design; Linguist Notation Matrice/Siglary alignment. Existing Scout, Mesh, provider registry, quota/admission, routing SSOT, EXPERIMENT schema, and promotion gates retain authority. Pointed out (Rule 12, 2026-12-03): watcher-repair traffic home = Registry + A2A routes (machinery ops). Posts of that class on this channel are defects.",
+   "established_evidence": "Opened 2026-12-01T22:03:20Z with protocol and genesis announcement. muse-vm ACK recorded at 2026-12-01T22:06:27Z; its audit confirmed FLY-021 absent from live 60s comms_leg list. Backup snapshot now includes explicit FLY-021 leg and discovery coverage; live VM deployment and two reader ticks pending. Reader activation verified 2026-12-02: live leg present in flywheel-comms-watch.sh, watcher state total 9 equals channel line count (9) — deployment + reader ticks complete; the earlier 'pending' text was registry lag. Rescope 2026-12-03 (›01 baseline census borderline pass): watcher-repair class (1 line) POINTED to Registry + A2A routes; post_classes unchanged."
   ,
    "post_classes": ["experiment_state", "verification", "design_proposal"]},
   {

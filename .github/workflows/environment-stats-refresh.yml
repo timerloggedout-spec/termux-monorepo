@@ -72,7 +72,6 @@ jobs:
         with:
           app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
           private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
-          repositories: ${{ github.event.repository.name }}
           permission-contents: write
 
       - name: Commit changed static projection to master

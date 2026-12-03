@@ -129,13 +129,24 @@ def build_stamp(args: argparse.Namespace) -> dict:
         tool_refs = [
             {"ref": "scripts/ops/build_arm_harness.py#tool_definitions", "sha256": tools_sha},
         ]
-    else:
+    elif arm.get("harness") == "run-gemini-cli":
+        workflow_text = workflow_path.read_text(encoding="utf-8")
+        prompt_start = workflow_text.index("- name: Run Gemini CLI builder")
+        prompt_end = workflow_text.index("- name: Commit and open PR for Gemini builder")
+        prompt_sha = sha256_bytes(workflow_text[prompt_start:prompt_end].encode("utf-8"))
+        action_ref = "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
+        action_sha = sha256_bytes(action_ref.encode("utf-8"))
         prompt_refs = [
-            {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.prompt", "sha256": workflow_sha},
+            {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.prompt", "sha256": prompt_sha},
             {"ref": f"{args.repository}#{args.issue}:issue-body", "sha256": task_sha},
         ]
-        action_ref = "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
-        tool_refs = [{"ref": action_ref, "sha256": sha256_bytes(action_ref.encode("utf-8"))}]
+        tool_refs = [
+            {"ref": action_ref, "sha256": action_sha},
+            {"ref": ".github/workflows/build-dispatch.yml#Run-Gemini-CLI-builder.configuration", "sha256": prompt_sha},
+        ]
+        instance_key = instance_key_for(arm, prompt_sha, action_sha)
+    else:
+        raise ValueError(f"Unsupported build-dispatch harness: {arm.get('harness')!r}")
 
     ts = utc_now()
     run_id = str(args.run_id)

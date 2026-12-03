@@ -192,6 +192,8 @@ class WorkflowContractTests(unittest.TestCase):
         fanout = workflow.index("actions/workflows/dispatch-stamp-fanout.yml/dispatches")
         self.assertLess(preflight, receipt)
         self.assertLess(merge, fanout)
+        self.assertIn("/tmp/dispatch-provenance.json", workflow)
+        self.assertIn("/tmp/build-dispatch-stamp.json", workflow)
 
     def test_environment_refresh_reads_vm_and_supports_change_event(self):
         workflow = (ROOT / ".github/workflows/environment-stats-refresh.yml").read_text()

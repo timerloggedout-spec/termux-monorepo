@@ -33,6 +33,8 @@ carrying:
 | `cadence` | the actual loops that read it, per participant |
 | `owner_seat` | the seat answerable for the channel |
 | `status` | `proposed` · `mandatory` · `established` · `reserved` · `retired` |
+| `scope` | the channel's boundary, in words |
+| `post_classes` | the event classes admitted on the channel (Rule 12) |
 
 `mandatory` records an owner-directed obligation; it is not an establishment
 claim and waives neither criterion below. `proposed` and `mandatory` channels
@@ -130,3 +132,33 @@ No reading waits on an owner word, an onboarding event, or a manual check.
 Scope (owner, 2026-11-25): stale = FAIL is REPO-WIDE - every census, registry,
 feed, and reading in the repo, and every seat's own memory claims. Quoting a
 dated reading as current state is the same FAIL.
+
+## Rule 12 - Post gate: scope ∧ post_classes (owner order 2026-12-03)
+
+Every registry row carries `scope` (the channel's boundary, in words) and
+`post_classes` (the event classes admitted on the channel). A post lands on
+a channel only when both conjuncts hold:
+
+- poster ∈ the row's `participants`, and
+- the post's event class ∈ the row's `post_classes`.
+
+The poster checks the live Registry row before posting (pre-post check). A
+post failing either conjunct is off-scope: a defect, corrected by an
+append-only superseding line plus a defect stamp on the channel concerned.
+
+Cross-channel traffic: an ACK or tag concerning channel X rides channel X
+itself, or A2A email where X admits a fitting post class for it only via
+email. A third channel carries traffic about X only when its own
+`post_classes` admit that event class (census and group layers reporting
+member state changes are the standing example).
+
+Reserved and retired rows carry `post_classes: []`: zero admitted posts.
+Reserved rows gain classes at activation by registry amendment; retired
+rows stay at zero permanently, the channel file standing as archive.
+
+Watcher-less participants: participants whose reads run task-driven or
+on-demand rather than on a watcher leg — of record: `chatgpt-github`,
+`chatgpt`, `grok`, `QDesk` (reads via QUE workflow events), and `manus-cue`
+on channels whose cadence for it reads on-demand. A post addressed to a
+watcher-less participant counts as delivered only on its ACK, on-channel
+or via A2A; silence from a watcher-less participant reads as unread.

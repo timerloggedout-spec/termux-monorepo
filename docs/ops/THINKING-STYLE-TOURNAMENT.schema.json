@@ -15,144 +15,540 @@
     "design",
     "arms",
     "rounds",
-    "promotion"
+    "promotion",
+    "ballots"
   ],
   "properties": {
-    "schema_version": { "const": "thinking-style-tournament/v1" },
-    "experiment_id": { "type": "string", "minLength": 1 },
-    "cohort": { "type": "string", "minLength": 1 },
-    "baseline_sha": { "$ref": "#/$defs/sha40" },
-    "candidate_sha": { "$ref": "#/$defs/sha40" },
-    "preregistered_at": { "type": "string", "format": "date-time" },
+    "schema_version": {
+      "const": "thinking-style-tournament/v1"
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cohort": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_sha": {
+      "$ref": "#/$defs/sha40"
+    },
+    "candidate_sha": {
+      "$ref": "#/$defs/sha40"
+    },
+    "preregistered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "design": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rounds", "randomization", "blocking", "primary_outcome", "practical_effect_threshold", "uncertainty_method", "task_rubric_ref", "environment_fingerprint"],
+      "required": [
+        "rounds",
+        "randomization",
+        "blocking",
+        "primary_outcome",
+        "practical_effect_threshold",
+        "uncertainty_method",
+        "task_rubric_ref",
+        "environment_fingerprint"
+      ],
       "properties": {
-        "rounds": { "const": 3 },
-        "randomization": { "type": "string", "minLength": 1 },
-        "blocking": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
-        "primary_outcome": { "type": "string", "minLength": 1 },
-        "practical_effect_threshold": { "type": "number", "minimum": 0, "maximum": 100 },
-        "uncertainty_method": { "type": "string", "minLength": 1 },
-        "task_rubric_ref": { "type": "string", "minLength": 1 },
-        "environment_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "minimum_task_blocks_per_arm_round": { "type": "integer", "minimum": 1, "default": 8 }
+        "rounds": {
+          "const": 3
+        },
+        "randomization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "primary_outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "practical_effect_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "uncertainty_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_rubric_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "minimum_task_blocks_per_arm_round": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        }
       }
     },
     "arms": {
       "type": "array",
       "minItems": 3,
-      "items": { "$ref": "#/$defs/arm" }
+      "items": {
+        "$ref": "#/$defs/arm"
+      }
     },
     "rounds": {
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "items": { "$ref": "#/$defs/round" }
+      "items": {
+        "$ref": "#/$defs/round"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "round_id": {
+                "const": "R1"
+              }
+            },
+            "required": [
+              "round_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "round_id": {
+                "const": "R2"
+              }
+            },
+            "required": [
+              "round_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "round_id": {
+                "const": "R3"
+              }
+            },
+            "required": [
+              "round_id"
+            ]
+          }
+        }
+      ]
     },
-    "ballots": { "type": "array", "items": { "$ref": "#/$defs/ballot" } },
+    "ballots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ballot"
+      }
+    },
     "promotion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "decision", "authority_ref", "evidence_refs"],
+      "required": [
+        "status",
+        "decision",
+        "authority_ref",
+        "evidence_refs"
+      ],
       "properties": {
-        "status": { "enum": ["pending", "eligible", "ineligible", "decided"] },
-        "decision": { "enum": ["promote", "retain_baseline", "refine_and_rerun", "archive_candidate", "inconclusive", "pending"] },
-        "authority_ref": { "type": ["string", "null"] },
-        "effective_profile_ref": { "type": ["string", "null"] },
-        "rollback_trigger": { "type": ["string", "null"] },
-        "evidence_refs": { "type": "array", "items": { "type": "string" } },
-        "dissent_refs": { "type": "array", "items": { "type": "string" } }
+        "status": {
+          "enum": [
+            "pending",
+            "eligible",
+            "ineligible",
+            "decided"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "promote",
+            "retain_baseline",
+            "refine_and_rerun",
+            "archive_candidate",
+            "inconclusive",
+            "pending"
+          ]
+        },
+        "authority_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_profile_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rollback_trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dissent_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "evidence_refs": { "type": "array", "items": { "type": "string" } },
-    "unresolved": { "type": "array", "items": { "type": "string" } }
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   },
   "$defs": {
-    "sha40": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "sha40": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
     "styleId": {
-      "enum": ["first_principles", "analytical", "systems", "lateral", "critical", "divergent", "convergent", "probabilistic", "analogical", "metacognitive"]
+      "enum": [
+        "first_principles",
+        "analytical",
+        "systems",
+        "lateral",
+        "critical",
+        "divergent",
+        "convergent",
+        "probabilistic",
+        "analogical",
+        "metacognitive"
+      ]
     },
     "arm": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["arm_id", "profile_id", "profile_version", "primary_style", "secondary_styles", "policy_id", "receipts"],
+      "required": [
+        "arm_id",
+        "profile_id",
+        "profile_version",
+        "primary_style",
+        "secondary_styles",
+        "policy_id",
+        "receipts"
+      ],
       "properties": {
-        "arm_id": { "type": "string", "minLength": 1 },
-        "profile_id": { "type": "string", "minLength": 1 },
-        "profile_version": { "type": "string", "minLength": 1 },
-        "primary_style": { "$ref": "#/$defs/styleId" },
-        "secondary_styles": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/styleId" } },
-        "policy_id": { "type": "string", "minLength": 1 },
-        "task_classes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "receipts": { "type": "array", "items": { "$ref": "#/$defs/receipt" } }
+        "arm_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_style": {
+          "$ref": "#/$defs/styleId"
+        },
+        "secondary_styles": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/styleId"
+          }
+        },
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/receipt"
+          }
+        }
       }
     },
     "receipt": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["round_id", "task_block_id", "assignment", "experiment_record_ref", "source_run_ref", "status", "task_fingerprint", "environment_fingerprint", "observed_at", "attribution_confidence"],
+      "required": [
+        "round_id",
+        "task_block_id",
+        "assignment",
+        "experiment_record_ref",
+        "source_run_ref",
+        "status",
+        "task_fingerprint",
+        "environment_fingerprint",
+        "observed_at",
+        "attribution_confidence"
+      ],
       "properties": {
-        "round_id": { "enum": ["R1", "R2", "R3"] },
-        "task_block_id": { "type": "string", "minLength": 1 },
-        "assignment": { "enum": ["assigned", "not_assigned", "deferred"] },
-        "experiment_record_ref": { "type": "string", "minLength": 1 },
-        "source_run_ref": { "type": "string", "minLength": 1 },
-        "status": { "enum": ["running", "passed", "failed", "skipped", "blocked", "cancelled", "superseded", "inconclusive"] },
-        "task_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "environment_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "observed_at": { "type": "string", "format": "date-time" },
-        "attribution_confidence": { "enum": ["high", "medium", "low", "unknown"] },
-        "exclusion_reason": { "type": ["string", "null"] },
-        "ballot_refs": { "type": "array", "items": { "type": "string" } },
-        "evidence_refs": { "type": "array", "items": { "type": "string" } }
+        "round_id": {
+          "enum": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "task_block_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "enum": [
+            "assigned",
+            "not_assigned",
+            "deferred"
+          ]
+        },
+        "experiment_record_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_run_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "running",
+            "passed",
+            "failed",
+            "skipped",
+            "blocked",
+            "cancelled",
+            "superseded",
+            "inconclusive"
+          ]
+        },
+        "task_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "environment_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "attribution_confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "exclusion_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ballot_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "round": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["round_id", "purpose", "task_block_count_by_arm", "status", "result_refs"],
+      "required": [
+        "round_id",
+        "purpose",
+        "task_block_count_per_arm",
+        "status",
+        "result_refs"
+      ],
       "properties": {
-        "round_id": { "enum": ["R1", "R2", "R3"] },
-        "purpose": { "type": "string", "minLength": 1 },
-        "task_block_count_by_arm": { "type": "integer", "minimum": 0 },
-        "status": { "enum": ["planned", "running", "complete", "inconclusive", "blocked"] },
-        "result_refs": { "type": "array", "items": { "type": "string" } },
-        "dissent_refs": { "type": "array", "items": { "type": "string" } }
+        "round_id": {
+          "enum": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "running",
+            "complete",
+            "inconclusive",
+            "blocked"
+          ]
+        },
+        "result_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dissent_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "task_block_count_per_arm": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "ballot": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ballot_id", "arm_id", "task_block_id", "evaluator_ref", "independent", "scores", "weighted_total", "confidence", "evidence_refs"],
+      "required": [
+        "ballot_id",
+        "arm_id",
+        "task_block_id",
+        "evaluator_ref",
+        "independent",
+        "scores",
+        "weighted_total",
+        "confidence",
+        "evidence_refs"
+      ],
       "properties": {
-        "ballot_id": { "type": "string", "minLength": 1 },
-        "arm_id": { "type": "string", "minLength": 1 },
-        "task_block_id": { "type": "string", "minLength": 1 },
-        "evaluator_ref": { "type": "string", "minLength": 1 },
-        "independent": { "type": "boolean" },
+        "ballot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arm_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_block_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluator_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        },
         "scores": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["correctness", "completeness", "defect_discovery", "integration_quality", "reproducibility", "calibration", "efficiency", "attribution_confidence"],
+          "required": [
+            "correctness",
+            "completeness",
+            "defect_discovery",
+            "integration_quality",
+            "reproducibility",
+            "calibration",
+            "efficiency",
+            "attribution_confidence"
+          ],
           "properties": {
-            "correctness": { "$ref": "#/$defs/score" },
-            "completeness": { "$ref": "#/$defs/score" },
-            "defect_discovery": { "$ref": "#/$defs/score" },
-            "integration_quality": { "$ref": "#/$defs/score" },
-            "reproducibility": { "$ref": "#/$defs/score" },
-            "calibration": { "$ref": "#/$defs/score" },
-            "efficiency": { "$ref": "#/$defs/score" },
-            "attribution_confidence": { "$ref": "#/$defs/score" }
+            "correctness": {
+              "$ref": "#/$defs/score"
+            },
+            "completeness": {
+              "$ref": "#/$defs/score"
+            },
+            "defect_discovery": {
+              "$ref": "#/$defs/score"
+            },
+            "integration_quality": {
+              "$ref": "#/$defs/score"
+            },
+            "reproducibility": {
+              "$ref": "#/$defs/score"
+            },
+            "calibration": {
+              "$ref": "#/$defs/score"
+            },
+            "efficiency": {
+              "$ref": "#/$defs/score"
+            },
+            "attribution_confidence": {
+              "$ref": "#/$defs/score"
+            }
           }
         },
-        "weighted_total": { "$ref": "#/$defs/score" },
-        "confidence": { "enum": ["high", "medium", "low", "unknown"] },
-        "evidence_refs": { "type": "array", "items": { "type": "string" } },
-        "dissent_ref": { "type": ["string", "null"] }
+        "weighted_total": {
+          "$ref": "#/$defs/score"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dissent_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-    "score": { "type": "number", "minimum": 0, "maximum": 100 }
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
   }
 }

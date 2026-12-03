@@ -25,7 +25,8 @@ def sha256_bytes(data: bytes) -> str:
 
 def canonical_doe_instance_key(provider: str, model: str, system_prompt_sha256: str,
                                tools_sha256: str, role: str, moniker: str, context: str) -> str:
-    sys.path.insert(0, str(ROOT))
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     from scripts.doe.instance_key import instance_key
 
     return instance_key(

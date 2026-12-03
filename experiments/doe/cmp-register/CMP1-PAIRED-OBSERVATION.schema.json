@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CMP-1 paired skill packaging observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign_id",
+    "entry",
+    "observation_id",
+    "observed_at",
+    "task_class",
+    "skill_sha256",
+    "arm_order",
+    "host_surface",
+    "outcomes"
+  ],
+  "properties": {
+    "campaign_id": {
+      "const": "cmp-register"
+    },
+    "entry": {
+      "const": "CMP-1"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task_class": {
+      "type": "string",
+      "description": "Task category only; omit raw prompts and confidential payloads."
+    },
+    "skill_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "arm_order": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "skill_md",
+          "dot_skill"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "host_surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_version": {
+      "type": "string"
+    },
+    "asset_profile": {
+      "type": "string",
+      "description": "Identical asset set identifier for both arms."
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_md",
+        "dot_skill"
+      ],
+      "properties": {
+        "skill_md": {
+          "$ref": "#/$defs/armOutcome"
+        },
+        "dot_skill": {
+          "$ref": "#/$defs/armOutcome"
+        }
+      }
+    },
+    "confounders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer_blind": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "armOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovery_success",
+        "task_success",
+        "discovery_ms",
+        "activation_ms",
+        "authoring_minutes",
+        "repair_minutes",
+        "integrity_pass"
+      ],
+      "properties": {
+        "discovery_success": {
+          "type": "boolean"
+        },
+        "task_success": {
+          "type": "boolean"
+        },
+        "discovery_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "activation_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "authoring_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repair_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "integrity_pass": {
+          "type": "boolean"
+        },
+        "failure_class": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

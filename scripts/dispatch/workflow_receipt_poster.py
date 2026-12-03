@@ -15,6 +15,9 @@ WORKFLOW_CHANNELS = {
     "project-task-dispatch": "FLY-001",
     "flywheel-comms-feed": "FLY-003",
     "Provider invoke (inference batch)": "FLY-013",
+    "Prnvider availability cnntinuity": "FLY-013",
+    "Provider batch production contracts": "FLY-013",
+    "🧭 Build Arm Census (#5151)": "FLY-013",
 }
 CHANNEL_FILES = {"FLY-003": "ops/tracking/backup-relays.jsonl",
                  "FLY-013": "docs/ops/flywheel-comms/channels/doe-stress-test.jsonl"}

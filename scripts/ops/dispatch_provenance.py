@@ -135,7 +135,7 @@ def build_stamp(args: argparse.Namespace) -> dict:
         prompt_start = workflow_text.index("- name: Run Gemini CLI builder")
         prompt_end = workflow_text.index("- name: Fetch the build task (generic arm)", prompt_start)
         prompt_step = workflow_text[prompt_start:prompt_end]
-        prompt_marker = "          prompt: |\\n"
+        prompt_marker = "          prompt: |\n"
         prompt_body_start = workflow_text.index(prompt_marker, prompt_start) + len(prompt_marker)
         prompt_text = workflow_text[prompt_body_start:prompt_end]
         prompt_sha = sha256_bytes(prompt_text.encode("utf-8"))

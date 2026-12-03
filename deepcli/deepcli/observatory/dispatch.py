@@ -28,9 +28,18 @@ GEMINI_FREE_MODEL_CANDIDATES = {"gemini-2.5-flash", "gemini-2.0-flash"}
 
 
 def assert_decision_free_only(provider: str, model: str,
-                              allow_paid: bool) -> None:
-    if allow_paid or provider != "gemini":
+                              base_url: str, allow_paid: bool) -> None:
+    if allow_paid:
         return
+    if provider != "gemini":
+        raise SystemExit(
+            f"free_only: decision provider {provider!r} is outside the "
+            "approved free-tier decision routes (gemini); use --allow-paid "
+            "only with explicit owner approval")
+    if base_url:
+        raise SystemExit(
+            "free_only: custom decision endpoints require explicit owner "
+            "approval through --allow-paid")
     selected = model or "gemini-2.5-flash"
     if selected not in GEMINI_FREE_MODEL_CANDIDATES:
         raise SystemExit(
@@ -104,7 +113,7 @@ async def _run(args) -> dict:
     rubric = json.loads(args.rubric) if args.rubric else DEFAULT_RUBRIC
     if args.decide or args.decide_only:
         assert_decision_free_only(
-            args.decide_provider, args.decide_model, args.allow_paid)
+            args.decide_provider, args.decide_model, args.decide_url, args.allow_paid)
 
     if args.decide_only:
         dec = await decide_check(args.prompt, rubric,

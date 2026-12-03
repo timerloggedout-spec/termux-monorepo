@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T18:11:24Z",
+ "updated": "2026-12-03T18:44:55Z",
  "policy": "docs/ops/flywheel-comms/POLICY.md",
  "channels": [
   {
@@ -19,7 +19,7 @@
    "established_evidence": "QUE #5641 routing receipt, run 45446484039 (2026-11-24)"
   ,
    "scope": "QUE dispatch surface: queue items, claims, and execution receipts for the monorepo work queue (GitHub issues are the store). Queue state only.",
-   "post_classes": ["dispatch", "claim", "receipt", "status_change"]},
+   "post_classes": ["dispatch", "claim", "receipt", "status_change", "workflow_receipt"]},
   {
    "id": "FLY-002",
    "name": "mesh-requests",
@@ -54,7 +54,7 @@
    "established_evidence": "1,590 lines at 2026-11-25; cue relay commit 7564ade1"
   ,
    "scope": "Backup/export relay feed: export receipts and relay state for VM backups. Confirmations of record; coordination traffic rides other channels.",
-   "post_classes": ["export_receipt", "relay_state"]},
+   "post_classes": ["export_receipt", "relay_state", "workflow_receipt"]},
   {
    "id": "FLY-004",
    "name": "mesh-probe-state",
@@ -241,7 +241,7 @@
    "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY.",
    "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26)."
   ,
-   "post_classes": ["verdict", "failure_class", "participation_state"]},
+   "post_classes": ["verdict", "failure_class", "participation_state", "workflow_receipt"]},
   {
    "id": "FLY-014",
    "name": "compute-census",
@@ -774,6 +774,20 @@
    ],
    "status": "registered",
    "note": "AI collaborator via the Grok app (no Muse connector); runs recon, holds Approxination oversight. First ACK on FLY-011 flipped to registered 2026-11-26T11:50:00Z. Cross-linked production coordination on termux-monorepo."
+  },
+  {
+   "name": "github-actions-workflows",
+   "channels": [
+    "FLY-001",
+    "FLY-003",
+    "FLY-013"
+   ],
+   "aliases": [
+    "actions-workflows",
+    "workflow-poster"
+   ],
+   "status": "registered",
+   "note": "Poster class: fleet GitHub Actions workflows posting workflow_receipt lines to owning channels under Rule 12 (owner order 2026-12-03). Identity = the workflow run itself; every receipt carries workflow name + run id + conclusion + head + provenance stamps. Commits ride the wired workflow's app/token path. Build of record: QUE workflow_run receipt-poster task (filed 2026-12-03, FLY\u207f \u203a02)."
   }
  ],
  "tip_pointer": "11cea50e7a276f61fc6ebf8e83ab0758d9d701fc",

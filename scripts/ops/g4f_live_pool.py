@@ -256,10 +256,12 @@ def build_pool(
     db_only = len(set(db_rows) - universe_keys)
     fingerprint_universe = dict(universe)
     fingerprint_universe.pop("generated_at", None)
+    fingerprint_probe_state = dict(probe_state)
+    fingerprint_probe_state.pop("updated_at", None)
     fingerprint_input = {
         "universe": fingerprint_universe,
         "endpoints_db_sha256": db_digest,
-        "probe_state": probe_state,
+        "probe_state": fingerprint_probe_state,
         "max_age_hours": max_age_hours,
     }
     canonical = json.dumps(fingerprint_input, sort_keys=True, separators=(",", ":")).encode()

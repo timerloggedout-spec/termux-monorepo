@@ -76,3 +76,11 @@ n8n is an adapter. It does not replace GitHub, Actions, SHE reducers, or the sna
 - Hex is optional.
 - n8n is optional.
 - Render is not a free-scope dependency.
+
+## Environment Stats — separate VM telemetry page
+
+- Page route: `/environment-stats/` on the repository Pages site.
+- Source contract: `docs/ENVIRONMENT-STATS.md`.
+- Generator: `scripts/ops/build_environment_stats.py`.
+- Dispatch provenance union: `docs/BUILD-DISPATCH-PROVENANCE.schema.json`.
+- The page projects Muse VM measurements into a static, sanitized view; SHE remains the authoritative snapshot and evidence-reduction surface.

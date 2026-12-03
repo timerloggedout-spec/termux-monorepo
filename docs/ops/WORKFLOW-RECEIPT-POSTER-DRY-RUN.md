@@ -49,7 +49,7 @@ Payload:
 Exact issue-comment body:
 
 ```text
-workflow_receipt · channel=FLY-001 · workflow=undefined · run_id=610001 · attempt=1 · conclusion=success · head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
+workflow_receipt · channel=FLY-001 · workflow=dispatch-watchdog · run_id=610001 · attempt=1 · conclusion=success · head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
 
 <!-- workflow-receipt:610001:1 -->
 ```
@@ -73,7 +73,7 @@ Payload:
 Exact issue-comment body:
 
 ```text
-workflow_receipt · channel=FLY-001 · workflow=undefined · run_id=610002 · attempt=1 · conclusion=failure · head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
+workflow_receipt · channel=FLY-001 · workflow=dispatch-watchdog · run_id=610002 · attempt=1 · conclusion=failure · head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
 
 <!-- workflow-receipt:610002:1 -->
 ```
@@ -97,7 +97,7 @@ Payload:
 Exact issue-comment body:
 
 ```text
-workflow_receipt · channel=FLY-001 · workflow=undefined · run_id=610003 · attempt=1 · conclusion=cancelled · head=cccccccccccccccccccccccccccccccccccccccc · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
+workflow_receipt · channel=FLY-001 · workflow=dispatch-watchdog · run_id=610003 · attempt=1 · conclusion=cancelled · head=cccccccccccccccccccccccccccccccccccccccc · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]
 
 <!-- workflow-receipt:610003:1 -->
 ```
@@ -195,7 +195,7 @@ Payload:
 Exact JSONL line:
 
 ```json
-{"body":"workflow_receipt · channel=FLY-013 · workflow=undefined · run_id=613001 · attempt=1 · conclusion=success · head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"success","event":"workflow_receipt","from":"github-actions-workflows","head":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613001,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
+{"body":"workflow_receipt · channel=FLY-013 · workflow=Provider invoke (inference batch) · run_id=613001 · attempt=1 · conclusion=success · head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"success","event":"workflow_receipt","from":"github-actions-workflows","head":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613001,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
 ```
 
 ### failure
@@ -217,7 +217,7 @@ Payload:
 Exact JSONL line:
 
 ```json
-{"body":"workflow_receipt · channel=FLY-013 · workflow=undefined · run_id=613002 · attempt=1 · conclusion=failure · head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"failure","event":"workflow_receipt","from":"github-actions-workflows","head":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613002,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
+{"body":"workflow_receipt · channel=FLY-013 · workflow=Provider invoke (inference batch) · run_id=613002 · attempt=1 · conclusion=failure · head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"failure","event":"workflow_receipt","from":"github-actions-workflows","head":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613002,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
 ```
 
 ### cancelled
@@ -239,7 +239,7 @@ Payload:
 Exact JSONL line:
 
 ```json
-{"body":"workflow_receipt · channel=FLY-013 · workflow=undefined · run_id=613003 · attempt=1 · conclusion=cancelled · head=cccccccccccccccccccccccccccccccccccccccc · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"cancelled","event":"workflow_receipt","from":"github-actions-workflows","head":"cccccccccccccccccccccccccccccccccccccccc","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613003,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
+{"body":"workflow_receipt · channel=FLY-013 · workflow=Provider invoke (inference batch) · run_id=613003 · attempt=1 · conclusion=cancelled · head=cccccccccccccccccccccccccccccccccccccccc · provenance[inference_provider=openai ; model=gpt-6 ; doe_pool_tournament_arm=arm-b ; context_available=available ; routing=provider-invoke ; prompt_tool_refs=prompt:dispatch-v2;tools:provider-invoke]","conclusion":"cancelled","event":"workflow_receipt","from":"github-actions-workflows","head":"cccccccccccccccccccccccccccccccccccccccc","provenance":{"inference_provider":"openai","model":"gpt-6","doe_pool_tournament_arm":"arm-b","context_available":"available","routing":"provider-invoke","prompt_tool_refs":"prompt:dispatch-v2;tools:provider-invoke"},"run_attempt":1,"run_id":613003,"ts":"2026-12-03T20:00:00Z","workflow":"Provider invoke (inference batch)"}
 ```
 
 ## Behavior matrix

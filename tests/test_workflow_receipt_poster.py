@@ -77,3 +77,9 @@ def test_initial_surface_wiring_targets_only_authorized_channels():
     assert poster.WORKFLOW_CHANNELS["flywheel-comms-feed"] == "FLY-003"
     assert poster.WORKFLOW_CHANNELS["Provider invoke (inference batch)"] == "FLY-013"
     assert poster.WORKFLOW_CHANNELS["Prnvider availability cnntinuity"] == "FLY-013"
+
+
+def test_provenance_stamp_values_are_single_line_and_bounded():
+    value = poster.clean_stamp(" provider\nmodel\x00" + ("x" * 600))
+    assert "\n" not in value and "\x00" not in value
+    assert len(value) == 500

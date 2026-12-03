@@ -77,7 +77,7 @@ def sandbox(tmp_path, free_mb, with_queue_env=True):
     (repo / "scripts/termux-resource-snapshot.sh").write_text(
         f"#!/bin/sh\\nprintf 'storage_available_mib={free_mb}\\\\nstatus=OK\\\\n'\\n")
     (repo / "scripts/termux/run-deepagent-task.sh").write_text(
-        "#!/bin/sh\\necho '{\\"schema_version\\":1,\\"completion_status\\":\\"completed\\",\\"exit_code\\":0}'\\n")
+        "#!/bin/sh\necho '{\"schema_version\":1,\"completion_status\":\"completed\",\"exit_code\":0}'\n")
     (home / ".config/tmx-device/identity.env").write_text(
         f"TERMUX_DEVICE_ID=tmx-node-test1\\nTERMUX_MONOREPO_ROOT={repo}\\n")
     subprocess.run(["git", "init", "-b", "master", str(repo)], check=True, capture_output=True)

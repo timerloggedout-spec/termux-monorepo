@@ -235,6 +235,9 @@ class WorkflowContractTests(unittest.TestCase):
         required = set(schema["required"])
         self.assertTrue({"provider_model", "doe_arm", "actions_run_ids", "routing",
                          "context_available", "prompt_refs", "tool_refs", "preflight_stamp"}.issubset(required))
+        context_required = set(schema["properties"]["context_available"]["required"])
+        self.assertTrue({"task_title_sha256", "task_title_bytes", "task_body_sha256",
+                         "task_body_bytes", "reference_bytes_total", "available_bytes_total"}.issubset(context_required))
 
     def test_canonical_pages_publisher_includes_environment_stats(self):
         workflow = (ROOT / ".github/workflows/tribute-dashboard-deploy.yml").read_text()

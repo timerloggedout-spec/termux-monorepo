@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import stat
 import tempfile
 import unittest
 import zipfile
@@ -45,6 +46,29 @@ class Cmp1CensusTests(unittest.TestCase):
             package = root / "unsafe.skill"
             with zipfile.ZipFile(package, "w") as archive:
                 archive.writestr("../SKILL.md", GOOD)
+            record = CMP1.package_inventory(package, root)
+            self.assertFalse(record["package_valid"])
+            self.assertEqual(record["integrity_error"], "unsafe_path")
+
+    def test_package_inventory_marks_windows_drive_paths_as_invalid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "windows-path.skill"
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr("C:/SKILL.md", GOOD)
+            record = CMP1.package_inventory(package, root)
+            self.assertFalse(record["package_valid"])
+            self.assertEqual(record["integrity_error"], "unsafe_path")
+
+    def test_package_inventory_marks_symlink_members_as_invalid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "symlink.skill"
+            info = zipfile.ZipInfo("SKILL.md")
+            info.create_system = 3
+            info.external_attr = (stat.S_IFLNK | 0o777) << 16
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr(info, "target")
             record = CMP1.package_inventory(package, root)
             self.assertFalse(record["package_valid"])
             self.assertEqual(record["integrity_error"], "unsafe_path")

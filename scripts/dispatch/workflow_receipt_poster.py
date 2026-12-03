@@ -82,6 +82,11 @@ def authorization_reasons(channel_id: str, row: dict | None, peer: dict | None) 
         reasons.append("channel lifecycle status is " + str(row.get("status")))
     return reasons
 
+def clean_stamp(value: Any) -> str:
+    if isinstance(value, list):
+        value = ";".join(str(item) for item in value if str(item).strip())
+    return " ".join(str(value).replace("\x00", " ").split())[:500]
+
 def load_provenance(directory: Path, run: dict) -> dict[str, str]:
     run_id, attempt = str(run.get("id", "")), str(run.get("run_attempt", ""))
     candidates = [directory / "workflow-provenance.json"] + list(directory.glob("**/workflow-provenance.json"))
@@ -100,10 +105,8 @@ def load_provenance(directory: Path, run: dict) -> dict[str, str]:
             if isinstance(stamps, dict):
                 result = {}
                 for field in PROVENANCE_FIELDS:
-                    value = stamps.get(field)
-                    if isinstance(value, list):
-                        value = ";".join(str(item) for item in value if str(item).strip())
-                    result[field] = str(value).strip() if value is not None and str(value).strip() else "UNDECLARED_AT_SOURCE_DISPATCH"
+                    value = clean_stamp(stamps.get(field, ""))
+                    result[field] = value or "UNDECLARED_AT_SOURCE_DISPATCH"
                 return result
     reason = "UNDECLARED_AT_SOURCE_DISPATCH (matching provenance artifact unavailable)"
     return {field: reason for field in PROVENANCE_FIELDS}

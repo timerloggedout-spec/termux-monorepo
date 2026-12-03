@@ -208,7 +208,7 @@ def test_sync_root_inside_checkout_defers_claim(tmp_path):
         r = run_poller(home, url, {"TMX_SYNC_ROOT": str(repo / ".sync")})
         assert r.returncode == 0
         assert stub.claims == 0
-        assert "sync/work roots must remain outside the tracked checkout" in r.stderr
+        assert "sync root overlaps tracked checkout" in r.stderr
     finally:
         srv.shutdown()
 

@@ -30,6 +30,15 @@ class Decision:
     raw: Any = None
 
 
+class DecisionResponseError(ValueError):
+    def __init__(self, message: str, tokens_in: int, tokens_out: int,
+                 latency_ms: int):
+        super().__init__(message)
+        self.tokens_in = tokens_in
+        self.tokens_out = tokens_out
+        self.latency_ms = latency_ms
+
+
 def _decision_schema(questions: dict) -> dict:
     properties = {}
     for name, question in questions.items():
@@ -159,16 +168,25 @@ class Adapter(BaseAdapter):
         candidates = data.get("candidates") or []
         parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
         raw_text = "".join(p.get("text", "") for p in parts)
-        if not raw_text:
-            raise ValueError("Gemini response contained zero decision JSON")
-        decoded = json.loads(raw_text)
-        answers = _validate_answers(decoded.get("answers"), questions)
         usage = data.get("usageMetadata") or {}
+        tokens_in = int(usage.get("promptTokenCount", 0))
+        tokens_out = int(usage.get("candidatesTokenCount", 0))
+        if not raw_text:
+            raise DecisionResponseError(
+                "Gemini response contained zero decision JSON",
+                tokens_in, tokens_out, latency_ms)
+        try:
+            decoded = json.loads(raw_text)
+            answers = _validate_answers(decoded.get("answers"), questions)
+        except (json.JSONDecodeError, ValueError, AttributeError) as exc:
+            raise DecisionResponseError(
+                f"Gemini decision response validation failed: {exc}",
+                tokens_in, tokens_out, latency_ms) from exc
         return Decision(
             answers=answers,
             model=data.get("modelVersion", self.model),
-            tokens_in=int(usage.get("promptTokenCount", 0)),
-            tokens_out=int(usage.get("candidatesTokenCount", 0)),
+            tokens_in=tokens_in,
+            tokens_out=tokens_out,
             latency_ms=latency_ms,
             raw=data,
         )

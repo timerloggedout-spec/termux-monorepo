@@ -29,6 +29,13 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 6. Use [`docs/proposals/active/notation-sets/SIGLARY-STANDARD.md`](docs/proposals/active/notation-sets/SIGLARY-STANDARD.md), [`docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`](docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md), and [`scripts/ci/validate_siglary_mandate.py`](scripts/ci/validate_siglary_mandate.py) for canonical mapping and enforcement.
 7. Use the [Flywheel channel Registry](docs/ops/flywheel-comms/REGISTRY.json) for channel and peer enrollment/metadata; route each active workstream through its registered FLY-NNN store and protocol.
 
+## Flywheel issue and PR routes
+
+- Route Brain/CNS issues #5501, #5551, #5588, #5641, #5688–#5703, and #5929 through registered [FLY-018 — Cadence Brain/CNS](docs/ops/flywheel-comms/channels/cadence-brain-cns.md).
+- Route Fleet-Swarm rename issue #5584 through registered [FLY-019 — Fleet Rename Migration](docs/ops/flywheel-comms/channels/fleet-rename-migration.md). Treat PR cross-references as context only unless GitHub identifies an explicit closing relationship.
+- Keep the [issue↔PR relationship map](docs/ops/flywheel-comms/issue-pr-map.md) separate from [FLY-022 — PR Completion](docs/ops/flywheel-comms/channels/pr-completion.md), the repository-wide open-PR census and completion slate.
+- Route scoped per-PR channel creation through the [FLY-022 owner-facing channel-creation record](docs/ops/flywheel-comms/pr-channel-creation-requests.md), separate from the census. Keep per-PR channels distinct from [FLY-024 — PR Groups](docs/ops/flywheel-comms/channels/pr-groups.md). Record each assigned ID, Registry row, protocol, store, and announcement; retain proposed status until a round-trip ACK and reader cadence evidence satisfy the Registry policy.
+
 ## Execution contract
 
 - Target `master` for integration work; use `master-staging` when the active lane names it.

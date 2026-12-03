@@ -34,6 +34,7 @@ The validator accepts `device-release-evidence/v1` JSON:
   "observed_at": "2026-12-03T19:00:00Z",
   "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evidence_bundle_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
   "android_sdk": 35,
   "abi": "arm64-v8a",
   "termux_version": "0.118.3",
@@ -54,6 +55,7 @@ The example values are fixture values. Replace them with the exact release sourc
 ```bash
 python3 scripts/ci/device_release_gate.py \
   --receipt /path/to/device-release-evidence.json \
+  --evidence-bundle /path/to/device-evidence.zip \
   --target-device-id tmx-node-primary \
   --artifact-sha256 <release-artifact-sha256> \
   --source-sha <release-source-commit-sha> \
@@ -61,7 +63,7 @@ python3 scripts/ci/device_release_gate.py \
   --json
 ```
 
-The default freshness window is 72 hours. The validator checks the target binding, digest binding, timezone-aware observation time, Android runtime metadata, privacy field exclusions, safe relative evidence references, and all four required checks.
+The default freshness window is 72 hours. The validator checks the active registry target, source and artifact bindings, evidence-bundle SHA-256, timezone-aware observation time, Android runtime metadata, privacy field exclusions, safe relative evidence references, archive membership for every required check, and all four check results.
 
 An emulator receipt passes only when the requested target class is `emulator`. A physical-device target requires `physical_device` evidence.
 
@@ -82,4 +84,4 @@ Remote CI remains the reproducible build and deterministic validation plane. Ter
 
 ## Integration boundary
 
-The reusable workflow `.github/workflows/device-release-evidence.yml` validates receipts through manual dispatch or `workflow_call`. Release callers remain to be wired with the exact artifact digest, source SHA, device ID, and receipt before publication. Existing release publication behavior remains unchanged in this slice.
+The reusable workflow `.github/workflows/device-release-evidence.yml` validates receipts through manual dispatch or `workflow_call` and fetches a public GitHub evidence ZIP. The APK lane consumes the same validator through `.github/workflows/apk-device-release-promote.yml`: it checks the prerelease tag/source, production signing mode, exact APK digest, active device ID, receipt freshness, and evidence archive before promoting the prerelease.

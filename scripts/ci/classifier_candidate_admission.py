@@ -12,18 +12,18 @@ def build_report(registry: dict[str, Any], catalog: dict[str, Any]) -> dict[str,
     entries = {item["id"]: item for item in catalog.get("entries", [])}
     rows = []
     for candidate in registry.get("candidates", []):
-        if candidate.get("kind") == "local":
-            disposition = "incumbent_baseline"
-            eligible = True
-        elif candidate.get("qualification_state") == "unclassified":
+        state = candidate.get("operational_state")
+        if candidate.get("qualification_state") == "unclassified":
             disposition = "awaiting_capability_qualification"
             eligible = False
+        elif state == "blocked_paid_owner_gate":
+            disposition, eligible = "requires_owner_paid_approval", False
+        elif candidate.get("kind") == "local":
+            disposition = "incumbent_baseline"
+            eligible = True
         else:
-            state = candidate.get("operational_state")
             if state == "evaluated_self_hosted" and candidate.get("adapter_status") == "available":
                 disposition, eligible = "replication_candidate", True
-            elif state == "blocked_paid_owner_gate":
-                disposition, eligible = "requires_owner_paid_approval", False
             elif state == "trial_candidate_composition_required":
                 disposition, eligible = "requires_serving_composition", False
             elif state == "trial_candidate_host_blocked":

@@ -1455,3 +1455,27 @@ proposals:
       - proposal-lifecycle
       - repo-gate
       - termux-smoke
+
+  - id: que-execution-route-schema
+    title: "QUE execution-route completion schema and validator"
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/que-execution-route-schema/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+      - id: ChatGPT
+        role: author+executor
+        status: executing
+    related_issues:
+      - 6010
+    related_prs:
+      - 6032
+    related_branches:
+      - feat/que-6010-execution-route-schema
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

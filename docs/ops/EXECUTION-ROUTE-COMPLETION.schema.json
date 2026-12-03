@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/EXECUTION-ROUTE-COMPLETION.schema.json",
+  "title": "QUE Execution Route Completion",
+  "description": "A COMPLETE result requires provider execution through GitHub Actions and a pre-flight headroom stamp bound to the selected arm. Seat execution is always a DEVIATION.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "completion_id",
+    "task_ref",
+    "completion_status",
+    "completed_at",
+    "route_class"
+  ],
+  "properties": {
+    "schema": {
+      "const": "execution-route-completion/v1"
+    },
+    "completion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completion_status": {
+      "enum": [
+        "COMPLETE",
+        "DEVIATION",
+        "FAILED"
+      ]
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "route_class": {
+      "enum": [
+        "provider-actions",
+        "seat-executed",
+        "unknown"
+      ]
+    },
+    "dispatched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "preflight_stamp": {
+      "$ref": "#/$defs/preflightStamp"
+    },
+    "deviation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason_codes"
+      ],
+      "properties": {
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "seat-executed",
+              "missing-provider",
+              "missing-model",
+              "missing-actions-run-ids",
+              "missing-preflight-stamp",
+              "preflight-after-dispatch",
+              "preflight-arm-mismatch",
+              "preflight-provider-mismatch",
+              "preflight-model-mismatch",
+              "preflight-run-mismatch",
+              "headroom-insufficient",
+              "headroom-unknown",
+              "invalid-route-class",
+              "missing-completion-identity",
+              "preflight-quota-class-missing",
+              "invalid-completion-timestamp",
+              "missing-arm-id",
+              "completion-before-dispatch"
+            ]
+          }
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm_id",
+        "provider",
+        "model",
+        "actions"
+      ],
+      "properties": {
+        "arm_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workflow_run_ids"
+          ],
+          "properties": {
+            "workflow_run_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "preflightStamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "captured_at",
+        "arm_id",
+        "provider",
+        "model",
+        "workflow_run_id",
+        "quota_class",
+        "headroom"
+      ],
+      "properties": {
+        "schema": {
+          "const": "execution-route-preflight/v1"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "arm_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow_run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quota_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headroom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "available",
+            "required",
+            "unit"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "sufficient",
+                "insufficient",
+                "unknown"
+              ]
+            },
+            "available": {
+              "type": "number",
+              "minimum": 0
+            },
+            "required": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "completion_status": {
+            "const": "COMPLETE"
+          }
+        },
+        "required": [
+          "completion_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "dispatched_at",
+          "execution",
+          "preflight_stamp"
+        ],
+        "properties": {
+          "route_class": {
+            "const": "provider-actions"
+          },
+          "preflight_stamp": {
+            "properties": {
+              "headroom": {
+                "properties": {
+                  "status": {
+                    "const": "sufficient"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "route_class": {
+            "const": "seat-executed"
+          }
+        },
+        "required": [
+          "route_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "completion_status": {
+            "const": "DEVIATION"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "completion_status": {
+            "const": "DEVIATION"
+          }
+        },
+        "required": [
+          "completion_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "deviation"
+        ]
+      }
+    }
+  ]
+}

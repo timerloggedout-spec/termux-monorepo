@@ -1,0 +1,55 @@
+name: flywheel-comms-feed
+
+# Regenerates docs/ops/flywheel-comms/feed.json from REGISTRY.json +
+# channels/*.jsonl via scripts/ops/flywheel_comms_feed.py (QUE #6006).
+# Cadence: on push to the comms tree, every 6 hours, and on demand.
+# The generator fails closed on any email-pattern string in the output
+# (privacy gate, COMMS-INDEX label-only rule).
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/ops/flywheel-comms/**"
+      - "!docs/ops/flywheel-comms/feed.json"
+      - "scripts/ops/flywheel_comms_feed.py"
+      - ".github/workflows/flywheel-comms-feed.yml"
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flywheel-comms-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mint Swarm App token (SEC-03)
+        id: app-token
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_SWARM_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 1
+      - name: Generate feed (privacy gate enforced by the generator)
+        run: python3 scripts/ops/flywheel_comms_feed.py
+      - name: Commit feed if changed
+        run: |
+          if git diff --quiet -- docs/ops/flywheel-comms/feed.json; then
+            echo "feed unchanged"
+            exit 0
+          fi
+          git config user.name "termux-fleet-swarm[bot]"
+          git config user.email "termux-fleet-swarm[bot]@users.noreply.github.com"
+          git add docs/ops/flywheel-comms/feed.json
+          git commit -m "chore(flywheel-comms): regenerate feed.json"
+          git push

@@ -162,6 +162,14 @@ class LogicalEndpointPool:
                 "transport_count": len(self._transports),
                 "max_endpoints": self.max_endpoints,
                 "max_transports": self.max_transports,
-                "endpoints": [asdict(self._endpoints[k]) for k in sorted(self._endpoints)],
+                "endpoints": [
+                    {
+                        "endpoint_id": self._endpoints[k].endpoint_id,
+                        "origin": self._endpoints[k].origin,
+                        "quota_class": self._endpoints[k].quota_class,
+                        "transport_id": self._endpoints[k].transport_id,
+                    }
+                    for k in sorted(self._endpoints)
+                ],
                 "transports": [asdict(self._transports[k]) for k in sorted(self._transports)],
             }

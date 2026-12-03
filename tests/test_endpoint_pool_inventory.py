@@ -112,5 +112,30 @@ class EndpointPoolInventoryTests(unittest.TestCase):
             parse_provider_config('llm_providers:\n  alpha:\n    endpoints:\n      chat: "/chat"\n')
 
 
+    def test_provider_config_parser_rejects_malformed_endpoint_indentation(self):
+        with self.assertRaisesRegex(ValueError, "endpoint declaration"):
+            parse_provider_config('llm_providers:\n  alpha:\n    base_url: "https://alpha.example.test"\n    endpoints:\n       chat: "/chat"\n')
+
+    def test_g4f_snapshot_rejects_non_object_endpoint_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".github/connectors").mkdir(parents=True)
+            (root / "data/g4f-working").mkdir(parents=True)
+            (root / ".github/connectors/llm_providers.yaml").write_text("llm_providers:\n", encoding="utf-8")
+            (root / "data/g4f-working/working-endpoints.json").write_text(json.dumps({"endpoints": [None]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "G4F snapshot"):
+                build_inventory(root, catalog_endpoints={}, admission_endpoints={})
+
+    @unittest.skipUnless((Path(__file__).resolve().parents[1] / ".github/connectors/llm_providers.yaml").is_file(), "requires repository checkout")
+    def test_repository_static_endpoint_maps_load_without_network(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        result = build_inventory(repo_root)
+        self.assertEqual(result["schema"], "endpoint-pool-inventory/v1")
+        self.assertGreater(result["summary"]["declared_logical_endpoint_count"], 0)
+        self.assertGreater(result["summary"]["unique_origin_count"], 0)
+        self.assertEqual(result["runtime_observation"]["status"], "unobserved")
+        self.assertEqual(result["safety"]["network_requests"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

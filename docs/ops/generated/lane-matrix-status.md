@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-03T23:35:46Z)
+# Lane matrix status (2026-12-03T23:37:33Z)
 
-- Master: `574e833e8b5f4df71bc2de39274a964ff6680409`
+- Master: `44e52e7541d2db5d83cedc76cd6fd923f9f0b577`
 - Open PRs: **624**
 - Oldest: #47 (120.33d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -24,7 +24,7 @@
 |---:|-----:|------|---------|-------|
 | #1436 | 43.71 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 33.31 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
-| #4069 | 30.8 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
+| #4069 | 30.81 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 30.12 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 29.46 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 27.36 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
@@ -47,10 +47,10 @@
 | #1495 | 42.88 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 42.64 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 42.64 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
-| #1516 | 42.63 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
+| #1516 | 42.64 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 42.62 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 42.61 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
-| #1541 | 42.49 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
+| #1541 | 42.5 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 41.94 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 40.86 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 40.85 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |

@@ -111,6 +111,25 @@ jobs:
               print("Non-strict mode: recording failures without changing routing policy.")
           PY
 
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: "provider catalog set (availability-only)"
+          RECEIPT_MODEL: "not_applicable: no inference"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "provider availability probe"
+          RECEIPT_CONTEXT_AVAILABLE: "configured provider credential presence + public catalog probes"
+          RECEIPT_ROUTING: "workflow_dispatch"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/provider_availability_probe.py; .github/workflows/provider-availability.yml"
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: \${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Publish immutable health evidence
         if: always()
         uses: actions/upload-artifact@v4.6.2

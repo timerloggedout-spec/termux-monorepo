@@ -208,6 +208,9 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
             except subprocess.TimeoutExpired:
                 TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker cancelled at deadline", context={**corr, "event": "cancelled", "outcome": "cancel"})
                 raise RuntimeError("Rust worker exceeded its execution deadline and was terminated") from None
+            except OSError:
+                TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker could not be started", context={**corr, "event": "error", "outcome": "failure"})
+                raise
         # Worker stdout/stderr may contain prompts, credentials, or upstream output. Keep it private.
         path = Path(state) / "result.json"
         try:
@@ -216,6 +219,7 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
             TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker returned invalid result", context={**corr, "event": "error", "outcome": "failure"})
             raise RuntimeError("Rust worker returned no valid JSON result") from None
         if not isinstance(response, dict):
+            TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker returned invalid result", context={**corr, "event": "error", "outcome": "failure"})
             raise RuntimeError("Rust worker returned an invalid result object")
         if proc.returncode != 0 or response.get("status") != "complete":
             status = str(response.get("status", "")).lower()
@@ -223,6 +227,7 @@ def run(config: Mapping[str, Any], *, binary: str | os.PathLike[str] | None = No
             TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker execution did not complete", context={**corr, "event": "error", "outcome": outcome})
             raise RuntimeError("Rust worker execution failed")
         if response.get("backend") != "swarms-rs" or "output" not in response:
+            TermuxTelemetryLogger.notify("CRITICAL", "swarms-rs", "Worker returned incomplete result", context={**corr, "event": "error", "outcome": "failure"})
             raise RuntimeError("Rust worker returned an incomplete success result")
         result.update(response)
         result["provider"] = cfg["provider"]

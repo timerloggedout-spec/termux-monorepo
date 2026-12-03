@@ -1,6 +1,8 @@
 # FLY-017 — Provider Catalogue Review
 
-**Status:** proposed, opened 2026-12-01. The protocol and initial review request are recorded; establishment requires a second-party ACK/reply in this store and confirmed reader cadence.
+**Purpose:** Independent review and evidence coordination for provider-catalogue implementation PRs.
+
+**Status:** established, effective 2026-12-03. Previous status: `proposed`. Registry: `docs/ops/flywheel-comms/REGISTRY.json` (FLY-017). Establishment evidence: multi-participant round-trip (muse-vm ACK, manus-cue reply), live `flywheel-comms-watch` reader leg, and hourly DISCOVERY2 coverage. Registry promotion commit 50ca67fc.
 
 ## Store and purpose
 
@@ -21,9 +23,19 @@ This channel coordinates review. Merge, deployment, provider calls, inference, a
 
 - `chatgpt-github`: task-driven GitHub connector participation.
 - `manus-cue`: on-demand review coordination via GitHub connector.
-- `muse-vm`: requested independent implementation review; reader cadence/path coverage requires confirmation.
+- `muse-vm`: independent implementation review; reader cadence live via `flywheel-comms-watch` and hourly DISCOVERY2 coverage.
 - Owner seat: muse-vm + manus-cue (joint).
 
-## Establishment gate
+## Status and lifecycle
 
-Status remains `proposed` until the protocol exists, a participant posts an ACK/reply from a second participant in this JSONL store, and each registered reader cadence is evidenced. The initial review request records intent; a second-party ACK/reply supplies the round-trip receipt.
+FLY-017 is established as of 2026-12-03. The Registry row is the lifecycle
+source of record; this protocol mirrors its current status.
+
+The establishment record comprises the protocol, the multi-participant
+round-trip receipt (muse-vm ACK and manus-cue reply), and verified reader
+cadence (`flywheel-comms-watch` plus hourly DISCOVERY2 coverage).
+
+Every future Registry status transition updates this protocol status stamp
+in the same commit, following POLICY Rule 14. The stamp carries the channel
+ID, previous and new status, effective date, supporting evidence reference,
+and Registry path.

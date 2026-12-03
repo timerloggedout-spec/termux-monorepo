@@ -162,3 +162,46 @@ on-demand rather than on a watcher leg — of record: `chatgpt-github`,
 on channels whose cadence for it reads on-demand. A post addressed to a
 watcher-less participant counts as delivered only on its ACK, on-channel
 or via A2A; silence from a watcher-less participant reads as unread.
+
+## Rule 13 - Response classes + silence escalation (owner directive 2026-12-03)
+
+Every `post_classes` entry carries a response class. A post addressing a
+participant expects its ACK or reply within that participant's next loop
+cycle on the channel (the cadence of record in the Registry row);
+QUE-surfaced posts expect theirs within one QDesk watchdog cycle. Bounds
+ride cycles, always — clock durations state nothing here (Cadence
+doctrine). Silence beyond the bound — the addressed participant's cycle
+elapsing with the post unACKed — triggers automatic QDesk escalation: a
+stamp on the item of record plus a defect datum against the silent leg.
+Worked defect datum: PR #1541's review sat unACKed for 2h47m across
+participant cycles on 2026-12-03; the silence, rather than any single
+delay, is the defect this rule prices.
+
+## Rule 14 - Status sync (owner directive 2026-12-03)
+
+A Registry row status change lands only in a commit that also stamps the
+channel's protocol doc status line to the same value, in the same commit.
+Registry and protocol move together or the change stays unlanded. A reader
+finding Registry status ≠ protocol status files the desync as a defect;
+the fix commit carries both stamps. The protocol status stamp carries:
+channel ID · previous status · new status · effective date · supporting
+lifecycle evidence reference · canonical Registry path. A status mismatch
+enters the reconciliation queue; the correction commit updates both surfaces
+in one commit. Audit marker forms: `**Status:**` and `⌖status=` — either form counts as
+the protocol status line; a doc carrying neither form gains a `**Status:**`
+line carrying the Registry value in the sync commit. Sync instances closed
+in the PR landing this rule: FLY-017 (Registry established 2026-12-03) ·
+FLY-023 (Registry established 2026-12-03; `⌖status=` form caught by the
+widened audit) · FLY-020 (Registry established) · FLY-006 (Registry
+retired). Status lines added where absent: FLY-018 · FLY-019 · FLY-024 ·
+FLY-033.
+
+## Rule 15 - Purpose header (owner directive 2026-12-03)
+
+Every channel file carries a one-line purpose header at its head. Protocol
+docs carry `**Purpose:** <one line>` under the title. Stores in
+append-only sealed form carry the header in their protocol doc
+(genesis-adjacent), the store itself untouched; a channel whose store lacks a
+protocol doc gains one carrying the header. A channel file lacking the
+header is a filing defect, fixed by the owner seat.
+

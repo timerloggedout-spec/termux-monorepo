@@ -1,5 +1,7 @@
 # FLY-015 — THUB-017 / MSM-005 Comparison
 
+**Purpose:** Evidence-only comparison of THUB-017 research and MSM-005 paper accounting across PR #1541.
+
 **Status:** proposed, opened 2026-11-26T14:13:23Z. This is a dedicated lane for the #1541/#1540 research-and-accounting comparison; it is not a FLY-005 or FLY-006 task filing.
 
 ## Store and purpose

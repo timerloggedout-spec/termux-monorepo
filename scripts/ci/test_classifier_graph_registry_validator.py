@@ -269,5 +269,11 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
         self.assertTrue(any("headlines.estate_units" in error for error in errors))
 
+    def test_feed_timestamp_compares_by_utc_calendar_day(self):
+        estate = copy.deepcopy(self.estate)
+        estate["generated_at"] = "2026-12-01T01:00:00+02:00"
+        errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
+        self.assertFalse(any("snapshot_date" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()

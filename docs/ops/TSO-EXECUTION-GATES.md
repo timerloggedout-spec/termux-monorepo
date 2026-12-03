@@ -55,3 +55,9 @@ Keep the per-run canonical EXPERIMENT record authoritative. Gate receipts comple
 ## Promotion invariant
 
 A candidate is promotion-eligible only when its required software, experiment, device (where applicable), privacy, safety, and ownership gates have explicit evidence. Device availability is required only for device-bound cohorts. Pure software tests remain runnable while a B160V is offline.
+## Device evidence freshness
+
+- Every device availability receipt records `observed_at`, the probe path, and the applicable freshness threshold.
+- The existing B160V origin-status lane defines a 45-minute heartbeat freshness boundary; retain its `OK`, `DEGRADED`, `DOWN`, and `UNKNOWN` semantics when that lane supplies the receipt.
+- Treat repository rendezvous manifests as historical state until a fresh device-originated observation arrives.
+- Preserve intermittent transport failures as availability evidence, separate from Brain correctness and repository CI.

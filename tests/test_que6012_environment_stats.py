@@ -93,6 +93,9 @@ class DispatchProvenanceTests(unittest.TestCase):
                 self.assertEqual(stamp["actions_run_ids"][0]["run_attempt"], 2)
                 self.assertEqual(stamp["provider_model"]["provider"], "baseten" if arm_id.startswith("baseten") else "google")
                 self.assertEqual(stamp["doe_arm"]["arm_id"], arm_id)
+                self.assertNotEqual(stamp["instance_key"], dispatch.NOT_ESTABLISHED)
+                self.assertTrue(stamp["prompt_refs"][0]["sha256"])
+                self.assertTrue(stamp["tool_refs"][0]["sha256"])
                 self.assertTrue(stamp["preflight_stamp"]["captured_at"])
 
     def test_incomplete_provider_is_rejected(self):

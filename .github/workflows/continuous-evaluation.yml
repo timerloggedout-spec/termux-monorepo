@@ -321,6 +321,10 @@ jobs:
             /tmp/model-performance/observations.ndjson
           if-no-files-found: ignore
 
+  # Actions quota accounting: every preflight/pilot dispatch runs this
+  # dispatch-only job (30-minute ceiling) and counts against the shared
+  # Actions quota, including runs that only produce a BLOCKED receipt.
+  # The job stays dispatch-only; no scheduled trigger is added.
   live-task-experiment:
     needs: discover
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.live_mode == 'preflight' || inputs.live_mode == 'pilot') }}
@@ -367,10 +371,24 @@ jobs:
           else
             exit "$COHORT_STATUS"
           fi
+          TOURNAMENT_MODEL=$(python3 - <<'PY'
+          import json
+          try:
+              catalog = json.load(open('/tmp/live-task-catalog.json', encoding='utf-8'))
+          except (OSError, ValueError):
+              catalog = {}
+          selection = catalog.get('selected_model') or catalog.get('doe_tournament_model')
+          print(selection if isinstance(selection, str) else '')
+          PY
+          )
+          MODEL_ARGS=()
+          if [ -n "$TOURNAMENT_MODEL" ]; then
+            MODEL_ARGS+=(--model "$TOURNAMENT_MODEL")
+          fi
           python3 -m scripts.model_selection_market.live_task_experiment \
             --mode "$LIVE_MODE" --catalog /tmp/live-task-catalog.json \
             --output /tmp/live-task-evidence --pairs-per-context "$TASK_PAIRS" \
-            --exclude-pr "$TARGET_NUMBER"
+            --exclude-pr "$TARGET_NUMBER" "${MODEL_ARGS[@]}"
       - name: Bind real-task evidence to candidate and workflow
         id: receipt
         if: always()

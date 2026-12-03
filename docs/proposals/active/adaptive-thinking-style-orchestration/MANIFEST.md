@@ -35,6 +35,13 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 - Preserve runtime route, quota, admission, queue-rank, and policy behavior throughout this increment.
 - Promotion remains an explicit owner decision.
 
+## Review log
+
+### 2026-12-03 — timerloggedout-spec
+
+- Disposition: accepted
+- Notes: Operator instruction authorizes the high-detail report, proposal registration, bounded documentation/schema implementation, and FLY-021 filing. Acceptance covers TSO-001; TSO-002 through TSO-004 retain their proposed status pending domain-owner review.
+
 ## Canonical dependencies
 
 - `CLAUDE.md`, `docs/proposals/registry.yaml`, `docs/proposals/PROCESS.md`

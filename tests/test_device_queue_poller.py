@@ -75,7 +75,7 @@ def sandbox(tmp_path, free_mb, with_queue_env=True):
     (home / ".config/tmx-device").mkdir(parents=True)
     (repo / "scripts/termux").mkdir(parents=True)
     (repo / "scripts/termux-resource-snapshot.sh").write_text(
-        f"#!/bin/sh\\nprintf 'storage_available_mib={free_mb}\\\\nstatus=OK\\\\n'\\n")
+        f"#!/bin/sh\nprintf 'storage_available_mib={free_mb}\\nstatus=OK\\n'\n")
     (repo / "scripts/termux/run-deepagent-task.sh").write_text(
         "#!/bin/sh\necho '{\"schema_version\":1,\"completion_status\":\"completed\",\"exit_code\":0}'\n")
     (home / ".config/tmx-device/identity.env").write_text(
@@ -179,7 +179,7 @@ def test_git_sync_updates_sidecar_mirror_without_touching_checkout(tmp_path):
         subprocess.run(["git", "clone", str(remote), str(second)], check=True, capture_output=True)
         subprocess.run(["git", "-C", str(second), "config", "user.name", "Device Queue Test"], check=True)
         subprocess.run(["git", "-C", str(second), "config", "user.email", "device-queue@example.invalid"], check=True)
-        (second / "remote-update.txt").write_text("remote update\\n")
+        (second / "remote-update.txt").write_text("remote update\n")
         subprocess.run(["git", "-C", str(second), "add", "remote-update.txt"], check=True)
         subprocess.run(["git", "-C", str(second), "commit", "-m", "remote update"], check=True, capture_output=True)
         subprocess.run(["git", "-C", str(second), "push"], check=True, capture_output=True)

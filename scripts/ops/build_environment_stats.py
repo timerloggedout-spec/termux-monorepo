@@ -175,7 +175,7 @@ def render_page(data: dict, manifest: dict) -> str:
 :root{{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#27364d;--ink:#e6edf7;--muted:#9fb0c7;--accent:#63b3ed;--green:#68d391;--orange:#f6ad55;--red:#fc8181}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}}main{{max-width:1180px;margin:auto;padding:32px 22px 48px}}h1{{font-size:clamp(1.8rem,4vw,2.8rem);margin:0}}p,.muted{{color:var(--muted)}}.top{{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}}.status{{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--green);white-space:nowrap}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:22px 0}}.kpi,.chart-card,.meta{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}}.kpi small{{display:block;color:var(--muted)}}.kpi strong{{font-size:1.55rem;display:block;margin-top:4px;font-variant-numeric:tabular-nums}}.charts{{display:grid;gap:16px}}.chart{{width:100%;height:auto;display:block;overflow:visible}}.axis-title{{fill:var(--ink);font-size:13px;font-weight:600}}.tick{{fill:var(--muted);font-size:11px}}.chart .grid{{stroke:var(--line);stroke-width:1}}.series{{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}}.available{{stroke:var(--green)}}.used{{stroke:var(--orange)}}.load{{stroke:var(--accent)}}.legend{{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;color:var(--muted);font-size:13px}}.legend-item{{display:inline-flex;gap:7px;align-items:center}}.swatch{{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor}}.swatch.available{{color:var(--green)}}.swatch.used{{color:var(--orange)}}.swatch.load{{color:var(--accent)}}.swatch.replacement{{color:var(--red)}}.swatch.restored{{color:var(--green)}}.timeline{{stroke:var(--line);stroke-width:2}}.marker{{stroke:var(--bg);stroke-width:2}}.marker.replacement{{fill:var(--red)}}.marker.restored{{fill:var(--green)}}.meta{{margin-top:20px;font-size:13px;overflow-wrap:anywhere}}footer{{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}}@media(max-width:620px){{main{{padding:22px 12px}}.top{{align-items:start;flex-direction:column}}.chart-card{{padding:10px}}}}
 </style></head><body><main>
-<header class="top"><div><p class="muted">MESH OBSERVABILITY · READ-ONLY</p><h1>Environment Stats</h1><p>VM capacity, memory pressure, system load and replacement cycles.</p></div><span class="status">SOURCE VERIFIED · {manifest['sample_count']} readings</span></header>
+<header class="top"><div><p class="muted">MESH OBSERVABILITY · READ-ONLY</p><h1>Environment Stats</h1><p>VM capacity, memory pressure, system load and replacement cycles.</p></div><span class="status">SOURCE VALIDATED · {manifest['sample_count']} readings</span></header>
 <section class="grid">
 <div class="kpi"><small>RAM available</small><strong>{latest['vm_ram_avail_gb']:.2f} GB</strong></div>
 <div class="kpi"><small>RAM used · derived</small><strong>{latest['vm_ram_used_gb']:.2f} GB</strong></div>
@@ -190,13 +190,19 @@ def render_page(data: dict, manifest: dict) -> str:
 </main></body></html>'''
 
 
-def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, minimum_replacements: int, source_ref: str) -> dict:
+def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, minimum_replacements: int, source_ref: str, max_age_minutes: int | None = 90) -> dict:
     readings, source_hash, source_ref = load_readings(availability, minimum_readings, source_ref)
     state_events, vm_hash = load_replacement_events(vm_state, 0)
     availability_events, _ = load_replacement_events(availability, 0)
     event_map = {(event["ts_utc"], event["event"]): event for event in state_events + availability_events}
     events = sorted(event_map.values(), key=lambda item: item["ts_utc"])
     first_ts, last_ts = readings[0]["ts_utc"], readings[-1]["ts_utc"]
+    latest_at = parse_timestamp(last_ts)
+    age_minutes = (datetime.now(timezone.utc) - latest_at).total_seconds() / 60
+    if age_minutes < -5:
+        raise ValueError("Latest availability reading is more than five minutes in the future")
+    if max_age_minutes is not None and age_minutes > max_age_minutes:
+        raise ValueError(f"Latest availability reading is stale: {age_minutes:.1f} minutes old; maximum is {max_age_minutes}")
     events = [event for event in events if first_ts <= event["ts_utc"] <= last_ts]
     replacement_count = sum(1 for event in events if event["event"] == "VM_REPLACED_OR_REBOOTED")
     if replacement_count < minimum_replacements:
@@ -211,6 +217,7 @@ def build(availability: Path, vm_state: Path, out: Path, minimum_readings: int, 
         "source_sha256": source_hash,
         "vm_state_sha256": vm_hash,
         "sample_count": len(readings),
+        "freshness_policy_minutes": max_age_minutes,
         "replacement_count": replacement_count,
         "restoration_count": sum(1 for event in events if event["event"] == "UNITS_RESTORED"),
         "first_sample_at": readings[0]["ts_utc"],
@@ -230,9 +237,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--min-readings", type=int, default=537)
     parser.add_argument("--min-replacements", type=int, default=1)
+    parser.add_argument("--max-age-minutes", type=int, default=90)
     parser.add_argument("--source-ref", default="Muse VM: ~/workspace/backend-mesh-resiliency/availability.jsonl")
     args = parser.parse_args(argv)
-    manifest = build(args.availability, args.vm_state, args.out, args.min_readings, args.min_replacements, args.source_ref)
+    manifest = build(args.availability, args.vm_state, args.out, args.min_readings, args.min_replacements, args.source_ref, args.max_age_minutes)
     print(json.dumps(manifest, sort_keys=True))
     return 0
 

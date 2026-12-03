@@ -148,6 +148,7 @@ class EnvironmentStatsTests(unittest.TestCase):
             data = json.loads((out / "environment-stats.json").read_text())
             self.assertEqual(manifest["sample_count"], 537)
             self.assertEqual(manifest["replacement_count"], 1)
+            self.assertEqual(manifest["replacement_event_sources"], ["vm-state.jsonl"])
             self.assertIn("RAM availability and use", page)
             self.assertIn("System load", page)
             self.assertIn("Replacement cycle markers", page)
@@ -171,6 +172,7 @@ class EnvironmentStatsTests(unittest.TestCase):
             availability.write_text("\n".join(rows + [json.dumps(marker)]) + "\n")
             manifest = stats.build(availability, vm_state, root / "site", 537, 1, "Muse VM: availability.jsonl")
             self.assertEqual(manifest["replacement_count"], 1)
+            self.assertEqual(manifest["replacement_event_sources"], ["availability.jsonl"])
 
     def test_stale_source_window_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -339,6 +339,25 @@ def validate_stamp(stamp: dict) -> None:
         raise ValueError("Available context references require SHA-256 and byte-size fingerprints")
     if not stamp["actions_run_ids"][0].get("run_id") or not stamp["actions_run_ids"][0].get("run_attempt"):
         raise ValueError("Actions run id and attempt are required at dispatch")
+    action_run = stamp["actions_run_ids"][0]
+    if not stamp.get("instance_key") or stamp["instance_key"] == NOT_ESTABLISHED:
+        raise ValueError("Resolved provider/model instance key is required at dispatch")
+    if stamp.get("provider") != stamp["provider_model"]["provider"] or stamp.get("model") != stamp["provider_model"]["model"]:
+        raise ValueError("Top-level and provider_model identities must agree")
+    if stamp.get("arm_id") != stamp["doe_arm"]["arm_id"] or stamp.get("arm") != stamp["doe_arm"]["arm_id"]:
+        raise ValueError("Top-level and DoE arm identities must agree")
+    if stamp.get("endpoint") != stamp["routing"]["endpoint_id"] or stamp.get("route_endpoint_id") != stamp["routing"]["endpoint_id"]:
+        raise ValueError("Top-level and routing endpoint identities must agree")
+    if stamp.get("run_id") != action_run["run_id"] or stamp.get("run", {}).get("run_id") != action_run["run_id"]:
+        raise ValueError("Actions run identity must agree across the stamp")
+    if stamp.get("run", {}).get("run_attempt") != action_run["run_attempt"]:
+        raise ValueError("Actions run attempt must agree across the stamp")
+    if not any(row["sha256"] == context["task_body_sha256"] and row["ref"].endswith(":issue-body") for row in stamp["prompt_refs"]):
+        raise ValueError("Prompt references must include the dispatch-time issue-body fingerprint")
+    if stamp.get("instance", {}).get("system_prompt") != {key: stamp["prompt_refs"][0][key] for key in ("ref", "sha256")}:
+        raise ValueError("Instance system prompt must match the first prompt reference")
+    if stamp.get("instance", {}).get("tools") != {key: stamp["tool_refs"][0][key] for key in ("ref", "sha256")}:
+        raise ValueError("Instance tools must match the first tool reference")
     if not stamp["prompt_refs"] or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in stamp["prompt_refs"]):
         raise ValueError("Prompt references require a ref and SHA-256 fingerprint")
     if not stamp["tool_refs"] or not all(row.get("ref") and len(row.get("sha256", "")) == 64 for row in stamp["tool_refs"]):

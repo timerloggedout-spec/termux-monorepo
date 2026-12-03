@@ -46,6 +46,10 @@ See [benchmark-plan.md](benchmark-plan.md) for ordered comparisons, sample sizes
 
 See [krakend-validation.md](krakend-validation.md) for the official schema review, verified configuration fields, CE runtime-validation status, and behavior caveats.
 
+## Runtime validation and CI
+
+See [runtime-runbook.md](runtime-runbook.md) for the exact CE 3.0.6 container check, container startup commands, and GitHub Actions protocol. The workflow runs the pinned image on `ubuntu-latest`, exercises deterministic upstream fixtures, and archives five direct/proxy measurement blocks.
+
 ## Operational caveats
 
 - Router rate limits apply per endpoint/client. The sample identifies clients by `X-Client-ID`; this is a lab convenience. Production identity should come from a trusted, validated identity source.

@@ -150,6 +150,16 @@ class EnvironmentStatsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "at least 537"):
                 stats.build(availability, vm_state, Path(tmp) / "site", 537, 1, "Muse VM: availability.jsonl")
 
+    def test_availability_log_can_supply_replacement_markers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            availability, vm_state = self.sources(root, replacement=False)
+            rows = availability.read_text().splitlines()
+            marker = {"ts_utc": json.loads(rows[2])["ts_utc"], "event": "VM_REPLACED_OR_REBOOTED"}
+            availability.write_text("\n".join(rows + [json.dumps(marker)]) + "\n")
+            manifest = stats.build(availability, vm_state, root / "site", 537, 1, "Muse VM: availability.jsonl")
+            self.assertEqual(manifest["replacement_count"], 1)
+
     def test_stale_source_window_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             availability, vm_state = self.sources(Path(tmp))

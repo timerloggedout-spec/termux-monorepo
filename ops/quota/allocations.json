@@ -45,6 +45,11 @@
       "id": "agentrouter.models",
       "date": "2026-11-05",
       "reason": "Catalog-only provider metadata. The registry row represents authenticated model-catalog visibility, not a quota entitlement or consumable balance; no account quota/reset source is documented. Excluded from quota allocation until a separate authoritative quota service is established."
+    },
+    {
+      "id": "local.bonsai_llama_server",
+      "date": "2026-12-03",
+      "reason": "Local self-hosted inference is accounted by host RAM/CPU capacity; registry classification limit_diagnostic.class=not-a-quota. Track arm capacity with Bonsai stand-up receipts; reserve provider-quota pools for provider-side entitlements."
     }
   ],
   "pools": [

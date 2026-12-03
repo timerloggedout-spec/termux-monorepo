@@ -115,6 +115,10 @@ def test_every_registry_service_is_pooled_or_explicitly_excluded():
     excluded = {e["id"] for e in CFG["excluded_services"]}
     assert pooled | excluded == {s["id"] for s in REG["services"]}
     assert not pooled & excluded
+    bonsai = "local.bonsai_llama_server"
+    assert REGMAP[bonsai]["limit_diagnostic"]["class"] == "not-a-quota"
+    assert {bonsai} & excluded == {bonsai}
+    assert {bonsai} & pooled == set()
 
 
 def test_owner_setting_winning_stands_at_100_elsewhere_leftover_only():

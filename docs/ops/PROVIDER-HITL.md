@@ -108,3 +108,18 @@ with **0 eligible arms**, `ledger_read=unavailable`, and no snapshot. No
 exact provider × model × account route is established; do not report
 production verification until a real task completes through a route with
 fresh matching free-entitlement, zero-price, and positive-quota evidence.
+
+
+## 2026-12-03 read-only diagnostic and quota reconciliation
+
+⌖branch `cue/provider-doe-production-20261203` @ `53648d47c14f850805c2dd8fdcd0efdf76c605dd` → ▶ local `scripts/ops/provider_free_diagnostics.py` → ⊗ credential state=`missing_credential` → ⤵ `completion_requests=0`; `inference_attempted=false`; `production_admission_changed=false`; provider HTTP requests=0.
+
+⌖credential inventory → ▶ inspect available saved refs and provider-key environment names → ⊗ repository Actions secret names unobserved → ⤵ saved refs=ClickUp + Google Drive; provider-key names=0; standard `gh` unauthenticated; connector CLI authenticated as `timerloggedout-spec`.
+
+⌖OpenRouter `liquid/lfm-2.5-2.6b:free` → ▶ read the [official model page](https://openrouter.ai/liquid/lfm-2.5-2.6b) → ⊗ status=unavailable; latest provider-served=2026-11-13 → ⤵ current account/free entitlement, USD-zero price, and positive quota=`UNPROVEN`; other exact routes=`NOT_ESTABLISHED` in this session; fleet status=unassessed.
+
+⌖existing [#3141](https://github.com/timerloggedout-spec/termux-monorepo/issues/3141) candidate → ▶ route one bounded task after qualification → ⊗ provider-batch workflow has an auto-comment path to [#2672](https://github.com/timerloggedout-spec/termux-monorepo/issues/2672) → ⤵ dispatch=parked; quota probes=0; provider POSTs=0; inference=0; admission changes=0. Owner: supply an authorized account-read route for one currently served provider/model, with fresh source-linked free entitlement, USD 0 input/output prices, positive remaining quota, and observation/expiry times; then execute #3141 through guarded provider-invoke.
+
+The in-scope quota-allocation defect is resolved by explicitly mapping `local.bonsai_llama_server` under `excluded_services`. Its registry classification is `limit_diagnostic.class=not-a-quota`; host RAM/CPU remains the capacity basis, while provider-quota allocation stays reserved for provider-side entitlements. The generated quota-coverage projection gains the missing Bonsai `service_resources` row. The proposal-workflow assertion remains a separate, unrelated provider-batch blocker.
+
+⌖validation → ▶ run focused allocation/coverage/dashboard tests and projection checks → ⊗ mechanics evidence only; provider traffic=0 → ⤵ tests=91 passed; allocation=60 pools/169 services/4 excluded; coverage `--check`=PASS; allocation validation=PASS; `git diff --check`=PASS.

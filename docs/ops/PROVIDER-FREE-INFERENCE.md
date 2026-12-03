@@ -14,6 +14,8 @@ The isolated implementation is on `cue/provider-doe-production-20261203`. Its Op
 
 This is a branch-local guard, not yet a current production receipt. The preceding trusted-branch smoke checked free-tier status and price but did not require or recheck positive quota. Do not use its `execute_free_smoke` path until the updated gate is the code running on the trusted execution ref. No fresh exact account/model entitlement, zero-price, and positive-quota evidence was available together in this task; no current route-eligibility count or live inference outcome is established.
 
+⌖OpenRouter `liquid/lfm-2.5-2.6b:free` → ▶ check the [official model page](https://openrouter.ai/liquid/lfm-2.5-2.6b) → ⊗ status=unavailable; latest provider-served date=2026-11-13 → ⤵ account-bound free entitlement, USD-zero price, and positive quota=`UNPROVEN`; provider API requests=0; route qualification=`NOT_ESTABLISHED`.
+
 ## What the current Actions inventory proves
 
 [Trusted run 39431075928](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39431075928), on master `99acf512fbaf82d6a2d12924d547fa791200fac2`, successfully used the existing authorized operator credential to inspect repository Actions secret **names only**. The provider credentials relevant to this implementation are already mapped correctly:

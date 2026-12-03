@@ -27,6 +27,7 @@ on:
       # status.json-only push is carved out of the app glob.
       - "!apps/tribute-dashboard/data/status.json"
       - "apps/project-pages-hub/**"
+      - "apps/environment-stats/**"
       - ".github/workflows/tribute-dashboard-deploy.yml"
       - ".github/workflows/tribute-dashboard-preview.yml"
       - "scripts/build_dashboard_manifest.py"
@@ -116,7 +117,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare project hub + matrix page
         run: |
-          mkdir -p _site/data _site/brain-ops
+          mkdir -p _site/data _site/brain-ops _site/environment-stats
           mkdir -p _site/storage-accountability
           cp apps/project-pages-hub/index.html _site/index.html
           cp -a apps/project-pages-hub/brain-ops/. _site/brain-ops/
@@ -126,6 +127,9 @@ jobs:
           cp apps/tribute-dashboard/matrix.md _site/matrix.md
           cp apps/tribute-dashboard/dashboard.css _site/dashboard.css
           cp apps/tribute-dashboard/site-nav.js _site/site-nav.js
+          if [ -d apps/environment-stats/generated ]; then
+            cp -a apps/environment-stats/generated/. _site/environment-stats/
+          fi
           if [ -f docs/ops/generated/lane-matrix-status.json ]; then
             cp docs/ops/generated/lane-matrix-status.json _site/data/lane-matrix-status.json
           fi

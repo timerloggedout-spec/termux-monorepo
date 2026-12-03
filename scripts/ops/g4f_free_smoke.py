@@ -42,6 +42,18 @@ def probe(entry):
     result["latency_s"] = round(time.time() - started, 2)
     return result
 
+def rotating_slice(entries, limit, offset):
+    if limit < 1 or offset < 0:
+        raise ValueError("limit must be positive and offset must be non-negative")
+    total = len(entries)
+    if not total:
+        return [], 0, 0, 0
+    start = offset % total
+    count = min(limit, total)
+    selected = [entries[(start + index) % total] for index in range(count)]
+    return selected, start, (start + count) % total, total
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", default="data/g4f-working/providers.json")
@@ -71,16 +83,9 @@ def main():
         for p in catalog["providers"]:
             for wm in p.get("working_models", []):
                 entries.append((p["id"], wm["model"]))
-    universe_total = len(entries)
-    if universe_total:
-        start = args.offset % universe_total
-        count = min(args.limit, universe_total)
-        entries = [entries[(start + index) % universe_total] for index in range(count)]
-        next_offset = (start + count) % universe_total
-    else:
-        start = 0
-        entries = []
-        next_offset = 0
+    entries, start, next_offset, universe_total = rotating_slice(
+        entries, args.limit, args.offset
+    )
 
     results = []
     ex = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)

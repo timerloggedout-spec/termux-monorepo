@@ -56,7 +56,8 @@ def assess_completion(record: Any) -> dict[str, Any]:
     if status == "FAILED":
         return {"classification": "FAILED", "valid": False, "reason_codes": ["execution-failed"]}
     if status == "DEVIATION":
-        reasons = (record.get("deviation") or {}).get("reason_codes", [])
+        deviation = record.get("deviation")
+        reasons = deviation.get("reason_codes", []) if isinstance(deviation, dict) else []
         return {"classification": "DEVIATION", "valid": False, "reason_codes": reasons or ["declared-deviation"]}
     if status != "COMPLETE":
         return {"classification": "INVALID", "valid": False, "reason_codes": ["completion-status-invalid"]}
@@ -79,7 +80,7 @@ def assess_completion(record: Any) -> dict[str, Any]:
     if not _nonempty(model):
         reasons.append("missing-model")
     if not _nonempty(arm_id):
-        reasons.append("preflight-arm-mismatch")
+        reasons.append("missing-arm-id")
 
     actions = execution.get("actions")
     run_ids = actions.get("workflow_run_ids") if isinstance(actions, dict) else None
@@ -129,13 +130,19 @@ def assess_completion(record: Any) -> dict[str, Any]:
             dispatched_at = _timestamp(record.get("dispatched_at"), "dispatch-timestamp")
             if captured_at > dispatched_at:
                 reasons.append("preflight-after-dispatch")
+            completed_at = _timestamp(record.get("completed_at"), "completed-at")
+            if completed_at < dispatched_at:
+                reasons.append("completion-before-dispatch")
         except ValueError:
             reasons.append("preflight-after-dispatch")
-
-    try:
-        _timestamp(record.get("completed_at"), "completed-at")
-    except ValueError:
-        reasons.append("invalid-completion-timestamp")
+    else:
+        try:
+            dispatched_at = _timestamp(record.get("dispatched_at"), "dispatch-timestamp")
+            completed_at = _timestamp(record.get("completed_at"), "completed-at")
+            if completed_at < dispatched_at:
+                reasons.append("completion-before-dispatch")
+        except ValueError:
+            reasons.append("invalid-completion-timestamp")
 
     if reasons:
         return {"classification": "DEVIATION", "valid": False,

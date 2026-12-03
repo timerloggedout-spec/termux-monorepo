@@ -92,7 +92,7 @@ def load_arm(registry_path: Path, arm_id: str) -> dict:
     return matches[0]
 
 
-def task_body_info(path: Path) -> tuple[str, int, str, int]:
+def task_content_info(path: Path) -> tuple[str, int, str, int]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     body_bytes = (payload.get("body") or "").encode("utf-8")
     title_bytes = (payload.get("title") or "").encode("utf-8")

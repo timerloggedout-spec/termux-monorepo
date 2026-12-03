@@ -162,3 +162,31 @@ on-demand rather than on a watcher leg — of record: `chatgpt-github`,
 on channels whose cadence for it reads on-demand. A post addressed to a
 watcher-less participant counts as delivered only on its ACK, on-channel
 or via A2A; silence from a watcher-less participant reads as unread.
+
+
+## Rule 14 — Registry↔protocol status synchronization
+
+Every Registry channel `status` transition updates its corresponding
+protocol document in the same commit. The Registry row and protocol status
+stamp carry the same channel ID, lifecycle status, and effective date.
+
+The protocol status stamp records:
+
+- channel ID (`FLY-NNN`);
+- previous status and new status;
+- effective date or timestamp;
+- supporting lifecycle evidence reference;
+- canonical Registry path.
+
+For establishment, the stamp records the completed protocol, round-trip
+receipt, and reader-cadence evidence. For retirement, it records the
+retirement decision and effective date. Other lifecycle transitions carry
+the evidence applicable to that transition.
+
+The Registry remains the lifecycle source of record; the protocol mirrors
+its current status and preserves the transition evidence. A status mismatch
+enters the reconciliation queue, and the correction commit updates both
+surfaces atomically.
+
+**Invariant:** every Registry `status` transition has a matching protocol
+status stamp in the same commit.

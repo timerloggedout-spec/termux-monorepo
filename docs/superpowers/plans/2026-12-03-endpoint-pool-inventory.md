@@ -1,6 +1,6 @@
 # Endpoint Pool Inventory Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add an offline inventory that independently counts declared logical endpoints, unique HTTP origins, G4F model pairs, and explicitly observed runtime transports/sockets.
 
@@ -43,14 +43,14 @@
 - `build_inventory(root: Path, *, catalog_endpoints=None, admission_endpoints=None, runtime_snapshot=None) -> dict`
 - CLI: `python scripts/ops/endpoint_pool_inventory.py [--runtime-snapshot PATH] [--output PATH]`
 
-- [ ] **Step 1: Write failing tests** for YAML operation extraction, origin normalization/default ports, invalid URL rejection, string/tuple endpoint maps, source overlap and deduplicated origins, separate G4F pair counts, optional runtime observation, malformed runtime evidence, and path/secret omission.
-- [ ] **Step 2: Run the focused tests** with `python -m unittest tests.test_endpoint_pool_inventory -v`; confirm failures identify missing inventory functions.
-- [ ] **Step 3: Implement the inventory module** with standard-library-only parsing, import-safe endpoint-map loading, strict runtime snapshot validation, and atomic JSON output.
-- [ ] **Step 4: Run focused tests** and confirm all pass.
-- [ ] **Step 5: Run repository-adjacent tests**: `python -m unittest tests.test_endpoint_pool_inventory tests.test_logical_endpoint_pool -v`.
-- [ ] **Step 6: Add operator documentation** with exact source coverage, schema, CLI examples, data-safety boundary, and the runtime observer contract.
-- [ ] **Step 7: Update parent docs** to identify the inventory as the measurement gate before router/dispatch integration.
-- [ ] **Step 8: Commit** as `feat(ops): add offline endpoint pool inventory`.
+- [x] **Step 1: Write failing tests** for YAML operation extraction, origin normalization/default ports, invalid URL rejection, string/tuple endpoint maps, source overlap and deduplicated origins, separate G4F pair counts, optional runtime observation, malformed runtime evidence, and path/secret omission.
+- [x] **Step 2: Run the focused tests** with `python -m unittest tests.test_endpoint_pool_inventory -v`; confirm failures identify missing inventory functions.
+- [x] **Step 3: Implement the inventory module** with standard-library-only parsing, import-safe endpoint-map loading, strict runtime snapshot validation, and atomic JSON output.
+- [x] **Step 4: Run focused tests** and confirm all pass.
+- [x] **Step 5: Run repository-adjacent tests**: `python -m unittest tests.test_endpoint_pool_inventory tests.test_logical_endpoint_pool -v`.
+- [x] **Step 6: Add operator documentation** with exact source coverage, schema, CLI examples, data-safety boundary, and the runtime observer contract.
+- [x] **Step 7: Update parent docs** to identify the inventory as the measurement gate before router/dispatch integration.
+- [x] **Step 8: Commit** as `feat(ops): add offline endpoint pool inventory`.
 
 ## Acceptance
 

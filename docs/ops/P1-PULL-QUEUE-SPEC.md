@@ -219,11 +219,11 @@ family), and must:
    `completion_status: "failed"`, `note: "rejected:<reason>"`.
 5. Execute by kind: `deepagent-run` → `scripts/termux/run-deepagent-task.sh`
    with `DEEPCLI_TASK_ID` = queue id (receipt format already matches);
-   `git-commit-push` / `git-sync` → the repo's existing on-device scripts in
-   `$HOME` (the real checkout — **no `~/termux-monorepo` assumption anywhere**;
-   `TERMUX_MONOREPO_ROOT` honored, per the SPOF-2 lesson);
-   `shell-allowlisted` → exact-match lookup in the allowlist file, no shell
-   interpolation of payload strings.
+   `git-commit-push` → the active checkout resolved from
+   `TERMUX_MONOREPO_ROOT`; `git-sync` → the bare sidecar mirror under
+   `TMX_SYNC_ROOT`, with task scratch beneath that root and the active
+   checkout unchanged; `shell-allowlisted` → exact-match lookup in the
+   allowlist file, with payload values passed as discrete arguments.
 6. Post the receipt (§5) with `storage_free_mb` from step 2's snapshot.
    Receipt post failure → keep the receipt file under
    `~/.local/state/tmx-device/receipts/` and retry posting next cycle before

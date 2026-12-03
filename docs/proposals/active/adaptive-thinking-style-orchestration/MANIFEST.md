@@ -54,7 +54,7 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 
 - Disposition: submitted as draft PR #6039 for owner review; TSO-002 remains proposed.
 - Implementation: pure Strategy-stage profile resolver, exact profile-version matching, task-class validation, bounded composition, deterministic baseline fallback, and typed metadata.
-- Evidence: `https://github.com/timerloggedout-spec/termux-monorepo/pull/6039` at head `5a6ab1b8a64f8a07e2fe38987010e51115793edf`.
+- Evidence: `https://github.com/timerloggedout-spec/termux-monorepo/pull/6039` at head `c3a92be95851bb3457feaa7cc955112c14eb381b`.
 - Required review: Brain, QUE/QDesk, DoE, Routing, and Linguist owners.
 - Device availability: independent gate for device-bound work; pure Brain crate checks remain device-independent.
 

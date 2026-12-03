@@ -43,7 +43,7 @@ This census was referenced as the basis for an implementation said to have begun
   capability equivalence.
 - The observatory dispatch provides a local baseline trial. External
   System One-compatible services also have a distinct typed-decision
-  route through `decide(state, questions)`. That adapter exposes typed `decide(state, questions)`; generic `ask(prompt)` requires a separate adapter. Role mapping remains candidate-specific and requires explicit producer/critic adapters plus matched trials.
+  route through `decide(state, questions)`. That adapter exposes typed `decide(state, questions)`; generic `ask(prompt)` requires a separate adapter. Role mapping remains candidate-specific. Require an explicit producer adapter only when a candidate enters the producer role, and a critic adapter only when it enters the critic role. The S1-03 typed-decision mapping uses the dedicated `decide(state, questions)` contract; its replication qualification is separate from producer/critic adapter requirements. Require matched cohorts for performance comparisons.
   Compare these candidates through capability-specific adapters and
   matched cohorts. This proposal supplies the external candidate
   inventory for those comparisons.

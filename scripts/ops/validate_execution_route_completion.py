@@ -125,24 +125,17 @@ def assess_completion(record: Any) -> dict[str, Any]:
             elif available < 0 or required <= 0 or not _nonempty(headroom.get("unit")):
                 reasons.append("headroom-unknown")
 
-        try:
+    try:
+        dispatched_at = _timestamp(record.get("dispatched_at"), "dispatch-timestamp")
+        completed_at = _timestamp(record.get("completed_at"), "completed-at")
+        if completed_at < dispatched_at:
+            reasons.append("completion-before-dispatch")
+        if isinstance(preflight, dict):
             captured_at = _timestamp(preflight.get("captured_at"), "preflight-captured-at")
-            dispatched_at = _timestamp(record.get("dispatched_at"), "dispatch-timestamp")
             if captured_at > dispatched_at:
                 reasons.append("preflight-after-dispatch")
-            completed_at = _timestamp(record.get("completed_at"), "completed-at")
-            if completed_at < dispatched_at:
-                reasons.append("completion-before-dispatch")
-        except ValueError:
-            reasons.append("preflight-after-dispatch")
-    else:
-        try:
-            dispatched_at = _timestamp(record.get("dispatched_at"), "dispatch-timestamp")
-            completed_at = _timestamp(record.get("completed_at"), "completed-at")
-            if completed_at < dispatched_at:
-                reasons.append("completion-before-dispatch")
-        except ValueError:
-            reasons.append("invalid-completion-timestamp")
+    except ValueError:
+        reasons.append("invalid-completion-timestamp")
 
     if reasons:
         return {"classification": "DEVIATION", "valid": False,

@@ -1,6 +1,6 @@
 {
  "schema": "tracking-pr-feed-snapshot/v1",
- "read_at": "2026-12-03T07:48:46Z",
+ "read_at": "2026-12-03T08:07:20Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "merged": [
   {
@@ -1956,51 +1956,12 @@
  ],
  "open": [
   {
-   "number": 3209,
-   "title": "chore(cadence): auto-register providers from surface drift",
-   "merged_at": null,
-   "updated_at": "2026-12-03T07:48:44Z",
-   "created_at": "2026-11-01T15:24:44Z",
-   "merge_commit_sha": "a53f8788796d387adcab618ea51ecbaabae51bd5",
-   "head_ref": "cadence-provider-onboarding/auto-extend",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3209",
-   "merged": false
-  },
-  {
-   "number": 3890,
-   "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-   "merged_at": null,
-   "updated_at": "2026-12-03T07:48:14Z",
-   "created_at": "2026-11-02T13:39:06Z",
-   "merge_commit_sha": "6a0bbd20ff25099baddd7649880cfade87d50151",
-   "head_ref": "telemetry-ingest/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
-   "merged": false
-  },
-  {
-   "number": 3916,
-   "title": "chore(reviewer-metrics): regenerate provider x context map",
-   "merged_at": null,
-   "updated_at": "2026-12-03T07:47:35Z",
-   "created_at": "2026-11-02T13:54:36Z",
-   "merge_commit_sha": "9b85b3eeab2a52caff43b381ca06543813405395",
-   "head_ref": "reviewer-metrics/refresh",
-   "author": "termux-fleet-swarm[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3916",
-   "merged": false
-  },
-  {
    "number": 2310,
    "title": "chore(delphi): refresh delphi-rfp-feed.json",
    "merged_at": null,
-   "updated_at": "2026-12-03T05:54:21Z",
+   "updated_at": "2026-12-03T08:06:11Z",
    "created_at": "2026-10-29T05:02:25Z",
-   "merge_commit_sha": "ea2f06c6dee0a7bbed18c438286f1729b0ed4a99",
+   "merge_commit_sha": "4246d8fd9534dfada3a3b3cdb7bfe672f2b18faa",
    "head_ref": "delphi-rfp-feed/refresh",
    "author": "github-actions[bot]",
    "labels": [],
@@ -2008,16 +1969,81 @@
    "merged": false
   },
   {
+   "number": 3916,
+   "title": "chore(reviewer-metrics): regenerate provider x context map",
+   "merged_at": null,
+   "updated_at": "2026-12-03T08:04:09Z",
+   "created_at": "2026-11-02T13:54:36Z",
+   "merge_commit_sha": "cef0926432e45bfdd9346052e3b4c0823f307dcc",
+   "head_ref": "reviewer-metrics/refresh",
+   "author": "termux-fleet-swarm[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3916",
+   "merged": false
+  },
+  {
    "number": 2263,
    "title": "chore(delphi): refresh delphi-ledger-feed.json",
    "merged_at": null,
-   "updated_at": "2026-12-03T05:51:47Z",
+   "updated_at": "2026-12-03T08:01:49Z",
    "created_at": "2026-10-28T22:37:18Z",
-   "merge_commit_sha": "9473438adff494628f7bba61b60c8dc81af20678",
+   "merge_commit_sha": "4ebf7891313893098b65077c73aef800daa7d5cf",
    "head_ref": "delphi-ledger-feed/refresh",
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
+   "merged": false
+  },
+  {
+   "number": 5171,
+   "title": "fix(secrets): phantom-secret remediation (dead-branch)",
+   "merged_at": null,
+   "updated_at": "2026-12-03T08:00:29Z",
+   "created_at": "2026-11-11T14:38:26Z",
+   "merge_commit_sha": "a9cab4bee973be7c89fe16795ebed377319eebd1",
+   "head_ref": "secrets-remediation/dead-branch",
+   "author": "timerloggedout-spec",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5171",
+   "merged": false
+  },
+  {
+   "number": 4930,
+   "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
+   "merged_at": null,
+   "updated_at": "2026-12-03T07:58:59Z",
+   "created_at": "2026-11-04T14:43:18Z",
+   "merge_commit_sha": "2d880ae271681997d3828b51d952e5575339e5c9",
+   "head_ref": "secrets-remediation/doc",
+   "author": "timerloggedout-spec",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/4930",
+   "merged": false
+  },
+  {
+   "number": 3890,
+   "title": "chore(telemetry): refresh HindSight+Provenance ingest",
+   "merged_at": null,
+   "updated_at": "2026-12-03T07:55:24Z",
+   "created_at": "2026-11-02T13:39:06Z",
+   "merge_commit_sha": "7fecb313855d0151dcdcfd459495024c687a2cdb",
+   "head_ref": "telemetry-ingest/refresh",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
+   "merged": false
+  },
+  {
+   "number": 3209,
+   "title": "chore(cadence): auto-register providers from surface drift",
+   "merged_at": null,
+   "updated_at": "2026-12-03T07:48:49Z",
+   "created_at": "2026-11-01T15:24:44Z",
+   "merge_commit_sha": "a53f8788796d387adcab618ea51ecbaabae51bd5",
+   "head_ref": "cadence-provider-onboarding/auto-extend",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3209",
    "merged": false
   },
   {
@@ -2798,32 +2824,6 @@
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2235",
-   "merged": false
-  },
-  {
-   "number": 5171,
-   "title": "fix(secrets): phantom-secret remediation (dead-branch)",
-   "merged_at": null,
-   "updated_at": "2026-11-25T17:33:01Z",
-   "created_at": "2026-11-11T14:38:26Z",
-   "merge_commit_sha": "bc3ffed53b6dbef8d529896fc2876255dae4be87",
-   "head_ref": "secrets-remediation/dead-branch",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5171",
-   "merged": false
-  },
-  {
-   "number": 4930,
-   "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
-   "merged_at": null,
-   "updated_at": "2026-11-25T17:29:04Z",
-   "created_at": "2026-11-04T14:43:18Z",
-   "merge_commit_sha": "0f6d9e1de268c7bbbb5950daafc5345350a40044",
-   "head_ref": "secrets-remediation/doc",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/4930",
    "merged": false
   },
   {

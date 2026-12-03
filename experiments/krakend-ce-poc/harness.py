@@ -86,6 +86,8 @@ def main():
                     help="Order of complete direct/proxy cohorts when --mode=both")
     ap.add_argument("--proxy-base", default=os.getenv("KRAKEND_BASE_URL", "http://127.0.0.1:8080"))
     ap.add_argument("--requests", type=int, default=50)
+    ap.add_argument("--warmup-requests", type=int, default=0,
+                    help="Requests per target/path discarded before measurement")
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--client-id", default="krakend-poc-client")
@@ -94,8 +96,8 @@ def main():
     ap.add_argument("--out", default="results")
     ap.add_argument("--body-file", help="JSON request body applied to each selected target")
     args = ap.parse_args()
-    if args.requests < 1 or args.concurrency < 1:
-        ap.error("--requests and --concurrency must be >= 1")
+    if args.requests < 1 or args.concurrency < 1 or args.warmup_requests < 0:
+        ap.error("--requests and --concurrency must be >= 1; --warmup-requests must be >= 0")
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid.uuid4().hex[:8]
@@ -132,6 +134,9 @@ def main():
                         "auth_configured": bool(token), "client_id": args.client_id, **result
                     }
                 with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+                    # Warm-up traffic is intentionally discarded from all result files.
+                    for _ in pool.map(one, range(-args.warmup_requests, 0)):
+                        pass
                     for row in pool.map(one, range(args.requests)):
                         results.append(row); jf.write(json.dumps(row) + "\n")
                 lat = [r["latency_ms"] for r in results]
@@ -139,7 +144,8 @@ def main():
                 success = sum(200 <= r["status"] < 300 for r in results)
                 rows.append({
                     "run_id": stamp, "target": target, "mode": mode,
-                    "requests": len(results), "concurrency": args.concurrency,
+                    "requests": len(results), "warmup_requests": args.warmup_requests,
+                    "concurrency": args.concurrency,
                     "success_count": success, "error_count": len(results)-success,
                     "success_rate": round(success/len(results), 4),
                     "p50_ms": percentile(lat, 50), "p95_ms": percentile(lat, 95),

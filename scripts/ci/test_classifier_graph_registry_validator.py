@@ -232,5 +232,36 @@ class ClassifierGraphRegistryTests(unittest.TestCase):
         self.assertTrue(any("duplicate node ID" in error for error in self.validate(registry)))
 
 
+    def test_feed_timestamp_and_registry_date_compare_at_day_precision(self):
+        estate = copy.deepcopy(self.estate)
+        estate["generated_at"] = "2026-11-30T14:28:19Z"
+        errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
+        self.assertFalse(any("snapshot_date" in error for error in errors))
+
+    def test_invalid_feed_timestamp_is_rejected(self):
+        estate = copy.deepcopy(self.estate)
+        estate["generated_at"] = "not-a-date"
+        errors = validate_registry(ROOT, self.registry, self.catalog, estate, self.plan)
+        self.assertTrue(any("snapshot_date" in error for error in errors))
+
+    def test_phase_requires_non_empty_string_id(self):
+        plan = copy.deepcopy(self.plan)
+        plan["phases"][0].pop("phase_id")
+        errors = validate_registry(ROOT, self.registry, self.catalog, self.estate, plan)
+        self.assertTrue(any("non-empty string IDs" in error for error in errors))
+
+    def test_local_source_path_must_remain_inside_repository(self):
+        registry = copy.deepcopy(self.registry)
+        local = next(item for item in registry["candidates"] if item["kind"] == "local")
+        local["source_ref"] = "/etc/passwd"
+        errors = self.validate(registry)
+        self.assertTrue(any("inside the repository" in error for error in errors))
+
+    def test_comparator_source_path_must_remain_inside_repository(self):
+        registry = copy.deepcopy(self.registry)
+        registry["implementation_competition"]["comparison_engine"]["source_ref"] = "../../etc/passwd"
+        errors = self.validate(registry)
+        self.assertTrue(any("missing or external source" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()

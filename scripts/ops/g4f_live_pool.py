@@ -119,11 +119,13 @@ def catalog_pairs(catalog_path: Path) -> set[tuple[str, str]]:
 def refresh_universe(catalog_path: Path) -> dict[str, Any]:
     runtime = discover_runtime_pairs()
     fork = catalog_pairs(catalog_path)
+    runtime_by_key = {pair_key(*pair): pair for pair in runtime}
+    fork_by_key = {pair_key(*pair): pair for pair in fork}
     by_key: dict[tuple[str, str], dict[str, str]] = {}
-    for provider, model in runtime | fork:
-        key = pair_key(provider, model)
-        source = "both" if key in {pair_key(*p) for p in runtime} and key in {pair_key(*p) for p in fork} else (
-            "upstream-g4f" if key in {pair_key(*p) for p in runtime} else "fork-catalog"
+    for key in runtime_by_key.keys() | fork_by_key.keys():
+        provider, model = runtime_by_key.get(key, fork_by_key.get(key))
+        source = "both" if key in runtime_by_key and key in fork_by_key else (
+            "upstream-g4f" if key in runtime_by_key else "fork-catalog"
         )
         by_key[key] = {"provider": provider, "model": model, "source": source}
     pairs = sorted(by_key.values(), key=lambda p: (p["provider"].casefold(), p["model"]))
@@ -242,6 +244,7 @@ def build_pool(
             "model": model,
             "universe_source": pair.get("source"),
             "endpoints_db_joined": db_row is not None,
+            "endpoints_db_record": db_row,
             "probe_status": probe_status,
             "probe_observed_at": probe.get("observed_at") if probe else None,
             "candidate": candidate,

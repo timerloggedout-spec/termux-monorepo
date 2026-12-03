@@ -81,3 +81,6 @@ def test_live_bridge_connector_uses_pinned_ssh_for_valid_origin_manifest(tmp_pat
     result, marker = connector_run(tmp_path, manifest)
     assert result.returncode == 0, result.stderr
     assert marker.exists()
+    source = CONNECTOR.read_text()
+    assert "StrictHostKeyChecking=yes" in source
+    assert "UserKnownHostsFile" in source

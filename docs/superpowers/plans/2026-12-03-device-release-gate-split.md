@@ -26,7 +26,7 @@ Separate portable repository/host checks from target-device release acceptance. 
 4. Document the split in the gate spine and Termux smoke contract. Mark device validation as unperformed by portable smoke.
 5. Add a reusable/manual workflow that validates an exact receipt and retains a sanitized verdict.
 6. Run focused tests and available repository checks; record physical-device proof as pending until a fresh receipt arrives.
-7. Wire the reusable workflow into each device-certified release caller after its artifact digest is available.
+7. Add a device-certified APK promotion caller that validates the exact prerelease asset and evidence archive before publication; retain the reusable workflow for other release callers.
 
 ## Acceptance
 

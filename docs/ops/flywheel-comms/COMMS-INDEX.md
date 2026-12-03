@@ -33,6 +33,7 @@ cadence event-driven · format Siglary micro-dense.
 | B1 cue-room-1 | Manus' Cue | Owner-supplied 2026-12-02; terms email 2026-12-03 msg 1450079881524179 | ESTABLISHED | FLY-005/006/014 coordination |
 | B2 cue-room-2 (ez88o3) | NOT_ESTABLISHED | Owner order 2026-12-03 (FLYⁿ Manager): "help agent-ez88o3 get things going with FlyWheel && other wiring" | OPENER SENT · reply awaited | — |
 | B3 cue-room-3 (q-4l3col) | **Q** — termux-monorepo Collaborator | Owner order 2026-12-03 "send one to q-4l3col to establish"; Q self-identified in reply | **LIVE — in active use by a Collaborator** | Task₁: independent review PR #1495 @8c8c2f30 → evidence to FLY-017; + RECON audit points (see §4 gap G1) |
+| B5 cue-room-5 (swarms) | QDeskOversights (swarms fold) | Owner-authorized 2026-12-03 (Mail Desk route); identity ESTABLISHED (QDeskOversights + fold) | **ESTABLISHED — linkage LIVE** | opener + reply/ACK landed 2026-12-03 (Mail Desk) |
 
 ## 3. Class A — Flywheel channels (summary; REGISTRY.json governs)
 

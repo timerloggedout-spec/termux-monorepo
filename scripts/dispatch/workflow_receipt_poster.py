@@ -46,7 +46,12 @@ def api_request(repo: str, token: str, method: str, path: str, body: dict | None
 
 def load_registry(path: Path) -> dict:
     registry = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(registry.get("channels"), list) or not isinstance(registry.get("peers"), list):
+    if not isinstance(registry, dict):
+        raise ValueError("Registry root must be an object")
+    channels, peers = registry.get("channels"), registry.get("peers")
+    if (not isinstance(channels, list) or not isinstance(peers, list)
+            or any(not isinstance(row, dict) for row in channels)
+            or any(not isinstance(peer, dict) for peer in peers)):
         raise ValueError("Registry channels/peers shape is invalid")
     return registry
 
@@ -217,7 +222,7 @@ def main() -> int:
         raise SystemExit("unwired workflow; no receipt emitted: " + workflow)
     try:
         registry = load_registry(root / args.registry)
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError, TypeError, AttributeError) as exc:
         post_defect(repo, token, root, channel_id, workflow, run, ["Registry unavailable or malformed: " + str(exc)])
         return 2
     resolved_channel, row, _peer = resolve_channel(registry, workflow)
@@ -227,7 +232,11 @@ def main() -> int:
         print(json.dumps({"status": "rejected", "channel": resolved_channel, "reasons": reasons}))
         return 2
     provenance = load_provenance(Path(args.provenance_dir), run)
-    receipt = build_receipt(run, provenance)
+    try:
+        receipt = build_receipt(run, provenance)
+    except ValueError as exc:
+        post_defect(repo, token, root, resolved_channel, workflow, run, ["workflow run payload invalid: " + str(exc)])
+        return 2
     created = post_receipt(repo, token, root, resolved_channel, receipt)
     print(json.dumps({"status": "posted" if created else "duplicate", "channel": resolved_channel,
                       "run_id": receipt["run_id"], "run_attempt": receipt["run_attempt"]}))

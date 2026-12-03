@@ -39,8 +39,12 @@ numbers, so the count is reproducible.
   `unclaimed-expired`, claim-expiry-keyed per ›04 verify 2026-12-03;
   the claim convention adds dispatch-claimed while leaving
   dispatch-queued in place, record 2026-11-03 #4164, so claimed+queued
-  co-occurrence alone is the convention) · `unclaimed-idle` (no
-  dispatch label, no assignee, >30d, zero comments).
+  co-occurrence alone is the convention) · `unclaimed-idle`
+  (claim expired ∨ never claimed, untouched across ≥1 full
+  watchdog/phase cycle since last activity, ∅ assignee, ∅ comments
+  — event/phase-keyed per Cadence doctrine; cycle length = QDesk
+  machinery's live cadence, ∅ fixed day count; the >30d figure from
+  the genesis census is a census-time observation, history only).
 
 An issue may appear in several groups (classes are lenses, not
 partitions).

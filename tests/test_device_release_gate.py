@@ -1,0 +1,113 @@
+"""Offline contract tests for device-targeted release evidence."""
+import importlib.util
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("device_release_gate", ROOT / "scripts/ci/device_release_gate.py")
+gate = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(gate)
+
+DEVICE = "tmx-node-primary"
+ARTIFACT = "a" * 64
+SOURCE = "b" * 40
+NOW = datetime(2026, 12, 3, 19, 30, tzinfo=timezone.utc)
+
+
+def receipt(**overrides):
+    value = {
+        "schema": gate.SCHEMA,
+        "device_id": DEVICE,
+        "environment_class": "physical_device",
+        "observed_at": "2026-12-03T19:00:00Z",
+        "source_sha": SOURCE,
+        "artifact_sha256": ARTIFACT,
+        "android_sdk": 35,
+        "abi": "arm64-v8a",
+        "termux_version": "0.118.3",
+        "collector": "termux-device-release-evidence/1",
+        "checks": {
+            name: {"status": "pass", "evidence_ref": f"evidence/{name}.log"}
+            for name in gate.REQUIRED_CHECKS
+        },
+    }
+    value.update(overrides)
+    return value
+
+
+class DeviceReleaseGateTests(unittest.TestCase):
+    def validate(self, value, **kwargs):
+        options = {
+            "target_device_id": DEVICE,
+            "artifact_sha256": ARTIFACT,
+            "source_sha": SOURCE,
+            "now": NOW,
+        }
+        options.update(kwargs)
+        return gate.validate_receipt(value, **options)
+
+    def test_exact_physical_receipt_passes(self):
+        self.assertEqual(self.validate(receipt()), [])
+
+    def test_target_device_mismatch_fails(self):
+        self.assertIn("device_id does not match requested target", self.validate(receipt(device_id="tmx-node-secondary")))
+
+    def test_artifact_and_source_mismatch_fail(self):
+        errors = self.validate(receipt(artifact_sha256="c" * 64, source_sha="d" * 40))
+        self.assertIn("artifact_sha256 does not match release artifact", errors)
+        self.assertIn("source_sha does not match release source", errors)
+
+    def test_emulator_receipt_cannot_satisfy_physical_target(self):
+        errors = self.validate(receipt(environment_class="emulator"))
+        self.assertIn("environment_class must equal physical_device", errors)
+
+    def test_emulator_receipt_passes_only_for_emulator_target(self):
+        value = receipt(environment_class="emulator")
+        self.assertEqual(self.validate(value, environment_class="emulator"), [])
+
+    def test_failed_or_missing_required_check_fails(self):
+        value = receipt()
+        value["checks"]["health"]["status"] = "fail"
+        del value["checks"]["recovery"]
+        errors = self.validate(value)
+        self.assertIn("checks.health.status must equal pass", errors)
+        self.assertIn("checks.recovery is required", errors)
+
+    def test_stale_and_future_receipts_fail(self):
+        stale = receipt(observed_at="2026-12-01T00:00:00Z")
+        future = receipt(observed_at="2026-12-03T20:00:00Z")
+        self.assertIn("device evidence receipt is stale", self.validate(stale, max_age_hours=24))
+        self.assertIn("observed_at is more than five minutes in the future", self.validate(future))
+
+    def test_sensitive_identity_fields_fail(self):
+        value = receipt()
+        value["hardware_fingerprint"] = "private"
+        errors = self.validate(value)
+        self.assertTrue(any("sensitive field excluded" in error for error in errors))
+
+    def test_unsafe_evidence_path_fails(self):
+        value = receipt()
+        value["checks"]["install"]["evidence_ref"] = "../private.log"
+        errors = self.validate(value)
+        self.assertTrue(any("safe relative path" in error for error in errors))
+
+    def test_naive_timestamp_fails(self):
+        self.assertIn("observed_at must include a timezone", self.validate(receipt(observed_at="2026-12-03T19:00:00")))
+
+    def test_cli_reads_receipt_and_emits_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "receipt.json"
+            path.write_text(json.dumps(receipt()), encoding="utf-8")
+            rc = gate.main([
+                "--receipt", str(path), "--target-device-id", DEVICE,
+                "--artifact-sha256", ARTIFACT, "--source-sha", SOURCE,
+                "--json",
+            ])
+            self.assertEqual(rc, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

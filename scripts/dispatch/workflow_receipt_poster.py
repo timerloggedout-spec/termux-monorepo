@@ -48,8 +48,8 @@ def resolve_channel(registry: dict, workflow: str) -> tuple[str, dict, dict]:
         raise ValueError("workflow is outside the wired set: " + workflow)
     peer = next((p for p in registry["peers"] if p.get("name") == POSTER), None)
     row = next((c for c in registry["channels"] if c.get("id") == channel_id), None)
-    if peer is None or channel_id not in peer.get("channels", []):
-        raise ValueError("poster peer is absent from Registry channel enrollment: " + channel_id)
+    if peer is None or peer.get("status") != "registered" or channel_id not in peer.get("channels", []):
+        raise ValueError("poster peer is absent or unregistered in Registry channel enrollment: " + channel_id)
     if row is None:
         raise ValueError("owning channel row is missing: " + channel_id)
     return channel_id, row, peer

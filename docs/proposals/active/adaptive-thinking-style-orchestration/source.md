@@ -20,4 +20,4 @@ The user requested a high-detail report, proposal, implementation, Flywheel regi
 
 ## Qualification
 
-The linked YouTube Short transcript could not be retrieved during this work. The ten-style taxonomy is therefore a working engineering taxonomy carried forward from the project conversation; the report labels it separately from video-derived evidence.
+The linked YouTube Short transcript remained inaccessible during this work. The ten-style taxonomy is therefore a working engineering taxonomy carried forward from the project conversation; the report labels it separately from video-derived evidence.

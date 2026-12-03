@@ -177,5 +177,13 @@ class ImplementationCompetitionTests(unittest.TestCase):
         self.assertEqual(metric["non_finite_pair_count"], 1)
         self.assertEqual(metric["sample_count"], 2)
 
+    def test_discrete_count_metrics_require_integers(self):
+        for item in self.receipts:
+            item["metric_set"].append("retry_count")
+            item["metrics"]["retry_count"] = 1
+        self.receipts[0]["metrics"]["retry_count"] = 1.5
+        with self.assertRaisesRegex(ValueError, "must be integer or null"):
+            compare_implementations(self.receipts)
+
 if __name__ == "__main__":
     unittest.main()

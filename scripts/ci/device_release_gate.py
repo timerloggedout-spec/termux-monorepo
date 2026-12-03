@@ -104,7 +104,7 @@ def validate_receipt(
     if not isinstance(device_id, str) or not DEVICE_ID_RE.fullmatch(device_id):
         errors.append("device_id must use the registered opaque device-id format")
     elif device_id != target_device_id:
-        errors.append("device_id does not match requested target")
+        errors.append("device_id target mismatch")
 
     if receipt.get("environment_class") != environment_class:
         errors.append(f"environment_class must equal {environment_class}")
@@ -114,12 +114,12 @@ def validate_receipt(
     if not isinstance(artifact_sha256, str) or not SHA256_RE.fullmatch(artifact_sha256):
         errors.append("expected artifact SHA-256 must contain 64 lowercase hex characters")
     elif receipt.get("artifact_sha256") != artifact_sha256:
-        errors.append("artifact_sha256 does not match release artifact")
+        errors.append("artifact_sha256 release mismatch")
 
     if not isinstance(source_sha, str) or not GIT_SHA_RE.fullmatch(source_sha):
         errors.append("expected source SHA must contain 40 lowercase hex characters")
     elif receipt.get("source_sha") != source_sha:
-        errors.append("source_sha does not match release source")
+        errors.append("source_sha release mismatch")
 
     observed: datetime | None = None
     try:

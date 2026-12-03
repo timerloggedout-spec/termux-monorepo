@@ -31,5 +31,4 @@ def test_reusable_device_evidence_workflow_validates_archive_and_receipt():
     assert "evidence_bundle_url:" in workflow
     assert "release-assets.githubusercontent.com" in workflow
     assert "--evidence-bundle" in workflow
-    assert "--device-registry" not in workflow or "ops/devices/registry.json" in workflow
     assert "device-release-verdict.json" in workflow

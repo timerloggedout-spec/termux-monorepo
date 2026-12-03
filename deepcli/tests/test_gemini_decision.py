@@ -106,6 +106,24 @@ def test_gemini_decide_rejects_oversized_input_before_transport():
         ))
 
 
+def test_decision_parse_failure_preserves_provider_usage_and_latency(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+
+    def malformed_transport(url, headers, payload):
+        return {
+            "candidates": [{"content": {"parts": [{"text": "{invalid json"}]}}],
+            "usageMetadata": {"promptTokenCount": 73, "candidatesTokenCount": 11},
+        }
+
+    result = asyncio.run(decide_check(
+        "candidate text", {"quality": "0..1 quality"},
+        transport=malformed_transport, provider="gemini"))
+    assert result["ok"] is False
+    assert result["tokens_in"] == 73
+    assert result["tokens_out"] == 11
+    assert isinstance(result["latency_ms"], int)
+
+
 def test_decision_free_only_rejects_unapproved_provider_and_custom_endpoint():
     with pytest.raises(SystemExit, match="outside the approved free-tier"):
         assert_decision_free_only("systemone", "", "", False)
@@ -131,4 +149,6 @@ def test_decide_check_records_provider_failure_without_retry(monkeypatch):
         transport=unavailable_transport, provider="gemini"))
     assert result["ok"] is False
     assert "HTTP 404" in result["error"]
+    assert result["tokens_in"] is None
+    assert result["tokens_out"] is None
     assert len(calls) == 1

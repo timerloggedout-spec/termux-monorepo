@@ -51,10 +51,13 @@ def main():
     ap.add_argument("--universe", default="data/g4f-working/universe.json")
     ap.add_argument("--output", default="g4f-inference-smoke.json")
     ap.add_argument("--limit", type=int, default=100, help="max completions this run")
+    ap.add_argument("--offset", type=int, default=0, help="rotating start offset for universe/working sources")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--timeout", type=int, default=90, help="per-call timeout seconds")
     ap.add_argument("--deadline", type=int, default=1500, help="global wall-clock deadline seconds; stragglers recorded as DeadlineExceeded and the receipt still writes")
     args = ap.parse_args()
+    if args.limit < 1 or args.offset < 0 or args.workers < 1 or args.deadline < 1:
+        ap.error("--limit, --workers, and --deadline must be positive; --offset must be non-negative")
 
     if args.source == "working":
         doc = json.loads(Path(args.working).read_text())
@@ -68,7 +71,15 @@ def main():
         for p in catalog["providers"]:
             for wm in p.get("working_models", []):
                 entries.append((p["id"], wm["model"]))
-    entries = entries[: args.limit]
+    universe_total = len(entries)
+    if universe_total:
+        start = args.offset % universe_total
+        entries = (entries + entries)[start : start + args.limit]
+        next_offset = (start + len(entries)) % universe_total
+    else:
+        start = 0
+        entries = []
+        next_offset = 0
 
     results = []
     ex = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)
@@ -93,6 +104,9 @@ def main():
         "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source": args.source,
         "attempted": len(results),
+        "offset": start,
+        "next_offset": next_offset,
+        "universe_total": universe_total,
         "inference_ok": sum(1 for r in results if r["inference_ok"]),
         "providers_ok": sorted({r["provider"] for r in results if r["inference_ok"]}),
         "results": results,

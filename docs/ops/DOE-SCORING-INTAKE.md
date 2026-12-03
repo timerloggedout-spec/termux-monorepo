@@ -31,6 +31,34 @@ rule 5), never as designed results.
 | stalled_action_required | bool | wiring-health signal (rule 6 re-verification) |
 | pr | PR number/URL | evidence pointer |
 
+## Production workload and admission evidence
+
+Production DoE uses existing, real, live-directed work from
+`termux-monorepo` and Tribute Lanes: their Issues, PRs, and registered
+FlyWheel tasks. Dispatch the actual task through QDesk selection, the
+router/runtime, and the normal telemetry path. The existing `entry`,
+`task_ref`, `trigger`, and `evidence_ref` must resolve the source lane and
+durable work-item ID through dispatch and close. Do not invent synthetic
+work items or count a mock/fixture/census smoke as production completion.
+
+Before each provider POST, admission must bind the exact provider and model
+to one account scope and cite fresh proof of (a) free-account entitlement,
+(b) USD 0 input and output prices, and (c) positive remaining quota in that
+same scope. Keep source, observed/expiry times, quota unit/window, and
+admission outcome in the linked evidence record; retain no provider secrets.
+Missing or stale proof is blocked/`NOT_ESTABLISHED`, not a zero-cost or
+zero-quota inference. A dispatch without attributable admission evidence
+cannot support a production-verification claim.
+
+Keep these measures distinct in reports and score inputs: provider/service
+records; provider/model pairs; wired endpoints; selectable arms;
+dispatch-qualified routes; dispatches; invocation verdicts; task-completion
+proofs; agent-loop proofs; and scored work units. An `ok` invocation does
+not prove a task completed, and a successful workflow or agent loop is not
+itself a scored outcome. Designed work follows its pre-registered treatment;
+ordinary live-directed work remains observational unless it was designed
+before dispatch.
+
 ## Usage slots (EXPERIMENT schema rev 1.1, when the provider returns them)
 
 `session_id` · `window {start, end}` · `usage {value, unit, source,

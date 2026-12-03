@@ -19,6 +19,12 @@ Moneyball #74 has zero base drift and requires no rebase. Its `Validate feeds` w
 
 No workflow run was returned for the current monorepo head at this snapshot.
 
+## Re-fetch after this plan commit
+
+The plan itself was committed as `019f34282f559884bf4c503a346393dbd4a061bf`. A fresh compare after that commit reports the monorepo branch at 9 commits ahead and 66 behind `master`, still diverged from merge base `acf0ab25bf4899e6a2054ec17b38501c66ec4bc5`. The PR metadata now reports `mergeable=false`. Treat this latest state as authoritative for the next sync pass; re-fetch `master` and the PR head again immediately before rebasing because the base may move.
+
+The Moneyball PR remains `ahead=19`, `behind=0`, with its current `Validate feeds` run successful. Its separate pytest execution remains outstanding.
+
 ## Synchronization order
 
 1. **Freeze and re-fetch both refs.** Record the current PR heads, base heads, and the canonical monorepo wallet-ledger blob/hash. Re-run the compare immediately before mutation.

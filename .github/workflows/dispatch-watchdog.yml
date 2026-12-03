@@ -101,6 +101,25 @@ jobs:
           done
           echo "feed stamp push failed after 3 attempts" >&2
           exit 1
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: not_applicable: watchdog
+          RECEIPT_MODEL: not_applicable: watchdog
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: not_applicable: watchdog sweep
+          RECEIPT_CONTEXT_AVAILABLE: open dispatch queue + claim timestamps + watchdog thresholds
+          RECEIPT_ROUTING: ${{ github.event_name }}
+          RECEIPT_PROMPT_TOOL_REFS: scripts/dispatch/dispatch_watchdog.py; scripts/dispatch/claim_task.py
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: \${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Diagnose on failure
         if: failure()
         env:

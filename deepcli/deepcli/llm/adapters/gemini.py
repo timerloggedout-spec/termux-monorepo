@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
+import os
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -16,8 +18,42 @@ from typing import Any
 from ._base import BaseAdapter, Response
 
 _API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-MAX_DECISION_INPUT_CHARS = 32_000
-MAX_DECISION_OUTPUT_TOKENS = 512
+MODEL_CAPABILITIES = {
+    "gemini-2.5-flash": {"context_tokens": 1_048_576, "max_output_tokens": 65_536},
+    "gemini-2.0-flash": {"context_tokens": 1_048_576, "max_output_tokens": 8_192},
+}
+DEFAULT_MODEL_CAPABILITIES = {"context_tokens": 32_768, "max_output_tokens": 4_096}
+
+
+def _memory_headroom_ratio() -> float:
+    try:
+        page_size = os.sysconf("SC_PAGE_SIZE")
+        total = os.sysconf("SC_PHYS_PAGES") * page_size
+        available = os.sysconf("SC_AVPHYS_PAGES") * page_size
+        if total > 0 and available >= 0:
+            return max(0.1, min(1.0, available / total))
+    except (OSError, ValueError, AttributeError):
+        pass
+    return 0.5
+
+
+def _decision_budgets(model: str, questions: dict,
+                      pressure_ratio: float | None = None) -> tuple[int, int]:
+    capabilities = MODEL_CAPABILITIES.get(model, DEFAULT_MODEL_CAPABILITIES)
+    headroom = _memory_headroom_ratio() if pressure_ratio is None else pressure_ratio
+    if not isinstance(headroom, (int, float)) or not math.isfinite(headroom):
+        headroom = 0.5
+    headroom = max(0.1, min(1.0, float(headroom)))
+    input_budget = max(4_096, int(capabilities["context_tokens"] * headroom * 0.25))
+    requested_output = 64 + sum(
+        80 if question.get("type") == "choice" else 48
+        for question in questions.values()
+    )
+    output_budget = min(
+        capabilities["max_output_tokens"],
+        max(128, int(requested_output * headroom)),
+    )
+    return input_budget, output_budget
 
 
 @dataclass
@@ -133,9 +169,12 @@ class Adapter(BaseAdapter):
         schema = _decision_schema(questions)
         request_data = {"state": state, "questions": questions}
         request_text = json.dumps(request_data, ensure_ascii=False)
-        if len(request_text) > MAX_DECISION_INPUT_CHARS:
+        input_budget, output_budget = _decision_budgets(self.model, questions)
+        estimated_input_tokens = math.ceil(len(request_text) / 3.5)
+        if estimated_input_tokens > input_budget:
             raise ValueError(
-                f"Gemini decision input exceeds {MAX_DECISION_INPUT_CHARS} characters")
+                f"Gemini decision input estimates {estimated_input_tokens} tokens; "
+                f"measured-memory admission budget is {input_budget} tokens")
         payload = {
             "systemInstruction": {
                 "parts": [{
@@ -153,7 +192,7 @@ class Adapter(BaseAdapter):
             }],
             "generationConfig": {
                 "temperature": 0,
-                "maxOutputTokens": MAX_DECISION_OUTPUT_TOKENS,
+                "maxOutputTokens": output_budget,
                 "responseMimeType": "application/json",
                 "responseJsonSchema": schema,
             },

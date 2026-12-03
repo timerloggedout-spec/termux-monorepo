@@ -34,7 +34,7 @@ An explicit `*` task-class entry makes a profile scope-universal. A profile with
 
 ## Brain integration boundary
 
-The module is exposed from the standalone `termux-brain` crate. It does not change `Brain::run`, `BrainInput`, the seven-stage order, `StageBackend`, `PolicyGate`, QUE/QDesk admission, provider routing, or execution semantics. A future host may pass the resolved metadata to its Strategy-stage backend after owner approval.
+The standalone `termux-brain` crate exposes the module while preserving `Brain::run`, `BrainInput`, the seven-stage order, `StageBackend`, `PolicyGate`, QUE/QDesk admission, provider routing, and execution semantics. After owner approval, a future host may pass the resolved metadata to its Strategy-stage backend.
 
 The adapter has zero provider, model, tool, network, filesystem, memory, scheduling, admission, or promotion side effects. It receives the profile catalog as an argument; registry loading and lifecycle ownership remain external.
 

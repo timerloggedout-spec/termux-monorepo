@@ -11,6 +11,10 @@ on:
         description: Opaque registered device ID
         type: string
         required: true
+      evidence_bundle_url:
+        description: HTTPS GitHub release-asset URL for the device evidence ZIP
+        type: string
+        required: true
       artifact_sha256:
         description: Exact release artifact SHA-256
         type: string
@@ -32,6 +36,10 @@ on:
         required: true
       target_device_id:
         description: Opaque registered device ID
+        type: string
+        required: true
+      evidence_bundle_url:
+        description: HTTPS GitHub release-asset URL for the device evidence ZIP
         type: string
         required: true
       artifact_sha256:
@@ -62,6 +70,7 @@ jobs:
     env:
       RECEIPT_JSON: ${{ inputs.receipt_json }}
       TARGET_DEVICE_ID: ${{ inputs.target_device_id }}
+      EVIDENCE_BUNDLE_URL: ${{ inputs.evidence_bundle_url }}
       ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
       SOURCE_SHA: ${{ inputs.source_sha }}
       ENVIRONMENT_CLASS: ${{ inputs.environment_class }}
@@ -72,6 +81,21 @@ jobs:
 
       - name: Run offline contract tests
         run: python3 -B -m unittest discover -s tests -p 'test_device_release_gate.py' -v
+
+      - name: Download public evidence bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          url = urlparse(os.environ["EVIDENCE_BUNDLE_URL"])
+          allowed = {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}
+          if url.scheme != "https" or url.hostname not in allowed:
+              raise SystemExit("evidence bundle URL must use an approved GitHub HTTPS host")
+          PY
+          curl --fail --location --silent --show-error --max-time 120 \
+            "$EVIDENCE_BUNDLE_URL" -o "$RUNNER_TEMP/device-evidence.zip"
 
       - name: Validate receipt binding and device checks
         shell: bash
@@ -89,6 +113,7 @@ jobs:
           PY
           python3 scripts/ci/device_release_gate.py \
             --receipt "$RUNNER_TEMP/device-release-evidence.json" \
+            --evidence-bundle "$RUNNER_TEMP/device-evidence.zip" \
             --target-device-id "$TARGET_DEVICE_ID" \
             --artifact-sha256 "$ARTIFACT_SHA256" \
             --source-sha "$SOURCE_SHA" \

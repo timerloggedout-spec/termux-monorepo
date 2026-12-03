@@ -57,5 +57,23 @@ class CandidateAdmissionTests(unittest.TestCase):
         self.assertFalse(self.report["policy"]["unclassified_candidates_enter_trials"])
 
 
+    def test_local_candidate_respects_paid_owner_hold(self):
+        registry = json.loads(json.dumps(self.registry))
+        local = next(item for item in registry["candidates"] if item["kind"] == "local")
+        local["operational_state"] = "blocked_paid_owner_gate"
+        report = build_report(registry, self.catalog)
+        row = next(item for item in report["candidates"] if item["candidate_id"] == local["candidate_id"])
+        self.assertEqual(row["disposition"], "requires_owner_paid_approval")
+        self.assertFalse(row["eligible_for_role_matched_trial"])
+
+    def test_unclassified_local_candidate_requires_capability_qualification(self):
+        registry = json.loads(json.dumps(self.registry))
+        local = next(item for item in registry["candidates"] if item["kind"] == "local")
+        local["qualification_state"] = "unclassified"
+        report = build_report(registry, self.catalog)
+        row = next(item for item in report["candidates"] if item["candidate_id"] == local["candidate_id"])
+        self.assertEqual(row["disposition"], "awaiting_capability_qualification")
+        self.assertFalse(row["eligible_for_role_matched_trial"])
+
 if __name__ == "__main__":
     unittest.main()

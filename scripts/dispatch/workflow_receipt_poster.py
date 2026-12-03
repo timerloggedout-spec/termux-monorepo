@@ -145,7 +145,7 @@ def defect_record(channel_id: str, workflow: str, run: dict, reasons: list[str])
 
 def post_defect(repo: str, token: str, root: Path, channel_id: str, workflow: str, run: dict, reasons: list[str]) -> None:
     record = defect_record(channel_id, workflow, run, reasons)
-    body = "workflow_receipt_rejected · " + json.dumps(record, sort_keys=True, separators=(",", ":")) + " · defect_stamp=Rule-12"
+    body = "workflow_receipt_rejected · " + json.dumps(record, sort_keys=True, separators=(",", ":")) + " · defect_stamp=Rule-12 <!-- workflow-receipt-defect:" + str(run.get("id")) + ":" + str(run.get("run_attempt")) + " -->"
     if channel_id == "FLY-001":
         append_issue_comment(repo, token, QUE_CHANNEL_ISSUE, body,
                              "workflow-receipt-defect:" + str(run.get("id")) + ":" + str(run.get("run_attempt")))

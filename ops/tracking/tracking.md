@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-03T21:28:32Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-03T21:32:22Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-03T21:28:32Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`121473` read_at=`2026-12-03T21:28:32Z`
+Sources: PR feed read_at=`2026-12-03T21:32:21Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`121483` read_at=`2026-12-03T21:32:21Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=10 · landed=1 · quiet=1 · unknown=9
 
@@ -25,7 +25,7 @@ Rows: 22 · by_state: closed=1 · in-flight=10 · landed=1 · quiet=1 · unknown
 | opportunities | `challenge-entries` | Challenge OSINT + opportunity ledger | in-flight | #5558 `bca4313025b0` 2026-11-17T14:18:40Z | land/close PR #2235 — chore(osint): refresh coverage + page snapshots |
 | providers | `providers` | Provider registry / catalog / availability | in-flight | #5982 `a2ad7a7043b9` 2026-12-01T03:38:46Z | land/close PR #3916 — chore(reviewer-metrics): regenerate provider x context map |
 | providers | `providers-phrases` | Provider-phrases SSOT + JIT phrase layer | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| providers | `telemetry` | HindSight + Provenance telemetry ingest | in-flight | #5930 `9dda7b309757` 2026-11-26T21:10:31Z | land/close PR #6029 — feat(ops): Environment Stats + dispatch provenance (QUE #6012) |
+| providers | `telemetry` | HindSight + Provenance telemetry ingest | in-flight | #5930 `9dda7b309757` 2026-11-26T21:10:31Z | land/close PR #3890 — chore(telemetry): refresh HindSight+Provenance ingest |
 | quota | `quota` | Quota registry / allocations / dispatch-tree | in-flight | #5797 `b8f70c7e0a86` 2026-11-23T11:11:55Z | land/close PR #5034 — chore(dashboards): refresh dispatch-tree feed |
 | replay | `repo-replay` | Repo Replay | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | swarm | `swarm` | Swarm App + F1 token migration wave | in-flight | #1470 `c93413f40213` 2026-12-02T13:32:53Z | land/close PR #6009 — flywheel(FLY-017): swarm-oversight coordination posture for swarms/RECON |

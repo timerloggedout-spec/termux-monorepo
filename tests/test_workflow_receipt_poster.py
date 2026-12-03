@@ -16,15 +16,17 @@ def sample_provenance():
     return {field: "declared:" + field for field in poster.PROVENANCE_FIELDS}
 def test_rule12_requires_exact_poster_participant_and_post_class():
     row = sample_registry()["channels"][0]
-    assert poster.authorization_reasons(row) == []
+    assert poster.authorization_reasons("FLY-003", row, sample_registry()["peers"][0]) == []
     row["participants"].remove(poster.POSTER)
-    assert any("participants" in reason for reason in poster.authorization_reasons(row))
+    assert any("participants" in reason for reason in poster.authorization_reasons("FLY-003", row, sample_registry()["peers"][0]))
     row["participants"].append(poster.POSTER)
     row["scope"] = "Unrelated documentation surface"
-    assert any("scope does not match" in reason for reason in poster.authorization_reasons(row))
+    assert any("scope does not match" in reason for reason in poster.authorization_reasons("FLY-003", row, sample_registry()["peers"][0]))
     row["scope"] = "Backup/export relay feed"
     row["post_classes"].remove("workflow_receipt")
-    assert any("post_classes" in reason for reason in poster.authorization_reasons(row))
+    assert any("post_classes" in reason for reason in poster.authorization_reasons("FLY-003", row, sample_registry()["peers"][0]))
+    assert any("Registry row is missing" in reason for reason in poster.authorization_reasons("FLY-003", None, sample_registry()["peers"][0]))
+    assert any("peer is missing" in reason for reason in poster.authorization_reasons("FLY-003", row, None))
 def test_workflow_channel_mapping_is_closed():
     assert poster.WORKFLOW_CHANNELS["flywheel-comms-feed"] == "FLY-003"
     try:

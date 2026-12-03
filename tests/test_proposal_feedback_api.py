@@ -18,6 +18,15 @@ def _contains_operator_secret_reference(value):
     return isinstance(value, str) and 'secrets.OPERATOR' in value
 
 
+def _workflow_contains_operator_secret_reference(workflow):
+    """Scan a complete parsed workflow for operator-secret references.
+
+    Reuses the recursive helper over the whole workflow mapping, so workflow-,
+    job-, and step-level env blocks (and any other nested value) are covered.
+    """
+    return _contains_operator_secret_reference(workflow)
+
+
 HEADERS = {
     'X-RateLimit-Remaining': '0', 'X-RateLimit-Resource': 'core',
     'X-RateLimit-Limit': '5000', 'X-RateLimit-Used': '5000',
@@ -123,9 +132,49 @@ def test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets():
     vote_job = workflow['jobs']['vote-hygiene']
     assert not _contains_operator_secret_reference(workflow.get('env', {}))
     assert not _contains_operator_secret_reference(vote_job)
+    assert not _workflow_contains_operator_secret_reference(workflow)
     assert workflow['permissions'] == {'contents': 'read'}
     assert vote_job['permissions'] == {'contents': 'read', 'pull-requests': 'write'}
     assert all(not s.get('uses', '').startswith('actions/checkout') for s in vote_job['steps'])
     script = next(s['with']['script'] for s in vote_job['steps'] if 'script' in s.get('with', {}))
     assert 'child_process' not in script and 'execFile' not in script
     assert 'feedback_api_diagnostics.py' not in script
+
+
+OPERATOR_SECRET_REF = '${{ secrets.OPERATOR_TOKEN }}'
+
+
+def test_workflow_level_operator_secret_reference_is_caught():
+    workflow = {'env': {'LEAKED': OPERATOR_SECRET_REF}, 'jobs': {'build': {'steps': []}}}
+    assert _workflow_contains_operator_secret_reference(workflow)
+
+
+def test_job_level_operator_secret_reference_is_caught():
+    workflow = {'jobs': {'build': {'env': {'LEAKED': OPERATOR_SECRET_REF}, 'steps': []}}}
+    assert _workflow_contains_operator_secret_reference(workflow)
+
+
+def test_step_level_operator_secret_reference_is_caught():
+    workflow = {'jobs': {'build': {'steps': [
+        {'run': 'echo ok', 'env': {'LEAKED': OPERATOR_SECRET_REF}},
+    ]}}}
+    assert _workflow_contains_operator_secret_reference(workflow)
+    nested = {'jobs': {'build': {'steps': [{'with': {'token': OPERATOR_SECRET_REF}}]}}}
+    assert _workflow_contains_operator_secret_reference(nested)
+
+
+def test_workflow_scan_reuses_the_recursive_helper():
+    import inspect
+    assert '_contains_operator_secret_reference' in inspect.getsource(
+        _workflow_contains_operator_secret_reference)
+
+
+def test_workflow_scan_has_no_false_positives_on_non_secret_env_values():
+    workflow = {
+        'env': {'MODE': 'production', 'OPERATOR_NAME': 'OPERATOR',
+                'TOKEN': '${{ secrets.GITHUB_TOKEN }}'},
+        'jobs': {'build': {'env': {'REGION': 'us-east-1'}, 'steps': [
+            {'run': 'echo hello', 'env': {'DEBUG': 'false'}},
+        ]}},
+    }
+    assert not _workflow_contains_operator_secret_reference(workflow)

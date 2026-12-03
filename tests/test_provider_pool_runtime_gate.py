@@ -251,3 +251,111 @@ def test_reference_only_is_retained_and_not_an_automatic_exclusion():
     assert designation["source"] == "g4f-working-catalog"
     assert designation["catalog_runtime_eligible"] is False
     assert designation["admission_effect"] == "none; exact runtime gates apply independently"
+
+
+# --- FLY-017 F1: one-snapshot binding regression tests ---
+
+import hashlib
+
+
+def _registry_relative() -> str:
+    return gate.provider_catalog_population.DEFAULTS["quota_registry"]
+
+
+def _write_source_root(tmp_path, registry_doc, marker: str):
+    root = tmp_path / "source-root"
+    docs = {
+        "desk_feed": {"marker": marker, "dispatch": {"provider_catalog": {}}},
+        "quota_registry": registry_doc,
+        "g4f_catalog": {"marker": marker},
+        "g4f_universe": {"marker": marker},
+    }
+    for name, relative in gate.provider_catalog_population.DEFAULTS.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(docs[name]), encoding="utf-8")
+    return root
+
+
+def _stub_gate(monkeypatch):
+    captured = {}
+
+    def fake_compile(desk_feed, quota_registry, g4f_catalog, g4f_universe):
+        captured["quota_registry"] = quota_registry
+        return {"model_candidates": [], "pool_counts": {}}
+
+    monkeypatch.setattr(gate.provider_catalog_population, "compile_population", fake_compile)
+    monkeypatch.setattr(
+        "scripts.provider_quota_coverage.build_coverage",
+        lambda root: {"service_resources": []},
+    )
+    monkeypatch.delenv("LLM_API_HUB_PROVIDER_POLICY", raising=False)
+    monkeypatch.delenv("LLM_API_HUB_PROVIDER_RUNTIME_GATES", raising=False)
+    gate._population_bundle.cache_clear()
+    gate._candidate_index.cache_clear()
+    return captured
+
+
+def _registry_digest(root) -> str:
+    return hashlib.sha256((root / _registry_relative()).read_bytes()).hexdigest()
+
+
+def test_snapshot_id_and_hashes_are_stable_for_unchanged_sources(tmp_path, monkeypatch):
+    _stub_gate(monkeypatch)
+    root = _write_source_root(tmp_path, {"services": []}, marker="f1-stable")
+    first = gate.load_snapshot(root)
+    second = gate.load_snapshot(root)
+    assert first == second
+    assert first.snapshot_id == second.snapshot_id
+    _, hashes_first = gate.load_population(root)
+    _, hashes_second = gate.load_population(root)
+    assert hashes_first == hashes_second
+    assert hashes_first[_registry_relative()]["sha256"] == _registry_digest(root)
+
+
+def test_registry_edit_changes_snapshot_id_and_reported_hash(tmp_path, monkeypatch):
+    _stub_gate(monkeypatch)
+    root = _write_source_root(tmp_path, {"services": []}, marker="f1-edit")
+    before = gate.load_snapshot(root)
+    (root / _registry_relative()).write_text(
+        json.dumps({"services": [{"id": "svc.new"}]}), encoding="utf-8")
+    after = gate.load_snapshot(root)
+    assert after.snapshot_id != before.snapshot_id
+    _, hashes = gate.load_population(root)
+    assert hashes[_registry_relative()]["sha256"] == _registry_digest(root)
+    assert hashes[_registry_relative()]["sha256"] != (
+        before.source_hashes()[_registry_relative()]["sha256"])
+
+
+def test_cached_population_does_not_survive_a_source_change(tmp_path, monkeypatch):
+    captured = _stub_gate(monkeypatch)
+    root = _write_source_root(
+        tmp_path, {"services": [], "marker": "v1"}, marker="f1-cache")
+    gate.load_population(root)
+    assert captured["quota_registry"]["marker"] == "v1"
+    (root / _registry_relative()).write_text(
+        json.dumps({"services": [], "marker": "v2"}), encoding="utf-8")
+    gate.load_population(root)
+    assert captured["quota_registry"]["marker"] == "v2"
+
+
+def test_build_report_binds_population_services_and_digest_to_one_snapshot(tmp_path, monkeypatch):
+    captured = _stub_gate(monkeypatch)
+    services_v1 = [
+        {"id": "svc.one", "provider": "Example", "lane": "model", "metric": "requests"},
+    ]
+    root = _write_source_root(tmp_path, {"services": services_v1}, marker="f1-bind")
+    report = gate.build_report(root, route_keys=set(), policy_entries=[])
+    assert report["source_hashes"][_registry_relative()]["sha256"] == _registry_digest(root)
+    assert report["summary"]["quota_service_records"] == 1
+    assert captured["quota_registry"] == {"services": services_v1}
+
+    services_v2 = services_v1 + [
+        {"id": "svc.two", "provider": "Example", "lane": "model", "metric": "requests"},
+    ]
+    (root / _registry_relative()).write_text(
+        json.dumps({"services": services_v2}), encoding="utf-8")
+    report = gate.build_report(root, route_keys=set(), policy_entries=[])
+    assert report["source_hashes"][_registry_relative()]["sha256"] == _registry_digest(root)
+    assert report["summary"]["quota_service_records"] == 2
+    assert captured["quota_registry"] == {"services": services_v2}

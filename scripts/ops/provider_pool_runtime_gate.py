@@ -19,7 +19,7 @@ import sys
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -74,38 +74,86 @@ def _now(value: dt.datetime | None) -> dt.datetime:
     return current.astimezone(dt.timezone.utc)
 
 
-def _read_sources(root: Path) -> tuple[dict[str, dict], dict[str, dict[str, Any]]]:
-    docs: dict[str, dict] = {}
-    hashes: dict[str, dict[str, Any]] = {}
+REGISTRY_RELATIVE = provider_catalog_population.DEFAULTS["quota_registry"]
+
+
+class SourceSnapshot(NamedTuple):
+    """One immutable load of every gate source file, held as raw bytes.
+
+    Population rows, quota-registry service rows, and report source hashes all
+    derive from a single snapshot, so a report can never mix population rows
+    from one read with a registry digest from another. The snapshot is keyed
+    by content: any source mutation yields a different snapshot_id, so caches
+    keyed on the snapshot can never serve a population compiled from stale
+    bytes.
+    """
+
+    entries: tuple[tuple[str, str, bytes], ...]  # (source name, relative path, raw bytes)
+
+    @property
+    def snapshot_id(self) -> str:
+        digest = hashlib.sha256()
+        for _name, relative, raw in self.entries:
+            digest.update(relative.encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(hashlib.sha256(raw).hexdigest().encode("ascii"))
+            digest.update(b"\n")
+        return digest.hexdigest()
+
+    def doc(self, name: str) -> dict:
+        for entry_name, _relative, raw in self.entries:
+            if entry_name == name:
+                doc = json.loads(raw.decode("utf-8"))
+                if not isinstance(doc, dict):
+                    raise ValueError("invalid_population_source")
+                return doc
+        raise KeyError(name)
+
+    def raw(self, relative: str) -> bytes:
+        for _name, entry_relative, raw in self.entries:
+            if entry_relative == relative:
+                return raw
+        raise KeyError(relative)
+
+    def parsed(self, relative: str) -> Any:
+        return json.loads(self.raw(relative).decode("utf-8"))
+
+    def source_hashes(self) -> dict[str, dict[str, Any]]:
+        return {
+            relative: {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+            for _name, relative, raw in self.entries
+        }
+
+
+def load_snapshot(root: Path = ROOT) -> SourceSnapshot:
+    """Read every gate source file exactly once into an immutable snapshot."""
+    entries: list[tuple[str, str, bytes]] = []
     for name, relative in provider_catalog_population.DEFAULTS.items():
-        path = root / relative
-        raw = path.read_bytes()
+        raw = (root / relative).read_bytes()
         doc = json.loads(raw.decode("utf-8"))
         if not isinstance(doc, dict):
             raise ValueError("invalid_population_source")
-        docs[name] = doc
-        hashes[relative] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
-    return docs, hashes
+        entries.append((name, relative, raw))
+    return SourceSnapshot(entries=tuple(entries))
 
 
 @lru_cache(maxsize=4)
-def _population_bundle(root_path: str) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
-    root = Path(root_path)
-    docs, hashes = _read_sources(root)
+def _population_bundle(snapshot: SourceSnapshot) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
     population = provider_catalog_population.compile_population(
-        docs["desk_feed"], docs["quota_registry"], docs["g4f_catalog"], docs["g4f_universe"]
+        snapshot.doc("desk_feed"), snapshot.doc("quota_registry"),
+        snapshot.doc("g4f_catalog"), snapshot.doc("g4f_universe"),
     )
-    return population, hashes
+    return population, snapshot.source_hashes()
 
 
 def load_population(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
-    """Compile the canonical pool locally and cache it for the process lifetime."""
-    return _population_bundle(str(root.resolve()))
+    """Compile the canonical pool from one snapshot; the cache is content-keyed."""
+    return _population_bundle(load_snapshot(root))
 
 
 @lru_cache(maxsize=4)
-def _candidate_index(root_path: str) -> dict[str, dict[str, Any]]:
-    population, _ = _population_bundle(root_path)
+def _candidate_index(snapshot: SourceSnapshot) -> dict[str, dict[str, Any]]:
+    population, _ = _population_bundle(snapshot)
     return {
         row["candidate_id"]: row
         for row in population.get("model_candidates", [])
@@ -119,7 +167,7 @@ def find_candidate(candidate_id: Any, provider: str, model: str, *, root: Path =
             or not isinstance(provider, str) or not provider
             or not isinstance(model, str) or not model):
         return None
-    row = _candidate_index(str(root.resolve())).get(candidate_id)
+    row = _candidate_index(load_snapshot(root)).get(candidate_id)
     if not isinstance(row, dict):
         return None
     source_provider = row.get("source_provider_id")
@@ -300,17 +348,12 @@ def build_report(
 ) -> dict[str, Any]:
     """Build a complete offline readiness matrix for all service/model rows."""
     current = _now(now)
-    population, source_hashes = load_population(root)
-    source_hashes = dict(source_hashes)
-    registry_path = root / "ops/quota/registry.json"
-    registry_raw = registry_path.read_bytes()
-    registry = json.loads(registry_raw.decode("utf-8"))
+    snapshot = load_snapshot(root)
+    population, source_hashes = _population_bundle(snapshot)
+    registry = snapshot.parsed(REGISTRY_RELATIVE)
     services = registry.get("services", []) if isinstance(registry, dict) else []
     if not isinstance(services, list) or any(not isinstance(row, dict) for row in services):
         raise ValueError("invalid_quota_registry_services")
-    source_hashes["ops/quota/registry.json"] = {
-        "sha256": hashlib.sha256(registry_raw).hexdigest(), "bytes": len(registry_raw)
-    }
 
     if route_keys is None:
         from llm_api_hub.server import research_providers

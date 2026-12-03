@@ -387,7 +387,7 @@ gap closed below.
 |---|---|---|
 | ⌖ | scope/target | line scope: everything after ⌖ is under this target |
 | ⤵ | detail-down | subordinate detail / evidence follows |
-| ∥ | parallel | concurrent, no ordering implied |
+| ∥ | parallel | concurrent; ordering unspecified |
 | ⋈ | join | relational join of two sets on a key |
 | ↻ | recurrence | repeats on cadence (↻15m = every 15 minutes) |
 | › | hierarchy-path | descends one level in a named hierarchy (›01 Watcher) |
@@ -396,7 +396,7 @@ All seven were live in fleet lines before registration
 (⌖/⤵/› on FLY-006 channel lines 2026-12-03; ∥/⋈/↻
 across QUE + main lines) — registration follows usage.
 ⊢ was already covered by the 2026-11-18 expanded
-register (Standard amendment) and is not re-registered.
+register (Standard amendment); re-registration skipped.
 ⤵ vs ↻-sibling ↳ (2026-11-18 register): ↳ = sub-item
 continuation in lists; ⤵ = detail/evidence attachment —
 distinct readings, kept distinct per principle ⑤.
@@ -412,7 +412,7 @@ wherever the reading survives (owner directive
 generation). A drop that could mislead = principle ⑤
 violation — restore the word.
 D2. **One fact per clause**; clauses join by operators
-(∧ ⇒ → · ∥), never by prose connectives.
+(∧ ⇒ → · ∥); prose connectives excluded.
 D3. **Ids ride inline**: PR#/issue#/SHA/comment-id sit
 adjacent to their claim (nc-1 adjacency semantics).
 D4. **State-change only**: a line reports a delta, a
@@ -430,7 +430,7 @@ Source: `docs/ops/flywheel-comms/channels/cue-work-comms.jsonl`.
   pushed (lease) · backup @335622ba 👁`
   Same facts {target · head · action · backup · verified};
   −48% chars, ∅ fact loss.
-- Live line already at density (no rewrite owed):
+- Live line already at density (rewrite-free):
   `⌖ENFORCEMENT — REGISTRY IS THE ENROLLMENT SURFACE
   (owner directive, 2026-12-03 06:18 PT, via ›03) → ALL
   collaborators…` — ⌖ scope + › hierarchy-path carrying

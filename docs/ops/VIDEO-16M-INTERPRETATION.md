@@ -295,3 +295,17 @@ The first P0 implementation establishes Endpoint Pool's identity/transport bound
 - `docs/ops/ENDPOINT-POOL-VIRTUALIZATION.md` — lifecycle contract, invariants, test command, and integration boundary.
 
 This slice creates no sockets or network traffic and does not alter production provider routing. It proves the data-model boundary before wiring it into existing endpoint resolution or dispatch. See the dedicated implementation note for the next integration step.
+
+
+## 11. Endpoint Pool implementation and measurement artifacts
+
+The first implementation sequence now includes a metadata-only logical endpoint pool and an offline inventory:
+
+- \`scripts/ops/logical_endpoint_pool.py\` — bounded logical endpoint identity with lazy, origin-scoped transport leases.
+- \`tests/test_logical_endpoint_pool.py\` — pool lifecycle, sharing, capacity, idempotency, and URL hygiene coverage.
+- \`docs/ops/ENDPOINT-POOL-VIRTUALIZATION.md\` — lifecycle contract and integration boundary.
+- \`scripts/ops/endpoint_pool_inventory.py\` — offline census of provider-operation declarations, catalog endpoints, native-admission endpoints, normalized origins, and dated G4F provider/model-pair counts.
+- \`tests/test_endpoint_pool_inventory.py\` — source separation, origin normalization, runtime observation validation, and output redaction.
+- \`docs/ops/ENDPOINT-POOL-INVENTORY.md\` — command, schema, source freshness, and runtime observer contract.
+
+The inventory performs no network requests and changes no production routing. Static declarations establish logical endpoint and origin counts only. Active transport and socket counts remain \`unobserved\` until an independent runtime observer supplies timestamped evidence. The next integration step is a read-only observer and shadow comparison at provider resolution; dispatch wiring remains gated on reconciliation and protocol correctness.

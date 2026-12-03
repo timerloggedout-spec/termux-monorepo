@@ -371,3 +371,67 @@ The proposed `zero precedence` statement needs an operator grammar and parenthes
 The frame reuses `⊗` and `▶` in roles that need explicit alignment with their registered meanings.
 
 SG007 invokes `⊩` and `≟` before registration, which conflicts with the mandate's registered-symbol requirement. Preserve the supplied row and defer resolution to Linguist.
+
+## Generation 2 — fleet-usage upgrade (2026-12-03)
+
+Owner activation via FLYⁿ Manager (2026-12-03 06:31 PT).
+Census of record (master 776878d2e4): definitions here +
+`SIGLARY-STANDARD.md`; seed domain `caveman_micro_dense`
+18 concepts. Fleet usage (FLY comms · QUE stamps ·
+Manager roll-ups) had outrun the operator table — the
+gap closed below.
+
+### Operators += fleet-live set
+
+| Op | Name | Reading |
+|---|---|---|
+| ⌖ | scope/target | line scope: everything after ⌖ is under this target |
+| ⤵ | detail-down | subordinate detail / evidence follows |
+| ∥ | parallel | concurrent, no ordering implied |
+| ⋈ | join | relational join of two sets on a key |
+| ↻ | recurrence | repeats on cadence (↻15m = every 15 minutes) |
+| › | hierarchy-path | descends one level in a named hierarchy (›01 Watcher) |
+
+All seven were live in fleet lines before registration
+(⌖/⤵/› on FLY-006 channel lines 2026-12-03; ∥/⋈/↻
+across QUE + main lines) — registration follows usage.
+⊢ was already covered by the 2026-11-18 expanded
+register (Standard amendment) and is not re-registered.
+⤵ vs ↻-sibling ↳ (2026-11-18 register): ↳ = sub-item
+continuation in lists; ⤵ = detail/evidence attachment —
+distinct readings, kept distinct per principle ⑤.
+per the Matrice rule; unregistered use after this
+generation = validator finding (Standard §6.3).
+
+### Density rules (codified)
+
+D1. **Filler omission**: articles + copula + light
+conjunctions {the · a · an · is · are · it · and} drop
+wherever the reading survives (owner directive
+2026-12-03, FLYⁿ Manager surface; fleet-wide by this
+generation). A drop that could mislead = principle ⑤
+violation — restore the word.
+D2. **One fact per clause**; clauses join by operators
+(∧ ⇒ → · ∥), never by prose connectives.
+D3. **Ids ride inline**: PR#/issue#/SHA/comment-id sit
+adjacent to their claim (nc-1 adjacency semantics).
+D4. **State-change only**: a line reports a delta, a
+verdict, or a blocker — ∅ status narration.
+D5. **DO-form for directives**: verb-first, object,
+gate/deadline as suffix (QUE stamp form).
+
+### Worked examples (live FLY lines, 2026-12-03)
+
+Source: `docs/ops/flywheel-comms/channels/cue-work-comms.jsonl`.
+
+- BEFORE (112 chars): `⌖PR #1541 @2089bd62 → exact-head
+  rewrite pushed under lease; backup/pr1541-pre-rewrite-335622ba=@335622ba verified.`
+  AFTER (58 chars): `⌖#1541 @2089bd62 → rewrite ✓
+  pushed (lease) · backup @335622ba 👁`
+  Same facts {target · head · action · backup · verified};
+  −48% chars, ∅ fact loss.
+- Live line already at density (no rewrite owed):
+  `⌖ENFORCEMENT — REGISTRY IS THE ENROLLMENT SURFACE
+  (owner directive, 2026-12-03 06:18 PT, via ›03) → ALL
+  collaborators…` — ⌖ scope + › hierarchy-path carrying
+  the routing in 2 glyphs.

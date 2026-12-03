@@ -220,3 +220,16 @@ Root `CLAUDE.md` maps the repo-writing mandate to this standard, the Linguist Ma
 The deterministic gate checks SG001–SG008 registry completeness, canonical source pointers, required candidate-map entries, and AVOID-vocabulary matches in newly added Markdown prose, full-line source comments, commit messages, and pull-request title/body. Inline code, quoted spans, fenced code, and blockquote source text remain exempt under the quotation and technical-literal boundaries above. Use `¬` or affirmative control verbs for essential negation.
 
 This gate supplies a bounded source-level enforcement slice. Chat behavior, route-catalogue completeness, execution routing, cognitive-load claims, operator precedence, and semantic claim/evidence judgment remain human-owned review surfaces. The existing notation compliance scorer remains diagnostic; its scope stays distinct from these checks.
+
+## 8. Density rules (Generation 2, 2026-12-03)
+
+Codified from live fleet usage; text of record in the
+Matrice (Generation 2 section). Binding summary:
+D1 filler omission {the·a·an·is·are·it·and} where the
+reading survives — a misleading drop is a principle ⑤
+violation (HARD once ruled); D2 one fact per clause,
+operators as connectives; D3 ids inline-adjacent to
+claims; D4 state-change-only lines; D5 DO-form for
+directives. Density is measured per Standard §4
+(chars + messages per delivered outcome); worked
+before/after pairs live in the Matrice.

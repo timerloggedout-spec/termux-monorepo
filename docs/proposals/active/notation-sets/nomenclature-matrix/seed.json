@@ -126,6 +126,13 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9114",
       "source_type": "standard",
       "authority": "IETF"
+    },
+    {
+      "source_id": "owner-order-siglary-upgrade-2026-12-03",
+      "title": "Owner activation 2026-12-03 (via FLY-n Manager): upgrade Siglary in repo notation",
+      "url": "https://github.com/timerloggedout-spec/termux-monorepo",
+      "source_type": "owner_doctrine",
+      "authority": "fleet owner (via FLY-n Manager)"
     }
   ],
   "concepts": [
@@ -1594,6 +1601,78 @@
         "issue-320",
         "rfc-9000"
       ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_scope",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "⌖",
+      "definition": "scope/target operator: line scope — everything after it is under this target. Live on FLY channel lines before registration (2026-12-03).",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_detail",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "⤵",
+      "definition": "detail-down operator: subordinate detail or evidence follows (distinct from ↳ = sub-item continuation in lists). Live on FLY channel lines before registration (2026-12-03).",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_parallel",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "∥",
+      "definition": "parallel operator: concurrent, no ordering implied.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_join",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "⋈",
+      "definition": "join operator: relational join of two sets on a key.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_recurrence",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "↻",
+      "definition": "recurrence operator: repeats on a cadence (e.g. ↻15m).",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
+    },
+    {
+      "concept_id": "caveman_micro_dense.op_hierarchy",
+      "domain_id": "caveman_micro_dense",
+      "preferred_label": "›",
+      "definition": "hierarchy-path operator: descends one level in a named hierarchy (e.g. ›01 Watcher).",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03",
+        "issue-320"
+      ]
     }
   ],
   "labels": [
@@ -2750,7 +2829,7 @@
     {
       "label_id": "lbl-cmd-snapshot-symbolic_notation",
       "concept_id": "caveman_micro_dense.snapshot",
-      "text": "snp (chord — glyph 📸 demoted by the glyph cap, owner correction 2026-11-04)",
+      "text": "snp (chord alternate — glyph 📸 restored by owner fold 2026-11-10)",
       "label_type": "symbolic_notation",
       "language": "en",
       "audience": "expert",
@@ -2792,7 +2871,7 @@
     {
       "label_id": "lbl-cmd-discharged-symbolic_notation",
       "concept_id": "caveman_micro_dense.discharged",
-      "text": "⚖ + dch (composition — standalone glyph ⚖✓ demoted by the glyph cap, owner correction 2026-11-04)",
+      "text": "⚖ + dch (composition alternate — glyph ⚖✓ restored by owner fold 2026-11-10)",
       "label_type": "symbolic_notation",
       "language": "en",
       "audience": "expert",
@@ -3963,6 +4042,84 @@
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
         "issue-320"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-scope-symbolic",
+      "concept_id": "caveman_micro_dense.op_scope",
+      "text": "⌖",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-detail-symbolic",
+      "concept_id": "caveman_micro_dense.op_detail",
+      "text": "⤵",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-parallel-symbolic",
+      "concept_id": "caveman_micro_dense.op_parallel",
+      "text": "∥",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-join-symbolic",
+      "concept_id": "caveman_micro_dense.op_join",
+      "text": "⋈",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-recurrence-symbolic",
+      "concept_id": "caveman_micro_dense.op_recurrence",
+      "text": "↻",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-cmd-op-hierarchy-symbolic",
+      "concept_id": "caveman_micro_dense.op_hierarchy",
+      "text": "›",
+      "label_type": "symbolic_notation",
+      "language": "mul",
+      "audience": "fleet",
+      "register": "operator",
+      "status": "candidate",
+      "source_ids": [
+        "owner-order-siglary-upgrade-2026-12-03"
       ]
     }
   ],

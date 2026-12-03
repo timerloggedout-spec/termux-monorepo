@@ -33,6 +33,7 @@ class EndpointPoolInventoryTests(unittest.TestCase):
     def test_normalize_origin_removes_default_port_and_preserves_non_default_port(self):
         self.assertEqual(normalize_origin("HTTPS://API.Example.test:443/v1/models"), "https://api.example.test")
         self.assertEqual(normalize_origin("http://api.example.test:8080/v1"), "http://api.example.test:8080")
+        self.assertEqual(normalize_origin("https://[2001:db8::1]:443/v1"), "https://[2001:db8::1]")
 
     def test_normalize_origin_rejects_credentials_query_fragment_and_bad_port(self):
         for url in (

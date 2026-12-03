@@ -37,6 +37,8 @@ def main():
         proxy = {r["request_index"]: r for r in modes["proxy"]}
         if set(direct) != set(proxy):
             raise SystemExit(f"FAIL: request-index mismatch for {target} run={run_id}")
+        if len(direct) != 50 or len(proxy) != 50:
+            raise SystemExit(f"FAIL: expected 50 measured requests/path for {target} run={run_id}")
         for index in direct:
             left, right = direct[index], proxy[index]
             for field in ("status", "body_sha256", "content_type"):

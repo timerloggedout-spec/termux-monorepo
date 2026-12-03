@@ -282,6 +282,10 @@ The campaign design and ballot schema are proposals until separately admitted. T
 
 **Acceptance result:** a reviewer can reconstruct each arm's treatment, task, resolved instance, execution receipt, ballot, score, dissent, and promotion decision from committed artifacts. Until a pilot is run and a decision is recorded, this document specifies a tournament; it does not report tournament results.
 
+## Worked example
+
+See [GVS5H Round 1 Worked Example](examples/GVS5H-ROUND-1-WORKED-EXAMPLE.md) for a synthetic three-arm round with schema-shaped receipts, nine independent ballots, weighted score calculations, preserved dissent, and an explicit no-promotion decision. The fixture is illustrative and does not represent live dispatch or validated provider evidence.
+
 ## References
 
 - [QUE #5584 — Fleet Swarm rename / DOE-NAME tournament](https://github.com/timerloggedout-spec/termux-monorepo/issues/5584)

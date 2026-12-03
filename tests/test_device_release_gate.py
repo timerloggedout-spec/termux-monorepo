@@ -45,6 +45,7 @@ class DeviceReleaseGateTests(unittest.TestCase):
             "artifact_sha256": ARTIFACT,
             "source_sha": SOURCE,
             "now": NOW,
+            "registered_device_status": "active",
         }
         options.update(kwargs)
         return gate.validate_receipt(value, **options)
@@ -54,6 +55,10 @@ class DeviceReleaseGateTests(unittest.TestCase):
 
     def test_target_device_mismatch_fails(self):
         self.assertIn("device_id target mismatch", self.validate(receipt(device_id="tmx-node-secondary")))
+
+    def test_inactive_registry_device_fails(self):
+        errors = self.validate(receipt(), registered_device_status="provisioning")
+        self.assertIn("target device registry status must equal active", errors)
 
     def test_artifact_and_source_mismatch_fail(self):
         errors = self.validate(receipt(artifact_sha256="c" * 64, source_sha="d" * 40))

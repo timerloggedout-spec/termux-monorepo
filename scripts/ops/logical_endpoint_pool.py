@@ -33,9 +33,9 @@ class LogicalEndpointPool:
     """Bounded logical endpoint registry; transport leases are lazy/shared."""
 
     def __init__(self, *, max_endpoints: int, max_transports: int) -> None:
-        if isinstance(max_endpoints, bool) or max_endpoints < 1:
+        if not isinstance(max_endpoints, int) or isinstance(max_endpoints, bool) or max_endpoints < 1:
             raise ValueError("max_endpoints must be a positive integer")
-        if isinstance(max_transports, bool) or max_transports < 1:
+        if not isinstance(max_transports, int) or isinstance(max_transports, bool) or max_transports < 1:
             raise ValueError("max_transports must be a positive integer")
         self.max_endpoints = int(max_endpoints)
         self.max_transports = int(max_transports)
@@ -53,8 +53,8 @@ class LogicalEndpointPool:
             raise ValueError("target must be an absolute HTTP(S) URL")
         if parsed.username is not None or parsed.password is not None:
             raise ValueError("credentials in endpoint URLs are not supported")
-        if parsed.fragment:
-            raise ValueError("URL fragments are not valid endpoint targets")
+        if parsed.query or parsed.fragment:
+            raise ValueError("query strings and URL fragments are not valid endpoint targets")
         try:
             port = parsed.port
         except ValueError as exc:
@@ -83,7 +83,12 @@ class LogicalEndpointPool:
             existing = self._endpoints.get(endpoint_id)
             candidate = Endpoint(endpoint_id, target, origin, quota_class)
             if existing is not None:
-                if existing == candidate:
+                same_identity = (
+                    existing.target == candidate.target
+                    and existing.origin == candidate.origin
+                    and existing.quota_class == candidate.quota_class
+                )
+                if same_identity:
                     return existing
                 raise ValueError(f"endpoint_id already registered with different attributes: {endpoint_id}")
             if len(self._endpoints) >= self.max_endpoints:

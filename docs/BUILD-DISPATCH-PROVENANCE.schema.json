@@ -12,7 +12,7 @@
     "dispatch_timestamp": {"type":"string","format":"date-time"},
     "task_class": {"type":"string"},
     "entry": {"type":"string"},
-    "task_ref": {"type":"string","format":"uri"},
+    "task_ref": {"type":"string","minLength":1},
     "trigger": {"type":"string"},
     "provider": {"type":"string","minLength":1},
     "model": {"type":"string","minLength":1},

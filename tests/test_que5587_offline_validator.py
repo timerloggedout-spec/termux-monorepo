@@ -14,6 +14,8 @@ from scripts.ops import que5587_offline_validator as validator
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = ROOT / "tests/fixtures/que5587/universe-172.synthetic-spec.json"
 SPEC = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+ARM_SPEC_PATH = ROOT / "tests/fixtures/que5587/stress-plan-89.synthetic-spec.json"
+ARM_SPEC = json.loads(ARM_SPEC_PATH.read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 3, 0, 0, tzinfo=timezone.utc)
 
 
@@ -119,6 +121,45 @@ def _validate(universe=None, census=None, evidence=None, now=NOW):
     return validator.validate(universe, census, evidence, now=now)
 
 
+def _synthetic_89_arm_plan(universe):
+    targets = universe["entries"][1:1 + ARM_SPEC["expected_arms"]]
+    arms = []
+    for index, target in enumerate(targets, start=1):
+        assert target["id"] == ARM_SPEC["target_id_pattern"].format(index=index)
+        arms.append({
+            "arm_id": ARM_SPEC["arm_id_pattern"].format(index=index),
+            "target_id": target["id"],
+        })
+    return {
+        "schema": ARM_SPEC["schema"],
+        "synthetic": True,
+        "test_only": True,
+        "is_provider_roster": False,
+        "is_live_run": False,
+        "provider_calls_performed": False,
+        "expected_arms": ARM_SPEC["expected_arms"],
+        "arms": arms,
+    }
+
+
+def _stress_plan_receipts(plan, result):
+    receipts_by_target_hash = {}
+    for receipt in result["endpoint_receipts"]:
+        receipts_by_target_hash.setdefault(receipt["target_id_hash"], []).append(receipt)
+    matched = {}
+    missing = []
+    duplicates = []
+    for arm in plan["arms"]:
+        receipts = receipts_by_target_hash.get(validator._hash_text(arm["target_id"]), [])
+        if len(receipts) == 1:
+            matched[arm["arm_id"]] = receipts[0]
+        elif not receipts:
+            missing.append(arm["arm_id"])
+        else:
+            duplicates.append(arm["arm_id"])
+    return matched, missing, duplicates
+
+
 def test_all_172_universe_rows_remain_eligible_including_g4f_reference_only():
     universe = _universe()
     result = _validate(universe=universe)
@@ -146,6 +187,85 @@ def test_exact_current_synthetic_evidence_qualifies_only_the_bound_target_offlin
     assert result["dispatch_admissible"] is False
     assert result["live_inference_attempted"] is False
     assert result["provider_calls_attempted"] is False
+
+
+def test_synthetic_89_arm_plan_preserves_every_arm_and_one_receipt_per_arm():
+    universe = _universe()
+    targets = universe["entries"][1:1 + ARM_SPEC["expected_arms"]]
+    plan = _synthetic_89_arm_plan(universe)
+    result = validator.validate(
+        universe, _census(universe), _evidence(targets), now=NOW
+    )
+    arm_receipts, missing, duplicates = _stress_plan_receipts(plan, result)
+
+    assert ARM_SPEC["test_only"] is True
+    assert ARM_SPEC["synthetic"] is True
+    assert ARM_SPEC["is_provider_roster"] is False
+    assert ARM_SPEC["is_live_run"] is False
+    assert plan["is_provider_roster"] is False and plan["is_live_run"] is False
+    assert len(plan["arms"]) == 89
+    assert all(set(arm) == {"arm_id", "target_id"} for arm in plan["arms"])
+    assert len(result["endpoint_receipts"]) == 172
+    assert len(arm_receipts) == 89 and missing == [] and duplicates == []
+    assert set(arm_receipts) == {arm["arm_id"] for arm in plan["arms"]}
+    assert all(row["dispatch_qualification"] == "QUALIFIED" for row in arm_receipts.values())
+    assert result["counts"] == {"dispatch_qualified": 89, "hold": 83}
+    assert result["universe"]["eligible_entries"] == 172
+    assert result["dispatch_admissible"] is False
+    assert result["provider_calls_attempted"] is False
+    assert all(row["offline_only"] and row["live_execution_observed"] is False
+               for row in result["endpoint_receipts"])
+
+
+@pytest.mark.parametrize("fault,expected_reason,quota_status", [
+    ("missing_account_record", "account_evidence_missing_or_duplicate", None),
+    ("stale_entitlement", "entitlement_evidence_stale", None),
+    ("unbound_account", "entitlement_binding_mismatch_or_unbound", None),
+    ("missing_quota", "request_caps_evidence_missing", "quota_unknown"),
+    ("stale_quota", "request_caps_evidence_stale", "quota_unknown"),
+    ("unbound_quota", "request_caps_binding_mismatch_or_unbound", "quota_unknown"),
+])
+def test_synthetic_89_arm_plan_keeps_receipts_and_holds_bad_account_or_quota_evidence(
+        fault, expected_reason, quota_status):
+    universe = _universe()
+    targets = universe["entries"][1:1 + ARM_SPEC["expected_arms"]]
+    plan = _synthetic_89_arm_plan(universe)
+    evidence = _evidence(targets)
+    affected_target = targets[0]
+    affected = evidence["entries"][0]
+    if fault == "missing_account_record":
+        evidence["entries"].remove(affected)
+    elif fault == "stale_entitlement":
+        affected["entitlement"]["observed_at"] = validator.iso_utc(NOW - timedelta(hours=1))
+    elif fault == "unbound_account":
+        affected["entitlement"]["account_id"] = "different-synthetic-account"
+    elif fault == "missing_quota":
+        del affected["quota_categories"]["request_caps"]
+    elif fault == "stale_quota":
+        affected["quota_categories"]["request_caps"]["observed_at"] = validator.iso_utc(
+            NOW - timedelta(hours=1)
+        )
+    elif fault == "unbound_quota":
+        affected["quota_categories"]["request_caps"]["account_id"] = "different-synthetic-account"
+    else:
+        raise AssertionError(fault)
+
+    result = validator.validate(universe, _census(universe), evidence, now=NOW)
+    arm_receipts, missing, duplicates = _stress_plan_receipts(plan, result)
+    affected_arm = plan["arms"][0]["arm_id"]
+    receipt = arm_receipts[affected_arm]
+
+    assert len(result["endpoint_receipts"]) == 172
+    assert len(arm_receipts) == 89 and missing == [] and duplicates == []
+    assert receipt["dispatch_qualification"] == "HOLD"
+    assert expected_reason in receipt["reason_codes"]
+    assert sum(row["dispatch_qualification"] == "QUALIFIED" for row in arm_receipts.values()) == 88
+    assert result["counts"] == {"dispatch_qualified": 88, "hold": 84}
+    assert result["dispatch_admissible"] is False
+    assert result["provider_calls_attempted"] is False
+    if quota_status is not None:
+        assert receipt["quota_categories"]["request_caps"] == quota_status
+    assert affected_target["account_id"] == "fixture-account-001"
 
 
 @pytest.mark.parametrize("category", sorted(validator.REQUIRED_QUOTA_CATEGORIES))

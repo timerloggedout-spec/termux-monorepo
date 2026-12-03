@@ -64,8 +64,11 @@ Receipts expose only safe provider/model labels, hashed target/account identifie
 
 ## Offline regression tests
 
-The synthetic fixture specification is `tests/fixtures/que5587/universe-172.synthetic-spec.json`; it is test data, not a production roster or evidence. Run:
+The synthetic fixture specification is `tests/fixtures/que5587/universe-172.synthetic-spec.json`; it is test data, not a production roster or evidence. The test-only plan in `tests/fixtures/que5587/stress-plan-89.synthetic-spec.json` materializes 89 synthetic arm IDs that reference synthetic target IDs only—no provider/account membership. Tests verify one receipt per arm and HOLD behavior for missing, stale, or unbound account/quota evidence. It is not a provider roster or a live run. The separate `tests/test_doe_lab.py` plan remains a synthetic 64-run DoE experiment, not an 89-endpoint dispatch.
+
+Run the suites separately:
 
 ```bash
 PYTHONPATH=. pytest -q tests/test_que5587_offline_validator.py
+PYTHONPATH=. pytest -q tests/test_doe_lab.py
 ```

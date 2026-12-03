@@ -212,6 +212,10 @@ The existing source classes remain unchanged: `HUMAN_COLLABORATOR`, `MODEL_PROVI
 
 Keep human ballots, model/provider observations, local-baseline measurements, automation-gate results, and driver synthesis in separate denominators and reporting lanes. Revision scores describe evidence responsiveness; they do not create votes, satisfy human quorum, establish consensus, or authorize account creation, paid use, deployment, implementation, or promotion.
 
+### Reference fixtures
+
+Three illustrative revision-round fixtures exercise the rubric and formula: [`openness-revision-rounds.v1.json`](fixtures/openness-revision-rounds.v1.json). They cover evidence-grounded position movement, cosmetic rewording without evidence engagement, and unchanged position with evidence-grounded retention. Fixture records are synthetic test data, not ballots, provider results, or consensus.
+
 ### Reporting
 
 Publish `M`, `Q`, `O`, the five standing dimension scores, `S5`, `S6` where scorable, position history, evidence references, source class, and missingness/limitations for each included revision record. Report distributions and dissent by source class and dependency cluster. Keep the frozen aggregation rule and all prior round receipts available for audit.

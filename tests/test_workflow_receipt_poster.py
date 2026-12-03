@@ -11,7 +11,7 @@ def sample_run():
 def sample_registry():
     channel = {"id": "FLY-003", "participants": ["vm exporters (muse-vm, cue)", poster.POSTER],
                "post_classes": ["export_receipt", "workflow_receipt"], "status": "established", "scope": "Backup/export relay feed"}
-    return {"channels": [channel], "peers": [{"name": poster.POSTER, "channels": ["FLY-003"]}]}
+    return {"channels": [channel], "peers": [{"name": poster.POSTER, "channels": ["FLY-003"], "status": "registered"}]}
 def sample_provenance():
     return {field: "declared:" + field for field in poster.PROVENANCE_FIELDS}
 def test_rule12_requires_exact_poster_participant_and_post_class():
@@ -58,3 +58,24 @@ def test_jsonl_append_is_idempotent(tmp_path):
     assert poster.append_jsonl(path, row, ("471", "2")) is True
     assert poster.append_jsonl(path, row, ("471", "2")) is False
     assert len(path.read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_registered_peer_must_be_enrolled_for_the_owning_channel():
+    registry = sample_registry()
+    channel_id, row, peer = poster.resolve_channel(registry, "flywheel-comms-feed")
+    assert channel_id == "FLY-003"
+    assert peer["status"] == "registered"
+    peer["channels"] = []
+    try:
+        poster.resolve_channel(registry, "flywheel-comms-feed")
+    except ValueError as exc:
+        assert "channel enrollment" in str(exc)
+    else:
+        raise AssertionError("unenrolled poster peer was accepted")
+
+
+def test_initial_surface_wiring_targets_only_authorized_channels():
+    assert poster.WORKFLOW_CHANNELS["project-task-dispatch"] == "FLY-001"
+    assert poster.WORKFLOW_CHANNELS["flywheel-comms-feed"] == "FLY-003"
+    assert poster.WORKFLOW_CHANNELS["Provider invoke (inference batch)"] == "FLY-013"
+    assert poster.WORKFLOW_CHANNELS["Prnvider availability cnntinuity"] == "FLY-013"

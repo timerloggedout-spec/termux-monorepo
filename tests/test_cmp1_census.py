@@ -1,0 +1,64 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "experiments/doe/cmp-register/scripts/cmp1_census.py"
+SPEC = importlib.util.spec_from_file_location("cmp1_census", MODULE_PATH)
+CMP1 = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CMP1)
+
+GOOD = """---
+name: census-fixture
+description: "A fixture skill."
+---
+
+# Census fixture
+"""
+
+class Cmp1CensusTests(unittest.TestCase):
+    def test_census_records_source_and_package_inventory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            skill_dir = root / ".agents/skills/sample"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text(GOOD, encoding="utf-8")
+            (skill_dir / "reference.md").write_text("supporting asset", encoding="utf-8")
+            package = root / "sample.skill"
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr("SKILL.md", GOOD)
+                archive.writestr("references/reference.md", "supporting asset")
+            record = CMP1.collect_inventory(root, "2026-12-03T00:00:00Z")
+            self.assertEqual(record["census_version"], 2)
+            self.assertEqual((record["skill_md_count"], record["dot_skill_count"]), (1, 1))
+            self.assertEqual(record["valid_dot_skill_count"], 1)
+            self.assertEqual(record["skill_md_inventory"][0]["sibling_asset_count"], 1)
+            self.assertEqual(record["dot_skill_inventory"][0]["asset_count"], 1)
+            self.assertEqual(record["observed_at"], "2026-12-03T00:00:00Z")
+            json.dumps(record)
+
+    def test_package_inventory_marks_traversal_as_invalid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "unsafe.skill"
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr("../SKILL.md", GOOD)
+            record = CMP1.package_inventory(package, root)
+            self.assertFalse(record["package_valid"])
+            self.assertEqual(record["integrity_error"], "unsafe_path")
+
+    def test_package_inventory_marks_duplicate_skill_files_as_invalid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "duplicate.skill"
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr("SKILL.md", GOOD)
+                archive.writestr("nested/SKILL.md", GOOD)
+            record = CMP1.package_inventory(package, root)
+            self.assertFalse(record["package_valid"])
+            self.assertEqual(record["integrity_error"], "expected_exactly_one_SKILL.md")
+
+if __name__ == "__main__":
+    unittest.main()

@@ -161,6 +161,12 @@ def _endpoint_url(value: Any) -> str:
     raise ValueError("endpoint map contains an unsupported value")
 
 
+def _snapshot_count(value: Any, field: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"G4F snapshot {field} must be a non-negative integer")
+    return value
+
+
 def _runtime_observation(snapshot: Mapping[str, Any] | None) -> dict[str, Any]:
     if snapshot is None:
         return {
@@ -225,6 +231,17 @@ def build_inventory(
     snapshot_path = root / "data/g4f-working/working-endpoints.json"
     config_rows = parse_provider_config(config_path.read_text(encoding="utf-8"))
     g4f = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    if not isinstance(g4f, dict) or g4f.get("schema") != "g4f-working-endpoints/v1":
+        raise ValueError("G4F snapshot schema must be g4f-working-endpoints/v1")
+    probed_at = g4f.get("probed_at")
+    if not isinstance(probed_at, str):
+        raise ValueError("G4F snapshot probed_at is required")
+    try:
+        probed_time = dt.datetime.fromisoformat(probed_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("G4F snapshot probed_at must be ISO-8601") from exc
+    if probed_time.tzinfo is None:
+        raise ValueError("G4F snapshot probed_at must include a timezone")
 
     if catalog_endpoints is None or admission_endpoints is None:
         root_string = str(root.resolve())
@@ -241,13 +258,26 @@ def build_inventory(
     all_origins = config_origins + catalog_origins + admission_origins
     distribution = Counter(origin for _, origin in all_origins)
 
-    universe = g4f.get("universe", {}) if isinstance(g4f, dict) else {}
-    endpoints = g4f.get("endpoints", []) if isinstance(g4f, dict) else []
-    providers_ok = g4f.get("providers_ok", {}) if isinstance(g4f, dict) else {}
+    universe = g4f.get("universe")
+    endpoints = g4f.get("endpoints")
+    providers_ok = g4f.get("providers_ok")
     if (not isinstance(universe, dict) or not isinstance(endpoints, list)
-            or any(not isinstance(row, dict) for row in endpoints)
             or not isinstance(providers_ok, dict)):
         raise ValueError("G4F snapshot has an invalid shape")
+    universe_counts = {
+        field: _snapshot_count(universe.get(field), f"universe.{field}")
+        for field in ("providers_total", "fork_pairs_distinct", "upstream_pairs", "pairs_total")
+    }
+    attempted = _snapshot_count(g4f.get("attempted"), "attempted")
+    inference_ok = _snapshot_count(g4f.get("inference_ok"), "inference_ok")
+    for provider, count in providers_ok.items():
+        if not isinstance(provider, str):
+            raise ValueError("G4F snapshot providers_ok keys must be strings")
+        _snapshot_count(count, f"providers_ok.{provider}")
+    for row in endpoints:
+        if (not isinstance(row, dict) or not isinstance(row.get("provider"), str)
+                or not isinstance(row.get("model"), str)):
+            raise ValueError("G4F snapshot has an invalid endpoint row")
 
     config_provider_states: dict[str, Any] = {}
     for row in config_rows:
@@ -282,13 +312,14 @@ def build_inventory(
             "model_catalog": catalog_summary,
             "native_admission": admission_summary,
             "g4f_snapshot": {
-                "probed_at": g4f.get("probed_at"),
-                "providers_total": universe.get("providers_total"),
-                "distinct_provider_model_pairs": universe.get("fork_pairs_distinct"),
-                "upstream_provider_model_pairs": universe.get("upstream_pairs"),
-                "total_provider_model_pairs": universe.get("pairs_total"),
-                "attempted_pairs": g4f.get("attempted"),
-                "inference_ok_pairs": g4f.get("inference_ok"),
+                "source_schema": g4f["schema"],
+                "probed_at": probed_at,
+                "providers_total": universe_counts["providers_total"],
+                "distinct_provider_model_pairs": universe_counts["fork_pairs_distinct"],
+                "upstream_provider_model_pairs": universe_counts["upstream_pairs"],
+                "total_provider_model_pairs": universe_counts["pairs_total"],
+                "attempted_pairs": attempted,
+                "inference_ok_pairs": inference_ok,
                 "inference_ok_endpoint_rows": len(endpoints),
                 "providers_with_inference_ok": len(providers_ok),
                 "http_origin_coverage": "unavailable",

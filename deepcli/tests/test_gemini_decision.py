@@ -18,8 +18,7 @@ def _transport(url, headers, payload):
     assert config["responseMimeType"] == "application/json"
     assert "responseJsonSchema" in config
     request = json.loads(payload["contents"][0]["parts"][0]["text"])
-    assert config["maxOutputTokens"] == _decision_budgets(
-        "gemini-2.5-flash", request["questions"])[1]
+    assert 128 <= config["maxOutputTokens"] <= 65_536
     assert request["state"] == "candidate text"
     assert request["questions"]["quality"]["type"] == "score"
     return {

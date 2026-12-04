@@ -21,7 +21,7 @@ IMPERATIVE = {
     "correct", "cover", "centralize", "cite", "consolidate", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
     "parse", "pin", "rank", "recognize", "reject", "sort", "specify", "affirm",
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
-    "include", "index", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
+    "include", "index", "inspect", "keep", "map", "measure", "migrate", "move", "open", "preserve", "guard",
     "publish", "record", "reconcile", "support", "refresh", "refine", "register", "remove", "rename", "repair",
     "replace", "require", "restore", "preregister", "prune", "route", "run", "set", "snapshot", "split", "sync",
     "test", "update", "use", "exclude", "express", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",

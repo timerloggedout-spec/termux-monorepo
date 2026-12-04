@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T11:28:34Z",
+ "generated_at": "2026-12-04T11:41:19Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -26,19 +26,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 18,
-   "oldest_queued_at": "2026-12-04T11:28:18Z",
+   "queued": 5,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-04T11:41:12Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
     "n8n SHE bridge": 1,
-    "Agent Throughput Evidence": 1
+    "Foresight Evidence Spine": 1,
+    "graph-matrix-probe": 1,
+    "Agent Readability Source Contract": 1,
+    "DO Statement Style": 1
    }
   }
  },
  "totals": {
-  "queued": 3,
-  "in_progress": 21
+  "queued": 5,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -112,7 +114,7 @@
    "4": 0
   },
   "explicit_total": 3,
-  "default_t4": 21,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

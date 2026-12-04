@@ -1,15 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-03T23:57:35Z",
+ "generated_at": "2026-12-04T01:25:52Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 5,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-03T23:56:41Z",
+   "queued": 4,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-04T01:20:52Z",
    "by_workflow_queued": {
-    "PR scope guard": 4,
+    "dispatch-watchdog": 1,
+    "PR scope guard": 2,
     "repo gate": 1
    }
   },
@@ -29,37 +30,39 @@
   },
   "4": {
    "tier": 4,
-   "queued": 88,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-03T23:55:47Z",
+   "queued": 93,
+   "in_progress": 19,
+   "oldest_queued_at": "2026-12-04T00:41:27Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 39,
-    "DO Statement Style": 5,
-    "Issue Comment Router \u2014 modular fan-out reduction": 3,
-    "Agent PR Jules Handoff": 1,
-    "archwiz dangle check": 1,
-    "Agent Readability Source Contract": 1,
+    "lane events recorder": 49,
+    "n8n SHE bridge": 4,
+    "Agent Throughput Evidence": 11,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Reviewer metrics collect": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Action Effectiveness Ledger": 4,
     "Lane matrix event-driven inventory": 1,
-    "PR Change Effectiveness Ledger": 4,
-    "RECON INTEL discovery": 4,
-    "lane events recorder": 16,
-    "repo-tracking-collect": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 3,
-    "n8n SHE bridge": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "PR production ledger": 1,
-    "Peer review orchestrator": 1,
-    "PR evidence evaluation": 1,
-    "Action Effectiveness Ledger": 1,
-    "Sweep Accountability": 1,
-    "Agent review \u2192 auto Jules": 1,
-    "Gemini review after peers": 1
+    "PR Change Effectiveness Ledger": 1,
+    "DO Statement Style": 2,
+    "Peer review orchestrator": 2,
+    "Sweep Accountability": 2,
+    "PR production ledger": 2,
+    "Agent PR Jules Handoff": 1,
+    "Repository development evaluation": 1,
+    "CellCog review": 1,
+    "termux smoke": 1,
+    "PR evidence evaluation": 2,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Gemini review after peers": 1,
+    "RECON INTEL discovery": 1,
+    "Workflow Surface Policy": 1
    }
   }
  },
  "totals": {
-  "queued": 93,
-  "in_progress": 15
+  "queued": 97,
+  "in_progress": 21
  },
  "wedged_ancient": [],
  "wedged_excluded_from_counts": true,
@@ -72,7 +75,7 @@
    "4": 0
   },
   "explicit_total": 6,
-  "default_t4": 102,
+  "default_t4": 112,
   "unmatched": 0,
   "ancient_excluded": 0,
   "operator_excluded": 0

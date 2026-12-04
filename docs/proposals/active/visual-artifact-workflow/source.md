@@ -16,7 +16,7 @@
 |---|---|---|
 | 0:00 | Output possibilities | Define deliverable and audience |
 | 0:44 | Prerequisites | Preflight source, agent, platform, GPU |
-| 1:13 | Realistic walkthrough | Model medium-specific behavior, not only camera shake |
+| 1:13 | Realistic walkthrough | Model medium-specific behavior, including camera motion and scene cues |
 | 1:59 | Setup and first prompt | Start from a reusable skill and project context |
 | 2:39 | Scan interpretation | Survey orientation, scale, people, and scene limitations |
 | 3:29 | Storyboard and review | Preview cheaply; gather natural-language feedback |
@@ -52,7 +52,7 @@ The upstream README says the skill has been tested on Windows 11/NVIDIA and on a
 
 ## Application boundary
 
-The repository adopts the production methodology, not the 3DGS implementation itself. Reverse Engineering, Game Development, and Certifications receive distinct adapters. Gaussian splatting is an optional technique for suitable authorized scene/asset tasks; it is not a universal dependency.
+The repository adopts the production methodology and keeps the 3DGS implementation as an optional specialist technique. Reverse Engineering, Game Development, and Certifications receive distinct adapters. Gaussian splatting applies to suitable authorized scene/asset tasks as an optional dependency.
 
 ## Inspected sources
 

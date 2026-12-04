@@ -18,7 +18,7 @@ The video demonstrates an AI-assisted production pipeline that converts an exist
 8. Verified fixes become reusable symptom → cause → rule → check lessons.
 9. `STATE.md` carries approvals and the exact next action across sessions.
 
-The video describes a simulated handheld camera, gait/hand motion, delayed stabilization, exposure changes, grain, surface-aware footsteps, optional sourced narration, and scene effects such as splat transforms, portals, weather/time changes, and in-scene graphics. These are capabilities of the upstream 3DGS workflow, not requirements for every lane.
+The video describes a simulated handheld camera, gait/hand motion, delayed stabilization, exposure changes, grain, surface-aware footsteps, optional sourced narration, and scene effects such as splat transforms, portals, weather/time changes, and in-scene graphics. These are capabilities of the upstream 3DGS workflow; each lane selects applicable capabilities according to its task.
 
 ## Shared workflow contract
 

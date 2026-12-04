@@ -20,7 +20,7 @@ class ImperativeVocabularyTests(unittest.TestCase):
             and any(isinstance(target, ast.Name) and target.id == "IMPERATIVE" for target in node.targets)
         )
         vocabulary = ast.literal_eval(assignment.value)
-        for verb in ["map", "cite", "consolidate", "exclude", "express", "index", "preregister", "prune", "support"]:
+        for verb in ["cite","consolidate","exclude","express","index","map","preregister","prune","support"]:
             with self.subTest(verb=verb):
                 self.assertIn(verb, vocabulary)
 

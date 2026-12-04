@@ -229,7 +229,17 @@ def resolve_event_range(event: dict, fallback_base: str | None = None) -> tuple[
         head = pull_request.get("head", {}).get("sha")
         if not _valid_sha(base) or not _valid_sha(head):
             raise ValidationError("pull-request event lacks pinned base/head SHAs")
-        return base, head
+        merged = subprocess.run(
+            ["git", "merge-base", base, head],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        merge_base = merged.stdout.strip()
+        if merged.returncode or not _valid_sha(merge_base):
+            raise ValidationError("cannot resolve pinned pull-request merge base")
+        return merge_base, head
 
     if "before" not in event and "after" not in event:
         if not fallback_base:

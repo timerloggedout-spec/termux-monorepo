@@ -1,24 +1,28 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T23:31:10Z",
+ "generated_at": "2026-12-04T23:48:28Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-04T23:30:43Z",
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-04T23:48:19Z",
    "by_workflow_queued": {
-    "PR scope guard": 2,
-    "repo gate": 2
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-04T23:48:00Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -29,27 +33,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 18,
+   "queued": 17,
    "in_progress": 16,
-   "oldest_queued_at": "2026-12-04T23:30:43Z",
+   "oldest_queued_at": "2026-12-04T23:48:18Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "n8n SHE bridge": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "DO Statement Style": 1,
-    "Workflow Surface Policy": 1,
     "termux smoke": 1,
-    "Repository development evaluation": 1,
-    "Action Effectiveness Ledger": 1,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "PR production ledger": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "CellCog review": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-served-probe": 1,
+    "quota-analysis": 1,
+    "RECON INTEL discovery": 1,
     "Agent PR Jules Handoff": 1,
-    "PR evidence evaluation": 1,
-    "hitl-control-plane-verify": 1,
-    "que-cadence-kick": 1
+    "CellCog review": 1,
+    "Repository development evaluation": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "PR production ledger": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Action Effectiveness Ledger": 1,
+    "Workflow Surface Policy": 1,
+    "Sweep Accountability": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "PR evidence evaluation": 1
    }
   }
  },
@@ -124,12 +128,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 4,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 34,
+  "explicit_total": 7,
+  "default_t4": 33,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

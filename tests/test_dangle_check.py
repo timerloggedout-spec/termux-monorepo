@@ -68,6 +68,113 @@ class CensusFixture(unittest.TestCase):
         }
         self.assertEqual(got, want)
 
+    def test_dynamic_html_templates_and_anchors_are_ignored(self):
+        html = """<a href="${GH}${esc(item.doc)}">dynamic</a>
+<a href="' + esc(item.url) + '">dynamic</a>
+<a href="#rfp-' + esc(item.id) + '">dynamic anchor</a>
+<a href="missing-template-target.html">literal</a>"""
+        write(self.root, "apps/site/templates.html", html)
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/templates.html"
+        ]
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "missing-template-target.html")],
+        )
+
+    def test_literal_target_with_dynamic_query_is_still_checked(self):
+        write(self.root, "apps/site/query-template.html",
+              '<a href="missing.html?version=${version}">dynamic query</a>\\n'
+              '<a href="ok.html?version=${version}">existing target</a>\\n')
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/query-template.html"
+        ]
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "missing.html?version=${version}")],
+        )
+
+    def test_missing_local_script_src_is_reported(self):
+        write(self.root, "apps/site/scripts.html",
+              '<script src="./present.js"></script>'
+              '<script src="./retired.js"></script>\\n')
+        write(self.root, "apps/site/present.js", "window.ready = true;\\n")
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/site/scripts.html"
+        ]
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-link", "./retired.js")],
+        )
+
+    def test_feed_descriptions_and_globs_are_ignored(self):
+        write(self.root, "apps/site/data/feed.json", json.dumps({
+            "composite": "docs/a.md + scripts/b.py",
+            "glob": "ops/que/events/governor-events-*.jsonl",
+            "missing": "scripts/missing.py",
+        }))
+        got = dc.check_feeds(self.root)
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-feed-ref", "scripts/missing.py")],
+        )
+
+    def test_negated_workflow_path_filters_are_ignored(self):
+        write(self.root, ".github/workflows/negated.yml",
+              "name: negated paths\non:\n  push:\n    paths:\n"
+              "      - '!apps/site/generated.json'\n")
+        got = dc.check_workflows(self.root)
+        self.assertFalse(
+            [f for f in got if f["kind"] == "dangling-path-filter"]
+        )
+
+    def test_feed_paths_with_spaces_remain_literal_references(self):
+        write(self.root, "docs/research notes.md", "# Existing research note\\n")
+        write(self.root, "apps/site/data/feed.json", json.dumps({
+            "existing": "docs/research notes.md",
+            "missing": "docs/missing research notes.md",
+            "composite": "docs/a.md + scripts/b.py",
+            "glob": "ops/que/events/governor-events-*.jsonl",
+        }))
+        got = dc.check_feeds(self.root)
+        self.assertEqual(
+            [(f["kind"], f["ref"]) for f in got],
+            [("dangling-feed-ref", "docs/missing research notes.md")],
+        )
+
+    def test_published_brain_ops_assets_resolve_to_deploy_sources(self):
+        write(self.root, "apps/project-pages-hub/brain-ops/index.html",
+              '<link href="../dashboard.css"><script src="../site-nav.js"></script>\\n')
+        write(self.root, "apps/tribute-dashboard/dashboard.css", "body {}\\n")
+        write(self.root, "apps/tribute-dashboard/site-nav.js", "window.nav = true;\\n")
+        got = [
+            f for f in dc.check_links(self.root)
+            if f["path"] == "apps/project-pages-hub/brain-ops/index.html"
+        ]
+        self.assertEqual(got, [])
+
+    def test_nested_workflow_script_paths_keep_parent_segments(self):
+        write(self.root, "experiments/doe/bf-1-backfill-methods/scripts/backfill_compare.py", "print(1)\\n")
+        write(self.root, ".github/workflows/nested-script.yml",
+              "name: nested script\\non:\\n  workflow_dispatch:\\njobs:\\n"
+              "  run:\\n    steps:\\n      - run: python3 experiments/doe/bf-1-backfill-methods/scripts/backfill_compare.py\\n")
+        got = [f for f in dc.check_workflows(self.root)
+               if f["kind"] == "dangling-run-script"]
+        self.assertEqual(got, [])
+
+    def test_future_exact_path_filters_are_valid(self):
+        write(self.root, ".github/workflows/future-paths.yml",
+              "name: future paths\\non:\\n  pull_request:\\n    paths:\\n"
+              "      - .actionlint.yaml\\n"
+              "      - scripts/doe/chronomancer_emitter.py\\n"
+              "      - tests/test_chronomancer_emitter.py\\n")
+        got = [f for f in dc.check_workflows(self.root)
+               if f["kind"] == "dangling-path-filter"]
+        self.assertEqual(got, [])
+
 
 class RenameFixture(unittest.TestCase):
     def setUp(self):

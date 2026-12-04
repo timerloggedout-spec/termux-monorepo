@@ -744,13 +744,14 @@
           "lane": "provisioning",
           "claim": 6520538214,
           "primary_services": [
-            "github.api.user_token"
+            "github.api.user_token",
+            "github.actions.minutes"
           ],
           "fallback_service": null,
           "fallback_mode": "none",
           "routine_draw_on_fallback": false,
           "date": "2026-10-30",
-          "reason": "ENROLL claim 6520538214: PAT core + Actions, one-shot provisioning passes; timers none owned; priority routine."
+          "reason": "ENROLL claim 6520538214: PAT core + Actions, one-shot provisioning passes; timers none owned; priority routine. Includes .github/workflows/research-astute-organization-bootstrap.yml: manual workflow_dispatch only, 15-minute timeout cap, one-shot repository bootstrap."
         },
         {
           "lane": "delphi-validation",

@@ -67,7 +67,7 @@ class SiglaryMandateTests(unittest.TestCase):
         with mock.patch.object(
             siglary.subprocess,
             "run",
-            return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\\n", stderr=""),
+            return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\n", stderr=""),
         ) as run:
             self.assertEqual(
                 siglary.resolve_event_range(event),
@@ -234,7 +234,7 @@ class SiglaryMandateTests(unittest.TestCase):
             with mock.patch.object(
                 siglary.subprocess,
                 "run",
-                return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\\n", stderr=""),
+                return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\n", stderr=""),
             ):
                 with mock.patch.object(siglary, "validate_registry", return_value=[]):
                     with mock.patch.object(siglary, "validate_new_text", return_value=[]) as validate_text:

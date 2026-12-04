@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-03T23:27:55Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-04T01:36:53Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-03T23:27:55Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`122230` read_at=`2026-12-03T23:27:55Z`
+Sources: PR feed read_at=`2026-12-04T01:36:52Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`123027` read_at=`2026-12-04T01:36:52Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
@@ -18,7 +18,7 @@ Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=
 | classifiers | `tier-1` | Tier-1 classifier engine | in-flight | NOT_ESTABLISHED | land/close PR #5681 — feat(capabilities): nested skill/plugin/tool discovery and progressive activation |
 | desk | `contribution-desk` | Contribution Desk + desk-feed | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | desk | `ops` | Lane-events Neon ledger | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| doe | `doe` | DoE campaigns (lab-1 / pilot-1 / live waves) | in-flight | #6033 `97be5ffcb023` 2026-12-03T22:20:52Z | land/close PR #6019 — docs(doe): add GVS5H tournament adaptation spec |
+| doe | `doe` | DoE campaigns (lab-1 / pilot-1 / live waves) | in-flight | #6033 `97be5ffcb023` 2026-12-03T22:20:52Z | land/close PR #5790 — Build classifier graph tournament and SIE operating system |
 | doe | `doe-nc1` | DoE nc-1 notation-compliance | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | marketing | `marketing` | FB Pages MVT + challenge promo | in-flight | #5914 `d5783ed994df` 2026-11-26T11:18:42Z | land/close PR #5721 — Skills selective-promote: #5667 payload to master (QUE #5669) |
 | marketing | `marketing-social` | Social connectors (Meta Pages / WhatsApp) | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |

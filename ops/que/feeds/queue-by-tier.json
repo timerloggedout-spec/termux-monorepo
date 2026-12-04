@@ -1,23 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T19:02:00Z",
+ "generated_at": "2026-12-04T19:18:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-04T19:01:55Z",
+   "queued": 2,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-04T19:17:47Z",
    "by_workflow_queued": {
+    "repo gate": 1,
     "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 1,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-04T19:16:03Z",
+   "by_workflow_queued": {
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -28,18 +31,28 @@
   },
   "4": {
    "tier": 4,
-   "queued": 2,
-   "in_progress": 12,
-   "oldest_queued_at": "2026-12-04T19:01:23Z",
+   "queued": 14,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-04T19:16:28Z",
    "by_workflow_queued": {
+    "repo-tracking-collect": 1,
+    "Agent Throughput Evidence": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "lane events recorder": 1,
+    "Foresight Evidence Spine": 1,
+    "que-cadence-kick": 1,
+    "hitl-control-plane-verify": 2,
     "termux smoke": 1,
-    "Quota Dispatch Tree": 1
+    "DO Statement Style": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-served-probe": 1,
+    "Agent Readability Source Contract": 1
    }
   }
  },
  "totals": {
-  "queued": 3,
-  "in_progress": 14
+  "queued": 17,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -107,13 +120,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 4,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 14,
+  "explicit_total": 6,
+  "default_t4": 29,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

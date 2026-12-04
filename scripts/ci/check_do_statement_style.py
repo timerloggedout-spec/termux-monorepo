@@ -23,7 +23,7 @@ IMPERATIVE = {
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
     "include", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
     "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
-    "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",
+    "replace", "require", "resolve", "restore", "route", "run", "set", "snapshot", "split", "sync",
     "test", "update", "use", "validate", "match", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
     "declare", "distinguish", "encode", "exercise", "explain", "model", "phrase", "point", "qualify", "scope", "structure", "watch",
 }

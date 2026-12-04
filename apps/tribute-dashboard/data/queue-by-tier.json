@@ -1,21 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T21:21:51Z",
+ "generated_at": "2026-12-04T21:38:29Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 2,
    "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-04T21:38:24Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-04T21:21:16Z",
+   "oldest_queued_at": "2026-12-04T21:37:46Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -28,19 +32,25 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-04T21:21:44Z",
+   "queued": 10,
+   "in_progress": 17,
+   "oldest_queued_at": "2026-12-04T21:38:12Z",
    "by_workflow_queued": {
-    "termux smoke": 1,
-    "Foresight Evidence Spine": 1,
-    "DO Statement Style": 1
+    "Agent Readability Source Contract": 1,
+    "hitl-control-plane-verify": 1,
+    "que-cadence-kick": 1,
+    "Foresight Evidence Spine": 2,
+    "quota-usage-series-refresh": 1,
+    "graph-matrix-probe": 1,
+    "DO Statement Style": 1,
+    "quota-allocation-planner": 1,
+    "quota-analysis": 1
    }
   }
  },
  "totals": {
-  "queued": 4,
-  "in_progress": 19
+  "queued": 14,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -108,13 +118,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 2,
+   "1": 4,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 19,
+  "explicit_total": 7,
+  "default_t4": 27,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

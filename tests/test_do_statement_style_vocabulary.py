@@ -11,7 +11,7 @@ SCRIPT = ROOT / "scripts" / "ci" / "check_do_statement_style.py"
 
 
 class ImperativeVocabularyTests(unittest.TestCase):
-    def test_map_is_recognized_as_an_imperative_action(self) -> None:
+    def test_repository_commit_verbs_are_recognized(self) -> None:
         module = ast.parse(SCRIPT.read_text(encoding="utf-8"))
         assignment = next(
             node
@@ -20,7 +20,9 @@ class ImperativeVocabularyTests(unittest.TestCase):
             and any(isinstance(target, ast.Name) and target.id == "IMPERATIVE" for target in node.targets)
         )
         vocabulary = ast.literal_eval(assignment.value)
-        self.assertIn("map", vocabulary)
+        for verb in ["map", "cite", "consolidate", "exclude", "express", "index", "preregister", "prune", "support"]:
+            with self.subTest(verb=verb):
+                self.assertIn(verb, vocabulary)
 
 
 if __name__ == "__main__":

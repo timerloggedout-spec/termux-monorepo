@@ -8,6 +8,6 @@
 
 ## Implementation constraints
 
-This proposal adopts the upstream workflow pattern and links to the Apache-2.0 reference implementation. It does not vendor upstream source code or the CC BY-NC sample scan. The current PR changes skills and documentation only; lane runtime workflows, tool installations, credentials, external services, and production release paths remain unchanged.
+This proposal adopts the upstream workflow pattern and links to the Apache-2.0 reference implementation. Upstream source code and the CC BY-NC sample scan remain in their original repositories. The current PR changes skills and documentation only; lane runtime workflows, tool installations, credentials, external services, and production release paths remain unchanged.
 
 The Reverse Engineering adapter preserves authorization and acquisition provenance. Game Development preserves the separation between developers, player agents, and independent QA. Certifications preserves the program's issuer-artifact and fleet-telemetry completion rule.

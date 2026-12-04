@@ -1,26 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T09:43:09Z",
+ "generated_at": "2026-12-04T10:14:34Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-04T09:43:02Z",
+   "queued": 6,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-04T10:12:08Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
+    "repo gate": 2,
+    "PR scope guard": 4
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-04T09:43:00Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,104 +29,57 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-04T09:38:11Z",
+   "queued": 93,
+   "in_progress": 23,
+   "oldest_queued_at": "2026-12-04T10:12:09Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Throughput Evidence": 17,
+    "PR production ledger": 6,
+    "Issue Comment Router \u2014 modular fan-out reduction": 2,
+    "Context Relationship + Lead/Lag Audit": 3,
+    "DO Statement Style": 4,
+    "Peer review orchestrator": 3,
+    "Governed PR Auto-Merge Readiness": 1,
+    "PR evidence evaluation": 2,
+    "lane events recorder": 26,
+    "n8n SHE bridge": 2,
+    "Agent PR Jules Handoff": 2,
+    "Lane matrix event-driven inventory": 2,
+    "Repository development evaluation": 2,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "Action Effectiveness Ledger": 3,
+    "CellCog review": 2,
+    "Sweep Accountability": 3,
+    "termux smoke": 2,
+    "RECON INTEL discovery": 2,
+    "PR Change Effectiveness Ledger": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Reviewer metrics collect": 1,
+    "Agent review \u2192 auto Jules": 1,
     "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-served-probe": 1,
-    "Reviewer metrics collect": 1
+    "archwiz dangle check": 1
    }
   }
  },
  "totals": {
-  "queued": 8,
-  "in_progress": 18
+  "queued": 99,
+  "in_progress": 25
  },
- "wedged_ancient": [
-  {
-   "id": 45574652539,
-   "workflow": "termux smoke",
-   "created_at": "2026-11-25T08:15:08Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652539"
-  },
-  {
-   "id": 45574652261,
-   "workflow": "repo gate",
-   "created_at": "2026-11-25T08:15:08Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652261"
-  },
-  {
-   "id": 44879580896,
-   "workflow": "Agent PR Jules Handoff",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580896"
-  },
-  {
-   "id": 44879580866,
-   "workflow": "PR Change Effectiveness Ledger",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580866"
-  },
-  {
-   "id": 44879580877,
-   "workflow": "PR scope guard",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580877"
-  },
-  {
-   "id": 44879580844,
-   "workflow": "Advisory GitHub Actions lint",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580844"
-  },
-  {
-   "id": 44697056321,
-   "workflow": "DO Statement Style",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056321"
-  },
-  {
-   "id": 44697056380,
-   "workflow": "PR scope guard",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056380"
-  },
-  {
-   "id": 36803855107,
-   "workflow": "PR production ledger",
-   "created_at": "2026-10-01T02:01:22Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803855107"
-  },
-  {
-   "id": 36803852632,
-   "workflow": "Peer review orchestrator",
-   "created_at": "2026-10-01T02:01:19Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803852632"
-  }
- ],
+ "wedged_ancient": [],
  "wedged_excluded_from_counts": true,
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 7,
+   "2": 1,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 21,
+  "explicit_total": 8,
+  "default_t4": 116,
   "unmatched": 0,
-  "ancient_excluded": 10,
-  "operator_excluded": 1
+  "ancient_excluded": 0,
+  "operator_excluded": 0
  },
- "operator_excluded": [
-  {
-   "id": 37655538554,
-   "workflow": "Merge Promotion Queue",
-   "class": "ghost-never-queued"
-  }
- ]
+ "operator_excluded": []
 }

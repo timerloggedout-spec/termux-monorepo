@@ -92,6 +92,20 @@ class Cmp1CensusTests(unittest.TestCase):
             self.assertFalse(record["package_valid"])
             self.assertEqual(record["integrity_error"], "unsafe_path")
 
+    def test_package_inventory_marks_symlink_directory_members_as_invalid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "symlink-directory.skill"
+            info = zipfile.ZipInfo("linked-assets/")
+            info.create_system = 3
+            info.external_attr = (stat.S_IFLNK | 0o777) << 16
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr(info, "target")
+                archive.writestr("SKILL.md", GOOD)
+            record = CMP1.package_inventory(package, root)
+            self.assertFalse(record["package_valid"])
+            self.assertEqual(record["integrity_error"], "unsafe_path")
+
     def test_package_inventory_marks_duplicate_skill_files_as_invalid(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

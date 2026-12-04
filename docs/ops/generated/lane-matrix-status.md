@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-04T19:37:36Z)
+# Lane matrix status (2026-12-04T19:38:44Z)
 
-- Master: `d004e48d12cf36d720bbea7bb47bcbfc4bf0062a`
+- Master: `5dd413ed47ae93c631847de8a8ebe2daf90036f2`
 - Open PRs: **625**
 - Oldest: #47 (121.16d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -27,13 +27,13 @@
 | #4069 | 31.64 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 30.95 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 30.29 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
-| #5034 | 28.19 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | 28.2 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 14.1 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 14.1 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 14.1 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 121.16 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 118.91 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
-| #103 | 117.77 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
+| #103 | 117.78 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 80.49 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 77.07 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 75.05 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
@@ -60,7 +60,7 @@
 | #1650 | 40.73 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 38.76 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 38.35 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
-| #1735 | 38.34 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
+| #1735 | 38.35 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 37.61 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T08:21:05Z",
+ "generated_at": "2026-12-04T08:33:41Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 5,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-04T08:19:14Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 2,
-    "repo gate": 1,
-    "PR scope guard": 2
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-04T08:21:00Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,44 +26,15 @@
   },
   "4": {
    "tier": 4,
-   "queued": 46,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-04T08:17:55Z",
-   "by_workflow_queued": {
-    "hitl-control-plane-verify": 1,
-    "quota-usage-series-refresh": 1,
-    "Agent Readability Source Contract": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 2,
-    "telemetry-ingest": 1,
-    "quota-served-probe": 1,
-    "Foresight Evidence Spine": 1,
-    "que-cadence-kick": 1,
-    "graph-matrix-probe": 1,
-    "CellCog review": 1,
-    "PR production ledger": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "DO Statement Style": 1,
-    "Agent PR Jules Handoff": 1,
-    "Repository development evaluation": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Sweep Accountability": 3,
-    "Lane matrix event-driven inventory": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Action Effectiveness Ledger": 2,
-    "Workflow Surface Policy": 1,
-    "RECON INTEL discovery": 2,
-    "PR evidence evaluation": 1,
-    "Peer review orchestrator": 1,
-    "lane events recorder": 9,
-    "n8n SHE bridge": 1,
-    "Agent Throughput Evidence": 4
-   }
+   "queued": 0,
+   "in_progress": 9,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   }
  },
  "totals": {
-  "queued": 52,
-  "in_progress": 18
+  "queued": 0,
+  "in_progress": 12
  },
  "wedged_ancient": [
   {
@@ -137,13 +102,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 7,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 9,
-  "default_t4": 61,
+  "explicit_total": 3,
+  "default_t4": 9,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -1,6 +1,6 @@
 {
  "schema": "que-queue-feed/v1",
- "generated_at": "2026-12-04T13:56:02Z",
+ "generated_at": "2026-12-04T14:16:57Z",
  "provenance": {
   "producer": "optimizations-assurance (QUE lead) via que-feed-collect",
   "design_input": "Stagefoil \u2014 the desk-flow template brand (Registry issuance PR #4817) \u2014 agent-browser-clerk pattern (D2 candidate B learnings); the Desk as interactive-flow + routing template, agent-operated",
@@ -10,20 +10,22 @@
   "tiers": {
    "1": {
     "tier": 1,
-    "queued": 3,
+    "queued": 2,
     "in_progress": 1,
-    "oldest_queued_at": "2026-12-04T13:55:48Z",
+    "oldest_queued_at": "2026-12-04T14:16:37Z",
     "by_workflow_queued": {
      "Orchestration Regression Guard": 1,
-     "PR scope guard": 2
+     "repo gate": 1
     }
    },
    "2": {
     "tier": 2,
-    "queued": 0,
+    "queued": 1,
     "in_progress": 2,
-    "oldest_queued_at": null,
-    "by_workflow_queued": {}
+    "oldest_queued_at": "2026-12-04T14:16:37Z",
+    "by_workflow_queued": {
+     "pages build and deployment": 1
+    }
    },
    "3": {
     "tier": 3,
@@ -34,38 +36,26 @@
    },
    "4": {
     "tier": 4,
-    "queued": 23,
-    "in_progress": 14,
-    "oldest_queued_at": "2026-12-04T13:55:33Z",
+    "queued": 14,
+    "in_progress": 15,
+    "oldest_queued_at": "2026-12-04T14:16:23Z",
     "by_workflow_queued": {
-     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-     "hitl-control-plane-verify": 1,
-     "Agent Readability Source Contract": 1,
-     "Foresight Evidence Spine": 1,
-     "quota-usage-series-refresh": 1,
-     "que-cadence-kick": 1,
-     "RECON INTEL discovery": 1,
-     "PR Change Effectiveness Ledger": 1,
-     "Agent PR Jules Handoff": 1,
-     "Context Relationship + Lead/Lag Audit": 2,
-     "termux smoke": 1,
-     "CellCog review": 1,
-     "Workflow Surface Policy": 1,
-     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-     "Lane matrix event-driven inventory": 1,
-     "Sweep Accountability": 1,
-     "Repository development evaluation": 1,
+     "lane events recorder": 4,
      "repo-tracking-collect": 1,
-     "PR production ledger": 1,
-     "PR evidence evaluation": 1,
-     "Peer review orchestrator": 1,
-     "Action Effectiveness Ledger": 1
+     "Quota Dispatch Tree": 1,
+     "n8n SHE bridge": 1,
+     "quota-served-probe": 1,
+     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+     "que-cadence-kick": 1,
+     "Sweep Accountability": 1,
+     "DO Statement Style": 1,
+     "Agent Throughput Evidence": 1
     }
    }
   },
   "totals": {
-   "queued": 26,
-   "in_progress": 17
+   "queued": 17,
+   "in_progress": 18
   },
   "wedged_ancient": [
    {
@@ -132,13 +122,13 @@
   "tier_basis": {
    "population": "actions-runs (queued \u2227 in_progress)",
    "explicit": {
-    "1": 4,
-    "2": 2,
+    "1": 3,
+    "2": 3,
     "3": 0,
     "4": 0
    },
    "explicit_total": 6,
-   "default_t4": 37,
+   "default_t4": 29,
    "unmatched": 0,
    "ancient_excluded": 10,
    "operator_excluded": 1
@@ -1556,66 +1546,67 @@
  },
  "source_freshness": {
   "schema": "que.source-freshness/v1",
-  "generated_at": "2026-12-04T13:56:02Z",
+  "generated_at": "2026-12-04T14:16:57Z",
   "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
   "counts": {
-   "FRESH": 4,
+   "STALE": 1,
+   "FRESH": 3,
    "UNVERIFIABLE": 1
   },
   "sources": {
    "que-feed-collect": {
     "source_ref": "ops/que/feeds/que-queue-feed.json",
-    "generated_at": "2026-12-04T13:56:02Z",
-    "observed_at": "2026-12-04T13:56:02Z",
+    "generated_at": "2026-12-04T14:16:57Z",
+    "observed_at": "2026-12-04T14:16:57Z",
     "expected_cadence_min": 10,
     "tolerance_min": 5,
-    "previous_cycle_at": "2026-12-04T13:44:01Z",
-    "cycle_gap_min": 12.0,
-    "health": "FRESH",
+    "previous_cycle_at": "2026-12-04T13:56:02Z",
+    "cycle_gap_min": 20.9,
+    "health": "STALE",
     "health_basis": "gap since previous cycle watermark",
-    "sha": "9f364187de7dbfcd5852cf9b3c02792c5619538d",
-    "run_id": "47348596804"
+    "sha": "4047bf315ed37e0adf73ff6418159de78f535977",
+    "run_id": "47352168233"
    },
    "dispatch-state-feed": {
     "source_ref": "ops/challenge/dispatch-state-feed.json",
-    "observed_at": "2026-12-04T13:56:02Z",
+    "observed_at": "2026-12-04T14:16:57Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "9f364187de7dbfcd5852cf9b3c02792c5619538d",
+    "sha": "4047bf315ed37e0adf73ff6418159de78f535977",
     "generated_at": "2026-12-04T13:49:57Z",
-    "age_min": 6.1,
+    "age_min": 27.0,
     "health": "FRESH"
    },
    "stall-gap-feed": {
     "source_ref": "ops/que/feeds/stall-gap-feed.json",
-    "observed_at": "2026-12-04T13:56:02Z",
+    "observed_at": "2026-12-04T14:16:57Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "9f364187de7dbfcd5852cf9b3c02792c5619538d",
+    "sha": "4047bf315ed37e0adf73ff6418159de78f535977",
     "generated_at": "2026-12-04T13:49:57Z",
-    "age_min": 6.1,
+    "age_min": 27.0,
     "health": "FRESH"
    },
    "opportunity-priority": {
     "source_ref": "ops/que/feeds/opportunity-priority.json",
-    "observed_at": "2026-12-04T13:56:02Z",
+    "observed_at": "2026-12-04T14:16:57Z",
     "expected_cadence_min": 720,
     "tolerance_min": 0,
-    "sha": "9f364187de7dbfcd5852cf9b3c02792c5619538d",
+    "sha": "4047bf315ed37e0adf73ff6418159de78f535977",
     "generated_at": "2026-12-04T08:19:43Z",
-    "age_min": 336.3,
+    "age_min": 357.2,
     "health": "FRESH"
    },
    "governor-events": {
     "source_ref": "ops/que/events/governor-events-*.jsonl",
-    "observed_at": "2026-12-04T13:56:02Z",
+    "observed_at": "2026-12-04T14:16:57Z",
     "generated_at": "2026-12-04T08:16:30Z",
-    "age_min": 339.5,
+    "age_min": 360.5,
     "expected_cadence_min": null,
     "tolerance_min": null,
     "health": "UNVERIFIABLE",
     "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-    "sha": "9f364187de7dbfcd5852cf9b3c02792c5619538d"
+    "sha": "4047bf315ed37e0adf73ff6418159de78f535977"
    }
   }
  }

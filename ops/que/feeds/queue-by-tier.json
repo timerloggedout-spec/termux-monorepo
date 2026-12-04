@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-04T17:42:50Z",
+ "generated_at": "2026-12-04T17:55:01Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-04T17:42:34Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-04T17:42:07Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,23 +26,15 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-04T17:42:34Z",
-   "by_workflow_queued": {
-    "Agent Throughput Evidence": 1,
-    "lane events recorder": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "hitl-control-plane-verify": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-allocation-planner": 1,
-    "DO Statement Style": 1
-   }
+   "queued": 0,
+   "in_progress": 10,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 19
+  "queued": 0,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -115,13 +102,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 24,
+  "explicit_total": 4,
+  "default_t4": 10,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

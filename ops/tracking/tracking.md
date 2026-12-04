@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-04T09:47:11Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-04T10:47:25Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-04T09:47:11Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`124157` read_at=`2026-12-04T09:47:11Z`
+Sources: PR feed read_at=`2026-12-04T10:47:24Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`124626` read_at=`2026-12-04T10:47:24Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
@@ -75,4 +75,4 @@ Campaigns: 19 · joined: 2 · distinct instances: 18 · providers: Muse, baseten
 
 ## Gaps (named, never synthesized)
 
-- merged PRs unclassified by seed match rules: 114/150 (extend ops/tracking/projects.json match rules)
+- merged PRs unclassified by seed match rules: 115/150 (extend ops/tracking/projects.json match rules)

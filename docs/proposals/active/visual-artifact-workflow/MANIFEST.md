@@ -10,7 +10,8 @@ reviewers:
   - id: timerloggedout-spec
     role: operator-authorizer
     status: requested
-related_prs: []
+related_prs:
+  - 6045
 related_branches:
   - feat/visual-artifact-workflow-20261204
 gates_required:

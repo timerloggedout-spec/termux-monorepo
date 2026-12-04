@@ -9,7 +9,7 @@ description: Plan, produce, inspect, review, deliver, or improve visual artifact
 
 Produce trustworthy visual artifacts through a staged, reviewable pipeline. Apply this skill when a task's outcome includes a rendered scene, video, interactive capture, visual explanation, game build capture, technical demo, or portfolio artifact.
 
-Use the owning lane's authority, safety, toolchain, evidence, and promotion contracts as the source of truth. This skill composes with those contracts; it does not replace them.
+Use the owning lane's authority, safety, toolchain, evidence, and promotion contracts as the source of truth. This skill composes with those contracts and preserves their authority.
 
 ## Source-derived operating principles
 
@@ -25,7 +25,7 @@ The workflow adapts the staged production pattern demonstrated by the upstream `
 - Persist project state at every review gate so work can resume in a fresh session.
 - Keep version history and compare each revision against its approved baseline.
 
-The upstream repository is Apache-2.0. This skill adopts workflow ideas and links to the upstream implementation; it does not vendor upstream code.
+The upstream repository is Apache-2.0. This skill adopts workflow ideas and links to the upstream implementation; upstream code remains in its original repository.
 
 ## Operating sequence
 
@@ -126,7 +126,7 @@ The shared workflow owns stage order, state persistence, review gates, provenanc
 
 - **Reverse Engineering / Interoperability:** use for visual recon sheets, authorized artifact demonstrations, reconstructed interfaces, scene/geometry evidence, and technical explainers. Preserve acquisition hashes, authorization, and the existing `acquire → identify → extract → analyze → validate → document` toolchain.
 - **Game Development & Production:** use for environment walkthroughs, cinematic previews, camera paths, graphics, animation, lighting, VFX, and trailer captures. Preserve engine/runtime ownership and independent Game QA authority.
-- **Certifications & Roles:** use for project demonstrations, lab walkthroughs, course artefacts, and portfolio media. Preserve issuer evidence, fleet-run attribution, and the program's completion rules; a polished artifact alone does not establish a certification.
+- **Certifications & Roles:** use for project demonstrations, lab walkthroughs, course artefacts, and portfolio media. Preserve issuer evidence, fleet-run attribution, and the program's completion rules; a polished artifact supports the portfolio; certification completion requires the program's governing evidence and issuer checks.
 - **Other lanes:** adopt only when a visual deliverable is part of the accepted task. Keep data-only, security-sensitive, and nonvisual tasks on their native workflows.
 
 ## Resource and safety controls

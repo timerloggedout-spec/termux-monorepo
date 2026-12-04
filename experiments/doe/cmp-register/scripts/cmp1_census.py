@@ -52,8 +52,8 @@ def package_inventory(path: pathlib.Path, root: pathlib.Path) -> dict:
     }
     try:
         with zipfile.ZipFile(path) as archive:
-            members = [item for item in archive.infolist() if not item.is_dir()]
-            names = [item.filename for item in members]
+            entries = archive.infolist()
+            members = [item for item in entries if not item.is_dir()]
             record["valid_zip"] = True
             record["safe_paths"] = all(
                 not PurePosixPath(item.filename).is_absolute()
@@ -63,7 +63,7 @@ def package_inventory(path: pathlib.Path, root: pathlib.Path) -> dict:
                 and "\\" not in item.filename
                 and "\x00" not in item.filename
                 and not stat.S_ISLNK(item.external_attr >> 16)
-                for item in members
+                for item in entries
             )
             skill_files = [item for item in members if PurePosixPath(item.filename).name == "SKILL.md"]
             record["skill_md_count"] = len(skill_files)

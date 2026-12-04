@@ -14,6 +14,7 @@ import validate_siglary_mandate as siglary  # noqa: E402
 
 BASE_SHA = "a" * 40
 HEAD_SHA = "b" * 40
+MERGE_BASE_SHA = "c" * 40
 ZERO_SHA = "0" * 40
 
 
@@ -56,14 +57,26 @@ class SiglaryMandateTests(unittest.TestCase):
     def test_nonlisted_words_do_not_match(self):
         self.assertEqual(siglary.avoid_matches("Notebook notes and noteworthy items."), [])
 
-    def test_pull_request_range_uses_event_pinned_revisions(self):
+    def test_pull_request_range_uses_pinned_merge_base_and_head(self):
         event = {
             "pull_request": {
                 "base": {"sha": BASE_SHA},
                 "head": {"sha": HEAD_SHA},
             }
         }
-        self.assertEqual(siglary.resolve_event_range(event), (BASE_SHA, HEAD_SHA))
+        with mock.patch.object(
+            siglary.subprocess,
+            "run",
+            return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\\n", stderr=""),
+        ) as run:
+            self.assertEqual(
+                siglary.resolve_event_range(event),
+                (MERGE_BASE_SHA, HEAD_SHA),
+            )
+        self.assertEqual(
+            run.call_args.args[0],
+            ["git", "merge-base", BASE_SHA, HEAD_SHA],
+        )
 
     def test_workflow_dispatch_resolves_fetched_base_and_checkout_head(self):
         event = {"inputs": {}, "ref": "refs/heads/work"}
@@ -218,10 +231,15 @@ class SiglaryMandateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             event_path = Path(directory) / "event.json"
             event_path.write_text(json.dumps(event), encoding="utf-8")
-            with mock.patch.object(siglary, "validate_registry", return_value=[]):
-                with mock.patch.object(siglary, "validate_new_text", return_value=[]) as validate_text:
-                    self.assertEqual(siglary.main(["--event-file", str(event_path)]), 0)
-        validate_text.assert_called_once_with(BASE_SHA, str(event_path), HEAD_SHA)
+            with mock.patch.object(
+                siglary.subprocess,
+                "run",
+                return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\\n", stderr=""),
+            ):
+                with mock.patch.object(siglary, "validate_registry", return_value=[]):
+                    with mock.patch.object(siglary, "validate_new_text", return_value=[]) as validate_text:
+                        self.assertEqual(siglary.main(["--event-file", str(event_path)]), 0)
+        validate_text.assert_called_once_with(MERGE_BASE_SHA, str(event_path), HEAD_SHA)
 
     def test_main_uses_default_base_for_workflow_dispatch(self):
         event = {"inputs": {}, "ref": "refs/heads/work"}

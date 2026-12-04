@@ -48,7 +48,6 @@ The notation system's name of record is **Siglary**, per [the Notation Matrice](
 | modify tracked code or documentation | [`processes/change-and-validate.md`](processes/change-and-validate.md) | the required human gate |
 | assess first-order change impact | [`effects/CONTEXT.md`](effects/CONTEXT.md) | the linked object/process card |
 | maintain or extend the ICM map | [`maintenance/CLAUDE.md`](maintenance/CLAUDE.md) | the `02_design` human gate |
-
 | apply explicit cognitive strategy operators | [Cognitive Strategy Engine](../../.agents/skills/cognitive-strategy-engine/SKILL.md) ∧ [operator registry](../../docs/ops/COGNITIVE-STRATEGY-OPERATORS.md) | Brain Strategy-stage contract and TSO governance |
 
 ## One rule

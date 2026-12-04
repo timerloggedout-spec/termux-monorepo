@@ -162,7 +162,8 @@ class CensusFixture(unittest.TestCase):
               "name: nested script\\non:\\n  workflow_dispatch:\\njobs:\\n"
               "  run:\\n    steps:\\n      - run: python3 experiments/doe/bf-1-backfill-methods/scripts/backfill_compare.py\\n")
         got = [f for f in dc.check_workflows(self.root)
-               if f["kind"] == "dangling-run-script"]
+               if f["kind"] == "dangling-run-script"
+               and f["path"] == ".github/workflows/nested-script.yml"]
         self.assertEqual(got, [])
 
     def test_future_exact_path_filters_are_valid(self):

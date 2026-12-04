@@ -103,5 +103,17 @@ class Cmp1CensusTests(unittest.TestCase):
             self.assertFalse(record["package_valid"])
             self.assertEqual(record["integrity_error"], "expected_exactly_one_SKILL.md")
 
+    def test_workflow_commands_reference_the_nested_census_script(self):
+        root = Path(__file__).resolve().parents[1]
+        script = "experiments/doe/cmp-register/scripts/cmp1_census.py"
+        self.assertTrue((root / script).is_file())
+        for workflow in (
+            ".github/workflows/doe-cmp1-census.yml",
+            ".github/workflows/skill-quality-lane.yml",
+        ):
+            with self.subTest(workflow=workflow):
+                content = (root / workflow).read_text(encoding="utf-8")
+                self.assertIn(script, content)
+
 if __name__ == "__main__":
     unittest.main()

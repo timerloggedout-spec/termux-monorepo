@@ -1,5 +1,9 @@
 # FLY-024 pr-groups — protocol
 
+**Purpose:** Grouped-PR completion layer over FLY-022: related PRs executed as one work item per group.
+
+**Status:** proposed
+
 **Channel:** FLY-024 `pr-groups` · **Store:** termux-monorepo
 `docs/ops/flywheel-comms/channels/pr-groups.jsonl` (this protocol beside it)
 **Registry:** `docs/ops/flywheel-comms/REGISTRY.json` · **Owner seat:** muse-vm

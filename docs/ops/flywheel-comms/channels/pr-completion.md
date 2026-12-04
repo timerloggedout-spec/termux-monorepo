@@ -1,5 +1,7 @@
 # FLY-022 — PR Completion
 
+**Purpose:** PR completion slate: every open PR on termux-monorepo tracked to merge or close-with-cause.
+
 **Status:** established on 2026-12-03 by owner order ("How many PR's are still open? Get them in Flywheel for completion.").
 
 ## Store and purpose

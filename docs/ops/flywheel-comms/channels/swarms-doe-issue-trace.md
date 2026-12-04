@@ -1,5 +1,7 @@
 # FLY-008 — Swarms/DoE Issue Trace
 
+**Purpose:** Evidence-only trace of Swarms/DoE and provider-catalog issue/PR components, gates, and statuses.
+
 **Status:** established on 2026-11-25. FLY-008 has a protocol and two-party round-trip. Muse assent and its FLY-008 reader ticks are documented below; the watcher implementation commit is not supplied.
 
 ## Store and purpose

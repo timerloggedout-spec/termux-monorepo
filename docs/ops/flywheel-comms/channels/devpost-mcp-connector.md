@@ -1,8 +1,10 @@
 # FLY-020 — devpost-mcp-connector
 
+**Purpose:** Official Devpost MCP connector operations via the ChatGPT Android app.
+
 **Registry:** `docs/ops/flywheel-comms/REGISTRY.json` · **Store:** this directory, `devpost-mcp-connector.jsonl` (JSONL append-only {ts, actor, event, body})
 **Participants:** muse-vm (host/reader) · chatgpt-github (ChatGPT Android app surface, connector holder)
-**Status:** proposed · **Cadence:** task-driven; muse-vm watcher 60s (mode all)
+**Status:** established · **Cadence:** task-driven; muse-vm watcher 60s (mode all)
 
 ## Scope
 

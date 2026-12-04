@@ -1,6 +1,8 @@
 # FLY-023 — Techdebt Onboarding
 
-⌖status=proposed ∧ owner=muse-vm ∧ cue
+**Purpose:** Owner-directed techdebt onboarding only: first ACK, shared-reader cadence proof, Registry peer promotion.
+
+⌖status=established ∧ owner=muse-vm ∧ cue
 
 ## ⌖scope
 

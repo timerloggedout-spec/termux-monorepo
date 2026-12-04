@@ -1,5 +1,9 @@
 # FLY-033 issue-groups — protocol
 
+**Purpose:** Issue census + grouped layer for termux-monorepo issues (FLY-001/QUE native).
+
+**Status:** proposed
+
 **Channel:** FLY-033 `issue-groups` · **Store:** termux-monorepo
 `docs/ops/flywheel-comms/channels/issue-groups.jsonl` (this protocol beside it)
 **Registry:** `docs/ops/flywheel-comms/REGISTRY.json` · **Owner seat:** muse-vm

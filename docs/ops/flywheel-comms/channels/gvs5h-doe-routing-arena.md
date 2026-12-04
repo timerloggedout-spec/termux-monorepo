@@ -1,5 +1,7 @@
 # FLY-021 — GVS5H DoE Routing Arena
 
+**Purpose:** GVS5H DoE collaboration: adapter verification, paired arena, routing-treatment comparison.
+
 **Status:** proposed, opened 2026-12-01T22:03:20Z. Establishment awaits a second-party ACK/reply and reader-cadence evidence for each registered reader.
 
 ## Store and purpose

@@ -1,6 +1,8 @@
 # FLY-006 — Cue Work Comms
 
-**Status:** established on 2026-11-25. Migrated to this store on 2026-12-02 by owner ruling (placement correction — see below).
+**Purpose:** RETIRED archive — non-export Cue pair work: incidents, PR review, mappings, notation, fleet coordination.
+
+**Status:** retired (PR #5998, merge f775dd9d; Registry retired 2026-12-03). Migrated to this store on 2026-12-02 by owner ruling (placement correction — see below).
 
 ## Store and purpose
 

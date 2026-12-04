@@ -1,4 +1,6 @@
 # FLY-016 — Backup Export Recovery
+
+**Purpose:** Evidence-led recovery coordination for three failed VM backup staging exports.
 **Status:** proposed, opened 2026-11-26T14:35:05Z. This lane coordinates recovery guidance for three failed VM backup staging exports; it is not authorization to clean, rewrite, or resume exports.
 
 ## Store and purpose

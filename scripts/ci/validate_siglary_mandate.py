@@ -225,10 +225,14 @@ def resolve_event_range(event: dict, fallback_base: str | None = None) -> tuple[
     """Resolve a webhook to immutable revisions before asking Git to inspect text."""
     pull_request = event.get("pull_request")
     if isinstance(pull_request, dict):
-        base = pull_request.get("base", {}).get("sha")
+        event_base = pull_request.get("base", {}).get("sha")
         head = pull_request.get("head", {}).get("sha")
-        if not _valid_sha(base) or not _valid_sha(head):
+        if not _valid_sha(event_base) or not _valid_sha(head):
             raise ValidationError("pull-request event lacks pinned base/head SHAs")
+        # GitHub can retain the PR's original base SHA after the target branch
+        # advances. Prefer the workflow-fetched base ref, then compute the
+        # merge base against the pinned PR head to isolate branch-authored work.
+        base = _resolve_commit_ref(fallback_base) if fallback_base else event_base
         merged = subprocess.run(
             ["git", "merge-base", base, head],
             cwd=ROOT,
@@ -238,7 +242,7 @@ def resolve_event_range(event: dict, fallback_base: str | None = None) -> tuple[
         )
         merge_base = merged.stdout.strip()
         if merged.returncode or not _valid_sha(merge_base):
-            raise ValidationError("cannot resolve pinned pull-request merge base")
+            raise ValidationError("cannot resolve current pull-request merge base")
         return merge_base, head
 
     if "before" not in event and "after" not in event:

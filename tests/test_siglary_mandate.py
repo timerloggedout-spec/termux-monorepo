@@ -15,6 +15,7 @@ import validate_siglary_mandate as siglary  # noqa: E402
 BASE_SHA = "a" * 40
 HEAD_SHA = "b" * 40
 MERGE_BASE_SHA = "c" * 40
+CURRENT_BASE_SHA = "d" * 40
 ZERO_SHA = "0" * 40
 
 
@@ -221,7 +222,7 @@ class SiglaryMandateTests(unittest.TestCase):
         self.assertIn('--event-file "$GITHUB_EVENT_PATH" --fallback-base', workflow)
         self.assertIn("python3 scripts/ci/validate_siglary_mandate.py --base origin/master", gate_doc)
 
-    def test_main_uses_pinned_webhook_endpoints(self):
+    def test_main_uses_fetched_target_tip_for_pinned_pull_request(self):
         event = {
             "pull_request": {
                 "base": {"sha": BASE_SHA},
@@ -232,13 +233,22 @@ class SiglaryMandateTests(unittest.TestCase):
             event_path = Path(directory) / "event.json"
             event_path.write_text(json.dumps(event), encoding="utf-8")
             with mock.patch.object(
-                siglary.subprocess,
-                "run",
-                return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\n", stderr=""),
-            ):
-                with mock.patch.object(siglary, "validate_registry", return_value=[]):
-                    with mock.patch.object(siglary, "validate_new_text", return_value=[]) as validate_text:
-                        self.assertEqual(siglary.main(["--event-file", str(event_path)]), 0)
+                siglary,
+                "_resolve_commit_ref",
+                return_value=CURRENT_BASE_SHA,
+            ) as resolve_base:
+                with mock.patch.object(
+                    siglary.subprocess,
+                    "run",
+                    return_value=mock.Mock(returncode=0, stdout=f"{MERGE_BASE_SHA}\\n", stderr=""),
+                ):
+                    with mock.patch.object(siglary, "validate_registry", return_value=[]):
+                        with mock.patch.object(siglary, "validate_new_text", return_value=[]) as validate_text:
+                            self.assertEqual(
+                                siglary.main(["--event-file", str(event_path), "--fallback-base", "origin/master"]),
+                                0,
+                            )
+        resolve_base.assert_called_once_with("origin/master")
         validate_text.assert_called_once_with(MERGE_BASE_SHA, str(event_path), HEAD_SHA)
 
     def test_main_uses_default_base_for_workflow_dispatch(self):

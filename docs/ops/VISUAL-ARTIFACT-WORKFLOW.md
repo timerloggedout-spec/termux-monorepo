@@ -57,7 +57,7 @@ Use for environment walkthroughs, cinematic previews, camera paths, lighting, an
 - Reuse the preview → review → master sequence for expensive renders and asset-heavy scenes.
 - Verify frame budget, asset references, camera clipping, scene scale, platform compatibility, and reproducibility.
 - Keep Game QA independent: the production lane creates; QA reproduces and verifies.
-- Gaussian splatting is an optional environment/visualization technique, not a required game engine or asset format.
+- Treat Gaussian splatting as an optional environment/visualization technique; keep engine and asset-format choices within the lane's project constraints.
 
 ### Certifications & Roles
 

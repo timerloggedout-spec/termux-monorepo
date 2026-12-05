@@ -20,6 +20,9 @@ External evaluators consume that evidence through bounded adapters.
 | **GAMUT benchmark** | factual completeness of open-ended generation | research benchmark for completeness/factuality cohorts | observational; benchmark-scoped |
 | Langfuse | traces, datasets, experiments, scores | hosted experiment/evaluation adapter; CEEL candidate | observational |
 | Phoenix | traces, evaluations, datasets, experiments | open/self-hosted experiment/evaluation adapter | observational |
+| Weights & Biases Models | experiment tracking, sweeps, artifacts, model/dataset lineage | supporting experiment metadata and model-version lineage | observational |
+| Weights & Biases Weave | agent traces, evaluations, datasets, OpenTelemetry/framework instrumentation | agent tracing and evaluation adapter | observational |
+| CoreWeave Agent Lens | production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation | production agent-observability adapter | observational |
 | PromptLayer | prompt registry/version lineage and request analytics (candidate hypotheses; verify by version) | prompt lifecycle comparison participant | observational; not runtime-verified |
 | PostHog | event analytics, experiment assignment/exposure and cohorts (candidate hypotheses; verify by version) | product/experiment measurement participant | observational; not runtime-verified |
 | Braintrust | evaluation datasets, scorers and experiment lineage (candidate hypotheses; verify by version) | evaluation comparison participant | observational; not runtime-verified |
@@ -34,6 +37,9 @@ Two current uses of the name must not be silently conflated:
 2. **GAMUT** is also the name used by a 2026 research benchmark for factual completeness in open-ended generation.
 
 If a future lane selects either one, the adapter must record the exact product/framework/benchmark identifier and version/date. A name-only gamut label is insufficient provenance.
+
+
+CoreWeave Forge groups these product surfaces while preserving their distinct identities: W&B Models, W&B Weave, and CoreWeave Agent Lens. Agent Lens explicitly complements W&B Weave. Account, deployment, export, retention, and runtime validation remain separate evidence requirements.
 
 ## Admission contract
 
@@ -77,7 +83,7 @@ No external score is a universal model-quality score and no external dashboard i
 
 ## Current alternatives
 
-The current research set already contains Langfuse, Phoenix, TDQS, Tree-sitter/Lizard/Radon complexity providers, SWE-style reference evaluation, Docker/Codespaces parity, and repository-local cohorts. Gamut therefore belongs in the same adapter registry rather than receiving a privileged routing branch.
+The current research set contains Langfuse, Phoenix, W&B Models, W&B Weave, CoreWeave Agent Lens, TDQS, Tree-sitter/Lizard/Radon complexity providers, SWE-style reference evaluation, Docker/Codespaces parity, and repository-local cohorts. Gamut therefore belongs in the same adapter registry rather than receiving a privileged routing branch.
 
 ## Sources
 
@@ -90,6 +96,6 @@ The current research set already contains Langfuse, Phoenix, TDQS, Tree-sitter/L
 
 ## CEEL multi-platform comparison
 
-Langfuse, PromptLayer, PostHog and Braintrust enter as four independent, observational candidate factors. They are not assumed to be substitutes: they may compete within one capability while complementing one another across capabilities. The CEEL matrix preregisters a native baseline and a complete 2^4 combination design when all adapters are executable. Each adapter must satisfy the admission contract; missing data stays unknown, and no vendor score becomes merge authority.
+Langfuse, PromptLayer, PostHog and Braintrust remain the four original observational candidate factors in the frozen 2^4 CEEL design. W&B Weave and CoreWeave Agent Lens enter as a separate, preregistered comparison lane against the native baseline and existing tracing/evaluation adapters; W&B Models supplies experiment and artifact lineage. Each adapter satisfies the admission contract; missing data stays unknown and vendor scores remain observational.
 
 The native repository evidence path remains canonical. Phoenix, DSPy, SWE-style cohorts and local harnesses remain existing participants; CEEL adds comparison links rather than duplicating their machinery.

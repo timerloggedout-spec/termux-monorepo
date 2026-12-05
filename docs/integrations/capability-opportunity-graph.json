@@ -566,7 +566,7 @@
       "id": "weights-biases-models",
       "kind": "external_platform",
       "name": "Weights & Biases Models",
-      "lifecycle_state": "discovered",
+      "lifecycle_state": "integration_candidate",
       "source": {
         "source_type": "official_documentation",
         "locator": "https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models",
@@ -614,7 +614,7 @@
       "id": "wandb-weave",
       "kind": "external_platform",
       "name": "Weights & Biases Weave",
-      "lifecycle_state": "discovered",
+      "lifecycle_state": "deferred",
       "source": {
         "source_type": "official_documentation",
         "locator": "https://weave-docs.wandb.ai/",
@@ -640,7 +640,7 @@
           "evidence_id": "wandb-weave-docs-review",
           "status": "partial",
           "reference": "https://weave-docs.wandb.ai/",
-          "notes": "Official docs and source repository describe agent tracing, evaluations, framework integrations and OpenTelemetry conventions; account scopes, export, retention and runtime validation remain pending."
+          "notes": "Current W&B Weave documentation identifies Agent Lens as successor and states both services receive trace data without migration. The current Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Official product relationship is disputed (≟); retain Weave as compatibility/transition surface and validate dual-ingestion continuity."
         }
       ],
       "owner": "integration-intelligence",
@@ -650,7 +650,8 @@
         "ates"
       ],
       "risk_notes": [
-        "Trace retention, export, account scopes, redaction and pricing require validation."
+        "Trace retention, export, account scopes, redaction and pricing require validation.",
+        "Successor-versus-complement product relationship is disputed across current official pages; limit new adapter work to compatibility until resolved."
       ],
       "tags": [
         "agent-tracing",
@@ -663,7 +664,7 @@
       "id": "coreweave-agent-lens",
       "kind": "external_platform",
       "name": "CoreWeave Agent Lens",
-      "lifecycle_state": "discovered",
+      "lifecycle_state": "integration_candidate",
       "source": {
         "source_type": "official_documentation",
         "locator": "https://coreweave.com/products/coreweave-forge/agent-lens",
@@ -697,7 +698,7 @@
           "evidence_id": "coreweave-agent-lens-docs-review",
           "status": "partial",
           "reference": "https://coreweave.com/products/coreweave-forge/agent-lens",
-          "notes": "Official product documentation describes production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation and OpenTelemetry/native integrations; deployment, PII redaction, export, retention, account scopes and cost remain to be validated."
+          "notes": "Official Weave documentation calls Agent Lens its successor and says both services receive agent tracing data without migration. The Agent Lens product page describes Agent Lens as complementary to Weave, advertises no-additional-cost use alongside Weave, and documents OpenTelemetry/native ingestion, PII redaction, flexible deployment, failure clustering and evaluation-case generation. Relationship and account-specific entitlement require confirmation."
         }
       ],
       "owner": "integration-intelligence",
@@ -707,7 +708,8 @@
         "ates"
       ],
       "risk_notes": [
-        "PII redaction, deployment/data residency, retention, export, account scopes and cost require validation."
+        "PII redaction, deployment/data residency, retention, export, account scopes and cost require validation.",
+        "Official pages differ on successor versus complementary positioning; confirm product lifecycle, account entitlement, retention, and deployment before adapter admission."
       ],
       "tags": [
         "production-agent-observability",
@@ -899,6 +901,15 @@
       "to": "dspy",
       "relationship": "complements",
       "status": "hypothesis"
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "wandb-weave",
+      "relationship": "supersedes",
+      "status": "documented",
+      "evidence_refs": [
+        "https://docs.coreweave.com/products/wandb/weave"
+      ]
     }
   ]
 }

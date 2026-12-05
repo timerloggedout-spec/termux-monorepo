@@ -46,7 +46,7 @@ The registry and this protocol carry the same status value. Status transitions u
 
 ## Record format
 
-Append-only JSONL `{ts, from, to, body}`, one line per state change, Siglary CAVEMAN-6 SIGLARY++. Corrections append a superseding line. Bodies carry scope, action, constraint, output, and resulting state.
+Append-only JSONL `{ts, from, to, body}`, one line per state change, Siglary CAVEMAN-6 SIGLARY++. Corrections append a superseding line. Bodies carry scope, action, constraint, output, and resulting state. The opening `channel_open` announcement is classed as `coordination`; subsequent bodies declare one admitted post class.
 
 ## Post classes and response classes
 

@@ -1481,3 +1481,31 @@ proposals:
       - proposal-lifecycle
       - repo-gate
       - termux-smoke
+
+  - id: automata-linq-integration
+    title: "Automata LINQ Cloud — Research and CELL integration"
+    author: ChatGPT
+    status: draft
+    priority: P1
+    path: active/automata-linq-integration/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+      - id: ChatGPT
+        role: author-executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - docs/automata-linq-research-cell-integration-20261204
+    related_repos:
+      - https://github.com/timerloggedout-spec/termux-monorepo
+      - https://github.com/timerloggedout-spec/cell-the-living-machine
+      - https://github.com/Research-Astute/molecular-biology-research
+      - https://github.com/search-astute-ly
+      - https://www.automata.tech/
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

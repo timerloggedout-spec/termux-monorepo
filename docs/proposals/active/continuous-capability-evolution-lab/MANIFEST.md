@@ -55,6 +55,7 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - [x] Proposal and work ledger created on implementation branch
 - [x] Operator authorization recorded
 - [x] CCEL-007 registered for the SIM adaptation
+- [x] CCEL-008 registered for CoreWeave Forge product-surface comparison and FLY-034
 - [x] SIM paper/reference record, schema, stdlib validator, bounded retrieval adapter, focused tests, and Termux smoke fixture committed
 - [ ] Focused tests, proposal lifecycle, repo-gate, and Termux smoke pass on the same immutable PR head
 - [ ] Independent review recorded
@@ -69,3 +70,5 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - docs/superpowers/plans/2026-11-11-continuous-capability-evolution-lab.md
 - docs/integrations/capability-opportunity-graph.json
 - docs/integrations/PLATFORM-COMPARISON.md
+- docs/superpowers/specs/2026-12-05-wandb-weave-observability-channel-design.md
+- docs/superpowers/plans/2026-12-05-coreweave-forge-observability-channel.md

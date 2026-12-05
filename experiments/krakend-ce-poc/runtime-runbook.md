@@ -41,11 +41,13 @@ curl --fail http://127.0.0.1:8080/__health
 python3 harness.py \
   --target all --mode both --order direct-first \
   --requests 50 --warmup-requests 10 --concurrency 1 \
+  --min-interval-ms 125 \
   --container krakend-poc --out results/block-1
 
 python3 harness.py \
   --target all --mode both --order proxy-first \
   --requests 50 --warmup-requests 10 --concurrency 1 \
+  --min-interval-ms 125 \
   --container krakend-poc --out results/block-2
 
 python3 verify_results.py results
@@ -66,7 +68,7 @@ The workflow runs on `ubuntu-latest` for relevant pull-request changes and manua
 2. Run the pinned `check --lint -t -d` validation.
 3. Start deterministic upstream fixtures on the runner host.
 4. Start KrakenD with `host.docker.internal:host-gateway`.
-5. Execute five blocks across all three targets. Blocks 1/3 are direct-first, 2/4 proxy-first, and block 5 randomizes order. Each path/target receives 10 discarded warm-up requests followed by 50 measured requests at concurrency 1.
+5. Execute five blocks across all three targets. Blocks 1/3 are direct-first, 2/4 proxy-first, and block 5 randomizes order. Each path/target receives 10 discarded warm-up requests followed by 50 measured requests at concurrency 1, paced at 125 ms start-to-start (8 RPS) to stay below the configured 10 RPS router bucket.
 6. Verify each direct/proxy pair for 2xx status, exact response-body hash, content type, and echoed request ID.
 7. Upload raw JSONL, summary CSV, runtime/config hashes, container logs, and check output as a 30-day workflow artifact.
 

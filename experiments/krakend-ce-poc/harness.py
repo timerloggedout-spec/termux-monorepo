@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--requests", type=int, default=50)
     ap.add_argument("--warmup-requests", type=int, default=0,
                     help="Requests per target/path discarded before measurement")
+    ap.add_argument("--min-interval-ms", type=float, default=0,
+                    help="Minimum start-to-start spacing for requests in each cohort")
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--client-id", default="krakend-poc-client")
@@ -96,8 +98,8 @@ def main():
     ap.add_argument("--out", default="results")
     ap.add_argument("--body-file", help="JSON request body applied to each selected target")
     args = ap.parse_args()
-    if args.requests < 1 or args.concurrency < 1 or args.warmup_requests < 0:
-        ap.error("--requests and --concurrency must be >= 1; --warmup-requests must be >= 0")
+    if args.requests < 1 or args.concurrency < 1 or args.warmup_requests < 0 or args.min_interval_ms < 0:
+        ap.error("--requests and --concurrency must be >= 1; warm-up count and interval must be >= 0")
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid.uuid4().hex[:8]
@@ -118,7 +120,14 @@ def main():
                 url = direct_url if mode == "direct" else args.proxy_base.rstrip("/") + spec["proxy_path"]
                 body = body_override if body_override is not None else spec["default_body"]
                 results = []
+                cohort_started = time.monotonic()
+                interval_seconds = args.min_interval_ms / 1000
                 def one(i):
+                    slot = i + args.warmup_requests
+                    scheduled_start = cohort_started + slot * interval_seconds
+                    delay = scheduled_start - time.monotonic()
+                    if delay > 0:
+                        time.sleep(delay)
                     rid = str(uuid.uuid4())
                     headers = {
                         "Content-Type": "application/json", "Accept": "application/json",
@@ -145,7 +154,7 @@ def main():
                 rows.append({
                     "run_id": stamp, "target": target, "mode": mode,
                     "requests": len(results), "warmup_requests": args.warmup_requests,
-                    "concurrency": args.concurrency,
+                    "min_interval_ms": args.min_interval_ms, "concurrency": args.concurrency,
                     "success_count": success, "error_count": len(results)-success,
                     "success_rate": round(success/len(results), 4),
                     "p50_ms": percentile(lat, 50), "p95_ms": percentile(lat, 95),

@@ -102,6 +102,6 @@ python3 scripts/ci/termux_smoke.py
 | Plan | in progress | this file |
 | Product registries | complete | 39 IDs; catalog parity; portfolio date aligned; graph 15 nodes / 29 edges / 0 unresolved endpoints. Commits: `6273880a`, `b2d34e81`, `c7eb3212`, `66058186`. Full CI validators pending. |
 | Evaluator/observability maps | complete | Weave and Agent Lens are distinct observational lanes; Models supplies lineage; separate cohort preserves original 2^4 design. Commits: `9787ede6`, `43d51322`, `9ef394ff`, `aa05b6e8`, `8240d43a`, `dc55f962`. Remote file re-fetches pass; full CI validation pending. |
-| FLY-034 | pending | — |
-| CLAUDE + Loopy | pending | — |
+| FLY-034 | complete (proposed) | Registry row, protocol, opening JSONL event, peer channel-of-record references, watcher script leg, and reader prompt committed. Live VM apply, two ticks, QUE linkage, and second-party ACK pending. Commits: `bf309da5`, `4cc532fd`, `cfc86a70` (backup repo), `5221de66` (backup repo), `5c88cb0e`, `9b11a216`, `254c8963`. |
+| CLAUDE + Loopy | complete | `LOOPS.md` saved with 63-word bounded prompt and six-step cycle; CLAUDE.hum/CLAUDE machine pair routes FLY-034 and adaptive-wait. Root projection manually checked; full pair validator pending. Commits: `2230cbf1`, `9d0aabaa`, `82b59a24`, `4d146d80`. |
 | Final validation | pending | — |

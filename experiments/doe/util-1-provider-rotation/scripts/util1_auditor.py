@@ -3,6 +3,7 @@
 Bench is read from the registry at run time (DOE-FAMILY rule 6: routes
 re-verified, never pinned). Unstamped dispatches are flagged, not scored.
 """
+import argparse
 import datetime
 import json
 import math
@@ -80,8 +81,75 @@ def _safe_provider_metrics(dispatch):
     return projected
 
 
-def main():
-    """Audit desk dispatches and persist evidence-backed experiment records."""
+def temporal_event_to_dispatch(event):
+    """Project one Temporal provider observation into the existing util-1 input shape."""
+    if not isinstance(event, dict):
+        return None, "invalid_temporal_event"
+    if event.get("doe_campaign_id") != "util-1-provider-rotation":
+        return None, "other_campaign"
+    outcome = event.get("outcome")
+    unit = (
+        event.get("experiment_instance_key")
+        or event.get("instance_key")
+        or event.get("task_id")
+        or event.get("event_id")
+    )
+    if outcome == "skipped":
+        return None, "provider_invocation_skipped"
+    if outcome == "unknown":
+        return None, "activity_outcome_unknown"
+    if outcome not in {"success", "failed", "error"}:
+        return None, "invalid_provider_outcome"
+    row = {
+        "id": unit,
+        "provider": event.get("provider_id"),
+        "selection_reason": event.get("selection_reason"),
+        "ts": event.get("dispatch_ts"),
+        "provider_outcome": outcome,
+        "event_id": event.get("event_id"),
+        "provider_metrics": event.get("provider_metrics"),
+    }
+    for key in (
+        "model_id", "requested_model_id", "model_id_reason", "protocol",
+        "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
+        "request_id", "doe_campaign_id", "experiment_instance_key", "instance_key",
+        "agent_id", "task_id", "source_sha", "error_class", "data_class",
+        "started_at", "ended_at", "input_tokens", "output_tokens", "total_tokens",
+        "quota_tokens", "usage_cost", "latency_ms", "time_to_first_token_ms",
+        "tokens_per_second",
+    ):
+        if event.get(key) is not None:
+            row[key] = event[key]
+    return row, None
+
+
+def read_temporal_observations(source):
+    """Read provider-observation/v1 JSONL from a file or stdin."""
+    if source == "-":
+        lines = sys.stdin
+    else:
+        lines = pathlib.Path(source).open(encoding="utf-8")
+    events = []
+    for line_number, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid Temporal JSONL at line {line_number}: {exc.msg}") from None
+        if not isinstance(event, dict):
+            raise ValueError(f"Temporal JSONL line {line_number} must contain an object")
+        events.append(event)
+    if source != "-":
+        lines.close()
+    return events
+
+
+def main(argv=None):
+    """Audit desk dispatches and Temporal provider observations into existing experiment records."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--temporal-observations", help="provider-observation/v1 JSONL file or '-' for stdin")
+    args = parser.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     feed = json.loads(FEED.read_text()) if FEED.exists() else {}
     dispatches = []
@@ -99,11 +167,52 @@ def main():
             dispatches = feed["dispatches"]
     known = set(bench())
     scored, flagged = [], []
+    temporal_events = read_temporal_observations(args.temporal_observations) if args.temporal_observations else []
+    temporal_counts = {"ingested": 0, "skipped": 0, "unknown": 0, "ignored_campaign": 0, "duplicates": 0}
+    seen_event_ids = set()
+    seen_dispatches = {}
+    for index, existing in enumerate(dispatches):
+        if isinstance(existing, dict):
+            identity = (
+                existing.get("provider"), existing.get("ts"), existing.get("selection_reason"),
+                existing.get("experiment_instance_key") or existing.get("instance_key") or existing.get("id"),
+            )
+            seen_dispatches[identity] = index
+    for event in temporal_events:
+        event_id = event.get("event_id") if isinstance(event, dict) else None
+        if event_id and event_id in seen_event_ids:
+            temporal_counts["duplicates"] += 1
+            continue
+        if event_id:
+            seen_event_ids.add(event_id)
+        row, reason = temporal_event_to_dispatch(event)
+        if row is not None:
+            identity = (
+                row.get("provider"), row.get("ts"), row.get("selection_reason"),
+                row.get("experiment_instance_key") or row.get("instance_key") or row.get("id"),
+            )
+            existing_index = seen_dispatches.get(identity)
+            if existing_index is None:
+                seen_dispatches[identity] = len(dispatches)
+                dispatches.append(row)
+            else:
+                dispatches[existing_index].update({key: value for key, value in row.items() if value is not None})
+            temporal_counts["ingested"] += 1
+        elif reason == "other_campaign":
+            temporal_counts["ignored_campaign"] += 1
+        elif reason == "provider_invocation_skipped":
+            temporal_counts["skipped"] += 1
+            flagged.append({"unit": event.get("event_id"), "reason": reason})
+        elif reason == "activity_outcome_unknown":
+            temporal_counts["unknown"] += 1
+            flagged.append({"unit": event.get("event_id"), "reason": reason})
+        else:
+            flagged.append({"unit": event.get("event_id"), "reason": reason})
     for d in dispatches:
         if not isinstance(d, dict):
             continue
         stamp = {k: d.get(k) for k in ("provider", "selection_reason", "ts")}
-        if not stamp["provider"] or not stamp["ts"]:
+        if not stamp["provider"] or not stamp["selection_reason"] or not stamp["ts"]:
             flagged.append({"unit": d.get("id"), "reason": "missing_stamp"})
             continue
         scored.append({
@@ -113,9 +222,11 @@ def main():
             "selection_reason": stamp["selection_reason"],
             "ts": stamp["ts"],
             **{key: d[key] for key in (
-                "model_id", "protocol", "workflow_id", "run_id", "run_attempt",
-                "temporal_workflow_id", "request_id", "doe_campaign_id",
-                "experiment_instance_key", "instance_key",
+                "model_id", "requested_model_id", "model_id_reason", "protocol",
+                "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
+                "request_id", "doe_campaign_id", "experiment_instance_key", "instance_key",
+                "event_id", "provider_outcome", "error_class", "data_class",
+                "started_at", "ended_at", "agent_id", "task_id", "source_sha",
             ) if d.get(key) is not None},
             "responses": {k: d.get(k) for k in
                           ("first_pass_success", "rework_cycles", "dispatch_to_pr_wall_time", "stalled_action_required")},
@@ -127,7 +238,8 @@ def main():
             "status": "scored" if d.get("first_pass_success") is not None else "awaiting_outcome"})
     summary = {"campaign_id": "util-1-provider-rotation",
                "audited_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-               "bench_size": len(known), "scored": len(scored), "flagged": len(flagged)}
+               "bench_size": len(known), "scored": len(scored), "flagged": len(flagged),
+               "temporal_observations": temporal_counts}
     (OUT / "SUMMARY.json").write_text(json.dumps(summary, indent=1) + "\n")
     (OUT / "latest-audit.json").write_text(json.dumps(
         {"summary": summary, "scored": scored, "flagged": flagged}, indent=1) + "\n")

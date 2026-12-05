@@ -32,9 +32,14 @@ The repository event plane, Integration Intelligence registry/event contract, Do
 
 Operator directive received 2026-11-11: "Do everything high Detail at once. Get it committed. iDEAL documentation. MAXIMUM EFFORT. CLAUDE.md is entry. /continue". This authorizes the bounded documentation, schema, validator, and event-trigger integration in this branch. This proposal authorizes bounded repository artifacts; external account setup, paid inference, provider writes, deployment, secret creation, model routing changes, and production promotion require separate authorization.
 
+## Scope extension — 2026-12-05
+
+The operator authorized both Opik tracks: metadata in `refTemplates/` and the full customized FOSS implementation under `refTemplates/smods/`. The metadata/index layer records provenance and capability claims; Smods holds full source repositories, customized forks, submodules, symlinks, and reusable implementation/template material. CCEL-009 owns the separate Opik cohort and preserves the original four-factor CEEL design.
+
 ## Scope boundaries
 
 - CLAUDE.md is the collaborator entry and links to this proposal's implementation map.
+- `refTemplates/` holds metadata and navigation; `refTemplates/smods/` holds full source references, customized forks, submodules, symlinks, and reusable implementation/template material.
 - docs/proposals/registry.yaml is the proposal index; this manifest and ITEMS are the work ledger.
 - docs/integrations/registry.json remains the canonical integration inventory.
 - docs/integrations/schemas/integration-event.schema.json remains the normalized integration event envelope.
@@ -56,6 +61,7 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - [x] Operator authorization recorded
 - [x] CCEL-007 registered for the SIM adaptation
 - [x] CCEL-008 registered for CoreWeave Forge product-surface comparison and FLY-034
+- [x] CCEL-009 registered for Opik FOSS metadata, customized fork, Smods pin, and separate comparison cohort
 - [x] W&B Models lineage, W&B Weave compatibility, and Agent Lens successor evidence recorded with the official relationship dispute (≟)
 - [x] FLY-034 Registry row, protocol, append-only store, opening announcement, peer enrollment, and Muse watcher snapshot committed; live ticks and participant ACK pending
 - [x] LOOPS.md cycle saved and CLAUDE.md adaptive-wait route added
@@ -73,6 +79,8 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - docs/superpowers/plans/2026-11-11-continuous-capability-evolution-lab.md
 - docs/integrations/capability-opportunity-graph.json
 - docs/integrations/PLATFORM-COMPARISON.md
+- docs/superpowers/specs/2026-12-05-opik-foss-evaluation-observability.md
+- docs/superpowers/plans/2026-12-05-opik-foss-evaluation-observability.md
 - docs/superpowers/specs/2026-12-05-wandb-weave-observability-channel-design.md
 - docs/superpowers/plans/2026-12-05-coreweave-forge-observability-channel.md
 - LOOPS.md

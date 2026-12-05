@@ -1481,3 +1481,22 @@ proposals:
       - proposal-lifecycle
       - repo-gate
       - termux-smoke
+
+  - id: visual-artifact-workflow
+    title: "Cross-lane Visual Artifact Workflow — staged production, human review, QA, and reusable lessons"
+    author: ChatGPT
+    status: in_review
+    priority: P1
+    path: active/visual-artifact-workflow/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+    related_prs:
+      - 6045
+    related_branches:
+      - feat/visual-artifact-workflow-20261204
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

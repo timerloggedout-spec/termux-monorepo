@@ -99,6 +99,7 @@ jobs:
             python3 harness.py \
               --target all --mode both --order "$order" \
               --requests 50 --warmup-requests 10 --concurrency 1 \
+              --min-interval-ms 125 \
               --container krakend-poc --out "results/block-$block"
           done
           python3 verify_results.py results

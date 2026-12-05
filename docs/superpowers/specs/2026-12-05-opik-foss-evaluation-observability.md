@@ -40,7 +40,7 @@ Preserve the complete upstream license files and copyright notices in the fork. 
 
 The upstream `SECURITY.md` documents that open-source self-hosted Opik defaults to `AUTH_ENABLED=false`; SAML, OIDC, and JWT authentication are Enterprise features. A stock OSS Docker Compose or Helm deployment treats every reachable request as a fully authorized user of the default workspace.
 
-Require a trusted network boundary, VPN, or independently authenticated reverse proxy for every self-hosted deployment. Treat network reachability as administrator access. Use synthetic or redacted traces for integration tests. Keep credentials, raw prompts, completions, private traces, and restricted customer data out of committed artifacts.
+Require a trusted network boundary, VPN, or independently authenticated reverse proxy for every self-hosted deployment. Treat network reachability as administrator access. The inspected Helm chart defaults basicAuth to false; Compose contains development credentials and mutable image tags. Override credentials and pin images before shared/reproducible deployment. Use synthetic or redacted traces for integration tests. Keep credentials, raw prompts, completions, private traces, and restricted customer data out of committed artifacts.
 
 ## 5. Repository integration boundary
 

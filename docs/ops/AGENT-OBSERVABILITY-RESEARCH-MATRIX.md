@@ -23,8 +23,8 @@ The research candidates should be compared as **parallel adapters/providers agai
 | Langfuse | traces, datasets, experiments, scores | optional experiment/eval adapter | P1 | observational; no source-of-truth authority |
 | Phoenix | open-source tracing, evals, datasets, experiments | optional experiment/eval adapter; Docker lab | P1 | observational; no source-of-truth authority |
 | W&B Models | experiment tracking, sweeps, artifacts, model/dataset lineage | canonical EXPERIMENT + artifact-reference adapter | P1 | observational experiment lineage |
-| W&B Weave | agent traces, evaluations, datasets, OpenTelemetry GenAI/framework instrumentation | sanitized JSONL/OTel trace and evaluation adapter | P1 | observational; repository evidence remains canonical |
-| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, custom judges, evaluation-case generation | production observability adapter over approved OTel/native ingestion | P1 | observational; privacy and deployment validation required |
+| W&B Weave | existing agent traces, evaluations, datasets, OpenTelemetry GenAI/framework instrumentation | compatibility/transition path; dual-ingestion continuity check | P1 | observational; new adapter work deferred pending successor reconciliation |
+| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, custom judges, evaluation-case generation | primary successor candidate over approved OTel/native ingestion | P1 | observational; privacy, deployment and account-entitlement validation required |
 | **Glama TDQS** | MCP/connector tool-definition quality | AEF tool-definition evaluation lane | **P1** | observational; no merge-quality authority |
 | Codespaces | interactive reproduction | operator/agent reproduction lane | P1 | environment, not evidence source |
 | MCP security/provenance | identity, delegation, tool-schema admission | MCP gateway/policy layer | P1 | deny-by-default research/prototype lane |
@@ -114,17 +114,17 @@ Research links: https://arize.com/docs/phoenix · https://arize.com/docs/phoenix
 
 ## CoreWeave Forge: Models, Weave, and Agent Lens
 
-Weights & Biases remains a named product within CoreWeave Forge. The current portfolio exposes three distinct surfaces: W&B Models, W&B Weave, and CoreWeave Agent Lens. Agent Lens is a separate production-observability product that explicitly complements W&B Weave.
+Weights & Biases remains a named product within CoreWeave Forge. The current portfolio exposes W&B Models and CoreWeave Agent Lens; W&B Weave remains documented as an existing trace/evaluation surface. Current Weave docs call Agent Lens its successor and state both services receive trace data without migration. The Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record the official relationship as disputed (≟) until the migration/entitlement contract is clear.
 
 - **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management. Map run IDs, source SHAs, dataset versions, model versions, and artifact references to canonical EXPERIMENT records.
-- **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation. Map session/turn/step identity, spans, tool calls, evaluator versions, and cohort references through the sanitized OpenTelemetry/JSONL adapter.
-- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Assess its ability to convert recurring failures into regression cases and feed curated evidence into the model/evaluation loop.
+- **W&B Weave:** existing agent tracing, evaluations, datasets, and framework instrumentation. Preserve session/turn/step identity, spans, tool calls, evaluator versions, and cohort references through the compatibility path; verify dual-ingestion continuity.
+- **CoreWeave Agent Lens:** successor candidate for production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Assess its ability to convert recurring failures into regression cases and feed curated evidence into the model/evaluation loop.
 
-**System fit:** use Models for experiment and artifact lineage; Weave for trace-level observability and repeatable evaluation; Agent Lens for production failure discovery and regression-case curation. Compare Weave and Agent Lens as complementary treatments against the native JSONL/OTel baseline, Langfuse, and Phoenix on a separately frozen cohort. Preserve the existing four-factor CEEL 2^4 design.
+**System fit:** use Models for experiment and artifact lineage; preserve Weave as the compatibility/transition path; evaluate Agent Lens as the successor candidate for production failure discovery and regression-case curation. Compare Agent Lens against the native JSONL/OTel baseline, Langfuse, and Phoenix on a separately frozen cohort. Run a dual-ingestion trace-continuity check across Weave and Agent Lens. Keep a combined Weave + Agent Lens treatment outside the design until the official successor-versus-complement relationship is resolved. Preserve the existing four-factor CEEL 2^4 design.
 
 **Privacy and authority:** retain allowlisted metadata, hashes, source SHA, versioned dataset/scorer identity, and outcome references. Keep raw prompts, completions, credentials, private traces, and customer data outside repository artifacts. Canonical JSONL receipts remain the evidence authority; OpenTelemetry remains the interoperability boundary; external scores remain observational.
 
-Research links: https://www.coreweave.com/companies/weights-and-biases · https://www.coreweave.com/products/coreweave-forge · https://weave-docs.wandb.ai/ · https://coreweave.com/products/coreweave-forge/agent-lens · https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models
+Research links: https://www.coreweave.com/companies/weights-and-biases · https://www.coreweave.com/products/coreweave-forge · https://docs.coreweave.com/products/wandb/weave · https://coreweave.com/products/coreweave-forge/agent-lens · https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models
 
 ## Complexity scoring track
 

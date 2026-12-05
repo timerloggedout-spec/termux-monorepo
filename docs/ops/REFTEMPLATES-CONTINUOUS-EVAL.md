@@ -4,6 +4,13 @@
 **Laya:** IMPLEMENTATION phase — `refTemplates/16_Org_Phased/laya/IMPLEMENTATION.md`  
 **Intercom:** `docs/ops/DENSE-FEEDBACK-INTERCOM.md`
 
+## Layer contract
+
+- `refTemplates/` numbered categories and `00_Index/` hold metadata, provenance, navigation, evaluation notes, and source citations.
+- `refTemplates/smods/` holds full implementation references: customized forks, Git submodules/Gitlinks, symlinks, and reusable templates/modules.
+- Keep metadata-only inspiration records outside `smods/`; keep live pins at reviewed immutable commits and treat them as read-only reference inputs until a separately approved runtime integration exists.
+- Every new live pin requires a customized fork, license/provenance review, compatibility evidence, and passing repository gates.
+
 ## Scripts
 
 | Script | Phase |

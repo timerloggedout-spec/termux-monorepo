@@ -48,12 +48,28 @@ class CapabilityOpportunityGraphTests(unittest.TestCase):
         graph["edges"].append(copy.deepcopy(graph["edges"][0]))
         self.assertTrue(any("duplicate edge" in error for error in validate_graph(graph)))
 
-    def test_external_candidates_are_not_promoted_without_evidence(self):
+
+    def test_opik_is_discovered_and_observational(self):
+        node = next((item for item in self.graph["nodes"] if item["id"] == "opik"), None)
+        self.assertIsNotNone(node, "Opik must be registered as a distinct candidate")
+        self.assertEqual("external_platform", node["kind"])
+        self.assertEqual("discovered", node["lifecycle_state"])
+        self.assertEqual("integration-intelligence", node["owner"])
+        self.assertTrue(node["capabilities"])
+        self.assertTrue(all(cap["status"] in {"hypothesis", "unknown"} for cap in node["capabilities"]))
+        self.assertEqual("partial", node["evidence"][0]["status"])
+
+    def test_external_candidates_require_evidence_for_documented_capabilities(self):
         candidates = [n for n in self.graph["nodes"] if n["kind"] == "external_platform"]
         self.assertGreaterEqual(len(candidates), 4)
         for node in candidates:
             self.assertNotIn(node["lifecycle_state"], {"integrated", "monitored"})
-            self.assertTrue(all(c["status"] in {"hypothesis", "unknown"} for c in node["capabilities"]))
+            evidence_states = {item["status"] for item in node["evidence"]}
+            for capability in node["capabilities"]:
+                if capability["status"] == "documented":
+                    self.assertTrue(evidence_states.intersection({"partial", "verified"}))
+                else:
+                    self.assertIn(capability["status"], {"hypothesis", "unknown"})
 
 
 if __name__ == "__main__":

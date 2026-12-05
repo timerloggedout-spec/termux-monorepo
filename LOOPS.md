@@ -6,7 +6,7 @@ A bounded loop for advancing CoreWeave Forge product research and adapter eviden
 
 **Prompt:**
 
-> Observe the live FLY-034 Registry row, protocol, store, source SHAs, and official CoreWeave product docs. Choose the highest-value open evidence gap. Act with one metadata-first, reversible change. Verify the relevant schema, peer/channel parity, provenance, and same-SHA CI. Record the result and remaining owner. Repeat while measurable progress continues; use adaptive-wait for active checks. Stop at success, clean no-op, blocked, approval-required, exhausted, or stagnated.
+> Observe the live FLY-034 Registry row, protocol, append-only store, source SHAs, and official CoreWeave/W&B docs. Reconcile the disputed Weave-successor versus Agent-Lens-complement claims and verify trace continuity. Choose the highest-value open evidence gap. Act with one metadata-first, reversible change. Verify schema, peer/channel parity, provenance, and same-SHA CI. Record the result and remaining owner. Repeat with adaptive-wait; stop at success, clean no-op, blocked, approval-required, exhausted, or stagnated.
 
 **Cycle:** Observe → Choose → Act → Verify → Record → Repeat or stop.
 

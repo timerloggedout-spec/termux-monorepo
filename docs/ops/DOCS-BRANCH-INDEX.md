@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-04T14:50:47Z` UTC  
+**Generated:** `2026-12-05T15:38:15Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 343 docs-lane branch(es)
+**Count:** 347 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -57,6 +57,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/ask-question-spec`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ask-question-spec) | `5600546a95ed` | [#4474](https://github.com/timerloggedout-spec/termux-monorepo/pull/4474)→`master` | — | PR without registry link |
 | [`docs/association-addendum-g2-match-participants`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/association-addendum-g2-match-participants) | `c1e75892c8fd` | — | — | orphan lane |
 | [`docs/association-sweep-supplement-g`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/association-sweep-supplement-g) | `916e4917e081` | — | — | orphan lane |
+| [`docs/automata-linq-research-cell-integration-20261204`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/automata-linq-research-cell-integration-20261204) | `6cad01ba1232` | [#6046](https://github.com/timerloggedout-spec/termux-monorepo/pull/6046)→`master` (draft) | — | PR without registry link |
 | [`docs/automation-decision-trees`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/automation-decision-trees) | `ed0fe8bd0b5e` | — | — | orphan lane |
 | [`docs/automation-review-merge-and-repo-hygiene-2026-10-19`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/automation-review-merge-and-repo-hygiene-2026-10-19) | `19bdf7fdd945` | — | — | orphan lane |
 | [`docs/backend-mesh-resiliency-2026-10-21`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/backend-mesh-resiliency-2026-10-21) | `49c087ae3be0` | — | — | orphan lane |
@@ -221,6 +222,9 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/nse-022-023-lambda-lean-extract`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/nse-022-023-lambda-lean-extract) | `e588a84c04bf` | — | — | orphan lane |
 | [`docs/observatory-ksarith-doe-intake`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/observatory-ksarith-doe-intake) | `bf8fc094b792` | [#5769](https://github.com/timerloggedout-spec/termux-monorepo/pull/5769)→`master` (draft) | — | PR without registry link |
 | [`docs/opencode-fork-integration`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/opencode-fork-integration) | `dfbabaddfb4a` | — | — | orphan lane |
+| [`docs/opik-foss-evaluation-observability-20261205`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/opik-foss-evaluation-observability-20261205) | `3a0410ba1c6f` | — | — | orphan lane |
+| [`docs/opik-foss-evaluation-observability-ci-20261205`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/opik-foss-evaluation-observability-ci-20261205) | `fa270b5b1ca9` | [#6054](https://github.com/timerloggedout-spec/termux-monorepo/pull/6054)→`master` (draft) | — | PR without registry link |
+| [`docs/opik-foss-evaluation-observability-final-20261205`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/opik-foss-evaluation-observability-final-20261205) | `c8d0f8f5fdd0` | — | — | orphan lane |
 | [`docs/opportunity-monikers-2026-11-17`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/opportunity-monikers-2026-11-17) | `4c09a4255321` | — | — | orphan lane |
 | [`docs/ops-docs-branch-index-automation`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ops-docs-branch-index-automation) | `17961df7b0c5` | — | — | orphan lane |
 | [`docs/ops-maintenance-refresh-2026-10-30`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ops-maintenance-refresh-2026-10-30) | `f643e3bc18bc` | [#2456](https://github.com/timerloggedout-spec/termux-monorepo/pull/2456)→`master` | — | PR without registry link |

@@ -29,7 +29,7 @@
 - Metadata relocation, Opik source metadata, integration inventory, capability graph, evaluation registries, comparison cohort, adaptive-wait loop, and CCEL-009 are committed to the clean branch.
 - Existing Smods entries remain mode-160000 Gitlinks; the Opik Gitlink awaits creation of the customized fork.
 - Fork creation is blocked by the TinyFish wallet balance of -$0.328; the browser operation awaits wallet funding. Checkout links were supplied in the chat.
-- Draft PRs #6051 and #6052 are superseded by #6053. Its initial workflow was cancelled before the focused test executed; the clean branch preserves test-before-implementation order.
+- Draft PRs #6051 and #6052 are superseded by #6053. The final-head integration run passed portfolio and graph validation, then exposed a legacy unit assertion that limited documented capabilities to hypothesis/unknown states. The assertion now requires partial/verified evidence for documented capabilities; final-head rerun is pending.
 - The context-relationship manifest is stale (last collection 2026-10-26, partial history) and its scope registry excludes `refTemplates/**`; current Opik/PR relationships were checked through GitHub repository data.
 - Device-info and local-shell validation await a Termux MCP route; GitHub Actions supplies the executable validation path.
 

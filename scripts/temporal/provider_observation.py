@@ -81,6 +81,8 @@ def _provider_metrics(value: Any) -> dict[str, dict[str, Any]]:
             raise ObservationError("provider metric name must be a bounded identifier")
         if not isinstance(raw_metric, Mapping) or "value" not in raw_metric:
             raise ObservationError(f"provider metric {name} requires a numeric value")
+        if set(raw_metric) - {"value", "unit", "source", "observed_at", "provenance"}:
+            raise ObservationError(f"provider metric {name} contains unsupported metadata")
         metric: dict[str, Any] = {
             "value": _number(raw_metric["value"], f"provider_metrics.{name}.value", nonnegative=False)
         }
@@ -135,7 +137,11 @@ def normalize_observation(
             raise ObservationError("ended_at must be at or after started_at")
 
     for field in _COPY_FIELDS:
-        if field not in record or record[field] is None:
+        if field not in record:
+            continue
+        if record[field] is None:
+            if field == "model_id":
+                event["model_id"] = None
             continue
         value = record[field]
         if field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
@@ -192,6 +198,8 @@ def normalize_observation(
         reason = event.get("model_id_reason")
         if reason is None:
             raise ObservationError("model_id_reason is required when model_id is null")
+    elif "model_id_reason" in event:
+        raise ObservationError("model_id_reason is reserved for an unknown model_id")
     identity_fields = (
         "provider_id", "model_id", "protocol", "started_at", "request_id",
         "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",

@@ -56,8 +56,11 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - [x] Operator authorization recorded
 - [x] CCEL-007 registered for the SIM adaptation
 - [x] CCEL-008 registered for CoreWeave Forge product-surface comparison and FLY-034
+- [x] W&B Models lineage, W&B Weave compatibility, and Agent Lens successor evidence recorded with the official relationship dispute (≟)
+- [x] FLY-034 Registry row, protocol, append-only store, opening announcement, peer enrollment, and Muse watcher snapshot committed; live ticks and participant ACK pending
+- [x] LOOPS.md cycle saved and CLAUDE.md adaptive-wait route added
 - [x] SIM paper/reference record, schema, stdlib validator, bounded retrieval adapter, focused tests, and Termux smoke fixture committed
-- [ ] Focused tests, proposal lifecycle, repo-gate, and Termux smoke pass on the same immutable PR head
+- [ ] Focused tests, proposal lifecycle, repo-gate, and Termux smoke pass on the same immutable master SHA
 - [ ] Independent review recorded
 - [ ] Evidence, limitations, and deferred runtime work reconciled
 - [ ] Merge/promotion only under repository policy
@@ -72,3 +75,5 @@ The operator authorized this scoped execution. Independent review and same-SHA r
 - docs/integrations/PLATFORM-COMPARISON.md
 - docs/superpowers/specs/2026-12-05-wandb-weave-observability-channel-design.md
 - docs/superpowers/plans/2026-12-05-coreweave-forge-observability-channel.md
+- LOOPS.md
+- docs/ops/flywheel-comms/channels/coreweave-forge.md

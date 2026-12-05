@@ -50,6 +50,7 @@ async def _run(args: argparse.Namespace) -> int:
         "--address", args.address,
         "--task-queue", args.task_queue,
         "--exit-on-complete", workflow_id,
+        stdout=asyncio.subprocess.DEVNULL,
     )
     try:
         result = await asyncio.wait_for(handle.result(), timeout=args.timeout_seconds)
@@ -68,12 +69,18 @@ async def _run(args: argparse.Namespace) -> int:
     except asyncio.TimeoutError:
         process.terminate()
         await process.wait()
-    print(json.dumps({
-        "workflow_id": workflow_id,
-        "task_queue": args.task_queue,
-        "execute": args.execute,
-        "result": result,
-    }, sort_keys=True))
+    if args.emit_observation_jsonl:
+        print(json.dumps(result["observation"], sort_keys=True))
+    elif args.emit_ates_event_jsonl:
+        if result.get("ates_event") is not None:
+            print(json.dumps(result["ates_event"], sort_keys=True))
+    else:
+        print(json.dumps({
+            "workflow_id": workflow_id,
+            "task_queue": args.task_queue,
+            "execute": args.execute,
+            "result": result,
+        }, sort_keys=True))
     return 0
 
 
@@ -85,6 +92,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--correlation-file")
     parser.add_argument("--workflow-id")
     parser.add_argument("--timeout-seconds", type=int, default=180)
+    output_group = parser.add_mutually_exclusive_group()
+    output_group.add_argument("--emit-observation-jsonl", action="store_true")
+    output_group.add_argument("--emit-ates-event-jsonl", action="store_true")
     parser.add_argument(
         "--execute",
         action="store_true",

@@ -14,6 +14,7 @@ from typing import Any
 
 from llm_api_hub.server import research_providers
 from scripts.temporal.provider_observation import normalize_observation
+from scripts.temporal.provider_observation_ates import to_ates_tool_event
 
 _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$")
 _SAFE_MODEL = re.compile(r"^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$")
@@ -182,6 +183,24 @@ def _validate_request(request: Mapping[str, Any]) -> tuple[str, str, str, dict[s
     return provider_id, model_id, protocol, payload
 
 
+def _workflow_result(
+    preflight_status: str,
+    response_text: str | None,
+    event: Mapping[str, Any],
+    correlation: Mapping[str, Any],
+) -> dict[str, Any]:
+    normalized = normalize_observation(event, correlation=correlation)
+    result: dict[str, Any] = {
+        "preflight_status": preflight_status,
+        "response_text": response_text,
+        "observation": normalized,
+    }
+    ates_event = to_ates_tool_event(normalized)
+    if ates_event is not None:
+        result["ates_event"] = ates_event
+    return result
+
+
 def _event_base(
     request: Mapping[str, Any],
     *,
@@ -279,8 +298,7 @@ def invoke_admitted_provider(
             started_at=started_at, ended_at=ended_at, outcome="skipped",
             error_class="provider_not_registered",
         )
-        return {"preflight_status": "blocked", "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
+        return _workflow_result("blocked", None, event, corr)
 
     if not execute:
         try:
@@ -295,8 +313,7 @@ def invoke_admitted_provider(
             protocol=protocol, started_at=started_at, ended_at=ended_at,
             outcome="skipped", error_class=error_class,
         )
-        return {"preflight_status": status, "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
+        return _workflow_result(status, None, event, corr)
 
     try:
         response = research_providers.complete(provider_id, requested_model, payload, timeout=90.0)
@@ -312,8 +329,7 @@ def invoke_admitted_provider(
                 started_at=started_at, ended_at=ended_at, outcome="error",
                 error_class="invalid_response_shape", response=response if isinstance(response, Mapping) else None,
                             )
-            return {"preflight_status": "failed", "response_text": None,
-                    "observation": normalize_observation(event, correlation=corr)}
+            return _workflow_result("failed", None, event, corr)
         actual_model = response.get("model")
         model_id = actual_model if isinstance(actual_model, str) and _SAFE_MODEL.fullmatch(actual_model) else None
         event = _event_base(
@@ -322,8 +338,7 @@ def invoke_admitted_provider(
             protocol=protocol, started_at=started_at, ended_at=ended_at,
             outcome="success", response=response,
         )
-        return {"preflight_status": "completed", "response_text": response_text,
-                "observation": normalize_observation(event, correlation=corr)}
+        return _workflow_result("completed", response_text, event, corr)
     except research_providers.ProviderAdmissionError as exc:
         ended_at = _timestamp()
         blocked = exc.code in _BLOCKED_CODES
@@ -334,8 +349,7 @@ def invoke_admitted_provider(
             outcome="skipped" if blocked else "failed",
             error_class=exc.code, retry_after=exc.retry_after,
         )
-        return {"preflight_status": "blocked" if blocked else "failed",
-                "response_text": None, "observation": normalize_observation(event, correlation=corr)}
+        return _workflow_result("blocked" if blocked else "failed", None, event, corr)
     except Exception:
         ended_at = _timestamp()
         event = _event_base(
@@ -344,8 +358,7 @@ def invoke_admitted_provider(
             started_at=started_at, ended_at=ended_at, outcome="error",
             error_class="activity_error",
         )
-        return {"preflight_status": "failed", "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
+        return _workflow_result("failed", None, event, corr)
 
 
 try:

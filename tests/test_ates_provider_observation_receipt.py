@@ -168,6 +168,46 @@ class ProviderObservationTests(unittest.TestCase):
         authorize.assert_not_called()
         complete.assert_not_called()
 
+    def test_provider_observation_projects_to_existing_ates_tool_event(self):
+        observation = {
+            "provider_id": "groq",
+            "outcome": "success",
+            "started_at": "2026-12-04T10:00:00Z",
+            "ended_at": "2026-12-04T10:00:02Z",
+            "latency_ms": 2000,
+            "input_tokens": 7,
+            "output_tokens": 11,
+            "agent_id": "agent-a",
+            "task_id": "task-17",
+            "run_id": 123,
+            "run_attempt": 2,
+            "source_sha": "a" * 40,
+            "provider_metrics": {"inference_seconds": {"value": 1.5}},
+        }
+        event = to_ates_tool_event(observation)
+        self.assertEqual(event["event"], "tool_call")
+        self.assertEqual(event["tool"], "provider:groq")
+        self.assertEqual(event["status"], "success")
+        self.assertEqual(event["duration_ms"], 2000)
+        self.assertEqual(event["tokens_in"], 7)
+        self.assertEqual(event["tokens_out"], 11)
+        self.assertEqual(event["inference_seconds"], 1.5)
+        self.assertEqual(event["gha_run_id"], 123)
+        self.assertEqual(event["gha_run_attempt"], 2)
+        metrics = reduce_events([event])
+        self.assertEqual(metrics.tool_actions, 1)
+        self.assertEqual(metrics.agents, 1)
+        self.assertIsNone(metrics.wtcv_per_min)
+        self.assertIsNone(metrics.ates)
+
+    def test_provider_preflight_and_unknown_outcomes_stay_out_of_ates(self):
+        for outcome in ("skipped", "unknown"):
+            self.assertIsNone(to_ates_tool_event({
+                "provider_id": "groq",
+                "outcome": outcome,
+                "started_at": "2026-12-04T10:00:00Z",
+            }))
+
     def test_provider_worker_is_bounded_and_client_defaults_to_preflight(self):
         root = Path(__file__).resolve().parents[1]
         worker = (root / "scripts/temporal/provider_invocation_worker.py").read_text()

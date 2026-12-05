@@ -83,6 +83,18 @@ Treat each platform adapter as a binary factor (off/on) over the same frozen coh
 
 Each dispatched run remains one canonical experiment record. Repeated runs on the same task are repeated measures; task replication is separately identified.
 
+### CoreWeave Forge extension (CCEL-008)
+
+Weights & Biases remains a named product within CoreWeave Forge. Register three separate product identities:
+
+- **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management.
+- **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation.
+- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Agent Lens complements W&B Weave.
+
+The extension uses a separate, preregistered comparison cohort across repository-native JSONL/OpenTelemetry, Weave, Agent Lens, Langfuse, and Phoenix. Evaluate Weave + Agent Lens as a complementary treatment. W&B Models supplies experiment/artifact lineage and remains a supporting factor. The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 cohort and its 16 cells remain unchanged.
+
+Source evidence: [CoreWeave / W&B](https://www.coreweave.com/companies/weights-and-biases), [CoreWeave Forge](https://www.coreweave.com/products/coreweave-forge), [W&B Weave](https://weave-docs.wandb.ai/), [Agent Lens](https://coreweave.com/products/coreweave-forge/agent-lens), [W&B Models](https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models).
+
 ## 7. Fairness and configured-instance identity
 
 Every arm freezes or explicitly blocks on provider and model@version; system prompt/program reference and SHA-256; tools/tool-schema reference and SHA-256; role, moniker, context and instance_key; repository base SHA and artifact revisions; evaluator and dataset/cohort versions; runtime/container/OS; assignment method, block, trigger source and timestamp.

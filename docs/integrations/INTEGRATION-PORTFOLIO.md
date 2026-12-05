@@ -58,17 +58,17 @@ The repository remains the source of truth. Session connectors and installed ski
 | WorkOS | Login authenticated, but no dashboard account backs it | Provisioning is blocked until a supported account setup path exists |
 | Weights & Biases Models | Official CoreWeave documentation reviewed for experiment tracking, sweeps, artifact/model lineage | Map canonical EXPERIMENT and artifact metadata through synthetic fixtures; verify export, scopes, retention and cost |
 | Weights & Biases Weave | Official W&B documentation and source repository reviewed for agent tracing, evaluations and OpenTelemetry GenAI | Map canonical JSONL/OTel to trace/session/turn/step metadata and validate evaluation lineage |
-| CoreWeave Agent Lens | Official documentation reviewed for production trace analysis, failure clusters, monitors and evaluation cases | Verify deployment, redaction, export, retention and cost with sanitized fixtures |
+| CoreWeave Agent Lens | Official documentation reviewed for production trace analysis, failure clusters, monitors, custom judges and evaluation cases; page advertises no-additional-cost use with Weave | Validate successor/compatibility relationship, account entitlement, deployment, redaction, export, retention and cost with sanitized fixtures |
 
 ## CoreWeave Forge product surfaces
 
-CoreWeave acquired Weights & Biases on May 5, 2025. Weights & Biases remains a named product within CoreWeave Forge. Current product surfaces include W&B Models, W&B Weave, and CoreWeave Agent Lens; Agent Lens is a separate product that complements W&B Weave.
+CoreWeave acquired Weights & Biases on May 5, 2025. Weights & Biases remains a named product within CoreWeave Forge. The current Forge portfolio features W&B Models and CoreWeave Agent Lens; W&B Weave remains documented as an existing tracing/evaluation surface. Current Weave docs call Agent Lens its successor and state both services receive trace data without migration. The Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record this official-source relationship as disputed (≟) pending a definitive migration and entitlement contract.
 
 - **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management. Candidate use: join canonical EXPERIMENT records to model, dataset, and artifact versions.
 - **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation. Candidate use: inspect trace/session/turn/step lineage and reproducible evaluator runs.
 - **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Candidate use: convert recurring agent failures into sanitized regression cases.
 
-All three entries remain `discovered` with `repo_adapter_planned`. Account access, deployment, export, retention, cost, and runtime validation remain pending. Canonical JSONL receipts and OpenTelemetry remain the repository's evidence and interoperability boundaries.
+W&B Models and Agent Lens remain `discovered` with `repo_adapter_planned`; W&B Weave remains `discovered` with `repo_adapter_compatibility_only`. Account access, deployment, export, retention, cost, trace continuity, and runtime validation remain pending. Canonical JSONL receipts and OpenTelemetry remain the repository's evidence and interoperability boundaries.
 
 Sources: [CoreWeave / W&B](https://www.coreweave.com/companies/weights-and-biases), [CoreWeave Forge](https://www.coreweave.com/products/coreweave-forge), [W&B Weave](https://weave-docs.wandb.ai/), [CoreWeave Agent Lens](https://coreweave.com/products/coreweave-forge/agent-lens), [W&B Models](https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models).
 

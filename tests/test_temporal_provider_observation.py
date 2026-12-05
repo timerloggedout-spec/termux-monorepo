@@ -63,6 +63,17 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertNotIn("raw_response", event)
         self.assertEqual(len(event["event_id"]), 64)
 
+    def test_catalog_identifiers_accept_snake_case(self):
+        event = normalize_observation({
+            "provider_id": "azure_openai",
+            "model_id": "vendor/model_variant_2",
+            "protocol": "openai-compatible",
+            "started_at": "2026-12-04T10:00:00Z",
+            "outcome": "success",
+        })
+        self.assertEqual(event["provider_id"], "azure_openai")
+        self.assertEqual(event["model_id"], "vendor/model_variant_2")
+
     def test_event_id_is_deterministic_and_correlation_sensitive(self):
         record = self.base()
         first = normalize_observation(record, correlation={"temporal_workflow_id": "wf-1"})

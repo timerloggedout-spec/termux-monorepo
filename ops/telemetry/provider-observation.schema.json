@@ -26,7 +26,7 @@
     "model_id": {
       "oneOf": [
         {
-          "$ref": "#/$defs/identifier"
+          "$ref": "#/$defs/modelIdentifier"
         },
         {
           "type": "null"
@@ -157,7 +157,7 @@
       "format": "date-time"
     },
     "requested_model_id": {
-      "$ref": "#/$defs/identifier"
+      "$ref": "#/$defs/modelIdentifier"
     }
   },
   "allOf": [
@@ -237,6 +237,12 @@
         }
       },
       "additionalProperties": false
+    },
+    "modelIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$"
     }
   }
 }

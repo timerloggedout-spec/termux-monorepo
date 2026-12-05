@@ -77,6 +77,17 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertIsNone(event["model_id"])
         self.assertEqual(event["requested_model_id"], "fixture/model")
 
+    def test_model_ids_preserve_native_provider_characters(self):
+        event = normalize_observation({
+            "provider_id": "cloudflare",
+            "model_id": "@cf/meta/llama-3-8b-instruct",
+            "requested_model_id": "@cf/meta/llama-3-8b-instruct",
+            "protocol": "openai-compatible",
+            "started_at": "2026-12-04T10:00:00Z",
+            "outcome": "success",
+        })
+        self.assertEqual(event["model_id"], "@cf/meta/llama-3-8b-instruct")
+
     def test_desk_stamp_aliases_and_reason_are_preserved(self):
         event = normalize_observation({
             "provider": "agentrouter",

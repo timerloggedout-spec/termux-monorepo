@@ -16,6 +16,7 @@ from llm_api_hub.server import research_providers
 from scripts.temporal.provider_observation import normalize_observation
 
 _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$")
+_SAFE_MODEL = re.compile(r"^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$")
 _METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,127}$")
 _BLOCKED_CODES = {"provider_not_admitted", "provider_policy_invalid", "provider_unconfigured"}
 
@@ -58,7 +59,7 @@ def _validate_request(request: Mapping[str, Any]) -> tuple[str, str, str, dict[s
     provider_id, model_id = request.get("provider_id"), request.get("model_id")
     if not isinstance(provider_id, str) or not _SAFE_ID.fullmatch(provider_id):
         raise ValueError("provider_id must be a bounded identifier")
-    if not isinstance(model_id, str) or not _SAFE_ID.fullmatch(model_id):
+    if not isinstance(model_id, str) or not _SAFE_MODEL.fullmatch(model_id):
         raise ValueError("model_id must be a bounded exact model identifier")
     protocol = provider_protocol(provider_id) or request.get("protocol")
     if not isinstance(protocol, str) or not _SAFE_ID.fullmatch(protocol):
@@ -254,7 +255,7 @@ def invoke_admitted_provider(
             return {"preflight_status": "failed", "response_text": None,
                     "observation": normalize_observation(event, correlation=corr)}
         actual_model = response.get("model")
-        model_id = actual_model if isinstance(actual_model, str) and _SAFE_ID.fullmatch(actual_model) else None
+        model_id = actual_model if isinstance(actual_model, str) and _SAFE_MODEL.fullmatch(actual_model) else None
         event = _event_base(
             request, provider_id=provider_id, model_id=model_id,
             model_id_reason=None if model_id else "provider-response-model-unavailable",

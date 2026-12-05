@@ -15,6 +15,7 @@ from typing import Any
 
 SCHEMA = "provider-observation/v1"
 _IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$")
+_MODEL_ID = re.compile(r"^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$")
 _METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,127}$")
 _METRIC_DENY = re.compile(
     r"(?:secret|credential|authorization|api[_-]?key|prompt|completion|"
@@ -179,7 +180,11 @@ def normalize_observation(
             if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", value):
                 raise ObservationError("selection_reason must be a bounded safe label")
             event[field] = value
-        elif field in {"model_id", "model_id_reason", "requested_model_id", "request_id", "quota_observation_ref", "error_class", "data_class"}:
+        elif field in {"model_id", "requested_model_id"}:
+            if not isinstance(value, str) or not _MODEL_ID.fullmatch(value):
+                raise ObservationError(f"{field} must be a bounded model identifier")
+            event[field] = value
+        elif field in {"model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
             event[field] = _identifier(value, field, required=True)
         elif field == "http_status":
             if isinstance(value, bool) or not isinstance(value, int) or not 100 <= value <= 599:

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "registry_id": "termux-monorepo.integration-intelligence",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "updated_at": "2026-11-11",
+  "updated_at": "2026-12-05",
   "authority": "repository-maintained-inventory",
   "capability_scope": "Session-scoped audit of explicitly requested integrations; see INTEGRATION-PORTFOLIO.md for observed access, blockers, and next validation steps. CEEL candidate integrations are inventory-only until independently validated.",
   "integrations": [
@@ -509,6 +509,48 @@
       "write_boundary": "No dataset upload, prompt/completion transfer, scoring mutation or deployment until data classification, retention, scopes and cost ceiling are approved.",
       "next_step": "Verify dataset/version lineage, scorer reproducibility, experiment export and cost controls using sanitized fixtures.",
       "sensitivity": "evaluation-dataset-and-score-metadata"
+    },
+    {
+      "id": "weights-biases-models",
+      "name": "Weights & Biases Models",
+      "category": "llm-experiment-tracking-and-model-management",
+      "priority": "P1",
+      "discovery_state": "discovered",
+      "session_evidence": "Official CoreWeave Forge and W&B Models documentation reviewed for experiment tracking, sweeps, artifact lineage and model management; no account connection or repository runtime adapter was verified in this session.",
+      "repo_skill_path": null,
+      "repo_adapter_state": "repo_adapter_planned",
+      "authority": "observational-experiment-lineage-candidate",
+      "write_boundary": "Metadata-first. Preserve source SHA, run IDs, dataset/model/artifact versions and aggregate metrics. Artifact uploads, registry mutations and account writes require scoped authorization; credentials and private data stay in approved storage.",
+      "next_step": "Map canonical EXPERIMENT and artifact lineage to W&B Models run/project/artifact identities with synthetic fixtures; verify export, retention, API scopes, reproducibility and cost.",
+      "sensitivity": "experiment-and-model-metadata"
+    },
+    {
+      "id": "wandb-weave",
+      "name": "Weights & Biases Weave",
+      "category": "agent-tracing-and-evaluation",
+      "priority": "P1",
+      "discovery_state": "discovered",
+      "session_evidence": "Official W&B Weave documentation and source repository reviewed for agent tracing, evaluations, SDK integrations and OpenTelemetry GenAI conventions; no account connection or repository runtime adapter was verified in this session.",
+      "repo_skill_path": null,
+      "repo_adapter_state": "repo_adapter_planned",
+      "authority": "observational-agent-tracing-and-evaluation-candidate",
+      "write_boundary": "Metadata-first. Allowlist trace metadata, span/session/turn/step IDs, hashes and evaluator versions. Keep raw prompts, completions, private traces and customer data outside repository artifacts; account writes require separate scoped authorization.",
+      "next_step": "Map canonical JSONL/OTel events to Weave trace/session/turn/step fields; validate evaluation dataset/scorer lineage, export, redaction and cost with synthetic fixtures.",
+      "sensitivity": "trace-and-evaluation-metadata"
+    },
+    {
+      "id": "coreweave-agent-lens",
+      "name": "CoreWeave Agent Lens",
+      "category": "production-agent-observability",
+      "priority": "P1",
+      "discovery_state": "discovered",
+      "session_evidence": "Official CoreWeave Agent Lens and Forge pages reviewed for trace analysis, failure clustering, monitors, custom judges, evaluation-case generation and OpenTelemetry/native ingestion; no account, deployment or repository runtime adapter was verified in this session.",
+      "repo_skill_path": null,
+      "repo_adapter_state": "repo_adapter_planned",
+      "authority": "observational-production-agent-observability-candidate",
+      "write_boundary": "Metadata-first. Use synthetic fixtures while validating PII redaction, deployment, retention, export, account scope and cost. Keep raw customer traces and private payloads outside repository artifacts.",
+      "next_step": "Verify OpenTelemetry ingestion, deployment/data residency, redaction, failure-cluster export, evaluation-case lineage and cost; map results to canonical evidence.",
+      "sensitivity": "production-agent-trace-metadata"
     }
   ]
 }

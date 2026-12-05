@@ -350,7 +350,18 @@ class ProviderObservationTests(unittest.TestCase):
         }
         with patch.object(research_providers, "complete", return_value=response) as complete:
             result = invoke_admitted_provider(
-                self.provider_request(), workflow_id="temporal/invoke/1", execute=True
+                self.provider_request(),
+                {
+                    "doe_campaign_id": "util-1-provider-rotation",
+                    "experiment_instance_key": "unit-17",
+                    "agent_id": "agent-a",
+                    "task_id": "task-17",
+                    "run_id": 123,
+                    "run_attempt": 2,
+                    "source_sha": "a" * 40,
+                },
+                workflow_id="temporal/invoke/1",
+                execute=True,
             )
         complete.assert_called_once()
         args, kwargs = complete.call_args
@@ -366,6 +377,13 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertEqual(event["total_tokens"], 5)
         self.assertEqual(event["usage_cost"], 0.0)
         self.assertEqual(event["provider_metrics"]["cache_read_tokens"]["value"], 1)
+        self.assertEqual(event["agent_id"], "agent-a")
+        self.assertEqual(event["task_id"], "task-17")
+        self.assertEqual(event["source_sha"], "a" * 40)
+        self.assertEqual(result["ates_event"]["agent_id"], "agent-a")
+        self.assertEqual(result["ates_event"]["task_id"], "task-17")
+        self.assertEqual(result["ates_event"]["gha_run_id"], 123)
+        self.assertEqual(result["ates_event"]["source_sha"], "a" * 40)
         self.assertNotIn("safe answer", json.dumps(event))
         self.assertNotIn("private response body", json.dumps(event))
 

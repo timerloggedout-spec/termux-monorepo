@@ -1,54 +1,57 @@
 {
  "schema": "dispatch-tree-observation/v1",
- "read_at": "2026-11-02T11:07:27Z",
+ "read_at": "2026-12-05T16:18:41Z",
  "source": "GitHub Actions API, read firsthand at read_at via dispatch_tree_observe.py",
  "busy": {
-  "queued": 126,
-  "in_progress": 36,
-  "total": 162,
+  "queued": 12,
+  "in_progress": 21,
+  "total": 33,
   "by_workflow": {
-   "lane events recorder": 50,
-   "Context Relationship + Lead/Lag Audit": 6,
-   "Agent Throughput Evidence": 5,
-   "PR production ledger": 4,
-   "Audit Cycle \u2014 Single PR Feed-Forward": 4,
-   "PR scope guard": 3,
-   "Peer review orchestrator": 3,
-   "Action Effectiveness Ledger": 3,
-   "Issue Comment Router \u2014 modular fan-out reduction": 2,
-   "DeepSeek CI \u2013 Agentic Automation": 2,
-   "RECON INTEL discovery": 2,
-   "Sweep Accountability": 2,
-   "Repository development evaluation": 2,
-   "PR evidence evaluation": 2,
-   "ECC Tools comment-command ops": 2,
-   "CellCog review": 2,
-   "repo gate": 1,
-   "termux smoke": 1,
-   "\ud83d\udd00 Gemini Dispatch (free-tier agentic)": 1,
-   "Lane matrix recursive sweep": 1,
-   "delphi-rfp-feed-collect": 1,
-   "Agent review \u2192 auto Jules": 1,
+   "termux smoke": 2,
+   "repo gate": 2,
+   "PR scope guard": 2,
+   "DO Statement Style": 2,
+   "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+   "Agent PR Jules Handoff": 1,
    "PR Change Effectiveness Ledger": 1,
-   "Workflow Surface Policy": 1,
-   "quota-analysis": 1,
-   "tribute-dashboard-deploy": 1,
-   "quota-allocation-planner": 1,
-   "pages build and deployment": 1,
-   "hark enqueue on failure": 1,
-   "delphi-signal-bridge": 1,
-   "Fix-on-Failure Agent": 1,
-   "tribute-status-refresh": 1,
+   "Advisory GitHub Actions lint": 1,
+   "Merge Promotion Queue": 1,
+   "PR production ledger": 1,
+   "Peer review orchestrator": 1,
+   "repo-tracking-collect": 1,
    "dispatch-tree-feed-collect": 1,
-   "Reviewer metrics collect": 1,
+   "quota-analysis": 1,
    "telemetry-ingest": 1,
-   "graph-matrix-census": 1,
-   "cert-coderoad-image": 1,
+   "Context Relationship + Lead/Lag Audit": 1,
+   "graph-matrix-probe": 1,
+   "Sweep Accountability": 1,
+   "tribute-dashboard-deploy": 1,
+   "Reviewer metrics collect": 1,
+   "fly-hark-runner": 1,
+   "PR evidence evaluation": 1,
    "help-wanted-dashboard-deploy": 1
   }
  },
  "lanes": {
   "agent-runtime-stall-watch": [
+   {
+    "id": 41566294902,
+    "created_at": "2026-11-03T02:28:04Z",
+    "updated_at": "2026-11-03T02:29:37Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41566294902"
+   },
+   {
+    "id": 41517072472,
+    "created_at": "2026-11-02T20:12:25Z",
+    "updated_at": "2026-11-02T20:12:47Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41517072472"
+   },
    {
     "id": 41425941976,
     "created_at": "2026-11-02T10:05:31Z",
@@ -75,24 +78,6 @@
     "conclusion": "success",
     "event": "workflow_dispatch",
     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41360637367"
-   },
-   {
-    "id": 41343053140,
-    "created_at": "2026-11-01T19:42:06Z",
-    "updated_at": "2026-11-01T19:42:26Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41343053140"
-   },
-   {
-    "id": 41319736286,
-    "created_at": "2026-11-01T15:09:03Z",
-    "updated_at": "2026-11-01T15:09:25Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41319736286"
    }
   ],
   "tunnel-canary": [
@@ -144,49 +129,49 @@
   ],
   "deepcli-agent-bridge": [
    {
-    "id": 41432954003,
-    "created_at": "2026-11-02T10:57:56Z",
-    "updated_at": "2026-11-02T10:59:51Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954003"
-   },
-   {
-    "id": 41432166093,
-    "created_at": "2026-11-02T10:51:46Z",
-    "updated_at": "2026-11-02T10:54:46Z",
+    "id": 47311695087,
+    "created_at": "2026-12-04T09:59:45Z",
+    "updated_at": "2026-12-04T10:05:22Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432166093"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47311695087"
    },
    {
-    "id": 41431813100,
-    "created_at": "2026-11-02T10:49:03Z",
-    "updated_at": "2026-11-02T10:51:48Z",
+    "id": 47311660020,
+    "created_at": "2026-12-04T09:59:31Z",
+    "updated_at": "2026-12-04T09:59:47Z",
     "status": "completed",
     "conclusion": "cancelled",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41431813100"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47311660020"
    },
    {
-    "id": 41429684423,
-    "created_at": "2026-11-02T10:32:57Z",
-    "updated_at": "2026-11-02T10:43:20Z",
+    "id": 47311024100,
+    "created_at": "2026-12-04T09:55:16Z",
+    "updated_at": "2026-12-04T09:57:57Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41429684423"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47311024100"
    },
    {
-    "id": 41426706759,
-    "created_at": "2026-11-02T10:10:59Z",
-    "updated_at": "2026-11-02T10:25:08Z",
+    "id": 47310614934,
+    "created_at": "2026-12-04T09:52:38Z",
+    "updated_at": "2026-12-04T09:55:18Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47310614934"
+   },
+   {
+    "id": 47310253213,
+    "created_at": "2026-12-04T09:50:19Z",
+    "updated_at": "2026-12-04T09:51:17Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41426706759"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47310253213"
    }
   ],
   "tailscale-bridge-probe": [
@@ -285,143 +270,143 @@
   ],
   "team-mvt": [
    {
-    "id": 41354542553,
-    "created_at": "2026-11-01T21:56:26Z",
-    "updated_at": "2026-11-01T21:56:36Z",
+    "id": 47500122526,
+    "created_at": "2026-12-05T08:38:11Z",
+    "updated_at": "2026-12-05T08:38:12Z",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "cancelled",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41354542553"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500122526"
    },
    {
-    "id": 41296277909,
-    "created_at": "2026-11-01T10:10:09Z",
-    "updated_at": "2026-11-01T10:10:23Z",
+    "id": 47500122478,
+    "created_at": "2026-12-05T08:38:11Z",
+    "updated_at": "2026-12-05T08:47:47Z",
     "status": "completed",
     "conclusion": "failure",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41296277909"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500122478"
    },
    {
-    "id": 41271163197,
-    "created_at": "2026-11-01T03:57:21Z",
-    "updated_at": "2026-11-01T03:57:28Z",
+    "id": 47500120298,
+    "created_at": "2026-12-05T08:38:09Z",
+    "updated_at": "2026-12-05T08:38:11Z",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "cancelled",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41271163197"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500120298"
    },
    {
-    "id": 41271146358,
-    "created_at": "2026-11-01T03:57:04Z",
-    "updated_at": "2026-11-01T03:57:16Z",
+    "id": 47500120257,
+    "created_at": "2026-12-05T08:38:09Z",
+    "updated_at": "2026-12-05T08:38:12Z",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "cancelled",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41271146358"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500120257"
    },
    {
-    "id": 41270972954,
-    "created_at": "2026-11-01T03:54:11Z",
-    "updated_at": "2026-11-01T03:54:18Z",
+    "id": 47500118937,
+    "created_at": "2026-12-05T08:38:08Z",
+    "updated_at": "2026-12-05T08:42:18Z",
     "status": "completed",
     "conclusion": "failure",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41270972954"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500118937"
    }
   ],
   "recon-intel-discovery": [
    {
-    "id": 41434087438,
-    "created_at": "2026-11-02T11:06:19Z",
-    "updated_at": "2026-11-02T11:06:21Z",
-    "status": "queued",
-    "conclusion": null,
-    "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434087438"
-   },
-   {
-    "id": 41434083286,
-    "created_at": "2026-11-02T11:06:17Z",
-    "updated_at": "2026-11-02T11:06:21Z",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request_target",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434083286"
-   },
-   {
-    "id": 41433997826,
-    "created_at": "2026-11-02T11:05:40Z",
-    "updated_at": "2026-11-02T11:05:40Z",
+    "id": 47541208415,
+    "created_at": "2026-12-05T16:18:08Z",
+    "updated_at": "2026-12-05T16:18:08Z",
     "status": "completed",
     "conclusion": "action_required",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433997826"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541208415"
    },
    {
-    "id": 41433899788,
-    "created_at": "2026-11-02T11:04:59Z",
-    "updated_at": "2026-11-02T11:05:00Z",
-    "status": "queued",
-    "conclusion": null,
-    "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433899788"
-   },
-   {
-    "id": 41433898029,
-    "created_at": "2026-11-02T11:04:58Z",
-    "updated_at": "2026-11-02T11:05:00Z",
+    "id": 47541149010,
+    "created_at": "2026-12-05T16:17:32Z",
+    "updated_at": "2026-12-05T16:17:32Z",
     "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request_target",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433898029"
+    "conclusion": "action_required",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541149010"
+   },
+   {
+    "id": 47541060364,
+    "created_at": "2026-12-05T16:16:38Z",
+    "updated_at": "2026-12-05T16:16:38Z",
+    "status": "completed",
+    "conclusion": "action_required",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541060364"
+   },
+   {
+    "id": 47540955673,
+    "created_at": "2026-12-05T16:15:34Z",
+    "updated_at": "2026-12-05T16:15:34Z",
+    "status": "completed",
+    "conclusion": "action_required",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540955673"
+   },
+   {
+    "id": 47540879762,
+    "created_at": "2026-12-05T16:14:54Z",
+    "updated_at": "2026-12-05T16:17:22Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540879762"
    }
   ],
   "tribute-status-refresh": [
    {
-    "id": 41434044173,
-    "created_at": "2026-11-02T11:06:01Z",
-    "updated_at": "2026-11-02T11:06:16Z",
-    "status": "in_progress",
-    "conclusion": null,
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434044173"
-   },
-   {
-    "id": 41429059028,
-    "created_at": "2026-11-02T10:28:16Z",
-    "updated_at": "2026-11-02T10:39:33Z",
+    "id": 47540419845,
+    "created_at": "2026-12-05T16:10:14Z",
+    "updated_at": "2026-12-05T16:11:31Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41429059028"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540419845"
    },
    {
-    "id": 41417114746,
-    "created_at": "2026-11-02T08:59:51Z",
-    "updated_at": "2026-11-02T09:02:14Z",
+    "id": 47534129994,
+    "created_at": "2026-12-05T15:05:06Z",
+    "updated_at": "2026-12-05T15:06:42Z",
     "status": "completed",
     "conclusion": "success",
-    "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41417114746"
-   },
-   {
-    "id": 41413402037,
-    "created_at": "2026-11-02T08:29:06Z",
-    "updated_at": "2026-11-02T08:30:31Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41413402037"
-   },
-   {
-    "id": 41413382485,
-    "created_at": "2026-11-02T08:28:56Z",
-    "updated_at": "2026-11-02T08:29:07Z",
-    "status": "completed",
-    "conclusion": "cancelled",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41413382485"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47534129994"
+   },
+   {
+    "id": 47529610866,
+    "created_at": "2026-12-05T14:16:43Z",
+    "updated_at": "2026-12-05T14:18:02Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47529610866"
+   },
+   {
+    "id": 47528482710,
+    "created_at": "2026-12-05T14:04:52Z",
+    "updated_at": "2026-12-05T14:06:11Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47528482710"
+   },
+   {
+    "id": 47523648248,
+    "created_at": "2026-12-05T13:11:27Z",
+    "updated_at": "2026-12-05T13:12:47Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47523648248"
    }
   ],
   "tribute-followup": [
@@ -450,49 +435,49 @@
   "tribute-llm-assist": [],
   "merge-promotion-queue-v3": [
    {
-    "id": 41434098231,
-    "created_at": "2026-11-02T11:06:24Z",
-    "updated_at": "2026-11-02T11:06:25Z",
+    "id": 47541139729,
+    "created_at": "2026-12-05T16:17:26Z",
+    "updated_at": "2026-12-05T16:17:27Z",
     "status": "completed",
     "conclusion": "skipped",
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434098231"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541139729"
    },
    {
-    "id": 41434095930,
-    "created_at": "2026-11-02T11:06:23Z",
-    "updated_at": "2026-11-02T11:06:24Z",
+    "id": 47540888544,
+    "created_at": "2026-12-05T16:14:59Z",
+    "updated_at": "2026-12-05T16:15:00Z",
     "status": "completed",
     "conclusion": "skipped",
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434095930"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540888544"
    },
    {
-    "id": 41433909155,
-    "created_at": "2026-11-02T11:05:03Z",
-    "updated_at": "2026-11-02T11:05:04Z",
+    "id": 47540749173,
+    "created_at": "2026-12-05T16:13:32Z",
+    "updated_at": "2026-12-05T16:13:33Z",
     "status": "completed",
     "conclusion": "skipped",
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433909155"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540749173"
    },
    {
-    "id": 41433812979,
-    "created_at": "2026-11-02T11:04:20Z",
-    "updated_at": "2026-11-02T11:04:21Z",
+    "id": 47540515452,
+    "created_at": "2026-12-05T16:11:10Z",
+    "updated_at": "2026-12-05T16:11:12Z",
     "status": "completed",
     "conclusion": "skipped",
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433812979"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540515452"
    },
    {
-    "id": 41433801464,
-    "created_at": "2026-11-02T11:04:15Z",
-    "updated_at": "2026-11-02T11:04:16Z",
+    "id": 47540252366,
+    "created_at": "2026-12-05T16:08:31Z",
+    "updated_at": "2026-12-05T16:08:32Z",
     "status": "completed",
     "conclusion": "skipped",
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433801464"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540252366"
    }
   ],
   "agent-continuous-ops": [
@@ -591,49 +576,49 @@
   ],
   "issue-observatory": [
    {
-    "id": 41426265952,
-    "created_at": "2026-11-02T10:07:51Z",
-    "updated_at": "2026-11-02T10:25:11Z",
+    "id": 47526185922,
+    "created_at": "2026-12-05T13:39:29Z",
+    "updated_at": "2026-12-05T13:39:53Z",
     "status": "completed",
     "conclusion": "success",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41426265952"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47526185922"
    },
    {
-    "id": 41425804946,
-    "created_at": "2026-11-02T10:04:34Z",
-    "updated_at": "2026-11-02T10:11:38Z",
+    "id": 47524972940,
+    "created_at": "2026-12-05T13:25:55Z",
+    "updated_at": "2026-12-05T13:26:29Z",
     "status": "completed",
     "conclusion": "success",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41425804946"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47524972940"
    },
    {
-    "id": 41424914897,
-    "created_at": "2026-11-02T09:57:59Z",
-    "updated_at": "2026-11-02T10:04:42Z",
+    "id": 47503180761,
+    "created_at": "2026-12-05T09:14:08Z",
+    "updated_at": "2026-12-05T09:15:05Z",
     "status": "completed",
     "conclusion": "success",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424914897"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47503180761"
    },
    {
-    "id": 41424701596,
-    "created_at": "2026-11-02T09:56:21Z",
-    "updated_at": "2026-11-02T09:58:00Z",
+    "id": 47500122529,
+    "created_at": "2026-12-05T08:38:11Z",
+    "updated_at": "2026-12-05T08:48:09Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "issues",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500122529"
+   },
+   {
+    "id": 47500122470,
+    "created_at": "2026-12-05T08:38:11Z",
+    "updated_at": "2026-12-05T08:38:12Z",
     "status": "completed",
     "conclusion": "cancelled",
     "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424701596"
-   },
-   {
-    "id": 41423775176,
-    "created_at": "2026-11-02T09:49:25Z",
-    "updated_at": "2026-11-02T10:00:11Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "issues",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41423775176"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500122470"
    }
   ],
   "reconciliation-engine": [
@@ -685,49 +670,49 @@
   ],
   "historical-evaluation-correlation": [
    {
-    "id": 41433324287,
-    "created_at": "2026-11-02T11:00:46Z",
-    "updated_at": "2026-11-02T11:04:07Z",
+    "id": 47497173646,
+    "created_at": "2026-12-05T08:04:00Z",
+    "updated_at": "2026-12-05T08:13:58Z",
     "status": "completed",
     "conclusion": "failure",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433324287"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47497173646"
    },
    {
-    "id": 41433156012,
-    "created_at": "2026-11-02T10:59:32Z",
-    "updated_at": "2026-11-02T11:01:10Z",
+    "id": 47497167201,
+    "created_at": "2026-12-05T08:03:55Z",
+    "updated_at": "2026-12-05T08:04:01Z",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "cancelled",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433156012"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47497167201"
    },
    {
-    "id": 41432954277,
-    "created_at": "2026-11-02T10:57:56Z",
-    "updated_at": "2026-11-02T11:00:03Z",
+    "id": 47497148357,
+    "created_at": "2026-12-05T08:03:41Z",
+    "updated_at": "2026-12-05T08:03:56Z",
     "status": "completed",
-    "conclusion": "failure",
+    "conclusion": "cancelled",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954277"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47497148357"
    },
    {
-    "id": 41432835807,
-    "created_at": "2026-11-02T10:57:00Z",
-    "updated_at": "2026-11-02T10:58:16Z",
+    "id": 47497126515,
+    "created_at": "2026-12-05T08:03:25Z",
+    "updated_at": "2026-12-05T08:03:42Z",
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432835807"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47497126515"
    },
    {
-    "id": 41432298517,
-    "created_at": "2026-11-02T10:52:47Z",
-    "updated_at": "2026-11-02T10:56:57Z",
+    "id": 47497111819,
+    "created_at": "2026-12-05T08:03:16Z",
+    "updated_at": "2026-12-05T08:03:27Z",
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432298517"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47497111819"
    }
   ],
   "vercel-batch-deploy": [
@@ -779,99 +764,126 @@
   ],
   "automation-docs-continuous-refresh": [
    {
-    "id": 41433155808,
-    "created_at": "2026-11-02T10:59:32Z",
-    "updated_at": "2026-11-02T11:02:40Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433155808"
-   },
-   {
-    "id": 41432954102,
-    "created_at": "2026-11-02T10:57:56Z",
-    "updated_at": "2026-11-02T11:00:48Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954102"
-   },
-   {
-    "id": 41432298587,
-    "created_at": "2026-11-02T10:52:47Z",
-    "updated_at": "2026-11-02T10:57:01Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432298587"
-   },
-   {
-    "id": 41432166185,
-    "created_at": "2026-11-02T10:51:46Z",
-    "updated_at": "2026-11-02T10:58:10Z",
+    "id": 47507567215,
+    "created_at": "2026-12-05T10:05:29Z",
+    "updated_at": "2026-12-05T10:07:55Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432166185"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47507567215"
    },
    {
-    "id": 41431813380,
-    "created_at": "2026-11-02T10:49:03Z",
-    "updated_at": "2026-11-02T10:53:49Z",
+    "id": 47500297624,
+    "created_at": "2026-12-05T08:40:20Z",
+    "updated_at": "2026-12-05T08:47:35Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41431813380"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500297624"
+   },
+   {
+    "id": 47500071023,
+    "created_at": "2026-12-05T08:37:33Z",
+    "updated_at": "2026-12-05T08:40:22Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47500071023"
+   },
+   {
+    "id": 47499860196,
+    "created_at": "2026-12-05T08:35:05Z",
+    "updated_at": "2026-12-05T08:37:35Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47499860196"
+   },
+   {
+    "id": 47499836227,
+    "created_at": "2026-12-05T08:34:49Z",
+    "updated_at": "2026-12-05T08:35:07Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47499836227"
    }
   ],
   "context-relationship-audit": [
    {
-    "id": 41434148130,
-    "created_at": "2026-11-02T11:06:46Z",
-    "updated_at": "2026-11-02T11:06:47Z",
+    "id": 47541221984,
+    "created_at": "2026-12-05T16:18:17Z",
+    "updated_at": "2026-12-05T16:18:17Z",
     "status": "pending",
     "conclusion": null,
     "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434148130"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541221984"
    },
    {
-    "id": 41434146487,
-    "created_at": "2026-11-02T11:06:45Z",
-    "updated_at": "2026-11-02T11:06:46Z",
-    "status": "pending",
+    "id": 47541208439,
+    "created_at": "2026-12-05T16:18:08Z",
+    "updated_at": "2026-12-05T16:18:08Z",
+    "status": "completed",
+    "conclusion": "action_required",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541208439"
+   },
+   {
+    "id": 47541197234,
+    "created_at": "2026-12-05T16:18:02Z",
+    "updated_at": "2026-12-05T16:18:20Z",
+    "status": "in_progress",
     "conclusion": null,
-    "event": "issue_comment",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434146487"
+    "event": "push",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541197234"
    },
    {
-    "id": 41434134562,
-    "created_at": "2026-11-02T11:06:40Z",
-    "updated_at": "2026-11-02T11:06:47Z",
+    "id": 47541155821,
+    "created_at": "2026-12-05T16:17:37Z",
+    "updated_at": "2026-12-05T16:18:03Z",
     "status": "completed",
     "conclusion": "cancelled",
-    "event": "workflow_run",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434134562"
+    "event": "push",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541155821"
    },
    {
-    "id": 41434123957,
-    "created_at": "2026-11-02T11:06:35Z",
-    "updated_at": "2026-11-02T11:06:46Z",
+    "id": 47541148999,
+    "created_at": "2026-12-05T16:17:32Z",
+    "updated_at": "2026-12-05T16:17:32Z",
     "status": "completed",
-    "conclusion": "cancelled",
-    "event": "issue_comment",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434123957"
-   },
-   {
-    "id": 41434102577,
-    "created_at": "2026-11-02T11:06:25Z",
-    "updated_at": "2026-11-02T11:06:36Z",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "issue_comment",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434102577"
+    "conclusion": "action_required",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541148999"
    }
   ],
   "context-relationship-backfill": [
+   {
+    "id": 45154260702,
+    "created_at": "2026-11-23T10:14:28Z",
+    "updated_at": "2026-11-23T10:22:50Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45154260702"
+   },
+   {
+    "id": 45151975058,
+    "created_at": "2026-11-23T09:59:32Z",
+    "updated_at": "2026-11-23T10:07:45Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45151975058"
+   },
+   {
+    "id": 41444784474,
+    "created_at": "2026-11-02T12:27:00Z",
+    "updated_at": "2026-11-02T12:30:45Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41444784474"
+   },
    {
     "id": 40058473861,
     "created_at": "2026-10-24T03:28:59Z",
@@ -889,80 +901,53 @@
     "conclusion": "success",
     "event": "schedule",
     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39962654795"
-   },
-   {
-    "id": 39919627953,
-    "created_at": "2026-10-23T07:42:58Z",
-    "updated_at": "2026-10-23T07:43:18Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39919627953"
-   },
-   {
-    "id": 39885212422,
-    "created_at": "2026-10-23T01:39:16Z",
-    "updated_at": "2026-10-23T01:39:36Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39885212422"
-   },
-   {
-    "id": 39865360257,
-    "created_at": "2026-10-22T22:29:40Z",
-    "updated_at": "2026-10-22T22:29:59Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39865360257"
    }
   ],
   "tribute-system1": [
    {
-    "id": 41424797888,
-    "created_at": "2026-11-02T09:57:05Z",
-    "updated_at": "2026-11-02T10:02:55Z",
+    "id": 43195816413,
+    "created_at": "2026-11-12T09:55:56Z",
+    "updated_at": "2026-11-12T10:09:33Z",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43195816413"
+   },
+   {
+    "id": 43193448108,
+    "created_at": "2026-11-12T09:39:52Z",
+    "updated_at": "2026-11-12T09:52:18Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43193448108"
+   },
+   {
+    "id": 43184973166,
+    "created_at": "2026-11-12T08:41:07Z",
+    "updated_at": "2026-11-12T08:52:55Z",
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424797888"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43184973166"
    },
    {
-    "id": 41424061778,
-    "created_at": "2026-11-02T09:51:33Z",
-    "updated_at": "2026-11-02T09:55:16Z",
+    "id": 43180709056,
+    "created_at": "2026-11-12T08:09:55Z",
+    "updated_at": "2026-11-12T08:23:46Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424061778"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43180709056"
    },
    {
-    "id": 41419063570,
-    "created_at": "2026-11-02T09:14:49Z",
-    "updated_at": "2026-11-02T09:19:07Z",
+    "id": 43177655342,
+    "created_at": "2026-11-12T07:45:48Z",
+    "updated_at": "2026-11-12T07:59:55Z",
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41419063570"
-   },
-   {
-    "id": 41416968164,
-    "created_at": "2026-11-02T08:58:37Z",
-    "updated_at": "2026-11-02T08:59:22Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41416968164"
-   },
-   {
-    "id": 41416321383,
-    "created_at": "2026-11-02T08:53:18Z",
-    "updated_at": "2026-11-02T08:54:56Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41416321383"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43177655342"
    }
   ],
   "cadence-lead-lag": [
@@ -1153,101 +1138,63 @@
     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39992459441"
    }
   ],
-  "ops-lane-matrix-sweep": [
-   {
-    "id": 41434047817,
-    "created_at": "2026-11-02T11:06:02Z",
-    "updated_at": "2026-11-02T11:06:02Z",
-    "status": "queued",
-    "conclusion": null,
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434047817"
-   },
-   {
-    "id": 40804753112,
-    "created_at": "2026-10-29T02:10:14Z",
-    "updated_at": "2026-10-29T02:10:39Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40804753112"
-   },
-   {
-    "id": 40410207914,
-    "created_at": "2026-10-26T22:09:18Z",
-    "updated_at": "2026-10-26T22:09:48Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40410207914"
-   },
-   {
-    "id": 39991672150,
-    "created_at": "2026-10-23T17:01:42Z",
-    "updated_at": "2026-10-23T17:02:05Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39991672150"
-   },
-   {
-    "id": 39946730745,
-    "created_at": "2026-10-23T11:31:57Z",
-    "updated_at": "2026-10-23T11:32:19Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39946730745"
-   }
-  ],
   "provider-availability": [
    {
-    "id": 41308757523,
-    "created_at": "2026-11-01T12:55:22Z",
-    "updated_at": "2026-11-01T12:55:47Z",
+    "id": 47156282463,
+    "created_at": "2026-12-03T16:55:01Z",
+    "updated_at": "2026-12-03T16:58:40Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41308757523"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47156282463"
    },
    {
-    "id": 40704824602,
-    "created_at": "2026-10-28T14:19:41Z",
-    "updated_at": "2026-10-28T14:20:08Z",
+    "id": 45865488917,
+    "created_at": "2026-11-26T17:10:53Z",
+    "updated_at": "2026-11-26T17:14:39Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40704824602"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45865488917"
    },
    {
-    "id": 40696710767,
-    "created_at": "2026-10-28T13:28:17Z",
-    "updated_at": "2026-10-28T13:28:47Z",
+    "id": 45151547061,
+    "created_at": "2026-11-23T09:56:38Z",
+    "updated_at": "2026-11-23T10:00:32Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40696710767"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45151547061"
    },
    {
-    "id": 40609560325,
-    "created_at": "2026-10-28T00:33:55Z",
-    "updated_at": "2026-10-28T00:34:21Z",
+    "id": 44779206364,
+    "created_at": "2026-11-20T17:01:35Z",
+    "updated_at": "2026-11-20T17:07:41Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40609560325"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44779206364"
    },
    {
-    "id": 40608555014,
-    "created_at": "2026-10-28T00:24:24Z",
-    "updated_at": "2026-10-28T00:24:49Z",
+    "id": 41657432247,
+    "created_at": "2026-11-03T14:49:04Z",
+    "updated_at": "2026-11-03T14:52:49Z",
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40608555014"
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41657432247"
    }
   ],
   "actions-queue-reaper": [
+   {
+    "id": 44344039542,
+    "created_at": "2026-11-18T16:10:08Z",
+    "updated_at": "2026-11-18T16:15:20Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44344039542"
+   },
    {
     "id": 39993549917,
     "created_at": "2026-10-23T17:15:15Z",
@@ -1283,15 +1230,6 @@
     "conclusion": "success",
     "event": "schedule",
     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39859530158"
-   },
-   {
-    "id": 39821338720,
-    "created_at": "2026-10-22T17:17:34Z",
-    "updated_at": "2026-10-22T17:17:50Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39821338720"
    }
   ],
   "gitlab-governed-reconciliation": [
@@ -1355,1529 +1293,297 @@
  },
  "tree_runs": [
   {
-   "id": 41424680864,
-   "created_at": "2026-11-02T09:56:12Z",
-   "updated_at": "2026-11-02T11:02:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424680864"
+   "id": 47541239574,
+   "created_at": "2026-12-05T16:18:27Z",
+   "updated_at": "2026-12-05T16:18:28Z",
+   "status": "pending",
+   "conclusion": null,
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541239574"
   },
   {
-   "id": 41378172790,
-   "created_at": "2026-11-02T02:31:17Z",
-   "updated_at": "2026-11-02T02:33:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41378172790"
+   "id": 47541226074,
+   "created_at": "2026-12-05T16:18:19Z",
+   "updated_at": "2026-12-05T16:18:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541226074"
   },
   {
-   "id": 41360610551,
-   "created_at": "2026-11-01T23:08:25Z",
-   "updated_at": "2026-11-01T23:09:43Z",
+   "id": 47541209550,
+   "created_at": "2026-12-05T16:18:09Z",
+   "updated_at": "2026-12-05T16:18:20Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41360610551"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541209550"
   },
   {
-   "id": 41343032909,
-   "created_at": "2026-11-01T19:41:51Z",
-   "updated_at": "2026-11-01T19:43:00Z",
+   "id": 47541202380,
+   "created_at": "2026-12-05T16:18:05Z",
+   "updated_at": "2026-12-05T16:18:11Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41343032909"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541202380"
   },
   {
-   "id": 41319707796,
-   "created_at": "2026-11-01T15:08:44Z",
-   "updated_at": "2026-11-01T15:10:07Z",
+   "id": 47541182675,
+   "created_at": "2026-12-05T16:17:53Z",
+   "updated_at": "2026-12-05T16:18:09Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41319707796"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541182675"
   },
   {
-   "id": 41302266076,
-   "created_at": "2026-11-01T11:31:35Z",
-   "updated_at": "2026-11-01T11:38:37Z",
+   "id": 47541179538,
+   "created_at": "2026-12-05T16:17:52Z",
+   "updated_at": "2026-12-05T16:17:56Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41302266076"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541179538"
   },
   {
-   "id": 41302083313,
-   "created_at": "2026-11-01T11:29:11Z",
-   "updated_at": "2026-11-01T11:35:57Z",
+   "id": 47541176998,
+   "created_at": "2026-12-05T16:17:50Z",
+   "updated_at": "2026-12-05T16:17:53Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41302083313"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541176998"
   },
   {
-   "id": 41287565039,
-   "created_at": "2026-11-01T09:08:16Z",
-   "updated_at": "2026-11-01T09:16:24Z",
+   "id": 47541167000,
+   "created_at": "2026-12-05T16:17:44Z",
+   "updated_at": "2026-12-05T16:17:52Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41287565039"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541167000"
   },
   {
-   "id": 41261443398,
-   "created_at": "2026-11-01T01:31:32Z",
-   "updated_at": "2026-11-01T01:44:30Z",
+   "id": 47541164239,
+   "created_at": "2026-12-05T16:17:42Z",
+   "updated_at": "2026-12-05T16:17:45Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41261443398"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541164239"
   },
   {
-   "id": 41249437352,
-   "created_at": "2026-10-31T22:43:16Z",
-   "updated_at": "2026-10-31T22:44:37Z",
+   "id": 47541145717,
+   "created_at": "2026-12-05T16:17:30Z",
+   "updated_at": "2026-12-05T16:17:47Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41249437352"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541145717"
   },
   {
-   "id": 41233898773,
-   "created_at": "2026-10-31T19:22:15Z",
-   "updated_at": "2026-10-31T19:23:36Z",
+   "id": 47541095200,
+   "created_at": "2026-12-05T16:16:59Z",
+   "updated_at": "2026-12-05T16:17:33Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41233898773"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541095200"
   },
   {
-   "id": 41213732727,
-   "created_at": "2026-10-31T15:12:18Z",
-   "updated_at": "2026-10-31T15:13:34Z",
+   "id": 47541055842,
+   "created_at": "2026-12-05T16:16:36Z",
+   "updated_at": "2026-12-05T16:17:00Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41213732727"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541055842"
   },
   {
-   "id": 41186343344,
-   "created_at": "2026-10-31T08:52:13Z",
-   "updated_at": "2026-10-31T08:53:36Z",
+   "id": 47541027487,
+   "created_at": "2026-12-05T16:16:19Z",
+   "updated_at": "2026-12-05T16:16:48Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41186343344"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541027487"
   },
   {
-   "id": 41160385182,
-   "created_at": "2026-10-31T02:31:23Z",
-   "updated_at": "2026-10-31T02:32:41Z",
+   "id": 47541024790,
+   "created_at": "2026-12-05T16:16:17Z",
+   "updated_at": "2026-12-05T16:16:21Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41160385182"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541024790"
   },
   {
-   "id": 41143255944,
-   "created_at": "2026-10-30T23:14:27Z",
-   "updated_at": "2026-10-30T23:15:49Z",
+   "id": 47541011411,
+   "created_at": "2026-12-05T16:16:09Z",
+   "updated_at": "2026-12-05T16:16:19Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41143255944"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47541011411"
   },
   {
-   "id": 41116739305,
-   "created_at": "2026-10-30T19:37:17Z",
-   "updated_at": "2026-10-30T19:38:30Z",
+   "id": 47540987121,
+   "created_at": "2026-12-05T16:15:55Z",
+   "updated_at": "2026-12-05T16:16:11Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41116739305"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540987121"
   },
   {
-   "id": 41071192823,
-   "created_at": "2026-10-30T14:22:29Z",
-   "updated_at": "2026-10-30T14:25:12Z",
+   "id": 47540945468,
+   "created_at": "2026-12-05T16:15:29Z",
+   "updated_at": "2026-12-05T16:15:56Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41071192823"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540945468"
   },
   {
-   "id": 41019247250,
-   "created_at": "2026-10-30T07:18:07Z",
-   "updated_at": "2026-10-30T07:19:20Z",
+   "id": 47540925015,
+   "created_at": "2026-12-05T16:15:17Z",
+   "updated_at": "2026-12-05T16:15:30Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41019247250"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540925015"
   },
   {
-   "id": 40984871815,
-   "created_at": "2026-10-30T01:16:42Z",
-   "updated_at": "2026-10-30T01:17:54Z",
+   "id": 47540906695,
+   "created_at": "2026-12-05T16:15:08Z",
+   "updated_at": "2026-12-05T16:15:19Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40984871815"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540906695"
   },
   {
-   "id": 40957143234,
-   "created_at": "2026-10-29T21:21:46Z",
-   "updated_at": "2026-10-29T21:23:03Z",
+   "id": 47540880922,
+   "created_at": "2026-12-05T16:14:54Z",
+   "updated_at": "2026-12-05T16:15:10Z",
    "status": "completed",
-   "conclusion": "success",
-   "event": "schedule",
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40957143234"
+   "conclusion": "cancelled",
+   "event": "workflow_run",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47540880922"
   }
  ],
  "tree_jobs": {
-  "41424680864": [
+  "47541239574": [],
+  "47541226074": [
    {
     "name": "decide",
-    "conclusion": "success",
+    "conclusion": null,
     "wake": null,
-    "supabase_step": "success"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "supabase_step": "skipped"
    }
   ],
-  "41378172790": [
+  "47541209550": [
    {
     "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ],
-  "41360610551": [
+  "47541202380": [
    {
     "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ],
-  "41343032909": [
+  "47541182675": [
    {
     "name": "decide",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "wake": null,
-    "supabase_step": "success"
+    "supabase_step": "skipped"
    },
    {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ],
-  "41319707796": [
+  "47541179538": [
    {
     "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ],
-  "41302266076": [
+  "47541176998": [
    {
     "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ],
-  "41302083313": [
+  "47541167000": [
    {
     "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "dispatch",
+    "conclusion": "cancelled",
+    "wake": null
    },
    {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   }
-  ],
-  "41287565039": [
-   {
-    "name": "decide",
-    "conclusion": "success",
-    "wake": null,
-    "supabase_step": "success"
-   },
-   {
-    "name": "dispatch (deepcli-agent-bridge, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (recon-intel-discovery, false, {\"sweep\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (team-mvt, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tailscale-bridge-probe, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (continuous-evaluation, false, false, true)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-followup, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-runtime-stall-watch, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (help-wanted-status-refresh, true, false, false)",
-    "conclusion": "success",
-    "wake": "success"
-   },
-   {
-    "name": "dispatch (help-wanted-scout, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (merge-promotion-queue-v3, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-llm-assist, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tunnel-canary, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (help-wanted-execute, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (agent-continuous-ops, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cellcog-engineering-health, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (issue-observatory, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (reconciliation-engine, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (historical-evaluation-correlation, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (automation-docs-continuous-refresh, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vercel-batch-deploy, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-backfill, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (context-relationship-audit, false, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (tribute-system1, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (self-integrate, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (cadence-lead-lag, false, {\"per_page\":50}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ci-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (hygiene-sweep, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (ops-lane-matrix-sweep, false, {\"commit_artifacts\":true}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (provider-availability, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (actions-queue-reaper, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (gitlab-governed-reconciliation, false, {\"gitlab_ref\":\"master\"}, false)",
-    "conclusion": "success",
-    "wake": "skipped"
-   },
-   {
-    "name": "dispatch (vantage-cost-report, false, false)",
-    "conclusion": "success",
-    "wake": "skipped"
+    "name": "complete-force-request",
+    "conclusion": "cancelled",
+    "wake": null
    }
   ]
  },

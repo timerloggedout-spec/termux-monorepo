@@ -1,21 +1,28 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T07:36:01Z",
+ "generated_at": "2026-12-05T07:50:26Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 13,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-05T07:47:25Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 7,
+    "repo gate": 2,
+    "PR scope guard": 4
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 3,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-05T07:45:10Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -26,14 +33,51 @@
   },
   "4": {
    "tier": 4,
-   "queued": 0,
-   "in_progress": 13,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 126,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-05T07:41:34Z",
+   "by_workflow_queued": {
+    "hitl-control-plane-verify": 9,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 9,
+    "Foresight Evidence Spine": 9,
+    "Integration portfolio validation": 4,
+    "graph-matrix-probe": 1,
+    "que-cadence-kick": 1,
+    "DO Statement Style": 4,
+    "Quota Dispatch Tree": 1,
+    "repo-tracking-collect": 1,
+    "Agent Throughput Evidence": 25,
+    "lane events recorder": 18,
+    "n8n SHE bridge": 1,
+    "Lane matrix event-driven inventory": 2,
+    "termux smoke": 3,
+    "PR production ledger": 4,
+    "CellCog review": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Repository development evaluation": 2,
+    "archwiz dangle check": 1,
+    "Agent Readability Source Contract": 1,
+    "PR Change Effectiveness Ledger": 2,
+    "Agent PR Jules Handoff": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "Peer review orchestrator": 3,
+    "PR evidence evaluation": 2,
+    "Sweep Accountability": 2,
+    "Gemini review after peers": 1,
+    "proposal-lifecycle": 1,
+    "Workflow Surface Policy": 1,
+    "Action Effectiveness Ledger": 5,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "RECON INTEL discovery": 2,
+    "oracle-panel-feed-collect": 1,
+    "proposals-feed-collect": 1,
+    "Agent review \u2192 auto Jules": 1,
+    "Agent feedback \u2192 Linear subtasks": 1
+   }
   }
  },
  "totals": {
-  "queued": 0,
+  "queued": 141,
   "in_progress": 17
  },
  "wedged_ancient": [
@@ -102,13 +146,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 13,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 13,
+  "explicit_total": 16,
+  "default_t4": 142,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

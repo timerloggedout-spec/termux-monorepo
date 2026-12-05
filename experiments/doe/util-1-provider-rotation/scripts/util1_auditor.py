@@ -168,11 +168,35 @@ def main(argv=None):
     known = set(bench())
     scored, flagged = [], []
     temporal_events = read_temporal_observations(args.temporal_observations) if args.temporal_observations else []
-    temporal_counts = {"ingested": 0, "skipped": 0, "unknown": 0, "ignored_campaign": 0}
+    temporal_counts = {"ingested": 0, "skipped": 0, "unknown": 0, "ignored_campaign": 0, "duplicates": 0}
+    seen_event_ids = set()
+    seen_dispatches = {}
+    for index, existing in enumerate(dispatches):
+        if isinstance(existing, dict):
+            identity = (
+                existing.get("provider"), existing.get("ts"), existing.get("selection_reason"),
+                existing.get("experiment_instance_key") or existing.get("instance_key") or existing.get("id"),
+            )
+            seen_dispatches[identity] = index
     for event in temporal_events:
+        event_id = event.get("event_id") if isinstance(event, dict) else None
+        if event_id and event_id in seen_event_ids:
+            temporal_counts["duplicates"] += 1
+            continue
+        if event_id:
+            seen_event_ids.add(event_id)
         row, reason = temporal_event_to_dispatch(event)
         if row is not None:
-            dispatches.append(row)
+            identity = (
+                row.get("provider"), row.get("ts"), row.get("selection_reason"),
+                row.get("experiment_instance_key") or row.get("instance_key") or row.get("id"),
+            )
+            existing_index = seen_dispatches.get(identity)
+            if existing_index is None:
+                seen_dispatches[identity] = len(dispatches)
+                dispatches.append(row)
+            else:
+                dispatches[existing_index].update({key: value for key, value in row.items() if value is not None})
             temporal_counts["ingested"] += 1
         elif reason == "other_campaign":
             temporal_counts["ignored_campaign"] += 1

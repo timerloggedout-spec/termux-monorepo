@@ -6,8 +6,20 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+import importlib.util
 
+from llm_api_hub.server import research_providers
+from scripts.temporal.provider_invocation_activity import invoke_admitted_provider, provider_execution_catalog
 from scripts.temporal.provider_observation import ObservationError, normalize_observation
+from scripts.temporal.provider_observation_ates import to_ates_tool_event
+from she.metrics.agent_throughput import reduce_events
+
+ROOT = Path(__file__).resolve().parents[1]
+_UTIL1_PATH = ROOT / "experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py"
+_UTIL1_SPEC = importlib.util.spec_from_file_location("util1_auditor", _UTIL1_PATH)
+_UTIL1_AUDITOR = importlib.util.module_from_spec(_UTIL1_SPEC)
+_UTIL1_SPEC.loader.exec_module(_UTIL1_AUDITOR)
 from scripts.temporal.provider_observation_activity import normalize_activity_observation
 
 

@@ -63,6 +63,7 @@ def _validate_correlation(
     allowed = {
         "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
         "doe_campaign_id", "experiment_instance_key", "instance_key",
+        "agent_id", "task_id", "source_sha",
     }
     if set(result) - allowed:
         raise ValueError("correlation contains unsupported fields")
@@ -70,10 +71,15 @@ def _validate_correlation(
     if supplied_id is not None and supplied_id != workflow_id:
         raise ValueError("temporal_workflow_id conflicts with ActivityInfo")
     result["temporal_workflow_id"] = workflow_id
-    for field in ("workflow_id", "temporal_workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key"):
+    for field in ("workflow_id", "temporal_workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key", "agent_id", "task_id"):
         value = result.get(field)
         if value is not None and (not isinstance(value, str) or not _SAFE_ID.fullmatch(value)):
             raise ValueError(f"{field} must be a bounded identifier")
+    source_sha = result.get("source_sha")
+    if source_sha is not None and (
+        not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", source_sha)
+    ):
+        raise ValueError("source_sha must be a 40-character lowercase commit SHA")
     if ("run_id" in result) != ("run_attempt" in result):
         raise ValueError("run_id and run_attempt must be supplied together")
     for field in ("run_id", "run_attempt"):

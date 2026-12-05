@@ -80,10 +80,13 @@ else:
                 ):
                     event["dispatch_ts"] = dispatch_ts
                 safe_correlation = {"temporal_workflow_id": workflow.info().workflow_id}
-                for field in ("workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key"):
+                for field in ("workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key", "agent_id", "task_id"):
                     value = safe_input_correlation.get(field)
                     if isinstance(value, str) and _SAFE_ID.fullmatch(value):
                         safe_correlation[field] = value
+                source_sha = safe_input_correlation.get("source_sha")
+                if isinstance(source_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_sha):
+                    safe_correlation["source_sha"] = source_sha
                 run_id = safe_input_correlation.get("run_id")
                 run_attempt = safe_input_correlation.get("run_attempt")
                 if (

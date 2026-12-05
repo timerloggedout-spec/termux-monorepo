@@ -25,7 +25,7 @@ _METRIC_UNIT = re.compile(r"^[A-Za-z0-9 _./%-]{1,48}$")
 _OUTCOMES = {"success", "failed", "error", "skipped", "unknown"}
 _CORRELATION_FIELDS = {
     "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
-    "doe_campaign_id", "experiment_instance_key", "instance_key",
+    "doe_campaign_id", "experiment_instance_key", "instance_key", "agent_id", "task_id", "source_sha",
 }
 _NUMERIC_FIELDS = {
     "input_tokens", "output_tokens", "total_tokens", "quota_tokens",
@@ -184,7 +184,11 @@ def normalize_observation(
             if not isinstance(value, str) or not _MODEL_ID.fullmatch(value):
                 raise ObservationError(f"{field} must be a bounded model identifier")
             event[field] = value
-        elif field in {"model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
+        elif field == "source_sha":
+            if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
+                raise ObservationError("source_sha must be a 40-character lowercase commit SHA")
+            event[field] = value
+        elif field in {"model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class", "agent_id", "task_id"}:
             event[field] = _identifier(value, field, required=True)
         elif field == "http_status":
             if isinstance(value, bool) or not isinstance(value, int) or not 100 <= value <= 599:
@@ -247,7 +251,7 @@ def normalize_observation(
         "provider_id", "model_id", "requested_model_id", "protocol", "started_at", "request_id",
         "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
         "doe_campaign_id", "experiment_instance_key", "instance_key",
-        "dispatch_ts", "selection_reason",
+        "dispatch_ts", "selection_reason", "agent_id", "task_id", "source_sha",
     )
     identity = {key: event[key] for key in identity_fields if key in event}
     canonical = json.dumps(identity, sort_keys=True, separators=(",", ":"), ensure_ascii=False)

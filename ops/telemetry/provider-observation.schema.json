@@ -158,6 +158,16 @@
     },
     "requested_model_id": {
       "$ref": "#/$defs/modelIdentifier"
+    },
+    "agent_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "task_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "source_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
     }
   },
   "allOf": [

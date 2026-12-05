@@ -28,6 +28,8 @@ def provider_execution_catalog() -> tuple[str, ...]:
 
 def provider_protocol(provider_id: str) -> str | None:
     """Return the protocol implemented by the registered native endpoint."""
+    if not isinstance(execute, bool):
+        raise ValueError("execute must be an explicit boolean")
     if provider_id not in research_providers.ENDPOINTS:
         return None
     return "cohere-v2" if provider_id == "cohere" else "openai-compatible"
@@ -128,7 +130,6 @@ def _event_base(
     error_class: str | None = None,
     retry_after: str | None = None,
     response: Mapping[str, Any] | None = None,
-    correlation: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     event: dict[str, Any] = {
         "provider_id": provider_id,
@@ -201,7 +202,12 @@ def invoke_admitted_provider(
     """Run a policy-only preflight by default; invoke only on explicit execute=True."""
     provider_id, requested_model, protocol, payload = _validate_request(request)
     started_at = _timestamp()
-    corr = dict(correlation or {})
+    if correlation is None:
+        corr: dict[str, Any] = {}
+    elif isinstance(correlation, Mapping):
+        corr = dict(correlation)
+    else:
+        raise ValueError("correlation must be an object")
     supplied_workflow_id = corr.get("temporal_workflow_id")
     if supplied_workflow_id is not None and supplied_workflow_id != workflow_id:
         raise ValueError("temporal_workflow_id conflicts with ActivityInfo")
@@ -213,13 +219,10 @@ def invoke_admitted_provider(
             request, provider_id=provider_id, model_id=None,
             model_id_reason="provider-route-unregistered", protocol=protocol,
             started_at=started_at, ended_at=ended_at, outcome="skipped",
-            error_class="provider_not_registered", correlation=corr,
+            error_class="provider_not_registered",
         )
         return {"preflight_status": "blocked", "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
-
-    if not isinstance(execute, bool):
-        raise ValueError("execute must be an explicit boolean")
+                "observation": normalize_observation(event)}
 
     if not execute:
         try:
@@ -232,10 +235,10 @@ def invoke_admitted_provider(
             request, provider_id=provider_id, model_id=None,
             model_id_reason="preflight-only" if status == "admitted" else "admission-blocked",
             protocol=protocol, started_at=started_at, ended_at=ended_at,
-            outcome="skipped", error_class=error_class, correlation=corr,
+            outcome="skipped", error_class=error_class,
         )
         return {"preflight_status": status, "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
+                "observation": normalize_observation(event)}
 
     try:
         response = research_providers.complete(provider_id, requested_model, payload, timeout=90.0)
@@ -253,17 +256,17 @@ def invoke_admitted_provider(
                 correlation=corr,
             )
             return {"preflight_status": "failed", "response_text": None,
-                    "observation": normalize_observation(event, correlation=corr)}
+                    "observation": normalize_observation(event)}
         actual_model = response.get("model")
         model_id = actual_model if isinstance(actual_model, str) and _SAFE_MODEL.fullmatch(actual_model) else None
         event = _event_base(
             request, provider_id=provider_id, model_id=model_id,
             model_id_reason=None if model_id else "provider-response-model-unavailable",
             protocol=protocol, started_at=started_at, ended_at=ended_at,
-            outcome="success", response=response, correlation=corr,
+            outcome="success", response=response,
         )
         return {"preflight_status": "completed", "response_text": response_text,
-                "observation": normalize_observation(event, correlation=corr)}
+                "observation": normalize_observation(event)}
     except research_providers.ProviderAdmissionError as exc:
         ended_at = _timestamp()
         blocked = exc.code in _BLOCKED_CODES
@@ -272,30 +275,26 @@ def invoke_admitted_provider(
             model_id_reason="admission-blocked" if blocked else "provider-call-failed",
             protocol=protocol, started_at=started_at, ended_at=ended_at,
             outcome="skipped" if blocked else "failed",
-            error_class=exc.code, retry_after=exc.retry_after, correlation=corr,
+            error_class=exc.code, retry_after=exc.retry_after,
         )
         return {"preflight_status": "blocked" if blocked else "failed",
-                "response_text": None, "observation": normalize_observation(event, correlation=corr)}
+                "response_text": None, "observation": normalize_observation(event)}
     except Exception:
         ended_at = _timestamp()
         event = _event_base(
             request, provider_id=provider_id, model_id=None,
             model_id_reason="provider-call-failed", protocol=protocol,
             started_at=started_at, ended_at=ended_at, outcome="error",
-            error_class="activity_error", correlation=corr,
+            error_class="activity_error",
         )
         return {"preflight_status": "failed", "response_text": None,
-                "observation": normalize_observation(event, correlation=corr)}
+                "observation": normalize_observation(event)}
 
 
 try:
-    from temporalio import activity, workflow
-    from temporalio.common import RetryPolicy
-    from temporalio.exceptions import ActivityError
+    from temporalio import activity
 except ImportError:
     activity = None
-    workflow = None
-    ProviderInvocationWorkflow = None
     invoke_admitted_provider_activity = None
 else:
     @activity.defn(name="invoke_admitted_provider_activity")
@@ -312,50 +311,3 @@ else:
             workflow_id=info.workflow_id,
             execute=execute,
         )
-
-    @workflow.defn
-    class ProviderInvocationWorkflow:
-        """Durable provider invocation with admission, bounded request, and one attempt."""
-
-        @workflow.run
-        async def run(
-            self,
-            request: dict[str, Any],
-            correlation: dict[str, Any] | None = None,
-            execute: bool = False,
-        ) -> dict[str, Any]:
-            try:
-                return await workflow.execute_activity(
-                    invoke_admitted_provider_activity,
-                    args=[request, correlation or {}, execute],
-                    start_to_close_timeout=timedelta(seconds=120),
-                    retry_policy=RetryPolicy(maximum_attempts=1),
-                )
-            except ActivityError:
-                now = workflow.now().isoformat().replace("+00:00", "Z")
-                provider_id = request.get("provider_id", "unknown-provider")
-                requested_model = request.get("model_id")
-                protocol = request.get("protocol") or provider_protocol(provider_id) or "native-mcp"
-                event = {
-                    "provider_id": provider_id,
-                    "model_id": None,
-                    "model_id_reason": "activity-outcome-unknown",
-                    "requested_model_id": requested_model,
-                    "protocol": protocol,
-                    "started_at": now,
-                    "ended_at": now,
-                    "outcome": "unknown",
-                    "error_class": "activity_outcome_unknown",
-                    "data_class": request.get("data_class", "public"),
-                }
-                return {
-                    "preflight_status": "unknown",
-                    "response_text": None,
-                    "observation": normalize_observation(
-                        event,
-                        correlation={
-                            **(correlation or {}),
-                            "temporal_workflow_id": workflow.info().workflow_id,
-                        },
-                    ),
-                }

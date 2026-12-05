@@ -41,13 +41,13 @@ These are official README claims at the reviewed revision. Repository compatibil
 
 The official security policy states that open-source self-hosted Opik ships with `AUTH_ENABLED=false`; SAML, OIDC, and JWT authentication are Enterprise features. A stock OSS Docker Compose or Helm deployment treats every reachable request as fully authorized in the default workspace.
 
-**Deployment requirement:** place OSS Opik behind an independently authenticated reverse proxy, VPN, or trusted network boundary. Treat every network-reachable caller as an administrator. Use synthetic or redacted fixtures for integration tests.
+**Deployment requirement:** place OSS Opik behind an independently authenticated reverse proxy, VPN, or trusted network boundary. Treat every network-reachable caller as an administrator. The reviewed Helm chart defaults `basicAuth: false`; the Compose file includes development passwords/sample MinIO keys. Override all credentials and image references before shared deployment. Use synthetic or redacted fixtures for integration tests.
 
 ## Deployment and platform fit
 
-Upstream documents Docker Compose for local development/testing and Kubernetes/Helm for scalable deployment. The source tree includes a Java backend, React/TypeScript frontend, Python/TypeScript SDKs, database/cache dependencies, deployment assets, and end-to-end/load tests.
+Upstream Docker Compose defines MySQL 8.4.2, Redis 7.2.4, ClickHouse 26.3.62.3, ZooKeeper 3.9.7, MinIO, Jaeger, and an OpenTelemetry Collector alongside the Java backend, Python backend, and React/TypeScript frontend. The Helm chart documents Kubernetes deployment. The source tree also includes Python/TypeScript SDKs, extensions, and end-to-end/load tests.
 
-The full platform's Android/Termux compatibility remains unverified. Keep the submodule as a read-only source reference; use a supported host/container environment for full-stack execution. Termux smoke validates monorepo metadata and link integrity only.
+The full platform's Android/Termux compatibility remains unverified. Keep the submodule as a read-only source reference; use a supported host/container environment for full-stack execution. Termux smoke validates monorepo metadata and link integrity only. The stock Compose file includes development credentials and mutable image tags such as `latest`; override secrets and pin image versions/digests before any shared or reproducible deployment.
 
 ## Integration boundary
 

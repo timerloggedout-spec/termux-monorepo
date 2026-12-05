@@ -21,8 +21,8 @@ External evaluators consume that evidence through bounded adapters.
 | Langfuse | traces, datasets, experiments, scores | hosted experiment/evaluation adapter; CEEL candidate | observational |
 | Phoenix | traces, evaluations, datasets, experiments | open/self-hosted experiment/evaluation adapter | observational |
 | Weights & Biases Models | experiment tracking, sweeps, artifacts, model/dataset lineage | supporting experiment metadata and model-version lineage | observational |
-| Weights & Biases Weave | agent traces, evaluations, datasets, OpenTelemetry/framework instrumentation | agent tracing and evaluation adapter | observational |
-| CoreWeave Agent Lens | production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation | production agent-observability adapter | observational |
+| Weights & Biases Weave | existing agent traces, evaluations, datasets, OpenTelemetry/framework instrumentation | compatibility/transition surface; dual-ingestion continuity check | observational; new adapter work deferred |
+| CoreWeave Agent Lens | production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation | primary successor candidate for production agent observability | observational; account entitlement pending |
 | PromptLayer | prompt registry/version lineage and request analytics (candidate hypotheses; verify by version) | prompt lifecycle comparison participant | observational; not runtime-verified |
 | PostHog | event analytics, experiment assignment/exposure and cohorts (candidate hypotheses; verify by version) | product/experiment measurement participant | observational; not runtime-verified |
 | Braintrust | evaluation datasets, scorers and experiment lineage (candidate hypotheses; verify by version) | evaluation comparison participant | observational; not runtime-verified |
@@ -39,7 +39,7 @@ Two current uses of the name must not be silently conflated:
 If a future lane selects either one, the adapter must record the exact product/framework/benchmark identifier and version/date. A name-only gamut label is insufficient provenance.
 
 
-CoreWeave Forge groups these product surfaces while preserving their distinct identities: W&B Models, W&B Weave, and CoreWeave Agent Lens. Agent Lens explicitly complements W&B Weave. Account, deployment, export, retention, and runtime validation remain separate evidence requirements.
+CoreWeave Forge groups these product surfaces while preserving their distinct identities: W&B Models, W&B Weave, and CoreWeave Agent Lens. Current Weave documentation calls Agent Lens its successor and states both services receive trace data without migration; the Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record the relationship as disputed (≟); preserve Weave compatibility and evaluate Agent Lens as the successor candidate. Account-specific entitlement, deployment, export, retention, and runtime validation remain separate evidence requirements.
 
 ## Admission contract
 
@@ -96,6 +96,6 @@ The current research set contains Langfuse, Phoenix, W&B Models, W&B Weave, Core
 
 ## CEEL multi-platform comparison
 
-Langfuse, PromptLayer, PostHog and Braintrust remain the four original observational candidate factors in the frozen 2^4 CEEL design. W&B Weave and CoreWeave Agent Lens enter as a separate, preregistered comparison lane against the native baseline and existing tracing/evaluation adapters; W&B Models supplies experiment and artifact lineage. Each adapter satisfies the admission contract; missing data stays unknown and vendor scores remain observational.
+Langfuse, PromptLayer, PostHog and Braintrust remain the four original observational candidate factors in the frozen 2^4 CEEL design. CoreWeave Agent Lens enters as the successor candidate; W&B Weave remains the compatibility baseline for trace continuity. Compare Agent Lens with the native baseline, Langfuse, and Phoenix in a separate preregistered lane. W&B Models supplies experiment and artifact lineage. The combined Weave + Agent Lens treatment remains outside the design until the official relationship is resolved. Each adapter satisfies the admission contract; missing data stays unknown and vendor scores remain observational.
 
 The native repository evidence path remains canonical. Phoenix, DSPy, SWE-style cohorts and local harnesses remain existing participants; CEEL adds comparison links rather than duplicating their machinery.

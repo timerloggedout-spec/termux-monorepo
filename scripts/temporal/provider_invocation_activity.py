@@ -19,7 +19,7 @@ from scripts.temporal.provider_observation_ates import to_ates_tool_event
 _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$")
 _SAFE_MODEL = re.compile(r"^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$")
 _METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,127}$")
-_BLOCKED_CODES = {"provider_not_admitted", "provider_policy_invalid", "provider_unconfigured"}
+_BLOCKED_CODES = {"provider_not_admitted", "provider_policy_invalid", "provider_unconfigured", "invalid_request"}
 
 
 def provider_execution_catalog() -> tuple[str, ...]:
@@ -31,7 +31,11 @@ def provider_protocol(provider_id: str) -> str | None:
     """Return the protocol implemented by the registered native endpoint."""
     if provider_id not in research_providers.ENDPOINTS:
         return None
-    return "cohere-v2" if provider_id == "cohere" else "openai-compatible"
+    if provider_id == "cohere":
+        return "cohere-v2"
+    if provider_id == "typhoon":
+        return "typhoon-native"
+    return "openai-compatible"
 
 
 def _timestamp() -> str:

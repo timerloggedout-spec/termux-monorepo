@@ -298,6 +298,7 @@ class ProviderObservationTests(unittest.TestCase):
         from scripts.temporal.provider_invocation_activity import provider_protocol
         self.assertEqual(provider_protocol("groq"), "openai-compatible")
         self.assertEqual(provider_protocol("cohere"), "cohere-v2")
+        self.assertEqual(provider_protocol("typhoon"), "typhoon-native")
         self.assertIsNone(provider_protocol("agentrouter"))
 
     def test_provider_execution_catalog_tracks_registered_native_endpoints(self):

@@ -1,0 +1,20 @@
+# ITEMS — temporal-provider-observation-bridge
+
+| ID | Item | State | Evidence / exit condition |
+|---|---|---|---|
+| TPO-000 | Register accepted scope, owner authorization, and workstream | done | Registry + MANIFEST + source record; commit carries this item ID |
+| TPO-001 | Publish machine-readable provider execution observation schema | proposed | Versioned JSON Schema aligned to provider catalogue contract; validation fixtures cover required identity, optional authoritative correlations, privacy exclusions, and null semantics |
+| TPO-002 | Implement pure provider-observation normalizer and Temporal correlation adapter | proposed | Deterministic conversion, idempotency key, exact provider/model/protocol identity, workflow/run/attempt/Temporal IDs, DoE attribution, sanitized scalar metrics |
+| TPO-003 | Add focused contract, privacy, idempotency, and invalid-input tests | proposed | Standard-library tests; malformed IDs, non-finite metrics, raw payload exclusion, unknown fields, and missing evidence cases |
+| TPO-004 | Join real Temporal execution receipts to DoE and ATES/WTCV evidence | proposed | Actual workflow/activity receipt and stamped DoE identity; reducers consume only observed fields; quality remains separate from throughput |
+| TPO-005 | Wire QUE/VM/scheduled producers and registered workers through Temporal | proposed | Issue #5632 done-evidence: producer, workflow ID, result, first scheduled-lane execution, and throughput surfaced from plane data |
+
+## Execution boundaries
+
+- Provider catalogue remains the discovery, eligibility, quota, health, and admission authority.
+- Temporal remains the workflow, retry, recovery, and execution-history authority.
+- DoE remains the treatment-assignment and experiment-identity authority.
+- ATES/WTCV remains the throughput-measurement authority; quality remains a separate evidence dimension.
+- Unknown and absent values remain null/unknown; measured zero remains numeric zero.
+- Provider payloads, prompts, completions, credentials, authorization headers, and arbitrary errors remain outside exported evidence.
+- Runtime activation follows issue #5632 and each existing credential, admission, quota, spend, host, and schedule owner gate.

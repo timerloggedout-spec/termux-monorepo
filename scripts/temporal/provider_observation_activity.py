@@ -32,6 +32,7 @@ try:
 except ImportError:  # Optional SDK; the pure adapter remains importable.
     activity = None
     workflow = None
+    from scripts.temporal.provider_observation import normalize_observation
     ProviderObservationWorkflow = None
     normalize_provider_observation_activity = None
 else:

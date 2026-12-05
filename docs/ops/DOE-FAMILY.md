@@ -1561,6 +1561,8 @@ CEEL — Continuous Capability Evolution Laboratory — is a DoE family member f
 
 - Design: docs/superpowers/specs/2026-11-11-continuous-capability-evolution-lab.md
 - Plan: docs/superpowers/plans/2026-11-11-continuous-capability-evolution-lab.md
+- CoreWeave Forge extension design: docs/superpowers/specs/2026-12-05-wandb-weave-observability-channel-design.md
+- CoreWeave Forge extension plan: docs/superpowers/plans/2026-12-05-coreweave-forge-observability-channel.md
 - Platform matrix: docs/integrations/PLATFORM-COMPARISON.md
 - Capability graph: docs/integrations/capability-opportunity-graph.json
 - Work ledger: docs/proposals/active/continuous-capability-evolution-lab/ITEMS.md
@@ -1570,5 +1572,7 @@ CEEL searches novel capabilities, classifies sources, maps candidates to interna
 Awareness is event-driven. GitHub push, pull-request, release, issue, workflow-completion and verified repository-dispatch events are the primary sensing path. Existing bounded polling/schedules are recovery and reconciliation paths for missed events or sources without webhooks. A weekly report is not the discovery engine. Campaign-specific periodic audit rules already recorded in this family remain local to those campaigns and do not define CEEL awareness.
 
 The four initial platform factors are Langfuse, PromptLayer, PostHog and Braintrust. Their capabilities remain hypotheses until pinned documentation and runtime evidence exist. The native repository baseline is mandatory. Combination and interaction effects must be measured rather than assumed; the 2^4 full-factorial comparison has 16 cells when all four factors are executable.
+
+CoreWeave Forge adds three separately registered product surfaces: W&B Models (experiment and artifact lineage), W&B Weave (agent tracing and evaluations), and CoreWeave Agent Lens (production trace analysis and failure-to-evaluation curation). Agent Lens complements Weave. Weave/Agent Lens receive a separate preregistered comparison against the native JSONL/OpenTelemetry baseline, Langfuse, and Phoenix; the original 2^4 design remains frozen. W&B Models supplies supporting experiment lineage and remains separately measured.
 
 Every dispatched run continues to emit exactly one canonical experiment record under docs/ops/corpus/EXPERIMENT.schema.json. Candidate status, proposal status, execution state, outcome validation and promotion remain distinct. Delphi/EGM and repository dual gates retain their existing authority.

@@ -16,6 +16,7 @@ related_prs:
   - 6051
   - 6052
   - 6053
+  - 6054
 related_branches:
   - feat/ceel-continuous-capability-evolution-20261111
   - feat/sim-memory-crsi-20261127

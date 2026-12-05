@@ -44,9 +44,9 @@ LINQ should remain a provider adapter. The project-owned workflow envelope, expe
 
 ## Evidence distinctions
 
-- Vendor capability statements are documented claims, not independent performance validation.
-- Workflow validation establishes structural plannability; it does not establish successful physical execution.
-- A generated plan is a scheduling result; it does not establish deployment or run completion.
+- Vendor capability statements are documented claims; independent performance validation remains pending.
+- Workflow validation establishes structural plannability; successful physical execution requires separate runtime evidence.
+- A generated plan is a scheduling result; deployment and run completion require separate runtime evidence.
 - Simulation results remain distinct from physical observations.
 - Webhook receipt is an event observation; event authenticity, delivery guarantees, ordering, retries, and replay semantics require technical verification.
 - Product marketing describes MCP connectivity; the exact MCP server protocol, tool schemas, permission model, and tenant configuration require separate verification.

@@ -55,7 +55,7 @@ LINQ documentation describes validation, planning, publishing, deployment and st
 - Workflow publication and workcell deployment require an approved change record and operator authorization.
 - Physical start, resume, reset, and error-response operations require explicit qualified-operator authority.
 - Biosafety, ethics, facility, instrument, and professional review gates apply to biological or physical work as relevant.
-- The integration adapter provides planning and evidence; it does not supersede vendor safety interlocks, facility procedures, or operator judgment.
+- The integration adapter provides planning and evidence alongside vendor safety interlocks, facility procedures, and operator judgment.
 - Emergency-stop and safety-state signals receive priority handling and independent alerting.
 
 ## 5. Security and privacy
@@ -79,7 +79,7 @@ LINQ documentation describes validation, planning, publishing, deployment and st
 | Labware movement webhook | `workcell.labware_moved` | transport timing and movement count |
 | Provider/API call | `integration.provider_call` | latency, status class, provider availability |
 
-ATES and Moneyball consumers receive sanitized events with stable correlation IDs, adapter version, provider identity, and confidence. They retain quality, safety, provenance, and attribution as separate dimensions. A faster schedule alone does not establish a better scientific or engineering outcome.
+ATES and Moneyball consumers receive sanitized events with stable correlation IDs, adapter version, provider identity, and confidence. They retain quality, safety, provenance, and attribution as separate dimensions. Schedule speed is one metric; scientific and engineering outcome quality requires independent evidence.
 
 ## 7. CELL mapping
 
@@ -94,7 +94,7 @@ ATES and Moneyball consumers receive sanitized events with stable correlation ID
 | Safety state | Safety adapter event | Safety and incident scenario |
 | Simulation | Simulated workcell/driver | Deterministic digital-twin exercise |
 
-CELL gameplay uses synthetic, educational, or independently reviewed datasets. Vendor execution records may inform a separately reviewed learning artifact; they do not automatically become scientific claims or gameplay truth.
+CELL gameplay uses synthetic, educational, or independently reviewed datasets. Vendor execution records may inform a separately reviewed learning artifact; promotion into scientific claims or gameplay truth requires independent review.
 
 ## 8. Acceptance criteria
 

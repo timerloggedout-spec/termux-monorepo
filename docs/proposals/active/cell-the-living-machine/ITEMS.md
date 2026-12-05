@@ -20,7 +20,7 @@
 | CLM-15 | Establish mobile-first renderer tiers, performance budgets and studio rendering workflows. | P1 | in_progress | Platform Performance + Graphics & Rendering | Low-tier Android/browser priority, Compatibility/Mobile renderer matrix and benchmark contract documented; physical-device measurements and renderer comparison remain active. | CLM-07, CLM-14 |
 | CLM-16 | Integrate AMD and NVIDIA academies and verified credential pathways into the project learning system. | P2 | in_progress | Academy & Certification + Research & Intelligence | Provider-sourced learning pathways, credential verification model and project-linked practical labs. | CLM-12, CLM-14, CLM-15 |
 
-| CLM-17 | Evaluate and plan the Automata LINQ laboratory-workflow adapter across Research & Intelligence and CELL virtual workcells. | P1 | proposed | Research & Intelligence + Game Development & Production + Engineering & Manufacturing | Registered Automata LINQ integration proposal, vendor evidence register, adapter contract, simulation-only proof-of-concept plan, security and operator authorization gates. | CLM-03, CLM-05, CLM-06, CLM-12, CLM-17 |
+| CLM-17 | Evaluate and plan the Automata LINQ laboratory-workflow adapter across Research & Intelligence and CELL virtual workcells. | P1 | proposed | Research & Intelligence + Game Development & Production + Engineering & Manufacturing | Registered Automata LINQ integration proposal, vendor evidence register, adapter contract, simulation-only proof-of-concept plan, security and operator authorization gates. | CLM-03, CLM-05, CLM-06, CLM-12 |
 
 ## Execution boundary
 

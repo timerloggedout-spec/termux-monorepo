@@ -233,6 +233,17 @@
     "ates_event_policy": "tool_call only for actual success/failed/error; preflight and unknown excluded",
     "first_pass_success": "await downstream merge/rework evidence",
     "missing_complexity_and_baseline": "preserve null WTCV and ATES",
-    "telemetry_store": "reuse Temporal history and existing DoE/ATES records; no new store"
+    "telemetry_store": "reuse Temporal history and existing DoE/ATES records; no new store",
+    "protocol_map": {
+      "cohere": "cohere-v2",
+      "typhoon": "typhoon-native",
+      "default": "openai-compatible"
+    },
+    "doe_stamp_required_fields": [
+      "selection_reason",
+      "dispatch_ts",
+      "experiment_instance_key|instance_key|task_id"
+    ],
+    "no_new_telemetry_store": true
   }
 }

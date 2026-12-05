@@ -60,7 +60,7 @@ credentials.
 
 `provider_invocation_activity.py` reads the native execution roster from `llm_api_hub.server.research_providers.ENDPOINTS` and delegates admission to `research_providers.authorize` / `research_providers.complete`. `ProviderInvocationWorkflow` uses policy preflight by default; actual inference requires an explicit `execute=True` input.
 
-The Activity enforces `data_class=public`, text-only bounded messages, `max_tokens ≤ 1024`, a 90-second provider timeout, and one Temporal Activity attempt. The provider policy supplies exact provider/model admission, free-account verification, terms acceptance, and expiry checks. Provider catalog candidates without a registered native endpoint remain observation-only.
+The Activity enforces `data_class=public`, text-only bounded messages, `max_tokens ≤ 1024`, a 90-second provider timeout, and one Temporal Activity attempt. The provider policy supplies exact provider/model admission, free-account verification, terms acceptance, and expiry checks. Protocol identity follows the registered adapter: Cohere `cohere-v2`, Typhoon `typhoon-native`, remaining native endpoints `openai-compatible`. Provider catalog candidates without a registered native endpoint remain observation-only.
 
 The self-host smoke uses a fixture request with `execute=False`, verifies the admission receipt, and records `inference_executed=false`.
 
@@ -98,4 +98,4 @@ python3 scripts/temporal/provider_invocation_client.py \
   | python3 scripts/ci/reduce_agent_throughput.py --events-file -
 ```
 
-The util-1 auditor records provider outcome separately and keeps `first_pass_success` awaiting downstream merge/rework evidence. The ATES projection emits only actual provider-call outcomes; preflight and unknown outcomes remain outside throughput scoring. Missing task complexity or sequential baseline preserves null WTCV/ATES. Both routes reuse the existing reducer contracts and records.
+The util-1 request requires `selection_reason`, `dispatch_ts`, and an experiment/task instance key. The auditor records provider outcome separately and keeps `first_pass_success` awaiting downstream merge/rework evidence. The ATES projection emits only actual provider-call outcomes; preflight and unknown outcomes remain outside throughput scoring. Missing task complexity or sequential baseline preserves null WTCV/ATES. Both routes reuse the existing reducer contracts and records.

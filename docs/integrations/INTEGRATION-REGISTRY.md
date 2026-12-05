@@ -46,10 +46,10 @@
 | PostHog | P1 | Named candidate; no runtime proof in this change | Planned; observational only | Event analytics and experiment assignment comparison hypothesis |
 | Braintrust | P1 | Named candidate; no runtime proof in this change | Planned; observational only | Dataset/evaluation and scoring comparison hypothesis |
 | Weights & Biases Models | P1 | Official CoreWeave/W&B docs reviewed; account/runtime proof pending | Planned; observational only | Experiment tracking, sweeps, artifact and model lineage |
-| Weights & Biases Weave | P1 | Official W&B docs and source reviewed; account/runtime proof pending | Planned; observational only | Agent tracing, evaluations, datasets, OpenTelemetry/framework instrumentation |
-| CoreWeave Agent Lens | P1 | Official CoreWeave docs reviewed; account/deployment/runtime proof pending | Planned; observational only | Production trace analysis, failure clustering, monitors, evaluation-case generation |
+| Weights & Biases Weave | P1 | Current Weave docs call Agent Lens successor; Agent Lens page says complementary (≟); both receive traces | Compatibility/transition; observational | Existing agent tracing/evaluation surface; dual-ingestion continuity to Agent Lens |
+| CoreWeave Agent Lens | P1 | Official docs identify Agent Lens as successor in Weave docs; Agent Lens page says complementary and advertises no-additional-cost use (≟); account entitlement pending | Planned; observational | Production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation |
 
-The four original CEEL entries remain separate candidate participants. CoreWeave Forge adds three separately identified product surfaces. These entries describe discovered candidates; account, deployment, and adapter validation remain pending. Feature descriptions are hypotheses to verify against version-pinned official documentation and bounded tests.
+The four original CEEL entries remain separate candidate participants. CoreWeave Forge adds three separately identified product surfaces. These entries describe discovered product states; account, deployment, and adapter validation remain pending. Current Weave and Agent Lens pages disagree on successor versus complementary positioning (≟); preserve Weave compatibility while evaluating Agent Lens as the successor candidate. Feature descriptions remain version-pinned evidence to verify through bounded tests.
 
 ## Priority rationale
 

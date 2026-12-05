@@ -1,0 +1,105 @@
+# CoreWeave Forge Observability — Implementation Plan
+
+**Spec:** [2026-12-05-wandb-weave-observability-channel-design.md](../specs/2026-12-05-wandb-weave-observability-channel-design.md)  
+**Proposal:** `continuous-capability-evolution-lab`  
+**Work item:** `CCEL-008`  
+**Target:** `master`  
+**Execution:** Native Superpowers, inline execution, GitHub connector commits; one pushed commit per changed file.
+
+## Context and rulings
+
+- **Ruling:** Expand the initial W&B Weave scope to the CoreWeave Forge product family: W&B Models, W&B Weave, and CoreWeave Agent Lens. Official CoreWeave product pages identify these as distinct surfaces and describe Agent Lens as complementary to Weave. Cost if wrong: broader review surface and maintenance overhead.
+- **Ruling:** Preserve the existing four-factor CEEL 2^4 cohort. Evaluate CoreWeave Forge in a separately preregistered comparison to preserve the original cohort's treatment identity. Cost if wrong: an additional comparison cohort and analysis pass.
+- **Ruling:** Execute through the GitHub connector against `master`. This session has no local repository checkout, native worktree tool, or Termux MCP surface; the user explicitly authorized commit-and-push, and Flywheel POLICY assigns new-channel registration to owner-authorized direct commits. Cost if wrong: less local test coverage before GitHub Actions; same-SHA CI and remote re-fetch remain mandatory.
+
+## Global constraints
+
+- Canonical JSONL receipts remain the evidence authority; OpenTelemetry remains the interoperability boundary.
+- Keep all three product identities distinct and observational.
+- Preserve metadata-first telemetry, hashes, source SHAs, versioned cohorts, scorer identity, and privacy review.
+- Keep raw prompts, completions, credentials, private traces, and customer data outside committed artifacts.
+- FLY-034 begins `proposed`; round-trip ACK and reader-cadence evidence govern establishment.
+- Every commit message includes `Implements: CCEL-008`.
+- Each file mutation creates a commit on `master`; re-fetch the file, commit state, push workflows, and combined status after each material commit.
+- Apply adaptive-wait states ACTIVE / QUIET / STALLED / TERMINAL / BLOCKED; use disjoint work during active checks and stop blind retries.
+
+## Task 1 — Register CoreWeave Forge product candidates
+
+**Files:** `docs/integrations/registry.json`, `INTEGRATION-REGISTRY.md`, `INTEGRATION-PORTFOLIO.md`, `capability-opportunity-graph.json`.
+
+1. Add distinct P1 entries for W&B Models, W&B Weave, and CoreWeave Agent Lens.
+2. Record `discovered` and `repo_adapter_planned`; keep account, runtime, and deployment states explicit.
+3. Add matching human catalog rows and align the registry update date in the portfolio.
+4. Add three candidate nodes and evidence-backed / hypothesis-labeled relationships to the capability graph.
+
+**Expected:** 39 unique integration IDs and names; catalog names equal registry names; graph schema, unique IDs, and edge endpoints validate; capability claims carry official-source provenance and retain candidate status.
+
+## Task 2 — Update evaluator and observability comparisons
+
+**Files:** `AGENT-EVALUATION-LANE-REGISTRY.md`, `AGENT-OBSERVABILITY-RESEARCH-MATRIX.md`, `AGENT-EVIDENCE-SUBSTRATE.md`, `PLATFORM-COMPARISON.md`, `DOE-FAMILY.md`.
+
+1. Add Weave and Agent Lens as separate observational evaluation/observability candidates.
+2. Add W&B Models as the experiment-tracking and lineage companion.
+3. Map Weave to trace/session/turn/step and evaluation metadata; map Agent Lens to production trace analysis, failure clustering, monitors, and evaluation-case creation; map Models to experiment/artifact lineage.
+4. Define a separate native/Weave/Agent Lens/Langfuse/Phoenix comparison cohort; preserve the existing four-factor 2^4 design.
+
+**Expected:** each product has a distinct role, source, evidence state, privacy boundary, and validation question; canonical evidence and promotion authorities remain unchanged.
+
+## Task 3 — Create FLY-034
+
+**Files:** `docs/ops/flywheel-comms/channels/coreweave-forge.md`, `coreweave-forge.jsonl`, `REGISTRY.json`.
+
+1. Create the channel protocol with purpose, owner, participants, cadence, authority boundaries, record format, and post-class response expectations.
+2. Append opening announcements for QDesk and Manus Cue to the JSONL store.
+3. Add FLY-034 to the Registry as `proposed`, with exact store/protocol paths, participants, cadence, scope, evidence, and post classes.
+
+**Expected:** unique FLY-034; valid JSON Registry; valid JSONL records; proposed status; Registry, protocol, store, and announcements form one registration pass. Establishment awaits a second-party round trip and reader-cadence evidence.
+
+## Task 4 — Route the channel and Loopy cadence
+
+**Files:** `CLAUDE.hum.md`, `CLAUDE.md`, `LOOPS.md`.
+
+1. Add the FLY-034 route to the human root source and render the matching Siglary machine alias.
+2. Create a bounded CoreWeave Forge Loopy cycle: Observe → Choose → Act → Verify → Record → Repeat.
+3. Link asynchronous execution to `.agents/skills/adaptive-wait/SKILL.md`.
+
+**Expected:** root Linguist pair passes; LOOPS.md contains one reusable bounded prompt and explicit terminal states; CLAUDE.md routes the channel and its authority boundaries.
+
+## Task 5 — Validation and closeout
+
+Run or observe these exact checks on the final SHA:
+
+```bash
+python3 scripts/integrations/validate_capability_graph.py
+python3 -m unittest discover -s tests -p 'test_capability_opportunity_graph.py' -v
+python3 scripts/integrations/validate_portfolio.py
+python3 scripts/ops/validate_flywheel_comms_registry.py
+python3 scripts/linguist/agent_document_pairs.py --check
+python3 scripts/proposals/validate_registry.py
+python3 scripts/ci/validate_siglary_mandate.py --base origin/master
+python3 scripts/ci/repo_gate.py
+python3 scripts/ci/termux_smoke.py
+```
+
+**Expected:** focused validators pass; repo gate and Termux smoke reach terminal success on the same immutable SHA; current-base relationship and resulting master tip are re-fetched. Vercel rate-limit remains a non-gate per adaptive-wait policy.
+
+## Review focus
+
+- Integration IDs/names, update dates, catalog parity, graph references, and evidence states.
+- CoreWeave product identity and separation among Models, Weave, and Agent Lens.
+- FLY-034 ID allocation, exact paths, proposed status, append-only records, and response classes.
+- Privacy, source provenance, current-SHA checks, and authority boundaries.
+- CLAUDE.hum.md → CLAUDE.md projection parity and positive-form Siglary language.
+
+## Execution ledger
+
+| Task | State | Evidence |
+|---|---|---|
+| Scope registration | complete | `CCEL-008` added to proposal ITEMS; commit `e19fa73d`, later scope refinement `1d69a889` |
+| Design | complete | `3ed5b7ed` |
+| Plan | in progress | this file |
+| Product registries | pending | — |
+| Evaluator/observability maps | pending | — |
+| FLY-034 | pending | — |
+| CLAUDE + Loopy | pending | — |
+| Final validation | pending | — |

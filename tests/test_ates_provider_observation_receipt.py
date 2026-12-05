@@ -11,6 +11,7 @@ import importlib.util
 
 from llm_api_hub.server import research_providers
 from scripts.temporal.provider_invocation_activity import invoke_admitted_provider, provider_execution_catalog
+from scripts.temporal.que_dispatch_adapter import build_provider_payload
 from scripts.temporal.provider_observation import ObservationError, normalize_observation
 from scripts.temporal.provider_observation_ates import to_ates_tool_event
 from she.metrics.agent_throughput import reduce_events
@@ -193,6 +194,80 @@ class ProviderObservationTests(unittest.TestCase):
                 )
         authorize.assert_not_called()
         complete.assert_not_called()
+
+    def test_que_dispatch_stamp_maps_to_admission_gated_temporal_request(self):
+        arm = {
+            "arm_id": "groq-free",
+            "endpoint": {"provider": "groq", "route_id": "groq::fixture/model"},
+            "model": "fixture/model",
+            "model_version": "fixture-v1",
+        }
+        stamp = {
+            "schema": "dispatch-executor/stamp-v1",
+            "outcome": "fired",
+            "quota_class": "free-tier",
+            "dispatch_id": "executor-123-17",
+            "timestamp": "2026-12-04T10:00:00Z",
+            "selection_reason": "executor-rotation: free-tier first",
+            "route_id": "groq::fixture/model",
+            "model": "fixture/model",
+            "model_version": "fixture-v1",
+            "arm_instance_key": {
+                "arm_id": "groq-free",
+                "route_id": "groq::fixture/model",
+                "model": "fixture/model",
+            },
+            "preflight": {
+                "bucket": "groq-free-tier",
+                "source": "quota-ledger",
+                "ts": "2026-12-04T09:59:00Z",
+                "headroom": 2,
+            },
+        }
+        request, correlation = build_provider_payload(
+            stamp,
+            [{"role": "user", "content": "Public build task."}],
+            {"arms": [arm]},
+            data_class="public",
+            correlation={"doe_campaign_id": "util-1-provider-rotation", "agent_id": "agent-a"},
+        )
+        self.assertEqual(request["provider_id"], "groq")
+        self.assertEqual(request["model_id"], "fixture/model")
+        self.assertEqual(request["selection_reason"], stamp["selection_reason"])
+        self.assertEqual(request["dispatch_ts"], stamp["timestamp"])
+        self.assertEqual(correlation["experiment_instance_key"], stamp["dispatch_id"])
+        self.assertEqual(correlation["task_id"], stamp["dispatch_id"])
+
+    def test_que_dispatch_adapter_preserves_quota_and_route_gates(self):
+        stamp = {
+            "schema": "dispatch-executor/stamp-v1",
+            "outcome": "fired",
+            "quota_class": "credit-funded",
+            "dispatch_id": "executor-123-18",
+            "timestamp": "2026-12-04T10:00:00Z",
+            "selection_reason": "explicit-request",
+            "route_id": "groq::fixture/model",
+            "model": "fixture/model",
+            "model_version": "fixture-v1",
+            "arm_instance_key": {"arm_id": "groq-free", "route_id": "groq::fixture/model", "model": "fixture/model"},
+            "preflight": {"bucket": "groq-free-tier", "source": "quota-ledger", "ts": "2026-12-04T09:59:00Z", "headroom": 2},
+        }
+        arms = {"arms": [{
+            "arm_id": "groq-free",
+            "endpoint": {"provider": "groq", "route_id": "groq::fixture/model"},
+            "model": "fixture/model",
+            "model_version": "fixture-v1",
+        }]}
+        with self.assertRaisesRegex(ValueError, "free-tier"):
+            build_provider_payload(
+                stamp, [{"role": "user", "content": "Public task."}], arms, data_class="public"
+            )
+        stamp["quota_class"] = "free-tier"
+        stamp["route_id"] = "groq::wrong-route"
+        with self.assertRaisesRegex(ValueError, "route_id"):
+            build_provider_payload(
+                stamp, [{"role": "user", "content": "Public task."}], arms, data_class="public"
+            )
 
     def test_temporal_observation_projects_into_existing_util1_auditor(self):
         observation = {

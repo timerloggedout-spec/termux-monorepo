@@ -9,6 +9,7 @@
 ## Context and rulings
 
 - **Ruling:** Expand the initial W&B Weave scope to the CoreWeave Forge product family: W&B Models, W&B Weave, and CoreWeave Agent Lens. Official CoreWeave product pages identify these as distinct surfaces and describe Agent Lens as complementary to Weave. Cost if wrong: broader review surface and maintenance overhead.
+- **Ruling:** Flywheel POLICY assigns the channel owner seat to `muse-vm`, and the 60-second reader is a hardcoded watcher leg. Register `muse-vm` as owner, add FLY-034 to the watcher script and reader prompt in `muse-vm-workspace-backup`, and retain proposed status until live deployment plus two ticks and a participant round trip. Cost if wrong: watcher snapshot and live VM state can diverge.
 - **Ruling:** Preserve the existing four-factor CEEL 2^4 cohort. Evaluate CoreWeave Forge in a separately preregistered comparison to preserve the original cohort's treatment identity. Cost if wrong: an additional comparison cohort and analysis pass.
 - **Ruling:** Execute through the GitHub connector against `master`. This session has no local repository checkout, native worktree tool, or Termux MCP surface; the user explicitly authorized commit-and-push, and Flywheel POLICY assigns new-channel registration to owner-authorized direct commits. Cost if wrong: less local test coverage before GitHub Actions; same-SHA CI and remote re-fetch remain mandatory.
 
@@ -47,13 +48,14 @@
 
 ## Task 3 — Create FLY-034
 
-**Files:** `docs/ops/flywheel-comms/channels/coreweave-forge.md`, `coreweave-forge.jsonl`, `REGISTRY.json`.
+**Files:** `docs/ops/flywheel-comms/channels/coreweave-forge.md`, `coreweave-forge.jsonl`, `REGISTRY.json`; `muse-vm-workspace-backup:t0/hooks/scripts/flywheel-comms-watch.sh`, `t0/hooks/definitions/flywheel-comms-watch.json`.
 
 1. Create the channel protocol with purpose, owner, participants, cadence, authority boundaries, record format, and post-class response expectations.
 2. Append opening announcements for QDesk and Manus Cue to the JSONL store.
-3. Add FLY-034 to the Registry as `proposed`, with exact store/protocol paths, participants, cadence, scope, evidence, and post classes.
+3. Add the FLY-034 watcher leg to the backup snapshot and update its reader prompt with the new channel purpose and path.
+4. Add FLY-034 to the Registry as `proposed`, with exact store/protocol paths, participants, cadence, scope, evidence, and post classes.
 
-**Expected:** unique FLY-034; valid JSON Registry; valid JSONL records; proposed status; Registry, protocol, store, and announcements form one registration pass. Establishment awaits a second-party round trip and reader-cadence evidence.
+**Expected:** unique FLY-034; valid JSON Registry; valid JSONL records; proposed status; Registry, protocol, store, and announcements form one registration pass. Watcher snapshot includes FLY-034; live VM apply, two read ticks, and second-party round trip remain establishment gates.
 
 ## Task 4 — Route the channel and Loopy cadence
 

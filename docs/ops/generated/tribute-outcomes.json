@@ -1,6 +1,6 @@
 {
  "schema": "tribute-outcomes/v1",
- "generated_at": "2026-12-05T15:06:06Z",
+ "generated_at": "2026-12-05T16:11:04Z",
  "source": "live:search-api",
  "author": "timerloggedout-spec",
  "query": "is:pr author:timerloggedout-spec -user:timerloggedout-spec (merged | closed-unmerged | open)",
@@ -17,13 +17,8 @@
     "detail": "last real merge 46.9d ago (> 21d)"
    }
   ],
-  "warnings": [
-   {
-    "code": "closed_unmerged",
-    "detail": "1 PRs closed without merge in 30d (counted as failures)"
-   }
-  ],
-  "outcome_failures": 3,
+  "warnings": [],
+  "outcome_failures": 2,
   "thresholds": {
    "min_real_merge_rate": 0.1,
    "min_decided": 10,
@@ -62,11 +57,11 @@
    "real_merges": 0,
    "stake_only_merges": 0,
    "self_merges_excluded": 0,
-   "closed_unmerged": 1,
+   "closed_unmerged": 0,
    "opened_still_open": 0,
-   "decided": 1,
-   "real_merge_rate": 0.0,
-   "weighted_score": -1.0
+   "decided": 0,
+   "real_merge_rate": null,
+   "weighted_score": 0.0
   },
   "90d": {
    "real_merges": 2,

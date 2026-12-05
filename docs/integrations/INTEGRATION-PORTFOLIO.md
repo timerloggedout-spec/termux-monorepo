@@ -13,7 +13,7 @@ This portfolio records the current evidence for the tools and services named in 
 
 ## Executive status
 
-The existing Integration Intelligence foundation is established by merged PR #4009. The current registry contains 39 separately tracked integrations. It retains the original portfolio expansion and subsequent capability additions; this update adds three CoreWeave Forge product surfaces as distinct P1 candidates.
+The existing Integration Intelligence foundation is established by merged PR #4009. The current registry contains 40 separately tracked integrations. It retains the original portfolio expansion and subsequent capability additions; this update adds Opik as a distinct P1 FOSS candidate alongside the three CoreWeave Forge product surfaces.
 
 The repository remains the source of truth. Session connectors and installed skills are capabilities of this assistant environment, not automatic capabilities of GitHub Actions, Termux, other collaborators, or production.
 
@@ -59,6 +59,7 @@ The repository remains the source of truth. Session connectors and installed ski
 | Weights & Biases Models | Official CoreWeave documentation reviewed for experiment tracking, sweeps, artifact/model lineage | Map canonical EXPERIMENT and artifact metadata through synthetic fixtures; verify export, scopes, retention and cost |
 | Weights & Biases Weave | Official W&B documentation and source repository reviewed for agent tracing, evaluations and OpenTelemetry GenAI | Map canonical JSONL/OTel to trace/session/turn/step metadata and validate evaluation lineage |
 | CoreWeave Agent Lens | Official documentation reviewed for production trace analysis, failure clusters, monitors, custom judges and evaluation cases; page advertises zero-incremental-cost use with Weave | Validate successor/compatibility relationship, account entitlement, deployment, redaction, export, retention and cost with sanitized fixtures |
+| Opik | Official source repository reviewed at v2.4.8 / commit `316de6f5b3a04e883048a944ba6e1d31b1401e50`; Apache-2.0 license files and SECURITY.md inspected | Create customized fork and Smods pin; validate supported-host deployment, auth boundary, export, OpenTelemetry/JSONL mapping, redaction, resource profile and runtime behavior with synthetic fixtures |
 
 ## CoreWeave Forge product surfaces
 
@@ -71,6 +72,14 @@ CoreWeave acquired Weights & Biases on May 5, 2025. Weights & Biases remains a n
 W&B Models and Agent Lens remain `discovered` with `repo_adapter_planned`; W&B Weave remains `discovered` with `repo_adapter_compatibility_only`. Account access, deployment, export, retention, cost, trace continuity, and runtime validation remain pending. Canonical JSONL receipts and OpenTelemetry remain the repository's evidence and interoperability boundaries.
 
 Sources: [CoreWeave / W&B](https://www.coreweave.com/companies/weights-and-biases), [CoreWeave Forge](https://www.coreweave.com/products/coreweave-forge), [W&B Weave](https://weave-docs.wandb.ai/), [CoreWeave Agent Lens](https://coreweave.com/products/coreweave-forge/agent-lens), [W&B Models](https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models).
+
+## Opik open-source observability and evaluation
+
+Opik is a full Apache-2.0 platform spanning the server and SDK surfaces: the reviewed source includes its Java backend, React/TypeScript frontend, Python and TypeScript SDKs, deployment assets, extensions and tests. The official README documents agent/LLM tracing, datasets, experiments, LLM-as-a-judge metrics, PyTest integration, prompt/agent optimization, production monitoring and OpenTelemetry support.
+
+The upstream security policy documents `AUTH_ENABLED=false` for open-source self-hosted deployments; SAML, OIDC and JWT are Enterprise features. Require an independently authenticated reverse proxy, VPN or trusted network boundary. The full platform uses a multi-service Docker/Kubernetes deployment; Android/Termux compatibility remains unverified. The repository entry remains discovered and observational until the customized fork, submodule pin and bounded runtime proof land.
+
+Sources: [Opik README at reviewed commit](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/README.md), [Apache-2.0 LICENSE](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/LICENSE), [SECURITY.md](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/SECURITY.md).
 
 ## DeepWiki and Devin are separate systems
 

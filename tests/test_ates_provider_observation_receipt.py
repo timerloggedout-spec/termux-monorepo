@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from scripts.temporal.provider_observation import ObservationError, normalize_observation
+from scripts.temporal.provider_observation_activity import normalize_activity_observation
 
 
 class ProviderObservationTests(unittest.TestCase):
@@ -112,6 +113,23 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertEqual(event["provider_metrics"]["cache_read_tokens"]["observed_at"], "2026-12-04T10:00:00Z")
         self.assertEqual(event["provider_metrics"]["latency:region"]["value"], 4.2)
         self.assertNotIn("authorization_header", event["provider_metrics"])
+
+    def test_temporal_activity_adds_authoritative_workflow_id(self):
+        event = normalize_activity_observation(
+            self.base(),
+            {"doe_campaign_id": "util-1-provider-rotation"},
+            workflow_id="temporal/provider/flow-1",
+        )
+        self.assertEqual(event["temporal_workflow_id"], "temporal/provider/flow-1")
+        self.assertEqual(event["doe_campaign_id"], "util-1-provider-rotation")
+
+    def test_temporal_activity_rejects_conflicting_workflow_id(self):
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            normalize_activity_observation(
+                self.base(),
+                {"temporal_workflow_id": "source-workflow"},
+                workflow_id="actual-workflow",
+            )
 
     def test_catalog_identifiers_accept_snake_case(self):
         event = normalize_observation({

@@ -28,6 +28,9 @@ class TemporalHelloImportTest(unittest.TestCase):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         self.assertTrue(callable(mod.main))
+        from scripts.temporal import provider_observation_activity as adapter
+        self.assertIsNotNone(adapter.ProviderObservationWorkflow)
+        self.assertTrue(callable(adapter.normalize_provider_observation_activity))
 
 
 if __name__ == "__main__":

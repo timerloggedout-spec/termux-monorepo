@@ -11,9 +11,11 @@ Not a dual-gate dependency. Capability-gated.
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 
 def _env(name: str, default: str) -> str:
@@ -31,6 +33,14 @@ async def _run() -> int:
             "pip install 'temporalio'  # or: pip install 'temporalio[langsmith]'",
             file=sys.stderr,
         )
+        return 2
+
+    from scripts.temporal.provider_observation_activity import (
+        ProviderObservationWorkflow,
+        normalize_provider_observation_activity,
+    )
+    if ProviderObservationWorkflow is None or normalize_provider_observation_activity is None:
+        print("provider observation Activity requires temporalio", file=sys.stderr)
         return 2
 
     @activity.defn
@@ -73,8 +83,8 @@ async def _run() -> int:
     async with Worker(
         client,
         task_queue=task_queue,
-        workflows=[HelloWorkflow],
-        activities=[greet],
+        workflows=[HelloWorkflow, ProviderObservationWorkflow],
+        activities=[greet, normalize_provider_observation_activity],
     ):
         result = await client.execute_workflow(
             HelloWorkflow.run,
@@ -83,6 +93,30 @@ async def _run() -> int:
             task_queue=task_queue,
         )
         print(result)
+        observation_workflow_id = f"provider-observation-smoke-{uuid4().hex[:12]}"
+        fixture = {
+            "provider_id": "fixture-provider",
+            "model_id": None,
+            "model_id_reason": "fixture-no-provider-invocation",
+            "protocol": "native-mcp",
+            "started_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "outcome": "unknown",
+            "data_class": "test-fixture",
+        }
+        event = await client.execute_workflow(
+            ProviderObservationWorkflow.run,
+            args=[fixture, {}],
+            id=observation_workflow_id,
+            task_queue=task_queue,
+        )
+        assert event["temporal_workflow_id"] == observation_workflow_id
+        assert event["outcome"] == "unknown"
+        print(json.dumps({
+            "provider_observation_activity": "PASS",
+            "temporal_workflow_id": event["temporal_workflow_id"],
+            "event_id": event["event_id"],
+            "fixture": True,
+        }, sort_keys=True))
     return 0
 
 

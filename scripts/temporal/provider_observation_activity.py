@@ -5,9 +5,6 @@ from collections.abc import Mapping
 from datetime import timedelta
 from typing import Any
 
-from scripts.temporal.provider_observation import normalize_observation
-
-
 def normalize_activity_observation(
     record: Mapping[str, Any],
     correlation: Mapping[str, Any] | None,
@@ -38,6 +35,9 @@ except ImportError:  # Optional SDK; the pure adapter remains importable.
     ProviderObservationWorkflow = None
     normalize_provider_observation_activity = None
 else:
+    with workflow.unsafe.imports_passed_through():
+        from scripts.temporal.provider_observation import normalize_observation
+
     @activity.defn(name="normalize_provider_observation_activity")
     def normalize_provider_observation_activity(
         record: dict[str, Any],

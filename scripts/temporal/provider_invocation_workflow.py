@@ -51,7 +51,7 @@ else:
                 protocol = safe_request.get("protocol")
                 if not isinstance(protocol, str) or not _SAFE_ID.fullmatch(protocol):
                     protocol = "native-mcp"
-                data_class = request.get("data_class")
+                data_class = safe_request.get("data_class")
                 if not isinstance(data_class, str) or not _SAFE_ID.fullmatch(data_class):
                     data_class = "unknown"
                 event = {
@@ -71,8 +71,13 @@ else:
                     value = safe_request.get(field)
                     if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", value):
                         event[field] = value
-                dispatch_ts = safe_request.get("dispatch_ts", safe_request.get("ts"))
-                if isinstance(dispatch_ts, str):
+                dispatch_ts = safe_request.get("dispatch_ts")
+                if dispatch_ts is None:
+                    dispatch_ts = safe_request.get("ts")
+                if isinstance(dispatch_ts, str) and re.fullmatch(
+                    r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})",
+                    dispatch_ts,
+                ):
                     event["dispatch_ts"] = dispatch_ts
                 safe_correlation = {"temporal_workflow_id": workflow.info().workflow_id}
                 for field in ("workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key"):

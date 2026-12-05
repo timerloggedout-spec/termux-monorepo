@@ -222,7 +222,7 @@ def invoke_admitted_provider(
             error_class="provider_not_registered",
         )
         return {"preflight_status": "blocked", "response_text": None,
-                "observation": normalize_observation(event)}
+                "observation": normalize_observation(event, correlation=corr)}
 
     if not execute:
         try:
@@ -238,7 +238,7 @@ def invoke_admitted_provider(
             outcome="skipped", error_class=error_class,
         )
         return {"preflight_status": status, "response_text": None,
-                "observation": normalize_observation(event)}
+                "observation": normalize_observation(event, correlation=corr)}
 
     try:
         response = research_providers.complete(provider_id, requested_model, payload, timeout=90.0)
@@ -256,7 +256,7 @@ def invoke_admitted_provider(
                 correlation=corr,
             )
             return {"preflight_status": "failed", "response_text": None,
-                    "observation": normalize_observation(event)}
+                    "observation": normalize_observation(event, correlation=corr)}
         actual_model = response.get("model")
         model_id = actual_model if isinstance(actual_model, str) and _SAFE_MODEL.fullmatch(actual_model) else None
         event = _event_base(
@@ -266,7 +266,7 @@ def invoke_admitted_provider(
             outcome="success", response=response,
         )
         return {"preflight_status": "completed", "response_text": response_text,
-                "observation": normalize_observation(event)}
+                "observation": normalize_observation(event, correlation=corr)}
     except research_providers.ProviderAdmissionError as exc:
         ended_at = _timestamp()
         blocked = exc.code in _BLOCKED_CODES
@@ -278,7 +278,7 @@ def invoke_admitted_provider(
             error_class=exc.code, retry_after=exc.retry_after,
         )
         return {"preflight_status": "blocked" if blocked else "failed",
-                "response_text": None, "observation": normalize_observation(event)}
+                "response_text": None, "observation": normalize_observation(event, correlation=corr)}
     except Exception:
         ended_at = _timestamp()
         event = _event_base(
@@ -288,7 +288,7 @@ def invoke_admitted_provider(
             error_class="activity_error",
         )
         return {"preflight_status": "failed", "response_text": None,
-                "observation": normalize_observation(event)}
+                "observation": normalize_observation(event, correlation=corr)}
 
 
 try:

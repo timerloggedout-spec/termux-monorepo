@@ -138,6 +138,95 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertEqual(event["provider_metrics"]["latency:region"]["value"], 4.2)
         self.assertNotIn("authorization_header", event["provider_metrics"])
 
+    def provider_request(self):
+        return {
+            "provider_id": "groq",
+            "model_id": "fixture/model",
+            "protocol": "openai-compatible",
+            "data_class": "public",
+            "messages": [{"role": "user", "content": "Public fixture request."}],
+            "max_tokens": 16,
+        }
+
+    def test_provider_execution_catalog_tracks_registered_native_endpoints(self):
+        catalog = provider_execution_catalog()
+        self.assertEqual(catalog, tuple(sorted(research_providers.ENDPOINTS)))
+        self.assertIn("groq", catalog)
+        self.assertNotIn("agentrouter", catalog)
+
+    def test_provider_preflight_uses_admission_and_skips_inference(self):
+        with patch.object(research_providers, "authorize", return_value="sensitive-secret") as authorize, \
+             patch.object(research_providers, "complete") as complete:
+            result = invoke_admitted_provider(
+                self.provider_request(), workflow_id="temporal/preflight/1", execute=False
+            )
+        authorize.assert_called_once_with("groq", "fixture/model")
+        complete.assert_not_called()
+        self.assertEqual(result["preflight_status"], "admitted")
+        self.assertIsNone(result["response_text"])
+        event = result["observation"]
+        self.assertEqual(event["outcome"], "skipped")
+        self.assertEqual(event["model_id_reason"], "preflight-only")
+        self.assertEqual(event["requested_model_id"], "fixture/model")
+        self.assertEqual(event["temporal_workflow_id"], "temporal/preflight/1")
+
+    def test_provider_policy_denial_emits_blocked_receipt(self):
+        denial = research_providers.ProviderAdmissionError(403, "blocked", "provider_not_admitted")
+        with patch.object(research_providers, "authorize", side_effect=denial), \
+             patch.object(research_providers, "complete") as complete:
+            result = invoke_admitted_provider(
+                self.provider_request(), workflow_id="temporal/preflight/2", execute=False
+            )
+        complete.assert_not_called()
+        self.assertEqual(result["preflight_status"], "blocked")
+        self.assertEqual(result["observation"]["error_class"], "provider_not_admitted")
+        self.assertEqual(result["observation"]["outcome"], "skipped")
+
+    def test_provider_execution_records_only_sanitized_usage_metadata(self):
+        response = {
+            "id": "req-456",
+            "model": "actual/model",
+            "choices": [{"message": {"role": "assistant", "content": "safe answer"}}],
+            "usage": {
+                "prompt_tokens": 2,
+                "completion_tokens": 3,
+                "total_tokens": 5,
+                "cost": 0.0,
+                "cache_read_tokens": 1,
+                "raw_response": "private response body",
+            },
+        }
+        with patch.object(research_providers, "complete", return_value=response) as complete:
+            result = invoke_admitted_provider(
+                self.provider_request(), workflow_id="temporal/invoke/1", execute=True
+            )
+        complete.assert_called_once()
+        args, kwargs = complete.call_args
+        self.assertEqual(args[0:2], ("groq", "fixture/model"))
+        self.assertEqual(kwargs["timeout"], 90.0)
+        self.assertEqual(result["preflight_status"], "completed")
+        self.assertEqual(result["response_text"], "safe answer")
+        event = result["observation"]
+        self.assertEqual(event["model_id"], "actual/model")
+        self.assertEqual(event["requested_model_id"], "fixture/model")
+        self.assertEqual(event["input_tokens"], 2)
+        self.assertEqual(event["output_tokens"], 3)
+        self.assertEqual(event["total_tokens"], 5)
+        self.assertEqual(event["usage_cost"], 0.0)
+        self.assertEqual(event["provider_metrics"]["cache_read_tokens"]["value"], 1)
+        self.assertNotIn("safe answer", json.dumps(event))
+        self.assertNotIn("private response body", json.dumps(event))
+
+    def test_provider_execution_requires_public_data(self):
+        request = self.provider_request()
+        request["data_class"] = "confidential"
+        with patch.object(research_providers, "authorize") as authorize, \
+             patch.object(research_providers, "complete") as complete:
+            with self.assertRaisesRegex(ValueError, "data_class=public"):
+                invoke_admitted_provider(request, workflow_id="temporal/private/1", execute=True)
+        authorize.assert_not_called()
+        complete.assert_not_called()
+
     def test_temporal_activity_adds_authoritative_workflow_id(self):
         event = normalize_activity_observation(
             self.base(),

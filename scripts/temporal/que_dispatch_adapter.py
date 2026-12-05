@@ -7,6 +7,7 @@ This adapter consumes the resulting dispatch-executor/stamp-v1 receipt only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -33,7 +34,7 @@ _REQUIRED_STAMP_FIELDS = {
 }
 
 
-def _timestamp(value: Any, field: str) -> str:
+def _timestamp(value: Any, field: str) -> datetime:
     if not isinstance(value, str):
         raise ValueError(f"{field} must be a timezone-aware timestamp")
     try:
@@ -42,7 +43,37 @@ def _timestamp(value: Any, field: str) -> str:
         raise ValueError(f"{field} must be a timezone-aware timestamp") from None
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError(f"{field} must be a timezone-aware timestamp")
-    return value
+    return parsed
+
+
+def _git_blob_sha(path: Path) -> str:
+    """Match git rev-parse HEAD:path (Git blob SHA-1; legacy stamp field says sha256)."""
+    content = path.read_bytes()
+    header = b"blob " + str(len(content)).encode("ascii") + b"\\0"
+    return hashlib.sha1(header + content).hexdigest()
+
+
+def _verify_executor_provenance(instance: Mapping[str, Any]) -> None:
+    expected = {
+        "tools_ref": "scripts/ops/dispatch_executor.py",
+        "system_prompt_ref": ".github/workflows/dispatch-executor.yml",
+        "role": "dispatch-executor",
+        "moniker": "fleet-dispatch-executor",
+        "context": "admitted-dispatch-executor #5176",
+    }
+    for field, value in expected.items():
+        if instance.get(field) != value:
+            raise ValueError(f"dispatch executor provenance {field} mismatch")
+    for ref_field, sha_field in (
+        ("tools_ref", "tools_sha256"),
+        ("system_prompt_ref", "system_prompt_sha256"),
+    ):
+        ref = instance[ref_field]
+        supplied_sha = instance.get(sha_field)
+        if not isinstance(supplied_sha, str) or not _SHA.fullmatch(supplied_sha):
+            raise ValueError(f"dispatch executor provenance {sha_field} must be a 40-character Git blob SHA")
+        if _git_blob_sha(ROOT / ref) != supplied_sha:
+            raise ValueError(f"dispatch executor provenance {ref} is stale or mismatched")
 
 
 def _messages(value: Any) -> list[dict[str, str]]:
@@ -96,12 +127,14 @@ def build_provider_payload(
             raise ValueError(f"dispatch stamp {field} must be a positive integer")
     if not isinstance(stamp.get("instance_key"), Mapping):
         raise ValueError("dispatch instance_key provenance object is required")
+    _verify_executor_provenance(stamp["instance_key"])
     if data_class != "public":
         raise ValueError("provider invocation requires data_class=public")
     dispatch_id = stamp.get("dispatch_id")
     if not isinstance(dispatch_id, str) or not _SAFE_ID.fullmatch(dispatch_id):
         raise ValueError("dispatch_id must be a bounded identifier")
-    dispatch_ts = _timestamp(stamp.get("timestamp"), "dispatch timestamp")
+    dispatch_dt = _timestamp(stamp.get("timestamp"), "dispatch timestamp")
+    dispatch_ts = stamp["timestamp"]
     selection_reason = stamp.get("selection_reason")
     if (
         not isinstance(selection_reason, str)
@@ -115,7 +148,9 @@ def build_provider_payload(
     for field in ("bucket", "source"):
         if not isinstance(preflight.get(field), str) or not preflight[field]:
             raise ValueError(f"preflight.{field} is required")
-    _timestamp(preflight.get("ts"), "preflight timestamp")
+    preflight_dt = _timestamp(preflight.get("ts"), "preflight timestamp")
+    if preflight_dt > dispatch_dt:
+        raise ValueError("preflight timestamp must precede dispatch timestamp")
     headroom = preflight.get("headroom")
     if (
         isinstance(headroom, bool) or not isinstance(headroom, (int, float))

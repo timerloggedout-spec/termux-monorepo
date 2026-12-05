@@ -11,12 +11,24 @@ import importlib.util
 
 from llm_api_hub.server import research_providers
 from scripts.temporal.provider_invocation_activity import invoke_admitted_provider, provider_execution_catalog
-from scripts.temporal.que_dispatch_adapter import build_provider_payload
+from scripts.temporal.que_dispatch_adapter import build_provider_payload, _git_blob_sha
 from scripts.temporal.provider_observation import ObservationError, normalize_observation
 from scripts.temporal.provider_observation_ates import to_ates_tool_event
 from she.metrics.agent_throughput import reduce_events
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def _dispatch_instance_key():
+    return {
+        "system_prompt_ref": ".github/workflows/dispatch-executor.yml",
+        "system_prompt_sha256": _git_blob_sha(ROOT / ".github/workflows/dispatch-executor.yml"),
+        "tools_ref": "scripts/ops/dispatch_executor.py",
+        "tools_sha256": _git_blob_sha(ROOT / "scripts/ops/dispatch_executor.py"),
+        "role": "dispatch-executor",
+        "moniker": "fleet-dispatch-executor",
+        "context": "admitted-dispatch-executor #5176",
+    }
+
 _UTIL1_PATH = ROOT / "experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py"
 _UTIL1_SPEC = importlib.util.spec_from_file_location("util1_auditor", _UTIL1_PATH)
 _UTIL1_AUDITOR = importlib.util.module_from_spec(_UTIL1_SPEC)
@@ -217,7 +229,7 @@ class ProviderObservationTests(unittest.TestCase):
                 "route_id": "groq::fixture/model",
                 "model": "fixture/model",
             },
-            "instance_key": {"role": "dispatch-executor", "moniker": "fixture"},
+            "instance_key": _dispatch_instance_key(),
             "entry": "admitted-dispatch-executor",
             "task_ref": "#17",
             "trigger": "dispatch-executor",
@@ -257,7 +269,7 @@ class ProviderObservationTests(unittest.TestCase):
             "model": "fixture/model",
             "model_version": "fixture-v1",
             "arm_instance_key": {"arm_id": "groq-free", "route_id": "groq::fixture/model", "model": "fixture/model"},
-            "instance_key": {"role": "dispatch-executor", "moniker": "fixture"},
+            "instance_key": _dispatch_instance_key(),
             "entry": "admitted-dispatch-executor",
             "task_ref": "#18",
             "trigger": "dispatch-executor",

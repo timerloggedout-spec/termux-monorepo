@@ -13,15 +13,15 @@
 
 ## Purpose and scope
 
-FLY-034 is the CoreWeave Forge product-evaluation lane for three distinct surfaces:
+FLY-034 is the CoreWeave Forge product-evaluation lane for three distinct product states:
 
 - **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management.
-- **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation.
-- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation.
+- **W&B Weave:** existing agent tracing, evaluations, datasets, and framework instrumentation; retain as compatibility/transition surface.
+- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation; primary successor candidate.
 
-Weights & Biases remains a named product within CoreWeave Forge. Agent Lens is a separate production-observability product that complements W&B Weave.
+Weights & Biases remains a named product within CoreWeave Forge. Current W&B Weave documentation identifies Agent Lens as its successor and states both services receive trace data without migration. The Agent Lens product page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record this official-source relationship as disputed (≟) until product and entitlement guidance resolves it.
 
-The channel carries product research, source/version pins, adapter mappings, privacy findings, validation receipts, coordination, and ACKs. W&B Models supplies experiment/artifact lineage; Weave supplies trace/evaluation metadata; Agent Lens supplies production failure analysis and regression-case curation.
+The channel carries product research, source/version pins, adapter mappings, privacy findings, validation receipts, coordination, and ACKs. W&B Models supplies experiment/artifact lineage; Weave supplies the compatibility/transition trace path; Agent Lens supplies the successor candidate for production failure analysis and regression-case curation.
 
 ## Authority boundaries
 
@@ -62,7 +62,7 @@ Every addressed post expects a response within the recipient's registered cycle 
 
 ## Evaluation contract
 
-Use a frozen sanitized cohort and identical task/runtime/model/tool/evaluator versions across the native baseline, W&B Weave, CoreWeave Agent Lens, Langfuse, and Phoenix. Include a Weave + Agent Lens combined arm to measure complementary value. W&B Models supplies supporting run, dataset, model, and artifact lineage.
+Use a frozen sanitized cohort and identical task/runtime/model/tool/evaluator versions across the native baseline, CoreWeave Agent Lens, W&B Weave compatibility, Langfuse, and Phoenix. Run a dual-ingestion continuity check because Weave docs state both services receive trace data without migration. Keep a combined Weave + Agent Lens treatment outside the experiment until the official successor-versus-complement relationship is resolved. W&B Models supplies supporting run, dataset, model, and artifact lineage. The Agent Lens page currently advertises no-additional-cost use alongside Weave; verify account entitlements and plan terms before budgeting.
 
 Measure trace completeness, session/turn/step attribution, tool-call lineage, evaluator reproducibility, failure-cluster quality, regression-case yield, export portability, redaction fidelity, latency, cost, retention, deployment controls, and operational burden. Preserve the existing four-factor CEEL 2^4 cohort; this extension receives a separate preregistered comparison.
 
@@ -70,7 +70,8 @@ Measure trace completeness, session/turn/step attribution, tool-call lineage, ev
 
 - CoreWeave / W&B: https://www.coreweave.com/companies/weights-and-biases
 - CoreWeave Forge: https://www.coreweave.com/products/coreweave-forge
-- W&B Weave: https://weave-docs.wandb.ai/
+- W&B Weave documentation: https://docs.coreweave.com/products/wandb/weave
+- W&B Weave docs entry: https://weave-docs.wandb.ai/
 - CoreWeave Agent Lens: https://coreweave.com/products/coreweave-forge/agent-lens
 - W&B Models: https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models
 - Design: `docs/superpowers/specs/2026-12-05-wandb-weave-observability-channel-design.md`

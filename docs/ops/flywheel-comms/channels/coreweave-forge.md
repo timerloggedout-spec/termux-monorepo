@@ -19,7 +19,7 @@ FLY-034 is the CoreWeave Forge product-evaluation lane for three distinct produc
 - **W&B Weave:** existing agent tracing, evaluations, datasets, and framework instrumentation; retain as compatibility/transition surface.
 - **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation; primary successor candidate.
 
-Weights & Biases remains a named product within CoreWeave Forge. Current W&B Weave documentation identifies Agent Lens as its successor and states both services receive trace data without migration. The Agent Lens product page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record this official-source relationship as disputed (≟) until product and entitlement guidance resolves it.
+Weights & Biases remains a named product within CoreWeave Forge. Current W&B Weave documentation identifies Agent Lens as its successor and states both services receive trace data in parallel, preserving continuity for existing integrations. The Agent Lens product page describes the relationship as complementary and advertises zero-incremental-cost use alongside Weave. Record this official-source relationship as disputed (≟) until product and entitlement guidance resolves it.
 
 The channel carries product research, source/version pins, adapter mappings, privacy findings, validation receipts, coordination, and ACKs. W&B Models supplies experiment/artifact lineage; Weave supplies the compatibility/transition trace path; Agent Lens supplies the successor candidate for production failure analysis and regression-case curation.
 
@@ -62,7 +62,7 @@ Every addressed post expects a response within the recipient's registered cycle 
 
 ## Evaluation contract
 
-Use a frozen sanitized cohort and identical task/runtime/model/tool/evaluator versions across the native baseline, CoreWeave Agent Lens, W&B Weave compatibility, Langfuse, and Phoenix. Run a dual-ingestion continuity check because Weave docs state both services receive trace data without migration. Keep a combined Weave + Agent Lens treatment outside the experiment until the official successor-versus-complement relationship is resolved. W&B Models supplies supporting run, dataset, model, and artifact lineage. The Agent Lens page currently advertises no-additional-cost use alongside Weave; verify account entitlements and plan terms before budgeting.
+Use a frozen sanitized cohort and identical task/runtime/model/tool/evaluator versions across the native baseline, CoreWeave Agent Lens, W&B Weave compatibility, Langfuse, and Phoenix. Run a dual-ingestion continuity check because Weave docs state both services receive trace data without migration. Keep a combined Weave + Agent Lens treatment outside the experiment until the official successor-versus-complement relationship is resolved. W&B Models supplies supporting run, dataset, model, and artifact lineage. The Agent Lens page currently advertises zero-incremental-cost use alongside Weave; verify account entitlements and plan terms before budgeting.
 
 Measure trace completeness, session/turn/step attribution, tool-call lineage, evaluator reproducibility, failure-cluster quality, regression-case yield, export portability, redaction fidelity, latency, cost, retention, deployment controls, and operational burden. Preserve the existing four-factor CEEL 2^4 cohort; this extension receives a separate preregistered comparison.
 

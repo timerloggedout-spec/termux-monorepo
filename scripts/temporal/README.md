@@ -99,3 +99,13 @@ python3 scripts/temporal/provider_invocation_client.py \
 ```
 
 The util-1 request requires `selection_reason`, `dispatch_ts`, and an experiment/task instance key. The auditor records provider outcome separately and keeps `first_pass_success` awaiting downstream merge/rework evidence. The ATES projection emits only actual provider-call outcomes; preflight and unknown outcomes remain outside throughput scoring. Missing task complexity or sequential baseline preserves null WTCV/ATES. Both routes reuse the existing reducer contracts and records.
+
+## Muse VM connection configuration
+
+The client and bounded worker read `TEMPORAL_ADDRESS` and `TEMPORAL_NAMESPACE`; explicit `--address` and `--namespace` flags override those environment values. Both processes use the same configured target and namespace.
+
+Fixture preflight files:
+- `docs/ops/examples/provider-invocation-request.json`
+- `docs/ops/examples/provider-invocation-correlation.json`
+
+Run the fixture with the client and omit `--execute`. The exact fixture model is intentionally unadmitted, so the expected result is a policy-blocked preflight receipt and zero inference.

@@ -244,6 +244,10 @@
       "dispatch_ts",
       "experiment_instance_key|instance_key|task_id"
     ],
-    "no_new_telemetry_store": true
+    "no_new_telemetry_store": true,
+    "address_env": "TEMPORAL_ADDRESS",
+    "namespace_env": "TEMPORAL_NAMESPACE",
+    "fixture_request": "docs/ops/examples/provider-invocation-request.json",
+    "fixture_correlation": "docs/ops/examples/provider-invocation-correlation.json"
   }
 }

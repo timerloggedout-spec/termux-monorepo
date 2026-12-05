@@ -184,10 +184,6 @@ def normalize_observation(
             if not isinstance(value, str) or not _MODEL_ID.fullmatch(value):
                 raise ObservationError(f"{field} must be a bounded model identifier")
             event[field] = value
-        elif field == "source_sha":
-            if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
-                raise ObservationError("source_sha must be a 40-character lowercase commit SHA")
-            event[field] = value
         elif field in {"model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class", "agent_id", "task_id"}:
             event[field] = _identifier(value, field, required=True)
         elif field == "http_status":
@@ -238,6 +234,10 @@ def normalize_observation(
             continue
         if field in {"run_id", "run_attempt"}:
             event[field] = _positive_int(value, field)
+        elif field == "source_sha":
+            if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
+                raise ObservationError("source_sha must be a 40-character lowercase commit SHA")
+            event[field] = value
         else:
             event[field] = _identifier(value, field, required=True)
 

@@ -145,8 +145,8 @@ Docker is an execution substrate, not an evidence authority. OpenTelemetry is an
 | Langfuse | datasets/traces/experiments/scores | optional adapter |
 | Phoenix | open tracing/evaluation/datasets/experiments | optional adapter |
 | W&B Models | experiment tracking, sweeps, artifact/model lineage | optional experiment metadata adapter |
-| W&B Weave | agent traces, evaluations, datasets, framework instrumentation | optional OpenTelemetry/JSONL trace and evaluation adapter |
-| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, evaluation-case generation | optional production observability adapter |
+| W&B Weave | existing agent traces, evaluations, datasets, framework instrumentation | compatibility/transition path; dual-ingestion trace-continuity check |
+| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, custom judges, evaluation-case generation | primary successor candidate; optional production observability adapter |
 | Codespaces | interactive reproduction | environment surface |
 | MCP/TDQS | tool-definition quality | tool-context evaluator |
 
@@ -164,7 +164,7 @@ A benchmark result is evidence about the tested cohort and protocol, not a unive
 
 ### CoreWeave Forge adapter boundary
 
-W&B Models, W&B Weave, and CoreWeave Agent Lens are separate observational product surfaces. Models contributes experiment and artifact lineage; Weave contributes agent trace/evaluation metadata; Agent Lens contributes production failure analysis and evaluation-case curation. Agent Lens complements Weave. All three consume approved, sanitized evidence while repository-owned JSONL receipts remain canonical and OpenTelemetry remains the interoperability boundary.
+W&B Models, W&B Weave, and CoreWeave Agent Lens retain distinct product identities. Models contributes experiment and artifact lineage; Weave remains the compatibility/transition trace path; Agent Lens is the successor candidate for production failure analysis and evaluation-case curation. Current Weave docs call Agent Lens its successor; the Agent Lens page calls the relationship complementary and advertises no-additional-cost use alongside Weave (≟). Both services receive trace data per Weave docs. Preserve compatibility and verify dual-ingestion continuity while the relationship is reconciled. All surfaces consume approved, sanitized evidence while repository-owned JSONL receipts remain canonical and OpenTelemetry remains the interoperability boundary.
 
 Record source SHA, provider/product version, cohort, dataset/scorer version, and export provenance. Apply metadata allowlists and redaction before provider ingestion. Keep raw prompts, completions, credentials, private traces, and customer data outside repository artifacts. Account access, deployment, retention, residency, export, and cost require separate validation.
 

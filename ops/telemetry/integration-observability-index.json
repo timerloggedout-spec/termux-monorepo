@@ -148,8 +148,8 @@
     "provider_metric_passthrough": "Preserve sanitized numeric values, metric names, optional units, source timestamps (normalized to observed_at), and provenance; exclude sensitive metric names and payload fields.",
     "schema_file": "ops/telemetry/provider-observation.schema.json",
     "normalizer": "scripts/temporal/provider_observation.py",
-    "normalizer_state": "implemented_on_tpo_branch",
-    "runtime_emission_state": "pending_authoritative_temporal_execution_receipt"
+    "normalizer_state": "temporal_activity_adapter_implemented_on_tpo_branch",
+    "runtime_emission_state": "pending_real_provider_activity_execution_receipt"
   },
   "quota_contract": {
     "existing_implementations_to_extend": [

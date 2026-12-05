@@ -49,3 +49,9 @@ Built for the Temporal durable-execution RFP (Oracle Method pass,
 
 All assets: self-host dev server only, `pip install temporalio`, no
 credentials.
+
+## Provider observation Activity bridge
+
+`provider_observation_activity.py` exposes `ProviderObservationWorkflow` and `normalize_provider_observation_activity`. Provider-specific Activities pass sanitized result metadata and DoE correlation; the adapter binds the authoritative Temporal workflow ID from ActivityInfo and emits `provider-observation/v1`.
+
+`hello_workflow.py` runs a fixture smoke with `outcome=unknown` and `data_class=test-fixture`. This validates Temporal correlation and schema conversion while keeping provider invocation and DoE scoring separate.

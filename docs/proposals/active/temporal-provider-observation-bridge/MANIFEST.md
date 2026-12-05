@@ -43,7 +43,8 @@ Provider catalogue and admission → Temporal Workflow/Activity → provider inv
 - [x] Registered in `docs/proposals/registry.yaml`
 - [x] ITEMS.md itemized
 - [x] Operator authorization recorded
-- [ ] Runtime producers and worker receipts verified
+- [x] Temporal Activity adapter and fixture workflow smoke implemented
+- [ ] Real provider Activity, QUE producer, and scheduled-worker receipts verified
 - [ ] Repo gate, Siglary validator, and Termux smoke green on exact candidate SHA
 - [ ] PR merged after exact-head evidence
 

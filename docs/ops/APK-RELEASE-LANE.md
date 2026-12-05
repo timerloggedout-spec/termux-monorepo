@@ -38,3 +38,15 @@ Accuracy note (2026-11-02): the first publication attempt of this amendment (bra
 ## Parallel-versioning DoE
 
 `experiments/doe/apk-1-parallel-versioning/` — same micro-spec (runtime version display) built by provider dispatch routes (Jules/Gemini/DeepSeek) vs this lane's Muse v0.1.0 as baseline Arm M; evaluator (≠ builders) selects on committed records.
+
+## Device-certified promotion
+
+Use this two-stage path for a physical-device-qualified APK release:
+
+1. Dispatch `.github/workflows/apk-release.yml` with `prerelease=true` to build and publish the exact prerelease APK asset.
+2. Install that exact APK on the target device. Capture `install`, `launch`, `health`, and `recovery` evidence in a ZIP archive.
+3. Attach the archive to the same prerelease as `device-evidence-<opaque-device-id>.zip`. Put its SHA-256 in the receipt's `evidence_bundle_sha256`.
+4. Dispatch `.github/workflows/apk-device-release-promote.yml` with the release tag, exact source SHA, opaque device ID, and public-safe receipt JSON.
+5. The promotion workflow resolves the tag commit, downloads the exact APK and evidence archive, validates both digests and every evidence reference, confirms an active registry device and production signing mode, then changes the prerelease to a full release.
+
+The promotion workflow uses the existing `OPERATOR_GITHUB_TOKEN` secret name for release editing. Production keystore secrets remain owner-provisioned. Ephemeral-debug artifacts remain installable proof prereleases and remain outside the production promotion path.

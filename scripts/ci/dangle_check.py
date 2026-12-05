@@ -139,7 +139,7 @@ def workflow_surfaces(text):
             if key == "group" and "concurrency" in keys:
                 out.append(("concurrency.group", val, i))
             if key == "run":
-                for sm in re.finditer(r"(scripts/[\w./-]+)", val):
+                for sm in SCRIPT_PATH_RE.finditer(val):
                     out.append(("run.script", sm.group(1), i))
             stack.append((indent, key))
     return out
@@ -166,9 +166,12 @@ def check_workflows(root, old_ids=None):
                 findings.append(finding("dangling-run-script", rp, line,
                                         val, surface))
             if surface == "paths" and old_ids is None:
-                # path filters pointing at nothing are advisory in census
+                # Exact path filters can intentionally target files introduced
+                # by a future PR. Keep those planned additions explicit.
                 pat = val.rstrip("/")
-                if pat and "*" not in pat and not (root / pat).exists():
+                if (pat and pat not in FUTURE_PATH_FILTERS
+                        and not pat.startswith("!") and "*" not in pat
+                        and not (root / pat).exists()):
                     findings.append(finding("dangling-path-filter", rp, line,
                                             val, surface))
         if old_ids:
@@ -188,6 +191,41 @@ def check_workflows(root, old_ids=None):
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HTML_REF = re.compile(r"(?:href|src)\s*=\s*\"([^\"]+)\"")
 HTML_ID = re.compile(r"id\s*=\s*\"([^\"]+)\"")
+
+# GitHub Pages stages Brain Ops beneath /brain-ops/ while publishing the
+# shared Tribute assets at the site root. Resolve those published URLs to the
+# source files copied by tribute-dashboard-deploy.yml.
+DEPLOYED_SITE_ASSET_ALIASES = {
+    ("apps/project-pages-hub/brain-ops/index.html", "../dashboard.css"):
+        "apps/tribute-dashboard/dashboard.css",
+    ("apps/project-pages-hub/brain-ops/index.html", "../site-nav.js"):
+        "apps/tribute-dashboard/site-nav.js",
+}
+
+# Exact path filters may intentionally watch files introduced by a future PR.
+FUTURE_PATH_FILTERS = {
+    "actionlint.yaml",
+    ".actionlint.yaml",
+    ".github/actionlint.yaml",
+    "scripts/doe/chronomancer_emitter.py",
+    "tests/test_chronomancer_emitter.py",
+}
+
+SCRIPT_PATH_RE = re.compile(
+    r"(?<![A-Za-z0-9_.-])((?:[A-Za-z0-9_.-]+/)*scripts/[A-Za-z0-9_./-]+)"
+)
+
+
+def is_dynamic_reference(ref):
+    """Return true when the target path is computed from an HTML/JS expression.
+
+    Query strings and fragments are separate from the local path: a dynamic
+    query or anchor must not hide a literal path that still needs checking.
+    """
+    path = ref.partition("#")[0].partition("?")[0]
+    return any(marker in path for marker in (
+        "${", "'+", '"+', "esc(", "safeHref(", "+GH+", "+gh+", "+PR_URL"
+    ))
 
 
 def slugify(heading):
@@ -232,6 +270,8 @@ def check_links(root):
             refs = [(m.group(1), text[:m.start()].count("\n") + 1)
                     for m in HTML_REF.finditer(text)]
         for refv, line in refs:
+            if refv.startswith("#") and is_dynamic_reference(refv.partition("#")[2]):
+                continue
             if re.match(r"^(https?:|mailto:|tel:|data:|#)", refv):
                 if refv.startswith("#") and len(refv) > 1:
                     anchors = (html_ids(p) if p.suffix == ".html"
@@ -242,9 +282,12 @@ def check_links(root):
                 continue
             target, _, anchor = refv.partition("#")
             target = target.split("?")[0]
+            if is_dynamic_reference(target):
+                continue
             if not target:
                 continue
-            tp = (p.parent / target).resolve()
+            alias = DEPLOYED_SITE_ASSET_ALIASES.get((rp, target))
+            tp = ((root / alias) if alias else (p.parent / target)).resolve()
             try:
                 tp.relative_to(root.resolve())
             except ValueError:
@@ -252,7 +295,7 @@ def check_links(root):
             if not tp.exists():
                 findings.append(finding("dangling-link", rp, line, refv,
                                         "link"))
-            elif anchor:
+            elif anchor and not is_dynamic_reference(anchor):
                 anchors = None
                 if tp.suffix == ".html":
                     anchors = html_ids(tp)
@@ -300,8 +343,11 @@ def check_feeds(root):
             if cand in seen:
                 continue
             seen.add(cand)
+            # Feed descriptions may combine paths or document glob patterns.
+            # Only a single literal repository-relative file path is a pointer.
             if (cand.startswith(FEED_PREFIXES) and "/" in cand
-                    and re.search(r"\.[\w]{1,6}$", cand)
+                    and " + " not in cand and "*" not in cand
+                    and re.search(r"\.[\w]{1,8}$", cand)
                     and not (root / cand).exists()):
                 findings.append(finding("dangling-feed-ref", rp, 0, cand,
                                         "feed"))

@@ -9,11 +9,11 @@ keywords: ["integrations", "connectors", "MCP", "documentation", "readiness", "p
 
 This portfolio records the current evidence for the tools and services named in the integration stewardship request. It separates what is visible in this assistant session from what is implemented in the repository, what is authenticated, and what has passed an end-to-end runtime check.
 
-**Audit performed:** 2026-11-06. **Registry update date:** 2026-11-11. Connector, account, and scan observations are a dated snapshot, not a claim of current live readiness.
+**Audit performed:** 2026-11-06. **Registry update date:** 2026-12-05. Connector, account, and scan observations are a dated snapshot, not a claim of current live readiness.
 
 ## Executive status
 
-The existing Integration Intelligence foundation is established by merged PR #4009. The current registry contained eight integrations. This expansion adds the requested portfolio as 24 separately tracked entries, including two distinct DeepWiki surfaces.
+The existing Integration Intelligence foundation is established by merged PR #4009. The current registry contains 39 separately tracked integrations. It retains the original portfolio expansion and subsequent capability additions; this update adds three CoreWeave Forge product surfaces as distinct P1 candidates.
 
 The repository remains the source of truth. Session connectors and installed skills are capabilities of this assistant environment, not automatic capabilities of GitHub Actions, Termux, other collaborators, or production.
 
@@ -56,6 +56,21 @@ The repository remains the source of truth. Session connectors and installed ski
 | Manus | Research and task tools exposed | Dispatch only bounded briefs; independently validate outputs |
 | Sixtyfour Intelligence | Company/person research tools exposed; not exercised | Require an explicit legitimate research purpose and privacy review |
 | WorkOS | Login authenticated, but no dashboard account backs it | Provisioning is blocked until a supported account setup path exists |
+| Weights & Biases Models | Official CoreWeave documentation reviewed for experiment tracking, sweeps, artifact/model lineage | Map canonical EXPERIMENT and artifact metadata through synthetic fixtures; verify export, scopes, retention and cost |
+| Weights & Biases Weave | Official W&B documentation and source repository reviewed for agent tracing, evaluations and OpenTelemetry GenAI | Map canonical JSONL/OTel to trace/session/turn/step metadata and validate evaluation lineage |
+| CoreWeave Agent Lens | Official documentation reviewed for production trace analysis, failure clusters, monitors and evaluation cases | Verify deployment, redaction, export, retention and cost with sanitized fixtures |
+
+## CoreWeave Forge product surfaces
+
+CoreWeave acquired Weights & Biases on May 5, 2025. Weights & Biases remains a named product within CoreWeave Forge. Current product surfaces include W&B Models, W&B Weave, and CoreWeave Agent Lens; Agent Lens is a separate product that complements W&B Weave.
+
+- **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management. Candidate use: join canonical EXPERIMENT records to model, dataset, and artifact versions.
+- **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation. Candidate use: inspect trace/session/turn/step lineage and reproducible evaluator runs.
+- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Candidate use: convert recurring agent failures into sanitized regression cases.
+
+All three entries remain `discovered` with `repo_adapter_planned`. Account access, deployment, export, retention, cost, and runtime validation remain pending. Canonical JSONL receipts and OpenTelemetry remain the repository's evidence and interoperability boundaries.
+
+Sources: [CoreWeave / W&B](https://www.coreweave.com/companies/weights-and-biases), [CoreWeave Forge](https://www.coreweave.com/products/coreweave-forge), [W&B Weave](https://weave-docs.wandb.ai/), [CoreWeave Agent Lens](https://coreweave.com/products/coreweave-forge/agent-lens), [W&B Models](https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models).
 
 ## DeepWiki and Devin are separate systems
 

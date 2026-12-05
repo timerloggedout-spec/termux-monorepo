@@ -207,7 +207,7 @@ class ProviderObservationTests(unittest.TestCase):
         for metric in (
             {"value": True},
             {"value": math.nan},
-            {"value": 1, "unit": "tokens with arbitrary text"},
+            {"value": 1, "unit": "tokens\\nsecret"},
             {"value": 1, "observed_at": "2026-12-04T10:00:00"},
             {"value": 1, "raw": "private"},
         ):

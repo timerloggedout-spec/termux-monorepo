@@ -217,7 +217,10 @@
           "type": "number"
         },
         "unit": {
-          "$ref": "#/$defs/identifier"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9 _./%-]{1,48}$"
         },
         "source": {
           "$ref": "#/$defs/identifier"

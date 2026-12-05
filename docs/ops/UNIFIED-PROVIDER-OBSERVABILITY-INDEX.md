@@ -137,6 +137,27 @@ AgentRouter is now a **pre-registered conditional arm** in `experiments/doe/util
 
 One dispatched/executed run = one experiment observation. A catalog/registry entry is not an executed DoE observation. AgentRouter's conditional pre-registration does not make it dispatchable. No campaign result or provider promotion may be claimed until actual run records exist. The campaign observes desk assignment; it does not mutate the desk's routing rule.
 
+
+## Temporal/provider observation bridge
+
+The shared provider contract now has a machine-readable schema at `ops/telemetry/provider-observation.schema.json` and a standard-library normalizer at `scripts/temporal/provider_observation.py`.
+
+The normalizer:
+- projects provider invocation metadata onto the allowlisted `provider-observation/v1` envelope;
+- joins authoritative `workflow_id`, `run_id`, `run_attempt`, `temporal_workflow_id`, `doe_campaign_id`, and experiment-instance identifiers supplied by the caller;
+- rejects conflicting source and caller correlation identifiers;
+- derives a deterministic SHA-256 `event_id` from canonical, non-secret identity fields;
+- preserves provider-reported scalar usage/performance metrics with source metadata;
+- normalizes timestamps to UTC and derives elapsed latency only when both timestamps exist;
+- keeps absent metrics absent and measured zero distinct from unknown;
+- exports allowlisted metadata while excluding prompts, completions, credentials, headers, arbitrary payloads, and unrecognized fields.
+
+Run the focused contract suite with `python3 -m unittest tests.test_temporal_provider_observation -v`. The CLI accepts sanitized invocation JSONL and optional authoritative correlation flags.
+
+**Integration state:** schema and normalizer are implemented on the TPO work branch; runtime emission from provider Activities, QUE producers, registered workers, and migrated schedules remains receipt-gated under issue #5632. Adapter availability establishes a contract and conversion path; it does not establish a live provider invocation or a fleet-wide Temporal execution.
+
+DoE attribution remains owned by the existing `util-1-provider-rotation` campaign and its desk-stamped dispatch rules. ATES/WTCV remains the measurement reducer; throughput and quality remain separate evidence dimensions.
+
 ## Integration sequence and acceptance gates
 
 | Phase | Deliverable | Acceptance gate |
@@ -144,7 +165,7 @@ One dispatched/executed run = one experiment observation. A catalog/registry ent
 | P0 | Consolidated inventory, schema, ownership and status | No duplicate systems of record; ForeSight existing radar/evidence spine linked |
 | P1 | AgentRouter authenticated model discovery | Adapter and unit coverage added in this PR (pending merge); owner reports key provisioned; authenticated account model observation pending; inference remains disabled pending separate admission review |
 | P2 | Quota manager and dashboard projection | Provider-specific documented signals only; unknown/stale states preserved; tests cover null/zero, resets, 401/402/429/5xx |
-| P3 | Temporal/HindSight/Provenance/Witness correlation | Shared IDs and evidence digests; independent sink failures; no prompt/secret leakage |
+| P3 | Temporal/provider correlation adapter + HindSight/Provenance/Witness correlation | Versioned schema and tested normalizer; live workflow IDs and evidence digests; independent sink failures; metadata-only export |
 | P4 | n8n/Gravitee/Platform201/Bifrost integration edges | Each edge has live evidence; no mock/console/evaluation state promoted to production |
 | P5 | DoE campaign amendment + ATES/3L0 outcome joins | Committed design + per-run records; no synthetic observations; evidence-based cull/promote |
 | P6 | Unified dashboard projection | Existing results-index remains intact; every card exposes source, observed-at, state, gaps and drill-through |

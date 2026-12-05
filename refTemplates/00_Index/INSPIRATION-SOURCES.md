@@ -100,7 +100,7 @@ Run each treatment against the repository-native baseline with shared cohort ide
 
 The official README documents agent/LLM tracing, datasets, experiments, LLM-as-a-judge metrics, PyTest evaluation, prompt/agent optimization, production monitoring, Python and TypeScript SDKs, REST APIs, and OpenTelemetry support. The source is a full multi-module platform with a Java backend, React/TypeScript frontend, SDKs, deployment assets, extensions, and test suites.
 
-The official security policy states that open-source self-hosted Opik defaults to `AUTH_ENABLED=false`; SAML, OIDC, and JWT are Enterprise features. Require an independently authenticated reverse proxy, VPN, or trusted network boundary around every OSS deployment. Treat every network-reachable caller as an administrator.
+The official security policy states that open-source self-hosted Opik defaults to `AUTH_ENABLED=false`; SAML, OIDC, and JWT are Enterprise features. Require an independently authenticated reverse proxy, VPN, or trusted network boundary around every OSS deployment. Treat every network-reachable caller as an administrator. The inspected Compose stack includes MySQL, Redis, ClickHouse, ZooKeeper, MinIO, Jaeger, and an OpenTelemetry Collector; it also contains development credentials and mutable image tags that require override/pinning before shared deployment.
 
 The upstream repository documents Docker Compose for local development/testing and Kubernetes/Helm for scalable deployments. The full stack's Android/Termux compatibility remains unverified. Keep the source pin as a read-only reference until a supported-host runtime and resource profile are proven.
 

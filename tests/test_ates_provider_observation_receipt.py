@@ -168,6 +168,17 @@ class ProviderObservationTests(unittest.TestCase):
         authorize.assert_not_called()
         complete.assert_not_called()
 
+    def test_provider_worker_is_bounded_and_client_defaults_to_preflight(self):
+        root = Path(__file__).resolve().parents[1]
+        worker = (root / "scripts/temporal/provider_invocation_worker.py").read_text()
+        client = (root / "scripts/temporal/provider_invocation_client.py").read_text()
+        self.assertIn('--exit-on-complete', worker)
+        self.assertIn('required=True', worker)
+        self.assertIn('ProviderInvocationWorkflow', worker)
+        self.assertIn('action="store_true"', client)
+        self.assertIn('default=False', client)
+        self.assertIn('TASK_QUEUE = "provider-invocation"', client)
+
     def test_provider_protocol_comes_from_registered_adapter(self):
         from scripts.temporal.provider_invocation_activity import provider_protocol
         self.assertEqual(provider_protocol("groq"), "openai-compatible")

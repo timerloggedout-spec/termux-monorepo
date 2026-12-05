@@ -54,7 +54,8 @@ async def _run(args: argparse.Namespace) -> int:
     try:
         result = await asyncio.wait_for(handle.result(), timeout=args.timeout_seconds)
     except asyncio.TimeoutError:
-        process.terminate()
+        if process.returncode is None:
+            process.terminate()
         await process.wait()
         print(json.dumps({
             "workflow_id": workflow_id,

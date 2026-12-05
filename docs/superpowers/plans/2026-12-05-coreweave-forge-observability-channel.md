@@ -98,7 +98,7 @@ python3 scripts/ci/termux_smoke.py
 | Scope registration | complete | `CCEL-008` added to proposal ITEMS; commit `e19fa73d`, later scope refinement `1d69a889` |
 | Design | complete | `3ed5b7ed` |
 | Plan | in progress | this file |
-| Product registries | pending | — |
+| Product registries | complete | 39 IDs; catalog parity; portfolio date aligned; graph 15 nodes / 29 edges / 0 unresolved endpoints. Commits: `6273880a`, `b2d34e81`, `c7eb3212`, `66058186`. Full CI validators pending. |
 | Evaluator/observability maps | pending | — |
 | FLY-034 | pending | — |
 | CLAUDE + Loopy | pending | — |

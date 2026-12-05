@@ -1,26 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T20:57:55Z",
+ "generated_at": "2026-12-05T21:22:26Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-05T20:57:48Z",
+   "queued": 1,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-05T21:22:21Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-05T20:57:15Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,27 +28,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 20,
-   "oldest_queued_at": "2026-12-05T20:57:44Z",
+   "queued": 5,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-05T21:21:24Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "hitl-control-plane-verify": 1,
+    "quota-allocation-planner": 1,
     "Foresight Evidence Spine": 1,
-    "graph-matrix-probe": 1,
-    "Agent Readability Source Contract": 1,
-    "termux smoke": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
+    "que-cadence-kick": 1,
     "DO Statement Style": 1,
-    "repo-tracking-collect": 1
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 21
+  "queued": 6,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -120,12 +111,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 2,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 32,
+  "explicit_total": 5,
+  "default_t4": 16,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

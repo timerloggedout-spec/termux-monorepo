@@ -35,6 +35,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 - Route Fleet-Swarm rename issue #5584 through registered [FLY-019 — Fleet Rename Migration](docs/ops/flywheel-comms/channels/fleet-rename-migration.md). Treat PR cross-references as context only unless GitHub identifies an explicit closing relationship.
 - Keep the [issue↔PR relationship map](docs/ops/flywheel-comms/issue-pr-map.md) separate from [FLY-022 — PR Completion](docs/ops/flywheel-comms/channels/pr-completion.md), the repository-wide open-PR census ∧ completion slate.
 - Route scoped per-PR channel creation through the [FLY-022 owner-facing channel-creation record](docs/ops/flywheel-comms/pr-channel-creation-requests.md), separate from the census. Keep per-PR channels distinct from [FLY-024 — PR Groups](docs/ops/flywheel-comms/channels/pr-groups.md). Record each assigned ID, Registry row, protocol, store, and announcement; retain proposed status until a round-trip ACK ∧ reader cadence evidence satisfy the Registry policy.
+- Route CoreWeave Forge product research ∧ adapter-evidence coordination through registered [FLY-034 — CoreWeave Forge](docs/ops/flywheel-comms/channels/coreweave-forge.md). Keep the three product surfaces distinct: W&B Models, W&B Weave, CoreWeave Agent Lens. FLY-021 retains DoE design ∧ promotion review; canonical JSONL receipts remain evidence authority; OpenTelemetry remains the interoperability boundary.
 
 ## Execution contract
 
@@ -59,3 +60,5 @@ The session ∧ lane source of truth is [`docs/ops/LANE-MATRIX.md`](docs/ops/LAN
 ## Cognitive strategy skill
 
 Use [Cognitive Strategy Engine](.agents/skills/cognitive-strategy-engine/SKILL.md) for explicit reasoning-operator selection, profile composition, falsification plans, and evidence discipline. The operator registry is [COGNITIVE-STRATEGY-OPERATORS.md](docs/ops/COGNITIVE-STRATEGY-OPERATORS.md). Keep THINK operators distinct from the TSO style taxonomy, executor identity, and manager policy. Brain Strategy remains the reasoning seam; QUE, DoE/MVT/ATES, SIE, CEEL, adaptive-wait/loopy, routing, quota, dispatch, and promotion retain their respective owner contracts.
+
+Use [repository Loopy cycles](LOOPS.md) for bounded Observe → Choose → Act → Verify → Record → Repeat work; use [adaptive-wait](.agents/skills/adaptive-wait/SKILL.md) for asynchronous runs, commit-SHA re-fetches, and terminal-state verification.

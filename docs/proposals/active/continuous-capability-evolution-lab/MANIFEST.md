@@ -15,12 +15,14 @@ related_prs:
   - 5937
   - 6051
   - 6052
+  - 6053
 related_branches:
   - feat/ceel-continuous-capability-evolution-20261111
   - feat/sim-memory-crsi-20261127
   - feat/sim-memory-final-20261127
   - docs/opik-foss-evaluation-observability-20261205
   - docs/opik-foss-evaluation-observability-final-20261205
+  - docs/opik-foss-evaluation-observability-ci-20261205
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
 ---
 

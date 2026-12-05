@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Normalize provider invocation metadata into provider-observation/v1."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from collections.abc import Mapping
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+SCHEMA = "provider-observation/v1"
+_IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$")
+_METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{0,63}$")
+_OUTCOMES = {"success", "failed", "error", "skipped", "unknown"}
+_CORRELATION_FIELDS = {
+    "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
+    "doe_campaign_id", "experiment_instance_key", "instance_key",
+}
+_NUMERIC_FIELDS = {
+    "input_tokens", "output_tokens", "total_tokens", "quota_tokens",
+    "usage_cost", "latency_ms", "time_to_first_token_ms", "tokens_per_second",
+}
+_COPY_FIELDS = {
+    "model_id", "model_id_reason", "request_id", "quota_observation_ref",
+    "http_status", "outcome", "error_class", "retry_after", "data_class",
+    "attribution_confidence",
+}
+
+
+class ObservationError(ValueError):
+    """Raised when source metadata cannot form a valid observation."""
+
+
+def _identifier(value: Any, field: str, *, required: bool = False) -> str | None:
+    if value is None and not required:
+        return None
+    if not isinstance(value, str) or not _IDENTIFIER.fullmatch(value):
+        raise ObservationError(f"{field} must be a bounded identifier")
+    return value
+
+
+def _timestamp(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value:
+        raise ObservationError(f"{field} must be a timestamp")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError("timezone required")
+    except ValueError:
+        raise ObservationError(f"{field} must be timezone-aware") from None
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _number(value: Any, field: str, *, nonnegative: bool = True) -> int | float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ObservationError(f"{field} must be numeric")
+    if not math.isfinite(value) or (nonnegative and value < 0):
+        raise ObservationError(f"{field} must be finite and non-negative")
+    return value
+
+
+def _positive_int(value: Any, field: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ObservationError(f"{field} must be a positive integer")
+    return value
+
+
+def _provider_metrics(value: Any) -> dict[str, dict[str, Any]]:
+    if value is None:
+        return {}
+    if not isinstance(value, Mapping):
+        raise ObservationError("provider_metrics must be an object")
+    result: dict[str, dict[str, Any]] = {}
+    for name, raw_metric in value.items():
+        if not isinstance(name, str) or not _METRIC_NAME.fullmatch(name):
+            raise ObservationError("provider metric name must be a bounded identifier")
+        if not isinstance(raw_metric, Mapping) or "value" not in raw_metric:
+            raise ObservationError(f"provider metric {name} requires a numeric value")
+        metric: dict[str, Any] = {
+            "value": _number(raw_metric["value"], f"provider_metrics.{name}.value", nonnegative=False)
+        }
+        for field in ("unit", "source", "provenance"):
+            if field in raw_metric and raw_metric[field] is not None:
+                metric[field] = _identifier(raw_metric[field], f"provider_metrics.{name}.{field}", required=True)
+        if raw_metric.get("observed_at") is not None:
+            metric["observed_at"] = _timestamp(raw_metric["observed_at"], f"provider_metrics.{name}.observed_at")
+        result[name] = metric
+    return result
+
+
+def normalize_observation(
+    record: Mapping[str, Any],
+    *,
+    correlation: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Project an invocation record onto the allowlisted evidence contract.
+
+    Correlation values come from the workflow/Temporal/DoE caller. Conflicting
+    source and caller identifiers raise an error for explicit reconciliation.
+    Unknown source keys are excluded from the resulting event.
+    """
+    if not isinstance(record, Mapping):
+        raise ObservationError("observation record must be an object")
+    correlation = correlation or {}
+    if not isinstance(correlation, Mapping):
+        raise ObservationError("correlation must be an object")
+    unknown_correlation = set(correlation) - _CORRELATION_FIELDS
+    if unknown_correlation:
+        raise ObservationError("correlation contains unsupported fields")
+
+    provider_id = _identifier(record.get("provider_id"), "provider_id", required=True)
+    protocol = _identifier(record.get("protocol"), "protocol", required=True)
+    started_at = _timestamp(record.get("started_at"), "started_at")
+    outcome = record.get("outcome")
+    if outcome not in _OUTCOMES:
+        raise ObservationError("outcome must use the provider-observation outcome vocabulary")
+
+    event: dict[str, Any] = {
+        "schema": SCHEMA,
+        "provider_id": provider_id,
+        "protocol": protocol,
+        "started_at": started_at,
+        "outcome": outcome,
+    }
+    if record.get("ended_at") is not None:
+        event["ended_at"] = _timestamp(record["ended_at"], "ended_at")
+        start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+        end = datetime.fromisoformat(event["ended_at"].replace("Z", "+00:00"))
+        if end < start:
+            raise ObservationError("ended_at must be at or after started_at")
+
+    for field in _COPY_FIELDS:
+        if field not in record or record[field] is None:
+            continue
+        value = record[field]
+        if field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
+            event[field] = _identifier(value, field, required=True)
+        elif field == "http_status":
+            if isinstance(value, bool) or not isinstance(value, int) or not 100 <= value <= 599:
+                raise ObservationError("http_status must be an HTTP status integer")
+            event[field] = value
+        elif field == "retry_after":
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                event[field] = _number(value, field)
+            elif isinstance(value, str) and len(value) <= 128 and re.fullmatch(r"[A-Za-z0-9,: +._-]+", value):
+                event[field] = value
+            else:
+                raise ObservationError("retry_after must be bounded numeric or HTTP-date metadata")
+        elif field == "attribution_confidence":
+            confidence = _number(value, field)
+            if confidence > 1:
+                raise ObservationError("attribution_confidence must be between 0 and 1")
+            event[field] = confidence
+        else:
+            event[field] = value
+
+    metrics = _provider_metrics(record.get("provider_metrics"))
+    if metrics:
+        event["provider_metrics"] = metrics
+
+    for field in _NUMERIC_FIELDS:
+        value = record.get(field)
+        if value is None and field in metrics:
+            value = metrics[field]["value"]
+        if value is not None:
+            event[field] = _number(value, field)
+
+    if "latency_ms" not in event and "ended_at" in event:
+        start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+        end = datetime.fromisoformat(event["ended_at"].replace("Z", "+00:00"))
+        event["latency_ms"] = round((end - start).total_seconds() * 1000, 3)
+
+    for field in sorted(_CORRELATION_FIELDS):
+        source_value = record.get(field)
+        caller_value = correlation.get(field)
+        if source_value is not None and caller_value is not None and source_value != caller_value:
+            raise ObservationError(f"{field} conflicts with authoritative correlation")
+        value = caller_value if caller_value is not None else source_value
+        if value is None:
+            continue
+        if field in {"run_id", "run_attempt"}:
+            event[field] = _positive_int(value, field)
+        else:
+            event[field] = _identifier(value, field, required=True)
+
+    if event.get("model_id") is None and "model_id" in record:
+        reason = event.get("model_id_reason")
+        if reason is None:
+            raise ObservationError("model_id_reason is required when model_id is null")
+    identity_fields = (
+        "provider_id", "model_id", "protocol", "started_at", "request_id",
+        "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
+        "doe_campaign_id", "experiment_instance_key", "instance_key",
+    )
+    identity = {key: event[key] for key in identity_fields if key in event}
+    canonical = json.dumps(identity, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    event["event_id"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return event
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", help="provider invocation metadata JSONL")
+    parser.add_argument("--output", default="provider-observations.jsonl")
+    for field in sorted(_CORRELATION_FIELDS):
+        parser.add_argument(f"--{field.replace('_', '-')}")
+    args = parser.parse_args(argv)
+    correlation = {
+        field: getattr(args, field)
+        for field in _CORRELATION_FIELDS
+        if getattr(args, field) is not None
+    }
+    if ("run_id" in correlation) != ("run_attempt" in correlation):
+        parser.error("--run-id and --run-attempt must be supplied together")
+    if "run_id" in correlation:
+        try:
+            correlation["run_id"] = int(correlation["run_id"])
+            correlation["run_attempt"] = int(correlation["run_attempt"])
+        except ValueError:
+            parser.error("--run-id and --run-attempt must be integers")
+
+    converted: list[dict[str, Any]] = []
+    source = Path(args.input)
+    for line_number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            raw = json.loads(line)
+            if not isinstance(raw, dict):
+                raise ObservationError("record must be a JSON object")
+            converted.append(normalize_observation(raw, correlation=correlation))
+        except (json.JSONDecodeError, ObservationError) as exc:
+            print(f"{source}:{line_number}: {exc}", file=sys.stderr)
+            return 2
+    target = Path(args.output)
+    target.write_text(
+        "".join(json.dumps(event, sort_keys=True, separators=(",", ":")) + "\n" for event in converted),
+        encoding="utf-8",
+    )
+    print(json.dumps({"converted": len(converted), "schema": SCHEMA}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

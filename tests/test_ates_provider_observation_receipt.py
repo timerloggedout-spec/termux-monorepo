@@ -148,6 +148,12 @@ class ProviderObservationTests(unittest.TestCase):
             "max_tokens": 16,
         }
 
+    def test_provider_protocol_comes_from_registered_adapter(self):
+        from scripts.temporal.provider_invocation_activity import provider_protocol
+        self.assertEqual(provider_protocol("groq"), "openai-compatible")
+        self.assertEqual(provider_protocol("cohere"), "cohere-v2")
+        self.assertIsNone(provider_protocol("agentrouter"))
+
     def test_provider_execution_catalog_tracks_registered_native_endpoints(self):
         catalog = provider_execution_catalog()
         self.assertEqual(catalog, tuple(sorted(research_providers.ENDPOINTS)))

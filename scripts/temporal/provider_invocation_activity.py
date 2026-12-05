@@ -28,8 +28,6 @@ def provider_execution_catalog() -> tuple[str, ...]:
 
 def provider_protocol(provider_id: str) -> str | None:
     """Return the protocol implemented by the registered native endpoint."""
-    if not isinstance(execute, bool):
-        raise ValueError("execute must be an explicit boolean")
     if provider_id not in research_providers.ENDPOINTS:
         return None
     return "cohere-v2" if provider_id == "cohere" else "openai-compatible"
@@ -200,6 +198,8 @@ def invoke_admitted_provider(
     execute: bool = False,
 ) -> dict[str, Any]:
     """Run a policy-only preflight by default; invoke only on explicit execute=True."""
+    if not isinstance(execute, bool):
+        raise ValueError("execute must be an explicit boolean")
     provider_id, requested_model, protocol, payload = _validate_request(request)
     started_at = _timestamp()
     if correlation is None:

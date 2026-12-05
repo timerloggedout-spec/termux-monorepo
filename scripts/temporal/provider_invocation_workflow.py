@@ -39,14 +39,16 @@ else:
                     retry_policy=RetryPolicy(maximum_attempts=1),
                 )
             except ActivityError:
+                safe_request = request if isinstance(request, dict) else {}
+                safe_input_correlation = correlation if isinstance(correlation, dict) else {}
                 now = workflow.now().isoformat().replace("+00:00", "Z")
-                provider_id = request.get("provider_id")
+                provider_id = safe_request.get("provider_id")
                 if not isinstance(provider_id, str) or not _SAFE_ID.fullmatch(provider_id):
                     provider_id = "unknown-provider"
-                requested_model = request.get("model_id")
+                requested_model = safe_request.get("model_id")
                 if not isinstance(requested_model, str) or not _SAFE_MODEL.fullmatch(requested_model):
                     requested_model = None
-                protocol = request.get("protocol")
+                protocol = safe_request.get("protocol")
                 if not isinstance(protocol, str) or not _SAFE_ID.fullmatch(protocol):
                     protocol = "native-mcp"
                 data_class = request.get("data_class")
@@ -65,13 +67,20 @@ else:
                 }
                 if requested_model is not None:
                     event["requested_model_id"] = requested_model
+                for field in ("selection_reason",):
+                    value = safe_request.get(field)
+                    if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", value):
+                        event[field] = value
+                dispatch_ts = safe_request.get("dispatch_ts", safe_request.get("ts"))
+                if isinstance(dispatch_ts, str):
+                    event["dispatch_ts"] = dispatch_ts
                 safe_correlation = {"temporal_workflow_id": workflow.info().workflow_id}
                 for field in ("workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key"):
-                    value = (correlation or {}).get(field)
+                    value = safe_input_correlation.get(field)
                     if isinstance(value, str) and _SAFE_ID.fullmatch(value):
                         safe_correlation[field] = value
-                run_id = (correlation or {}).get("run_id")
-                run_attempt = (correlation or {}).get("run_attempt")
+                run_id = safe_input_correlation.get("run_id")
+                run_attempt = safe_input_correlation.get("run_attempt")
                 if (
                     isinstance(run_id, int) and not isinstance(run_id, bool) and run_id > 0
                     and isinstance(run_attempt, int) and not isinstance(run_attempt, bool) and run_attempt > 0

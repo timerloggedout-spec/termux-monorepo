@@ -144,6 +144,9 @@ Docker is an execution substrate, not an evidence authority. OpenTelemetry is an
 | Radon | Python CCN/Halstead/maintainability | Python provider |
 | Langfuse | datasets/traces/experiments/scores | optional adapter |
 | Phoenix | open tracing/evaluation/datasets/experiments | optional adapter |
+| W&B Models | experiment tracking, sweeps, artifact/model lineage | optional experiment metadata adapter |
+| W&B Weave | agent traces, evaluations, datasets, framework instrumentation | optional OpenTelemetry/JSONL trace and evaluation adapter |
+| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, evaluation-case generation | optional production observability adapter |
 | Codespaces | interactive reproduction | environment surface |
 | MCP/TDQS | tool-definition quality | tool-context evaluator |
 
@@ -158,6 +161,12 @@ Providers consume the canonical cohort/event contract. They do not become the so
 - vendor-specific persistence and UX
 
 A benchmark result is evidence about the tested cohort and protocol, not a universal model-quality claim.
+
+### CoreWeave Forge adapter boundary
+
+W&B Models, W&B Weave, and CoreWeave Agent Lens are separate observational product surfaces. Models contributes experiment and artifact lineage; Weave contributes agent trace/evaluation metadata; Agent Lens contributes production failure analysis and evaluation-case curation. Agent Lens complements Weave. All three consume approved, sanitized evidence while repository-owned JSONL receipts remain canonical and OpenTelemetry remains the interoperability boundary.
+
+Record source SHA, provider/product version, cohort, dataset/scorer version, and export provenance. Apply metadata allowlists and redaction before provider ingestion. Keep raw prompts, completions, credentials, private traces, and customer data outside repository artifacts. Account access, deployment, retention, residency, export, and cost require separate validation.
 
 ## Complexity contract
 

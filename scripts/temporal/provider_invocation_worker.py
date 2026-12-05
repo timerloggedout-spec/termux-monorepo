@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import os
 import sys
 from pathlib import Path
 
@@ -20,8 +21,8 @@ from scripts.temporal.provider_invocation_workflow import ProviderInvocationWork
 TASK_QUEUE = "provider-invocation"
 
 
-async def _run(address: str, task_queue: str, workflow_id: str) -> None:
-    client = await Client.connect(address)
+async def _run(address: str, namespace: str, task_queue: str, workflow_id: str) -> None:
+    client = await Client.connect(address, namespace=namespace)
     worker = Worker(
         client,
         task_queue=task_queue,
@@ -37,11 +38,12 @@ async def _run(address: str, task_queue: str, workflow_id: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--address", default="localhost:7233")
+    parser.add_argument("--address", default=os.environ.get("TEMPORAL_ADDRESS", "localhost:7233"))
+    parser.add_argument("--namespace", default=os.environ.get("TEMPORAL_NAMESPACE", "default"))
     parser.add_argument("--task-queue", default=TASK_QUEUE)
     parser.add_argument("--exit-on-complete", required=True, metavar="WORKFLOW_ID")
     args = parser.parse_args(argv)
-    asyncio.run(_run(args.address, args.task_queue, args.exit_on_complete))
+    asyncio.run(_run(args.address, args.namespace, args.task_queue, args.exit_on_complete))
     return 0
 
 

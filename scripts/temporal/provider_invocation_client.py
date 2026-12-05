@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -36,7 +37,7 @@ async def _run(args: argparse.Namespace) -> int:
     if not _SAFE_WORKFLOW_ID.fullmatch(workflow_id):
         raise ValueError("workflow_id must be a bounded identifier")
 
-    client = await Client.connect(args.address)
+    client = await Client.connect(args.address, namespace=args.namespace)
     handle = await client.start_workflow(
         ProviderInvocationWorkflow.run,
         args=[request, correlation, args.execute],
@@ -48,6 +49,7 @@ async def _run(args: argparse.Namespace) -> int:
         sys.executable,
         str(worker_path),
         "--address", args.address,
+        "--namespace", args.namespace,
         "--task-queue", args.task_queue,
         "--exit-on-complete", workflow_id,
         stdout=asyncio.subprocess.DEVNULL,
@@ -86,7 +88,8 @@ async def _run(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--address", default="localhost:7233")
+    parser.add_argument("--address", default=os.environ.get("TEMPORAL_ADDRESS", "localhost:7233"))
+    parser.add_argument("--namespace", default=os.environ.get("TEMPORAL_NAMESPACE", "default"))
     parser.add_argument("--task-queue", default=TASK_QUEUE)
     parser.add_argument("--request-file", required=True)
     parser.add_argument("--correlation-file")

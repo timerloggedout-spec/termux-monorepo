@@ -1,25 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T05:44:53Z",
+ "generated_at": "2026-12-05T06:20:01Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-05T05:44:42Z",
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-05T06:19:49Z",
    "by_workflow_queued": {
     "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-05T05:44:31Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -30,24 +28,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-05T05:44:06Z",
+   "queued": 5,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-05T06:19:49Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 4,
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 1,
+    "que-cadence-kick": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "DO Statement Style": 1,
     "quota-allocation-planner": 1,
-    "quota-analysis": 1,
-    "Agent Readability Source Contract": 1
+    "Foresight Evidence Spine": 1,
+    "quota-analysis": 1
    }
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 19
+  "queued": 6,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -115,13 +110,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 27,
+  "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

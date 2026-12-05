@@ -224,6 +224,15 @@
     "worker": "scripts/temporal/provider_invocation_worker.py",
     "task_queue": "provider-invocation",
     "worker_lifecycle": "per_workflow_exit_on_complete",
-    "daemon_service": "disabled"
+    "daemon_service": "disabled",
+    "doe_consumer": "experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py --temporal-observations",
+    "ates_adapter": "scripts/temporal/provider_observation_ates.py::to_ates_tool_event",
+    "ates_reducer": "she.metrics.agent_throughput.reduce_events",
+    "ates_reducer_cli": "scripts/ci/reduce_agent_throughput.py",
+    "do_evidence_output": "existing util-1 records directory",
+    "ates_event_policy": "tool_call only for actual success/failed/error; preflight and unknown excluded",
+    "first_pass_success": "await downstream merge/rework evidence",
+    "missing_complexity_and_baseline": "preserve null WTCV and ATES",
+    "telemetry_store": "reuse Temporal history and existing DoE/ATES records; no new store"
   }
 }

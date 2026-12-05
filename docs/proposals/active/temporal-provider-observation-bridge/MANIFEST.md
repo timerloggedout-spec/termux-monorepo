@@ -46,7 +46,10 @@ Provider catalogue and admission → Temporal Workflow/Activity → provider inv
 - [x] Temporal observation Activity and fixture workflow smoke implemented
 - [x] Admission-gated native provider invocation Activity and preflight workflow smoke implemented
 - [x] Bounded provider invocation client and per-workflow worker implemented
-- [ ] Real provider inference receipt, QUE producer, and scheduled-worker receipts verified
+- [x] Temporal observation JSONL adapter for existing util-1 DoE auditor
+- [x] Provider-to-ATES tool-call projection and closed JSONL reducer CLI
+- [ ] First admitted public provider invocation and downstream DoE/ATES receipt verified
+- [ ] QUE/VM producer and scheduled-lane receipts verified
 - [ ] Repo gate, Siglary validator, and Termux smoke green on exact candidate SHA
 - [ ] PR merged after exact-head evidence
 

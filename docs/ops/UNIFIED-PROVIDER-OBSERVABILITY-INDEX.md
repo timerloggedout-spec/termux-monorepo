@@ -215,3 +215,23 @@ Execution contract:
 - Completion text is returned to the workflow result; prompts, completions, credentials, headers, and arbitrary error text remain outside the telemetry envelope.
 
 The adapter covers every native chat endpoint currently registered in `research_providers.ENDPOINTS`. Catalog-only candidates such as AgentRouter remain observation-only until their native endpoint and admission policy are registered. The bounded client/worker pair uses task queue `provider-invocation`; the client starts one workflow and launches a worker that exits when that workflow completes. Run `python3 scripts/temporal/provider_invocation_client.py --request-file request.json --correlation-file correlation.json` for policy preflight. Add `--execute` only for an explicitly authorized public-data invocation. The worker inherits the existing policy file and credential environment; credentials remain outside CLI arguments and receipts. The CI smoke runs policy preflight with `execute=False`; it performs zero provider inference.
+
+The provider invocation client exposes both existing reducer boundaries as JSONL streams. `--emit-observation-jsonl` projects `provider-observation/v1` into the existing util-1 auditor with `--temporal-observations -`; `--emit-ates-event-jsonl` projects actual provider-call outcomes into the closed Agent Throughput Event schema and the existing pure reducer. The DoE auditor keeps `first_pass_success` unset until merge/rework evidence arrives. The ATES projection emits a `tool_call` only for success/failed/error outcomes; preflight and unknown outcomes remain in provider-observation evidence. Task complexity and sequential baseline remain external evidence, so WTCV/ATES stay null until their required inputs exist. Both paths reuse existing reducers and records; the bridge creates no competing telemetry store.
+
+Example DoE reduction:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-observation-jsonl \
+  | python3 experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py --temporal-observations -
+```
+
+Example ATES event reduction:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-ates-event-jsonl \
+  | python3 scripts/ci/reduce_agent_throughput.py --events-file -
+```

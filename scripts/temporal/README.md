@@ -77,3 +77,25 @@ python3 scripts/temporal/provider_invocation_client.py \
 ```
 
 The client defaults to `execute=False`. Actual provider inference requires the explicit `--execute` flag, public-data request, exact-model admission, verified free account, accepted terms, active policy expiry, and provider credentials in the worker environment. The CLI keeps credentials outside arguments and telemetry.
+
+## Existing DoE and ATES reducer bridges
+
+The client streams the normalized provider event into the existing util-1 auditor:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-observation-jsonl \
+  | python3 experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py --temporal-observations -
+```
+
+The client streams the corresponding closed ATES `tool_call` event into the existing throughput reducer:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-ates-event-jsonl \
+  | python3 scripts/ci/reduce_agent_throughput.py --events-file -
+```
+
+The util-1 auditor records provider outcome separately and keeps `first_pass_success` awaiting downstream merge/rework evidence. The ATES projection emits only actual provider-call outcomes; preflight and unknown outcomes remain outside throughput scoring. Missing task complexity or sequential baseline preserves null WTCV/ATES. Both routes reuse the existing reducer contracts and records.

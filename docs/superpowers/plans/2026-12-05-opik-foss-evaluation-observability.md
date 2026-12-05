@@ -29,6 +29,8 @@
 - Metadata relocation, Opik source metadata, integration inventory, capability graph, evaluation registries, and CCEL-009 are committed to the PR branch.
 - Full fork creation and the Smods Gitlink remain pending because the authorized browser operation requires a funded TinyFish wallet; the checkout links were supplied in the chat.
 - The first test-first workflow was cancelled before the focused test executed. Final-head validation must establish the green result.
+- The context-relationship manifest is stale (last collection 2026-10-26, partial history) and its scope registry excludes `refTemplates/**`; no current graph query was available. Exact Opik/PR relationships were checked through current GitHub repository data.
+- No Termux MCP/device-info tool or local shell runner is exposed in this session. Repository edits use the GitHub APIs; repository Actions workflows provide the executable validation path.
 
 ## Review Focus
 

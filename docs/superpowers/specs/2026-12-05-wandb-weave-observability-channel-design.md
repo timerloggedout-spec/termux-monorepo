@@ -81,9 +81,9 @@ Online signals may nominate offline evaluation cases after privacy review and pr
 - **ID/name:** FLY-034 · `coreweave-forge`
 - **Store:** `docs/ops/flywheel-comms/channels/coreweave-forge.jsonl`
 - **Protocol:** `docs/ops/flywheel-comms/channels/coreweave-forge.md`
-- **Owner seat:** DoE (evaluation design) + Integration Intelligence (adapter evidence)
-- **Participants:** `chatgpt-github`, `QDesk`, `manus-cue`
-- **Cadence:** ChatGPT task-driven through the GitHub connector; QDesk event-driven through QUE; Manus Cue on-demand review. Reader-cadence proof remains pending.
+- **Owner seat:** muse-vm (Flywheel Comms owner); DoE retains evaluation-design authority through FLY-021
+- **Participants:** `muse-vm`, `chatgpt-github`, `QDesk`, `manus-cue`
+- **Cadence:** Muse VM 60-second watcher (FLY-034 leg committed to the backup snapshot; live apply and two ticks pending); ChatGPT task-driven through the GitHub connector; QDesk event-driven through a linked QUE item; Manus Cue on-demand review. Reader-cadence proof remains pending.
 - **Status:** `proposed` until round-trip ACK and reader-cadence evidence satisfy POLICY.
 
 FLY-034 carries product research findings, adapter state, evaluation receipts, coordination, and ACKs. FLY-021 retains DoE campaign design and promotion review. Existing provider, quota, dispatch, evidence, and promotion owners retain their authority.

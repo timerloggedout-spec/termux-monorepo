@@ -11,7 +11,8 @@
       "format": "GitHub issues: ###-field filings + comment stamps",
       "participants": [
         "all seats",
-        "QUE machinery (executor/watchdog)"
+        "QUE machinery (executor/watchdog)",
+        "github-actions-workflows"
       ],
       "cadence": "GitHub Actions schedule + vm que-drain-drive 15m",
       "owner_seat": "QDesk",
@@ -56,7 +57,8 @@
       "format": "JSONL append-only; published via GitHub automation to org pages",
       "participants": [
         "vm exporters (muse-vm, cue)",
-        "pages readers"
+        "pages readers",
+        "github-actions-workflows"
       ],
       "cadence": "per export event + daily repo-export-sync",
       "owner_seat": "backup lane (muse-vm)",
@@ -273,7 +275,8 @@
       "participants": [
         "muse-vm",
         "hark-vm",
-        "QUE machinery (Swarm executor)"
+        "QUE machinery (Swarm executor)",
+        "github-actions-workflows"
       ],
       "cadence": "muse-vm watcher 60s; owner seat on genre cadence",
       "owner_seat": "DoE",

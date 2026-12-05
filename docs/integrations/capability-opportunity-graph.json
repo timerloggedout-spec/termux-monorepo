@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "graph_id": "termux-monorepo.ceel.opportunity-graph",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-12-05",
   "authority": "repository-maintained-capability-index",
   "nodes": [
     {
@@ -561,6 +561,161 @@
         "doe-candidate",
         "restricted-license"
       ]
+    },
+    {
+      "id": "weights-biases-models",
+      "kind": "external_platform",
+      "name": "Weights & Biases Models",
+      "lifecycle_state": "discovered",
+      "source": {
+        "source_type": "official_documentation",
+        "locator": "https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models",
+        "revision": null,
+        "observed_at": "2026-12-05T07:50:15.237Z"
+      },
+      "capabilities": [
+        {
+          "capability_id": "model.experiment.tracking",
+          "status": "documented"
+        },
+        {
+          "capability_id": "model.artifact.lineage",
+          "status": "documented"
+        },
+        {
+          "capability_id": "model.sweep.optimization",
+          "status": "documented"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "weights-biases-models-docs-review",
+          "status": "partial",
+          "reference": "https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models",
+          "notes": "Official documentation describes experiment tracking, sweeps, artifact/model lineage and model management; account scopes, export, retention and repository runtime validation remain pending."
+        }
+      ],
+      "owner": "integration-intelligence",
+      "internal_consumers": [
+        "doe-family",
+        "agent-evaluation-lane-registry",
+        "ates"
+      ],
+      "risk_notes": [
+        "API scopes, artifact retention, export, pricing and account access require validation."
+      ],
+      "tags": [
+        "model-experiment-tracking",
+        "artifact-lineage",
+        "candidate"
+      ]
+    },
+    {
+      "id": "wandb-weave",
+      "kind": "external_platform",
+      "name": "Weights & Biases Weave",
+      "lifecycle_state": "discovered",
+      "source": {
+        "source_type": "official_documentation",
+        "locator": "https://weave-docs.wandb.ai/",
+        "revision": null,
+        "observed_at": "2026-12-05T07:50:15.237Z"
+      },
+      "capabilities": [
+        {
+          "capability_id": "llm.trace.observability",
+          "status": "documented"
+        },
+        {
+          "capability_id": "llm.experiment.evaluation",
+          "status": "documented"
+        },
+        {
+          "capability_id": "agent.session.turn.step.tracing",
+          "status": "documented"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "wandb-weave-docs-review",
+          "status": "partial",
+          "reference": "https://weave-docs.wandb.ai/",
+          "notes": "Official docs and source repository describe agent tracing, evaluations, framework integrations and OpenTelemetry conventions; account scopes, export, retention and runtime validation remain pending."
+        }
+      ],
+      "owner": "integration-intelligence",
+      "internal_consumers": [
+        "doe-family",
+        "agent-evaluation-lane-registry",
+        "ates"
+      ],
+      "risk_notes": [
+        "Trace retention, export, account scopes, redaction and pricing require validation."
+      ],
+      "tags": [
+        "agent-tracing",
+        "llm-observability",
+        "evaluation",
+        "candidate"
+      ]
+    },
+    {
+      "id": "coreweave-agent-lens",
+      "kind": "external_platform",
+      "name": "CoreWeave Agent Lens",
+      "lifecycle_state": "discovered",
+      "source": {
+        "source_type": "official_documentation",
+        "locator": "https://coreweave.com/products/coreweave-forge/agent-lens",
+        "revision": null,
+        "observed_at": "2026-12-05T07:50:15.237Z"
+      },
+      "capabilities": [
+        {
+          "capability_id": "agent.production.trace.analysis",
+          "status": "documented"
+        },
+        {
+          "capability_id": "agent.failure.clustering",
+          "status": "documented"
+        },
+        {
+          "capability_id": "agent.evaluation.case.generation",
+          "status": "documented"
+        },
+        {
+          "capability_id": "agent.custom.judges",
+          "status": "documented"
+        },
+        {
+          "capability_id": "agent.otel.ingestion",
+          "status": "documented"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "coreweave-agent-lens-docs-review",
+          "status": "partial",
+          "reference": "https://coreweave.com/products/coreweave-forge/agent-lens",
+          "notes": "Official product documentation describes production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation and OpenTelemetry/native integrations; deployment, PII redaction, export, retention, account scopes and cost remain to be validated."
+        }
+      ],
+      "owner": "integration-intelligence",
+      "internal_consumers": [
+        "doe-family",
+        "agent-evaluation-lane-registry",
+        "ates"
+      ],
+      "risk_notes": [
+        "PII redaction, deployment/data residency, retention, export, account scopes and cost require validation."
+      ],
+      "tags": [
+        "production-agent-observability",
+        "trace-analysis",
+        "evaluation",
+        "coreweave-forge",
+        "candidate"
+      ]
     }
   ],
   "edges": [
@@ -670,6 +825,79 @@
       "from": "rust-zero-drift-guardrails",
       "to": "doe-family",
       "relationship": "informs",
+      "status": "hypothesis"
+    },
+    {
+      "from": "weights-biases-models",
+      "to": "doe-family",
+      "relationship": "measures",
+      "status": "hypothesis"
+    },
+    {
+      "from": "wandb-weave",
+      "to": "doe-family",
+      "relationship": "measures",
+      "status": "hypothesis"
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "doe-family",
+      "relationship": "measures",
+      "status": "hypothesis"
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "wandb-weave",
+      "relationship": "complements",
+      "status": "documented",
+      "evidence_refs": [
+        "https://coreweave.com/products/coreweave-forge/agent-lens"
+      ]
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "weights-biases-models",
+      "relationship": "complements",
+      "status": "documented",
+      "evidence_refs": [
+        "https://coreweave.com/products/coreweave-forge/agent-lens",
+        "https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models"
+      ]
+    },
+    {
+      "from": "wandb-weave",
+      "to": "weights-biases-models",
+      "relationship": "complements",
+      "status": "hypothesis"
+    },
+    {
+      "from": "wandb-weave",
+      "to": "langfuse",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "wandb-weave",
+      "to": "phoenix",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "langfuse",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "coreweave-agent-lens",
+      "to": "phoenix",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "weights-biases-models",
+      "to": "dspy",
+      "relationship": "complements",
       "status": "hypothesis"
     }
   ]

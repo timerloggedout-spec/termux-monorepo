@@ -198,5 +198,24 @@
     "catalog discovery does not grant quota, credential, health, or runtime admission",
     "provider-observation/v1 uses the versioned JSON Schema and allowlisted Temporal correlation normalizer",
     "runtime provider emission is promoted only from authoritative Temporal Activity and producer receipts"
-  ]
+  ],
+  "provider_execution_roster": {
+    "source": "llm_api_hub.server.research_providers.ENDPOINTS",
+    "activity": "scripts/temporal/provider_invocation_activity.py::invoke_admitted_provider_activity",
+    "workflow": "scripts/temporal/provider_invocation_workflow.py::ProviderInvocationWorkflow",
+    "admission": "research-provider-admission/v1",
+    "default_mode": "preflight_only",
+    "explicit_inference_flag": "execute=true",
+    "required_data_class": "public",
+    "max_tokens": 1024,
+    "max_messages": 16,
+    "max_total_message_characters": 32000,
+    "provider_timeout_seconds": 90,
+    "temporal_activity_timeout_seconds": 120,
+    "temporal_maximum_attempts": 1,
+    "streaming": "disabled",
+    "automatic_fallback": "disabled",
+    "catalog_only_candidates": "observation_only_until_native_endpoint_and_admission_policy_are_registered",
+    "ci_smoke": "preflight_only_execute_false"
+  }
 }

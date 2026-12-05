@@ -199,3 +199,19 @@ DoE attribution remains owned by the existing `util-1-provider-rotation` campaig
 - `experiments/doe/util-1-provider-rotation/DESIGN.json` + `docs/ops/DOE-FAMILY.md` — live provider-rotation experiment contract.
 
 This document records an integration baseline. It does not assert that all integrations are credentialed, deployed, healthy, or approved for production traffic.
+
+## Temporal native provider invocation
+
+`scripts/temporal/provider_invocation_activity.py` exposes the current native execution roster through `provider_execution_catalog()`, sourced directly from `llm_api_hub.server.research_providers.ENDPOINTS`. `ProviderInvocationWorkflow` calls the hub's `research_providers.authorize` preflight or `research_providers.complete` invocation path. The hub enforces `research-provider-admission/v1` exact provider/model admission.
+
+Execution contract:
+- `execute=False` is the default and performs policy authorization only.
+- Actual inference requires an explicit `execute=True` workflow input.
+- `data_class=public` is mandatory.
+- Requests use text-only messages, at most 16 messages and 32,000 total characters, with `max_tokens ≤ 1024`.
+- The Activity uses a 90-second provider timeout; the Temporal Activity timeout is 120 seconds with `maximum_attempts=1`.
+- Streaming, automatic fallback, and automatic retries are disabled.
+- Provider/model/protocol identity, desk-stamp selection reason, dispatch timestamp, DoE identifiers, request ID, sanitized usage metrics, outcome, and Temporal workflow ID flow into the observation envelope.
+- Completion text is returned to the workflow result; prompts, completions, credentials, headers, and arbitrary error text remain outside the telemetry envelope.
+
+The adapter covers every native chat endpoint currently registered in `research_providers.ENDPOINTS`. Catalog-only candidates such as AgentRouter remain observation-only until their native endpoint and admission policy are registered. The CI smoke runs policy preflight with `execute=False`; it performs zero provider inference.

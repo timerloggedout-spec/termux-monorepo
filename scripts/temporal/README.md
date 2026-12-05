@@ -55,3 +55,11 @@ credentials.
 `provider_observation_activity.py` exposes `ProviderObservationWorkflow` and `normalize_provider_observation_activity`. Provider-specific Activities pass sanitized result metadata and DoE correlation; the adapter binds the authoritative Temporal workflow ID from ActivityInfo and emits `provider-observation/v1`.
 
 `hello_workflow.py` runs a fixture smoke with `outcome=unknown` and `data_class=test-fixture`. This validates Temporal correlation and schema conversion while keeping provider invocation and DoE scoring separate.
+
+## Admission-gated provider invocation
+
+`provider_invocation_activity.py` reads the native execution roster from `llm_api_hub.server.research_providers.ENDPOINTS` and delegates admission to `research_providers.authorize` / `research_providers.complete`. `ProviderInvocationWorkflow` uses policy preflight by default; actual inference requires an explicit `execute=True` input.
+
+The Activity enforces `data_class=public`, text-only bounded messages, `max_tokens ≤ 1024`, a 90-second provider timeout, and one Temporal Activity attempt. The provider policy supplies exact provider/model admission, free-account verification, terms acceptance, and expiry checks. Provider catalog candidates without a registered native endpoint remain observation-only.
+
+The self-host smoke uses a fixture request with `execute=False`, verifies the admission receipt, and records `inference_executed=false`.

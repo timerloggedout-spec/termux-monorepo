@@ -22,6 +22,7 @@ The research candidates should be compared as **parallel adapters/providers agai
 | Radon | Python CCN/Halstead/maintainability metrics | Python-specific complexity provider | P1 | measurement only |
 | Langfuse | traces, datasets, experiments, scores | optional experiment/eval adapter | P1 | observational; no source-of-truth authority |
 | Phoenix | open-source tracing, evals, datasets, experiments | optional experiment/eval adapter; Docker lab | P1 | observational; no source-of-truth authority |
+| Opik | Apache-2.0 full-stack LLM/agent tracing, datasets, experiments, judge metrics, PyTest, prompt/agent optimization, OpenTelemetry | optional FOSS tracing/evaluation adapter; separate frozen cohort | P1 | observational; OSS auth disabled by default; trusted network boundary and supported-host runtime proof required |
 | W&B Models | experiment tracking, sweeps, artifacts, model/dataset lineage | canonical EXPERIMENT + artifact-reference adapter | P1 | observational experiment lineage |
 | W&B Weave | existing agent traces, evaluations, datasets, OpenTelemetry GenAI/framework instrumentation | compatibility/transition path; dual-ingestion continuity check | P1 | observational; new adapter work deferred pending successor reconciliation |
 | CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, custom judges, evaluation-case generation | primary successor candidate over approved OTel/native ingestion | P1 | observational; privacy, deployment and account-entitlement validation required |

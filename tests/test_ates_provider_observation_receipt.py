@@ -243,6 +243,38 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertIsNone(metrics.wtcv_per_min)
         self.assertIsNone(metrics.ates)
 
+    def test_ates_cli_reduces_closed_event_jsonl(self):
+        event = {
+            "timestamp": "2026-12-04T10:00:02Z",
+            "event": "tool_call",
+            "tool": "provider:groq",
+            "status": "success",
+            "duration_ms": 2000,
+            "tokens_in": 7,
+            "tokens_out": 11,
+            "agent_id": "agent-a",
+            "task_id": "task-17",
+        }
+        script = Path(__file__).resolve().parents[1] / "scripts/ci/reduce_agent_throughput.py"
+        result = subprocess.run(
+            [sys.executable, str(script), "--events-file", "-"],
+            input=json.dumps(event) + "\\n",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        metrics = json.loads(result.stdout)
+        self.assertEqual(metrics["tool_actions"], 1)
+        self.assertIsNone(metrics["ates"])
+        invalid = subprocess.run(
+            [sys.executable, str(script), "--events-file", "-"],
+            input=json.dumps({**event, "prompt": "private"}) + "\\n",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(invalid.returncode, 1)
+        self.assertIn("unsupported fields", invalid.stderr)
+
     def test_provider_preflight_and_unknown_outcomes_stay_out_of_ates(self):
         for outcome in ("skipped", "unknown"):
             self.assertIsNone(to_ates_tool_event({

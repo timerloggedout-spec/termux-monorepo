@@ -10,6 +10,7 @@
 
 - **Ruling:** Expand the initial W&B Weave scope to the CoreWeave Forge product family: W&B Models, W&B Weave, and CoreWeave Agent Lens. Official CoreWeave product pages identify these as distinct surfaces and describe Agent Lens as complementary to Weave. Cost if wrong: broader review surface and maintenance overhead.
 - **Ruling:** Flywheel POLICY assigns the channel owner seat to `muse-vm`, and the 60-second reader is a hardcoded watcher leg. Register `muse-vm` as owner, add FLY-034 to the watcher script and reader prompt in `muse-vm-workspace-backup`, and retain proposed status until live deployment plus two ticks and a participant round trip. Cost if wrong: watcher snapshot and live VM state can diverge.
+- **Ruling:** Current W&B Weave docs call Agent Lens its successor and state both services receive traces without migration; the Agent Lens page calls the relationship complementary and advertises no-additional-cost use alongside Weave. Record the relationship as disputed (≟), treat Agent Lens as the successor candidate and Weave as the compatibility/transition surface, and keep a combined arm outside the experiment until clarified. Cost if wrong: one additional product-transition validation pass.
 - **Ruling:** Preserve the existing four-factor CEEL 2^4 cohort. Evaluate CoreWeave Forge in a separately preregistered comparison to preserve the original cohort's treatment identity. Cost if wrong: an additional comparison cohort and analysis pass.
 - **Ruling:** Execute through the GitHub connector against `master`. This session has no local repository checkout, native worktree tool, or Termux MCP surface; the user explicitly authorized commit-and-push, and Flywheel POLICY assigns new-channel registration to owner-authorized direct commits. Cost if wrong: less local test coverage before GitHub Actions; same-SHA CI and remote re-fetch remain mandatory.
 
@@ -39,12 +40,12 @@
 
 **Files:** `AGENT-EVALUATION-LANE-REGISTRY.md`, `AGENT-OBSERVABILITY-RESEARCH-MATRIX.md`, `AGENT-EVIDENCE-SUBSTRATE.md`, `PLATFORM-COMPARISON.md`, `DOE-FAMILY.md`.
 
-1. Add Weave and Agent Lens as separate observational evaluation/observability candidates.
+1. Add Agent Lens as the primary successor candidate and Weave as the compatibility/transition surface; record the disputed official relationship.
 2. Add W&B Models as the experiment-tracking and lineage companion.
-3. Map Weave to trace/session/turn/step and evaluation metadata; map Agent Lens to production trace analysis, failure clustering, monitors, and evaluation-case creation; map Models to experiment/artifact lineage.
-4. Define a separate native/Weave/Agent Lens/Langfuse/Phoenix comparison cohort; preserve the existing four-factor 2^4 design.
+3. Map Weave to existing trace/session/turn/step and evaluation compatibility; map Agent Lens to production trace analysis, failure clustering, monitors, and evaluation-case creation; map Models to experiment/artifact lineage.
+4. Define a separate native/Agent Lens/Weave-compatibility/Langfuse/Phoenix comparison cohort with a trace-continuity check; preserve the existing four-factor 2^4 design.
 
-**Expected:** each product has a distinct role, source, evidence state, privacy boundary, and validation question; canonical evidence and promotion authorities remain unchanged.
+**Expected:** each product has a distinct role, source, evidence state, privacy boundary, and validation question; Agent Lens is successor candidate, Weave compatibility, their relationship is explicitly disputed, and canonical evidence/promotion authorities remain unchanged.
 
 ## Task 3 — Create FLY-034
 
@@ -88,7 +89,7 @@ python3 scripts/ci/termux_smoke.py
 ## Review focus
 
 - Integration IDs/names, update dates, catalog parity, graph references, and evidence states.
-- CoreWeave product identity and separation among Models, Weave, and Agent Lens.
+- CoreWeave product identity; Models lineage role; Weave compatibility; Agent Lens successor claim; disputed complement wording and account-specific no-additional-cost entitlement.
 - FLY-034 ID allocation, exact paths, proposed status, append-only records, and response classes.
 - Privacy, source provenance, current-SHA checks, and authority boundaries.
 - CLAUDE.hum.md → CLAUDE.md projection parity and positive-form Siglary language.

@@ -98,11 +98,11 @@ python3 scripts/ci/termux_smoke.py
 
 | Task | State | Evidence |
 |---|---|---|
-| Scope registration | complete | `CCEL-008` added to proposal ITEMS; commit `e19fa73d`, later scope refinement `1d69a889` |
-| Design | complete | `3ed5b7ed` |
-| Plan | in progress | this file |
-| Product registries | complete | 39 IDs; catalog parity; portfolio date aligned; graph 15 nodes / 29 edges / 0 unresolved endpoints. Commits: `6273880a`, `b2d34e81`, `c7eb3212`, `66058186`. Full CI validators pending. |
-| Evaluator/observability maps | complete | Weave and Agent Lens are distinct observational lanes; Models supplies lineage; separate cohort preserves original 2^4 design. Commits: `9787ede6`, `43d51322`, `9ef394ff`, `aa05b6e8`, `8240d43a`, `dc55f962`. Remote file re-fetches pass; full CI validation pending. |
-| FLY-034 | complete (proposed) | Registry row, protocol, opening JSONL event, peer channel-of-record references, watcher script leg, and reader prompt committed. Live VM apply, two ticks, QUE linkage, and second-party ACK pending. Commits: `bf309da5`, `4cc532fd`, `cfc86a70` (backup repo), `5221de66` (backup repo), `5c88cb0e`, `9b11a216`, `254c8963`. |
-| CLAUDE + Loopy | complete | `LOOPS.md` saved with 63-word bounded prompt and six-step cycle; CLAUDE.hum/CLAUDE machine pair routes FLY-034 and adaptive-wait. Root projection manually checked; full pair validator pending. Commits: `2230cbf1`, `9d0aabaa`, `82b59a24`, `4d146d80`. |
+| Scope registration | complete | `CCEL-008` registered and refined for W&B Models lineage, W&B Weave compatibility, and Agent Lens successor evidence; commits `e19fa73d`, `1d69a889`, `2702dd78`. |
+| Design | complete | CoreWeave Forge product roles and disputed Weave/Agent Lens transition recorded; commits `3ed5b7ed`, `8c493afe`. |
+| Plan | in progress | Native Superpowers plan with Muse VM owner ruling, watcher snapshot, successor/compatibility discrepancy, and separate cohort; commits `17189741`, `f7fbd7b8`, `a8678b1f`; this file remains the execution ledger. |
+| Product registries | complete | 39 IDs; catalog parity; portfolio date aligned; graph 15 nodes / 30 edges / 0 unresolved endpoints. Transition states and both official relationship claims recorded. Commits: `6273880a`, `b2d34e81`, `c7eb3212`, `66058186`, `a92e2c43`, `b5f46f87`, `6be59019`, `4ee94d94`. Full CI validators pending. |
+| Evaluator/observability maps | complete | Models supplies lineage; Weave remains compatibility; Agent Lens is successor candidate; successor/complement wording is disputed; separate cohort preserves original 2^4 design. Commits: `9787ede6`, `43d51322`, `9ef394ff`, `aa05b6e8`, `8240d43a`, `dc55f962`, `cf0e406f`, `36bfcdcb`, `b3c7bc60`, `c9c80cad`, `dd4a88d8`, `1f3bd1cd`. Remote file re-fetches pass; full CI validation pending. |
+| FLY-034 | complete (proposed) | Registry row, protocol, opening JSONL event, peer channel-of-record references, watcher script leg, and reader prompt committed. Live VM apply, two ticks, QUE linkage, and second-party ACK pending. Commits: `bf309da5`, `4cc532fd`, `cfc86a70` (backup repo), `5221de66` (backup repo), `5c88cb0e`, `9b11a216`, `254c8963`, `c95a6378`, `98a09729`, `08dfae91`, `ceeea6e8` (backup repo). |
+| CLAUDE + Loopy | complete | `LOOPS.md` saved with 63-word bounded prompt and six-step cycle; CLAUDE.hum/CLAUDE machine pair routes FLY-034 and adaptive-wait. Root projection manually checked; full pair validator pending. Commits: `2230cbf1`, `9d0aabaa`, `82b59a24`, `4d146d80`, `29e37e7e`, `e8a274fe`. |
 | Final validation | pending | — |

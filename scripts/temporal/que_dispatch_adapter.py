@@ -49,7 +49,7 @@ def _timestamp(value: Any, field: str) -> datetime:
 def _git_blob_sha(path: Path) -> str:
     """Match git rev-parse HEAD:path (Git blob SHA-1; legacy stamp field says sha256)."""
     content = path.read_bytes()
-    header = b"blob " + str(len(content)).encode("ascii") + b"\\0"
+    header = b"blob " + str(len(content)).encode("ascii") + b"\0"
     return hashlib.sha1(header + content).hexdigest()
 
 

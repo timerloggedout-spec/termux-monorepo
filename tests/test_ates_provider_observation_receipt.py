@@ -168,6 +168,37 @@ class ProviderObservationTests(unittest.TestCase):
         authorize.assert_not_called()
         complete.assert_not_called()
 
+    def test_temporal_observation_projects_into_existing_util1_auditor(self):
+        observation = {
+            "event_id": "event-1",
+            "provider_id": "groq",
+            "model_id": "actual/model",
+            "requested_model_id": "fixture/model",
+            "protocol": "openai-compatible",
+            "selection_reason": "desk-rotation",
+            "dispatch_ts": "2026-12-04T10:00:00Z",
+            "doe_campaign_id": "util-1-provider-rotation",
+            "experiment_instance_key": "unit-17",
+            "temporal_workflow_id": "provider-invocation/unit-17",
+            "outcome": "success",
+            "input_tokens": 7,
+            "output_tokens": 11,
+            "provider_metrics": {"cache_read_tokens": {"value": 2, "observed_at": "2026-12-04T10:00:02Z"}},
+        }
+        row, reason = _UTIL1_AUDITOR.temporal_event_to_dispatch(observation)
+        self.assertIsNone(reason)
+        self.assertEqual(row["provider"], "groq")
+        self.assertEqual(row["ts"], "2026-12-04T10:00:00Z")
+        self.assertEqual(row["selection_reason"], "desk-rotation")
+        self.assertEqual(row["provider_outcome"], "success")
+        self.assertEqual(row["requested_model_id"], "fixture/model")
+        self.assertNotIn("first_pass_success", row)
+
+    def test_temporal_preflight_and_unknown_events_are_flagged(self):
+        base = {"event_id": "event-2", "doe_campaign_id": "util-1-provider-rotation"}
+        self.assertEqual(_UTIL1_AUDITOR.temporal_event_to_dispatch({**base, "outcome": "skipped"})[1], "provider_invocation_skipped")
+        self.assertEqual(_UTIL1_AUDITOR.temporal_event_to_dispatch({**base, "outcome": "unknown"})[1], "activity_outcome_unknown")
+
     def test_provider_observation_projects_to_existing_ates_tool_event(self):
         observation = {
             "provider_id": "groq",

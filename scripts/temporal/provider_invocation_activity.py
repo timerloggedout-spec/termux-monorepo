@@ -327,8 +327,9 @@ def invoke_admitted_provider(
                 request, provider_id=provider_id, model_id=None,
                 model_id_reason="provider-response-model-unavailable", protocol=protocol,
                 started_at=started_at, ended_at=ended_at, outcome="error",
-                error_class="invalid_response_shape", response=response if isinstance(response, Mapping) else None,
-                            )
+                error_class="invalid_response_shape",
+                response=response if isinstance(response, Mapping) else None,
+            )
             return _workflow_result("failed", None, event, corr)
         actual_model = response.get("model")
         model_id = actual_model if isinstance(actual_model, str) and _SAFE_MODEL.fullmatch(actual_model) else None

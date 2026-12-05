@@ -63,6 +63,41 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertNotIn("raw_response", event)
         self.assertEqual(len(event["event_id"]), 64)
 
+    def test_desk_stamp_aliases_and_reason_are_preserved(self):
+        event = normalize_observation({
+            "provider": "agentrouter",
+            "model_id": "vendor/model-a",
+            "protocol": "openai-compatible",
+            "started_at": "2026-12-04T10:00:01Z",
+            "ts": "2026-12-04T10:00:00Z",
+            "selection_reason": "desk-rotation",
+            "outcome": "success",
+        })
+        self.assertEqual(event["provider_id"], "agentrouter")
+        self.assertEqual(event["dispatch_ts"], "2026-12-04T10:00:00Z")
+        self.assertEqual(event["selection_reason"], "desk-rotation")
+
+    def test_provider_auditor_metric_shape_is_normalized(self):
+        event = normalize_observation({
+            "provider_id": "agentrouter",
+            "protocol": "openai-compatible",
+            "started_at": "2026-12-04T10:00:00Z",
+            "outcome": "success",
+            "provider_metrics": {
+                "cache_read_tokens": {
+                    "value": 9,
+                    "unit": "tokens",
+                    "source_timestamp": "2026-12-04T10:00:00Z",
+                    "provenance": "provider_reported",
+                },
+                "authorization_header": {"value": 1},
+                "latency:region": 4.2,
+            },
+        })
+        self.assertEqual(event["provider_metrics"]["cache_read_tokens"]["observed_at"], "2026-12-04T10:00:00Z")
+        self.assertEqual(event["provider_metrics"]["latency:region"]["value"], 4.2)
+        self.assertNotIn("authorization_header", event["provider_metrics"])
+
     def test_catalog_identifiers_accept_snake_case(self):
         event = normalize_observation({
             "provider_id": "azure_openai",

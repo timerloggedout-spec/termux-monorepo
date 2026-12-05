@@ -100,7 +100,7 @@
     "provider_metrics": {
       "type": "object",
       "propertyNames": {
-        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
       },
       "additionalProperties": {
         "$ref": "#/$defs/providerMetric"
@@ -145,6 +145,16 @@
       "type": "number",
       "minimum": 0,
       "maximum": 1
+    },
+    "selection_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/ -]{0,127}$"
+    },
+    "dispatch_ts": {
+      "type": "string",
+      "format": "date-time"
     }
   },
   "allOf": [

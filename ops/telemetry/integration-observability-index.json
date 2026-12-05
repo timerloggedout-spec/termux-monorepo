@@ -120,7 +120,9 @@
       "temporal_workflow_id",
       "request_id",
       "doe_campaign_id",
-      "experiment_instance_key"
+      "experiment_instance_key",
+      "selection_reason",
+      "dispatch_ts"
     ],
     "usage_fields": [
       "input_tokens",
@@ -143,7 +145,7 @@
       "private_context",
       "unredacted_errors"
     ],
-    "provider_metric_passthrough": "Preserve additional provider-reported usage/quota/performance metric names and values in a sanitized allowlisted metrics object with source and observed_at; do not synthesize absent metrics.",
+    "provider_metric_passthrough": "Preserve sanitized numeric values, metric names, optional units, source timestamps (normalized to observed_at), and provenance; exclude sensitive metric names and payload fields.",
     "schema_file": "ops/telemetry/provider-observation.schema.json",
     "normalizer": "scripts/temporal/provider_observation.py",
     "normalizer_state": "implemented_on_tpo_branch",

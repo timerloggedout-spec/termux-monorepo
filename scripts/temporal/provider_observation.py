@@ -15,7 +15,12 @@ from typing import Any
 
 SCHEMA = "provider-observation/v1"
 _IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$")
-_METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{0,63}$")
+_METRIC_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,127}$")
+_METRIC_DENY = re.compile(
+    r"(?:secret|credential|authorization|api[_-]?key|prompt|completion|"
+    r"request[_-]?body|response[_-]?body|header|cookie)", re.IGNORECASE
+)
+_METRIC_UNIT = re.compile(r"^[A-Za-z0-9 _./%-]{1,48}$")
 _OUTCOMES = {"success", "failed", "error", "skipped", "unknown"}
 _CORRELATION_FIELDS = {
     "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
@@ -28,7 +33,7 @@ _NUMERIC_FIELDS = {
 _COPY_FIELDS = {
     "model_id", "model_id_reason", "request_id", "quota_observation_ref",
     "http_status", "outcome", "error_class", "retry_after", "data_class",
-    "attribution_confidence",
+    "attribution_confidence", "selection_reason",
 }
 
 
@@ -79,18 +84,32 @@ def _provider_metrics(value: Any) -> dict[str, dict[str, Any]]:
     for name, raw_metric in value.items():
         if not isinstance(name, str) or not _METRIC_NAME.fullmatch(name):
             raise ObservationError("provider metric name must be a bounded identifier")
-        if not isinstance(raw_metric, Mapping) or "value" not in raw_metric:
+        if _METRIC_DENY.search(name):
+            continue
+        source_metric = raw_metric if isinstance(raw_metric, Mapping) else {"value": raw_metric}
+        allowed = {"value", "unit", "source", "observed_at", "source_timestamp", "timestamp", "provenance"}
+        if "value" not in source_metric:
             raise ObservationError(f"provider metric {name} requires a numeric value")
-        if set(raw_metric) - {"value", "unit", "source", "observed_at", "provenance"}:
+        if set(source_metric) - allowed:
             raise ObservationError(f"provider metric {name} contains unsupported metadata")
         metric: dict[str, Any] = {
-            "value": _number(raw_metric["value"], f"provider_metrics.{name}.value", nonnegative=False)
+            "value": _number(source_metric["value"], f"provider_metrics.{name}.value", nonnegative=False)
         }
-        for field in ("unit", "source", "provenance"):
-            if field in raw_metric and raw_metric[field] is not None:
-                metric[field] = _identifier(raw_metric[field], f"provider_metrics.{name}.{field}", required=True)
-        if raw_metric.get("observed_at") is not None:
-            metric["observed_at"] = _timestamp(raw_metric["observed_at"], f"provider_metrics.{name}.observed_at")
+        if source_metric.get("unit") is not None:
+            unit = source_metric["unit"]
+            if not isinstance(unit, str) or not _METRIC_UNIT.fullmatch(unit):
+                raise ObservationError(f"provider_metrics.{name}.unit must be a bounded unit label")
+            metric["unit"] = unit
+        for field in ("source", "provenance"):
+            if source_metric.get(field) is not None:
+                metric[field] = _identifier(source_metric[field], f"provider_metrics.{name}.{field}", required=True)
+        observed_at = (
+            source_metric.get("observed_at")
+            or source_metric.get("source_timestamp")
+            or source_metric.get("timestamp")
+        )
+        if observed_at is not None:
+            metric["observed_at"] = _timestamp(observed_at, f"provider_metrics.{name}.observed_at")
         result[name] = metric
     return result
 
@@ -115,9 +134,15 @@ def normalize_observation(
     if unknown_correlation:
         raise ObservationError("correlation contains unsupported fields")
 
-    provider_id = _identifier(record.get("provider_id"), "provider_id", required=True)
+    provider_value = record.get("provider_id", record.get("provider"))
+    if record.get("provider_id") is not None and record.get("provider") is not None and record["provider_id"] != record["provider"]:
+        raise ObservationError("provider conflicts with provider_id")
+    provider_id = _identifier(provider_value, "provider_id", required=True)
     protocol = _identifier(record.get("protocol"), "protocol", required=True)
     started_at = _timestamp(record.get("started_at"), "started_at")
+    dispatch_value = record.get("dispatch_ts", record.get("ts"))
+    if record.get("dispatch_ts") is not None and record.get("ts") is not None and record["dispatch_ts"] != record["ts"]:
+        raise ObservationError("ts conflicts with dispatch_ts")
     outcome = record.get("outcome")
     if outcome not in _OUTCOMES:
         raise ObservationError("outcome must use the provider-observation outcome vocabulary")
@@ -129,6 +154,8 @@ def normalize_observation(
         "started_at": started_at,
         "outcome": outcome,
     }
+    if dispatch_value is not None:
+        event["dispatch_ts"] = _timestamp(dispatch_value, "dispatch_ts")
     if record.get("ended_at") is not None:
         event["ended_at"] = _timestamp(record["ended_at"], "ended_at")
         start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
@@ -144,7 +171,11 @@ def normalize_observation(
                 event["model_id"] = None
             continue
         value = record[field]
-        if field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
+        if field == "selection_reason":
+            if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/ -]{0,127}", value):
+                raise ObservationError("selection_reason must be a bounded safe label")
+            event[field] = value
+        elif field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
             event[field] = _identifier(value, field, required=True)
         elif field == "http_status":
             if isinstance(value, bool) or not isinstance(value, int) or not 100 <= value <= 599:
@@ -204,6 +235,7 @@ def normalize_observation(
         "provider_id", "model_id", "protocol", "started_at", "request_id",
         "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
         "doe_campaign_id", "experiment_instance_key", "instance_key",
+        "dispatch_ts", "selection_reason",
     )
     identity = {key: event[key] for key in identity_fields if key in event}
     canonical = json.dumps(identity, sort_keys=True, separators=(",", ":"), ensure_ascii=False)

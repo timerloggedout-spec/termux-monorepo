@@ -144,10 +144,10 @@ The shared provider contract now has a machine-readable schema at `ops/telemetry
 
 The normalizer:
 - projects provider invocation metadata onto the allowlisted `provider-observation/v1` envelope;
-- joins authoritative `workflow_id`, `run_id`, `run_attempt`, `temporal_workflow_id`, `doe_campaign_id`, and experiment-instance identifiers supplied by the caller;
+- joins authoritative `workflow_id`, `run_id`, `run_attempt`, `temporal_workflow_id`, `doe_campaign_id`, and experiment-instance identifiers supplied by the caller; accepts the desk auditor's `provider` and `ts` aliases and preserves `selection_reason`/`dispatch_ts`;
 - rejects conflicting source and caller correlation identifiers;
 - derives a deterministic SHA-256 `event_id` from canonical, non-secret identity fields;
-- preserves provider-reported scalar usage/performance metrics with source metadata;
+- preserves provider-reported scalar usage/performance metrics with source metadata; accepts the existing auditor's `source_timestamp` shape and normalizes it to `observed_at`;
 - normalizes timestamps to UTC and derives elapsed latency only when both timestamps exist;
 - keeps absent metrics absent and measured zero distinct from unknown;
 - exports allowlisted metadata while excluding prompts, completions, credentials, headers, arbitrary payloads, and unrecognized fields.

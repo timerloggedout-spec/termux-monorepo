@@ -13,7 +13,7 @@
 | Braintrust | Dataset/evaluation/experiment and scoring | Newly registered; not runtime-verified | Dataset/version semantics, scorer reproducibility, experiment lineage, API/export, deployment and pricing |
 | Phoenix (Arize) | Existing open/self-hosted tracing/evaluation comparator | Existing evaluator-lane entry; observational | Version, storage/retention, instrumentation compatibility, evaluation reproducibility and operating cost |
 | W&B Models | Experiment tracking, sweeps, artifact/model lineage and model management | Discovered P1 companion; runtime-unverified | Run/project/artifact identity, dataset/model lineage, export, scopes, retention and cost |
-| W&B Weave | Agent traces, evaluations, datasets and framework instrumentation | Discovered P1 candidate; runtime-unverified | Session/turn/step mapping, OpenTelemetry ingestion, dataset/scorer lineage, redaction, export and cost |
+| W&B Weave | Existing agent traces, evaluations, datasets and framework instrumentation | P1 compatibility/transition surface; Weave docs call Agent Lens successor (≟) | Dual-ingestion continuity, session/turn/step mapping, OpenTelemetry, dataset/scorer lineage, redaction, export and cost |
 | CoreWeave Agent Lens | Production trace analysis, failure clustering, monitors, custom judges and evaluation-case generation | Discovered P1 candidate; complementary to Weave | OpenTelemetry/native ingestion, deployment, PII redaction, residency, export, retention and cost |
 | Repository-native baseline | Git-pinned prompts/config, redacted JSONL receipts, local cohorts, ATES/DoE | Canonical evidence authority | Confirm native capability and fixture coverage |
 
@@ -28,13 +28,12 @@ Use a separate, preregistered multi-arm cohort alongside the existing four-facto
 | Arm | Treatment | Purpose |
 |---|---|---|
 | F0 | Repository-native JSONL + OpenTelemetry | Canonical baseline |
-| F1 | W&B Weave | Agent trace/evaluation coverage |
-| F2 | CoreWeave Agent Lens | Production failure analysis and evaluation-case curation |
-| F3 | W&B Weave + Agent Lens | Measure complementary value and interaction |
-| F4 | Langfuse | Existing tracing/evaluation comparator |
-| F5 | Phoenix | Existing open/self-hosted tracing/evaluation comparator |
+| F1 | CoreWeave Agent Lens | Primary successor candidate for production failure analysis and evaluation-case curation |
+| F2 | W&B Weave compatibility path | Existing trace/evaluation continuity baseline |
+| F3 | Langfuse | Existing tracing/evaluation comparator |
+| F4 | Phoenix | Existing open/self-hosted tracing/evaluation comparator |
 
-W&B Models is a supporting lineage factor for run, model, dataset, and artifact identity; it remains separately measured from the agent-observability arms. Freeze the task cohort, runtime, toolset, evaluator rubric, version identities, and cost ceiling before execution. Use sanitized synthetic fixtures for adapter feasibility and privacy tests before any account connection or customer-data path.
+W&B Models is a supporting lineage factor for run, model, dataset, and artifact identity; it remains separately measured from the agent-observability arms. Current W&B Weave docs call Agent Lens its successor and state both services receive trace data without migration. The Agent Lens page calls the relationship complementary and advertises no-additional-cost use alongside Weave (≟). Run a dual-ingestion continuity check across both services, but keep a combined Weave + Agent Lens treatment outside the experiment until the relationship is resolved. Confirm account-specific entitlements before budget decisions. Freeze the task cohort, runtime, toolset, evaluator rubric, version identities, and cost ceiling before execution. Use sanitized synthetic fixtures for adapter feasibility and privacy tests before any account connection or customer-data path.
 
 The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 design remains unchanged. The Forge extension receives its own assignment, receipts, analysis, and held-out confirmation under the existing DoE/ATES contracts.
 

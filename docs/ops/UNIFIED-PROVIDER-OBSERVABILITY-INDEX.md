@@ -152,7 +152,7 @@ The normalizer:
 - keeps absent metrics absent and measured zero distinct from unknown;
 - exports allowlisted metadata while excluding prompts, completions, credentials, headers, arbitrary payloads, and unrecognized fields.
 
-Run the focused contract suite with `python3 -m unittest tests.test_temporal_provider_observation -v`. The CLI accepts sanitized invocation JSONL and optional authoritative correlation flags.
+Run the focused contract suite with `python3 -m unittest discover -s tests -p 'test_ates_provider_observation_receipt.py' -v`. The repository's existing ATES receipt gate executes this suite. The CLI accepts sanitized invocation JSONL and optional authoritative correlation flags.
 
 **Integration state:** schema and normalizer are implemented on the TPO work branch; runtime emission from provider Activities, QUE producers, registered workers, and migrated schedules remains receipt-gated under issue #5632. Adapter availability establishes the contract and conversion path; live provider invocation and fleet-wide Temporal execution require authoritative execution receipts.
 

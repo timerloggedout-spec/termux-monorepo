@@ -530,12 +530,12 @@
       "category": "agent-tracing-and-evaluation",
       "priority": "P1",
       "discovery_state": "discovered",
-      "session_evidence": "Official W&B Weave documentation and source repository reviewed for agent tracing, evaluations, SDK integrations and OpenTelemetry GenAI conventions; no account connection or repository runtime adapter was verified in this session.",
+      "session_evidence": "Current W&B Weave documentation identifies CoreWeave Agent Lens as its successor and states both services receive agent tracing data without migration; the current Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Official statements conflict on the relationship (≟); account/runtime adapter validation remains pending.",
       "repo_skill_path": null,
-      "repo_adapter_state": "repo_adapter_planned",
-      "authority": "observational-agent-tracing-and-evaluation-candidate",
+      "repo_adapter_state": "repo_adapter_compatibility_only",
+      "authority": "observational-agent-tracing-compatibility",
       "write_boundary": "Metadata-first. Allowlist trace metadata, span/session/turn/step IDs, hashes and evaluator versions. Keep raw prompts, completions, private traces and customer data outside repository artifacts; account writes require separate scoped authorization.",
-      "next_step": "Map canonical JSONL/OTel events to Weave trace/session/turn/step fields; validate evaluation dataset/scorer lineage, export, redaction and cost with synthetic fixtures.",
+      "next_step": "Preserve existing W&B Weave trace compatibility; verify dual-ingestion parity and migration continuity to Agent Lens; reconcile the official successor-versus-complement wording; limit new Weave work to compatibility support.",
       "sensitivity": "trace-and-evaluation-metadata"
     },
     {
@@ -544,12 +544,12 @@
       "category": "production-agent-observability",
       "priority": "P1",
       "discovery_state": "discovered",
-      "session_evidence": "Official CoreWeave Agent Lens and Forge pages reviewed for trace analysis, failure clustering, monitors, custom judges, evaluation-case generation and OpenTelemetry/native ingestion; no account, deployment or repository runtime adapter was verified in this session.",
+      "session_evidence": "Official CoreWeave Agent Lens and Forge pages reviewed for trace analysis, failure clustering, monitors, custom judges, evaluation-case generation and OpenTelemetry/native ingestion. W&B Weave docs call Agent Lens the successor; the Agent Lens page describes it as complementary and advertises no-additional-cost use alongside Weave. Relationship and account-specific entitlement remain disputed/unverified.",
       "repo_skill_path": null,
       "repo_adapter_state": "repo_adapter_planned",
-      "authority": "observational-production-agent-observability-candidate",
+      "authority": "primary-agent-observability-successor-candidate",
       "write_boundary": "Metadata-first. Use synthetic fixtures while validating PII redaction, deployment, retention, export, account scope and cost. Keep raw customer traces and private payloads outside repository artifacts.",
-      "next_step": "Verify OpenTelemetry ingestion, deployment/data residency, redaction, failure-cluster export, evaluation-case lineage and cost; map results to canonical evidence.",
+      "next_step": "Validate Agent Lens OpenTelemetry/native ingestion, failure clustering, custom judges, evaluation-case curation, PII redaction, deployment/residency, export/retention/cost; verify trace continuity with existing Weave and confirm account-specific entitlement.",
       "sensitivity": "production-agent-trace-metadata"
     }
   ]

@@ -31,7 +31,7 @@ _NUMERIC_FIELDS = {
     "usage_cost", "latency_ms", "time_to_first_token_ms", "tokens_per_second",
 }
 _COPY_FIELDS = {
-    "model_id", "model_id_reason", "request_id", "quota_observation_ref",
+    "model_id", "model_id_reason", "requested_model_id", "request_id", "quota_observation_ref",
     "http_status", "outcome", "error_class", "retry_after", "data_class",
     "attribution_confidence", "selection_reason",
 }
@@ -179,7 +179,7 @@ def normalize_observation(
             if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", value):
                 raise ObservationError("selection_reason must be a bounded safe label")
             event[field] = value
-        elif field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
+        elif field in {"model_id", "model_id_reason", "requested_model_id", "request_id", "quota_observation_ref", "error_class", "data_class"}:
             event[field] = _identifier(value, field, required=True)
         elif field == "http_status":
             if isinstance(value, bool) or not isinstance(value, int) or not 100 <= value <= 599:
@@ -239,7 +239,7 @@ def normalize_observation(
     elif "model_id_reason" in event:
         raise ObservationError("model_id_reason is reserved for an unknown model_id")
     identity_fields = (
-        "provider_id", "model_id", "protocol", "started_at", "request_id",
+        "provider_id", "model_id", "requested_model_id", "protocol", "started_at", "request_id",
         "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
         "doe_campaign_id", "experiment_instance_key", "instance_key",
         "dispatch_ts", "selection_reason",

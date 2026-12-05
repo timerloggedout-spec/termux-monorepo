@@ -64,6 +64,19 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertNotIn("raw_response", event)
         self.assertEqual(len(event["event_id"]), 64)
 
+    def test_requested_model_identity_is_preserved_separately(self):
+        event = normalize_observation({
+            "provider_id": "groq",
+            "model_id": None,
+            "model_id_reason": "preflight-only",
+            "requested_model_id": "fixture/model",
+            "protocol": "openai-compatible",
+            "started_at": "2026-12-04T10:00:00Z",
+            "outcome": "skipped",
+        })
+        self.assertIsNone(event["model_id"])
+        self.assertEqual(event["requested_model_id"], "fixture/model")
+
     def test_desk_stamp_aliases_and_reason_are_preserved(self):
         event = normalize_observation({
             "provider": "agentrouter",

@@ -1,6 +1,6 @@
 # Opik FOSS Evaluation & Observability Integration
 
-**Status:** operator-approved scope; implementation in progress  
+**Status:** operator-approved; metadata and candidate records committed in draft PR #6052; full customized fork and Smods pin pending  
 **Reviewed:** 2026-12-05  
 **Work item:** CCEL-009  
 **Upstream:** https://github.com/comet-ml/opik  

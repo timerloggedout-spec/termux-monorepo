@@ -24,7 +24,7 @@ A bounded loop for admitting the full Opik source into the repository's metadata
 
 **Prompt:**
 
-> Observe CCEL-009, PR #6052, the exact Opik upstream revision, the customized fork, Smods Gitlink, and current-head validation. Choose the highest-value open evidence gap. Make one reversible metadata, provenance, security, or compatibility change. Verify source/license preservation, graph and portfolio schemas, submodule URL/Gitlink parity, authenticated deployment boundary, and same-SHA CI. Record the result and remaining owner. Repeat with adaptive-wait; stop at success, idempotent, blocked, approval-required, exhausted, or stagnated.
+> Observe CCEL-009, PR #6053, the exact Opik upstream revision, the customized fork, Smods Gitlink, and current-head validation. Choose the highest-value open evidence gap. Make one reversible metadata, provenance, security, or compatibility change. Verify source/license preservation, graph and portfolio schemas, submodule URL/Gitlink parity, authenticated deployment boundary, and same-SHA CI. Record the result and remaining owner. Repeat with adaptive-wait; stop at success, idempotent, blocked, approval-required, exhausted, or stagnated.
 
 **Cycle:** Observe → Choose → Act → Verify → Record → Repeat or stop.
 

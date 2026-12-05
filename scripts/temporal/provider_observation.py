@@ -134,13 +134,17 @@ def normalize_observation(
     if unknown_correlation:
         raise ObservationError("correlation contains unsupported fields")
 
-    provider_value = record.get("provider_id", record.get("provider"))
+    provider_value = record.get("provider_id")
+    if provider_value is None:
+        provider_value = record.get("provider")
     if record.get("provider_id") is not None and record.get("provider") is not None and record["provider_id"] != record["provider"]:
         raise ObservationError("provider conflicts with provider_id")
     provider_id = _identifier(provider_value, "provider_id", required=True)
     protocol = _identifier(record.get("protocol"), "protocol", required=True)
     started_at = _timestamp(record.get("started_at"), "started_at")
-    dispatch_value = record.get("dispatch_ts", record.get("ts"))
+    dispatch_value = record.get("dispatch_ts")
+    if dispatch_value is None:
+        dispatch_value = record.get("ts")
     if record.get("dispatch_ts") is not None and record.get("ts") is not None and record["dispatch_ts"] != record["ts"]:
         raise ObservationError("ts conflicts with dispatch_ts")
     outcome = record.get("outcome")
@@ -172,7 +176,7 @@ def normalize_observation(
             continue
         value = record[field]
         if field == "selection_reason":
-            if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/ -]{0,127}", value):
+            if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", value):
                 raise ObservationError("selection_reason must be a bounded safe label")
             event[field] = value
         elif field in {"model_id", "model_id_reason", "request_id", "quota_observation_ref", "error_class", "data_class"}:
@@ -211,6 +215,9 @@ def normalize_observation(
         start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
         end = datetime.fromisoformat(event["ended_at"].replace("Z", "+00:00"))
         event["latency_ms"] = round((end - start).total_seconds() * 1000, 3)
+
+    if ("run_id" in correlation) != ("run_attempt" in correlation):
+        raise ObservationError("run_id and run_attempt must be supplied together")
 
     for field in sorted(_CORRELATION_FIELDS):
         source_value = record.get(field)

@@ -77,6 +77,21 @@ class ProviderObservationTests(unittest.TestCase):
         self.assertEqual(event["dispatch_ts"], "2026-12-04T10:00:00Z")
         self.assertEqual(event["selection_reason"], "desk-rotation")
 
+    def test_conflicting_desk_stamp_aliases_fail_closed(self):
+        with self.assertRaisesRegex(ObservationError, "provider conflicts"):
+            normalize_observation({
+                "provider_id": "provider-a",
+                "provider": "provider-b",
+                "protocol": "native-mcp",
+                "started_at": "2026-12-04T10:00:00Z",
+                "outcome": "success",
+            })
+        with self.assertRaisesRegex(ObservationError, "run_id and run_attempt"):
+            normalize_observation(
+                self.base(),
+                correlation={"run_id": 123},
+            )
+
     def test_provider_auditor_metric_shape_is_normalized(self):
         event = normalize_observation({
             "provider_id": "agentrouter",

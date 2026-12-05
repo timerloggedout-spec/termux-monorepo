@@ -148,6 +148,26 @@ class ProviderObservationTests(unittest.TestCase):
             "max_tokens": 16,
         }
 
+    def test_provider_metadata_and_correlation_validate_before_inference(self):
+        request = self.provider_request()
+        request["selection_reason"] = "unsafe\\nreason"
+        with patch.object(research_providers, "authorize") as authorize, \
+             patch.object(research_providers, "complete") as complete:
+            with self.assertRaisesRegex(ValueError, "selection_reason"):
+                invoke_admitted_provider(request, workflow_id="temporal/preflight/3", execute=True)
+        authorize.assert_not_called()
+        complete.assert_not_called()
+
+        with patch.object(research_providers, "authorize") as authorize, \
+             patch.object(research_providers, "complete") as complete:
+            with self.assertRaisesRegex(ValueError, "run_id and run_attempt"):
+                invoke_admitted_provider(
+                    self.provider_request(), {"run_id": 123},
+                    workflow_id="temporal/preflight/4", execute=True
+                )
+        authorize.assert_not_called()
+        complete.assert_not_called()
+
     def test_provider_protocol_comes_from_registered_adapter(self):
         from scripts.temporal.provider_invocation_activity import provider_protocol
         self.assertEqual(provider_protocol("groq"), "openai-compatible")

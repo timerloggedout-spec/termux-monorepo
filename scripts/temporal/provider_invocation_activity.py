@@ -37,6 +37,53 @@ def _timestamp() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _validate_timestamp(value: Any, field: str) -> None:
+    if not isinstance(value, str):
+        raise ValueError(f"{field} must be a timezone-aware timestamp")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError("timezone required")
+    except ValueError:
+        raise ValueError(f"{field} must be a timezone-aware timestamp") from None
+
+
+def _validate_correlation(
+    correlation: Mapping[str, Any] | None,
+    workflow_id: str,
+) -> dict[str, Any]:
+    if not isinstance(workflow_id, str) or not _SAFE_ID.fullmatch(workflow_id):
+        raise ValueError("ActivityInfo.workflow_id must be a bounded identifier")
+    if correlation is None:
+        result: dict[str, Any] = {}
+    elif isinstance(correlation, Mapping):
+        result = dict(correlation)
+    else:
+        raise ValueError("correlation must be an object")
+    allowed = {
+        "workflow_id", "run_id", "run_attempt", "temporal_workflow_id",
+        "doe_campaign_id", "experiment_instance_key", "instance_key",
+    }
+    if set(result) - allowed:
+        raise ValueError("correlation contains unsupported fields")
+    supplied_id = result.get("temporal_workflow_id")
+    if supplied_id is not None and supplied_id != workflow_id:
+        raise ValueError("temporal_workflow_id conflicts with ActivityInfo")
+    result["temporal_workflow_id"] = workflow_id
+    for field in ("workflow_id", "temporal_workflow_id", "doe_campaign_id", "experiment_instance_key", "instance_key"):
+        value = result.get(field)
+        if value is not None and (not isinstance(value, str) or not _SAFE_ID.fullmatch(value)):
+            raise ValueError(f"{field} must be a bounded identifier")
+    if ("run_id" in result) != ("run_attempt" in result):
+        raise ValueError("run_id and run_attempt must be supplied together")
+    for field in ("run_id", "run_attempt"):
+        if field in result and (
+            isinstance(result[field], bool) or not isinstance(result[field], int) or result[field] < 1
+        ):
+            raise ValueError(f"{field} must be a positive integer")
+    return result
+
+
 def _safe_number(value: Any) -> bool:
     return (
         isinstance(value, (int, float))
@@ -71,6 +118,20 @@ def _validate_request(request: Mapping[str, Any]) -> tuple[str, str, str, dict[s
 
     if request.get("data_class") != "public":
         raise ValueError("provider execution requires data_class=public")
+    selection_reason = request.get("selection_reason")
+    if selection_reason is not None and (
+        not isinstance(selection_reason, str)
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}", selection_reason)
+    ):
+        raise ValueError("selection_reason must be a bounded safe label")
+    dispatch_ts = request.get("dispatch_ts")
+    source_ts = request.get("ts")
+    if dispatch_ts is not None and source_ts is not None and dispatch_ts != source_ts:
+        raise ValueError("ts conflicts with dispatch_ts")
+    if dispatch_ts is None:
+        dispatch_ts = source_ts
+    if dispatch_ts is not None:
+        _validate_timestamp(dispatch_ts, "dispatch_ts")
     messages = request.get("messages")
     if not isinstance(messages, list) or not 1 <= len(messages) <= 16:
         raise ValueError("messages must contain between 1 and 16 entries")
@@ -201,17 +262,8 @@ def invoke_admitted_provider(
     if not isinstance(execute, bool):
         raise ValueError("execute must be an explicit boolean")
     provider_id, requested_model, protocol, payload = _validate_request(request)
+    corr = _validate_correlation(correlation, workflow_id)
     started_at = _timestamp()
-    if correlation is None:
-        corr: dict[str, Any] = {}
-    elif isinstance(correlation, Mapping):
-        corr = dict(correlation)
-    else:
-        raise ValueError("correlation must be an object")
-    supplied_workflow_id = corr.get("temporal_workflow_id")
-    if supplied_workflow_id is not None and supplied_workflow_id != workflow_id:
-        raise ValueError("temporal_workflow_id conflicts with ActivityInfo")
-    corr["temporal_workflow_id"] = workflow_id
 
     if provider_id not in research_providers.ENDPOINTS:
         ended_at = _timestamp()

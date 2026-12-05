@@ -23,7 +23,13 @@ _SAFE_MODEL = re.compile(r"^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$")
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 _CORRELATION_FIELDS = {
     "workflow_id", "run_id", "run_attempt", "doe_campaign_id",
-    "instance_key", "agent_id", "task_id", "source_sha",
+    "experiment_instance_key", "instance_key", "agent_id", "task_id", "source_sha",
+}
+_REQUIRED_STAMP_FIELDS = {
+    "schema", "instance_key", "arm_instance_key", "model", "model_version",
+    "dispatch_id", "timestamp", "entry", "task_ref", "trigger", "set_index",
+    "cumulative_n", "selection_reason", "outcome", "usage", "route_id",
+    "quota_class", "preflight",
 }
 
 
@@ -71,10 +77,25 @@ def build_provider_payload(
     """Build a provider request from an authoritative, already-fired QUE stamp."""
     if not isinstance(stamp, Mapping) or stamp.get("schema") != "dispatch-executor/stamp-v1":
         raise ValueError("dispatch stamp schema must be dispatch-executor/stamp-v1")
+    missing = _REQUIRED_STAMP_FIELDS - set(stamp)
+    if missing:
+        raise ValueError(f"dispatch stamp is missing required fields: {sorted(missing)}")
     if stamp.get("outcome") != "fired":
         raise ValueError("Temporal handoff requires an already-fired QUE dispatch")
     if stamp.get("quota_class") != "free-tier":
         raise ValueError("Temporal provider handoff requires free-tier quota_class")
+    usage = stamp.get("usage")
+    if not isinstance(usage, Mapping) or usage.get("quota_class") != "free-tier":
+        raise ValueError("dispatch usage quota_class must confirm free-tier")
+    for field in ("entry", "task_ref", "trigger"):
+        if not isinstance(stamp.get(field), str) or not stamp[field]:
+            raise ValueError(f"dispatch stamp {field} is required")
+    for field in ("set_index", "cumulative_n"):
+        value = stamp.get(field)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise ValueError(f"dispatch stamp {field} must be a positive integer")
+    if not isinstance(stamp.get("instance_key"), Mapping):
+        raise ValueError("dispatch instance_key provenance object is required")
     if data_class != "public":
         raise ValueError("provider invocation requires data_class=public")
     dispatch_id = stamp.get("dispatch_id")
@@ -130,6 +151,9 @@ def build_provider_payload(
         raise ValueError("dispatch model conflicts with the canonical arm registry")
     if arm.get("model_version") != stamp.get("model_version"):
         raise ValueError("dispatch model_version conflicts with the canonical arm registry")
+    expected_bucket = f"{arm_id}-free-tier"
+    if preflight.get("bucket") != expected_bucket:
+        raise ValueError("preflight bucket conflicts with the canonical arm quota bucket")
     if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or not 1 <= max_tokens <= 1024:
         raise ValueError("max_tokens must be between 1 and 1024")
 

@@ -217,6 +217,13 @@ class ProviderObservationTests(unittest.TestCase):
                 "route_id": "groq::fixture/model",
                 "model": "fixture/model",
             },
+            "instance_key": {"role": "dispatch-executor", "moniker": "fixture"},
+            "entry": "admitted-dispatch-executor",
+            "task_ref": "#17",
+            "trigger": "dispatch-executor",
+            "set_index": 1,
+            "cumulative_n": 1,
+            "usage": {"quota_class": "free-tier"},
             "preflight": {
                 "bucket": "groq-free-tier",
                 "source": "quota-ledger",
@@ -250,6 +257,13 @@ class ProviderObservationTests(unittest.TestCase):
             "model": "fixture/model",
             "model_version": "fixture-v1",
             "arm_instance_key": {"arm_id": "groq-free", "route_id": "groq::fixture/model", "model": "fixture/model"},
+            "instance_key": {"role": "dispatch-executor", "moniker": "fixture"},
+            "entry": "admitted-dispatch-executor",
+            "task_ref": "#18",
+            "trigger": "dispatch-executor",
+            "set_index": 1,
+            "cumulative_n": 1,
+            "usage": {"quota_class": "credit-funded"},
             "preflight": {"bucket": "groq-free-tier", "source": "quota-ledger", "ts": "2026-12-04T09:59:00Z", "headroom": 2},
         }
         arms = {"arms": [{

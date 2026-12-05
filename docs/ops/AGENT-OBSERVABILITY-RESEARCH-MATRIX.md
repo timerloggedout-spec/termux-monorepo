@@ -114,7 +114,7 @@ Research links: https://arize.com/docs/phoenix · https://arize.com/docs/phoenix
 
 ## CoreWeave Forge: Models, Weave, and Agent Lens
 
-Weights & Biases remains a named product within CoreWeave Forge. The current portfolio exposes W&B Models and CoreWeave Agent Lens; W&B Weave remains documented as an existing trace/evaluation surface. Current Weave docs call Agent Lens its successor and state both services receive trace data without migration. The Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record the official relationship as disputed (≟) until the migration/entitlement contract is clear.
+Weights & Biases remains a named product within CoreWeave Forge. The current portfolio exposes W&B Models and CoreWeave Agent Lens; W&B Weave remains documented as an existing trace/evaluation surface. Current Weave docs call Agent Lens its successor and state both services receive trace data in parallel, preserving continuity for existing integrations. The Agent Lens page describes the relationship as complementary and advertises zero-incremental-cost use alongside Weave. Record the official relationship as disputed (≟) until the migration/entitlement contract is clear.
 
 - **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management. Map run IDs, source SHAs, dataset versions, model versions, and artifact references to canonical EXPERIMENT records.
 - **W&B Weave:** existing agent tracing, evaluations, datasets, and framework instrumentation. Preserve session/turn/step identity, spans, tool calls, evaluator versions, and cohort references through the compatibility path; verify dual-ingestion continuity.

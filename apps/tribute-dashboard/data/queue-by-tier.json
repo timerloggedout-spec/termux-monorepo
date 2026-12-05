@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T17:50:05Z",
+ "generated_at": "2026-12-05T18:22:35Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -12,12 +12,10 @@
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-05T17:49:02Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -28,18 +26,24 @@
   },
   "4": {
    "tier": 4,
-   "queued": 2,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-05T17:49:43Z",
+   "queued": 8,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-05T18:22:31Z",
    "by_workflow_queued": {
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Context Relationship + Lead/Lag Audit": 1
+    "hitl-control-plane-verify": 1,
+    "graph-matrix-probe": 1,
+    "quota-served-probe": 1,
+    "termux smoke": 1,
+    "quota-analysis": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Readability Source Contract": 1
    }
   }
  },
  "totals": {
-  "queued": 3,
-  "in_progress": 16
+  "queued": 8,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -113,7 +117,7 @@
    "4": 0
   },
   "explicit_total": 3,
-  "default_t4": 16,
+  "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

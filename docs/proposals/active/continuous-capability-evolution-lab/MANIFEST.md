@@ -3,7 +3,7 @@ id: continuous-capability-evolution-lab
 title: "Continuous Capability Evolution Laboratory — event-driven FOSS discovery, DoE comparison, and benefit compounding"
 author: ChatGPT
 posted_at: 2026-11-11
-source: "Operator directive: compare Langfuse, PromptLayer, PostHog, Braintrust and FOSS alternatives; continuously discover novel capabilities; use GitHub-native event paths; commit detailed implementation."
+source: "Operator directive: compare Langfuse, PromptLayer, PostHog, Braintrust, Opik and FOSS alternatives; continuously discover novel capabilities; separate refTemplates metadata from full Smods implementation pins; use GitHub-native event paths; commit detailed implementation."
 status: executing
 priority: P1
 reviewers:
@@ -13,10 +13,12 @@ reviewers:
 related_issues: []
 related_prs:
   - 5937
+  - 6051
 related_branches:
   - feat/ceel-continuous-capability-evolution-20261111
   - feat/sim-memory-crsi-20261127
   - feat/sim-memory-final-20261127
+  - docs/opik-foss-evaluation-observability-20261205
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
 ---
 

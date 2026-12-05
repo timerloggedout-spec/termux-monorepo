@@ -108,4 +108,4 @@ Fixture preflight files:
 - `docs/ops/examples/provider-invocation-request.json`
 - `docs/ops/examples/provider-invocation-correlation.json`
 
-Run the fixture with the client and omit `--execute`. The exact fixture model is intentionally unadmitted, so the expected result is a policy-blocked preflight receipt and zero inference.
+Run the fixture with the client and omit `--execute`. The fixture produces an admission receipt whose status reflects the active exact-model policy; omitting `--execute` guarantees zero inference whether policy admits or blocks it.

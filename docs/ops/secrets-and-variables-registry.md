@@ -29,7 +29,7 @@ MANUS_SSH_KEY, MANUS_SSH_PORT, N8N_SHE_WEBHOOK_URL, NEON_API_KEY,
 NEXUSCLI_TOKEN, NVIDIA_API_KEY, NVIDIA_NIM_API_KEY, OMNIROUTE_API_KEY,
 OMNI_API_KEY, OPENROUTER_API_KEY, OPERATOR_GITHUB_TOKEN,
 OPERATOR_GITLAB_TOKEN, OPERATOR_MATRIX_PROJECT_URL, OPERATOR_TOKEN,
-PEER_STATE_PUBLISHER_LOGINS, RECON_INTEL_GITLAB_READ_TOKEN, RENDER_API_KEY,
+PEER_STATE_PUBLISHER_LOGINS, POKEE_API_KEY, RECON_INTEL_GITLAB_READ_TOKEN, RENDER_API_KEY,
 REPOSITORY_OBSERVATORY_TOKEN, SUPABASE_KEY, SWE_EVALUATION_API_KEY,
 TERMUX_MCP_KNOWN_HOSTS, TERMUX_MCP_SSH_PRIVATE_KEY, TRIBUTE_VERCEL_PROJECTS,
 VANTAGE_PAT_GH_SECRETS, VERCEL_ORG_ID, VERCEL_TOKEN. GITHUB_TOKEN is the
@@ -64,6 +64,7 @@ SUPABASE_ANON_KEY and SUPABASE_PUBLISHABLE_KEY (2026-10-25, see section 3).
 | BUILDKITE_PIPELINE_SLUG | variable | `termux-monorepo` | future cross-platform dispatch lane |
 | BUILDKITE_API_TOKEN | secret | Buildkite API token (read/write builds) | future cross-platform dispatch lane |
 | VANTAGE_PAT_GH_SECRETS | secret | Vantage access token, read scope (console.vantage.sh -> Settings -> API Access Tokens); provisioned 2026-10-23 via repo Settings -> Secrets and variables -> Actions | vantage-cost-report lane: cost telemetry probe (woken 2x/day by dispatcher Node H) |
+| POKEE_API_KEY | secret | Optional Pokee Developer API key; owner-provisioned; account and introductory-credit balance remain unverified | provider-batch: authenticated model-catalog observation; catalog-only integration |
 
 Provision with the CLI:
 

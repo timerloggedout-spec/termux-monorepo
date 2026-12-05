@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T11:50:59Z",
+ "generated_at": "2026-12-05T12:21:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -12,12 +12,10 @@
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-05T11:49:27Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -28,21 +26,23 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-05T11:49:26Z",
+   "queued": 7,
+   "in_progress": 13,
+   "oldest_queued_at": "2026-12-05T12:21:07Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 1,
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Workflow Surface Policy": 1
+    "hitl-control-plane-verify": 1,
+    "quota-served-probe": 1,
+    "que-cadence-kick": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 1,
+    "termux smoke": 1,
+    "DO Statement Style": 1
    }
   }
  },
  "totals": {
-  "queued": 6,
-  "in_progress": 19
+  "queued": 7,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -116,7 +116,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 21,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -23,6 +23,16 @@
 - Treat full-stack Android/Termux compatibility as unproven; use a supported host/container for full-platform execution.
 - Run repository gates on the same immutable PR head SHA.
 
+## Current execution state
+
+- Draft PR: https://github.com/timerloggedout-spec/termux-monorepo/pull/6052.
+- Metadata relocation, Opik source metadata, integration inventory, capability graph, evaluation registries, comparison cohort, adaptive-wait loop, and CCEL-009 are committed to the clean branch.
+- Existing Smods entries remain mode-160000 Gitlinks; the Opik Gitlink awaits creation of the customized fork.
+- Fork creation is blocked by the TinyFish wallet balance of -$0.328; the browser operation did not start. Checkout links were supplied in the chat.
+- Draft PR #6051 is superseded by #6052. Its initial workflow was cancelled before the focused test executed; the clean branch preserves test-before-implementation order.
+- The context-relationship manifest is stale (last collection 2026-10-26, partial history) and its scope registry excludes `refTemplates/**`; current Opik/PR relationships were checked through GitHub repository data.
+- Device-info and local-shell validation await a Termux MCP route; GitHub Actions supplies the executable validation path.
+
 ## Review Focus
 
 - License scope: root and component license files remain present in the fork and dependency redistribution receives a separate inventory.
@@ -47,11 +57,11 @@
 - Produces the canonical metadata links used by the integration and fork records.
 - Keeps `refTemplates/smods/` reserved for implementation references.
 
-- [ ] Copy the existing source register into `00_Index/INSPIRATION-SOURCES.md`; update its lane and review date; add the Opik source record and evidence boundary.
-- [ ] Add `11_Evaluation_Quality/OPIK.md` with source SHA, version, license, capabilities, security defaults, runtime boundary, and intended consumers.
-- [ ] Update the index, source map, and evaluation-category links; remove the metadata-only register from `smods/`.
+- [x] Copy the existing source register into `00_Index/INSPIRATION-SOURCES.md`; update its lane and review date; add the Opik source record and evidence boundary.
+- [x] Add `11_Evaluation_Quality/OPIK.md` with source SHA, version, license, capabilities, security defaults, runtime boundary, and intended consumers.
+- [x] Update the index, source map, and evaluation-category links; remove the metadata-only register from `smods/`.
 - [ ] Verify links and inventory with `python3 scripts/ci/refTemplates_inventory.py --strict`.
-- [ ] Commit as `docs(refTemplates): separate source metadata from implementation pins`.
+- [x] Commit as `docs(refTemplates): separate source metadata from implementation pins`.
 
 ### Task 2: Register Opik as a distinct observational candidate
 
@@ -66,13 +76,13 @@
 - Consumes the source revision and capabilities in the Task 1 metadata record.
 - Produces the machine/human registry entry and graph node `opik`.
 
-- [ ] Add `test_opik_is_discovered_and_observational`; assert the graph contains `opik`, lifecycle `discovered`, and capability states `hypothesis`.
+- [x] Add `test_opik_is_discovered_and_observational`; assert the graph contains `opik`, lifecycle `discovered`, and capability states `hypothesis`.
 - [ ] Run `python3 -m unittest discover -s tests -p 'test_capability_opportunity_graph.py' -v`; the first PR workflow was cancelled before the test job executed, so the red result remains unobserved.
-- [ ] Add the `opik` registry entry with `discovery_state=discovered`, `repo_adapter_state=repo_adapter_planned`, and observational authority.
-- [ ] Add the graph node and relationships to the DoE family, Langfuse, and Phoenix; keep claims hypothesis/partial.
-- [ ] Update the human catalog and portfolio count/date to match the machine registry.
+- [x] Add the `opik` registry entry with `discovery_state=discovered`, `repo_adapter_state=repo_adapter_planned`, and observational authority.
+- [x] Add the graph node and relationships to the DoE family, Langfuse, and Phoenix; keep claims hypothesis/partial.
+- [x] Update the human catalog and portfolio count/date to match the machine registry.
 - [ ] Run `python3 scripts/integrations/validate_capability_graph.py`, the focused unittest suite, and `python3 scripts/integrations/validate_portfolio.py`.
-- [ ] Commit as `feat(integrations): register Opik as FOSS evaluation candidate`.
+- [x] Commit as `feat(integrations): register Opik as FOSS evaluation candidate`.
 
 ### Task 3: Extend evaluation and comparison records
 
@@ -87,10 +97,10 @@
 - Consumes the `opik` registry/graph identity from Task 2.
 - Produces work item `CCEL-009` and a separate Opik comparison cohort.
 
-- [ ] Add Opik as a P1 open/self-hosted tracing and evaluation candidate.
-- [ ] Define a separate native/Opik/Phoenix/Langfuse cohort; preserve the original CEEL 2^4 factorial.
-- [ ] Record security, deployment, portability, redaction, export, resource, and maintenance dimensions.
-- [ ] Register `CCEL-009` with acceptance criteria for source, license, fork, pin, and validation evidence.
+- [x] Add Opik as a P1 open/self-hosted tracing and evaluation candidate.
+- [x] Define a separate native/Opik/Phoenix/Langfuse cohort; preserve the original CEEL 2^4 factorial.
+- [x] Record security, deployment, portability, redaction, export, resource, and maintenance dimensions.
+- [x] Register `CCEL-009` with acceptance criteria for source, license, fork, pin, and validation evidence.
 - [ ] Run the integration portfolio and graph validators; commit as `docs(evaluation): add Opik FOSS comparison lane` (final-head CI pending).
 
 ### Task 4: Create and pin the customized full-source fork

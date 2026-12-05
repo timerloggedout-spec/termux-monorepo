@@ -1,7 +1,7 @@
-# Platform comparison — Langfuse × PromptLayer × PostHog × Braintrust
+# Platform comparison — CEEL evaluators + CoreWeave Forge extension
 
 **Purpose:** fair participant selection for CEEL and the DoE family.  
-**Status:** candidate comparison design; no platform is declared connected, deployed, validated or selected.
+**Status:** candidate comparison design; external account, deployment, and runtime validation remain pending.
 
 ## 1. Candidate matrix
 
@@ -12,9 +12,31 @@
 | PostHog | Product/event analytics and experiment assignment/exposure | Newly registered; not runtime-verified | Assignment/exposure semantics, feature-flag versioning, event export, cohort/SRM support, privacy and pricing |
 | Braintrust | Dataset/evaluation/experiment and scoring | Newly registered; not runtime-verified | Dataset/version semantics, scorer reproducibility, experiment lineage, API/export, deployment and pricing |
 | Phoenix (Arize) | Existing open/self-hosted tracing/evaluation comparator | Existing evaluator-lane entry; observational | Version, storage/retention, instrumentation compatibility, evaluation reproducibility and operating cost |
+| W&B Models | Experiment tracking, sweeps, artifact/model lineage and model management | Discovered P1 companion; runtime-unverified | Run/project/artifact identity, dataset/model lineage, export, scopes, retention and cost |
+| W&B Weave | Agent traces, evaluations, datasets and framework instrumentation | Discovered P1 candidate; runtime-unverified | Session/turn/step mapping, OpenTelemetry ingestion, dataset/scorer lineage, redaction, export and cost |
+| CoreWeave Agent Lens | Production trace analysis, failure clustering, monitors, custom judges and evaluation-case generation | Discovered P1 candidate; complementary to Weave | OpenTelemetry/native ingestion, deployment, PII redaction, residency, export, retention and cost |
 | Repository-native baseline | Git-pinned prompts/config, redacted JSONL receipts, local cohorts, ATES/DoE | Canonical evidence authority | Confirm native capability and fixture coverage |
 
 Descriptions are comparison hypotheses, not verified current feature inventories. Product claims must be checked against official docs for a pinned product version/date and exercised with bounded tests.
+
+## 1.1 CoreWeave Forge extension lane
+
+Weights & Biases remains a named product within CoreWeave Forge. The relevant surfaces have separate roles: W&B Models supplies experiment/artifact lineage; W&B Weave supplies agent tracing and evaluation; CoreWeave Agent Lens supplies production trace analysis and failure-to-evaluation curation. Agent Lens explicitly complements W&B Weave.
+
+Use a separate, preregistered multi-arm cohort alongside the existing four-factor CEEL design:
+
+| Arm | Treatment | Purpose |
+|---|---|---|
+| F0 | Repository-native JSONL + OpenTelemetry | Canonical baseline |
+| F1 | W&B Weave | Agent trace/evaluation coverage |
+| F2 | CoreWeave Agent Lens | Production failure analysis and evaluation-case curation |
+| F3 | W&B Weave + Agent Lens | Measure complementary value and interaction |
+| F4 | Langfuse | Existing tracing/evaluation comparator |
+| F5 | Phoenix | Existing open/self-hosted tracing/evaluation comparator |
+
+W&B Models is a supporting lineage factor for run, model, dataset, and artifact identity; it remains separately measured from the agent-observability arms. Freeze the task cohort, runtime, toolset, evaluator rubric, version identities, and cost ceiling before execution. Use sanitized synthetic fixtures for adapter feasibility and privacy tests before any account connection or customer-data path.
+
+The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 design remains unchanged. The Forge extension receives its own assignment, receipts, analysis, and held-out confirmation under the existing DoE/ATES contracts.
 
 ## 2. Evaluation dimensions
 
@@ -81,4 +103,4 @@ Estimate main effects and interactions; check sample-ratio mismatch before analy
 
 For each candidate retain official documentation URL/retrieval date, exact product/deployment/version, API and least-privilege scopes, redacted fixtures, prompt/model/run lineage, cost/latency/retention/export observations, failure/rate-limit/retry behavior, privacy/security review, canonical experiment refs, limitations and unknowns.
 
-All four are candidates only. This change does not connect accounts, provision API keys, make billable calls, upload prompt/customer data or deploy adapters. Native baseline and existing Phoenix, DSPy, SWE and local cohort lanes remain participants.
+The original four CEEL candidates and the three CoreWeave Forge surfaces remain discovered candidates. This documentation change records product evidence and adapter hypotheses; account connection, API-key provisioning, billable calls, dataset uploads, and adapter deployment remain separately authorized steps. Native baseline, Phoenix, DSPy, SWE, and local cohort lanes remain participants.

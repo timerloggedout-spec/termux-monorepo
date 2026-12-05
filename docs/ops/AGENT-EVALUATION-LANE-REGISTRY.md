@@ -39,7 +39,7 @@ Two current uses of the name must not be silently conflated:
 If a future lane selects either one, the adapter must record the exact product/framework/benchmark identifier and version/date. A name-only gamut label is insufficient provenance.
 
 
-CoreWeave Forge groups these product surfaces while preserving their distinct identities: W&B Models, W&B Weave, and CoreWeave Agent Lens. Current Weave documentation calls Agent Lens its successor and states both services receive trace data without migration; the Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave. Record the relationship as disputed (≟); preserve Weave compatibility and evaluate Agent Lens as the successor candidate. Account-specific entitlement, deployment, export, retention, and runtime validation remain separate evidence requirements.
+CoreWeave Forge groups these product surfaces while preserving their distinct identities: W&B Models, W&B Weave, and CoreWeave Agent Lens. Current Weave documentation calls Agent Lens its successor and states both services receive trace data in parallel, preserving continuity for existing integrations; the Agent Lens page describes the relationship as complementary and advertises zero-incremental-cost use alongside Weave. Record the relationship as disputed (≟); preserve Weave compatibility and evaluate Agent Lens as the successor candidate. Account-specific entitlement, deployment, export, retention, and runtime validation remain separate evidence requirements.
 
 ## Admission contract
 

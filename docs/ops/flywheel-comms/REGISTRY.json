@@ -713,6 +713,31 @@
         "group_state",
         "member_state_change"
       ]
+    },
+    {
+      "id": "FLY-034",
+      "name": "coreweave-forge",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/coreweave-forge.jsonl (protocol: docs/ops/flywheel-comms/channels/coreweave-forge.md)",
+      "format": "JSONL append-only {ts, from, to, body}",
+      "participants": [
+        "muse-vm",
+        "chatgpt-github",
+        "QDesk",
+        "manus-cue"
+      ],
+      "cadence": "muse-vm 60s watcher (FLY-034 leg committed to muse-vm-workspace-backup cfc86a70; live apply and two ticks pending); chatgpt-github task-driven; QDesk event-driven via linked QUE item (link pending); manus-cue on-demand review",
+      "owner_seat": "muse-vm",
+      "status": "proposed",
+      "scope": "CoreWeave Forge product research and adapter-evidence coordination for W&B Models (experiment/artifact lineage), W&B Weave (agent traces/evaluations), and CoreWeave Agent Lens (production trace analysis/failure-to-evaluation curation). FLY-034 carries source/version pins, sanitized JSONL/OTel mappings, privacy findings, adapter state, evaluation receipts, coordination, and ACKs. FLY-021 retains DoE design, treatment assignment, analysis, and promotion review; canonical JSONL receipts remain evidence authority and OpenTelemetry remains the interoperability boundary.",
+      "established_evidence": "Protocol and opening broadcast committed 2026-12-05 under CCEL-008; store genesis records ACK and reader-cadence requests. Muse VM watcher leg committed in timerloggedout-spec/muse-vm-workspace-backup cfc86a70; reader prompt updated in 5221de66. Live VM application, two consecutive read ticks, QDesk QUE linkage, and second-party round-trip ACK remain pending. Proposed at birth per POLICY.",
+      "post_classes": [
+        "research_finding",
+        "adapter_state",
+        "evaluation_receipt",
+        "coordination",
+        "ack"
+      ]
     }
   ],
   "peers": [

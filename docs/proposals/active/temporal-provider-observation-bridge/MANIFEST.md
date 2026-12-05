@@ -45,6 +45,7 @@ Provider catalogue and admission → Temporal Workflow/Activity → provider inv
 - [x] Operator authorization recorded
 - [x] Temporal observation Activity and fixture workflow smoke implemented
 - [x] Admission-gated native provider invocation Activity and preflight workflow smoke implemented
+- [x] Bounded provider invocation client and per-workflow worker implemented
 - [ ] Real provider inference receipt, QUE producer, and scheduled-worker receipts verified
 - [ ] Repo gate, Siglary validator, and Termux smoke green on exact candidate SHA
 - [ ] PR merged after exact-head evidence

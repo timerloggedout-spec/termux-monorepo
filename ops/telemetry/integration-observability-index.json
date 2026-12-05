@@ -216,6 +216,11 @@
     "streaming": "disabled",
     "automatic_fallback": "disabled",
     "catalog_only_candidates": "observation_only_until_native_endpoint_and_admission_policy_are_registered",
-    "ci_smoke": "preflight_only_execute_false"
+    "ci_smoke": "preflight_only_execute_false",
+    "client": "scripts/temporal/provider_invocation_client.py",
+    "worker": "scripts/temporal/provider_invocation_worker.py",
+    "task_queue": "provider-invocation",
+    "worker_lifecycle": "per_workflow_exit_on_complete",
+    "daemon_service": "disabled"
   }
 }

@@ -63,3 +63,17 @@ credentials.
 The Activity enforces `data_class=public`, text-only bounded messages, `max_tokens ≤ 1024`, a 90-second provider timeout, and one Temporal Activity attempt. The provider policy supplies exact provider/model admission, free-account verification, terms acceptance, and expiry checks. Provider catalog candidates without a registered native endpoint remain observation-only.
 
 The self-host smoke uses a fixture request with `execute=False`, verifies the admission receipt, and records `inference_executed=false`.
+
+## Bounded provider invocation client and worker
+
+`provider_invocation_client.py` starts one `ProviderInvocationWorkflow` on task queue `provider-invocation`, launches `provider_invocation_worker.py`, awaits the workflow result, and exits. The worker requires `--exit-on-complete WORKFLOW_ID` and exits after the named workflow completes; it runs as a bounded process rather than a daemon.
+
+Preflight command:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json \
+  --correlation-file correlation.json
+```
+
+The client defaults to `execute=False`. Actual provider inference requires the explicit `--execute` flag, public-data request, exact-model admission, verified free account, accepted terms, active policy expiry, and provider credentials in the worker environment. The CLI keeps credentials outside arguments and telemetry.

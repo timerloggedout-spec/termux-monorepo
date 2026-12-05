@@ -75,7 +75,7 @@ else:
                 if dispatch_ts is None:
                     dispatch_ts = safe_request.get("ts")
                 if isinstance(dispatch_ts, str) and re.fullmatch(
-                    r"\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\\d{2})",
+                    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
                     dispatch_ts,
                 ):
                     event["dispatch_ts"] = dispatch_ts

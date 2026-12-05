@@ -154,7 +154,7 @@ The normalizer:
 
 Run the focused contract suite with `python3 -m unittest tests.test_temporal_provider_observation -v`. The CLI accepts sanitized invocation JSONL and optional authoritative correlation flags.
 
-**Integration state:** schema and normalizer are implemented on the TPO work branch; runtime emission from provider Activities, QUE producers, registered workers, and migrated schedules remains receipt-gated under issue #5632. Adapter availability establishes a contract and conversion path; it does not establish a live provider invocation or a fleet-wide Temporal execution.
+**Integration state:** schema and normalizer are implemented on the TPO work branch; runtime emission from provider Activities, QUE producers, registered workers, and migrated schedules remains receipt-gated under issue #5632. Adapter availability establishes the contract and conversion path; live provider invocation and fleet-wide Temporal execution require authoritative execution receipts.
 
 DoE attribution remains owned by the existing `util-1-provider-rotation` campaign and its desk-stamped dispatch rules. ATES/WTCV remains the measurement reducer; throughput and quality remain separate evidence dimensions.
 

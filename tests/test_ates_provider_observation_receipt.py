@@ -160,6 +160,20 @@ class ProviderObservationTests(unittest.TestCase):
             "max_tokens": 16,
         }
 
+    def test_doe_provider_invocation_requires_authoritative_desk_stamp(self):
+        request = self.provider_request()
+        with patch.object(research_providers, "authorize") as authorize, \
+             patch.object(research_providers, "complete") as complete:
+            with self.assertRaisesRegex(ValueError, "requires selection_reason and dispatch_ts"):
+                invoke_admitted_provider(
+                    request,
+                    {"doe_campaign_id": "util-1-provider-rotation", "experiment_instance_key": "unit-17"},
+                    workflow_id="temporal/doe/1",
+                    execute=True,
+                )
+        authorize.assert_not_called()
+        complete.assert_not_called()
+
     def test_provider_metadata_and_correlation_validate_before_inference(self):
         request = self.provider_request()
         request["selection_reason"] = "unsafe\\nreason"
@@ -351,7 +365,11 @@ class ProviderObservationTests(unittest.TestCase):
         }
         with patch.object(research_providers, "complete", return_value=response) as complete:
             result = invoke_admitted_provider(
-                self.provider_request(),
+                {
+                    **self.provider_request(),
+                    "selection_reason": "desk-rotation",
+                    "dispatch_ts": "2026-12-04T10:00:00Z",
+                },
                 {
                     "doe_campaign_id": "util-1-provider-rotation",
                     "experiment_instance_key": "unit-17",

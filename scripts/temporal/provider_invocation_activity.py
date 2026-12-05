@@ -292,6 +292,11 @@ def invoke_admitted_provider(
         raise ValueError("execute must be an explicit boolean")
     provider_id, requested_model, protocol, payload = _validate_request(request)
     corr = _validate_correlation(correlation, workflow_id)
+    if corr.get("doe_campaign_id") is not None:
+        if not request.get("selection_reason") or not (request.get("dispatch_ts") or request.get("ts")):
+            raise ValueError("DoE provider invocation requires selection_reason and dispatch_ts")
+        if not (corr.get("experiment_instance_key") or corr.get("instance_key") or corr.get("task_id")):
+            raise ValueError("DoE provider invocation requires an experiment or task instance key")
     started_at = _timestamp()
 
     if provider_id not in research_providers.ENDPOINTS:

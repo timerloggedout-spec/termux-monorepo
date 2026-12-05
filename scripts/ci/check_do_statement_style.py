@@ -18,13 +18,13 @@ NEGATIVE_FIRST = re.compile(
 )
 IMPERATIVE = {
     "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "build", "bump", "check", "clarify", "close",
-    "correct", "cover", "centralize", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
+    "correct", "cover", "centralize", "cite", "consolidate", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
     "parse", "pin", "rank", "recognize", "reject", "sort", "specify", "affirm",
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
-    "include", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
-    "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
-    "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",
-    "test", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
+    "include", "index", "inspect", "keep", "map", "measure", "migrate", "move", "open", "preserve", "guard",
+    "publish", "record", "reconcile", "support", "refresh", "refine", "register", "remove", "rename", "repair",
+    "replace", "require", "restore", "preregister", "prune", "route", "run", "set", "snapshot", "split", "sync",
+    "test", "update", "use", "exclude", "express", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
 }
 STYLE_PATHS = [
     "AGENTS.md", "moniker.md", "CLAUDE.md", "GEMINI.md", "SKILLS.md",

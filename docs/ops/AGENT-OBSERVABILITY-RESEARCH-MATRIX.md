@@ -22,6 +22,9 @@ The research candidates should be compared as **parallel adapters/providers agai
 | Radon | Python CCN/Halstead/maintainability metrics | Python-specific complexity provider | P1 | measurement only |
 | Langfuse | traces, datasets, experiments, scores | optional experiment/eval adapter | P1 | observational; no source-of-truth authority |
 | Phoenix | open-source tracing, evals, datasets, experiments | optional experiment/eval adapter; Docker lab | P1 | observational; no source-of-truth authority |
+| W&B Models | experiment tracking, sweeps, artifacts, model/dataset lineage | canonical EXPERIMENT + artifact-reference adapter | P1 | observational experiment lineage |
+| W&B Weave | agent traces, evaluations, datasets, OpenTelemetry GenAI/framework instrumentation | sanitized JSONL/OTel trace and evaluation adapter | P1 | observational; repository evidence remains canonical |
+| CoreWeave Agent Lens | production trace analysis, failure clusters, monitors, custom judges, evaluation-case generation | production observability adapter over approved OTel/native ingestion | P1 | observational; privacy and deployment validation required |
 | **Glama TDQS** | MCP/connector tool-definition quality | AEF tool-definition evaluation lane | **P1** | observational; no merge-quality authority |
 | Codespaces | interactive reproduction | operator/agent reproduction lane | P1 | environment, not evidence source |
 | MCP security/provenance | identity, delegation, tool-schema admission | MCP gateway/policy layer | P1 | deny-by-default research/prototype lane |
@@ -108,6 +111,20 @@ Phoenix is open source, uses OpenTelemetry/OpenInference, and combines tracing, 
 Research links: https://arize.com/docs/phoenix · https://arize.com/docs/phoenix/get-started/get-started-datasets-and-experiments · https://arize.com/docs/phoenix/datasets-and-experiments/how-to-experiments
 
 **Best fit here:** a Docker/self-hostable research lane that consumes the same sanitized events and cohort definitions as the Langfuse adapter. Do not choose between Phoenix and Langfuse before a like-for-like comparison exists.
+
+## CoreWeave Forge: Models, Weave, and Agent Lens
+
+Weights & Biases remains a named product within CoreWeave Forge. The current portfolio exposes three distinct surfaces: W&B Models, W&B Weave, and CoreWeave Agent Lens. Agent Lens is a separate production-observability product that explicitly complements W&B Weave.
+
+- **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management. Map run IDs, source SHAs, dataset versions, model versions, and artifact references to canonical EXPERIMENT records.
+- **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation. Map session/turn/step identity, spans, tool calls, evaluator versions, and cohort references through the sanitized OpenTelemetry/JSONL adapter.
+- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Assess its ability to convert recurring failures into regression cases and feed curated evidence into the model/evaluation loop.
+
+**System fit:** use Models for experiment and artifact lineage; Weave for trace-level observability and repeatable evaluation; Agent Lens for production failure discovery and regression-case curation. Compare Weave and Agent Lens as complementary treatments against the native JSONL/OTel baseline, Langfuse, and Phoenix on a separately frozen cohort. Preserve the existing four-factor CEEL 2^4 design.
+
+**Privacy and authority:** retain allowlisted metadata, hashes, source SHA, versioned dataset/scorer identity, and outcome references. Keep raw prompts, completions, credentials, private traces, and customer data outside repository artifacts. Canonical JSONL receipts remain the evidence authority; OpenTelemetry remains the interoperability boundary; external scores remain observational.
+
+Research links: https://www.coreweave.com/companies/weights-and-biases · https://www.coreweave.com/products/coreweave-forge · https://weave-docs.wandb.ai/ · https://coreweave.com/products/coreweave-forge/agent-lens · https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models
 
 ## Complexity scoring track
 
@@ -218,7 +235,7 @@ providers. Provider observations remain separate from ATES truth.
 ### Phase E — parallel evaluation
 
 Run equivalent cohorts through GitHub-only, TDQS, Langfuse-adapter, and
-Phoenix-adapter paths (optional LangSmith Trajectories adapter).
+Phoenix-adapter paths (optional LangSmith Trajectories adapter), plus the separately preregistered CoreWeave Forge Weave/Agent Lens comparison lane.
 
 ### Phase F — environment parity
 
@@ -243,7 +260,7 @@ Compare orchestration policies, not isolated model leaderboard scores. Retain ex
 
 Gamut is now treated as **one optional adapter**, not a privileged routing lane. Two distinct current uses of the name require disambiguation: Gamut AI's governance/assurance frameworks (ATF/ACRS/MAESTRO) and the 2026 GAMUT factual-completeness research benchmark. The exact product/framework/benchmark identifier must be recorded before results enter the evidence corpus.
 
-The parallel alternatives are repository-native development evaluation, ATES/WTCV/TCV/TPV/RPI, TDQS, Langfuse, Phoenix, SWE-style reference suites, local project cohorts, and complexity providers. Each consumes the same bounded cohort/evidence contract and remains observational unless a separate promotion policy explicitly says otherwise.
+The parallel alternatives are repository-native development evaluation, ATES/WTCV/TCV/TPV/RPI, TDQS, Langfuse, Phoenix, W&B Models, W&B Weave, CoreWeave Agent Lens, SWE-style reference suites, local project cohorts, and complexity providers. Each consumes the same bounded cohort/evidence contract and remains observational unless a separate promotion policy explicitly says otherwise.
 
 See docs/ops/AGENT-EVALUATION-LANE-REGISTRY.md for the admission, provenance, redaction, and comparison contract.
 

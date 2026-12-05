@@ -89,9 +89,9 @@ Weights & Biases remains a named product within CoreWeave Forge. Register three 
 
 - **W&B Models:** experiment tracking, sweeps, artifact/model lineage, and model management.
 - **W&B Weave:** agent tracing, evaluations, datasets, and framework instrumentation.
-- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Agent Lens complements W&B Weave.
+- **CoreWeave Agent Lens:** production trace analysis, failure clustering, monitors, custom judges, and evaluation-case generation. Current W&B Weave docs identify Agent Lens as successor; the Agent Lens page describes the relationship as complementary and advertises no-additional-cost use alongside Weave (≟).
 
-The extension uses a separate, preregistered comparison cohort across repository-native JSONL/OpenTelemetry, Weave, Agent Lens, Langfuse, and Phoenix. Evaluate Weave + Agent Lens as a complementary treatment. W&B Models supplies experiment/artifact lineage and remains a supporting factor. The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 cohort and its 16 cells remain unchanged.
+The extension uses a separate, preregistered comparison cohort across repository-native JSONL/OpenTelemetry, Agent Lens as successor candidate, W&B Weave as compatibility/transition path, Langfuse, and Phoenix. Run a dual-ingestion continuity check because Weave docs state both services receive trace data without migration. Keep a combined Weave + Agent Lens treatment outside the experiment until the successor-versus-complement relationship is resolved. W&B Models supplies experiment/artifact lineage and remains a supporting factor. The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 cohort and its 16 cells remain unchanged.
 
 Source evidence: [CoreWeave / W&B](https://www.coreweave.com/companies/weights-and-biases), [CoreWeave Forge](https://www.coreweave.com/products/coreweave-forge), [W&B Weave](https://weave-docs.wandb.ai/), [Agent Lens](https://coreweave.com/products/coreweave-forge/agent-lens), [W&B Models](https://www.coreweave.com/products/coreweave-forge/weights-and-biases-models).
 

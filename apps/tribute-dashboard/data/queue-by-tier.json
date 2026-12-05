@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-05T18:52:52Z",
+ "generated_at": "2026-12-05T19:22:31Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-05T18:51:38Z",
+   "oldest_queued_at": "2026-12-05T19:22:28Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -28,22 +28,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 18,
-   "oldest_queued_at": "2026-12-05T18:51:37Z",
+   "queued": 4,
+   "in_progress": 7,
+   "oldest_queued_at": "2026-12-05T19:21:34Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 1,
-    "hark enqueue on failure": 1,
-    "n8n SHE bridge": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "RECON INTEL discovery": 1,
-    "Sweep Accountability": 1
+    "quota-analysis": 1,
+    "hitl-control-plane-verify": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
-  "in_progress": 20
+  "queued": 5,
+  "in_progress": 9
  },
  "wedged_ancient": [
   {
@@ -117,7 +115,7 @@
    "4": 0
   },
   "explicit_total": 3,
-  "default_t4": 24,
+  "default_t4": 11,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

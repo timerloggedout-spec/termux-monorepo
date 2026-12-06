@@ -12,11 +12,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786100982 (stamped on #5151 c.6786208798)",
-     "http": 200,
-     "latency_ms": 1263,
-     "verdict": "INVOKE OK"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "http": 402,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 402 from mistral"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -33,9 +34,9 @@
    "selectable": false,
    "status": "candidate",
    "live_state": {
-    "as_of": "2026-11-18",
+    "as_of": "2026-11-30",
     "routing": "deselected",
-    "evidence": "QUOTA-TERMINAL in the 2026-11-11 census + 9-second builder death 2026-11-18 (run 44345390055). Deselected until quota state re-proves."
+    "evidence": "Actions census run 46435068705: HTTP 402; tool round-trip not run; retain candidate state pending funding/entitlement change."
    }
   },
   {
@@ -51,11 +52,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786106856 (stamped on #5151 c.6786208798)",
-     "http": 200,
-     "latency_ms": 5626,
-     "verdict": "INVOKE OK"
-    }
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
+     "http": 403,
+     "verdict": "INVOKE FAILED",
+     "error_class": "invoke_failed:HTTP 403 from sealion"
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -72,9 +74,9 @@
    "selectable": false,
    "status": "candidate",
    "live_state": {
-    "as_of": "2026-11-18",
+    "as_of": "2026-11-30",
     "routing": "deselected",
-    "evidence": "BUILDER FAILURE x2 on 2026-11-18 (runs 44342607316 #5309 + 44345827255 #5588); agent-loop marker FAILED 2026-11-11. Deselected by live-state routing until a fresh agent-loop proof lands (DoE re-proof restores)."
+    "evidence": "Actions census run 46435068705: HTTP 403; tool round-trip not run; retain candidate state pending route/authorization repair."
    }
   },
   {
@@ -90,11 +92,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786110427 (stamped on #5151 c.6786208798)",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
      "http": 200,
-     "latency_ms": 27133,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 280
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "cohere-v2",
@@ -108,13 +111,176 @@
    "harness_ref": "scripts/ops/build_arm_harness.py",
    "model": "command-a-03-2025",
    "model_version": "command-a-03-2025",
+   "selectable": true,
+   "status": "eligible"
+  },
+  {
+   "arm_id": "cohere-aya-expanse-32b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "monthly_calls": 1000,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record cohere.trial_calls",
+    "unit": "trial API calls/month (also 20 requests/minute per model)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "cohere-v2",
+    "provider": "cohere",
+    "route_id": "cohere::c4ai-aya-expanse-32b",
+    "secret_env": "COHERE_API_KEY",
+    "source": "llm_api_hub/server/provider_protocols.py CHAT_ENDPOINTS[cohere]",
+    "url": "https://api.cohere.com/v2/chat"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "c4ai-aya-expanse-32b",
+   "model_version": "c4ai-aya-expanse-32b",
+   "selectable": false,
+   "status": "candidate"
+  },
+  {
+   "arm_id": "cohere-aya-vision-32b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "monthly_calls": 1000,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record cohere.trial_calls",
+    "unit": "trial API calls/month (also 20 requests/minute per model)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "cohere-v2",
+    "provider": "cohere",
+    "route_id": "cohere::c4ai-aya-vision-32b",
+    "secret_env": "COHERE_API_KEY",
+    "source": "llm_api_hub/server/provider_protocols.py CHAT_ENDPOINTS[cohere]",
+    "url": "https://api.cohere.com/v2/chat"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "c4ai-aya-vision-32b",
+   "model_version": "c4ai-aya-vision-32b",
+   "selectable": false,
+   "status": "candidate"
+  },
+  {
+   "arm_id": "sealion-gemma-v4-27b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": null,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record sealion.api",
+    "requests_per_minute": 10,
+    "unit": "requests/minute per user (trial API)"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 model invocation receipt; Actions provider-invoke HTTP 200",
+     "http": 200,
+     "verdict": "INVOKE OK"
+    }
+   },
+   "endpoint": {
+    "protocol": "openai",
+    "provider": "sealion",
+    "route_id": "sealion::aisingapore/Gemma-SEA-LION-v4-27B-IT",
+    "secret_env": "SEALION_API_KEY",
+    "source": "llm_api_hub/server/provider_extensions.py ENDPOINTS[sealion]",
+    "url": "https://api.sea-lion.ai/v1/chat/completions"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+   "model_version": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
    "selectable": false,
    "status": "candidate",
    "live_state": {
-    "as_of": "2026-11-18",
+    "as_of": "2026-11-30",
     "routing": "deselected",
-    "evidence": "EMPTY SUCCESS 2026-11-18 (run 44347631446: builder success with zero completion evidence, converted to FAILURE by the evidence gate); agent-loop marker FAILED 2026-11-11. Deselected until a fresh agent-loop proof lands."
+    "evidence": "Fresh model-specific tool-roundtrip census pending; prior invocation receipt establishes HTTP reachability only."
    }
+  },
+  {
+   "arm_id": "sambanova-deepseek-v3-1",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": 20,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record sambanova.free_tier",
+    "unit": "requests/day per model; 200,000 tokens/day per model"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 Actions provider-invoke shards (2026-11-17): SambaNova free-tier capacity responses; fresh census required",
+     "verdict": "PRIOR CAPACITY-THROTTLED; fresh tool-roundtrip census pending"
+    }
+   },
+   "endpoint": {
+    "protocol": "openai",
+    "provider": "sambanova",
+    "route_id": "sambanova::DeepSeek-V3.1",
+    "secret_env": "SAMBANOVA_API_KEY",
+    "source": "llm_api_hub/server/research_providers.py ENDPOINTS[sambanova]",
+    "url": "https://api.sambanova.ai/v1/chat/completions"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "DeepSeek-V3.1",
+   "model_version": "DeepSeek-V3.1",
+   "selectable": false,
+   "status": "candidate",
+   "notes": "Free-tier service; bounded census uses at most three completions per model. Prior capacity HTTP 429 evidence requires a fresh tool-roundtrip before admission."
+  },
+  {
+   "arm_id": "sambanova-llama-3-3-70b",
+   "budget": {
+    "class": "free-tier",
+    "daily_total": 20,
+    "quota_class": "free-tier",
+    "quota_metric_source": "AUTO QUOTA LEDGER (#5152); ops/quota/registry.json record sambanova.free_tier",
+    "unit": "requests/day per model; 200,000 tokens/day per model"
+   },
+   "census": {
+    "method": "http-tool-roundtrip",
+    "round1_invoke": {
+     "evidence_ref": "issue #3141 Actions provider-invoke shards (2026-11-17): SambaNova free-tier capacity responses; fresh census required",
+     "verdict": "PRIOR CAPACITY-THROTTLED; fresh tool-roundtrip census pending"
+    }
+   },
+   "endpoint": {
+    "protocol": "openai",
+    "provider": "sambanova",
+    "route_id": "sambanova::Meta-Llama-3.3-70B-Instruct",
+    "secret_env": "SAMBANOVA_API_KEY",
+    "source": "llm_api_hub/server/research_providers.py ENDPOINTS[sambanova]",
+    "url": "https://api.sambanova.ai/v1/chat/completions"
+   },
+   "harness": "generic-agent-loop",
+   "harness_ref": "scripts/ops/build_arm_harness.py",
+   "model": "Meta-Llama-3.3-70B-Instruct",
+   "model_version": "Meta-Llama-3.3-70B-Instruct",
+   "selectable": false,
+   "status": "candidate",
+   "notes": "Free-tier service; bounded census uses at most three completions per model. Prior capacity HTTP 429 evidence requires a fresh tool-roundtrip before admission."
   },
   {
    "arm_id": "baseten-gpt-oss",
@@ -130,11 +296,12 @@
    "census": {
     "method": "http-tool-roundtrip",
     "round1_invoke": {
-     "evidence_ref": "issue #3141 c.6786104392 (stamped on #5151 c.6786208798)",
+     "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705",
      "http": 200,
-     "latency_ms": 2242,
-     "verdict": "INVOKE OK"
-    }
+     "verdict": "INVOKE OK",
+     "latency_ms": 256
+    },
+    "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
    },
    "endpoint": {
     "protocol": "openai",
@@ -148,7 +315,7 @@
    "harness_ref": "scripts/ops/build_arm_harness.py",
    "model": "openai/gpt-oss-120b",
    "model_version": "openai/gpt-oss-120b",
-   "notes": "Credit-funded, NOT free (census correction c.6786217937): a budget decision, not a free-tier rotation peer \u2014 selection orders it after every eligible free-tier arm and its build turns are capped.",
+   "notes": "Credit-funded, NOT free (census correction c.6786217937): a budget decision, not a free-tier rotation peer — selection orders it after every eligible free-tier arm and its build turns are capped.",
    "selectable": true,
    "status": "candidate"
   },
@@ -181,6 +348,7 @@
    "model_version": "gemini-3.5-flash-lite",
    "notes": "One registry row among peers (#5151): its 20 requests/day is a metered per-arm budget, not a global ceiling. Escalation-class draws stamp quota_class=escalation against the reserved slice only under the DoE escalation ruling's conditions (#5151 c.6799106430 term 2); primary routing never spends the reserve.",
    "selectable": false,
+   "explicit_requestable": true,
    "status": "eligible",
    "live_state": {
     "as_of": "2026-11-26",
@@ -198,7 +366,7 @@
     "unit": "sessions (provider-side quota not exposed)"
    },
    "census": {
-    "evidence_ref": "DoE escalation ruling 2026-11-11 (#5151 c.6799106430 term 2): Jules NOT ADMITTED \u2014 no dispatch until a probe session completes; escalation-level loop only, never a primary build arm.",
+    "evidence_ref": "DoE escalation ruling 2026-11-11 (#5151 c.6799106430 term 2): Jules NOT ADMITTED — no dispatch until a probe session completes; escalation-level loop only, never a primary build arm.",
     "method": "none"
    },
    "endpoint": {
@@ -260,12 +428,15 @@
  "excluded_by_kind": "Providers in the PERMANENT funded-out set {huggingface, deepinfra, novita, friendli, zai, llm7, routeway, siliconflow} and card-gated providers are never build arms: their catalogs count toward the endpoint census, their completions never clear, and no registry row may be added for them without a new owner ruling.",
  "generated_by": "seat-authoring bypass build for #5151; arms join by registry row + census pass, not workflow edits",
  "schema": "build-arms/v1",
- "selection_rule": "Runtime selection only (no provider is named in the method contract): eligible arms (census-passed) in registry order, free-tier before credit-funded; quota-terminal arms skipped for the arm-day; no arm is a fallback of record (#5160 clause 5) -- Gemini competes on the same gate as every other arm and is selected only as the first eligible free-tier arm in registry order. An explicit arm request is honored and stamped with selection_reason=explicit-request. Arms with selectable=false sit outside auto selection (gemini-cli deselected by Owner ruling 2026-11-26).",
+ "selection_rule": "Auto selection admits only selectable=true arms with an eligible census verdict, ordered free-tier before credit-funded; quota-terminal arms are skipped for the arm-day and no arm is a fallback of record (#5160 clause 5). Manual-only arms may set explicit_requestable=true: explicit arm requests are honored and stamped with selection_reason=explicit-request, subject to the same arm-day quota-terminal check. Gemini CLI remains selectable=false and explicit_requestable=true under the Owner ruling 2026-11-26; it is excluded from auto selection.",
  "sources": [
   "ops/quota/registry.json (catalog of record)",
   "ops/quota/swarm-feed.json (catalog of record)",
   "ops/que/feeds/arm-census.json (eligibility census feed, this build)",
-  "issue #5152 (Cadence AUTO QUOTA LEDGER \u2014 per-arm budgets are READ from the ledger design of record, never implemented here)"
+  "issue #5152 (Cadence AUTO QUOTA LEDGER — per-arm budgets are READ from the ledger design of record, never implemented here)",
+  "GitHub Actions run 46435068705 arm-census artifact (2026-11-30T14:08:25Z)",
+  "issue #3141 model-specific invoke receipts for Cohere Aya and SEA-LION Gemma; fresh tool-roundtrip proof pending",
+  "ops/quota/registry.json sambanova.free_tier; issue #3141 Actions capacity receipts; bounded model-specific tool census pending"
  ],
  "spec": "issue #5151 (QDesk ruling 2026-11-10 19:19 PT; amendments c.6786037199, c.6786076278; census corrections c.6786217937)"
 }

@@ -1,8 +1,8 @@
 {
  "schema": "arm-census/v1",
- "generated_at": "2026-11-13T04:00:57Z",
- "generated_by": "seat fold of run 43362362482 artifact (QUE #5261: 3-arm verdict correction; other rows untouched)",
- "run_id": "43362362482",
+ "generated_at": "2026-11-30T14:08:25Z",
+ "generated_by": "scripts/ops/build_arm_census.py (GitHub Actions)",
+ "run_id": "46435068705",
  "spec": "issue #5151 census gate {free - invocable from Actions - agent loop tool round-trip}",
  "arms": [
   {
@@ -15,22 +15,22 @@
     "free": true,
     "budget_class": "free-tier",
     "invocable_from_actions": {
-     "ok": true,
-     "http": 200,
-     "latency_ms": 407
+     "ok": false,
+     "http": 402,
+     "error_class": "invoke_failed:HTTP 402 from mistral"
     },
     "agent_loop": {
      "tool_call_seen": false,
      "roundtrip_ok": false,
-     "error_class": "quota_terminal_429"
+     "error_class": "not_run_invoke_failed"
     }
    },
    "verdict": "failed",
-   "reason": "quota_terminal_during_agent_loop",
+   "reason": "invoke_failed",
    "quota_terminal": {
-    "terminal": true,
-    "date": "2026-11-11"
-   }
+    "terminal": false
+   },
+   "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
   },
   {
    "arm_id": "sealion-llama",
@@ -42,23 +42,22 @@
     "free": true,
     "budget_class": "free-tier",
     "invocable_from_actions": {
-     "ok": true,
-     "http": 200,
-     "latency_ms": 369
+     "ok": false,
+     "http": 403,
+     "error_class": "invoke_failed:HTTP 403 from sealion"
     },
     "agent_loop": {
-     "tool_call_seen": true,
-     "roundtrip_ok": true,
-     "error_class": null,
-     "final_reply_excerpt": "build-arms/v1",
-     "marker_state": "exact"
+     "tool_call_seen": false,
+     "roundtrip_ok": false,
+     "error_class": "not_run_invoke_failed"
     }
    },
-   "verdict": "eligible",
-   "reason": "invoke_ok + tool round-trip ok",
+   "verdict": "failed",
+   "reason": "invoke_failed",
    "quota_terminal": {
     "terminal": false
-   }
+   },
+   "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
   },
   {
    "arm_id": "cohere-command-a",
@@ -72,7 +71,7 @@
     "invocable_from_actions": {
      "ok": true,
      "http": 200,
-     "latency_ms": 3283
+     "latency_ms": 280
     },
     "agent_loop": {
      "tool_call_seen": true,
@@ -86,7 +85,8 @@
    "reason": "invoke_ok + tool round-trip ok",
    "quota_terminal": {
     "terminal": false
-   }
+   },
+   "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
   },
   {
    "arm_id": "baseten-gpt-oss",
@@ -95,12 +95,12 @@
    "budget_class": "credit-funded",
    "status_before": "candidate",
    "checks": {
-    "free": false,
-    "budget_class": "credit-funded",
+    "free": true,
+    "budget_class": "free-tier",
     "invocable_from_actions": {
      "ok": true,
      "http": 200,
-     "latency_ms": 2944
+     "latency_ms": 256
     },
     "agent_loop": {
      "tool_call_seen": true,
@@ -114,7 +114,8 @@
    "reason": "invoke_ok + tool round-trip ok",
    "quota_terminal": {
     "terminal": false
-   }
+   },
+   "evidence_ref": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
   },
   {
    "arm_id": "gemini-cli",
@@ -138,7 +139,8 @@
    "reason": "repo-story PR #6 (proving run 41426129878) + #5142 verify-step line on master; the Gemini-only period stands recorded as CONSTRAINED ARM {sole full-checkout agent harness}, not preference (#5151 spec)",
    "quota_terminal": {
     "terminal": false
-   }
+   },
+   "evidence_ref": "existing-harness-evidence (PR #6; run 41426129878)"
   },
   {
    "arm_id": "jules",
@@ -188,5 +190,6 @@
     "terminal": false
    }
   }
- ]
+ ],
+ "source_artifact": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/46435068705"
 }

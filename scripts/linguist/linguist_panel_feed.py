@@ -55,6 +55,7 @@ SOURCES = {
     "nomenclature_seed": "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json",
     "routing_notation": "docs/schemas/routing-notation.yaml",
     "archwiz_pointer_index": "archwiz/pointer_index.json",
+    "siglary_lean_dictionary": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
 }
 
 
@@ -94,6 +95,7 @@ PANEL_KIND = {
     "nomenclature-concepts": "notation",
     "nomenclature-labels": "notation",
     "nomenclature-mappings": "notation",
+    "shorthand-lean-dictionary": "notation",
     "routing-notation": "notation",
     "archwiz-pointer-index": "other",
 }
@@ -112,6 +114,7 @@ FAMILY_GRANULARITY = {
     "nomenclature-concepts": "phrase",
     "nomenclature-labels": "phrase",
     "nomenclature-mappings": "phrase",
+    "shorthand-lean-dictionary": "phrase",
     "routing-notation": "token",
     "archwiz-pointer-index": "token",
 }
@@ -130,6 +133,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-concepts": "Nomenclature Equivalency Matrix concepts (SKOS-aligned seed; candidate research data, not runtime authority).",
     "nomenclature-labels": "Labels for nomenclature concepts, typed by label_type (formal/plain/colloquial/symbolic/...).",
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
+    "shorthand-lean-dictionary": "Source-derived Siglary shorthand for LEAN formal vocabulary and Lean Batteries compression devices; candidate mappings remain definitional, not executable codecs.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",
 }
@@ -480,6 +484,44 @@ def build(root: Path) -> dict:
                 "concept-map", SOURCES["nomenclature_seed"], "definitional",
                 SOURCES["nomenclature_seed"], len(seed["mappings"]),
                 rt=feed.rt_counts(fid))
+
+    # --- LEAN + Lean Batteries shorthand dictionary -----------------------
+    fid = "shorthand-lean-dictionary"
+    lean_concepts = {
+        c["concept_id"]: c for c in seed["concepts"]
+        if c["domain_id"] == "shorthand_lean"
+    }
+    lean_labels = [
+        lab for lab in seed["labels"]
+        if lab.get("label_type") == "symbolic_notation"
+        and lab.get("concept_id") in lean_concepts
+        and lab.get("dictionary_source_path")
+    ]
+    for lab in lean_labels:
+        concept = lean_concepts[lab["concept_id"]]
+        source_path = lab["dictionary_source_path"]
+        needle = f'| `{lab["text"]}` |'
+        feed.entry(
+            fid, concept["preferred_label"], [lab["text"]], "definitional",
+            source_path, needle, None,
+            note="candidate dictionary mapping; formal meaning remains domain-scoped",
+            extra={
+                "concept_id": concept["concept_id"],
+                "domain_id": concept["domain_id"],
+                "status": concept["status"],
+                "dictionary_class": lab["dictionary_class"],
+                "dictionary_term": lab["dictionary_term"],
+                "dependency_revision": lab.get("dependency_revision"),
+                "source_ids": lab["source_ids"],
+            },
+        )
+    feed.family(
+        fid, "LEAN + Lean Batteries shorthand dictionary", "dictionary-crosswalk",
+        SOURCES["siglary_lean_dictionary"], "definitional",
+        SOURCES["siglary_lean_dictionary"], len(lean_labels),
+        rt=feed.rt_counts(fid),
+        note="source-derived candidate chords; source line and pinned Batteries revision retained",
+    )
 
     # --- routing notation (definitional vocabulary) -----------------------
     fid = "routing-notation"

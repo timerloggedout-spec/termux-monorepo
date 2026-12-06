@@ -85,11 +85,11 @@ The executor and watchdog schedule events remain far below their declared 15-min
 
 | Workflow | Declared cron | Latest 20 schedule events | Median gap | p90 gap | Queue p50/p90 s | Duration p50/p90 s |
 |---|---|---:|---:|---:|---:|---:|
-| Dispatch executor 416155269 | */15 * * * * | 20 success | 8.38 h | 20.75 h | 0/0 | 30/97 |
-| Dispatch watchdog 405572638 | */15 * * * * | 18 success / 2 failure | 8.51 h | 18.90 h | 0/0 | 258/336 |
-| Mesh tailnet probe 422441966 | 17 */2 * * * | 19 success / 1 failure | 9.76 h | 22.91 h | 0/0 | 32/161 |
+| Dispatch executor 416155269 | */15 * * * * | 20 success | 8.38 h | 20.75 h | 8/77 | 19/24 |
+| Dispatch watchdog 405572638 | */15 * * * * | 18 success / 2 failure | 8.51 h | 18.90 h | 7/178 | 238/276 |
+| Mesh tailnet probe 422441966 | 17 */2 * * * | 19 success / 1 failure | 9.76 h | 22.91 h | 7/139 | 22/25 |
 
-Queue p50/p90 is 0/0 seconds at GitHub API timestamp precision, while completed durations remain 30–336 seconds. This separates schedule-event starvation from runner queue delay. The continuity pointer and Flywheel registry record the 15-minute VM que-drain-drive as the established prosthesis for starved Actions schedules. Keep it as the executor/watchdog cadence mechanism until repeated schedule events meet the declared cadence. Runner-provider changes address execution capacity; the drain-drive addresses schedule-event starvation.
+Job queue p50/p90 uses workflow created_at to first job started_at; job duration uses first job start to last job completion. Latest 20 schedule runs show queue p50/p90 of 8/77 seconds for executor, 7/178 seconds for watchdog, and 7/139 seconds for mesh probe. Job duration p50/p90 is 19/24, 238/276, and 22/25 seconds respectively. This separates schedule-event starvation from runner queue delay. The continuity pointer and Flywheel registry record the 15-minute VM que-drain-drive as the established prosthesis for starved Actions schedules. Keep it as the executor/watchdog cadence mechanism until repeated schedule events meet the declared cadence. Runner-provider changes address execution capacity; the drain-drive addresses schedule-event starvation.
 
 ## Evidence integrity and security gates
 

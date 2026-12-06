@@ -6,7 +6,7 @@
 - **Execution candidates:** the Nov 25 integration-mesh poll recorded `blacksmith-sh` installations in `Research-Astute` and the then-current `search-astute-ly` organization. PR #5873 transferred the latter's repositories to `AsAstraNeoNexus`; a current destination installation and repository-selection receipt is pending. `Research-Astute/glowing-rotary-phone` is the designated Research Staging repository for the pilot.
 - **Dispatch:** the source control plane sends approved, immutable run contracts to each selected organization repository.
 - **Evidence return:** organization workflows return run receipts and content-addressed artifacts to the source control plane for adjudication.
-- **Compute:** Blacksmith managed runners execute eligible organization-repository jobs as the free-trial candidate lane. Personal self-hosted infrastructure remains the incumbent comparison lane.
+- **Compute:** GitHub-hosted `ubuntu-latest` is the incumbent control; Blacksmith-managed 4-vCPU organization runners are the candidate. The Gravitee self-host pattern is a workload topology executed on GitHub-hosted runners and remains a separate treatment.
 - **Comparison:** every result records the control-plane SHA, source baseline SHA, suite revision, input revision, candidate/incumbent versions, workflow run, and runner lane.
 
 The organization repositories are execution replicas, with source-owned DoE Tournaments retaining sole authority. They consume source-owned specifications at immutable revisions and return attributable evidence for adjudication. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.

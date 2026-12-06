@@ -18,11 +18,13 @@ name: gravitee selfhost
 #   The PAT minted in-run is ephemeral and never leaves the job.
 
 on:
-  push:
-    branches:
-      - ops/gravitee-selfhost-benchmark-20261206
-    paths:
-      - .github/workflows/gravitee-selfhost.yml
+  workflow_call:
+    inputs:
+      apim_version:
+        description: APIM image tag
+        required: false
+        type: string
+        default: latest
   schedule:
     - cron: '17 5 * * 1'
   workflow_dispatch:

@@ -51,6 +51,12 @@ The source registry records QUE dispatch cadence as “GitHub Actions schedule +
 
 The 2026-11-25 executor/watchdog disable-enable re-registration and 2026-11-26 mesh probe re-registration produced subsequent schedule events. The current event intervals show cadence durability remains pending. Keep the drain-drive prosthesis active until repeated schedule events meet the declared 15-minute cadence. The runner provider does not repair schedule-event delivery.
 
+## Census execution status
+
+The first live census run, [47712810702](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47712810702), completed workflow/file inventory and generated the report locally. Its report commit met a concurrent branch update and the push was rejected; the workflow now rebases the report commit and always uploads the evidence artifact.
+
+Preliminary inventory from that run: 420 registered workflows, 339 workflow YAML files on master, 81 registered workflow paths without a current YAML file, and zero unregistered YAML files. The all-event run query returned 1,000 records against an API-reported total of 2,500, spanning 101 seconds; this is a high-volume burst sample rather than complete seven-day coverage. The collector now partitions run history by event type to expand coverage. The corrected census run is [47713515050](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713515050) and is awaiting a GitHub-hosted runner.
+
 ## Migration sequence
 
 1. Generate the complete live workflow census and assignment table from the default branch.

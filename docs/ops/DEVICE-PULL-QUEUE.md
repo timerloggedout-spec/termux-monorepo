@@ -159,8 +159,8 @@ supports an official-source fetch:
 
 The poller validates the rights basis and either the official-source flag or a
 local PDF path resolved beneath the Termux home directory. The wrapper invokes
-the existing Matrice CLI, performs nomenclature and Siglary mandate validation,
-and materializes the SQLite Matrice. The task receipt carries approved/unapproved
+the existing Matrice CLI, validates the nomenclature seed and local vocabulary,
+and materializes the SQLite Matrice. CI runs the Siglary mandate validator. The task receipt carries approved/unapproved
 word counts and count-check state. The PDF, normalized lexical corpus, and database
 remain in Termux-local application data.
 

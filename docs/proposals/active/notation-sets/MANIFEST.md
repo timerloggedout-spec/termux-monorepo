@@ -152,4 +152,5 @@ assignments independently of dictionary ingestion.
 
 - Disposition: implementation PR opened; NSE-025 executing
 - Evidence: [PR #6059](https://github.com/timerloggedout-spec/termux-monorepo/pull/6059)
+- Commit marker: Implements: NSE-025
 - Notes: Registered ASD-STE100 Issue 9 as an external controlled vocabulary in the canonical Matrice seed and relational schema. Extended the existing Matrice CLI, Termux device queue, and Linguist Panel count-only projection. The full lexical corpus remains Termux-local under the rights record in docs/legal/licenses/.

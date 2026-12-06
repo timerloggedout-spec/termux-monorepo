@@ -18,7 +18,7 @@ RIGHTS_BASES = {
 }
 DEFAULT_OUTPUT = Path.home() / ".local/share/termux-monorepo/linguist/asd-ste100-issue9.json"
 HEADWORD = re.compile(r"^\s*(.+?)\s+\(([A-Za-z][A-Za-z /,.-]{0,30})\)\s*$")
-ALTERNATIVE = re.compile(r"^\s*([A-Z][A-Z'’\- ]+?)\s+\(([A-Za-z][A-Za-z /,.-]{0,30})\)\s*$")
+ALTERNATIVE = re.compile(r"(?<![A-Za-z])([A-Z][A-Z'’\- ]+?)\s+\(([A-Za-z][A-Za-z /,.-]{0,30})\)")
 PAGE_LABEL = re.compile(r"\bPage\s+(2-[0-9-]+)\b", re.IGNORECASE)
 
 
@@ -48,14 +48,12 @@ def parse_headword(cell):
 
 def parse_alternatives(text):
     alternatives, seen = [], set()
-    for line in str(text or "").splitlines():
-        match = ALTERNATIVE.match(line.strip())
-        if match:
-            term, pos = match.group(1).strip(), match.group(2).strip().lower()
-            key = (term.casefold(), pos)
-            if key not in seen:
-                seen.add(key)
-                alternatives.append({"term": term, "part_of_speech": pos})
+    for match in ALTERNATIVE.finditer(str(text or "")):
+        term, pos = match.group(1).strip(), match.group(2).strip().lower()
+        key = (term.casefold(), pos)
+        if key not in seen:
+            seen.add(key)
+            alternatives.append({"term": term, "part_of_speech": pos})
     return alternatives
 
 
@@ -122,11 +120,24 @@ def extract_pdf(pdf_path):
     with pdfplumber.open(str(pdf_path)) as document:
         for page_number, page in enumerate(document.pages, 1):
             text = page.extract_text() or ""
-            if "dictionary" not in text.lower() or not re.search(r"\bpart\s*2\b", text, re.IGNORECASE):
-                continue
             label_match = PAGE_LABEL.search(text)
+            if not label_match and (
+                "dictionary" not in text.lower()
+                or not re.search(r"\bpart\s*2\b", text, re.IGNORECASE)
+            ):
+                continue
             page_label = label_match.group(1) if label_match else None
-            entries.extend(parse_tables(page.extract_tables(table_settings=settings), page_number, page_label))
+            tables = page.extract_tables(table_settings=settings)
+            if not tables:
+                text_settings = {
+                    "vertical_strategy": "text",
+                    "horizontal_strategy": "text",
+                    "text_x_tolerance": 2,
+                    "text_y_tolerance": 3,
+                    "intersection_tolerance": 5,
+                }
+                tables = page.extract_tables(table_settings=text_settings)
+            entries.extend(parse_tables(tables, page_number, page_label))
     if not entries:
         raise ValueError("zero dictionary rows extracted; check the official ASD-STE100 Issue 9 PDF and table layout")
     return entries
@@ -170,6 +181,16 @@ def validate_records(data):
             errors.append(f"{entry['entry_id']}: source page provenance is required")
     if len(ids) != len(set(ids)):
         errors.append("entry IDs must be unique")
+    counts = data.get("counts", {})
+    actual_words = word_counts(entries)
+    if counts.get("entries") != len(entries):
+        errors.append("entry count metadata differs from local lexical rows")
+    if counts.get("approved_words") != actual_words["approved"]:
+        errors.append("approved word count metadata differs from local lexical rows")
+    if counts.get("unapproved_words") != actual_words["unapproved"]:
+        errors.append("unapproved word count metadata differs from local lexical rows")
+    if counts.get("count_check") == "passed" and actual_words != EXPECTED_WORDS:
+        errors.append("passed count check conflicts with the Issue 9 expected word counts")
     return errors
 
 
@@ -228,13 +249,16 @@ def import_pdf(pdf_path, output_path, rights_basis, authority_reference=None, st
         raise ValueError("source must be a readable PDF file")
     entries = extract_pdf(pdf_path)
     records = make_records(entries, rights_basis, authority_reference, pdf_path.name)
-    if strict_counts:
-        actual = {"approved": records["counts"]["approved_words"], "unapproved": records["counts"]["unapproved_words"]}
-        if actual != EXPECTED_WORDS:
-            raise ValueError(
-                f"dictionary count check failed: {actual}; expected {EXPECTED_WORDS}. "
-                "Use --allow-count-mismatch for a diagnostic local corpus."
-            )
+    actual = {
+        "approved": records["counts"]["approved_words"],
+        "unapproved": records["counts"]["unapproved_words"],
+    }
+    if strict_counts and actual != EXPECTED_WORDS:
+        raise ValueError(
+            f"dictionary count check failed: {actual}; expected {EXPECTED_WORDS}. "
+            "Use --allow-count-mismatch for a diagnostic local corpus."
+        )
+    records["counts"]["count_check"] = "passed" if actual == EXPECTED_WORDS else "diagnostic"
     errors = validate_records(records)
     if errors:
         raise ValueError("; ".join(errors))

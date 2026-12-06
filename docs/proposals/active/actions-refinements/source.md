@@ -77,3 +77,5 @@ The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temp
 - Dispatch watchdog (workflow 405572638): 20 latest schedule events, 18 success / 2 failure, median inter-event gap 8.51 h, p90 18.90 h; declared cadence */15 * * * *; latest 2026-12-06T21:22:13Z.
 - Mesh-tailnet-probe (workflow 422441966): 20 latest schedule events, 19 success / 1 failure, median inter-event gap 9.76 h, p90 22.91 h; declared cadence 17 */2 * * *; latest 2026-12-06T21:53:48Z.
 - Schedule verdict: re-registration restored schedule-event activity but observed delivery remains far below declared cadence. The 15-minute que-drain-drive remains the mechanism of record/prosthesis until sustained Actions schedule delivery meets the declared cadence. Source pointers: docs/ops/context-continuity/POINTERS.md and docs/ops/flywheel-comms/REGISTRY.json.
+
+- Implementation PR: https://github.com/timerloggedout-spec/termux-monorepo/pull/6060

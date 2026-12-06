@@ -129,3 +129,12 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+### Mathematical notation dictionary (2026-12-06)
+
+- Candidate import catalog: nomenclature-matrix/math-notation-catalog.json.
+- Canonical populated records: nomenclature-matrix/seed.json.
+- Deterministic importer: scripts/linguist/matrice_search.py (import-catalog).
+- Coverage: 110 concepts / 268 labels / 15 mathematical domains; all records remain candidate pending domain review.
+- Mathematical symbols remain a distinct register; Siglary class issuance requires an explicit Linguist disposition.

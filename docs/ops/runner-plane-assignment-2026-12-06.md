@@ -59,6 +59,14 @@ The first live census run, [47712810702](https://github.com/timerloggedout-spec/
 
 Preliminary inventory from that run: 420 registered workflows, 339 workflow YAML files on master, 81 registered workflow paths without a current YAML file, and zero unregistered YAML files. The all-event run query returned 1,000 records against an API-reported total of 2,500, spanning 101 seconds; this is a high-volume burst sample rather than complete seven-day coverage. The collector now partitions run history by event type to expand coverage. The corrected census run is [47713515050](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713515050) and is awaiting a GitHub-hosted runner.
 
+## Live runner queue snapshot — 2026-12-06 23:11 UTC
+
+- Gravitee fleet self-host repeat run [47713658606](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606) was queued for approximately 10 minutes with its job awaiting runner allocation.
+- The first census run [47713515050](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713515050) remained queued for approximately 11 minutes.
+- The corrected census run [47714636085](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47714636085) entered pending state with no job allocated at snapshot time.
+
+This live backlog is separate from schedule-event delivery. The schedule sample shows job queue p90 at 77–178 seconds; the current queue snapshot shows a larger burst-period delay. Blacksmith's organization runner lane remains untested pending staging access.
+
 ## Migration sequence
 
 1. Generate the complete live workflow census and assignment table from the default branch.

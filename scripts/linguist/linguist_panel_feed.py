@@ -56,6 +56,7 @@ SOURCES = {
     "routing_notation": "docs/schemas/routing-notation.yaml",
     "archwiz_pointer_index": "archwiz/pointer_index.json",
     "siglary_lean_dictionary": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+    "lean_notation_mapping": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
 }
 
 
@@ -96,6 +97,7 @@ PANEL_KIND = {
     "nomenclature-labels": "notation",
     "nomenclature-mappings": "notation",
     "shorthand-lean-dictionary": "notation",
+    "lean-notation-mapping": "notation",
     "routing-notation": "notation",
     "archwiz-pointer-index": "other",
 }
@@ -115,6 +117,7 @@ FAMILY_GRANULARITY = {
     "nomenclature-labels": "phrase",
     "nomenclature-mappings": "phrase",
     "shorthand-lean-dictionary": "phrase",
+    "lean-notation-mapping": "phrase",
     "routing-notation": "token",
     "archwiz-pointer-index": "token",
 }
@@ -134,6 +137,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-labels": "Labels for nomenclature concepts, typed by label_type (formal/plain/colloquial/symbolic/...).",
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
     "shorthand-lean-dictionary": "Source-derived Siglary shorthand for LEAN formal vocabulary and Lean Batteries compression devices; candidate mappings remain definitional, not executable codecs.",
+    "lean-notation-mapping": "Graded fleet-to-Lean/Mathlib crosswalk for matrices and vector stores; exact, approximate, ungraded, and kernel-loss fields remain explicit.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",
 }
@@ -521,6 +525,48 @@ def build(root: Path) -> dict:
         SOURCES["siglary_lean_dictionary"], len(lean_labels),
         rt=feed.rt_counts(fid),
         note="source-derived candidate chords; source line and pinned Batteries revision retained",
+    )
+
+    # --- graded Lean/Mathlib notation crosswalk ---------------------------
+    fid = "lean-notation-mapping"
+    mapping_concepts = [
+        c for c in seed["concepts"]
+        if c["domain_id"] == "lean_notation_mapping"
+        and c.get("dictionary_source_path")
+    ]
+    labels_by_concept = {
+        lab["concept_id"]: lab for lab in seed["labels"]
+        if lab.get("concept_id", "").startswith("lean_notation_mapping.")
+    }
+    for concept in mapping_concepts:
+        lab = labels_by_concept.get(concept["concept_id"])
+        variants = [lab["text"]] if lab else []
+        source_path = concept["dictionary_source_path"]
+        feed.entry(
+            fid, concept["preferred_label"], variants, "definitional",
+            source_path, concept["dictionary_row"], None,
+            note="candidate cross-domain mapping; grade and kernel loss are source-authored",
+            extra={
+                "concept_id": concept["concept_id"],
+                "domain_id": concept["domain_id"],
+                "status": concept["status"],
+                "mapping_class": concept["mapping_class"],
+                "lean_notation": concept["lean_notation"],
+                "grade": concept["grade"],
+                "equivalence_grade": concept["equivalence_grade"],
+                "kernel_loss": concept["kernel_loss"],
+                "dependency_revision": concept.get("dependency_revision"),
+                "dictionary_class": concept["dictionary_class"],
+                "dictionary_row": concept["dictionary_row"],
+                "source_ids": concept["source_ids"],
+            },
+        )
+    feed.family(
+        fid, "Lean/Mathlib notation crosswalk", "dictionary-crosswalk",
+        SOURCES["lean_notation_mapping"], "definitional",
+        SOURCES["lean_notation_mapping"], len(mapping_concepts),
+        rt=feed.rt_counts(fid),
+        note="22 candidate rows; exact/approximate/ungraded grades and kernel-loss fields retained",
     )
 
     # --- routing notation (definitional vocabulary) -----------------------

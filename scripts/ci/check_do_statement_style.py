@@ -22,9 +22,9 @@ IMPERATIVE = {
     "parse", "pin", "rank", "recognize", "reject", "sort", "specify", "affirm",
     "compare", "create", "define", "deploy", "document", "enforce", "expand", "extend", "fix", "gate",
     "include", "improve", "import", "ingest", "integrate", "inspect", "expose", "keep", "measure", "migrate", "move", "open", "populate", "preserve", "project", "guard",
-    "publish", "record", "reconcile", "refresh", "refine", "register", "rephrase", "report", "remove", "rename", "repair",
-    "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "store", "support", "sync",
-    "test", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
+    "publish", "protect", "record", "reconcile", "refresh", "refine", "register", "rephrase", "report", "remove", "rename", "repair",
+    "replace", "require", "restore", "route", "run", "search", "set", "ship", "snapshot", "split", "store", "support", "sync",
+    "test", "update", "use", "validate", "verify", "watch", "wire", "collect", "generate", "regenerate", "rebuild",
 }
 STYLE_PATHS = [
     "AGENTS.md", "moniker.md", "CLAUDE.md", "GEMINI.md", "SKILLS.md",

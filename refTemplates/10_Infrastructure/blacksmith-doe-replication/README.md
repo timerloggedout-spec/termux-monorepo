@@ -151,7 +151,7 @@ Every DoE result should carry:
 - start/end timestamps and measured resource use
 - pass/fail outcome, metric values, and evidence artifact references
 
-The DoE Tournaments authority adjudicates acceptance. Runner success alone is not acceptance.
+The DoE Tournaments authority adjudicates acceptance. Runner success records execution telemetry; the DoE verdict establishes acceptance.
 
 ## Security and operational boundaries
 

@@ -1,22 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-06T20:28:14Z",
+ "generated_at": "2026-12-06T20:41:17Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 8,
    "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-06T20:40:32Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 2,
+    "PR scope guard": 5
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-06T20:28:10Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-06T20:39:24Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
    }
   },
   "3": {
@@ -28,15 +33,46 @@
   },
   "4": {
    "tier": 4,
-   "queued": 0,
-   "in_progress": 10,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 68,
+   "in_progress": 18,
+   "oldest_queued_at": "2026-12-06T20:39:43Z",
+   "by_workflow_queued": {
+    "repo-tracking-collect": 1,
+    "lane events recorder": 2,
+    "Quota Dispatch Tree": 1,
+    "quota-served-probe": 1,
+    "hitl-control-plane-verify": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
+    "quota-analysis": 1,
+    "DO Statement Style": 5,
+    "termux smoke": 3,
+    "Foresight Evidence Spine": 1,
+    "que-cadence-kick": 1,
+    "Agent Readability Source Contract": 2,
+    "Context Relationship + Lead/Lag Audit": 5,
+    "telemetry-ingest": 1,
+    "PR Change Effectiveness Ledger": 2,
+    "Lane matrix event-driven inventory": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 3,
+    "Agent PR Jules Handoff": 2,
+    "CellCog review": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 4,
+    "Action Effectiveness Ledger": 5,
+    "RECON INTEL discovery": 3,
+    "Sweep Accountability": 5,
+    "PR production ledger": 4,
+    "PR evidence evaluation": 3,
+    "Peer review orchestrator": 3,
+    "Repository development evaluation": 1,
+    "archwiz dangle check": 2,
+    "delphi-rfp-feed-collect": 1
+   }
   }
  },
  "totals": {
-  "queued": 1,
-  "in_progress": 14
+  "queued": 78,
+  "in_progress": 21
  },
  "wedged_ancient": [
   {
@@ -104,13 +140,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 10,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 10,
+  "explicit_total": 13,
+  "default_t4": 86,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -457,5 +457,5 @@ headwords remain lexical records with explicit approved/unapproved status,
 part of speech, alternatives, examples, and source page locators. The local
 SQLite builder rebuilds the Matrice from the canonical seed and imports the
 authorized dictionary records into that lexical layer. Lexical ingestion
-creates no inferred concept equivalence and no Siglary glyph, chord, or
-operator assignment. See [ASD-STE100 ingestion](ASD-STE100-INGESTION.md).
+keeps concept equivalence and Siglary glyph, chord, or operator assignment
+under separate Linguist review. See [ASD-STE100 ingestion](ASD-STE100-INGESTION.md).

@@ -160,7 +160,7 @@ Optimize the incumbent and Blacksmith lanes independently, then freeze identical
 6. Set workflow timeouts and artifact retention. Track minutes, cache storage, cache hit rate, queue time, and wall-clock duration by organization and lane.
 7. Preserve the portable `repo-gate.yml` on GitHub-hosted `ubuntu-latest`; use Blacksmith selectively for organization-owned DoE workloads.
 
-Blacksmith currently advertises 3,000 free runner minutes per month and 25 GB of cache storage per repository per week. Dashboard inspection for both `Research-Astute` and `search-astute-ly` showed 0 / 3,000 2-vCPU Linux runner minutes, $0.00 usage, 0 jobs, and 0 GB sticky-disk usage against a 1 GB allowance for the November 1–23, 2026 reporting period. The dashboard view omitted the reset date and exact cache entitlement. Capture live values before increasing concurrency.
+Blacksmith's public instance-type documentation lists 3,000 x64 2-vCPU minutes per organization per month; 4-vCPU Linux jobs consume credits at 2x. The public cache documentation lists 25 GB per repository per week. A historical dashboard inspection for `Research-Astute` and `search-astute-ly` showed 0 / 3,000 2-vCPU Linux minutes, $0.00 usage, 0 jobs, and 0 GB sticky-disk usage against a 1 GB allowance for Nov 1–23, 2026. The dashboard view omitted the reset date and exact cache entitlement. Capture a current account receipt before increasing concurrency.
 
 ## Comparison record
 

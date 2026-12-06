@@ -1,0 +1,42 @@
+{
+  "execution_performed": false,
+  "fly014": {
+    "id": "FLY-014",
+    "lifecycle": "proposed",
+    "obligation": "mandatory",
+    "reason_code": "no_round_trip_receipt_in_local_registry",
+    "round_trip_established": false,
+    "source_present": true,
+    "source_sha256": "6c6cd11abfe6802f5bc169a8064fe90aa74f624d8dbdb015c21378dde649897a"
+  },
+  "generated_at": "2026-12-03T00:47:19Z",
+  "generator": "scripts/ops/que5587_offline_validator.py",
+  "generator_sha256": "3f8a947c6b123e346148e2d0821440571dd032462beecfad4f3d215e2d41ba40",
+  "generator_version": "1",
+  "inference_performed": false,
+  "input_sha256": {
+    "data/g4f-working/providers.json": "b0a97b17a15d0c38a00d0dbf146ba104090a6f0833876bb4bbaf159959686157",
+    "data/g4f-working/universe.json": "6fa7ddea95308b05268526644247272c2fd68273b832d9a08352347fa705e2a2",
+    "docs/ops/GITHUB-QUOTA-CAPACITY-MAP.md": "d3532b5244c056ad3469a2cb22d9528fced28986fa25c8aded0b33d4497a2ced",
+    "ops/dispatch/build-arms.json": "1368122c210c21cbbe47f8780f01830888e756bc006c42a1516dc12f9bea31a4",
+    "ops/que/feeds/arm-census.json": "4762aac71240011db8f35ee107a5d9606094a244ec053c0147a7e9be59fce2c3",
+    "ops/quota/endpoints-db.csv": "f089fc99f8f08c6f82e9e29a5aa2cf6d86a747ecc3bceba8fef12f95fe63a9a6",
+    "ops/quota/registry.json": "bb345c04a4db55eb354369013329d48e913e7b1c3e025b9a3c37c2f8ef2c2751",
+    "ops/quota/swarm-feed.json": "2c1aaf37342333d46659a5fd789596368f14da00166dd85b5c0f01a571479731",
+    "ops/quota/usage-series.json": "259313394704f348ae380a6b4b768af25216fb2415884e0e93f04f4b898abd96"
+  },
+  "observed_participation_percent": null,
+  "offline_only": true,
+  "participation_denominator": 172,
+  "participation_numerator": null,
+  "reason_codes": [
+    "authoritative_172_provider_model_account_roster_missing",
+    "no_live_or_offline_trial_receipts"
+  ],
+  "repository_revision": "6955646b542e3bcb52b1ea75f8b965216075d3c4",
+  "schema": "que5587.doe-stamp/v1",
+  "score": null,
+  "score_status": "NOT_ESTABLISHED",
+  "target_issue": 5587,
+  "target_participation_percent": 100
+}

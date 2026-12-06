@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/linguist/matrice_search.py \
-            --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean \\
+            --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean \
             --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md
           python3 -B scripts/linguist/linguist_panel_feed.py \
             --root . --out apps/tribute-dashboard/data/linguist-panel-feed.json

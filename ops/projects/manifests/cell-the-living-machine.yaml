@@ -239,3 +239,17 @@ quality:
 release:
   status: planning
   artifacts: [build, source_revision, dependency_manifest, asset_manifest, science_review, qa_report, accessibility_report]
+
+external_integrations:
+  laboratory_workflow_orchestration:
+    proposal: docs/proposals/active/automata-linq-integration/
+    provider: automata_linq
+    product: LINQ Cloud
+    status: research_planned
+    role: optional_laboratory_workflow_planning_and_execution_adapter
+    canonical_owner: termux-monorepo_integration_contract
+    modes: [offline_fixtures, simulation, validation, planning]
+    physical_execution:
+      status: separately_authorized
+      requires: [qualified_operator, facility_approval, applicable_biosafety_ethics_review]
+    evidence_contract: docs/proposals/active/automata-linq-integration/INTEGRATION.md

@@ -63,6 +63,13 @@ class NomenclatureMatrixTests(unittest.TestCase):
         bad["vocabularies"][0]["distribution"] = "public"
         self.assertTrue(any("must be local-only" in e for e in MODULE.validate(bad)))
 
+    def test_asd_ste100_relational_vocabulary_tables_exist(self):
+        schema = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql").read_text(encoding="utf-8")
+        self.assertIn("CREATE TABLE IF NOT EXISTS vocabularies", schema)
+        self.assertIn("CREATE TABLE IF NOT EXISTS vocabulary_entries", schema)
+        self.assertIn("source_pdf_sha256", schema)
+        self.assertIn("distribution = 'local-only'", schema)
+
     def test_unknown_label_type_rejected(self):
         bad = json.loads(json.dumps(self.data))
         bad["labels"][0]["label_type"] = "just-a-synonym"

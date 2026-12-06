@@ -6,10 +6,7 @@ small Cloudflare Worker backed by D1; devices poll outbound HTTPS, claim one
 task atomically, run it locally, and post a receipt.
 
 **Design of record:** `docs/ops/P1-PULL-QUEUE-SPEC.md`.
-**Phase 1 (this document's code):** Worker + D1 schema + `queuectl` CLI +
-account-free tests. **Phase 2** (device poller, Termux job 43112) and
-**Phase 3** (Actions producer workflow) are separate follow-ups — nothing in
-Phase 1 touches a device or a workflow.
+**Current implementation:** Worker + D1 schema + queuectl CLI + Termux device poller + Actions producer workflow + account-free tests. The device poller executes fixed, allowlisted task handlers and posts receipts.
 
 ## Architecture
 
@@ -30,7 +27,7 @@ Key invariants:
 - Payloads are references, not blobs (≤ 4096 bytes, JSON). Larger artifacts
   live in the repo or R2 and are referenced by path/URL.
 - Task kinds are an allowlist: `deepagent-run`, `git-commit-push`, `git-sync`,
-  `shell-allowlisted`, `heartbeat-only`. No free-form remote shell in v1.
+  `shell-allowlisted`, `heartbeat-only`, `linguist-matrice-asd-ste100`. The ASD-STE100 handler runs a fixed local importer; payloads carry source metadata and rights basis, while the runner command remains fixed. Free-form remote shell remains outside the task contract.
 - Claims carry a 45-minute lease. A reaper inside every claim request returns
   expired leases to `queued` (or `dead` at `max_attempts`) and marks
   TTL-expired queued tasks `expired`. No cron is required.
@@ -146,3 +143,22 @@ A `dead` count above zero in `/health` means tasks exhausted their attempts —
 inspect them with `show`, fix the cause, and re-enqueue under a new
 `dedupe_key` (dead rows are terminal by design; they are the audit trail,
 not a retry queue).
+
+
+## ASD-STE100 Matrice task
+
+The allowlisted task kind linguist-matrice-asd-ste100 runs the fixed Termux
+wrapper at scripts/termux/linguist-matrice-asd-ste100.sh. The queue payload
+supports an official-source fetch:
+
+    {
+      "fetch_official": true,
+      "rights_basis": "university-research-education",
+      "authority_reference": ""
+    }
+
+The poller validates the rights basis and either the official-source flag or a
+local PDF path resolved beneath the Termux home directory. The wrapper invokes
+the existing Matrice CLI, performs nomenclature and Siglary mandate validation,
+and returns approved/unapproved word counts in the task receipt. The PDF and
+normalized lexical corpus remain in Termux-local application data.

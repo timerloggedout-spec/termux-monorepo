@@ -149,7 +149,7 @@ Use the following lane model in each organization DoE repository:
 | Dependency-sensitive suite | Exercise code requiring submodule contents | Hydrate pinned submodules only when the suite needs them | On demand / selected tournament rounds |
 | GitHub-hosted incumbent benchmark | Measure the standard public-repository runner | Run on `ubuntu-latest` | Matched test inputs |
 | Blacksmith free-trial candidate benchmark | Measure the organization-managed 4-vCPU runner | Run on `blacksmith-4vcpu-ubuntu-2604` | Matched test inputs |
-| Owner-controlled self-host topology | Measure the Gravitee service-hosting pattern as a separate workload treatment | Current pattern uses `ubuntu-latest`; classify separately from runner-provider comparisons | Matched service contract |\n| Regression / matrix lanes | Independent OS, architecture, or suite partitions | Separate clones only where work is genuinely independent | Change-triggered |
+| Fleet self-host plane | Measure owner-defined service surfaces reachable via GitHub Workflows and owner accounts | Gravitee selfhost boots an ephemeral APIM stack on `ubuntu-latest`, with image-cache and mesh-state handoff | Weekly Mon 05:17 UTC + manual dispatch |\n| Regression / matrix lanes | Independent OS, architecture, or suite partitions | Separate clones only where work is genuinely independent | Change-triggered |
 
 Start the pilot in `Research-Astute/glowing-rotary-phone`, the designated Research Staging repository, after confirming Blacksmith app repository selection. Record one source SHA, suite revision, input set, and output schema across both runner lanes.
 

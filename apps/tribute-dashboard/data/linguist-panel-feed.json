@@ -1,6 +1,6 @@
 {
   "schema": "linguist-panel-feed/v1",
-  "generated_at": "2026-12-06T17:48:00Z",
+  "generated_at": "2026-12-06T18:01:56Z",
   "generator": "scripts/linguist/linguist_panel_feed.py",
   "contract": "docs/ops/LINGUIST-PANEL-FEED.md",
   "sources": {
@@ -12,7 +12,8 @@
     "nomenclature_seed": "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json",
     "routing_notation": "docs/schemas/routing-notation.yaml",
     "archwiz_pointer_index": "archwiz/pointer_index.json",
-    "siglary_lean_dictionary": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md"
+    "siglary_lean_dictionary": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+    "lean_notation_mapping": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md"
   },
   "honesty_rules": [
     "Show only what the record holds; a value the record does not hold renders as absent/null, never synthesized.",
@@ -60,9 +61,9 @@
     }
   ],
   "counts": {
-    "families": 16,
-    "entries_total": 7828,
-    "entries_included": 541,
+    "families": 17,
+    "entries_total": 7850,
+    "entries_included": 563,
     "per_family": {
       "cedrlang-symbol": 32,
       "cedrlang-compression": 31,
@@ -79,7 +80,8 @@
       "nomenclature-mappings": 12,
       "routing-notation": 23,
       "archwiz-pointer-index": 7287,
-      "shorthand-lean-dictionary": 18
+      "shorthand-lean-dictionary": 18,
+      "lean-notation-mapping": 22
     }
   },
   "families": [
@@ -661,6 +663,31 @@
         "not_applicable": 18
       },
       "note": "source-derived candidate chords; source line and pinned Batteries revision retained"
+    },
+    {
+      "id": "lean-notation-mapping",
+      "name": "Lean/Mathlib notation crosswalk",
+      "label": "Lean/Mathlib notation crosswalk",
+      "kind": "notation",
+      "kind_detail": "dictionary-crosswalk",
+      "description": "Graded fleet-to-Lean/Mathlib crosswalk for matrices and vector stores; exact, approximate, ungraded, and kernel-loss fields remain explicit.",
+      "granularity": "phrase",
+      "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+      "provenance": {
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "canonical_source": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md"
+      },
+      "direction": "definitional",
+      "direction_panel": null,
+      "canonical_source": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+      "entry_count": 22,
+      "entries_included": true,
+      "round_trip": {
+        "verified": 0,
+        "failed": 0,
+        "not_applicable": 22
+      },
+      "note": "22 candidate rows; exact/approximate/ungraded grades and kernel-loss fields retained"
     },
     {
       "id": "routing-notation",
@@ -14586,6 +14613,870 @@
         "issue-320",
         "siglary-lean-batteries-dictionaries",
         "batteries-fork-pin-36cc05ca"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:operator-matrix-incidence-of-issues-prs-families",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "operator-matrix: incidence of issues/PRs × families",
+      "variants": [
+        "Matrix m n ℕ (or Bool) over index types = the two sets"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "operator-matrix: incidence of issues/PRs × families",
+      "match_type": "literal",
+      "match_variants": [
+        "Matrix m n ℕ (or Bool) over index types = the two sets"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 30",
+        "line": 30
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.operator_matrix_incidence_of_issues_prs_families",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "Matrix m n ℕ (or Bool) over index types = the two sets",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "fleet cells are generated classifications w/ provenance; Lean entries are bare counts. ker = classification provenance",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| operator-matrix: incidence of issues/PRs × families | `Matrix m n ℕ` (or `Bool`) over index types = the two sets | ≈ | fleet cells are generated classifications w/ provenance; Lean entries are bare counts. ker = classification provenance |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:lane-matrix-lanes-scopes-status-grid",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "lane-matrix: lanes × scopes/status grid",
+      "variants": [
+        "Matrix m n α with α = status type"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "lane-matrix: lanes × scopes/status grid",
+      "match_type": "literal",
+      "match_variants": [
+        "Matrix m n α with α = status type"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 31",
+        "line": 31
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.lane_matrix_lanes_scopes_status_grid",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "Matrix m n α with α = status type",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "status is an enum/record, not a scalar; ker = cell payload (links, states) beyond the entry value",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| lane-matrix: lanes × scopes/status grid | `Matrix m n α` with α = status type | ≈ | status is an enum/record, not a scalar; ker = cell payload (links, states) beyond the entry value |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:crosswalk-table-nomenclature-domain-composition-relation-valued-cells",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "crosswalk table (nomenclature/domain-composition): relation-valued cells",
+      "variants": [
+        "Matrix m n α"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "crosswalk table (nomenclature/domain-composition): relation-valued cells",
+      "match_type": "literal",
+      "match_variants": [
+        "Matrix m n α"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 32",
+        "line": 32
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.crosswalk_table_nomenclature_domain_composition_relation_valued_cells",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "Matrix m n α",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "the central ker: cells carry relation + confidence + evidence (SKOS-style); Lean entries are pure values. ker = relation semantics + confidence + provenance",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| crosswalk table (nomenclature/domain-composition): relation-valued cells | `Matrix m n α` | ≈ | **the central ker:** cells carry relation + confidence + evidence (SKOS-style); Lean entries are pure values. ker = relation semantics + confidence + provenance |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:cell-access-m-i-j",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "cell access M[i,j]",
+      "variants": [
+        "M i j (Matrix is m → n → α, application)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "cell access M[i,j]",
+      "match_type": "literal",
+      "match_variants": [
+        "M i j (Matrix is m → n → α, application)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 33",
+        "line": 33
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.cell_access_m_i_j",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "M i j (Matrix is m → n → α, application)",
+      "grade": "exact",
+      "equivalence_grade": "exact",
+      "kernel_loss": "—",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| cell access `M[i,j]` | `M i j` (Matrix is `m → n → α`, application) | exact | — |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "batteries-fork-pin-36cc05ca"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:literal-finite-table",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "literal finite table",
+      "variants": [
+        "!![a, b; c, d] (from ![![…], ![…]])"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "literal finite table",
+      "match_type": "literal",
+      "match_variants": [
+        "!![a, b; c, d] (from ![![…], ![…]])"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 34",
+        "line": 34
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.literal_finite_table",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "!![a, b; c, d] (from ![![…], ![…]])",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "fixes index types Fin m × Fin n; fleet keys are strings",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| literal finite table | `!![a, b; c, d]` (from `![![…], ![…]]`) | ≈ | fixes index types `Fin m × Fin n`; fleet keys are strings |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:vector-literal",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "vector literal",
+      "variants": [
+        "![a, b, c] : Fin n → α"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "vector literal",
+      "match_type": "literal",
+      "match_variants": [
+        "![a, b, c] : Fin n → α"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 35",
+        "line": 35
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.vector_literal",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "![a, b, c] : Fin n → α",
+      "grade": "exact",
+      "equivalence_grade": "exact",
+      "kernel_loss": "—",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| vector literal | `![a, b, c] : Fin n → α` | exact | — |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "batteries-fork-pin-36cc05ca"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:composition-fleet-g-frame",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "∘ composition (fleet (G, ∘) frame)",
+      "variants": [
+        "matrix * (Matrix.mul, Σ over middle index)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "∘ composition (fleet (G, ∘) frame)",
+      "match_type": "literal",
+      "match_variants": [
+        "matrix * (Matrix.mul, Σ over middle index)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 36",
+        "line": 36
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.composition_fleet_g_frame",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "matrix * (Matrix.mul, Σ over middle index)",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "ker = the Σ + ring structure (Fintype, AddCommMonoid) — fleet ∘ has no summation",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| `∘` composition (fleet (G, ∘) frame) | matrix `*` (`Matrix.mul`, Σ over middle index) | ≈ | ker = the Σ + ring structure (`Fintype`, `AddCommMonoid`) — fleet ∘ has no summation |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:e-op-group-theory-layer",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "e = ∅-op (group_theory layer)",
+      "variants": [
+        "1 : Matrix n n α (diagonal of 1s)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "e = ∅-op (group_theory layer)",
+      "match_type": "literal",
+      "match_variants": [
+        "1 : Matrix n n α (diagonal of 1s)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 37",
+        "line": 37
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.e_op_group_theory_layer",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "1 : Matrix n n α (diagonal of 1s)",
+      "grade": "exact (monoid identity)",
+      "equivalence_grade": "exact",
+      "kernel_loss": "square matrices under * form a monoid, ¬ a group; units only = GL(n, α). ker = singular matrices",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| `e` = ∅-op (group_theory layer) | `1 : Matrix n n α` (diagonal of 1s) | exact (monoid identity) | square matrices under `*` form a monoid, ¬ a group; units only = `GL(n, α)`. ker = singular matrices |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:non-abelian-default",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "non-abelian default",
+      "variants": [
+        "matrix * is non-commutative"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "non-abelian default",
+      "match_type": "literal",
+      "match_variants": [
+        "matrix * is non-commutative"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 38",
+        "line": 38
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.non_abelian_default",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "matrix * is non-commutative",
+      "grade": "exact",
+      "equivalence_grade": "exact",
+      "kernel_loss": "— (fleet default carries over 1:1)",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| non-abelian default | matrix `*` is non-commutative | exact | — (fleet default carries over 1:1) |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:proof-gated-else",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "≅ (proof-gated; else ≈)",
+      "variants": [
+        "Lean proof term discharges the claim (NSE-023 oracle)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "≅ (proof-gated; else ≈)",
+      "match_type": "literal",
+      "match_variants": [
+        "Lean proof term discharges the claim (NSE-023 oracle)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 39",
+        "line": 39
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.proof_gated_else",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "Lean proof term discharges the claim (NSE-023 oracle)",
+      "grade": "exact",
+      "equivalence_grade": "exact",
+      "kernel_loss": "Lean is the fleet's proof oracle for ≅ claims",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| `≅` (proof-gated; else `≈`) | Lean proof term discharges the claim (NSE-023 oracle) | exact | Lean is the fleet's proof oracle for ≅ claims |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:transpose",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "transpose",
+      "variants": [
+        "Mᵀ (Matrix.transpose)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "transpose",
+      "match_type": "literal",
+      "match_variants": [
+        "Mᵀ (Matrix.transpose)"
+      ],
+      "granularity": "token",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 40",
+        "line": 40
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.transpose",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "Mᵀ (Matrix.transpose)",
+      "grade": "—",
+      "equivalence_grade": "ungraded",
+      "kernel_loss": "GAP fleet-side: no transpose symbol in the fleet spec",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| transpose | `Mᵀ` (`Matrix.transpose`) | — | GAP fleet-side: no transpose symbol in the fleet spec |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:notation-label-registry-seed-json",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "notation/label registry (seed.json)",
+      "variants": [
+        "notation / infixl declarations (scoped syntax + precedence)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "notation/label registry (seed.json)",
+      "match_type": "literal",
+      "match_variants": [
+        "notation / infixl declarations (scoped syntax + precedence)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 41",
+        "line": 41
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.matrices.notation_label_registry_seed_json",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "matrices",
+      "lean_notation": "notation / infixl declarations (scoped syntax + precedence)",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "fleet labels are data records; Lean notation is syntax machinery. Function-level correspondence only",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| notation/label registry (seed.json) | `notation` / `infixl` declarations (scoped syntax + precedence) | ≈ | fleet labels are data records; Lean notation is syntax machinery. Function-level correspondence only |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:vector-embedding",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "vector / embedding",
+      "variants": [
+        "Fin n → ℝ; EuclideanSpace ℝ (Fin n); literal ![…]"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "vector / embedding",
+      "match_type": "literal",
+      "match_variants": [
+        "Fin n → ℝ; EuclideanSpace ℝ (Fin n); literal ![…]"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 57",
+        "line": 57
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.vector_embedding",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "Fin n → ℝ; EuclideanSpace ℝ (Fin n); literal ![…]",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "ker = embedding model (unnamed parameter) + float32 precision + normalization",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| vector / embedding | `Fin n → ℝ`; `EuclideanSpace ℝ (Fin n)`; literal `![…]` | ≈ | ker = embedding **model** (unnamed parameter) + float32 precision + normalization |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:cosine-similarity-pinecone-query",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "cosine similarity (Pinecone query)",
+      "variants": [
+        "⟪x, y⟫ / (‖x‖ ‖y‖) (InnerProductSpace)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "cosine similarity (Pinecone query)",
+      "match_type": "literal",
+      "match_variants": [
+        "⟪x, y⟫ / (‖x‖ ‖y‖) (InnerProductSpace)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 58",
+        "line": 58
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.cosine_similarity_pinecone_query",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "⟪x, y⟫ / (‖x‖ ‖y‖) (InnerProductSpace)",
+      "grade": "exact (formula)",
+      "equivalence_grade": "exact",
+      "kernel_loss": "—",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| cosine similarity (Pinecone query) | `⟪x, y⟫ / (‖x‖ ‖y‖)` (InnerProductSpace) | exact (formula) | — |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:ann-top-k-search",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "ANN top-k search",
+      "variants": [
+        "— (exact argmax over a Finset is definable only)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "ANN top-k search",
+      "match_type": "literal",
+      "match_variants": [
+        "— (exact argmax over a Finset is definable only)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 59",
+        "line": 59
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.ann_top_k_search",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "— (exact argmax over a Finset is definable only)",
+      "grade": "—",
+      "equivalence_grade": "ungraded",
+      "kernel_loss": "GAP Lean-side: no ANN in Mathlib; ker = recall < 1",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| ANN top-k search | — (exact argmax over a `Finset` is definable only) | — | GAP Lean-side: no ANN in Mathlib; ker = recall < 1 |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:upsert-pinecone-records-namespaces",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "upsert (Pinecone records/namespaces)",
+      "variants": [
+        "Function.update f i v"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "upsert (Pinecone records/namespaces)",
+      "match_type": "literal",
+      "match_variants": [
+        "Function.update f i v"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 60",
+        "line": 60
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.upsert_pinecone_records_namespaces",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "Function.update f i v",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "pointwise-update analog is exact for finite functions; the store op is effectful/remote",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| upsert (Pinecone records/namespaces) | `Function.update f i v` | ≈ | pointwise-update analog is exact for finite functions; the store op is effectful/remote |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:namespace",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "namespace",
+      "variants": [
+        "subtype {x // p x} / index-set partition"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "namespace",
+      "match_type": "literal",
+      "match_variants": [
+        "subtype {x // p x} / index-set partition"
+      ],
+      "granularity": "token",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 61",
+        "line": 61
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.namespace",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "subtype {x // p x} / index-set partition",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "loose",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| namespace | subtype `{x // p x}` / index-set partition | ≈ | loose |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:metadata-filter",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "metadata filter",
+      "variants": [
+        "Finset.filter p; predicate subtypes"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "metadata filter",
+      "match_type": "literal",
+      "match_variants": [
+        "Finset.filter p; predicate subtypes"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 62",
+        "line": 62
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.metadata_filter",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "Finset.filter p; predicate subtypes",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "—",
+      "dependency_revision": "cc8b65263ab8ef05dd813bccd999400f0303fdcc",
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| metadata filter | `Finset.filter p`; predicate subtypes | ≈ | — |",
+      "source_ids": [
+        "lean-notation-mapping",
+        "mathlib-pin-cc8b6526"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:record-id-values-metadata",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "record {id, values, metadata}",
+      "variants": [
+        "Σ-type / structure — definable, no standard Mathlib type"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "record {id, values, metadata}",
+      "match_type": "literal",
+      "match_variants": [
+        "Σ-type / structure — definable, no standard Mathlib type"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 63",
+        "line": 63
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.record_id_values_metadata",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "Σ-type / structure — definable, no standard Mathlib type",
+      "grade": "—",
+      "equivalence_grade": "ungraded",
+      "kernel_loss": "GAP: no named counterpart",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| record {id, values, metadata} | Σ-type / structure — definable, no standard Mathlib type | — | GAP: no named counterpart |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:the-index-store-itself",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "the index/store itself",
+      "variants": [],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "the index/store itself",
+      "match_type": "literal",
+      "match_variants": [],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 64",
+        "line": 64
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.the_index_store_itself",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "—",
+      "grade": "—",
+      "equivalence_grade": "ungraded",
+      "kernel_loss": "GAP Lean-side: persistence/effects are outside Mathlib scope",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| the index/store itself | — | — | GAP Lean-side: persistence/effects are outside Mathlib scope |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:pgvector-vector-n-column",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "pgvector vector(n) column",
+      "variants": [
+        "(same vector rows as above)"
+      ],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "pgvector vector(n) column",
+      "match_type": "literal",
+      "match_variants": [
+        "(same vector rows as above)"
+      ],
+      "granularity": "phrase",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 65",
+        "line": 65
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.pgvector_vector_n_column",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "(same vector rows as above)",
+      "grade": "≈",
+      "equivalence_grade": "approximate",
+      "kernel_loss": "surface itself docs-only ⇒ rows keyed NOT_ESTABLISHED for this surface",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| pgvector `vector(n)` column | (same vector rows as above) | ≈ | surface itself docs-only ⇒ rows keyed NOT_ESTABLISHED for this surface |",
+      "source_ids": [
+        "lean-notation-mapping"
+      ]
+    },
+    {
+      "id": "lean-notation-mapping:sqlite-vec",
+      "family": "lean-notation-mapping",
+      "family_id": "lean-notation-mapping",
+      "source": "sqlite-vec",
+      "variants": [],
+      "direction": "definitional",
+      "direction_panel": null,
+      "match": "sqlite-vec",
+      "match_type": "literal",
+      "match_variants": [],
+      "granularity": "token",
+      "provenance": {
+        "path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "source_path": "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md",
+        "detail": "line 66",
+        "line": 66
+      },
+      "round_trip_verified": null,
+      "note": "candidate cross-domain mapping; grade and kernel loss are source-authored",
+      "concept_id": "lean_notation_mapping.vector_stores.sqlite_vec",
+      "domain_id": "lean_notation_mapping",
+      "status": "candidate",
+      "mapping_class": "vector_stores",
+      "lean_notation": "—",
+      "grade": "—",
+      "equivalence_grade": "ungraded",
+      "kernel_loss": "ABSENT surface — no crosswalk asserted",
+      "dependency_revision": null,
+      "dictionary_class": "lean-mathlib-crosswalk",
+      "dictionary_row": "| sqlite-vec | — | — | ABSENT surface — no crosswalk asserted |",
+      "source_ids": [
+        "lean-notation-mapping"
       ]
     },
     {

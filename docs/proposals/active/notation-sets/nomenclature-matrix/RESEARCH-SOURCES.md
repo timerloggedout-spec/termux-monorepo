@@ -104,7 +104,7 @@ The official ASD-STE100 Issue 9 source identifies 875 approved words and 1,274
 unapproved words. Approved entries carry a specified part of speech and meaning;
 unapproved entries provide approved alternatives. Technical nouns and technical
 verbs are handled as separate terminology categories. The official source is
-ASD-STE100 Simplified Technical English, Issue 9, released 2025-01-15:
+ASD-STE100 Simplified Technical English, Issue 9, released January 2025:
 https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
 
 **Matrice consequence:** preserve lexical status, part of speech, approved meaning,

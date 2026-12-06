@@ -152,6 +152,12 @@ def classify_runner(labels: list[str], source: str) -> str:
     return "custom-or-unresolved" if labels else "no-runs-on"
 
 
+def classify_execution_plane(path: str, labels: list[str], source: str) -> str:
+    if "gravitee-selfhost" in path.lower():
+        return "fleet-self-host"
+    return classify_runner(labels, source)
+
+
 def concurrency_policy(source: str) -> dict[str, Any] | None:
     block = block_lines(source, "concurrency")
     if not block:
@@ -177,7 +183,7 @@ def workflow_files(ref: str) -> dict[str, str]:
     return result
 
 
-def run_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+def run_summary(records: list[dict[str, Any]], window_days: int = 7) -> dict[str, Any]:
     queue: list[float] = []
     durations: list[float] = []
     events: Counter[str] = Counter()
@@ -197,7 +203,7 @@ def run_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             durations.append(max(0.0, (updated - started).total_seconds()))
     return {
         "runs_7d": len(records),
-        "runs_per_day": round(len(records) / 7, 3),
+        "runs_per_day": round(len(records) / window_days, 3),
         "success_count": conclusions.get("success", 0),
         "failure_count": conclusions.get("failure", 0),
         "cancelled_count": conclusions.get("cancelled", 0),
@@ -247,10 +253,33 @@ def main() -> None:
     workflow_total = workflow_pages[0].get("total_count", 0) if workflow_pages else 0
     workflows = [item for page in workflow_pages for item in page.get("workflows", [])]
 
-    query = urllib.parse.urlencode({"per_page": 100, "created": f"{start_date}..{end_date}"})
-    run_pages = list(api_pages(f"{base}/actions/runs?{query}", token))
-    run_total = run_pages[0].get("total_count", 0) if run_pages else 0
-    run_records = [item for page in run_pages for item in page.get("workflow_runs", [])]
+    run_events = [
+        "push", "pull_request", "pull_request_target", "workflow_run",
+        "workflow_dispatch", "schedule", "issue_comment", "repository_dispatch",
+        "release", "merge_group", "create", "delete", "check_run", "check_suite",
+        "pull_request_review", "pull_request_review_comment", "deployment",
+        "deployment_status", "status", "discussion", "discussion_comment",
+        "watch", "fork", "gollum", "page_build", "public", "registry_package",
+        "workflow_job",
+    ]
+    run_records_by_id: dict[int, dict[str, Any]] = {}
+    run_event_totals: dict[str, int] = {}
+    run_event_complete: dict[str, bool] = {}
+    for event in run_events:
+        query = urllib.parse.urlencode({
+            "per_page": 100,
+            "created": f"{start_date}..{end_date}",
+            "event": event,
+        })
+        event_pages = list(api_pages(f"{base}/actions/runs?{query}", token))
+        event_total = event_pages[0].get("total_count", 0) if event_pages else 0
+        event_records = [item for page in event_pages for item in page.get("workflow_runs", [])]
+        run_event_totals[event] = event_total
+        run_event_complete[event] = len(event_records) >= event_total
+        for item in event_records:
+            run_records_by_id[int(item["id"])] = item
+    run_records = list(run_records_by_id.values())
+    run_total = sum(run_event_totals.values())
 
     files = workflow_files(args.ref)
     by_path = {item.get("path"): item for item in workflows}
@@ -269,6 +298,7 @@ def main() -> None:
             parsed = {
                 "runner_labels": [],
                 "runner_plane": "registered-file-missing",
+                "physical_runner_plane": "unknown",
                 "triggers": [],
                 "schedule_crons": [],
                 "concurrency": None,
@@ -283,13 +313,14 @@ def main() -> None:
             timeouts = sorted({int(v) for v in re.findall(r"^\s+timeout-minutes:\s*(\d+)", source, re.MULTILINE)})
             parsed = {
                 "runner_labels": labels,
-                "runner_plane": classify_runner(labels, source),
+                "runner_plane": classify_execution_plane(path, labels, source),
+                "physical_runner_plane": classify_runner(labels, source),
                 "triggers": triggers,
                 "schedule_crons": crons,
                 "concurrency": concurrency_policy(source),
                 "timeout_minutes": timeouts,
                 "cache_actions": bool(re.search(r"uses:\s*actions/cache(?:/|@)", source)),
-                "workload_topology": "owner-controlled-self-host-service" if "gravitee" in path.lower() else "standard",
+                "workload_topology": "fleet-self-host-service-surface" if "gravitee-selfhost" in path.lower() else "standard",
             }
             file_status = "present"
         row = {
@@ -299,7 +330,7 @@ def main() -> None:
             "state": workflow.get("state"),
             "file_status": file_status,
             **parsed,
-            **run_summary(runs_by_id.get(int(workflow["id"]), [])),
+            **run_summary(runs_by_id.get(int(workflow["id"]), []), args.window_days),
         }
         rows.append(row)
 
@@ -318,14 +349,15 @@ def main() -> None:
             "state": "unregistered",
             "file_status": "yaml-file-unregistered",
             "runner_labels": labels,
-            "runner_plane": classify_runner(labels, source),
+            "runner_plane": classify_execution_plane(path, labels, source),
+            "physical_runner_plane": classify_runner(labels, source),
             "triggers": triggers,
             "schedule_crons": crons,
             "concurrency": concurrency_policy(source),
             "timeout_minutes": sorted({int(v) for v in re.findall(r"^\s+timeout-minutes:\s*(\d+)", source, re.MULTILINE)}),
             "cache_actions": bool(re.search(r"uses:\s*actions/cache(?:/|@)", source)),
-            "workload_topology": "owner-controlled-self-host-service" if "gravitee" in path.lower() else "standard",
-            **run_summary([]),
+            "workload_topology": "fleet-self-host-service-surface" if "gravitee-selfhost" in path.lower() else "standard",
+            **run_summary([], args.window_days),
         })
 
     known_ids = {int(item["id"]) for item in workflows if item.get("id") is not None}
@@ -341,20 +373,21 @@ def main() -> None:
             "file_status": "run-history-without-current-registration",
             "runner_labels": [],
             "runner_plane": "historical-unmapped",
+            "physical_runner_plane": "unknown",
             "triggers": [],
             "schedule_crons": [],
             "concurrency": None,
             "timeout_minutes": [],
             "cache_actions": False,
             "workload_topology": "unclassified",
-            **run_summary(records),
+            **run_summary(records, args.window_days),
         })
 
     rows.sort(key=lambda row: (str(row.get("name") or "").lower(), str(row.get("workflow_id") or "")))
     runner_counts = dict(sorted(Counter(row["runner_plane"] for row in rows).items()))
     sample_start = min((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
     sample_end = max((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
-    pagination_complete = len(run_records) >= run_total
+    pagination_complete = all(run_event_complete.values())
     inventory_sha = git_text("rev-parse", args.ref)
 
     summary = {
@@ -370,6 +403,7 @@ def main() -> None:
         "run_api_total_count": run_total,
         "run_records_returned": len(run_records),
         "run_pagination_complete": pagination_complete,
+        "run_event_api_totals": run_event_totals,
         "run_window_days": args.window_days,
         "run_window_start_date": start_date,
         "run_window_end_date": end_date,
@@ -421,8 +455,8 @@ def main() -> None:
         "",
         "## Workflow inventory",
         "",
-        "| ID | Workflow | State | File status | Runner plane | runs-on | Triggers | Cron | Runs 7d | Queue p50/p90 s | Duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |",
-        "|---:|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|",
+        "| ID | Workflow | State | File status | Execution plane | Physical runner plane | runs-on | Triggers | Cron | Runs 7d | Queue p50/p90 s | Duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |",
+        "|---:|---|---|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|",
     ])
     for row in rows:
         queue = f"{row.get('queue_latency_p50_seconds')}/{row.get('queue_latency_p90_seconds')}"
@@ -435,6 +469,7 @@ def main() -> None:
             cell(row.get("state")),
             cell(row.get("file_status")),
             cell(row.get("runner_plane")),
+            cell(row.get("physical_runner_plane")),
             cell(row.get("runner_labels")),
             cell(row.get("triggers")),
             cell(row.get("schedule_crons")),
@@ -455,7 +490,7 @@ def main() -> None:
         "- Run duration uses completed workflow runs and updated_at minus run_started_at.",
         "- Run frequency uses live Actions API records returned for the selected date window; API totals and pagination coverage are recorded above.",
         "- Dynamic runner expressions and missing workflow files remain explicit inventory states for operator review.",
-        "- The Gravitee self-host pattern is a workload topology when its workflow uses GitHub-hosted compute.",
+        "- Gravitee selfhost is the owner-defined fleet self-host execution plane; its physical runner is GitHub-hosted ubuntu-latest and its APIM stack is ephemeral.",
         "",
         "Generated by scripts/ops/runner_plane_census.py.",
     ])

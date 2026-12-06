@@ -19,9 +19,9 @@ Runner completion is execution telemetry. The source DoE adjudication is the acc
 
 ## Version-pinned run contract
 
-Every dispatched run carries the following fields:
+The source validates the dispatch contract using these fields before dispatch:
 
-| Field | Source of authority | Purpose |
+| Dispatch field | Source of authority | Purpose |
 |---|---|---|
 | `tournament_id` | Source DoE Tournaments | Stable experiment identity |
 | `suite_id` / `suite_revision` | Source repository | Exact test definition |
@@ -31,12 +31,19 @@ Every dispatched run carries the following fields:
 | `incumbent_version` | Tournament manifest | Established system under comparison |
 | `candidate_version` | Tournament manifest | Candidate system under comparison |
 | `input_revision` | Tournament manifest | Reproducible input/data set |
+
+The source pins `control_plane_sha`, `source_baseline_sha`, `suite_revision`, and `input_revision` before dispatch. Official comparisons use full 40-character commit SHAs; branch names support exploratory refreshes.
+
+Each returned execution receipt carries these fields:
+
+| Receipt field | Source of authority | Purpose |
+|---|---|---|
 | `runner_lane` / `runner_image` | Execution receipt | Compute provenance |
 | `workflow_run_id` / `attempt` | GitHub Actions | Execution trace |
 | `started_at` / `completed_at` | Execution receipt | Timing and resource accounting |
 | `outcome` / `metrics` / `artifact_digests` | Execution receipt | Evidence returned for adjudication |
 
-The source control plane pins `control_plane_sha`, `source_baseline_sha`, `suite_revision`, and `input_revision` before dispatch. Official comparisons use full 40-character commit SHAs. Branch names support exploratory refreshes.
+Receipt validation requires every listed receipt field. Source DoE adjudication rejects a receipt with any required field missing.
 
 ## Dispatch and execution boundary
 

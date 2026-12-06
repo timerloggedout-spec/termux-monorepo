@@ -66,3 +66,14 @@ The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temp
 - Research Staging target: https://github.com/Research-Astute/glowing-rotary-phone
 - Current Blacksmith public terms: https://docs.blacksmith.sh/blacksmith-runners/overview and https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions
 - Current access observation: repository metadata is readable through the connected GitHub integration; branch creation returns HTTP 403 integration access denial. Record this as an external deployment gate until Contents: write is granted.
+
+
+## AR-32 fleet self-host and schedule-delivery evidence — 2026-12-06
+
+- Owner definition: fleet self-host means service surfaces reachable through GitHub Workflows and owner accounts; VM-native hosting is outside scope. Reference: docs/ops/GRAVITEE-SELFHOST.md.
+- Gravitee reference workflow: .github/workflows/gravitee-selfhost.yml, workflow ID 399829663, physical runner ubuntu-latest, schedule 17 5 * * 1 plus workflow_dispatch. Successful reference run: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40757552515.
+- Gravitee service shape: ephemeral APIM stack, dual-gateway verification, image cache, mesh-state cache/artifact handoff; the instance ends with the job.
+- Dispatch executor (workflow 416155269): 20 latest schedule events, 20 success, median inter-event gap 8.38 h, p90 20.75 h; declared cadence */15 * * * *; latest 2026-12-06T18:58:39Z.
+- Dispatch watchdog (workflow 405572638): 20 latest schedule events, 18 success / 2 failure, median inter-event gap 8.51 h, p90 18.90 h; declared cadence */15 * * * *; latest 2026-12-06T21:22:13Z.
+- Mesh-tailnet-probe (workflow 422441966): 20 latest schedule events, 19 success / 1 failure, median inter-event gap 9.76 h, p90 22.91 h; declared cadence 17 */2 * * *; latest 2026-12-06T21:53:48Z.
+- Schedule verdict: re-registration restored schedule-event activity but observed delivery remains far below declared cadence. The 15-minute que-drain-drive remains the mechanism of record/prosthesis until sustained Actions schedule delivery meets the declared cadence. Source pointers: docs/ops/context-continuity/POINTERS.md and docs/ops/flywheel-comms/REGISTRY.json.

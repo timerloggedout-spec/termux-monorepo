@@ -42,6 +42,7 @@ structured record wins over a proposal document.
 | `nomenclature-concepts` | concept-registry | `docs/proposals/active/notation-sets/nomenclature-matrix/seed.json` | definitional |
 | `nomenclature-labels` | label-registry | same | definitional |
 | `nomenclature-mappings` | concept-map | same | definitional |
+| `shorthand-lean-dictionary` | dictionary-crosswalk | CAVEMAN-MICRO-DENSE-V2.md + pinned Batteries fork revision | definitional (candidate) |
 | `routing-notation` | vocabulary | `docs/schemas/routing-notation.yaml` | definitional |
 | `archwiz-pointer-index` | hash-pointer | `archwiz/pointer_index.json` | decode-only, **count-only** |
 
@@ -49,6 +50,18 @@ Real names found in-repo (the literal `CompressionMapping` occurs
 nowhere): `SYMBOL_MAP`, `MAPPINGS`, `STOPWORDS`, `LEET_MAP`,
 `CANONICAL_TOKENS`, `VARIANT_INDEX`, `CedarIndex`, plus the markdown
 tables and the nomenclature `seed.json`/`schema.sql` vocabularies.
+
+
+## LEAN and Lean Batteries dictionary ingestion
+
+The LEAN formal-domain dictionary and the Lean Batteries compression-device dictionary are maintained in the LEAN Batteries section of `docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`. The Matrice seed is reconciled programmatically with:
+
+```bash
+python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean
+python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --check
+```
+
+The importer preserves existing concept definitions and lifecycle states, adds missing concepts/labels as `candidate`, records source file + line, and pins Batteries-derived rows to `36cc05ca2d0e469bfbeea9437f460e19238e885e`. It rejects duplicate chords, duplicate concept keys, unknown chord registrations, and source-registry conflicts. The generated `shorthand-lean-dictionary` family exposes the 12 LEAN vocabulary rows and 6 Batteries compression-device rows with their source provenance. These are definitional candidate mappings; the feed makes no runtime codec or mathematical-equivalence claim.
 
 ## Feed schema
 

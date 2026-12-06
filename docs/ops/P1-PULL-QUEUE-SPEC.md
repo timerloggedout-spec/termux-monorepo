@@ -317,3 +317,19 @@ product and does not gate Workers deploys (wrangler authenticates separately).
 *End of spec. Companion deliverables from the same order:
 `registry-additions/` (drafted + validated) and
 `FREE-TIER-BACKEND-RECON-2026-10-21.md` (§2–§4 are this spec's quota basis).*
+
+
+## Current Termux Linguist Matrice extension
+
+The device poller supports the allowlisted task kind `linguist-matrice-asd-ste100`.
+Its JSON payload carries:
+
+```json
+{
+  "source_pdf": "$HOME/storage/shared/ASD-STE100_ISSUE9.pdf",
+  "rights_basis": "university-research-education",
+  "authority_reference": ""
+}
+```
+
+The poller validates that the PDF path resolves to a local file beneath the Termux home directory and that the rights basis belongs to the Issue 9 special-usage-rights list or has a written ASD authority reference. It invokes the fixed runner at `scripts/termux/linguist-matrice-asd-ste100.sh`; the task payload supplies data, never shell code. The runner imports into the existing Matrice CLI, validates the canonical seed, and reports local corpus counts. The full dictionary remains in Termux-local storage.

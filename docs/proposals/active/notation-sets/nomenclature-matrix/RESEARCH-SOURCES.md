@@ -96,3 +96,19 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 - Chen, S. [Lexical-semantic Mapping between Chinese and English Controlled Vocabularies in the Domain of Chinese Art](https://doaj.org/article/153f2f1b9bbf4044b5c8210307ec1ef4).
 - [On the Differentiation Between Synonyms and Near-synonyms](https://doi.org/10.3969/j.issn.1000-5218.2002.05.013).
 - Wikipedia contributors. [Simple Knowledge Organization System](https://en.wikipedia.org/wiki/Simple_Knowledge_Organization_System) (orientation only).
+
+
+### 7. ASD-STE100 controlled-language vocabulary
+
+The official ASD-STE100 Issue 9 source identifies 875 approved words and 1,274
+unapproved words. Approved entries carry a specified part of speech and meaning;
+unapproved entries provide approved alternatives. Technical nouns and technical
+verbs are handled as separate terminology categories. The official source is
+ASD-STE100 Simplified Technical English, Issue 9, released 2025-01-15:
+https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
+
+**Matrice consequence:** preserve lexical status, part of speech, approved meaning,
+approved alternatives, examples, and page provenance as separate fields. Search
+the local corpus through the existing Matrice CLI. Keep public feed output at
+count-only metadata and retain the source rights record in
+`docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.

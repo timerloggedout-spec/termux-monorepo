@@ -233,3 +233,18 @@ claims; D4 state-change-only lines; D5 DO-form for
 directives. Density is measured per Standard §4
 (chars + messages per delivered outcome); worked
 before/after pairs live in the Matrice.
+
+
+## External terminology input — ASD-STE100
+
+ASD-STE100 Simplified Technical English is an external controlled-language
+vocabulary registered in the Linguist Notation Matrice. The Termux importer
+preserves approved/unapproved lexical status, part of speech, approved meaning,
+alternatives, examples, and source-page provenance in the local Matrice layer.
+
+The public Linguist feed publishes count-level family metadata. The dictionary
+payload remains in Termux-local application data under the legal/source record
+at `docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.
+
+Linguist reviews each candidate before assigning a Siglary GLYPH, CHORD, or
+OPERATOR. Dictionary approval status is lexical evidence, not a Siglary class.

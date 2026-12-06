@@ -223,3 +223,21 @@ A label is a string attached to a concept. A mapping is an assertion connecting 
 - `near_synonym` / `related_term`: useful for discovery but not sufficient evidence for interchangeability.
 
 The implementation remains candidate-only. Source discovery by Wolfram, Parallel Search, Liner, Firecrawl, or SciSpace is a provenance lead; it does not independently promote a row. Scite was not used because its trial gate required a payment card, and no subscription was activated.
+
+
+## External controlled vocabulary: ASD-STE100
+
+ASD-STE100 Simplified Technical English is registered as a controlled-language
+concept and external vocabulary in the canonical seed. Its Issue 9 dictionary
+contains approved and unapproved lexical records with part-of-speech and usage
+information. The Termux importer extracts the dictionary tables from the official
+PDF and feeds the existing Matrice search surface.
+
+The lexical payload remains Termux-local. The public seed carries source and
+vocabulary metadata; the Linguist Panel carries count-only family metadata.
+The legal/source record lives at
+[docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md](../../../legal/licenses/ASD-STE100-ISSUE-9-2025.md).
+
+Approved dictionary status is a lexical property. It does not itself establish
+equivalence to another concept or authorize a Siglary GLYPH, CHORD, or OPERATOR.
+Those classifications remain separate Linguist review decisions.

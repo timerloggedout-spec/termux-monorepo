@@ -129,3 +129,19 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+## ASD-STE100 controlled vocabulary
+
+- Matrice concept and vocabulary metadata: `nomenclature-matrix/seed.json`
+- Relational vocabulary schema: `nomenclature-matrix/schema.sql`
+- Termux PDF importer: `../../../../scripts/linguist/asd_ste100.py`
+- Existing Matrice CLI extension: `../../../../scripts/linguist/matrice_search.py`
+- Termux runner and queue task: `../../../../scripts/termux/linguist-matrice-asd-ste100.sh`
+- Linguist Panel family: `asd-ste100-vocabulary` (count-only public projection)
+- Rights/source record: [ASD-STE100 Issue 9 — legal and licensing](../../../legal/licenses/ASD-STE100-ISSUE-9-2025.md)
+
+The dictionary parser retains approved/unapproved status, part of speech, meaning,
+alternatives, examples, and PDF page provenance. The lexical corpus is stored in
+Termux-local application data. Linguist reviews concept mappings and Siglary class
+assignments independently of dictionary ingestion.

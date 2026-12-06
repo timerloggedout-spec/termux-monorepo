@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import re
 import sys
 import tempfile
@@ -53,6 +54,7 @@ SOURCES = {
     "grimoire_1337": "harmony_hub/config/grimoire/1337_D1CT10N4RY.md",
     "grimoire_dict": "harmony_hub/config/GRIMOIRE_DICTIONARY.md",
     "nomenclature_seed": "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json",
+    "asd_ste100_license": "docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md",
     "routing_notation": "docs/schemas/routing-notation.yaml",
     "archwiz_pointer_index": "archwiz/pointer_index.json",
 }
@@ -94,6 +96,7 @@ PANEL_KIND = {
     "nomenclature-concepts": "notation",
     "nomenclature-labels": "notation",
     "nomenclature-mappings": "notation",
+    "asd-ste100-vocabulary": "notation",
     "routing-notation": "notation",
     "archwiz-pointer-index": "other",
 }
@@ -112,6 +115,7 @@ FAMILY_GRANULARITY = {
     "nomenclature-concepts": "phrase",
     "nomenclature-labels": "phrase",
     "nomenclature-mappings": "phrase",
+    "asd-ste100-vocabulary": "token",
     "routing-notation": "token",
     "archwiz-pointer-index": "token",
 }
@@ -130,6 +134,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-concepts": "Nomenclature Equivalency Matrix concepts (SKOS-aligned seed; candidate research data, not runtime authority).",
     "nomenclature-labels": "Labels for nomenclature concepts, typed by label_type (formal/plain/colloquial/symbolic/...).",
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
+    "asd-ste100-vocabulary": "ASD-STE100 Issue 9 approved/unapproved lexical vocabulary; local corpus stays in Termux and the public panel exposes counts only.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",
 }
@@ -480,6 +485,36 @@ def build(root: Path) -> dict:
                 "concept-map", SOURCES["nomenclature_seed"], "definitional",
                 SOURCES["nomenclature_seed"], len(seed["mappings"]),
                 rt=feed.rt_counts(fid))
+
+    # --- ASD-STE100 vocabulary: count-only public projection --------------
+    fid = "asd-ste100-vocabulary"
+    local_store = Path(os.environ.get("ASD_STE100_DATA", str(Path.home() / ".local/share/termux-monorepo/linguist/asd-ste100-issue9.json"))).expanduser()
+    approved_count = unapproved_count = total_count = 0
+    if local_store.is_file():
+        local_data = json.loads(local_store.read_text(encoding="utf-8"))
+        from asd_ste100 import validate_records
+        errors = validate_records(local_data)
+        if errors:
+            raise ValueError("ASD-STE100 local corpus validation failed: " + "; ".join(errors))
+        total_count = local_data["counts"]["entries"]
+        approved_count = local_data["counts"]["approved_words"]
+        unapproved_count = local_data["counts"]["unapproved_words"]
+        note = (
+            f"count-only projection: {approved_count} approved words and "
+            f"{unapproved_count} unapproved words; lexical records, alternatives, "
+            "and examples remain in Termux-local storage under the rights record"
+        )
+    else:
+        note = (
+            "local dictionary corpus is absent on this collector; run the "
+            "Termux Matrice import command after recording an applicable rights basis"
+        )
+    feed.family(
+        fid, "ASD-STE100 Simplified Technical English — Issue 9",
+        "controlled-vocabulary", SOURCES["asd_ste100_license"], "definitional",
+        "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf",
+        total_count, included=False, note=note,
+    )
 
     # --- routing notation (definitional vocabulary) -----------------------
     fid = "routing-notation"

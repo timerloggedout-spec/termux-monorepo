@@ -48,6 +48,21 @@ class NomenclatureMatrixTests(unittest.TestCase):
         self.assertIn("linguistics.near_synonymy", concepts)
         self.assertGreaterEqual(len(self.data["sources"]), 8)
 
+    def test_asd_ste100_vocabulary_is_registered_with_local_rights_boundary(self):
+        vocabularies = self.data.get("vocabularies", [])
+        self.assertEqual(1, len(vocabularies))
+        vocabulary = vocabularies[0]
+        self.assertEqual("asd-ste100-issue9-2025", vocabulary["vocabulary_id"])
+        self.assertEqual("local-only", vocabulary["distribution"])
+        self.assertEqual(875, vocabulary["expected_approved_words"])
+        self.assertEqual(1274, vocabulary["expected_unapproved_words"])
+        self.assertTrue(vocabulary["rights_record"].startswith("docs/legal/licenses/"))
+
+    def test_validator_rejects_public_dictionary_distribution(self):
+        bad = json.loads(json.dumps(self.data))
+        bad["vocabularies"][0]["distribution"] = "public"
+        self.assertTrue(any("must be local-only" in e for e in MODULE.validate(bad)))
+
     def test_unknown_label_type_rejected(self):
         bad = json.loads(json.dumps(self.data))
         bad["labels"][0]["label_type"] = "just-a-synonym"

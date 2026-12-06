@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "search | validate"
+        description: "search | validate | vocabulary-stats"
         required: true
         default: "search"
       query:
@@ -25,6 +25,8 @@ jobs:
         run: |
           if [ "${{ inputs.mode }}" = "validate" ]; then
             python3 scripts/linguist/matrice_search.py validate | tee matrice-results.txt
+          elif [ "${{ inputs.mode }}" = "vocabulary-stats" ]; then
+            python3 scripts/linguist/matrice_search.py vocabulary-stats | tee matrice-results.txt
           else
             python3 scripts/linguist/matrice_search.py search "${{ inputs.query }}" | tee matrice-results.txt
           fi

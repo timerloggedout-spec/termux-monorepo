@@ -27,11 +27,13 @@ def validate(data):
     concepts = data.get("concepts", [])
     labels = data.get("labels", [])
     mappings = data.get("mappings", [])
+    vocabularies = data.get("vocabularies", [])
     source_ids = [x.get("source_id") for x in sources]
     concept_ids = [x.get("concept_id") for x in concepts]
     label_ids = [x.get("label_id") for x in labels]
     mapping_ids = [x.get("mapping_id") for x in mappings]
-    for name, ids in (("source", source_ids), ("concept", concept_ids), ("label", label_ids), ("mapping", mapping_ids)):
+    vocabulary_ids = [x.get("vocabulary_id") for x in vocabularies]
+    for name, ids in (("source", source_ids), ("concept", concept_ids), ("label", label_ids), ("mapping", mapping_ids), ("vocabulary", vocabulary_ids)):
         if None in ids or len(ids) != len(set(ids)):
             errors.append(f"{name} IDs must be present and unique")
     source_set, concept_set = set(source_ids), set(concept_ids)
@@ -54,6 +56,16 @@ def validate(data):
             errors.append(f"label {l.get('label_id')} missing label metadata")
         if not set(l.get("source_ids", [])).issubset(source_set):
             errors.append(f"label {l.get('label_id')} references unknown sources")
+    for v in vocabularies:
+        if v.get("source_id") not in source_set or v.get("concept_id") not in concept_set:
+            errors.append(f"vocabulary {v.get('vocabulary_id')} references unknown source/concept")
+        if not all(v.get(k) for k in ("title", "edition", "release_date", "language", "local_store", "rights_record", "importer", "cli")):
+            errors.append(f"vocabulary {v.get('vocabulary_id')} missing metadata")
+        if v.get("distribution") != "local-only":
+            errors.append(f"vocabulary {v.get('vocabulary_id')} must be local-only")
+        for key in ("expected_approved_words", "expected_unapproved_words"):
+            if not isinstance(v.get(key), int) or v.get(key, -1) < 0:
+                errors.append(f"vocabulary {v.get('vocabulary_id')} has invalid {key}")
     for m in mappings:
         if m.get("source_concept_id") not in concept_set or m.get("target_concept_id") not in concept_set:
             errors.append(f"mapping {m.get('mapping_id')} references unknown concept")

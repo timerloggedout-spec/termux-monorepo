@@ -193,3 +193,31 @@ Route the repo-wide Siglary mandate through the existing Linguist Matrice and ro
 ## TDQS-CI-001 — Read-only TDQS quality-lane coverage
 
 **Status:** executing. Extend the existing Agent Quality Lane to cover TDQS preparation/aggregation: implementation, focused tests, evidence schema, specification, and admission-matrix path filters; compile the focused test, validate schema JSON, and run the deterministic TDQS tests alongside the existing telemetry tests. Acceptance requires the focused commands, repository gate, and Termux smoke to pass. This item does not authorize external rubric evaluation, prompt/tool execution, or acceptance of the broader notation proposal.
+
+
+## NSE-025 — ASD-STE100 controlled vocabulary ingestion
+
+Integrate the ASD-STE100 Simplified Technical English dictionary with the existing
+Linguist Notation Matrice and Termux execution path.
+
+- Register the standard edition, source, controlled-vocabulary metadata, and legal
+  rights record in the canonical nomenclature seed.
+- Parse the official PDF programmatically into approved/unapproved lexical records,
+  preserving part of speech, approved meaning, alternatives, examples, and PDF page
+  provenance.
+- Store the full lexical corpus in Termux-local application data; keep public Git
+  and the Linguist Panel projection at metadata/count level.
+- Extend the existing Matrice CLI so search, validation, import, and statistics use
+  one vocabulary integration surface.
+- Extend the existing Termux device queue with a fixed allowlisted task kind that
+  invokes the Matrice CLI and validates local source paths and rights-basis metadata.
+- Keep lexical equivalence, concept mappings, and Siglary class assignment under
+  separate Linguist review.
+
+**Status:** executing.
+
+**Acceptance:** canonical seed and relational schema validate; the Issue 9 PDF parser
+passes the 875-approved / 1,274-unapproved unique-word count check; local search
+returns imported terms; public feed includes count-only metadata; queue payload
+validation rejects paths outside Termux home and unsupported rights bases; focused
+tests, repo gate, and Termux smoke pass on the candidate SHA.

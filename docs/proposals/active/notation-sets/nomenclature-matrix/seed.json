@@ -133,6 +133,13 @@
       "url": "https://github.com/timerloggedout-spec/termux-monorepo",
       "source_type": "owner_doctrine",
       "authority": "fleet owner (via FLY-n Manager)"
+    },
+    {
+      "source_id": "asd-ste100-issue9-2025",
+      "title": "ASD-STE100 Simplified Technical English, Issue 9",
+      "url": "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf",
+      "source_type": "controlled_vocabulary_standard",
+      "authority": "Aerospace, Security and Defence Industries Association of Europe (ASD)"
     }
   ],
   "concepts": [
@@ -1672,6 +1679,17 @@
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03",
         "issue-320"
+      ]
+    },
+    {
+      "concept_id": "technical_communication.simplified_technical_english",
+      "domain_id": "technical_communication",
+      "preferred_label": "Simplified Technical English (ASD-STE100)",
+      "definition": "A controlled-language standard for technical documentation with writing rules and a restricted dictionary of approved and unapproved lexical entries.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "asd-ste100-issue9-2025"
       ]
     }
   ],
@@ -4121,6 +4139,45 @@
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03"
       ]
+    },
+    {
+      "label_id": "lbl-asd-ste100",
+      "concept_id": "technical_communication.simplified_technical_english",
+      "text": "ASD-STE100",
+      "label_type": "preferred_formal",
+      "language": "en",
+      "audience": "technical-writers",
+      "register": "standard",
+      "status": "candidate",
+      "source_ids": [
+        "asd-ste100-issue9-2025"
+      ]
+    },
+    {
+      "label_id": "lbl-simplified-technical-english",
+      "concept_id": "technical_communication.simplified_technical_english",
+      "text": "Simplified Technical English",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "technical-writers",
+      "register": "standard",
+      "status": "candidate",
+      "source_ids": [
+        "asd-ste100-issue9-2025"
+      ]
+    },
+    {
+      "label_id": "lbl-asd-ste100-issue-9",
+      "concept_id": "technical_communication.simplified_technical_english",
+      "text": "ASD-STE100 Issue 9",
+      "label_type": "external_identifier",
+      "language": "en",
+      "audience": "technical-writers",
+      "register": "standard",
+      "status": "candidate",
+      "source_ids": [
+        "asd-ste100-issue9-2025"
+      ]
     }
   ],
   "mappings": [
@@ -4304,6 +4361,24 @@
       "source_ids": [
         "owner-order-comms-matrices-2026-11-19"
       ]
+    }
+  ],
+  "vocabularies": [
+    {
+      "vocabulary_id": "asd-ste100-issue9-2025",
+      "source_id": "asd-ste100-issue9-2025",
+      "concept_id": "technical_communication.simplified_technical_english",
+      "title": "ASD-STE100 Simplified Technical English",
+      "edition": "Issue 9",
+      "release_date": "2025-01-15",
+      "language": "en-US",
+      "expected_approved_words": 875,
+      "expected_unapproved_words": 1274,
+      "local_store": "~/.local/share/termux-monorepo/linguist/asd-ste100-issue9.json",
+      "distribution": "local-only",
+      "rights_record": "docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md",
+      "importer": "scripts/linguist/asd_ste100.py",
+      "cli": "scripts/linguist/matrice_search.py"
     }
   ]
 }

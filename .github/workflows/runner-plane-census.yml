@@ -61,12 +61,22 @@ jobs:
             exit 0
           fi
           git commit -m "docs(ops): capture live runner-plane census"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Census commit push attempts exhausted."
+          exit 1
 
       - name: Upload census evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: runner-plane-census-${{ github.run_id }}
           path: docs/ops/runner-plane-census/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

@@ -299,6 +299,15 @@ Seed registry: one nomenclature domain per shorthand domain
 (59 chord terms, all candidate), each concept carrying its chord
 as its symbolic label.
 
+**Machine ingestion (Linguist).** The two tables above are the source
+for the Matrice's `shorthand_lean` domain. Reconcile them with
+`seed.json` using `python3 scripts/linguist/matrice_search.py
+--seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json
+sync-lean`. The importer preserves reviewed definitions and lifecycle
+state, records each dictionary row's source line, and keeps new records
+at candidate status. The Linguist Panel collector runs this sync before
+building the generated feed; `sync-lean --check` verifies reproducibility.
+
 ## Register split — token-cost note (2026-11-12)
 
 Token census 🧾 [`SIGLARY-TOKEN-COST.md`](SIGLARY-TOKEN-COST.md): CHORDS (30 sampled) cost 49 tokens vs 31 for their words ∧ GLYPHS (11) cost 27 vs 12, on o200k_base. OPERATORS (11) cost 21 vs 17 on o200k_base ∧ are at parity on cl100k_base (17 vs 17).

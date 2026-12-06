@@ -14,8 +14,7 @@ generated from an authorized local source export and remain local-only.
 
 ASD's Issue 9 notice reserves reproduction/publication rights. Keep the
 official source file and generated lexical records outside version control.
-The repository contains the importer, schema contract, tests, source citation,
-and feed integration. Apply an applicable ASD usage right or written authority
+The repository contains the importer, SQLite Matrice builder, relational schema, tests, source citation, Matrice source/concept registration, and feed integration. Apply an applicable ASD usage right or written authority
 before storing or distributing dictionary entries.
 
 ## Programmatic pipeline
@@ -30,7 +29,15 @@ before storing or distributing dictionary entries.
 4. The importer writes
    \`data/private/asd-ste100-issue9.json\` by default. Override with \`--out\`
    for a controlled local destination.
-5. The Linguist Panel feed discovers that generated file and emits the
+5. Populate the SQLite Matrice from the normalized local records:
+
+   `python scripts/linguist/build_asd_ste100_matrix.py`
+
+   This rebuilds the canonical concepts, labels, mappings, sources, and
+   external vocabulary tables at
+   `data/private/nomenclature-matrix-asd-ste100.sqlite`. Override paths with
+   `--records` and `--out`.
+6. The Linguist Panel feed discovers that generated file and emits the
    \`asd-ste100-vocabulary\` family. When the local corpus is absent, the feed
    emits the family metadata with zero enumerated entries and an explicit
    source-locality note.

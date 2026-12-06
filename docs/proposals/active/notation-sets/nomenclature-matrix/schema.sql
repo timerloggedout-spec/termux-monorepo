@@ -52,3 +52,34 @@ CREATE INDEX IF NOT EXISTS idx_labels_concept ON labels(concept_id);
 CREATE INDEX IF NOT EXISTS idx_labels_text ON labels(text);
 CREATE INDEX IF NOT EXISTS idx_mappings_source ON mappings(source_concept_id);
 CREATE INDEX IF NOT EXISTS idx_mappings_target ON mappings(target_concept_id);
+
+
+-- External controlled-vocabulary layer. Lexical rows retain source status and
+-- POS separately from concepts; ingestion never asserts semantic equivalence.
+CREATE TABLE IF NOT EXISTS external_vocabularies (
+  vocabulary_id TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(source_id),
+  title TEXT NOT NULL,
+  source_issue INTEGER NOT NULL CHECK(source_issue > 0),
+  source_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  distribution TEXT NOT NULL CHECK(distribution = 'local-only'),
+  record_count INTEGER NOT NULL CHECK(record_count >= 0)
+);
+CREATE TABLE IF NOT EXISTS external_vocabulary_entries (
+  entry_id TEXT PRIMARY KEY,
+  vocabulary_id TEXT NOT NULL REFERENCES external_vocabularies(vocabulary_id),
+  term TEXT NOT NULL,
+  lexical_status TEXT NOT NULL CHECK(lexical_status IN ('approved','unapproved')),
+  part_of_speech TEXT NOT NULL,
+  approved_meaning TEXT,
+  approved_alternatives_json TEXT NOT NULL,
+  example_ste TEXT,
+  example_non_ste TEXT,
+  source_page TEXT,
+  UNIQUE(vocabulary_id, term, lexical_status, part_of_speech)
+);
+CREATE INDEX IF NOT EXISTS idx_external_vocabulary_term
+  ON external_vocabulary_entries(term);
+CREATE INDEX IF NOT EXISTS idx_external_vocabulary_status
+  ON external_vocabulary_entries(vocabulary_id, lexical_status);

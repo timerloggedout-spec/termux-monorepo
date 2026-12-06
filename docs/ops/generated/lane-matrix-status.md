@@ -1,8 +1,8 @@
-# Lane matrix status (2026-12-06T22:34:28Z)
+# Lane matrix status (2026-12-06T22:34:57Z)
 
-- Master: `cdc8c7810700e8d029acd39508baf92673a75af1`
+- Master: `155f38c08477544406ddd74a855bd990296064d6`
 - Open PRs: **633**
-- Oldest: #47 (123.28d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
+- Oldest: #47 (123.29d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
 | Lane | Count |
 |------|------:|
@@ -31,11 +31,11 @@
 | #5722 | 16.22 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 16.22 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 16.22 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
-| #47 | 123.28 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
+| #47 | 123.29 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 121.03 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 119.9 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 82.61 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
-| #605 | 79.19 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
+| #605 | 79.2 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 77.17 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 74.62 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 66.53 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |

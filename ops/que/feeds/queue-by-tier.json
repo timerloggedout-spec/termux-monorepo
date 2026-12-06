@@ -1,24 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-06T09:36:21Z",
+ "generated_at": "2026-12-06T09:48:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-06T09:36:09Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-06T09:35:08Z",
+   "oldest_queued_at": "2026-12-06T09:47:32Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,22 +29,15 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
-   "in_progress": 20,
-   "oldest_queued_at": "2026-12-06T09:35:08Z",
-   "by_workflow_queued": {
-    "Agent Throughput Evidence": 2,
-    "Foresight Evidence Spine": 1,
-    "DO Statement Style": 1,
-    "hitl-control-plane-verify": 1,
-    "n8n SHE bridge": 1,
-    "quota-allocation-planner": 1
-   }
+   "queued": 0,
+   "in_progress": 8,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 21
+  "queued": 2,
+  "in_progress": 10
  },
  "wedged_ancient": [
   {
@@ -114,13 +105,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 2,
+   "1": 1,
+   "2": 3,
    "3": 0,
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 27,
+  "default_t4": 8,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

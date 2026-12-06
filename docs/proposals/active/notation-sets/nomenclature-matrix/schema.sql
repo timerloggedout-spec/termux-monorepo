@@ -55,7 +55,7 @@ CREATE INDEX IF NOT EXISTS idx_mappings_target ON mappings(target_concept_id);
 
 
 -- External controlled-vocabulary layer. Lexical rows retain source status and
--- POS separately from concepts; ingestion never asserts semantic equivalence.
+-- POS separately from concepts; Linguist review governs every semantic-equivalence assertion.
 CREATE TABLE IF NOT EXISTS external_vocabularies (
   vocabulary_id TEXT PRIMARY KEY,
   source_id TEXT NOT NULL REFERENCES sources(source_id),

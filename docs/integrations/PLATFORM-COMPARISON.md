@@ -12,6 +12,7 @@
 | PostHog | Product/event analytics and experiment assignment/exposure | Newly registered; not runtime-verified | Assignment/exposure semantics, feature-flag versioning, event export, cohort/SRM support, privacy and pricing |
 | Braintrust | Dataset/evaluation/experiment and scoring | Newly registered; not runtime-verified | Dataset/version semantics, scorer reproducibility, experiment lineage, API/export, deployment and pricing |
 | Phoenix (Arize) | Existing open/self-hosted tracing/evaluation comparator | Existing evaluator-lane entry; observational | Version, storage/retention, instrumentation compatibility, evaluation reproducibility and operating cost |
+| Opik | Full Apache-2.0 LLM/agent observability and evaluation platform: traces, datasets, experiments, judge metrics, PyTest, prompt/agent optimization, OpenTelemetry | Newly registered FOSS candidate; runtime-unverified | Exact fork pin, auth boundary, trace/span export, dataset/evaluator lineage, PyTest/OTel behavior, redaction, retention, resource profile and maintenance cost |
 | W&B Models | Experiment tracking, sweeps, artifact/model lineage and model management | Discovered P1 companion; runtime-unverified | Run/project/artifact identity, dataset/model lineage, export, scopes, retention and cost |
 | W&B Weave | Existing agent traces, evaluations, datasets and framework instrumentation | P1 compatibility/transition surface; Weave docs call Agent Lens successor (≟) | Dual-ingestion continuity, session/turn/step mapping, OpenTelemetry, dataset/scorer lineage, redaction, export and cost |
 | CoreWeave Agent Lens | Production trace analysis, failure clustering, monitors, custom judges and evaluation-case generation | Discovered P1 candidate; complementary to Weave | OpenTelemetry/native ingestion, deployment, PII redaction, residency, export, retention and cost |
@@ -36,6 +37,23 @@ Use a separate, preregistered multi-arm cohort alongside the existing four-facto
 W&B Models is a supporting lineage factor for run, model, dataset, and artifact identity; it remains separately measured from the agent-observability arms. Current W&B Weave docs call Agent Lens its successor and state both services receive trace data in parallel, preserving continuity for existing integrations. The Agent Lens page calls the relationship complementary and advertises zero-incremental-cost use alongside Weave (≟). Run a dual-ingestion continuity check across both services, but keep a combined Weave + Agent Lens treatment outside the experiment until the relationship is resolved. Confirm account-specific entitlements before budget decisions. Freeze the task cohort, runtime, toolset, evaluator rubric, version identities, and cost ceiling before execution. Use sanitized synthetic fixtures for adapter feasibility and privacy tests before any account connection or customer-data path.
 
 The original Langfuse/PromptLayer/PostHog/Braintrust 2^4 design remains unchanged. The Forge extension receives its own assignment, receipts, analysis, and held-out confirmation under the existing DoE/ATES contracts.
+
+## 1.2 Opik FOSS extension lane
+
+Opik is a full self-hostable platform, including its backend and web application, rather than an SDK-only reference. The reviewed upstream source is `comet-ml/opik@316de6f5b3a04e883048a944ba6e1d31b1401e50` (v2.4.8, Apache-2.0). The separate cohort compares repository-native evidence with Opik, Phoenix, and Langfuse:
+
+| Arm | Treatment | Purpose |
+|---|---|---|
+| O0 | Repository-native JSONL receipts + OpenTelemetry | Canonical baseline |
+| O1 | Opik OSS self-hosted | FOSS tracing, datasets, experiments, judge metrics and PyTest evaluation |
+| O2 | Phoenix | Open/self-hosted tracing and evaluation comparator |
+| O3 | Langfuse | Existing tracing/evaluation comparator |
+
+Freeze task cohort, runtime, model@version, prompts, tools, dataset, evaluator rubric, and cost ceiling before execution. Use synthetic/redacted fixtures first. Validate trace/span correlation, export, dataset/evaluator lineage, redaction, retention, rate limits, retries, resource footprint, and operational burden. Keep this cohort separate from the original Langfuse/PromptLayer/PostHog/Braintrust 2^4 design and the CoreWeave Forge extension cohort.
+
+**Security gate:** upstream open-source self-hosted Opik defaults to `AUTH_ENABLED=false`; SAML/OIDC/JWT are Enterprise features. Require an independently authenticated reverse proxy, VPN, or trusted network boundary. Android/Termux compatibility requires a separate validation pass; run the full stack on a supported host/container.
+
+Source evidence: [Opik README at reviewed commit](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/README.md), [LICENSE](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/LICENSE), [SECURITY.md](https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/SECURITY.md).
 
 ## 2. Evaluation dimensions
 

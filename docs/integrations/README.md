@@ -7,7 +7,7 @@ Integration Intelligence is the governed catalog and evidence boundary for exter
 - [Integration portfolio](INTEGRATION-PORTFOLIO.md) — dated readiness audit, evidence, blockers, and adoption roadmap.
 - [Architecture categories](ARCHITECTURE-CATEGORIES.md) — extensible architectural taxonomy, ownership boundaries, and extension workflow.
 - [Architecture category comparison](ARCHITECTURE-CATEGORY-COMPARISON.md) — reusable cross-platform comparison matrix.
-- [Machine-readable category catalogue](architecture-categories.json) and [category schema](schemas/architecture-category.schema.json) — automation contract.
+- [Machine-readable category catalogue](architecture-categories.json), [category schema](schemas/architecture-category.schema.json), and [catalogue schema](schemas/architecture-catalogue.schema.json) — automation contract.
 
 - [Integration registry](INTEGRATION-REGISTRY.md) — human-readable capabilities, priorities, and adoption states.
 - [Machine-readable registry](registry.json) — structured inventory for automation and cockpit consumers.

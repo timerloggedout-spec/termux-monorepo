@@ -15,8 +15,8 @@ This tool is the automated search 🔎 + add surface over it:
             "candidate" (issuance is a separate act).
   validate— schema sanity over the whole seed (ids unique,
             label->concept refs resolve, required keys).
-  sync-lean— reconcile the LEAN + Batteries chord dictionaries
-              into the Matrice seed, preserving provenance.
+  sync-lean— reconcile LEAN/Batteries chord dictionaries + the graded
+              Lean/Mathlib matrices/vector-stores crosswalk into the seed.
 
 Stdlib only. Exit codes: 0 ok · 1 collision/validation failure ·
 2 usage/IO error.

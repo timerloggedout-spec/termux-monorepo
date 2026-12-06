@@ -156,3 +156,10 @@ Session-local tool availability is not proof of repository adapter implementatio
 - `github-enterprise-org-preservation` — preserve organization assets during Enterprise trial expiry; capture a metadata baseline, select direct detachment or Free-org repository transfer, reconcile organization-level resources, and prove the result through the adaptive WAIT/WATCH loop.
 - Runbook: `docs/ops/ENTERPRISE-TRIAL-PRESERVATION.md`.
 - Automation: `.github/workflows/enterprise-org-detachment-verify.yml` and `.github/workflows/enterprise-org-repository-transfer.yml`.
+
+
+## Visual artifact production
+
+- **visual-artifact-workflow** — staged production for visual deliverables: preflight, one-time survey, storyboard, low-cost preview, separate human review gates, measured mastering, QA, provenance, persistent state, and reusable lessons.
+- Lane applications: Reverse Engineering / Interoperability, Game Development & Production, Certifications & Roles. Load only when the task includes a visual artifact.
+- Integration contract: `docs/ops/VISUAL-ARTIFACT-WORKFLOW.md`.

@@ -54,7 +54,9 @@ jobs:
         run: python3 -m pytest -q tests/test_device_queue_poller.py tests/test_device_queue_worker.py
 
       - name: Check shell entrypoints
-        run: bash -n scripts/termux/devices/queue-poll.sh scripts/termux/linguist-matrice-asd-ste100.sh
+        run: |
+          bash -n scripts/termux/devices/queue-poll.sh
+          bash -n scripts/termux/linguist-matrice-asd-ste100.sh
 
       - name: Check Worker syntax
         run: node --input-type=module --check < ops/device-queue/worker/src/index.js

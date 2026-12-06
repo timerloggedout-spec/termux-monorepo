@@ -213,10 +213,11 @@ def cmd_import_asd_ste100(seed, args):
     if vocabulary is None:
         print("error: ASD-STE100 is absent from the canonical Matrice seed", file=sys.stderr)
         return 1
-    from asd_ste100 import import_pdf
+    from asd_ste100 import fetch_official_pdf, import_pdf
     try:
+        source_pdf = fetch_official_pdf() if args.fetch_official else args.pdf
         records = import_pdf(
-            args.pdf, Path(args.out), args.rights_basis, args.authority_reference,
+            source_pdf, Path(args.out), args.rights_basis, args.authority_reference,
             strict_counts=not args.allow_count_mismatch,
         )
     except (OSError, RuntimeError, ValueError) as exc:
@@ -280,7 +281,9 @@ def main():
     validate = sub.add_parser("validate")
     validate.add_argument("--local-vocabulary", default=DEFAULT_LOCAL_VOCABULARY)
     imp = sub.add_parser("import-asd-ste100")
-    imp.add_argument("--pdf", required=True, type=Path)
+    source = imp.add_mutually_exclusive_group(required=True)
+    source.add_argument("--pdf", type=Path)
+    source.add_argument("--fetch-official", action="store_true")
     imp.add_argument("--out", default=DEFAULT_LOCAL_VOCABULARY)
     imp.add_argument("--rights-basis", required=True)
     imp.add_argument("--authority-reference")

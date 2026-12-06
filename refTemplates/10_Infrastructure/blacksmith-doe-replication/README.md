@@ -52,7 +52,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: doe-baseline-${{ github.repository }}-${{ github.ref }}
+  group: doe-baseline-${{ github.repository }}-${{ github.event_name }}-${{ inputs.source_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -61,7 +61,31 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2604
     timeout-minutes: 30
     steps:
+      - name: Verify push event freshness
+        id: freshness
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          EVENT_SHA: ${{ github.sha }}
+          EVENT_REF: ${{ github.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          latest_sha="$(git -c "http.extraheader=AUTHORIZATION: basic $auth" ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "$EVENT_REF" | awk 'NR == 1 {print $1}')"
+          if [[ -z "$latest_sha" ]]; then
+            echo "Unable to resolve current ref tip for $EVENT_REF" >&2
+            exit 1
+          fi
+          if [[ "$latest_sha" != "$EVENT_SHA" ]]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping stale push event $EVENT_SHA; current ref tip is $latest_sha."
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout source repository with full history
+        if: steps.freshness.outputs.stale != 'true'
         uses: actions/checkout@v4
         with:
           repository: timerloggedout-spec/termux-monorepo
@@ -72,6 +96,7 @@ jobs:
           persist-credentials: false
 
       - name: Record baseline provenance
+        if: steps.freshness.outputs.stale != 'true'
         id: provenance
         shell: bash
         run: |
@@ -84,7 +109,7 @@ jobs:
           git submodule status --recursive > ../../submodule-pins.txt
 
       - name: Hydrate pinned submodules when required
-        if: inputs.hydrate_submodules == true
+        if: steps.freshness.outputs.stale != 'true' && inputs.hydrate_submodules == true
         shell: bash
         run: |
           set -euo pipefail
@@ -92,6 +117,7 @@ jobs:
           git -C baseline/termux-monorepo submodule status --recursive > submodule-materialized.txt
 
       - name: Upload versioned baseline evidence
+        if: steps.freshness.outputs.stale != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: doe-baseline-${{ steps.provenance.outputs.source_sha }}

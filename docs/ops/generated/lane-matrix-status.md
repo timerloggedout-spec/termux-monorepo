@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-06T17:54:06Z)
+# Lane matrix status (2026-12-06T17:54:44Z)
 
-- Master: `a6b4071a20452bdb576664a6c4d1f9fc3b874544`
+- Master: `e40aa39101627a12e75d79bea5f8674d020222cc`
 - Open PRs: **630**
 - Oldest: #47 (123.09d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -32,7 +32,7 @@
 | #5723 | 16.03 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 16.03 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 123.09 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
-| #81 | 120.83 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
+| #81 | 120.84 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 119.7 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 82.42 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 79.0 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |

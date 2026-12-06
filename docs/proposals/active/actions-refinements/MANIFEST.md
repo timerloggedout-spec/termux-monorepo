@@ -12,8 +12,8 @@ reviewers:
   - id: Manus AI
     role: executor
     status: executing
-related_issues: [192, 175]
-related_prs: [193, 81, 92, 143, 72, 232, 261, 266, 267, 269, 277, 278, 282, 283, 284, 285, 298, 301, 303, 305, 312, 313]
+related_issues: [192, 175, 5882]
+related_prs: [193, 81, 92, 143, 72, 232, 261, 266, 267, 269, 277, 278, 282, 283, 284, 285, 298, 301, 303, 305, 312, 313, 5798]
 gates_required: [repo-gate, termux-smoke]
 ---
 
@@ -185,3 +185,11 @@ Issue #192 has verified GitHub-native cross-references to Issue #175, PR #193, t
 - Evidence: the validator accepted one prose line mentioning every required heading and lines extending each required heading with unrelated suffixes; new regressions fail against the prior substring matcher.
 - Decision: match each escaped fixed heading as a complete line in sequence, allowing trailing spaces/tabs and LF/CRLF; keep explicit schema paths and prior CLI behavior unchanged.
 - Boundary: this is not a full Markdown parser and does not claim fenced-code semantic validation. No workflow edit, report publication, B3 runtime enablement, new writer, credential access, or blocked-PR prerequisite change.
+
+
+### 2026-12-06 — ChatGPT — AR-32 runner-plane census and Blacksmith benchmark
+
+- Disposition: **accepted for bounded implementation** under the operator's instruction to continue through completion.
+- Evidence: queue task [#5882](https://github.com/timerloggedout-spec/termux-monorepo/issues/5882), Blacksmith benchmark design/template [PR #5798](https://github.com/timerloggedout-spec/termux-monorepo/pull/5798), live GitHub Actions workflow inventory, and the Blacksmith installation observation in integration-mesh run [45582407792](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45582407792).
+- Scope: inventory registered workflows, classify runner assignments, measure run activity and queue/start latency from current Actions data, optimize the matched GitHub-hosted/Blacksmith cohort, and preserve source-owned DoE adjudication.
+- Boundary: Blacksmith remains an active candidate through optimization and matched evidence. Organization workflow deployment requires approved Contents: write access and a current Blacksmith repository-selection receipt. The Gravitee self-host pattern remains a separate workload topology where its workflow uses GitHub-hosted compute.

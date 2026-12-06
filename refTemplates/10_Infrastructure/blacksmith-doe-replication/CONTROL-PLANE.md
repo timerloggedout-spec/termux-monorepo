@@ -98,7 +98,7 @@ A source adjudication requires a complete receipt, matching immutable pins, and 
 7. Run cold-cache and warm-cache cohorts on GitHub-hosted ubuntu-latest and Blacksmith 4-vCPU runners.
 8. Capture run queue latency, job duration, checkout duration, smoke duration, runner resources, cache hits, and free-credit consumption.
 9. Return immutable receipts and artifacts to source DoE Tournaments for adjudication.
-10. Evaluate the Gravitee self-host workload topology separately; expand the runner-provider matrix after the first matched comparison passes.
+10. Record the Gravitee self-host plane as the third execution plane; compare its weekly boot/verify/sync receipt separately from compute-runner cohorts.
 
 ## Operational status
 

@@ -55,6 +55,9 @@ SOURCES = {
     "nomenclature_seed": "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json",
     "routing_notation": "docs/schemas/routing-notation.yaml",
     "archwiz_pointer_index": "archwiz/pointer_index.json",
+    "asd_ste100_manifest": "docs/proposals/active/notation-sets/ASD-STE100-INGESTION.md",
+    "asd_ste100_official": "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf",
+    "asd_ste100_local_records": "data/private/asd-ste100-issue9.json",
 }
 
 
@@ -96,6 +99,7 @@ PANEL_KIND = {
     "nomenclature-mappings": "notation",
     "routing-notation": "notation",
     "archwiz-pointer-index": "other",
+    "asd-ste100-vocabulary": "notation",
 }
 
 FAMILY_GRANULARITY = {
@@ -114,6 +118,7 @@ FAMILY_GRANULARITY = {
     "nomenclature-mappings": "phrase",
     "routing-notation": "token",
     "archwiz-pointer-index": "token",
+    "asd-ste100-vocabulary": "phrase",
 }
 
 FAMILY_DESCRIPTION = {
@@ -132,6 +137,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",
+    "asd-ste100-vocabulary": "ASD-STE100 Issue 9 approved and unapproved vocabulary imported from an authorized local export; entries remain local-only and are never promoted automatically into Siglary classes.",
 }
 
 DIRECTION_PANEL = {
@@ -480,6 +486,56 @@ def build(root: Path) -> dict:
                 "concept-map", SOURCES["nomenclature_seed"], "definitional",
                 SOURCES["nomenclature_seed"], len(seed["mappings"]),
                 rt=feed.rt_counts(fid))
+
+    # --- ASD-STE100 vocabulary (authorized local corpus only) ---------------
+    fid = "asd-ste100-vocabulary"
+    local_records = root / SOURCES["asd_ste100_local_records"]
+    if local_records.is_file():
+        asd_data = json.loads(local_records.read_text(encoding="utf-8"))
+        if (asd_data.get("schema") != "linguist-asd-ste100/v1"
+                or asd_data.get("source", {}).get("distribution") != "local-only"
+                or not isinstance(asd_data.get("entries"), list)):
+            raise ValueError("ASD-STE100 local corpus failed schema/distribution checks")
+        asd_entries = asd_data["entries"]
+        for item in asd_entries:
+            alternatives = item.get("approved_alternatives", [])
+            feed.entry(
+                fid, item["term"], alternatives, "definitional",
+                SOURCES["asd_ste100_manifest"], "ASD-STE100",
+                None,
+                extra={
+                    "lexical_status": item["status"],
+                    "part_of_speech": item["part_of_speech"],
+                    "approved_meaning": item.get("approved_meaning"),
+                    "approved_alternatives": alternatives,
+                    "example_ste": item.get("example_ste"),
+                    "example_non_ste": item.get("example_non_ste"),
+                    "source_issue": 9,
+                    "source_page": item.get("page"),
+                    "entry_id": item["entry_id"],
+                    "provenance": {
+                        "path": SOURCES["asd_ste100_manifest"],
+                        "source_path": SOURCES["asd_ste100_official"],
+                        "detail": f"Issue 9 page {item.get('page') or 'unrecorded'}",
+                        "page": item.get("page"),
+                    },
+                })
+        feed.family(
+            fid, "ASD-STE100 Issue 9 controlled vocabulary", "controlled-vocabulary",
+            SOURCES["asd_ste100_manifest"], "definitional",
+            SOURCES["asd_ste100_official"], len(asd_entries),
+            included=True, rt=feed.rt_counts(fid),
+            note="authorized local corpus; approved/unapproved status and POS preserved; "
+                 "lexical entries remain local-only and require separate Linguist review "
+                 "for any concept crosswalk")
+    else:
+        feed.family(
+            fid, "ASD-STE100 Issue 9 controlled vocabulary", "controlled-vocabulary",
+            SOURCES["asd_ste100_manifest"], "definitional",
+            SOURCES["asd_ste100_official"], 0, included=False,
+            note="authorized dictionary export has not been imported in this environment; "
+                 "run scripts/linguist/import_asd_ste100.py locally; corpus entries remain "
+                 "outside version control")
 
     # --- routing notation (definitional vocabulary) -----------------------
     fid = "routing-notation"

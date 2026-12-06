@@ -1,4 +1,4 @@
-# Device Pull-Queue — Runbook (P1, Phase 1)
+# Device Pull-Queue — Runbook (P1)
 
 The rendezvous that replaces push-based device tasking (SSH manifest + tunnel
 + opaque on-device scheduler) with a pull model: producers enqueue tasks to a
@@ -13,8 +13,8 @@ task atomically, run it locally, and post a receipt.
 ```
  producers                          rendezvous (Cloudflare Free)        devices
  ─────────                          ────────────────────────────          ───────
- Actions (Phase 3) ─POST /tasks──▶  Worker  ops/device-queue/worker/     Termux poller
- queuectl (owner)  ──POST /tasks──▶    │  D1: tasks + events ledger       (Phase 2)
+ Actions producer ─POST /tasks──▶  Worker  ops/device-queue/worker/     Termux poller
+ queuectl (owner)  ──POST /tasks──▶    │  D1: tasks + events ledger       Termux device
  chats             ──POST /tasks──▶    │  binding: DB                       │
                                        └──── GET /tasks/next (claim) ──────┘
                                              POST /tasks/:id/receipt
@@ -98,7 +98,7 @@ DEVICE_QUEUE_TOKEN=<producer value> \
 ```
 
 Distribute token values to their holders through the vault route only
-(Actions secret for the Phase 3 producer; each device's
+(Actions secret for the producer; each device's
 `~/.config/tmx-device/queue.env`, mode 600).
 
 ## Token rotation

@@ -181,7 +181,7 @@ The DoE Tournaments authority adjudicates acceptance. Runner success records exe
 
 ## Security and operational boundaries
 
-- Run a repository hygiene and secret scan before enabling any workflow that executes cloned repository content. The public `search-astute-ly/termux-monorepo_enterprise` snapshot contains tracked `.Xauthority` and `.bash_history` files; treat these as sensitive artifacts and resolve their exposure, history contents, and any related credential/session rotation before executing repository code. The paired `_too` repository exposes matching workflow blob SHAs for the inspected workflow set, so treat it as a replicated copy until a versioned diff establishes divergence.
+- Run a repository hygiene and secret scan before enabling any workflow that executes cloned repository content. The public `AsAstraNeoNexus/termux-monorepo_enterprise` snapshot contains tracked `.Xauthority` and `.bash_history` files; treat these as sensitive artifacts and complete the exposure, history, and credential/session review before executing repository code. The paired `_too` repository exposes matching workflow blob SHAs for the inspected workflow set, so treat it as a replicated copy until a versioned diff establishes divergence.
 - Use `contents: read` for clone-only workflows.
 - Keep organization runner groups scoped to the DoE repositories that need them.
 - Keep secrets out of fork and pull-request execution paths.

@@ -7,6 +7,8 @@ on:
       - 'mcp-docker/temporal/**'
       - 'scripts/temporal/**'
       - 'tests/test_temporal_hello_import.py'
+      - 'tests/test_ates_provider_observation_receipt.py'
+      - 'ops/telemetry/provider-observation.schema.json'
       - '.github/workflows/temporal-self-host-smoke.yml'
       - 'docs/ops/TEMPORAL-LANGSMITH-ADAPTER.md'
   push:
@@ -65,50 +67,14 @@ jobs:
           done
           echo "Temporal failed to become healthy"; tail -100 /tmp/temporal-dev.log; exit 1
 
-      - name: Install temporalio + run hello workflow from module
+      - name: Install temporalio + run repository Temporal workflows
         run: |
           set -euo pipefail
           python3 -m pip install --quiet 'temporalio>=1.7.0'
-          mkdir -p scripts/temporal
-          cat > scripts/temporal/_ci_hello.py <<'PY'
-          import asyncio, os, uuid
-          from datetime import timedelta
-          from temporalio import activity, workflow
-          from temporalio.client import Client
-          from temporalio.worker import Worker
-
-          @activity.defn
-          async def greet(name: str) -> str:
-              return f"hello, {name}"
-
-          @workflow.defn
-          class HelloWorkflow:
-              @workflow.run
-              async def run(self, name: str) -> str:
-                  return await workflow.execute_activity(
-                      greet, name, schedule_to_close_timeout=timedelta(seconds=30)
-                  )
-
-          async def main() -> None:
-              client = await Client.connect(os.environ["TEMPORAL_ADDRESS"])
-              tq = os.environ["TEMPORAL_TASK_QUEUE"]
-              async with Worker(client, task_queue=tq, workflows=[HelloWorkflow], activities=[greet]):
-                  result = await client.execute_workflow(
-                      HelloWorkflow.run,
-                      os.environ.get("TEMPORAL_HELLO_NAME", "ci"),
-                      id=f"hello-ci-{uuid.uuid4().hex[:12]}",
-                      task_queue=tq,
-                  )
-                  print(result)
-                  assert result.startswith("hello,"), result
-
-          if __name__ == "__main__":
-              asyncio.run(main())
-          PY
           export TEMPORAL_ADDRESS=127.0.0.1:7233
           export TEMPORAL_TASK_QUEUE=termux-agent-ci
           export TEMPORAL_HELLO_NAME=ci-smoke
-          python3 scripts/temporal/_ci_hello.py
+          python3 scripts/temporal/hello_workflow.py
 
       - name: Stop Temporal
         if: always()

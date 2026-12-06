@@ -11,9 +11,16 @@ Not a dual-gate dependency. Capability-gated.
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from uuid import uuid4
+
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 
 def _env(name: str, default: str) -> str:
@@ -31,6 +38,21 @@ async def _run() -> int:
             "pip install 'temporalio'  # or: pip install 'temporalio[langsmith]'",
             file=sys.stderr,
         )
+        return 2
+
+    from scripts.temporal.provider_observation_activity import (
+        ProviderObservationWorkflow,
+        normalize_provider_observation_activity,
+    )
+    from scripts.temporal.provider_invocation_activity import invoke_admitted_provider_activity
+    from scripts.temporal.provider_invocation_workflow import ProviderInvocationWorkflow
+    if (
+        ProviderObservationWorkflow is None
+        or normalize_provider_observation_activity is None
+        or invoke_admitted_provider_activity is None
+        or ProviderInvocationWorkflow is None
+    ):
+        print("provider observation Activity requires temporalio", file=sys.stderr)
         return 2
 
     @activity.defn
@@ -73,8 +95,8 @@ async def _run() -> int:
     async with Worker(
         client,
         task_queue=task_queue,
-        workflows=[HelloWorkflow],
-        activities=[greet],
+        workflows=[HelloWorkflow, ProviderObservationWorkflow, ProviderInvocationWorkflow],
+        activities=[greet, normalize_provider_observation_activity, invoke_admitted_provider_activity],
     ):
         result = await client.execute_workflow(
             HelloWorkflow.run,
@@ -83,6 +105,57 @@ async def _run() -> int:
             task_queue=task_queue,
         )
         print(result)
+        observation_workflow_id = f"provider-observation-smoke-{uuid4().hex[:12]}"
+        fixture = {
+            "provider_id": "fixture-provider",
+            "model_id": None,
+            "model_id_reason": "fixture-no-provider-invocation",
+            "protocol": "native-mcp",
+            "started_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "outcome": "unknown",
+            "data_class": "test-fixture",
+        }
+        event = await client.execute_workflow(
+            ProviderObservationWorkflow.run,
+            args=[fixture, {}],
+            id=observation_workflow_id,
+            task_queue=task_queue,
+        )
+        assert event["temporal_workflow_id"] == observation_workflow_id
+        assert event["outcome"] == "unknown"
+        print(json.dumps({
+            "provider_observation_activity": "PASS",
+            "temporal_workflow_id": event["temporal_workflow_id"],
+            "event_id": event["event_id"],
+            "fixture": True,
+        }, sort_keys=True))
+
+        preflight_workflow_id = f"provider-preflight-smoke-{uuid4().hex[:12]}"
+        preflight_request = {
+            "provider_id": "groq",
+            "model_id": "fixture/model",
+            "protocol": "openai-compatible",
+            "data_class": "public",
+            "messages": [{"role": "user", "content": "Public Temporal admission preflight fixture."}],
+            "max_tokens": 16,
+        }
+        preflight = await client.execute_workflow(
+            ProviderInvocationWorkflow.run,
+            args=[preflight_request, {}, False],
+            id=preflight_workflow_id,
+            task_queue=task_queue,
+        )
+        assert preflight["response_text"] is None
+        assert preflight["observation"]["outcome"] == "skipped"
+        assert preflight["observation"]["temporal_workflow_id"] == preflight_workflow_id
+        assert preflight["preflight_status"] in {"admitted", "blocked"}
+        print(json.dumps({
+            "provider_invocation_preflight": "PASS",
+            "preflight_status": preflight["preflight_status"],
+            "temporal_workflow_id": preflight_workflow_id,
+            "event_id": preflight["observation"]["event_id"],
+            "inference_executed": False,
+        }, sort_keys=True))
     return 0
 
 

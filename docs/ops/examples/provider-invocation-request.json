@@ -1,0 +1,15 @@
+{
+  "provider_id": "groq",
+  "model_id": "fixture/model",
+  "protocol": "openai-compatible",
+  "data_class": "public",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Public Temporal provider admission preflight fixture."
+    }
+  ],
+  "max_tokens": 16,
+  "selection_reason": "temporal-preflight-smoke",
+  "dispatch_ts": "2026-12-04T10:00:00Z"
+}

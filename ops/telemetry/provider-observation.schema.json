@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/ops/telemetry/provider-observation.schema.json",
+  "title": "Provider Execution Observation",
+  "description": "Sanitized provider invocation evidence correlated to authoritative workflow, Temporal, and DoE identifiers.",
+  "type": "object",
+  "required": [
+    "schema",
+    "event_id",
+    "provider_id",
+    "protocol",
+    "started_at",
+    "outcome"
+  ],
+  "properties": {
+    "schema": {
+      "const": "provider-observation/v1"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provider_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "model_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/modelIdentifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_id_reason": {
+      "$ref": "#/$defs/identifier"
+    },
+    "protocol": {
+      "$ref": "#/$defs/identifier"
+    },
+    "workflow_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "run_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "run_attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "temporal_workflow_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "request_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "doe_campaign_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "experiment_instance_key": {
+      "$ref": "#/$defs/identifier"
+    },
+    "instance_key": {
+      "$ref": "#/$defs/identifier"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input_tokens": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "output_tokens": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "total_tokens": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "quota_tokens": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "usage_cost": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "latency_ms": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "time_to_first_token_ms": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "tokens_per_second": {
+      "$ref": "#/$defs/nonnegativeNumber"
+    },
+    "provider_metrics": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/providerMetric"
+      }
+    },
+    "quota_observation_ref": {
+      "$ref": "#/$defs/identifier"
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "failed",
+        "error",
+        "skipped",
+        "unknown"
+      ]
+    },
+    "error_class": {
+      "$ref": "#/$defs/identifier"
+    },
+    "retry_after": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonnegativeNumber"
+        },
+        {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9,: +._-]+$"
+        }
+      ]
+    },
+    "data_class": {
+      "$ref": "#/$defs/identifier"
+    },
+    "attribution_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "selection_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/_ -]{0,127}$"
+    },
+    "dispatch_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requested_model_id": {
+      "$ref": "#/$defs/modelIdentifier"
+    },
+    "agent_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "task_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "source_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "model_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "model_id_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_id"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "model_id_reason"
+          ]
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/_-]{0,255}$"
+    },
+    "nonnegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "providerMetric": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9 _./%-]{1,48}$"
+        },
+        "source": {
+          "$ref": "#/$defs/identifier"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provenance": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9@][A-Za-z0-9@._:+/-]{0,511}$"
+    }
+  }
+}

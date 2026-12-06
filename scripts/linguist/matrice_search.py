@@ -325,7 +325,7 @@ def cmd_sync_lean(seed, args):
     try:
         with handle:
             json.dump(seed, handle, indent=2, ensure_ascii=False)
-            handle.write("\\n")
+            handle.write("\n")
         os.replace(handle.name, target)
     except Exception:
         try:

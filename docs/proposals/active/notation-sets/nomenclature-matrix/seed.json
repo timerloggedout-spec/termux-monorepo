@@ -133,6 +133,20 @@
       "url": "https://github.com/timerloggedout-spec/termux-monorepo",
       "source_type": "owner_doctrine",
       "authority": "fleet owner (via FLY-n Manager)"
+    },
+    {
+      "source_id": "siglary-lean-batteries-dictionaries",
+      "title": "Siglary LEAN and Lean Batteries shorthand dictionaries",
+      "url": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "source_type": "repository_document",
+      "authority": "termux-monorepo Linguist/Siglary dictionary"
+    },
+    {
+      "source_id": "batteries-fork-pin-36cc05ca",
+      "title": "Lean Batteries fork at the NSE-023 pinned revision",
+      "url": "https://github.com/timerloggedout-spec/batteries_fork/tree/36cc05ca2d0e469bfbeea9437f460e19238e885e",
+      "source_type": "pinned_repository_dependency",
+      "authority": "timerloggedout-spec/batteries_fork @ 36cc05ca2d0e469bfbeea9437f460e19238e885e"
     }
   ],
   "concepts": [
@@ -1149,8 +1163,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 262,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "Batteries (the library)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.theorem",
@@ -1161,8 +1182,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 263,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "theorem"
     },
     {
       "concept_id": "shorthand_lean.lemma",
@@ -1173,8 +1199,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 264,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "lemma"
     },
     {
       "concept_id": "shorthand_lean.axiom",
@@ -1185,8 +1216,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 265,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "axiom"
     },
     {
       "concept_id": "shorthand_lean.kernel",
@@ -1197,8 +1233,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 266,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "kernel"
     },
     {
       "concept_id": "shorthand_lean.oracle",
@@ -1209,8 +1250,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 267,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "oracle"
     },
     {
       "concept_id": "shorthand_lean.adapter",
@@ -1221,8 +1267,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 268,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "adapter (lemma)"
     },
     {
       "concept_id": "shorthand_lean.proposition",
@@ -1233,8 +1284,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 269,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "proposition"
     },
     {
       "concept_id": "shorthand_lean.compile",
@@ -1245,8 +1301,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 270,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "compile"
     },
     {
       "concept_id": "shorthand_lean.decide",
@@ -1257,8 +1318,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 271,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "decide"
     },
     {
       "concept_id": "shorthand_lean.sorry",
@@ -1269,8 +1335,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 272,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "sorry (forbidden marker — naming it names a defect)"
     },
     {
       "concept_id": "shorthand_lean.toolchain",
@@ -1281,8 +1352,13 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 273,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "toolchain"
     },
     {
       "concept_id": "shorthand_lean.notation_declaration",
@@ -1293,8 +1369,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 286,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "notation declaration (sparse in Batteries)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.macro",
@@ -1305,8 +1388,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 287,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "macro",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.tactic_syntax",
@@ -1317,8 +1407,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 288,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "tactic syntax extension (the main brevity layer)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.by_contra",
@@ -1329,8 +1426,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 289,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "by_contra (tactic, Batteries/Tactic/Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.absurd_tac",
@@ -1341,8 +1445,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 290,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "absurd (tactic macro, Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "shorthand_lean.split_ands",
@@ -1353,8 +1464,15 @@
       "version": 1,
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 291,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "split_ands (tactic, Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "concept_id": "caveman_micro_dense.class_glyph",
@@ -3621,8 +3739,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 262,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "Batteries (the library)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-theorem",
@@ -3635,8 +3760,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 263,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "theorem"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-lemma",
@@ -3649,8 +3779,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 264,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "lemma"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-axiom",
@@ -3663,8 +3798,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 265,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "axiom"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-kernel",
@@ -3677,8 +3817,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 266,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "kernel"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-oracle",
@@ -3691,8 +3836,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 267,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "oracle"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-adapter",
@@ -3705,8 +3855,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 268,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "adapter (lemma)"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-proposition",
@@ -3719,8 +3874,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 269,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "proposition"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-compile",
@@ -3733,8 +3893,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 270,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "compile"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-decide",
@@ -3747,8 +3912,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 271,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "decide"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-sorry",
@@ -3761,8 +3931,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 272,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "sorry (forbidden marker — naming it names a defect)"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-toolchain",
@@ -3775,8 +3950,13 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 273,
+      "dictionary_class": "lean-vocabulary",
+      "dictionary_term": "toolchain"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-notation_declaration",
@@ -3789,8 +3969,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 286,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "notation declaration (sparse in Batteries)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-macro",
@@ -3803,8 +3990,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 287,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "macro",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-tactic_syntax",
@@ -3817,8 +4011,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 288,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "tactic syntax extension (the main brevity layer)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-by_contra",
@@ -3831,8 +4032,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 289,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "by_contra (tactic, Batteries/Tactic/Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-absurd_tac",
@@ -3845,8 +4053,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 290,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "absurd (tactic macro, Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-sh-shorthand_lean-split_ands",
@@ -3859,8 +4074,15 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-caveman-v2-2026-11-04",
-        "issue-320"
-      ]
+        "issue-320",
+        "siglary-lean-batteries-dictionaries",
+        "batteries-fork-pin-36cc05ca"
+      ],
+      "dictionary_source_path": "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md",
+      "dictionary_source_line": 291,
+      "dictionary_class": "batteries-compression-device",
+      "dictionary_term": "split_ands (tactic, Init.lean)",
+      "dependency_revision": "36cc05ca2d0e469bfbeea9437f460e19238e885e"
     },
     {
       "label_id": "lbl-cmd-snapshot-glyph",

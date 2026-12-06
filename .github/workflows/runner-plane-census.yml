@@ -14,8 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: runner-plane-census-${{ github.ref }}
-  cancel-in-progress: true
+  group: runner-plane-census-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   census:

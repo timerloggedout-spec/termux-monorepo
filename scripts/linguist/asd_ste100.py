@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import an authorized ASD-STE100 Issue 9 PDF into the Termux-local Matrice."""
 from __future__ import annotations
-import argparse, hashlib, json, re, sys, tempfile
+import argparse, hashlib, json, re, sys, tempfile, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,6 +17,7 @@ RIGHTS_BASES = {
     "written-asd-authority",
 }
 DEFAULT_OUTPUT = Path.home() / ".local/share/termux-monorepo/linguist/asd-ste100-issue9.json"
+DEFAULT_PDF = Path.home() / ".local/share/termux-monorepo/linguist/source/ASD-STE100_ISSUE9.pdf"
 HEADWORD = re.compile(r"^\s*(.+?)\s+\(([A-Za-z][A-Za-z /,.-]{0,30})\)\s*$")
 ALTERNATIVE = re.compile(r"(?<![A-Za-z])([A-Z][A-Z'’\- ]+?)\s+\(([A-Za-z][A-Za-z /,.-]{0,30})\)")
 PAGE_LABEL = re.compile(r"\bPage\s+(2-[0-9-]+)\b", re.IGNORECASE)
@@ -103,6 +104,31 @@ def parse_tables(tables, page_number, page_label=None):
                 current["example_non_ste"] = append_cell(current["example_non_ste"], cells[3])
     flush()
     return entries
+
+
+def fetch_official_pdf(output_path=DEFAULT_PDF):
+    """Fetch the official Issue 9 PDF into Termux-local application data."""
+    request = urllib.request.Request(
+        SOURCE_URL,
+        headers={"User-Agent": "termux-monorepo-linguist/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            payload = response.read()
+    except Exception as exc:
+        raise RuntimeError(f"official ASD-STE100 PDF fetch failed: {exc}") from exc
+    if not payload.startswith(b"%PDF-"):
+        raise RuntimeError(
+            "official source returned a non-PDF response; request the official copy "
+            "through the ASD downloads page and pass its local path with --pdf"
+        )
+    output_path = Path(output_path).expanduser()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("wb", dir=output_path.parent, delete=False) as handle:
+        handle.write(payload)
+        temp_path = Path(handle.name)
+    temp_path.replace(output_path)
+    return output_path
 
 
 def extract_pdf(pdf_path):
@@ -294,14 +320,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     imp = sub.add_parser("import")
-    imp.add_argument("--pdf", type=Path, required=True)
+    source = imp.add_mutually_exclusive_group(required=True)
+    source.add_argument("--pdf", type=Path)
+    source.add_argument("--fetch-official", action="store_true")
     imp.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     imp.add_argument("--rights-basis", required=True, choices=sorted(RIGHTS_BASES))
     imp.add_argument("--authority-reference")
     imp.add_argument("--allow-count-mismatch", action="store_true")
     args = parser.parse_args()
     try:
-        records = import_pdf(args.pdf, args.out, args.rights_basis, args.authority_reference,
+        source_pdf = fetch_official_pdf() if args.fetch_official else args.pdf
+        records = import_pdf(source_pdf, args.out, args.rights_basis, args.authority_reference,
                              strict_counts=not args.allow_count_mismatch)
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"ASD-STE100 import failed: {exc}", file=sys.stderr)

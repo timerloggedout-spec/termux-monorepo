@@ -80,3 +80,8 @@ A connector being exposed does not establish account authorization, paid-plan en
 - Record user-reported provisioning as reported, not verified.
 - Keep secret names in approved configuration docs only; never record secret values.
 - Retire entries by recording a terminal/deprecated state and migration evidence; do not erase history.
+
+
+## Architecture category crosswalk
+
+The registry's existing `category` field retains its product/capability meaning. Each integration also carries `architecture_category_ids`, a many-to-many reference into [ARCHITECTURE-CATEGORIES.md](ARCHITECTURE-CATEGORIES.md) and [architecture-categories.json](architecture-categories.json). Use the crosswalk to compare products by architectural responsibility while preserving complementary roles. Category membership remains separate from discovery, authentication, adapter implementation, runtime validation, and production promotion.

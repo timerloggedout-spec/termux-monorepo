@@ -136,7 +136,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-concepts": "Nomenclature Equivalency Matrix concepts (SKOS-aligned seed; candidate research data, not runtime authority).",
     "nomenclature-labels": "Labels for nomenclature concepts, typed by label_type (formal/plain/colloquial/symbolic/...).",
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
-    "shorthand-lean-dictionary": "Source-derived Siglary shorthand for LEAN formal vocabulary and Lean Batteries compression devices; candidate mappings remain definitional, not executable codecs.",
+    "shorthand-lean-dictionary": "Source-derived Siglary shorthand for LEAN formal vocabulary and Lean Batteries compression devices; candidate mappings are definitional and codec execution remains unverified.",
     "lean-notation-mapping": "Graded fleet-to-Lean/Mathlib crosswalk for matrices and vector stores; exact, approximate, ungraded, and kernel-loss fields remain explicit.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",

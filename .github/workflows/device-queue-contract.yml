@@ -1,0 +1,56 @@
+name: device queue contract
+
+on:
+  pull_request:
+    paths:
+      - 'ops/device-queue/**'
+      - 'scripts/termux/devices/queue-poll.sh'
+      - 'scripts/termux/devices/queue-allowlist.default.txt'
+      - 'scripts/termux/linguist-matrice-asd-ste100.sh'
+      - 'tests/test_device_queue_*.py'
+      - '.github/workflows/device-queue-contract.yml'
+  push:
+    branches: [master, master-staging]
+    paths:
+      - 'ops/device-queue/**'
+      - 'scripts/termux/devices/queue-poll.sh'
+      - 'scripts/termux/devices/queue-allowlist.default.txt'
+      - 'scripts/termux/linguist-matrice-asd-ste100.sh'
+      - 'tests/test_device_queue_*.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-queue-contract-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate device queue poller contracts
+        run: python3 -m unittest discover -s tests -p 'test_device_queue_poller.py' -v
+
+      - name: Validate device queue Worker contracts
+        run: python3 -m unittest discover -s tests -p 'test_device_queue_worker.py' -v
+
+      - name: Check shell entrypoints
+        run: bash -n scripts/termux/devices/queue-poll.sh scripts/termux/linguist-matrice-asd-ste100.sh
+
+      - name: Check Worker syntax
+        run: node --check ops/device-queue/worker/src/index.js

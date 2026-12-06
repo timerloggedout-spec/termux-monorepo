@@ -59,7 +59,7 @@ The LEAN formal-domain and Lean Batteries compression-device dictionaries are ma
 
 ```bash
 python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md
-python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --check
+python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md --check
 ```
 
 The importer preserves existing concept definitions and lifecycle states, adds missing concepts/labels as `candidate`, records source file + line, and pins Batteries-derived rows to `36cc05ca2d0e469bfbeea9437f460e19238e885e`. It rejects duplicate chords, duplicate concept keys, unknown chord registrations, and source-registry conflicts. The generated `shorthand-lean-dictionary` family exposes the 12 LEAN vocabulary rows and 6 Batteries compression-device rows. The `lean-notation-mapping` family exposes all 22 matrix/vector-store crosswalk rows while retaining exact/approximate/ungraded grades and named kernel losses. These remain definitional candidates; the feed makes no runtime codec or unrecorded mathematical-equivalence claim.
@@ -74,9 +74,9 @@ The importer preserves existing concept definitions and lifecycle states, adds m
   "contract": "docs/ops/LINGUIST-PANEL-FEED.md",
   "sources": { "<key>": "<repo path>", "...": "..." },
   "counts": {
-    "families": 15,
-    "entries_total": 7575,        // includes count-only families
-    "entries_included": 288,      // entries actually enumerated
+    "families": 17,
+    "entries_total": 7850,        // includes count-only families
+    "entries_included": 563,      // entries actually enumerated
     "per_family": { "<family id>": 0 }
   },
   "families": [{

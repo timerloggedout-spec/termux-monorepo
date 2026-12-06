@@ -127,7 +127,7 @@ B6 adds four advisory controls: actionlint for changed automation surfaces, depe
 
 ## AR-32 — Three-plane runner census and Blacksmith free-trial benchmark
 
-**Status:** executing; benchmark design/template committed in PR #5798; live census workflow queued; organization deployment and matched runs pending access receipt.
+**Status:** executing; benchmark design/template committed in PR #5798; implementation PR #6060 opened; live census workflow queued; organization deployment and matched runs pending access receipt.
 
 - Source authority: Issue #5882 and the accepted actions-refinements proposal item AR-32.
 - Plane 1 — GitHub-hosted: incumbent compute control for standard Actions jobs.

@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,10 @@ SPEC = importlib.util.spec_from_file_location(
     "asd_ste100", ROOT / "scripts/linguist/asd_ste100.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+MATRICE_SPEC = importlib.util.spec_from_file_location(
+    "matrice_search", ROOT / "scripts/linguist/matrice_search.py")
+MATRICE = importlib.util.module_from_spec(MATRICE_SPEC)
+MATRICE_SPEC.loader.exec_module(MATRICE)
 
 
 class ASDSTE100ImporterTests(unittest.TestCase):
@@ -99,6 +104,19 @@ class ASDSTE100ImporterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             local = Path(tmp) / "asd-ste100.json"
             local.write_text(json.dumps(records), encoding="utf-8")
+            database = Path(tmp) / "matrix.sqlite"
+            matrix_counts = MATRICE.populate_matrix_db(
+                records,
+                ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json",
+                ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql",
+                database,
+            )
+            self.assertEqual(2, matrix_counts["vocabulary_entries"])
+            with sqlite3.connect(database) as db:
+                rows = db.execute(
+                    "SELECT term, lexical_status FROM vocabulary_entries ORDER BY term"
+                ).fetchall()
+            self.assertEqual([("commence", "unapproved"), ("start", "approved")], rows)
             env = dict(os.environ, ASD_STE100_DATA=str(local))
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/linguist/matrice_search.py"),

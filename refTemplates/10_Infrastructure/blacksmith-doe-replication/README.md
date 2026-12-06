@@ -162,7 +162,7 @@ Optimize the incumbent and Blacksmith lanes independently, then freeze identical
 
 1. Start with one Blacksmith job per organization per comparison. Add parallel clones only when the suites can run independently and produce separately attributable evidence.
 2. Use Blacksmith's transparent Git checkout and Actions cache. Cache package/build outputs with keys that include OS/architecture and lockfile hashes; keep cache namespaces repository-local.
-3. Avoid caching mutable source trees or credentials. Cache deterministic dependencies and build products; store test results as versioned artifacts.
+3. Cache deterministic dependencies and build products; keep mutable source trees and credentials outside cache artifacts; store test results as versioned artifacts.
 4. Keep the root full-history clone separate from submodule hydration. The root clone records every gitlink SHA; hydrate the submodules only for suites that execute those dependencies.
 5. Coalesce pull-request runs by PR and cancel superseded runs. Run broad tournament suites on explicit dispatch or a deliberate schedule.
 6. Set workflow timeouts and artifact retention. Track minutes, cache storage, cache hit rate, queue time, and wall-clock duration by organization and lane.

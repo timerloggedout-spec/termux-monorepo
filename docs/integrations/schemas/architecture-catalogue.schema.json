@@ -12,7 +12,8 @@
     "purpose",
     "category_schema",
     "integration_registry",
-    "categories"
+    "categories",
+    "catalogue_schema"
   ],
   "properties": {
     "schema_version": {
@@ -50,6 +51,10 @@
         "$ref": "architecture-category.schema.json"
       },
       "uniqueItems": true
+    },
+    "catalogue_schema": {
+      "type": "string",
+      "const": "docs/integrations/schemas/architecture-catalogue.schema.json"
     }
   }
 }

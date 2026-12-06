@@ -29,7 +29,8 @@ import { pathToFileURL } from 'node:url';
 
 const w = await import(pathToFileURL(process.argv[1]).href);
 assert.deepEqual(w.KINDS, ['deepagent-run', 'git-commit-push', 'git-sync',
-  'shell-allowlisted', 'heartbeat-only'], 'kind allowlist exported verbatim');
+  'shell-allowlisted', 'heartbeat-only', 'linguist-matrice-asd-ste100'],
+  'kind allowlist exported verbatim');
 
 class InMemoryDb {
   constructor() { this.tasks = new Map(); this.events = []; }

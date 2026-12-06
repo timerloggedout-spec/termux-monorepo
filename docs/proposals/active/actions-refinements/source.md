@@ -65,4 +65,4 @@ The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temp
 - Blacksmith organization installation observation: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45582407792
 - Research Staging target: https://github.com/Research-Astute/glowing-rotary-phone
 - Current Blacksmith public terms: https://docs.blacksmith.sh/blacksmith-runners/overview and https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions
-- Current access observation: repository metadata is readable through the connected GitHub integration; branch creation returns HTTP 403 Resource not accessible by integration. Record this as an external deployment gate until Contents: write is granted.
+- Current access observation: repository metadata is readable through the connected GitHub integration; branch creation returns HTTP 403 integration access denial. Record this as an external deployment gate until Contents: write is granted.

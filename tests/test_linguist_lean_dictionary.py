@@ -41,11 +41,14 @@ def test_parser_extracts_both_dictionaries_with_lineage():
 def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
     seed = json.loads(MATRICE.read_text(encoding="utf-8"))
     rows = matrice.sync_lean_dictionary(seed, DICTIONARY_REL)
+    mapping_rows = matrice.sync_lean_notation_mapping(seed, Path("docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md"))
     first = json.dumps(seed, ensure_ascii=False, sort_keys=True)
     rows_again = matrice.sync_lean_dictionary(seed, DICTIONARY_REL)
+    mapping_rows_again = matrice.sync_lean_notation_mapping(seed, Path("docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md"))
     second = json.dumps(seed, ensure_ascii=False, sort_keys=True)
     assert first == second
     assert len(rows) == len(rows_again) == 18
+    assert len(mapping_rows) == len(mapping_rows_again) == 22
 
     concepts = {item["concept_id"]: item for item in seed["concepts"]}
     labels = {item["concept_id"]: item for item in seed["labels"]
@@ -62,6 +65,24 @@ def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
         assert label["dictionary_source_path"] == row["source_path"]
         assert label["dictionary_source_line"] == row["source_line"]
         assert label["dictionary_class"] == row["dictionary_class"]
+
+
+
+def test_lean_notation_mapping_preserves_classes_grades_and_gaps():
+    rows = matrice.parse_lean_notation_mapping(
+        Path("docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md")
+    )
+    counts = Counter(row["mapping_class"] for row in rows)
+    grades = Counter(row["equivalence_grade"] for row in rows)
+    assert len(rows) == 22
+    assert counts == {"matrices": 12, "vector_stores": 10}
+    assert grades["exact"] > 0
+    assert grades["approximate"] > 0
+    assert grades["ungraded"] > 0
+    assert any(row["lean_notation"] == "—" for row in rows)
+    assert all(row["dictionary_source_line"] > 0 for row in rows)
+    assert all(row["dictionary_row"].startswith("|") for row in rows)
+
 
 
 def test_duplicate_chord_fails_closed():
@@ -101,5 +122,23 @@ def test_panel_feed_exposes_all_lean_batteries_dictionary_rows():
         source_line = path.read_text(encoding="utf-8").splitlines()[line - 1]
         assert entry["variants"][0] in source_line
         assert entry["dictionary_term"] in source_line
+        assert entry["round_trip_verified"] is None
+        assert entry["status"] == "candidate"
+
+    mapping_entries = [entry for entry in feed["entries"]
+                       if entry["family"] == "lean-notation-mapping"]
+    mapping_counts = Counter(entry["mapping_class"] for entry in mapping_entries)
+    assert len(mapping_entries) == 22
+    assert mapping_counts == {"matrices": 12, "vector_stores": 10}
+    mapping_family = next(item for item in feed["families"]
+                          if item["id"] == "lean-notation-mapping")
+    assert mapping_family["entry_count"] == 22
+    assert mapping_family["entries_included"] is True
+    assert any(entry["variants"] == [] for entry in mapping_entries)
+    for entry in mapping_entries:
+        path = ROOT / entry["provenance"]["path"]
+        line = entry["provenance"]["line"]
+        source_line = path.read_text(encoding="utf-8").splitlines()[line - 1]
+        assert entry["dictionary_row"] == source_line.strip()
         assert entry["round_trip_verified"] is None
         assert entry["status"] == "candidate"

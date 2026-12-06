@@ -258,7 +258,7 @@ PY
     set -e
     make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json"
     if [ "$RC" -eq 0 ]; then
-      RECEIPT_NOTE="asd-ste100-matrice; $((grep -E '"(approved_words|unapproved_words|count_check)"' "$WORK/linguist.out" || true) | tr '\n' ' ' | cut -c1-220)"
+      RECEIPT_NOTE="asd-ste100-matrice; $( (grep -E '"(approved_words|unapproved_words|count_check)"' "$WORK/linguist.out" || true) | tr '\n' ' ' | cut -c1-220)"
     else
       RECEIPT_NOTE="asd-ste100-matrice failed; $(tail -n 2 "$WORK/linguist.err" | tr '\n' ' ' | cut -c1-180)"
     fi ;;

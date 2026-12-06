@@ -215,15 +215,20 @@ from pathlib import Path
 payload = json.load(open(sys.argv[1], encoding="utf-8"))
 work = Path(sys.argv[2])
 home = Path(sys.argv[3]).resolve()
-source = Path(str(payload.get("source_pdf", ""))).expanduser()
-try:
-    source = source.resolve(strict=True)
-except Exception:
-    raise SystemExit(1)
-if not source.is_file() or source.suffix.lower() != ".pdf":
-    raise SystemExit(1)
-if os.path.commonpath((str(home), str(source))) != str(home):
-    raise SystemExit(1)
+fetch_official = payload.get("fetch_official") is True
+source_value = payload.get("source_pdf", "")
+if fetch_official:
+    source_value = "official"
+else:
+    source = Path(str(source_value)).expanduser()
+    try:
+        source = source.resolve(strict=True)
+    except Exception:
+        raise SystemExit(1)
+    if not source.is_file() or source.suffix.lower() != ".pdf":
+        raise SystemExit(1)
+    if os.path.commonpath((str(home), str(source))) != str(home):
+        raise SystemExit(1)
 basis = payload.get("rights_basis", "")
 allowed = {
     "asd-member-association", "aia-aiac-member", "iccaia-member",
@@ -238,7 +243,7 @@ if not isinstance(authority, str) or len(authority) > 200 or any(ord(c) < 32 for
     raise SystemExit(1)
 if basis == "written-asd-authority" and not authority.strip():
     raise SystemExit(1)
-(work / "asd_source_pdf").write_text(str(source), encoding="utf-8")
+(work / "asd_source_pdf").write_text(str(source_value), encoding="utf-8")
 (work / "asd_rights_basis").write_text(basis, encoding="utf-8")
 (work / "asd_authority_reference").write_text(authority, encoding="utf-8")
 PY

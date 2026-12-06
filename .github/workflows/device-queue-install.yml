@@ -201,8 +201,7 @@ jobs:
           # On-device: install the shipped default when absent. Preserve an
           # owner-edited allowlist and append only this explicitly supported
           # ASD-STE100 task kind when the owner runs this INSTALL workflow.
-          # Then lock
-          # queue.env down, schedule job 43112, run the poller once.
+          # Then lock queue.env, schedule job 43112, and run the poller once.
           ssh "${SSH_OPTS[@]}" "$DEST" 'bash -s' <<'REMOTE'
           set -euo pipefail
           if [ -r "$HOME/.config/tmx-device/identity.env" ]; then . "$HOME/.config/tmx-device/identity.env"; fi

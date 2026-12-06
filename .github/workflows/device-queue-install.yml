@@ -198,20 +198,25 @@ jobs:
           scp "${SSH_OPTS[@]}" "$ENV_TMP" "$DEST:$REMOTE_HOME/.config/tmx-device/queue.env"
           shred -u "$ENV_TMP" 2>/dev/null || rm -f "$ENV_TMP"; trap - EXIT
 
-          # On-device: allowlist (install the shipped default only if the node
-          # has none — an owner-edited allowlist is never overwritten), lock
+          # On-device: install the shipped default when absent. Preserve an
+          # owner-edited allowlist and append only this explicitly supported
+          # ASD-STE100 task kind when the owner runs this INSTALL workflow.
+          # Then lock
           # queue.env down, schedule job 43112, run the poller once.
           ssh "${SSH_OPTS[@]}" "$DEST" 'bash -s' <<'REMOTE'
           set -euo pipefail
           if [ -r "$HOME/.config/tmx-device/identity.env" ]; then . "$HOME/.config/tmx-device/identity.env"; fi
           ROOT="${TERMUX_MONOREPO_ROOT:-$HOME}"
           mkdir -p "$HOME/.config/tmx-device"
-          if [ ! -e "$HOME/.config/tmx-device/queue-allowlist.txt" ]; then
-            cp "$ROOT/scripts/termux/devices/queue-allowlist.default.txt" \
-               "$HOME/.config/tmx-device/queue-allowlist.txt"
+          ALLOWLIST="$HOME/.config/tmx-device/queue-allowlist.txt"
+          if [ ! -e "$ALLOWLIST" ]; then
+            cp "$ROOT/scripts/termux/devices/queue-allowlist.default.txt" "$ALLOWLIST"
             echo "allowlist installed from shipped default"
+          elif ! grep -Fxq "linguist-matrice-asd-ste100" "$ALLOWLIST"; then
+            printf '%s\n' "linguist-matrice-asd-ste100" >> "$ALLOWLIST"
+            echo "ASD-STE100 Matrice task kind appended to owner allowlist"
           else
-            echo "existing queue-allowlist.txt kept (not overwritten)"
+            echo "ASD-STE100 Matrice task kind already enabled"
           fi
           chmod 600 "$HOME/.config/tmx-device/queue.env"
           cd "$ROOT"

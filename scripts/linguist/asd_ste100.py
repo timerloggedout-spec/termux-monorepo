@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Import an authorized ASD-STE100 Issue 9 PDF into the Termux-local Matrice."""
 from __future__ import annotations
-import argparse, json, re, sys, tempfile
+import argparse, hashlib, json, re, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA = "linguist-asd-ste100/v1"
 EDITION = "Issue 9"
-RELEASE_DATE = "2025-01-15"
+RELEASE_DATE = "2025-01"
 SOURCE_URL = "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf"
 EXPECTED_WORDS = {"approved": 875, "unapproved": 1274}
 RIGHTS_BASES = {
@@ -118,6 +118,15 @@ def extract_pdf(pdf_path):
         "snap_tolerance": 3, "join_tolerance": 3, "intersection_tolerance": 5,
     }
     with pdfplumber.open(str(pdf_path)) as document:
+        front_matter = "\n".join(
+            (page.extract_text() or "") for page in document.pages[:8]
+        )
+        if not re.search(r"ASD-STE100", front_matter, re.IGNORECASE):
+            raise ValueError("source PDF title does not identify ASD-STE100")
+        if not re.search(r"Issue\s*9", front_matter, re.IGNORECASE):
+            raise ValueError("source PDF front matter does not identify Issue 9")
+        if not re.search(r"January\s+2025", front_matter, re.IGNORECASE):
+            raise ValueError("source PDF front matter does not identify January 2025")
         for page_number, page in enumerate(document.pages, 1):
             text = page.extract_text() or ""
             label_match = PAGE_LABEL.search(text)
@@ -202,7 +211,8 @@ def validate_records(data):
     return errors
 
 
-def make_records(entries, rights_basis, authority_reference, source_name):
+def make_records(entries, rights_basis, authority_reference, source_name,
+                 source_sha256=None, source_size_bytes=None):
     if rights_basis not in RIGHTS_BASES:
         raise ValueError("select a rights basis recorded in docs/legal/licenses/")
     if rights_basis == "written-asd-authority" and not authority_reference:
@@ -224,6 +234,8 @@ def make_records(entries, rights_basis, authority_reference, source_name):
         "release_date": RELEASE_DATE,
         "source_url": SOURCE_URL,
         "source_file_name": Path(source_name).name,
+        "source_pdf_sha256": source_sha256,
+        "source_pdf_size_bytes": source_size_bytes,
         "language": "en-US",
         "rights": {
             "basis": rights_basis, "authority_reference": authority_reference,
@@ -256,7 +268,11 @@ def import_pdf(pdf_path, output_path, rights_basis, authority_reference=None, st
     if not pdf_path.is_file() or pdf_path.suffix.lower() != ".pdf":
         raise ValueError("source must be a readable PDF file")
     entries = extract_pdf(pdf_path)
-    records = make_records(entries, rights_basis, authority_reference, pdf_path.name)
+    digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+    records = make_records(
+        entries, rights_basis, authority_reference, pdf_path.name,
+        source_sha256=digest, source_size_bytes=pdf_path.stat().st_size,
+    )
     actual = {
         "approved": records["counts"]["approved_words"],
         "unapproved": records["counts"]["unapproved_words"],

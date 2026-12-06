@@ -73,8 +73,8 @@ jobs:
           git commit -m "chore(linguist): refresh linguist-panel-feed.json"
           git push -f origin "$branch"
           gh pr create --base master --head "$branch" \
-            --title "chore(linguist): refresh linguist-panel-feed.json" \
-            --body "Automated Linguist Panel feed refresh (collector: scripts/linguist/linguist_panel_feed.py; contract: docs/ops/LINGUIST-PANEL-FEED.md). Data is derived from the mapping sources of record at collection time; nothing is copied forward." \
+            --title "chore(linguist): sync LEAN dictionary and refresh panel feed" \
+            --body "Automated Linguist Matrice + panel feed refresh. LEAN/Batteries records are reconciled from CAVEMAN-MICRO-DENSE-V2.md; panel entries retain source lines and the pinned Batteries revision." \
             || echo "refresh PR already open"
         env:
           GH_TOKEN: ${{ steps.swarm.outputs.token }}

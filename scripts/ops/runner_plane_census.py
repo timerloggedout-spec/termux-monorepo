@@ -184,8 +184,6 @@ def workflow_files(ref: str) -> dict[str, str]:
 
 
 def run_summary(records: list[dict[str, Any]], window_days: int = 7) -> dict[str, Any]:
-    queue: list[float] = []
-    durations: list[float] = []
     events: Counter[str] = Counter()
     conclusions: Counter[str] = Counter()
     latest: tuple[dt.datetime, dict[str, Any]] | None = None
@@ -193,14 +191,8 @@ def run_summary(records: list[dict[str, Any]], window_days: int = 7) -> dict[str
         events[run.get("event") or "unknown"] += 1
         conclusions[run.get("conclusion") or run.get("status") or "unknown"] += 1
         created = parse_time(run.get("created_at"))
-        started = parse_time(run.get("run_started_at"))
-        updated = parse_time(run.get("updated_at"))
         if created and (latest is None or created > latest[0]):
             latest = (created, run)
-        if created and started:
-            queue.append(max(0.0, (started - created).total_seconds()))
-        if started and updated and run.get("status") == "completed":
-            durations.append(max(0.0, (updated - started).total_seconds()))
     return {
         "runs_7d": len(records),
         "runs_per_day": round(len(records) / window_days, 3),
@@ -209,13 +201,53 @@ def run_summary(records: list[dict[str, Any]], window_days: int = 7) -> dict[str
         "cancelled_count": conclusions.get("cancelled", 0),
         "active_or_other_count": sum(v for k, v in conclusions.items() if k not in {"success", "failure", "cancelled"}),
         "event_counts": dict(sorted(events.items())),
-        "queue_latency_p50_seconds": percentile(queue, 0.5),
-        "queue_latency_p90_seconds": percentile(queue, 0.9),
-        "completed_run_duration_p50_seconds": percentile(durations, 0.5),
-        "completed_run_duration_p90_seconds": percentile(durations, 0.9),
         "last_run_at": latest[0].isoformat() if latest else None,
         "last_run_event": latest[1].get("event") if latest else None,
         "last_run_conclusion": latest[1].get("conclusion") if latest else None,
+    }
+
+
+def job_metrics(records: list[dict[str, Any]], base: str, token: str, sample_size: int = 3) -> dict[str, Any]:
+    selected = sorted(records, key=lambda item: item.get("created_at") or "", reverse=True)[:sample_size]
+    queue_values: list[float] = []
+    duration_values: list[float] = []
+    fetch_errors = 0
+    runs_without_jobs = 0
+    latest_jobs: list[dict[str, Any]] = []
+    for index, run in enumerate(selected):
+        try:
+            pages = list(api_pages(f"{base}/actions/runs/{run['id']}/jobs?per_page=100", token))
+            jobs = [job for page in pages for job in page.get("jobs", [])]
+        except RuntimeError:
+            fetch_errors += 1
+            continue
+        if index == 0:
+            latest_jobs = jobs
+        if not jobs:
+            runs_without_jobs += 1
+            continue
+        starts = [parse_time(job.get("started_at")) for job in jobs]
+        starts = [value for value in starts if value]
+        completes = [parse_time(job.get("completed_at")) for job in jobs]
+        completes = [value for value in completes if value]
+        created = parse_time(run.get("created_at"))
+        if starts and created:
+            first_start = min(starts)
+            queue_values.append(max(0.0, (first_start - created).total_seconds()))
+            if completes:
+                duration_values.append(max(0.0, (max(completes) - first_start).total_seconds()))
+    return {
+        "job_sample_runs": len(selected),
+        "job_sample_started_runs": len(queue_values),
+        "job_runs_without_jobs": runs_without_jobs,
+        "job_fetch_errors": fetch_errors,
+        "job_queue_p50_seconds": percentile(queue_values, 0.5),
+        "job_queue_p90_seconds": percentile(queue_values, 0.9),
+        "job_duration_p50_seconds": percentile(duration_values, 0.5),
+        "job_duration_p90_seconds": percentile(duration_values, 0.9),
+        "latest_run_job_count": len(latest_jobs),
+        "latest_run_runner_names": sorted({job.get("runner_name") for job in latest_jobs if job.get("runner_name")}),
+        "latest_run_job_labels": sorted({label for job in latest_jobs for label in (job.get("labels") or [])}),
     }
 
 
@@ -331,6 +363,7 @@ def main() -> None:
             "file_status": file_status,
             **parsed,
             **run_summary(runs_by_id.get(int(workflow["id"]), []), args.window_days),
+            **job_metrics(runs_by_id.get(int(workflow["id"]), []), base, token),
         }
         rows.append(row)
 
@@ -358,6 +391,7 @@ def main() -> None:
             "cache_actions": bool(re.search(r"uses:\s*actions/cache(?:/|@)", source)),
             "workload_topology": "fleet-self-host-service-surface" if "gravitee-selfhost" in path.lower() else "standard",
             **run_summary([], args.window_days),
+            **job_metrics([], base, token),
         })
 
     known_ids = {int(item["id"]) for item in workflows if item.get("id") is not None}
@@ -381,6 +415,7 @@ def main() -> None:
             "cache_actions": False,
             "workload_topology": "unclassified",
             **run_summary(records, args.window_days),
+            **job_metrics(records, base, token),
         })
 
     rows.sort(key=lambda row: (str(row.get("name") or "").lower(), str(row.get("workflow_id") or "")))
@@ -399,6 +434,8 @@ def main() -> None:
         "registered_workflow_missing_file_count": len(missing_files),
         "yaml_file_unregistered_count": len(unregistered_files),
         "historical_run_only_workflow_count": len(orphan_ids),
+        "job_sampled_workflow_count": sum(1 for row in rows if row.get("job_sample_runs", 0) > 0),
+        "job_fetch_errors_total": sum(row.get("job_fetch_errors", 0) for row in rows),
         "runner_plane_counts": runner_counts,
         "run_api_total_count": run_total,
         "run_records_returned": len(run_records),
@@ -455,12 +492,12 @@ def main() -> None:
         "",
         "## Workflow inventory",
         "",
-        "| ID | Workflow | State | File status | Execution plane | Physical runner plane | runs-on | Triggers | Cron | Runs 7d | Queue p50/p90 s | Duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |",
+        "| ID | Workflow | State | File status | Execution plane | Physical runner plane | runs-on | Triggers | Cron | Runs 7d | Job queue p50/p90 s | Job duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |", 
         "|---:|---|---|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|",
     ])
     for row in rows:
-        queue = f"{row.get('queue_latency_p50_seconds')}/{row.get('queue_latency_p90_seconds')}"
-        duration = f"{row.get('completed_run_duration_p50_seconds')}/{row.get('completed_run_duration_p90_seconds')}"
+        queue = f"{row.get('job_queue_p50_seconds')}/{row.get('job_queue_p90_seconds')}"
+        duration = f"{row.get('job_duration_p50_seconds')}/{row.get('job_duration_p90_seconds')}"
         concurrency = row.get("concurrency") or {}
         concurrency_text = f"group={concurrency.get('group')};cancel={concurrency.get('cancel_in_progress')}" if concurrency else "—"
         values = [
@@ -486,8 +523,8 @@ def main() -> None:
         "",
         "## Interpretation",
         "",
-        "- Queue latency uses GitHub Actions created_at to run_started_at; the API timestamps have second-level precision.",
-        "- Run duration uses completed workflow runs and updated_at minus run_started_at.",
+        "- Job queue latency uses workflow created_at to the first job started_at across the latest three runs per workflow.",
+        "- Job duration uses the first job started_at to the last job completed_at across the same sample. Runner names and labels are recorded from the latest run.",
         "- Run frequency uses live Actions API records returned for the selected date window; API totals and pagination coverage are recorded above.",
         "- Dynamic runner expressions and missing workflow files remain explicit inventory states for operator review.",
         "- Gravitee selfhost is the owner-defined fleet self-host execution plane; its physical runner is GitHub-hosted ubuntu-latest and its APIM stack is ephemeral.",

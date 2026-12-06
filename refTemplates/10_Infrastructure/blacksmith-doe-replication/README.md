@@ -103,7 +103,7 @@ jobs:
           retention-days: 30
 ```
 
-For reproducible tournament runs, pass a reviewed 40-character commit SHA as `source_ref`. Use a branch name only for exploratory refreshes. The workflow's default `master` value is a convenience for manual discovery, not an immutable comparison pin.
+For reproducible tournament runs, pass a reviewed 40-character commit SHA as `source_ref`. Use branch names for exploratory refreshes. The workflow's default `master` value supports manual discovery; official comparisons pin a reviewed SHA.
 
 ## Clone and compute lanes
 

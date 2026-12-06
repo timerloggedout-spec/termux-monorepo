@@ -176,7 +176,7 @@ jobs:
           echo "device checkout root: $REMOTE_ROOT"
 
           ssh "${SSH_OPTS[@]}" "$DEST" \
-            "mkdir -p '$REMOTE_ROOT/scripts/termux/devices' '$REMOTE_HOME/.config/tmx-device'"
+            "mkdir -p '$REMOTE_ROOT/scripts/termux/devices' '$REMOTE_ROOT/scripts/linguist' '$REMOTE_ROOT/scripts/ci' '$REMOTE_ROOT/docs/proposals/active/notation-sets/nomenclature-matrix' '$REMOTE_ROOT/docs/legal/licenses' '$REMOTE_HOME/.config/tmx-device'"
 
           # Ship the poller + the device-jobs installer set from this checkout.
           scp "${SSH_OPTS[@]}" \
@@ -186,6 +186,22 @@ jobs:
             scripts/termux/devices/lib.sh \
             scripts/termux/devices/publish-device-heartbeat.sh \
             "$DEST:$REMOTE_ROOT/scripts/termux/devices/"
+
+          # Ship the ASD-STE100 task runner, Matrice CLI, parser, validator,
+          # canonical seed/schema, and source-rights record with the poller.
+          scp "${SSH_OPTS[@]}" scripts/termux/linguist-matrice-asd-ste100.sh \
+            "$DEST:$REMOTE_ROOT/scripts/termux/"
+          scp "${SSH_OPTS[@]}" scripts/linguist/matrice_search.py \
+            scripts/linguist/asd_ste100.py \
+            scripts/linguist/requirements-asd-ste100.txt \
+            "$DEST:$REMOTE_ROOT/scripts/linguist/"
+          scp "${SSH_OPTS[@]}" scripts/ci/validate_nomenclature_matrix.py \
+            "$DEST:$REMOTE_ROOT/scripts/ci/"
+          scp "${SSH_OPTS[@]}" docs/proposals/active/notation-sets/nomenclature-matrix/seed.json \
+            docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql \
+            "$DEST:$REMOTE_ROOT/docs/proposals/active/notation-sets/nomenclature-matrix/"
+          scp "${SSH_OPTS[@]}" docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md \
+            "$DEST:$REMOTE_ROOT/docs/legal/licenses/"
 
           # queue.env: built in a 0600 runner temp, shredded after upload.
           ENV_TMP="$(mktemp)"; chmod 600 "$ENV_TMP"

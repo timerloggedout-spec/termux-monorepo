@@ -21,9 +21,15 @@ if ! python3 -c 'import pdfplumber' >/dev/null 2>&1; then
   exit 2
 fi
 
-python3 "$ROOT/scripts/linguist/matrice_search.py" import-asd-ste100 \
-  --pdf "$SOURCE_PDF" --rights-basis "$RIGHTS_BASIS" \
-  --authority-reference "$AUTHORITY_REFERENCE"
+if [ "$SOURCE_PDF" = "official" ]; then
+  python3 "$ROOT/scripts/linguist/matrice_search.py" import-asd-ste100 \
+    --fetch-official --rights-basis "$RIGHTS_BASIS" \
+    --authority-reference "$AUTHORITY_REFERENCE"
+else
+  python3 "$ROOT/scripts/linguist/matrice_search.py" import-asd-ste100 \
+    --pdf "$SOURCE_PDF" --rights-basis "$RIGHTS_BASIS" \
+    --authority-reference "$AUTHORITY_REFERENCE"
+fi
 python3 "$ROOT/scripts/ci/validate_nomenclature_matrix.py"
 python3 "$ROOT/scripts/linguist/matrice_search.py" validate
 python3 "$ROOT/scripts/linguist/matrice_search.py" vocabulary-stats

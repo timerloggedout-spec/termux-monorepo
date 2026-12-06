@@ -9,7 +9,7 @@
 - **Compute:** GitHub-hosted `ubuntu-latest` is the incumbent control; Blacksmith-managed 4-vCPU organization runners are the candidate. The Gravitee self-host pattern is a workload topology executed on GitHub-hosted runners and remains a separate treatment.
 - **Comparison:** every result records the control-plane SHA, source baseline SHA, suite revision, input revision, candidate/incumbent versions, workflow run, and runner lane.
 
-The organization repositories are execution replicas, with source-owned DoE Tournaments retaining sole authority. They consume source-owned specifications at immutable revisions and return attributable evidence for adjudication. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.
+The selected organization repositories are planned execution adapters, with source-owned DoE Tournaments retaining sole authority. Receiver deployment and Blacksmith repository selection remain rollout gates. Each adapter consumes source-owned specifications at immutable revisions and returns attributable evidence for adjudication. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.
 
 ## Blacksmith eligibility and current public setup
 

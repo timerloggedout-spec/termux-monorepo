@@ -9,7 +9,7 @@
 - **Compute:** Blacksmith managed runners execute eligible organization-repository jobs as the free-trial candidate lane. Personal self-hosted infrastructure remains the incumbent comparison lane.
 - **Comparison:** every result records the control-plane SHA, source baseline SHA, suite revision, input revision, candidate/incumbent versions, workflow run, and runner lane.
 
-The organization repositories are execution replicas, not independent DoE authorities. They consume source-owned specifications at immutable revisions and return evidence to source DoE Tournaments. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.
+The organization repositories are execution replicas, with source-owned DoE Tournaments retaining sole authority. They consume source-owned specifications at immutable revisions and return attributable evidence for adjudication. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.
 
 ## Blacksmith eligibility and current public setup
 

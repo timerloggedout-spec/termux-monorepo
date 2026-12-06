@@ -50,11 +50,15 @@ Install the PDF parser in the Termux Python environment:
 
     python3 -m pip install -r scripts/linguist/requirements-asd-ste100.txt
 
-Run the import through the existing Matrice CLI:
+Fetch the official PDF and import through the existing Matrice CLI:
 
     python3 scripts/linguist/matrice_search.py import-asd-ste100 \
-      --pdf "$HOME/storage/shared/ASD-STE100_ISSUE9.pdf" \
-      --rights-basis university-research-education
+      --fetch-official \
+      --rights-basis <applicable-rights-category>
+
+The importer downloads only from the official Issue 9 PDF URL and stores the PDF
+in Termux-local application data. A local official copy can also be supplied
+through --pdf "$HOME/storage/shared/ASD-STE100_ISSUE9.pdf".
     python3 scripts/linguist/matrice_search.py validate
     python3 scripts/linguist/matrice_search.py vocabulary-stats
 

@@ -217,7 +217,8 @@ Linguist Notation Matrice and Termux execution path.
 **Status:** executing.
 
 **Acceptance:** canonical seed and relational schema validate; the Issue 9 PDF parser
-passes the 875-approved / 1,274-unapproved unique-word count check; local search
-returns imported terms; public feed includes count-only metadata; queue payload
+passes the 875-approved / 1,274-unapproved unique-word count check; the local
+SQLite Matrice materializes canonical concepts, labels, mappings, and lexical rows;
+CLI search returns imported terms from SQLite; public feed includes count-only metadata; queue payload
 validation rejects paths outside Termux home and unsupported rights bases; focused
 tests, repo gate, and Termux smoke pass on the candidate SHA.

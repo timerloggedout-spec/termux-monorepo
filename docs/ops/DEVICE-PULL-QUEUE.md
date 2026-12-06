@@ -162,3 +162,14 @@ local PDF path resolved beneath the Termux home directory. The wrapper invokes
 the existing Matrice CLI, performs nomenclature and Siglary mandate validation,
 and returns approved/unapproved word counts in the task receipt. The PDF and
 normalized lexical corpus remain in Termux-local application data.
+
+
+## Activation sequence for the ASD-STE100 queue task
+
+1. Merge the implementation PR after CI approval.
+2. Deploy the updated Worker from ops/device-queue/worker with the existing owner-authenticated Wrangler deployment process.
+3. Run the Device Queue Install workflow with confirm set exactly to INSTALL after the bridge manifest reports fresh. The installer preserves the device allowlist and appends the ASD-STE100 task kind.
+4. Enqueue linguist-matrice-asd-ste100 through the Device Queue Enqueue workflow or queuectl, with fetch_official=true and an applicable rights_basis.
+5. Read the task receipt for approved/unapproved counts and the count-check result.
+
+The install workflow retains its fresh-bridge gate and existing device-token handling. The task handler writes the PDF and lexical records to Termux-local application data.

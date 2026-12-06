@@ -247,4 +247,4 @@ payload remains in Termux-local application data under the legal/source record
 at `docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.
 
 Linguist reviews each candidate before assigning a Siglary GLYPH, CHORD, or
-OPERATOR. Dictionary approval status is lexical evidence, not a Siglary class.
+OPERATOR. Dictionary approval status supplies lexical evidence; Linguist review assigns each Siglary class.

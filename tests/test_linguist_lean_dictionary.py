@@ -42,7 +42,7 @@ def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
     seed = json.loads(MATRICE.read_text(encoding="utf-8"))
     rows = matrice.sync_lean_dictionary(seed, DICTIONARY_REL)
     first = json.dumps(seed, ensure_ascii=False, sort_keys=True)
-    rows_again = matrice.sync_lean_dictionary(seed, DICTIONARY)
+    rows_again = matrice.sync_lean_dictionary(seed, DICTIONARY_REL)
     second = json.dumps(seed, ensure_ascii=False, sort_keys=True)
     assert first == second
     assert len(rows) == len(rows_again) == 18

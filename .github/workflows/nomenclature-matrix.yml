@@ -48,9 +48,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python scripts/ci/validate_nomenclature_matrix.py
+      - run: python3 scripts/ci/validate_siglary_mandate.py --base origin/master
       - run: python -m unittest tests/test_nomenclature_matrix.py
       - run: python -m unittest discover -s scripts/linguist/tests -p 'test_asd_ste100.py'

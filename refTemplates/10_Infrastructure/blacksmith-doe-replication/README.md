@@ -1,4 +1,4 @@
-# Blacksmith DoE replication pattern
+# Blacksmith free-trial benchmark and comparison plan
 
 ## Authority and topology
 
@@ -6,7 +6,7 @@
 - **Execution owners:** the DoE repositories owned by `Research-Astute` and `search-astute-ly` provide organization-local receiver workflows and runner capacity.
 - **Dispatch:** the source control plane sends approved, immutable run contracts to each selected organization repository.
 - **Evidence return:** organization workflows return run receipts and content-addressed artifacts to the source control plane for adjudication.
-- **Compute:** Blacksmith managed runners execute eligible organization-repository jobs. Personal self-hosted infrastructure remains a separate execution lane and competitor.
+- **Compute:** Blacksmith managed runners execute eligible organization-repository jobs as the free-trial candidate lane. Personal self-hosted infrastructure remains the incumbent comparison lane.
 - **Comparison:** every result records the control-plane SHA, source baseline SHA, suite revision, input revision, candidate/incumbent versions, workflow run, and runner lane.
 
 The organization repositories are execution replicas, not independent DoE authorities. They consume source-owned specifications at immutable revisions and return evidence to source DoE Tournaments. See [CONTROL-PLANE.md](CONTROL-PLANE.md) for the dispatch, receipt, security, and rollout contract. The personal source repository remains the canonical baseline and retains its portable gate.
@@ -114,12 +114,17 @@ Use the following lane model in each organization DoE repository:
 | Baseline attestation | Record complete source history and pinned submodule SHAs | One full-history root clone | Every comparison |
 | Dependency-sensitive suite | Exercise code requiring submodule contents | Hydrate pinned submodules only when the suite needs them | On demand / selected tournament rounds |
 | Incumbent benchmark | Measure the established self-hosted system | Run on the incumbent's own controlled runner | Matched test inputs |
-| Blacksmith competitor benchmark | Measure the managed-runner candidate | Run on Blacksmith | Matched test inputs |
+| Blacksmith free-trial candidate benchmark | Measure the managed-runner candidate | Run on Blacksmith | Matched test inputs |
 | Regression / matrix lanes | Independent OS, architecture, or suite partitions | Separate clones only where work is genuinely independent | Change-triggered |
 
 Each organization runs its own baseline and benchmark record. Keep the same source SHA, candidate version, suite revision, test inputs, and output schema across the two organizations.
 
-## Free-tier and cache leverage
+## Free-trial optimization and cache leverage
+
+Keep the Blacksmith free trial active as a comparison candidate through the optimization cycle. Capture the live trial start/end dates, included runner minutes, eligible runner sizes, cache quota, concurrency limits, and any usage restrictions before scheduling benchmark cohorts. Treat vendor-published free allowances as hypotheses until verified in the live workspace.
+
+Optimize the incumbent and Blacksmith lanes independently, then freeze identical source SHAs, suite revisions, inputs, and acceptance criteria. Compare queue time, wall-clock duration, throughput, cache hit rate, failure/retry rate, resource use, and trial/steady-state cost. Make a keep/adopt/retire decision only after matched runs and the evidence review are complete.
+
 
 1. Start with one Blacksmith job per organization per comparison. Add parallel clones only when the suites can run independently and produce separately attributable evidence.
 2. Use Blacksmith's transparent Git checkout and Actions cache. Cache package/build outputs with keys that include OS/architecture and lockfile hashes; keep cache namespaces repository-local.

@@ -29,7 +29,7 @@ Keep control-plane/API reliability separate from runner execution. QUE #5882 exp
 
 | Workflow / workload | Current physical runner | Assigned plane | Evidence and rationale | Status |
 |---|---|---|---|---|
-| .github/workflows/gravitee-selfhost.yml (workflow 399829663) | ubuntu-latest | Fleet self-host | Successful reference run [40757552515](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40757552515). Weekly Monday 05:17 UTC plus workflow_dispatch. Boots an ephemeral APIM stack, restores image cache, restores mesh state, verifies both gateways, and saves state for the next run. | Established reference pattern |
+| .github/workflows/gravitee-selfhost.yml (workflow 399829663) | ubuntu-latest | Fleet self-host | Successful reference run [40757552515](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40757552515); fresh repeat [47713658606](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606) passed. Weekly Monday 05:17 UTC plus workflow_dispatch. Boots an ephemeral APIM stack, restores image cache and prior mesh state, verifies both gateways, and saves state for the next run. Fresh repeat: queue 393 s, job 154 s, image/state cache hits, dual-gateway /mesh-echo verification, 2,894-byte state export. | Established reference pattern |
 | .github/workflows/dispatch-executor.yml (workflow 416155269) | ubuntu-latest | GitHub-hosted + drain-drive cadence fallback | Declared cron */15 * * * *. Latest 20 schedule events: 20 success; median inter-event gap 8.38 h; p90 20.75 h; latest event 2026-12-06T18:58:39Z. | Keep runner assignment; schedule delivery remains degraded |
 | .github/workflows/dispatch-watchdog.yml (workflow 405572638) | ubuntu-latest | GitHub-hosted + drain-drive cadence fallback | Declared cron */15 * * * *. Latest 20 schedule events: 18 success / 2 failure; median inter-event gap 8.51 h; p90 18.90 h; latest event 2026-12-06T21:22:13Z. | Keep runner assignment; schedule delivery remains degraded |
 | .github/workflows/mesh-tailnet-probe.yml (workflow 422441966) | ubuntu-latest | GitHub-hosted; issue history records an hourly watch as probe prosthesis | Declared cron 17 */2 * * *. Latest 20 schedule events: 19 success / 1 failure; median inter-event gap 9.76 h; p90 22.91 h; latest event 2026-12-06T21:53:48Z. Verify the watch's active receipt in the census. | Probe cadence remains degraded |
@@ -61,8 +61,8 @@ Preliminary inventory from that run: 420 registered workflows, 339 workflow YAML
 
 ## Live runner queue snapshot — 2026-12-06 23:11 UTC
 
-- Gravitee fleet self-host repeat run [47713658606](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606) was queued for approximately 10 minutes with its job awaiting runner allocation.
-- The first census run [47713515050](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713515050) remained queued for approximately 11 minutes.
+- Gravitee fleet self-host repeat run [47713658606](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606) completed successfully. Job queue was 393 seconds and job duration was 154 seconds; image and mesh-state caches hit, both gateways served /mesh-echo, and the workflow exported 2,894 bytes of state.
+- The first census run [47713515050](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713515050) remained queued for approximately 11 minutes and was later cancelled when superseded.
 - The corrected census run [47714636085](https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47714636085) entered pending state with no job allocated at snapshot time.
 
 This live backlog is separate from schedule-event delivery. The schedule sample shows job queue p90 at 77–178 seconds; the current queue snapshot shows a larger burst-period delay. Blacksmith's organization runner lane remains untested pending staging access.

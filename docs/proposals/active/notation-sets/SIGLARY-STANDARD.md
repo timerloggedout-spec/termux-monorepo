@@ -233,3 +233,10 @@ claims; D4 state-change-only lines; D5 DO-form for
 directives. Density is measured per Standard §4
 (chars + messages per delivered outcome); worked
 before/after pairs live in the Matrice.
+
+
+## 9. Mathematical notation register boundary (2026-12-06)
+
+The Linguist Nomenclature Matrix now includes a mathematical-symbol register populated from sourced candidate concepts across 15 domains. Its import catalog is nomenclature-matrix/math-notation-catalog.json; the canonical records live in nomenclature-matrix/seed.json.
+
+Mathematical expressions are registered as symbolic_notation labels with domain-scoped definitions and provenance. This class remains distinct from Siglary's OPERATORS, GLYPHS, and CHORDS. Mathematical use of a symbol does not issue it as a Siglary token. A Siglary projection requires a reviewed/accepted concept, an explicit notation-class disposition, an intended register, and a collision review. Ambiguous or overloaded symbols retain their domain scope; accuracy outranks compression.

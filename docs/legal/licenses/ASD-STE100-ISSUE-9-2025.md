@@ -4,7 +4,7 @@
 
 - Work: ASD-STE100 Simplified Technical English, Standard for Technical Documentation
 - Edition: Issue 9
-- Release date: 2025-01-15
+- Release date: January 2025
 - Rights holder: Aerospace, Security and Defence Industries Association of Europe (ASD)
 - Registered mark: ASD-STE100
 - Official source: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf

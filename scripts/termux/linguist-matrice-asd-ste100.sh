@@ -3,6 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
 SOURCE_PDF="$1"
 RIGHTS_BASIS="$2"
 AUTHORITY_REFERENCE="${3-}"

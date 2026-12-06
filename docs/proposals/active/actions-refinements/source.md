@@ -81,3 +81,5 @@ The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temp
 - Implementation PR: https://github.com/timerloggedout-spec/termux-monorepo/pull/6060
 
 - Schedule-run job-level queue/start latency (latest 20 per workflow): executor queue p50/p90 8/77 s and job duration 19/24 s; watchdog 7/178 s and 238/276 s; mesh probe 7/139 s and 22/25 s. Queue is workflow created_at to first job started_at; duration is first job start to last job completion.
+
+- Fresh fleet self-host repeat: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606 — success on ubuntu-latest; queue 393s, job duration 154s; image and mesh-state cache hits; management API healthy; dual gateways served /mesh-echo; 2,894-byte state export.

@@ -57,4 +57,4 @@ jobs:
         run: bash -n scripts/termux/devices/queue-poll.sh scripts/termux/linguist-matrice-asd-ste100.sh
 
       - name: Check Worker syntax
-        run: node --check ops/device-queue/worker/src/index.js
+        run: node --input-type=module --check < ops/device-queue/worker/src/index.js

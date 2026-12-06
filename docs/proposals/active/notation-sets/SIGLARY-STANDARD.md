@@ -233,3 +233,18 @@ claims; D4 state-change-only lines; D5 DO-form for
 directives. Density is measured per Standard §4
 (chars + messages per delivered outcome); worked
 before/after pairs live in the Matrice.
+
+
+## External terminology input — ASD-STE100
+
+ASD-STE100 Issue 9 is an external controlled-language reference registered
+in the Linguist Notation Matrice. Its approved/unapproved vocabulary and
+part-of-speech records enrich terminology review and plain-language
+authoring. The importer preserves source status, alternatives, examples,
+and page provenance in the local Matrice lexical layer.
+
+Siglary issuance remains governed by this standard: Linguist reviews each
+candidate before assigning a GLYPH, CHORD, or OPERATOR. The ASD lexical
+status alone carries no Siglary class assignment. Dictionary corpus records
+remain local-only under the ASD Issue 9 reproduction notice; the public
+Linguist feed publishes count-level family metadata.

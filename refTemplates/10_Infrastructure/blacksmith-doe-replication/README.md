@@ -187,6 +187,18 @@ Every DoE result should carry:
 
 The DoE Tournaments authority adjudicates acceptance. Runner success records execution telemetry; the DoE verdict establishes acceptance.
 
+## Schedule-delivery verdict — 2026-12-06
+
+The executor and watchdog schedule events remain far below their declared 15-minute cadence. The mesh-tailnet probe remains below its declared 2-hour cadence. Re-registration restored schedule-event activity; current inter-event spacing still shows cadence durability pending.
+
+| Workflow | Declared cron | Latest 20 schedule events | Median gap | p90 gap |
+|---|---|---:|---:|---:|
+| Dispatch executor 416155269 | */15 * * * * | 20 success | 8.38 h | 20.75 h |
+| Dispatch watchdog 405572638 | */15 * * * * | 18 success / 2 failure | 8.51 h | 18.90 h |
+| Mesh tailnet probe 422441966 | 17 */2 * * * | 19 success / 1 failure | 9.76 h | 22.91 h |
+
+The continuity pointer and Flywheel registry record the 15-minute VM que-drain-drive as the established prosthesis for starved Actions schedules. Keep it as the executor/watchdog cadence mechanism until repeated schedule events meet the declared cadence. Runner-provider changes address execution capacity; the drain-drive addresses schedule-event starvation.
+
 ## Security and operational boundaries
 
 - Run a repository hygiene and secret scan before enabling any workflow that executes cloned repository content. The public `AsAstraNeoNexus/termux-monorepo_enterprise` snapshot contains tracked `.Xauthority` and `.bash_history` files; treat these as sensitive artifacts and complete the exposure, history, and credential/session review before executing repository code. The paired `_too` repository exposes matching workflow blob SHAs for the inspected workflow set, so treat it as a replicated copy until a versioned diff establishes divergence.

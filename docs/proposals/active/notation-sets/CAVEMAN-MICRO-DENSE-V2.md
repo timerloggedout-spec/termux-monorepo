@@ -446,3 +446,12 @@ Source: `docs/ops/flywheel-comms/channels/cue-work-comms.jsonl`.
   (owner directive, 2026-12-03 06:18 PT, via ›03) → ALL
   collaborators…` — ⌖ scope + › hierarchy-path carrying
   the routing in 2 glyphs.
+
+
+## Mathematical symbol dictionary integration (2026-12-06)
+
+The Notation Matrice now carries 110 candidate mathematical concepts and 268 labels across calculus, multivariable calculus, vector calculus, differential equations, algebra, linear algebra, probability, statistics, set theory, discrete mathematics, geometry, topology, optimization, number theory, and complex analysis.
+
+The source catalog is nomenclature-matrix/math-notation-catalog.json. It is imported into seed.json by scripts/linguist/matrice_search.py import-catalog. The batch importer checks identifiers, source references, and exact in-domain label collisions; it supports idempotent replay and atomic writes. The existing nomenclature validator remains the acceptance gate for structural integrity.
+
+Every mathematical symbol remains a domain-scoped symbolic_notation label. Mathematical register membership and Siglary token issuance are separate decisions. Downstream Siglary and panel projections consume the canonical seed while preserving candidate status and class boundaries.

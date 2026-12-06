@@ -63,3 +63,22 @@ jobs:
             --body-file "$RUNNER_TEMP/comment.md"
           gh issue edit "${{ github.event.issue.number }}" \
             --add-label intake-incomplete
+
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: project-task intake"
+          RECEIPT_MODEL: "not_applicable: project-task intake"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "not_applicable: intake"
+          RECEIPT_CONTEXT_AVAILABLE: "issue title + body + labels"
+          RECEIPT_ROUTING: "issues:${{ github.event.action }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/dispatch/project_task.py"
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7

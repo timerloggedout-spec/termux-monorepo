@@ -63,25 +63,47 @@ def cmd_search(seed, args):
                          "-> " + mapping["target_concept_id"]))
 
     if args.vocabulary in ("all", "asd-ste100-issue9-2025"):
-        try:
-            local = load_local_vocabulary(args.local_vocabulary)
-        except ValueError as exc:
-            print(f"INVALID LOCAL VOCABULARY: {exc}", file=sys.stderr)
-            return 1
-        if local:
-            for entry in local["entries"]:
+        database = Path(args.matrix_db).expanduser()
+        if database.is_file():
+            try:
+                with sqlite3.connect(database) as db:
+                    entries = db.execute(
+                        """SELECT entry_id,term,display_term,part_of_speech,
+                                  lexical_status,approved_meaning,
+                                  meaning_or_alternatives,approved_alternatives_json
+                           FROM vocabulary_entries WHERE vocabulary_id=?""",
+                        ("asd-ste100-issue9-2025",),
+                    ).fetchall()
+            except sqlite3.Error as exc:
+                print(f"INVALID LOCAL MATRICE DATABASE: {exc}", file=sys.stderr)
+                return 1
+            for entry_id, term, display, pos, status, meaning, alternatives, alternatives_json in entries:
                 haystack = " ".join((
-                    entry["term"], entry["display_term"], entry["part_of_speech"],
-                    entry.get("approved_meaning") or "",
-                    entry.get("meaning_or_alternatives") or "",
-                    json.dumps(entry.get("approved_alternatives", []), ensure_ascii=False),
+                    term, display, pos, meaning or "", alternatives or "",
+                    alternatives_json or "[]",
                 )).casefold()
                 if query in haystack:
-                    hits.append((
-                        "vocabulary_entry", entry["entry_id"],
-                        f"{entry['status']}:{entry['part_of_speech']}",
-                        entry["display_term"],
-                    ))
+                    hits.append(("vocabulary_entry", entry_id, f"{status}:{pos}", display))
+        else:
+            try:
+                local = load_local_vocabulary(args.local_vocabulary)
+            except ValueError as exc:
+                print(f"INVALID LOCAL VOCABULARY: {exc}", file=sys.stderr)
+                return 1
+            if local:
+                for entry in local["entries"]:
+                    haystack = " ".join((
+                        entry["term"], entry["display_term"], entry["part_of_speech"],
+                        entry.get("approved_meaning") or "",
+                        entry.get("meaning_or_alternatives") or "",
+                        json.dumps(entry.get("approved_alternatives", []), ensure_ascii=False),
+                    )).casefold()
+                    if query in haystack:
+                        hits.append((
+                            "vocabulary_entry", entry["entry_id"],
+                            f"{entry['status']}:{entry['part_of_speech']}",
+                            entry["display_term"],
+                        ))
 
     for kind, item_id, context, display in hits:
         print(f"{kind}\t{item_id}\t{context}\t{display}")
@@ -435,6 +457,7 @@ def main():
     search.add_argument("--domain", action="store_true")
     search.add_argument("--vocabulary", choices=("all", "asd-ste100-issue9-2025"), default="all")
     search.add_argument("--local-vocabulary", default=DEFAULT_LOCAL_VOCABULARY)
+    search.add_argument("--matrix-db", default=DEFAULT_LOCAL_MATRIX_DB)
     sc = sub.add_parser("screen")
     sc.add_argument("entry")
     add = sub.add_parser("add")

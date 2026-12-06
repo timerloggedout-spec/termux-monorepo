@@ -102,7 +102,7 @@ A source adjudication requires a complete receipt, matching immutable pins, and 
 
 ## Operational status
 
-The source PR documents the architecture and reusable execution pattern. Organization workflow deployment, dispatch credentials, live runner execution, and first tournament adjudication remain separate rollout milestones. Record each milestone against its actual repository commit and workflow evidence.
+The source PR documents the architecture and reusable execution pattern. Organization workflow deployment, dispatch credentials, live runner execution, and first tournament adjudication remain separate rollout milestones. The initial pilot is staged in Research-Astute/glowing-rotary-phone; current repository write integration and Blacksmith app repository selection are prerequisites to the first run. Record each milestone against its actual repository commit and workflow evidence.
 
 
 ## Source-owned DoE records

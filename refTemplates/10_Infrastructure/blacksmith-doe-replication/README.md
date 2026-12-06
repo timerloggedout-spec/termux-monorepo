@@ -3,7 +3,7 @@
 ## Authority and topology
 
 - **Control-plane authority:** `timerloggedout-spec/termux-monorepo` owns DoE Tournaments, canonical test definitions, factor/treatment specifications, suite revisions, acceptance criteria, adjudication rules, and version history.
-- **Execution owners:** the DoE repositories owned by `Research-Astute` and `search-astute-ly` provide organization-local receiver workflows and runner capacity.
+- **Execution candidates:** the Nov 25 integration-mesh poll recorded `blacksmith-sh` installations in `Research-Astute` and the then-current `search-astute-ly` organization. PR #5873 transferred the latter's repositories to `AsAstraNeoNexus`; a current destination installation and repository-selection receipt is pending. `Research-Astute/glowing-rotary-phone` is the designated Research Staging repository for the pilot.
 - **Dispatch:** the source control plane sends approved, immutable run contracts to each selected organization repository.
 - **Evidence return:** organization workflows return run receipts and content-addressed artifacts to the source control plane for adjudication.
 - **Compute:** Blacksmith managed runners execute eligible organization-repository jobs as the free-trial candidate lane. Personal self-hosted infrastructure remains the incumbent comparison lane.

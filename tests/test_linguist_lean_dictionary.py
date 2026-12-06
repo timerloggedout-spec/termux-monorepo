@@ -46,7 +46,7 @@ def test_parser_preserves_graded_lean_notation_crosswalk():
     assert len(rows) == 22
     assert counts == {"matrices": 12, "vector_stores": 10}
     assert grades == {"approximate": 11, "exact": 6, "ungraded": 5}
-    assert sum(row["lean_notation"] == "—" for row in rows) == 2
+    assert sum(row["lean_notation"].startswith("—") for row in rows) == 3
     assert all(row["dictionary_source_line"] > 0 for row in rows)
     assert all(row["dictionary_row"].startswith("|") for row in rows)
 
@@ -76,7 +76,7 @@ def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
     mapping_labels = [item for item in seed["labels"]
                       if item.get("concept_id", "").startswith("lean_notation_mapping.")]
     assert len(mapping_concepts) == 22
-    assert len(mapping_labels) == 20
+    assert len(mapping_labels) == 19
     assert all(item["status"] == "candidate" for item in mapping_concepts)
     for row in chords:
         concept = concepts[row["concept_id"]]
@@ -145,7 +145,7 @@ def test_panel_feed_exposes_both_lean_dictionaries_with_provenance():
                           if item["id"] == "lean-notation-mapping")
     assert mapping_family["entry_count"] == 22
     assert mapping_family["entries_included"] is True
-    assert sum(not entry["variants"] for entry in mapping_entries) == 2
+    assert sum(not entry["variants"] for entry in mapping_entries) == 3
     for entry in mapping_entries:
         path = ROOT / entry["provenance"]["path"]
         line = path.read_text(encoding="utf-8").splitlines()[

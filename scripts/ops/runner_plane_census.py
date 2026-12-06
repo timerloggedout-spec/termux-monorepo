@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""Generate a live GitHub Actions runner-plane census."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Iterable
+
+API_ROOT = "https://api.github.com"
+
+
+def git_text(*args: str) -> str:
+    return subprocess.check_output(["git", *args], text=True).strip()
+
+
+def next_link(header: str) -> str | None:
+    for part in header.split(","):
+        match = re.search(r'<([^>]+)>;\s*rel="next"', part)
+        if match:
+            return match.group(1)
+    return None
+
+
+def api_pages(url: str, token: str) -> Iterable[dict[str, Any]]:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "termux-monorepo-runner-plane-census",
+    }
+    current: str | None = url
+    while current:
+        request = urllib.request.Request(current, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+                link_header = response.headers.get("Link", "")
+        except urllib.error.HTTPError as error:
+            body = error.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"GitHub API returned {error.code}: {body}") from error
+        yield payload
+        current = next_link(link_header)
+
+
+def parse_time(value: str | None) -> dt.datetime | None:
+    return dt.datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
+
+
+def percentile(values: list[float], quantile: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    return round(ordered[round((len(ordered) - 1) * quantile)], 3)
+
+
+def block_lines(source: str, key: str) -> list[str]:
+    lines = source.splitlines()
+    start = next((i for i, line in enumerate(lines) if re.match(rf"^{re.escape(key)}:\s*", line)), None)
+    if start is None:
+        return []
+    block = [lines[start]]
+    for line in lines[start + 1 :]:
+        if line.strip() and not line.startswith((" ", "\t", "#")):
+            break
+        block.append(line)
+    return block
+
+
+def extract_runs_on(source: str) -> list[str]:
+    lines = source.splitlines()
+    values: list[str] = []
+    for index, line in enumerate(lines):
+        match = re.match(r"^(\s*)runs-on:\s*(.*)$", line)
+        if not match:
+            continue
+        indent = len(match.group(1))
+        value = match.group(2).strip()
+        if value:
+            values.append(value.strip("'\""))
+            continue
+        for child in lines[index + 1 :]:
+            if not child.strip():
+                continue
+            item = re.match(r"^(\s*)-\s*(.+)$", child)
+            if item and len(item.group(1)) > indent:
+                values.append(item.group(2).strip().strip("'\""))
+                continue
+            if len(child) - len(child.lstrip()) <= indent:
+                break
+    return sorted(set(values))
+
+
+def extract_triggers(source: str) -> tuple[list[str], list[str]]:
+    lines = source.splitlines()
+    start = next((i for i, line in enumerate(lines) if re.match(r"^(?:on|['\"]on['\"]):\s*", line)), None)
+    if start is None:
+        return [], []
+    first = re.sub(r"^(?:on|['\"]on['\"]):\s*", "", lines[start]).strip()
+    events: list[str] = []
+    crons: list[str] = []
+    if first.startswith("["):
+        events.extend(item.strip().strip("'\"") for item in first.strip("[]").split(",") if item.strip())
+    for line in lines[start + 1 :]:
+        if line.strip() and not line.startswith((" ", "\t", "#")):
+            break
+        event = re.match(r"^\s{2}([A-Za-z0-9_-]+):", line)
+        if event and event.group(1) != "inputs":
+            events.append(event.group(1))
+        cron = re.search(r"cron:\s*['\"]([^'\"]+)['\"]", line)
+        if cron:
+            crons.append(cron.group(1))
+    return sorted(set(events)), sorted(set(crons))
+
+
+def classify_runner(labels: list[str], source: str) -> str:
+    searchable = " ".join(labels).lower()
+    detected: set[str] = set()
+    if "blacksmith" in searchable:
+        detected.add("blacksmith-managed")
+    if "self-hosted" in searchable:
+        detected.add("self-hosted-runner")
+    if re.search(r"\b(?:ubuntu|windows|macos)-", searchable):
+        detected.add("github-hosted")
+    dynamic = any(("$" in label and "{" in label) for label in labels)
+    if dynamic:
+        literals = re.findall(
+            r"\b(?:ubuntu-[a-z0-9.-]+|windows-[a-z0-9.-]+|macos-[a-z0-9.-]+|blacksmith-[a-z0-9.-]+|self-hosted)\b",
+            source.lower(),
+        )
+        if any(value.startswith("blacksmith-") for value in literals):
+            detected.add("blacksmith-managed")
+        if "self-hosted" in literals:
+            detected.add("self-hosted-runner")
+        if any(re.match(r"^(?:ubuntu|windows|macos)-", value) for value in literals):
+            detected.add("github-hosted")
+    if len(detected) > 1:
+        return "mixed"
+    if detected:
+        return next(iter(detected))
+    if dynamic:
+        return "dynamic"
+    return "custom-or-unresolved" if labels else "no-runs-on"
+
+
+def concurrency_policy(source: str) -> dict[str, Any] | None:
+    block = block_lines(source, "concurrency")
+    if not block:
+        return None
+    text = "\n".join(block)
+    group = re.search(r"^\s+group:\s*(.+)$", text, re.MULTILINE)
+    cancel = re.search(r"^\s+cancel-in-progress:\s*(true|false)\s*$", text, re.MULTILINE)
+    return {
+        "group": group.group(1).strip().strip("'\"") if group else None,
+        "cancel_in_progress": cancel.group(1).lower() == "true" if cancel else None,
+    }
+
+
+def workflow_files(ref: str) -> dict[str, str]:
+    listing = git_text("ls-tree", "-r", "--name-only", ref, "--", ".github/workflows")
+    result: dict[str, str] = {}
+    for path in listing.splitlines():
+        if path.lower().endswith((".yml", ".yaml")):
+            try:
+                result[path] = subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
+            except subprocess.CalledProcessError:
+                continue
+    return result
+
+
+def run_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    queue: list[float] = []
+    durations: list[float] = []
+    events: Counter[str] = Counter()
+    conclusions: Counter[str] = Counter()
+    latest: tuple[dt.datetime, dict[str, Any]] | None = None
+    for run in records:
+        events[run.get("event") or "unknown"] += 1
+        conclusions[run.get("conclusion") or run.get("status") or "unknown"] += 1
+        created = parse_time(run.get("created_at"))
+        started = parse_time(run.get("run_started_at"))
+        updated = parse_time(run.get("updated_at"))
+        if created and (latest is None or created > latest[0]):
+            latest = (created, run)
+        if created and started:
+            queue.append(max(0.0, (started - created).total_seconds()))
+        if started and updated and run.get("status") == "completed":
+            durations.append(max(0.0, (updated - started).total_seconds()))
+    return {
+        "runs_7d": len(records),
+        "runs_per_day": round(len(records) / 7, 3),
+        "success_count": conclusions.get("success", 0),
+        "failure_count": conclusions.get("failure", 0),
+        "cancelled_count": conclusions.get("cancelled", 0),
+        "active_or_other_count": sum(v for k, v in conclusions.items() if k not in {"success", "failure", "cancelled"}),
+        "event_counts": dict(sorted(events.items())),
+        "queue_latency_p50_seconds": percentile(queue, 0.5),
+        "queue_latency_p90_seconds": percentile(queue, 0.9),
+        "completed_run_duration_p50_seconds": percentile(durations, 0.5),
+        "completed_run_duration_p90_seconds": percentile(durations, 0.9),
+        "last_run_at": latest[0].isoformat() if latest else None,
+        "last_run_event": latest[1].get("event") if latest else None,
+        "last_run_conclusion": latest[1].get("conclusion") if latest else None,
+    }
+
+
+def cell(value: Any) -> str:
+    if value is None or value == "":
+        return "—"
+    if isinstance(value, list):
+        value = ", ".join(str(item) for item in value)
+    if isinstance(value, dict):
+        value = json.dumps(value, sort_keys=True)
+    return str(value).replace("|", r"\|").replace("\n", " ")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
+    parser.add_argument("--ref", default="origin/master")
+    parser.add_argument("--window-days", type=int, default=7)
+    parser.add_argument("--output-dir", default="docs/ops/runner-plane-census")
+    args = parser.parse_args()
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        raise SystemExit("GITHUB_TOKEN or GH_TOKEN is required")
+    if "/" not in args.repository:
+        raise SystemExit("--repository must use owner/name form")
+
+    now = dt.datetime.now(dt.timezone.utc)
+    start_date = (now.date() - dt.timedelta(days=args.window_days)).isoformat()
+    end_date = now.date().isoformat()
+    owner, name = args.repository.split("/", 1)
+    base = f"{API_ROOT}/repos/{owner}/{name}"
+
+    workflow_pages = list(api_pages(f"{base}/actions/workflows?per_page=100", token))
+    workflow_total = workflow_pages[0].get("total_count", 0) if workflow_pages else 0
+    workflows = [item for page in workflow_pages for item in page.get("workflows", [])]
+
+    query = urllib.parse.urlencode({"per_page": 100, "created": f"{start_date}..{end_date}"})
+    run_pages = list(api_pages(f"{base}/actions/runs?{query}", token))
+    run_total = run_pages[0].get("total_count", 0) if run_pages else 0
+    run_records = [item for page in run_pages for item in page.get("workflow_runs", [])]
+
+    files = workflow_files(args.ref)
+    by_path = {item.get("path"): item for item in workflows}
+    runs_by_id: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for run in run_records:
+        if run.get("workflow_id") is not None:
+            runs_by_id[int(run["workflow_id"])].append(run)
+
+    rows: list[dict[str, Any]] = []
+    missing_files: list[str] = []
+    for workflow in workflows:
+        path = workflow.get("path") or ""
+        source = files.get(path)
+        if source is None:
+            missing_files.append(path)
+            parsed = {
+                "runner_labels": [],
+                "runner_plane": "registered-file-missing",
+                "triggers": [],
+                "schedule_crons": [],
+                "concurrency": None,
+                "timeout_minutes": [],
+                "cache_actions": False,
+                "workload_topology": "unclassified",
+            }
+            file_status = "registered-file-missing"
+        else:
+            labels = extract_runs_on(source)
+            triggers, crons = extract_triggers(source)
+            timeouts = sorted({int(v) for v in re.findall(r"^\s+timeout-minutes:\s*(\d+)", source, re.MULTILINE)})
+            parsed = {
+                "runner_labels": labels,
+                "runner_plane": classify_runner(labels, source),
+                "triggers": triggers,
+                "schedule_crons": crons,
+                "concurrency": concurrency_policy(source),
+                "timeout_minutes": timeouts,
+                "cache_actions": bool(re.search(r"uses:\s*actions/cache(?:/|@)", source)),
+                "workload_topology": "owner-controlled-self-host-service" if "gravitee" in path.lower() else "standard",
+            }
+            file_status = "present"
+        row = {
+            "workflow_id": workflow.get("id"),
+            "name": workflow.get("name"),
+            "path": path,
+            "state": workflow.get("state"),
+            "file_status": file_status,
+            **parsed,
+            **run_summary(runs_by_id.get(int(workflow["id"]), [])),
+        }
+        rows.append(row)
+
+    unregistered_files: list[str] = []
+    for path, source in files.items():
+        if path in by_path:
+            continue
+        unregistered_files.append(path)
+        labels = extract_runs_on(source)
+        triggers, crons = extract_triggers(source)
+        name_match = re.search(r"^name:\s*(.+)$", source, re.MULTILINE)
+        rows.append({
+            "workflow_id": None,
+            "name": name_match.group(1).strip().strip("'\"") if name_match else Path(path).name,
+            "path": path,
+            "state": "unregistered",
+            "file_status": "yaml-file-unregistered",
+            "runner_labels": labels,
+            "runner_plane": classify_runner(labels, source),
+            "triggers": triggers,
+            "schedule_crons": crons,
+            "concurrency": concurrency_policy(source),
+            "timeout_minutes": sorted({int(v) for v in re.findall(r"^\s+timeout-minutes:\s*(\d+)", source, re.MULTILINE)}),
+            "cache_actions": bool(re.search(r"uses:\s*actions/cache(?:/|@)", source)),
+            "workload_topology": "owner-controlled-self-host-service" if "gravitee" in path.lower() else "standard",
+            **run_summary([]),
+        })
+
+    known_ids = {int(item["id"]) for item in workflows if item.get("id") is not None}
+    orphan_ids = sorted(set(runs_by_id) - known_ids)
+    for workflow_id in orphan_ids:
+        records = runs_by_id[workflow_id]
+        latest = max(records, key=lambda item: item.get("created_at") or "")
+        rows.append({
+            "workflow_id": workflow_id,
+            "name": latest.get("name") or "Historical workflow",
+            "path": None,
+            "state": "historical",
+            "file_status": "run-history-without-current-registration",
+            "runner_labels": [],
+            "runner_plane": "historical-unmapped",
+            "triggers": [],
+            "schedule_crons": [],
+            "concurrency": None,
+            "timeout_minutes": [],
+            "cache_actions": False,
+            "workload_topology": "unclassified",
+            **run_summary(records),
+        })
+
+    rows.sort(key=lambda row: (str(row.get("name") or "").lower(), str(row.get("workflow_id") or "")))
+    runner_counts = dict(sorted(Counter(row["runner_plane"] for row in rows).items()))
+    sample_start = min((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
+    sample_end = max((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
+    pagination_complete = len(run_records) >= run_total
+    inventory_sha = git_text("rev-parse", args.ref)
+
+    summary = {
+        "registered_workflow_count": len(workflows),
+        "registered_workflow_api_total": workflow_total,
+        "active_workflow_count": sum(1 for item in workflows if item.get("state") == "active"),
+        "disabled_workflow_count": sum(1 for item in workflows if item.get("state") != "active"),
+        "workflow_yaml_file_count": len(files),
+        "registered_workflow_missing_file_count": len(missing_files),
+        "yaml_file_unregistered_count": len(unregistered_files),
+        "historical_run_only_workflow_count": len(orphan_ids),
+        "runner_plane_counts": runner_counts,
+        "run_api_total_count": run_total,
+        "run_records_returned": len(run_records),
+        "run_pagination_complete": pagination_complete,
+        "run_window_days": args.window_days,
+        "run_window_start_date": start_date,
+        "run_window_end_date": end_date,
+        "run_sample_start": sample_start,
+        "run_sample_end": sample_end,
+    }
+    report = {
+        "schema_version": "1.0",
+        "repository": args.repository,
+        "inventory_ref": args.ref,
+        "inventory_sha": inventory_sha,
+        "snapshot_at": now.isoformat(),
+        "summary": summary,
+        "missing_registered_workflow_files": sorted(missing_files),
+        "unregistered_yaml_files": sorted(unregistered_files),
+        "workflows": rows,
+    }
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    stamp = now.strftime("%Y-%m-%d")
+    json_path = output_dir / f"runner-plane-census-{stamp}.json"
+    markdown_path = output_dir / f"runner-plane-census-{stamp}.md"
+    json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+    lines = [
+        f"# GitHub Actions runner-plane census — {stamp}",
+        "",
+        f"- Repository: {args.repository}",
+        f"- Inventory ref: {args.ref} at {inventory_sha}",
+        f"- Snapshot: {now.isoformat()}",
+        f"- Run window: {start_date} through {end_date} UTC",
+        f"- Registered workflows: {len(workflows)} (API total {workflow_total})",
+        f"- Workflow YAML files: {len(files)}",
+        f"- Registered workflows with missing files: {len(missing_files)}",
+        f"- YAML files without an Actions registration: {len(unregistered_files)}",
+        f"- Historical run-only workflow IDs: {len(orphan_ids)}",
+        f"- Run records returned: {len(run_records)} / API-reported {run_total}; pagination complete: {pagination_complete}",
+        f"- Run sample timestamps: {sample_start or '—'} to {sample_end or '—'}",
+        "",
+        "## Runner-plane distribution",
+        "",
+        "| Runner plane | Workflows |",
+        "|---|---:|",
+    ]
+    for plane, count in runner_counts.items():
+        lines.append(f"| {cell(plane)} | {count} |")
+    lines.extend([
+        "",
+        "## Workflow inventory",
+        "",
+        "| ID | Workflow | State | File status | Runner plane | runs-on | Triggers | Cron | Runs 7d | Queue p50/p90 s | Duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |",
+        "|---:|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|",
+    ])
+    for row in rows:
+        queue = f"{row.get('queue_latency_p50_seconds')}/{row.get('queue_latency_p90_seconds')}"
+        duration = f"{row.get('completed_run_duration_p50_seconds')}/{row.get('completed_run_duration_p90_seconds')}"
+        concurrency = row.get("concurrency") or {}
+        concurrency_text = f"group={concurrency.get('group')};cancel={concurrency.get('cancel_in_progress')}" if concurrency else "—"
+        values = [
+            cell(row.get("workflow_id")),
+            cell(row.get("name")),
+            cell(row.get("state")),
+            cell(row.get("file_status")),
+            cell(row.get("runner_plane")),
+            cell(row.get("runner_labels")),
+            cell(row.get("triggers")),
+            cell(row.get("schedule_crons")),
+            cell(row.get("runs_7d")),
+            cell(queue),
+            cell(duration),
+            cell(row.get("failure_count")),
+            cell(row.get("timeout_minutes")),
+            cell(concurrency_text),
+            "yes" if row.get("cache_actions") else "—",
+        ]
+        lines.append("| " + " | ".join(values) + " |")
+    lines.extend([
+        "",
+        "## Interpretation",
+        "",
+        "- Queue latency uses GitHub Actions created_at to run_started_at; the API timestamps have second-level precision.",
+        "- Run duration uses completed workflow runs and updated_at minus run_started_at.",
+        "- Run frequency uses live Actions API records returned for the selected date window; API totals and pagination coverage are recorded above.",
+        "- Dynamic runner expressions and missing workflow files remain explicit inventory states for operator review.",
+        "- The Gravitee self-host pattern is a workload topology when its workflow uses GitHub-hosted compute.",
+        "",
+        "Generated by scripts/ops/runner_plane_census.py.",
+    ])
+    markdown_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({"summary": summary, "json_path": str(json_path), "markdown_path": str(markdown_path)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

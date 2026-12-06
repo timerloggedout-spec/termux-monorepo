@@ -11,7 +11,7 @@ The authority chain is:
 1. **Define** — source DoE Tournaments records the tournament, suite revision, factors, treatments, input data revision, metric definitions, and acceptance contract.
 2. **Approve** — source control-plane validation checks schema, provenance, security preflight, and immutable revision pins.
 3. **Dispatch** — the source control plane sends the approved run contract to each selected organization repository.
-4. **Execute** — organization workflows run the exact approved contract on their assigned lane: Blacksmith managed runners or the separate personal self-hosted comparator.
+4. **Execute** — organization workflows run the exact approved contract on their assigned lane: GitHub-hosted standard runners or Blacksmith-managed organization runners. The owner-controlled Gravitee self-host pattern remains a separate workload topology and currently uses GitHub-hosted `ubuntu-latest` compute.
 5. **Attest** — each organization returns a signed or hash-addressed run receipt and immutable evidence artifacts.
 6. **Adjudicate** — source DoE Tournaments evaluates the returned evidence against the source-owned acceptance contract and records the verdict.
 

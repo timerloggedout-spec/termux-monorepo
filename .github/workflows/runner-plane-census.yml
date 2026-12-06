@@ -1,0 +1,72 @@
+name: Runner Plane Census
+
+on:
+  push:
+    branches:
+      - ops/runner-plane-census-ar32-20261206
+    paths:
+      - .github/workflows/runner-plane-census.yml
+      - scripts/ops/runner_plane_census.py
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: runner-plane-census-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  census:
+    name: Build live Actions workflow and runner census
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout census branch
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Fetch current default branch
+        shell: bash
+        run: git fetch origin master:refs/remotes/origin/master
+
+      - name: Validate census generator
+        shell: bash
+        run: python3 -m py_compile scripts/ops/runner_plane_census.py
+
+      - name: Generate seven-day workflow census
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ops/runner_plane_census.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --ref origin/master \
+            --window-days 7 \
+            --output-dir docs/ops/runner-plane-census
+
+      - name: Commit census snapshot to task branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ops/runner-plane-census/
+          if git diff --cached --quiet; then
+            echo "Census snapshot is unchanged."
+            exit 0
+          fi
+          git commit -m "docs(ops): capture live runner-plane census"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Upload census evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runner-plane-census-${{ github.run_id }}
+          path: docs/ops/runner-plane-census/
+          if-no-files-found: error
+          retention-days: 30

@@ -16,6 +16,7 @@ on:
       - 'harmony_hub/config/GRIMOIRE_DICTIONARY.md'
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/seed.json'
       - 'docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md'
+      - 'docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md'
       - 'scripts/linguist/matrice_search.py'
       - 'docs/schemas/routing-notation.yaml'
       - 'archwiz/pointer_index.json'
@@ -55,7 +56,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/linguist/matrice_search.py \
-            --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean
+            --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean \\
+            --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md
           python3 -B scripts/linguist/linguist_panel_feed.py \
             --root . --out apps/tribute-dashboard/data/linguist-panel-feed.json
       - name: Propose the refresh as a PR

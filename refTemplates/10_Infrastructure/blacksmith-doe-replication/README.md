@@ -131,6 +131,14 @@ jobs:
 
 For reproducible tournament runs, pass a reviewed 40-character commit SHA as `source_ref`. Use branch names for exploratory refreshes. The workflow's default `master` value supports manual discovery; official comparisons pin a reviewed SHA.
 
+## Matched runner benchmark workflow
+
+Copy [runner-plane-benchmark.yml](runner-plane-benchmark.yml) to `.github/workflows/runner-plane-benchmark.yml` in `Research-Astute/glowing-rotary-phone`, then push it to branch `benchmark/blacksmith-free-trial`. The workflow runs cold-cache and warm-cache cohorts across GitHub-hosted `ubuntu-latest` and Blacksmith `blacksmith-4vcpu-ubuntu-2604`.
+
+Both lanes use the same full 40-character source SHA and `scripts/ci/termux_smoke.py` suite. Lane-specific cache keys isolate the cold and warm source Git object-store observations. Each receipt records runner image and hardware, source SHA and history count, cache hit and restore time, checkout time, smoke-suite time, job duration, run ID, and attempt. Use the GitHub Actions run record to calculate queue latency and job start/completion timing. Capture Blacksmith dashboard usage immediately before and after the cohort to reconcile actual free-credit consumption.
+
+The public Blacksmith allowance is 3,000 x64 2-vCPU-equivalent minutes per organization per month. A 4-vCPU Blacksmith job consumes credits at 2x; the matched 4-vCPU size aligns with the public GitHub-hosted baseline. The template's estimated credit field is a planning measure; the account usage receipt remains authoritative.
+
 ## Clone and compute lanes
 
 Use the following lane model in each organization DoE repository:

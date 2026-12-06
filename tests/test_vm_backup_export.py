@@ -7,7 +7,7 @@ import json, os, subprocess, sys
 from pathlib import Path
 
 OPS = Path(__file__).resolve().parents[1] / "ops" / "vm-backup"
-EXPORTER = OPS / "export_vm_workspace.py"
+EXPORTER = OPS / "export_muse_vm_workspace.py"
 STATE_HASH = OPS / "state_hash.py"
 FAKE_GHP = "ghp_" + "A" * 30
 

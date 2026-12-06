@@ -1,0 +1,710 @@
+{
+  "schema_version": "1.0.0",
+  "catalogue_id": "termux-monorepo.architecture-categories",
+  "updated_at": "2026-12-06",
+  "authority": "repository-maintained-architecture-taxonomy",
+  "purpose": "Extensible cross-system comparison taxonomy. Category membership is many-to-many and does not imply integration, runtime readiness or promotion.",
+  "category_schema": "docs/integrations/schemas/architecture-category.schema.json",
+  "integration_registry": "docs/integrations/registry.json",
+  "categories": [
+    {
+      "id": "request-routing-gateway",
+      "name": "Request routing and gateway",
+      "purpose": "Ingress, policy, protocol translation, provider routing, failover and budgets.",
+      "boundaries": "Own request ingress and route policy; delegate durable execution and API product lifecycle.",
+      "interfaces": [
+        "OpenAI-compatible API",
+        "Anthropic API",
+        "MCP gateway",
+        "provider catalog"
+      ],
+      "comparison_dimensions": [
+        "protocol coverage",
+        "routing/failover",
+        "policy and budgets",
+        "latency",
+        "provider neutrality",
+        "credential boundary",
+        "runtime evidence",
+        "cost"
+      ],
+      "systems": [
+        {
+          "id": "bifrost",
+          "name": "Bifrost",
+          "role": "Candidate LLM/MCP gateway; proposal and catalog registration exist; benchmark evidence pending.",
+          "evidence_state": "proposal_partial",
+          "evidence_refs": [
+            "docs/proposals/active/bifrost-gateway-integration/ITEMS.md"
+          ]
+        },
+        {
+          "id": "agentrouter",
+          "name": "AgentRouter",
+          "role": "Gateway catalog adapter wired; authenticated account model discovery pending.",
+          "evidence_state": "validation_pending",
+          "evidence_refs": [
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        },
+        {
+          "id": "model-router",
+          "name": "model-router / llm_api_hub",
+          "role": "Repository-owned routing path named by the observability topology.",
+          "evidence_state": "repository_surface",
+          "evidence_refs": [
+            "docs/ops/UNIFIED-PROVIDER-OBSERVABILITY-INDEX.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "empiriolabs-ai"
+      ]
+    },
+    {
+      "id": "api-publication-management",
+      "name": "API publication and lifecycle management",
+      "purpose": "Publish APIs and manage plans, consumers, policy lifecycle, portals and analytics.",
+      "boundaries": "Own API product lifecycle; distinguish API publication from request routing and hosting.",
+      "interfaces": [
+        "API management API",
+        "developer portal",
+        "policy/plan contracts",
+        "request analytics"
+      ],
+      "comparison_dimensions": [
+        "lifecycle coverage",
+        "policy model",
+        "consumer management",
+        "portal",
+        "analytics",
+        "deployment",
+        "governance",
+        "runtime evidence"
+      ],
+      "systems": [
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "role": "Ephemeral Actions stack with dual-gateway verification; persistent live instance unestablished.",
+          "evidence_state": "ephemeral_ci_verified",
+          "evidence_refs": [
+            "docs/ops/GRAVITEE-SELFHOST.md",
+            ".github/workflows/gravitee-selfhost.yml"
+          ]
+        }
+      ],
+      "integration_ids": []
+    },
+    {
+      "id": "durable-orchestration",
+      "name": "Durable orchestration and workflow execution",
+      "purpose": "Coordinate long-running work, retries, schedules, human gates, resumability and workflow state.",
+      "boundaries": "Own durable execution semantics; distinguish workflow automation from durable execution guarantees.",
+      "interfaces": [
+        "workflow/task APIs",
+        "worker/queue contracts",
+        "schedule/signal APIs",
+        "human approval"
+      ],
+      "comparison_dimensions": [
+        "durability/replay",
+        "retry/idempotency",
+        "kill/resume",
+        "human gates",
+        "worker scaling",
+        "visibility",
+        "failure isolation",
+        "cost"
+      ],
+      "systems": [
+        {
+          "id": "temporal",
+          "name": "Temporal",
+          "role": "One hello-workflow smoke; production workflows and kill/resume evidence pending.",
+          "evidence_state": "smoke_only",
+          "evidence_refs": [
+            "docs/rfps/temporal-durable-execution/RECON.md",
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        },
+        {
+          "id": "n8n",
+          "name": "n8n",
+          "role": "Optional self-hosted wiring; webhook bridge awaits configured secret and receipt.",
+          "evidence_state": "optional_wired_unobserved",
+          "evidence_refs": [
+            "ops/n8n/",
+            ".github/workflows/n8n-she-bridge.yml"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "temporal",
+        "opscotch",
+        "tinyfish",
+        "manus"
+      ]
+    },
+    {
+      "id": "measurement-evaluation",
+      "name": "Measurement, observability and evaluation",
+      "purpose": "Measure developer experience, agent behavior, trace quality, evaluation, experiments and delivery quality.",
+      "boundaries": "Keep measurement systems distinct from execution orchestrators and evidence authorities.",
+      "interfaces": [
+        "OpenTelemetry",
+        "trace/span APIs",
+        "evaluation/dataset APIs",
+        "experiment receipts"
+      ],
+      "comparison_dimensions": [
+        "signal coverage",
+        "trace fidelity",
+        "reproducibility",
+        "assignment integrity",
+        "lineage",
+        "privacy/retention",
+        "export",
+        "cost"
+      ],
+      "systems": [
+        {
+          "id": "getdx",
+          "name": "getDX",
+          "role": "Developer-experience measurement research seed; repository implementation evidence absent in dated RECON.",
+          "evidence_state": "research_seed",
+          "evidence_refs": [
+            "docs/rfps/temporal-durable-execution/RECON.md"
+          ]
+        },
+        {
+          "id": "ates",
+          "name": "ATES",
+          "role": "Existing evaluation feed and results projection.",
+          "evidence_state": "existing_feed",
+          "evidence_refs": [
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        },
+        {
+          "id": "3l0",
+          "name": "3L0",
+          "role": "Existing observational session-history feed; confirmed values remain distinct.",
+          "evidence_state": "existing_observational_feed",
+          "evidence_refs": [
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        },
+        {
+          "id": "langfuse",
+          "name": "Langfuse",
+          "role": "Registered observational comparator; runtime adapter evidence pending.",
+          "evidence_state": "candidate_observational",
+          "evidence_refs": [
+            "docs/integrations/PLATFORM-COMPARISON.md"
+          ]
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "role": "Open/self-hosted tracing and evaluation comparator; candidate evidence only.",
+          "evidence_state": "candidate_observational",
+          "evidence_refs": [
+            "docs/integrations/PLATFORM-COMPARISON.md"
+          ]
+        },
+        {
+          "id": "coreweave-agent-lens",
+          "name": "CoreWeave Agent Lens",
+          "role": "Production trace-analysis candidate; account/runtime and Weave relationship validation pending.",
+          "evidence_state": "candidate_observational",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-PORTFOLIO.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "langfuse",
+        "promptlayer",
+        "posthog",
+        "braintrust",
+        "wandb-weave",
+        "coreweave-agent-lens"
+      ]
+    },
+    {
+      "id": "provenance-attestation",
+      "name": "Provenance and artifact attestation",
+      "purpose": "Bind artifacts and execution outputs to verifiable build provenance, identity and signed attestations.",
+      "boundaries": "Attest canonical evidence across systems; preserve source-system ownership and signing authority.",
+      "interfaces": [
+        "in-toto",
+        "DSSE",
+        "SLSA provenance",
+        "artifact digests/signature verification"
+      ],
+      "comparison_dimensions": [
+        "statement completeness",
+        "identity trust",
+        "signature verification",
+        "artifact coverage",
+        "reproducibility",
+        "key custody",
+        "linkage",
+        "automation"
+      ],
+      "systems": [
+        {
+          "id": "witness",
+          "name": "Witness",
+          "role": "Registry/composition references and digest linkage exist; production signing and placement remain under investigation.",
+          "evidence_state": "registry_investigate",
+          "evidence_refs": [
+            "config/agent_stack_integrations.json",
+            "docs/research/RUNTIME-PROVENANCE-AIBOM.md"
+          ]
+        }
+      ],
+      "integration_ids": []
+    },
+    {
+      "id": "provider-model-discovery",
+      "name": "Provider and model discovery catalogue",
+      "purpose": "Discover provider capabilities and model identifiers; preserve catalog provenance and feed admission policy.",
+      "boundaries": "Catalog presence establishes discovery only; credentials, entitlement, quota, inference and routing admission remain separate.",
+      "interfaces": [
+        "provider model-list APIs",
+        "normalized catalog adapters",
+        "capability registry",
+        "admission/quota policy"
+      ],
+      "comparison_dimensions": [
+        "source authority",
+        "ID fidelity",
+        "freshness/pagination",
+        "auth mode",
+        "availability",
+        "entitlement",
+        "inference separation",
+        "coverage"
+      ],
+      "systems": [
+        {
+          "id": "provider-catalog",
+          "name": "Provider/model catalog",
+          "role": "Repository adapter registry spans native and third-party provider catalogs; discovery and inference states remain separate.",
+          "evidence_state": "catalog_registry",
+          "evidence_refs": [
+            "docs/ops/PROVIDER-BATCH-IMPLEMENTATION.md",
+            "docs/ops/PROVIDER-SERVICE-EXPANSION.md"
+          ]
+        },
+        {
+          "id": "native-providers",
+          "name": "Native provider transports",
+          "role": "Native transports and catalog adapters are distinct; routing remains governed by explicit admission.",
+          "evidence_state": "catalog_and_transport",
+          "evidence_refs": [
+            "docs/ops/PROVIDER-SERVICE-EXPANSION.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "empiriolabs-ai",
+        "domino-data-lab"
+      ]
+    },
+    {
+      "id": "telemetry-retention-interoperability",
+      "name": "Telemetry, retention and interoperability",
+      "purpose": "Normalize operational signals, correlate observations, retain approved evidence and connect independent sinks.",
+      "boundaries": "OpenTelemetry is the interoperability boundary; repository receipts remain canonical and retention sinks retain independent failure modes.",
+      "interfaces": [
+        "OpenTelemetry OTLP",
+        "observation envelope",
+        "JSONL receipts",
+        "retention/ingestion APIs"
+      ],
+      "comparison_dimensions": [
+        "normalization",
+        "correlation",
+        "retention",
+        "redaction",
+        "delivery",
+        "sink independence",
+        "replay",
+        "freshness"
+      ],
+      "systems": [
+        {
+          "id": "opentelemetry",
+          "name": "OpenTelemetry",
+          "role": "Repository interoperability boundary for telemetry and agent tracing.",
+          "evidence_state": "interoperability_contract",
+          "evidence_refs": [
+            "docs/ops/UNIFIED-PROVIDER-OBSERVABILITY-INDEX.md"
+          ]
+        },
+        {
+          "id": "hindsight",
+          "name": "HindSight",
+          "role": "Independent retention sink; indexed snapshot is stale and refresh is required.",
+          "evidence_state": "gated_stale_snapshot",
+          "evidence_refs": [
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "cache-stats"
+      ]
+    },
+    {
+      "id": "research-intelligence",
+      "name": "Research and horizon intelligence",
+      "purpose": "Collect, attribute, synthesize and track external research, scientific evidence and emerging technology.",
+      "boundaries": "Research outputs remain attributed observations until independently reviewed and accepted.",
+      "interfaces": [
+        "search/fetch APIs",
+        "paper metadata/citation APIs",
+        "source registry",
+        "evidence hashes"
+      ],
+      "comparison_dimensions": [
+        "source quality",
+        "freshness",
+        "citations",
+        "coverage",
+        "reproducibility",
+        "privacy",
+        "export",
+        "cost"
+      ],
+      "systems": [
+        {
+          "id": "foresight",
+          "name": "ForeSight",
+          "role": "Existing horizon-scanning radar and append-oriented evidence spine.",
+          "evidence_state": "existing_radar_evidence",
+          "evidence_refs": [
+            "docs/research/FORESIGHT-RADAR.md",
+            "docs/ops/FORESIGHT-EVIDENCE-SPINE.md"
+          ]
+        },
+        {
+          "id": "consensus",
+          "name": "Consensus",
+          "role": "Academic research connector; bounded source and paper retrieval.",
+          "evidence_state": "session_tool_candidate",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "context-dev",
+        "consensus",
+        "ahrefs",
+        "inductive-bio",
+        "sixtyfour-intelligence",
+        "soracom-knowledge"
+      ]
+    },
+    {
+      "id": "deployment-runtime-hosting",
+      "name": "Deployment and runtime hosting",
+      "purpose": "Host services, workloads, environments and runtime health surfaces.",
+      "boundaries": "Hosting provides compute/deployment lifecycle; it does not establish orchestration or application correctness.",
+      "interfaces": [
+        "deployment APIs",
+        "container/runtime interfaces",
+        "health endpoints",
+        "environment metadata"
+      ],
+      "comparison_dimensions": [
+        "reproducibility",
+        "health",
+        "scaling",
+        "isolation",
+        "secret integration",
+        "network",
+        "rollback",
+        "cost"
+      ],
+      "systems": [
+        {
+          "id": "platform201",
+          "name": "Platform201",
+          "role": "Console and health verification recorded; API credential and fresh observation remain pending.",
+          "evidence_state": "console_verified_stale_refresh",
+          "evidence_refs": [
+            "ops/telemetry/integration-observability-index.json"
+          ]
+        },
+        {
+          "id": "termux",
+          "name": "Termux runtime",
+          "role": "Device-side execution plane; validate through Termux-specific stewardship and smoke workflow.",
+          "evidence_state": "device_runtime",
+          "evidence_refs": [
+            "docs/icm/objects/platform/termux-agentic-hub.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "domino-data-lab"
+      ]
+    },
+    {
+      "id": "identity-access-security",
+      "name": "Identity, access and security policy",
+      "purpose": "Authenticate principals, manage authorization and enforce scoped access.",
+      "boundaries": "Keep identity provider configuration distinct from application authorization, repository permissions and secret custody.",
+      "interfaces": [
+        "OIDC/OAuth",
+        "SCIM",
+        "RBAC/policy APIs",
+        "secret references"
+      ],
+      "comparison_dimensions": [
+        "identity lifecycle",
+        "least privilege",
+        "token controls",
+        "auditability",
+        "secret handling",
+        "portability",
+        "recovery",
+        "compliance"
+      ],
+      "systems": [
+        {
+          "id": "workos",
+          "name": "WorkOS",
+          "role": "Login connector authenticated; dashboard account setup remains blocked in portfolio evidence.",
+          "evidence_state": "provisioning_blocked",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-PORTFOLIO.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "workos"
+      ]
+    },
+    {
+      "id": "collaboration-coordination",
+      "name": "Collaboration and coordination",
+      "purpose": "Coordinate people, tasks, calendars and shared visual context across workstreams.",
+      "boundaries": "Collaboration records are projections; proposal and repository records remain authoritative for engineering state.",
+      "interfaces": [
+        "task/project APIs",
+        "calendar APIs",
+        "comments/posts",
+        "board/export"
+      ],
+      "comparison_dimensions": [
+        "identity mapping",
+        "sync direction",
+        "conflict resolution",
+        "permissions",
+        "audit",
+        "notifications",
+        "export",
+        "overhead"
+      ],
+      "systems": [
+        {
+          "id": "flow-collaboration",
+          "name": "Flow AI Collaboration",
+          "role": "Workspace tools available; repository record mapping and synchronization remain planned.",
+          "evidence_state": "planned",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        },
+        {
+          "id": "tldraw",
+          "name": "tldraw",
+          "role": "Visual collaboration candidate; source-linked exports are the intended boundary.",
+          "evidence_state": "planned",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "flow-collaboration",
+        "google-calendar",
+        "tldraw"
+      ]
+    },
+    {
+      "id": "documentation-knowledge-publication",
+      "name": "Documentation, knowledge and publication",
+      "purpose": "Resolve upstream documentation, index repository knowledge and publish source-controlled documentation.",
+      "boundaries": "Repository source remains authoritative; hosted docs and generated indexes are projections with freshness/provenance.",
+      "interfaces": [
+        "documentation resolver",
+        "Markdown/llms.txt",
+        "site publication",
+        "knowledge indexing"
+      ],
+      "comparison_dimensions": [
+        "freshness",
+        "version pinning",
+        "parity",
+        "link integrity",
+        "searchability",
+        "access",
+        "publication latency",
+        "rollback"
+      ],
+      "systems": [
+        {
+          "id": "mintlify",
+          "name": "Mintlify",
+          "role": "Connected deployment maps to repository master; Git remains publication source.",
+          "evidence_state": "native_repository_integration",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-PORTFOLIO.md"
+          ]
+        },
+        {
+          "id": "deepwiki-com",
+          "name": "DeepWiki.com",
+          "role": "Public generated wiki is accessible; indexed commit is stale in dated portfolio evidence.",
+          "evidence_state": "stale_discovery",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-PORTFOLIO.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "context7",
+        "mintlify",
+        "devin-deepwiki",
+        "deepwiki-com",
+        "mermaid-chart",
+        "agent-ready"
+      ]
+    },
+    {
+      "id": "requirements-and-change-analysis",
+      "name": "Requirements and change-impact analysis",
+      "purpose": "Turn source materials and proposed changes into traceable requirements, impacts and validation plans.",
+      "boundaries": "Analysis remains advisory until checked against source, tests, owners and accepted proposal scope.",
+      "interfaces": [
+        "diff/spec inputs",
+        "requirements extraction",
+        "consumer/test/doc maps",
+        "proposal items"
+      ],
+      "comparison_dimensions": [
+        "traceability",
+        "coverage",
+        "false positives",
+        "consumer mapping",
+        "test relevance",
+        "version awareness",
+        "review effort",
+        "reproducibility"
+      ],
+      "systems": [
+        {
+          "id": "api-impact-mapper",
+          "name": "API Impact Mapper",
+          "role": "Session tool exposure and advisory PR lane; validation remains pending.",
+          "evidence_state": "planned_advisory",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        },
+        {
+          "id": "task-brief-builder",
+          "name": "AI Task Brief Builder",
+          "role": "Requirements extraction tools exposed; repository adapter remains planned.",
+          "evidence_state": "session_tool_candidate",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "api-impact-mapper",
+        "ai-task-brief-builder"
+      ]
+    },
+    {
+      "id": "edge-and-physical-systems",
+      "name": "Edge, robotics and physical systems",
+      "purpose": "Research and observe edge devices, robotic missions and physical-world execution environments.",
+      "boundaries": "Physical actuation and device configuration require domain-specific authorization, safety and operational controls.",
+      "interfaces": [
+        "device/mission APIs",
+        "edge telemetry",
+        "mesh storage",
+        "physical-action approval"
+      ],
+      "comparison_dimensions": [
+        "device identity",
+        "telemetry integrity",
+        "offline operation",
+        "safety",
+        "classification",
+        "human approval",
+        "recovery",
+        "reliability"
+      ],
+      "systems": [
+        {
+          "id": "alloy",
+          "name": "Alloy",
+          "role": "Mission/device and Mesh Storage evidence connector; physical action remains separately gated.",
+          "evidence_state": "session_tool_candidate",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "alloy"
+      ]
+    },
+    {
+      "id": "consent-based-communications",
+      "name": "Consent-based communications",
+      "purpose": "Manage approved outbound communications with consent, suppression and delivery evidence.",
+      "boundaries": "Communications writes require explicit consent and campaign approval; repository identities do not imply marketing consent.",
+      "interfaces": [
+        "audience/profile APIs",
+        "consent/suppression",
+        "campaign send",
+        "delivery analytics"
+      ],
+      "comparison_dimensions": [
+        "consent provenance",
+        "suppression",
+        "approval",
+        "delivery evidence",
+        "minimization",
+        "access",
+        "cost",
+        "reversibility"
+      ],
+      "systems": [
+        {
+          "id": "klaviyo",
+          "name": "Klaviyo",
+          "role": "Session tools exposed; integration deferred pending explicit consent-based use case.",
+          "evidence_state": "deferred_consent_gate",
+          "evidence_refs": [
+            "docs/integrations/INTEGRATION-REGISTRY.md"
+          ]
+        }
+      ],
+      "integration_ids": [
+        "klaviyo"
+      ]
+    }
+  ]
+}

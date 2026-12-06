@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRICE = ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json"
-DICTIONARY = ROOT / "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md"
+DICTIONARY_REL = Path("docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md")
+DICTIONARY = ROOT / DICTIONARY_REL
 
 
 def _load(name, rel):
@@ -22,7 +23,7 @@ panel = _load("linguist_panel_feed", "scripts/linguist/linguist_panel_feed.py")
 
 
 def test_parser_extracts_both_dictionaries_with_lineage():
-    rows = matrice.parse_lean_dictionary(DICTIONARY)
+    rows = matrice.parse_lean_dictionary(DICTIONARY_REL)
     counts = Counter(row["dictionary_class"] for row in rows)
     assert len(rows) == 18
     assert counts == {
@@ -39,7 +40,7 @@ def test_parser_extracts_both_dictionaries_with_lineage():
 
 def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
     seed = json.loads(MATRICE.read_text(encoding="utf-8"))
-    rows = matrice.sync_lean_dictionary(seed, DICTIONARY)
+    rows = matrice.sync_lean_dictionary(seed, DICTIONARY_REL)
     first = json.dumps(seed, ensure_ascii=False, sort_keys=True)
     rows_again = matrice.sync_lean_dictionary(seed, DICTIONARY)
     second = json.dumps(seed, ensure_ascii=False, sort_keys=True)

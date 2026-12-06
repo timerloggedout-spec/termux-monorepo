@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -10,6 +11,10 @@ DEFAULT_SEED = "docs/proposals/active/notation-sets/nomenclature-matrix/seed.jso
 DEFAULT_LOCAL_VOCABULARY = os.environ.get(
     "ASD_STE100_DATA",
     str(Path.home() / ".local/share/termux-monorepo/linguist/asd-ste100-issue9.json"),
+)
+DEFAULT_LOCAL_MATRIX_DB = os.environ.get(
+    "LINGUIST_MATRICE_DB",
+    str(Path.home() / ".local/share/termux-monorepo/linguist/nomenclature-matrix.sqlite"),
 )
 REQUIRED_CONCEPT = {"concept_id", "domain_id", "preferred_label", "definition", "status", "version", "source_ids"}
 REQUIRED_LABEL = {"label_id", "concept_id", "text", "label_type", "language", "audience", "register", "status", "source_ids"}
@@ -204,6 +209,121 @@ def cmd_validate(seed, args):
     return 1 if problems else 0
 
 
+def populate_matrix_db(data, seed_path, schema_path, db_path):
+    """Materialize the canonical nomenclature seed and local ASD lexical rows."""
+    if data.get("rights", {}).get("distribution") != "local-only":
+        raise ValueError("ASD-STE100 lexical data must remain local-only")
+    seed = json.loads(Path(seed_path).read_text(encoding="utf-8"))
+    vocabulary = next(
+        (item for item in seed.get("vocabularies", [])
+         if item["vocabulary_id"] == data.get("vocabulary_id")),
+        None,
+    )
+    if vocabulary is None:
+        raise ValueError("ASD-STE100 vocabulary metadata is absent from the canonical seed")
+
+    db_path = Path(db_path).expanduser()
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = db_path.with_name(db_path.name + ".tmp")
+    if temp_path.exists():
+        temp_path.unlink()
+    try:
+        with sqlite3.connect(temp_path) as db:
+            db.execute("PRAGMA foreign_keys = ON")
+            db.executescript(Path(schema_path).read_text(encoding="utf-8"))
+            db.executemany(
+                "INSERT INTO sources(source_id,title,url,source_type,authority) VALUES(?,?,?,?,?)",
+                [(x["source_id"], x["title"], x["url"], x["source_type"], x["authority"])
+                 for x in seed["sources"]],
+            )
+            db.executemany(
+                "INSERT INTO concepts(concept_id,domain_id,preferred_label,definition,status,version) VALUES(?,?,?,?,?,?)",
+                [(x["concept_id"], x["domain_id"], x["preferred_label"], x["definition"], x["status"], x["version"])
+                 for x in seed["concepts"]],
+            )
+            db.executemany(
+                "INSERT INTO concept_sources(concept_id,source_id) VALUES(?,?)",
+                [(x["concept_id"], source_id) for x in seed["concepts"]
+                 for source_id in x.get("source_ids", [])],
+            )
+            db.executemany(
+                "INSERT INTO labels(label_id,concept_id,text,label_type,language,audience,register,status) VALUES(?,?,?,?,?,?,?,?)",
+                [(x["label_id"], x["concept_id"], x["text"], x["label_type"], x["language"],
+                  x["audience"], x["register"], x["status"]) for x in seed["labels"]],
+            )
+            db.executemany(
+                "INSERT INTO label_sources(label_id,source_id) VALUES(?,?)",
+                [(x["label_id"], source_id) for x in seed["labels"]
+                 for source_id in x.get("source_ids", [])],
+            )
+            db.executemany(
+                "INSERT INTO mappings(mapping_id,source_concept_id,target_concept_id,relation,status,confidence,evidence_note) VALUES(?,?,?,?,?,?,?)",
+                [(x["mapping_id"], x["source_concept_id"], x["target_concept_id"],
+                  x["relation"], x["status"], x["confidence"], x["evidence_note"])
+                 for x in seed["mappings"]],
+            )
+            db.executemany(
+                "INSERT INTO mapping_sources(mapping_id,source_id) VALUES(?,?)",
+                [(x["mapping_id"], source_id) for x in seed["mappings"]
+                 for source_id in x.get("source_ids", [])],
+            )
+            counts = data["counts"]
+            db.execute(
+                """INSERT INTO vocabularies(
+                    vocabulary_id,source_id,concept_id,title,edition,release_date,
+                    language,source_pdf_sha256,source_pdf_size_bytes,count_check,
+                    expected_approved_words,expected_unapproved_words,local_store,
+                    distribution,rights_record) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    vocabulary["vocabulary_id"], vocabulary["source_id"],
+                    vocabulary["concept_id"], vocabulary["title"],
+                    vocabulary["edition"], vocabulary["release_date"],
+                    vocabulary["language"], data.get("source_pdf_sha256"),
+                    data.get("source_pdf_size_bytes"), counts.get("count_check"),
+                    vocabulary["expected_approved_words"],
+                    vocabulary["expected_unapproved_words"],
+                    vocabulary["local_store"], "local-only", vocabulary["rights_record"],
+                ),
+            )
+            db.executemany(
+                """INSERT INTO vocabulary_entries(
+                    entry_id,vocabulary_id,term,display_term,lexical_status,
+                    part_of_speech,approved_meaning,meaning_or_alternatives,
+                    approved_alternatives_json,example_ste,example_non_ste,
+                    pdf_page,page_label,rights_basis) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                [
+                    (
+                        x["entry_id"], vocabulary["vocabulary_id"], x["term"],
+                        x["display_term"], x["status"], x["part_of_speech"],
+                        x.get("approved_meaning"), x.get("meaning_or_alternatives"),
+                        json.dumps(x.get("approved_alternatives", []), ensure_ascii=False),
+                        x.get("example_ste"), x.get("example_non_ste"),
+                        x.get("source_page", {}).get("pdf_page"),
+                        x.get("source_page", {}).get("page_label"),
+                        data["rights"]["basis"],
+                    )
+                    for x in data["entries"]
+                ],
+            )
+            foreign_key_errors = db.execute("PRAGMA foreign_key_check").fetchall()
+            if foreign_key_errors:
+                raise ValueError(f"Matrice foreign-key validation failed: {foreign_key_errors[:3]}")
+            result = {
+                "sources": db.execute("SELECT COUNT(*) FROM sources").fetchone()[0],
+                "concepts": db.execute("SELECT COUNT(*) FROM concepts").fetchone()[0],
+                "labels": db.execute("SELECT COUNT(*) FROM labels").fetchone()[0],
+                "mappings": db.execute("SELECT COUNT(*) FROM mappings").fetchone()[0],
+                "vocabulary_entries": db.execute(
+                    "SELECT COUNT(*) FROM vocabulary_entries").fetchone()[0],
+            }
+        temp_path.replace(db_path)
+        return result
+    except Exception:
+        if temp_path.exists():
+            temp_path.unlink()
+        raise
+
+
 def cmd_import_asd_ste100(seed, args):
     vocabulary = next(
         (item for item in seed.get("vocabularies", [])
@@ -214,6 +334,9 @@ def cmd_import_asd_ste100(seed, args):
         print("error: ASD-STE100 is absent from the canonical Matrice seed", file=sys.stderr)
         return 1
     from asd_ste100 import fetch_official_pdf, import_pdf
+    seed_path = Path(args.seed)
+    root = Path(__file__).resolve().parents[2]
+    schema_path = root / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql"
     try:
         source_pdf = fetch_official_pdf() if args.fetch_official else args.pdf
         records = import_pdf(
@@ -223,12 +346,39 @@ def cmd_import_asd_ste100(seed, args):
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"ASD-STE100 import failed: {exc}", file=sys.stderr)
         return 1
+    try:
+        db_counts = populate_matrix_db(
+            records, seed_path, schema_path, Path(args.matrix_db)
+        )
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        print(f"ASD-STE100 Matrice database build failed: {exc}", file=sys.stderr)
+        return 1
     print(
         f"imported {records['counts']['entries']} lexical entries "
         f"({records['counts']['approved_words']} approved words; "
         f"{records['counts']['unapproved_words']} unapproved words) "
-        f"into {args.out}; distribution=local-only"
+        f"into {args.out}; Matrice DB={args.matrix_db}; "
+        f"database counts={db_counts}; distribution=local-only"
     )
+    return 0
+
+
+def cmd_matrix_rebuild(seed, args):
+    try:
+        local = load_local_vocabulary(args.local_vocabulary)
+        if local is None:
+            raise ValueError("local ASD-STE100 corpus is awaiting import")
+        root = Path(__file__).resolve().parents[2]
+        counts = populate_matrix_db(
+            local,
+            Path(args.seed),
+            root / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql",
+            Path(args.out),
+        )
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        print(f"Matrice rebuild failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"local Matrice rebuilt: {counts}; database={args.out}")
     return 0
 
 
@@ -254,6 +404,14 @@ def cmd_vocabulary_stats(seed, args):
             f"store={args.local_vocabulary}; distribution=local-only"
         )
         return 0
+    database = Path(args.matrix_db).expanduser()
+    database_entries = None
+    if database.is_file():
+        with sqlite3.connect(database) as db:
+            database_entries = db.execute(
+                "SELECT COUNT(*) FROM vocabulary_entries WHERE vocabulary_id=?",
+                (local["vocabulary_id"],),
+            ).fetchone()[0]
     print(json.dumps({
         "vocabulary_id": local["vocabulary_id"],
         "edition": local["edition"],
@@ -261,6 +419,8 @@ def cmd_vocabulary_stats(seed, args):
         "rights_basis": local["rights"]["basis"],
         "distribution": local["rights"]["distribution"],
         "store": str(Path(args.local_vocabulary).expanduser()),
+        "matrix_db": str(database),
+        "matrix_db_entries": database_entries,
     }, indent=2))
     return 0
 
@@ -285,11 +445,16 @@ def main():
     source.add_argument("--pdf", type=Path)
     source.add_argument("--fetch-official", action="store_true")
     imp.add_argument("--out", default=DEFAULT_LOCAL_VOCABULARY)
+    imp.add_argument("--matrix-db", default=DEFAULT_LOCAL_MATRIX_DB)
     imp.add_argument("--rights-basis", required=True)
     imp.add_argument("--authority-reference")
     imp.add_argument("--allow-count-mismatch", action="store_true")
+    rebuild = sub.add_parser("matrix-rebuild")
+    rebuild.add_argument("--local-vocabulary", default=DEFAULT_LOCAL_VOCABULARY)
+    rebuild.add_argument("--out", default=DEFAULT_LOCAL_MATRIX_DB)
     stats = sub.add_parser("vocabulary-stats")
     stats.add_argument("--local-vocabulary", default=DEFAULT_LOCAL_VOCABULARY)
+    stats.add_argument("--matrix-db", default=DEFAULT_LOCAL_MATRIX_DB)
     args = parser.parse_args()
     seed = load_seed(args.seed)
     commands = {
@@ -298,6 +463,7 @@ def main():
         "add": cmd_add,
         "validate": cmd_validate,
         "import-asd-ste100": cmd_import_asd_ste100,
+        "matrix-rebuild": cmd_matrix_rebuild,
         "vocabulary-stats": cmd_vocabulary_stats,
     }
     return commands[args.cmd](seed, args)

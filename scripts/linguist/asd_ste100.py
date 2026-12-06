@@ -185,6 +185,14 @@ def validate_records(data):
     actual_words = word_counts(entries)
     if counts.get("entries") != len(entries):
         errors.append("entry count metadata differs from local lexical rows")
+    if counts.get("approved_entries") != sum(x.get("status") == "approved" for x in entries):
+        errors.append("approved entry count metadata differs from local lexical rows")
+    if counts.get("unapproved_entries") != sum(x.get("status") == "unapproved" for x in entries):
+        errors.append("unapproved entry count metadata differs from local lexical rows")
+    if counts.get("expected_words") != EXPECTED_WORDS:
+        errors.append("expected Issue 9 word-count metadata differs from the registered edition")
+    if counts.get("count_check") not in (None, "passed", "diagnostic"):
+        errors.append("count-check state is invalid")
     if counts.get("approved_words") != actual_words["approved"]:
         errors.append("approved word count metadata differs from local lexical rows")
     if counts.get("unapproved_words") != actual_words["unapproved"]:

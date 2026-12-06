@@ -11,10 +11,11 @@ reviewers:
     role: operator-authorizer
     status: requested
 related_issues: [320, 309, 182, 175, 126, 304, 196, 177, 208, 274, 1115]
-related_prs: [322, 324]
+related_prs: [322, 324, 6059]
 related_branches:
   - docs/notation-sets-evolution
   - docs/mintlify-notation-sets-page
+  - feat/asd-ste100-matrice-termux-20261206
 gates_required: [repo-gate, termux-smoke]
 ---
 
@@ -145,3 +146,10 @@ The dictionary parser retains approved/unapproved status, part of speech, meanin
 alternatives, examples, and PDF page provenance. The lexical corpus is stored in
 Termux-local application data. Linguist reviews concept mappings and Siglary class
 assignments independently of dictionary ingestion.
+
+
+### 2026-12-06 — ASD-STE100 controlled vocabulary integration
+
+- Disposition: implementation PR opened; NSE-025 executing
+- Evidence: [PR #6059](https://github.com/timerloggedout-spec/termux-monorepo/pull/6059)
+- Notes: Registered ASD-STE100 Issue 9 as an external controlled vocabulary in the canonical Matrice seed and relational schema. Extended the existing Matrice CLI, Termux device queue, and Linguist Panel count-only projection. The full lexical corpus remains Termux-local under the rights record in docs/legal/licenses/.

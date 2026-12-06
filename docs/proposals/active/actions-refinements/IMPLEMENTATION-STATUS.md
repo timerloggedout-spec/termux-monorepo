@@ -136,6 +136,6 @@ B6 adds four advisory controls: actionlint for changed automation surfaces, depe
 - Compute cohorts: cold-cache and warm-cache, with lane-isolated source Git caches and one immutable source SHA.
 - Compute workload: scripts/ci/termux_smoke.py after a full-history checkout.
 - Evidence: runner image/hardware, source SHA/history count, cache hit/restore duration, checkout duration, smoke duration, job duration, workflow run ID/attempt, queue latency from the Actions run record, and account-level free-credit usage.
-- Schedule verdict: executor 416155269 (15m cron) has median observed schedule gap 8.38h; watchdog 405572638 (15m cron) has 8.51h. The 15-minute que-drain-drive remains the mechanism of record until schedule delivery meets its declared cadence.
+- Schedule verdict: executor 416155269 (15m cron) has median observed schedule gap 8.38h and queue p50/p90 0/0s (completed duration 30/97s); watchdog 405572638 (15m cron) has 8.51h gap, queue 0/0s (duration 258/336s). The 15-minute que-drain-drive remains the mechanism of record until schedule delivery meets its declared cadence.
 - Access gate: Research-Astute/glowing-rotary-phone is the designated staging target. The connected GitHub integration currently returns 403 for branch creation; approved Contents: write access and a current Blacksmith app repository-selection receipt are required for deployment.
 - Decision: keep Blacksmith active through optimization and matched runs; source DoE adjudication determines the final keep/adopt/retire disposition.

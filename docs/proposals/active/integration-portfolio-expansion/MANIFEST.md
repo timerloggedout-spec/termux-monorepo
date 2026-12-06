@@ -45,10 +45,18 @@ Expand the existing Integration Intelligence registry from eight baseline integr
 
 - [x] Proposal registered
 - [x] Work item created
-- [ ] PR cites `Implements: IPX-001`
+- [ ] PR cites `Implements: IPX-001` and `Implements: IPX-002`
 - [ ] Proposal lifecycle, repo gate, and Termux smoke pass on the same head SHA
 - [ ] Current check disposition and evidence recorded
 - [ ] Close only after all gates are terminal
+
+## Review log
+
+### 2026-12-06 — ChatGPT
+
+- Added IPX-002 for the extensible architecture-category catalogue and cross-system comparison structure.
+- Scope: schema-backed category records, many-to-many integration mapping, evidence references, and reusable comparison dimensions.
+- Validation and promotion remain pending on the exact PR head.
 
 ## Links
 

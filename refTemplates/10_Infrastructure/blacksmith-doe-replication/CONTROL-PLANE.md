@@ -89,16 +89,16 @@ A source adjudication requires a complete receipt, matching immutable pins, and 
 
 ## Rollout sequence
 
-1. Identify the authoritative DoE repository in each organization and record its repository ID and default branch.
-2. Compare all candidate replicas by complete Git tree and commit ancestry.
-3. Complete the security preflight and record remediation evidence.
-4. Validate the source-owned tournament and run-contract schemas.
-5. Extend the Receiver Mesh through a separately scoped, owner-approved dispatch installation for the selected organization repositories.
-6. Install the thin receiver workflow in each selected organization repository.
-7. Dispatch one controlled smoke tournament per organization on Blacksmith.
-8. Run the same smoke cohort on the incumbent self-hosted lane.
-9. Return receipts to source DoE Tournaments and verify source-side adjudication.
-10. Expand to the approved benchmark matrix after the first matched comparison passes.
+1. Confirm the Research Staging target repository ID, default branch, and Blacksmith app repository selection.
+2. Compare candidate repositories by complete Git tree and commit ancestry; preserve the source SHA as the experiment baseline.
+3. Complete repository hygiene and secret preflight for the selected workload.
+4. Validate the source-owned tournament and dispatch/receipt schemas.
+5. Obtain the separately scoped, owner-approved GitHub integration write access required to install the receiver workflow.
+6. Install the matched benchmark workflow in Research-Astute/glowing-rotary-phone.
+7. Run cold-cache and warm-cache cohorts on GitHub-hosted ubuntu-latest and Blacksmith 4-vCPU runners.
+8. Capture run queue latency, job duration, checkout duration, smoke duration, runner resources, cache hits, and free-credit consumption.
+9. Return immutable receipts and artifacts to source DoE Tournaments for adjudication.
+10. Evaluate the Gravitee self-host workload topology separately; expand the runner-provider matrix after the first matched comparison passes.
 
 ## Operational status
 

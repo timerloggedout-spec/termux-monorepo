@@ -133,6 +133,69 @@
       "url": "https://github.com/timerloggedout-spec/termux-monorepo",
       "source_type": "owner_doctrine",
       "authority": "fleet owner (via FLY-n Manager)"
+    },
+    {
+      "source_id": "math-openstax-calculus-v1",
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
+    },
+    {
+      "source_id": "math-openstax-calculus-v2",
+      "title": "OpenStax Calculus Volume 2",
+      "url": "https://openstax.org/details/books/calculus-volume-2",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
+    },
+    {
+      "source_id": "math-openstax-calculus-v3",
+      "title": "OpenStax Calculus Volume 3",
+      "url": "https://openstax.org/details/books/calculus-volume-3",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
+    },
+    {
+      "source_id": "math-mit-1806",
+      "title": "MIT OCW 18.06SC Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+      "source_type": "university_course",
+      "authority": "Massachusetts Institute of Technology"
+    },
+    {
+      "source_id": "math-mit-1805",
+      "title": "MIT OCW 18.05 Probability and Statistics",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+      "source_type": "university_course",
+      "authority": "Massachusetts Institute of Technology"
+    },
+    {
+      "source_id": "math-openstax-statistics",
+      "title": "OpenStax Introductory Statistics 2e",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
+    },
+    {
+      "source_id": "math-openstax-algebra",
+      "title": "OpenStax College Algebra 2e",
+      "url": "https://openstax.org/details/books/college-algebra-2e",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
+    },
+    {
+      "source_id": "math-nist-dlmf",
+      "title": "NIST Digital Library of Mathematical Functions",
+      "url": "https://dlmf.nist.gov/",
+      "source_type": "technical_reference",
+      "authority": "National Institute of Standards and Technology"
+    },
+    {
+      "source_id": "math-openstax-discrete",
+      "title": "OpenStax Contemporary Mathematics",
+      "url": "https://openstax.org/details/books/contemporary-mathematics",
+      "source_type": "open_textbook",
+      "authority": "OpenStax / Rice University"
     }
   ],
   "concepts": [
@@ -1672,6 +1735,1303 @@
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03",
         "issue-320"
+      ]
+    },
+    {
+      "concept_id": "calculus.limit",
+      "domain_id": "calculus",
+      "preferred_label": "limit of a function",
+      "definition": "Value approached by f(x) as x approaches a point; specify one-sided or two-sided scope.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.continuity",
+      "domain_id": "calculus",
+      "preferred_label": "continuity at a point",
+      "definition": "At a, f(a) exists, the limit exists, and both values agree.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.derivative",
+      "domain_id": "calculus",
+      "preferred_label": "derivative of a function",
+      "definition": "Instantaneous rate of change defined by the limit of a difference quotient.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.higher_derivative",
+      "domain_id": "calculus",
+      "preferred_label": "higher-order derivative",
+      "definition": "Repeated derivative, with order shown by primes or differential exponents.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.differential",
+      "domain_id": "calculus",
+      "preferred_label": "differential of a function",
+      "definition": "Linear differential associated with a differentiable function; in one variable dy=f′(x)dx.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.indefinite_integral",
+      "domain_id": "calculus",
+      "preferred_label": "indefinite integral",
+      "definition": "Family of antiderivatives of a function, including an additive constant.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.definite_integral",
+      "domain_id": "calculus",
+      "preferred_label": "definite integral",
+      "definition": "Signed accumulation over an interval, oriented from lower to upper bound.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.fundamental_theorem",
+      "domain_id": "calculus",
+      "preferred_label": "fundamental theorem of calculus",
+      "definition": "Connects differentiation and definite integration through an antiderivative.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.riemann_sum",
+      "domain_id": "calculus",
+      "preferred_label": "Riemann sum",
+      "definition": "Finite sum of sampled function values multiplied by subinterval widths.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.improper_integral",
+      "domain_id": "calculus",
+      "preferred_label": "improper integral",
+      "definition": "Integral defined through a limit for an unbounded interval or integrand.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.series",
+      "domain_id": "calculus",
+      "preferred_label": "infinite series",
+      "definition": "Limit of the sequence of partial sums of an ordered sequence of terms.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.taylor_series",
+      "domain_id": "calculus",
+      "preferred_label": "Taylor series",
+      "definition": "Power series centered at a with coefficients formed from derivatives at a.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.maclaurin_series",
+      "domain_id": "calculus",
+      "preferred_label": "Maclaurin series",
+      "definition": "Taylor series centered at zero.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.sequence_convergence",
+      "domain_id": "calculus",
+      "preferred_label": "sequence convergence",
+      "definition": "Sequence terms approach L as the index grows without bound.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "calculus.big_o",
+      "domain_id": "calculus",
+      "preferred_label": "Big-O asymptotic bound",
+      "definition": "Magnitude of f is bounded by a constant multiple of g in the stated limiting regime.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.partial_derivative",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "partial derivative",
+      "definition": "Derivative with respect to one variable while remaining variables are held fixed.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.second_partial",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "second partial derivative",
+      "definition": "Second-order partial derivative, including pure and mixed derivatives.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.gradient",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "gradient",
+      "definition": "Vector of first partial derivatives of a scalar-valued function.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.directional_derivative",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "directional derivative",
+      "definition": "Rate of change of a scalar field in a specified direction.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.multiple_integral",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "multiple integral",
+      "definition": "Iterated or multiple integral over a region in two or more dimensions.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.jacobian",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "Jacobian matrix and determinant",
+      "definition": "Matrix of first partial derivatives; determinant gives local signed volume scaling.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.hessian",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "Hessian matrix",
+      "definition": "Square matrix of second-order partial derivatives of a scalar-valued function.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "multivariable_calculus.chain_rule",
+      "domain_id": "multivariable_calculus",
+      "preferred_label": "multivariable chain rule",
+      "definition": "Derivative rule for a composition, expressed through Jacobian multiplication.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.divergence",
+      "domain_id": "vector_calculus",
+      "preferred_label": "divergence of a vector field",
+      "definition": "Scalar field measuring local outward flux density of a vector field.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.curl",
+      "domain_id": "vector_calculus",
+      "preferred_label": "curl of a vector field",
+      "definition": "Vector field describing local rotational tendency in three dimensions.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.laplacian",
+      "domain_id": "vector_calculus",
+      "preferred_label": "Laplacian operator",
+      "definition": "Divergence of the gradient; Cartesian form sums pure second partial derivatives.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.line_integral",
+      "domain_id": "vector_calculus",
+      "preferred_label": "line integral",
+      "definition": "Integral accumulated along an oriented curve for a scalar or vector field.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.surface_integral",
+      "domain_id": "vector_calculus",
+      "preferred_label": "surface integral",
+      "definition": "Integral accumulated over an oriented surface, including flux integrals.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "vector_calculus.closed_contour_integral",
+      "domain_id": "vector_calculus",
+      "preferred_label": "closed contour integral",
+      "definition": "Integral around a closed curve or contour.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "differential_equations.ordinary_differential_equation",
+      "domain_id": "differential_equations",
+      "preferred_label": "ordinary differential equation",
+      "definition": "Equation relating an unknown function of one independent variable to its derivatives.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "differential_equations.initial_value_problem",
+      "domain_id": "differential_equations",
+      "preferred_label": "initial value problem",
+      "definition": "Differential equation paired with function or derivative values at an initial point.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "differential_equations.partial_differential_equation",
+      "domain_id": "differential_equations",
+      "preferred_label": "partial differential equation",
+      "definition": "Equation relating an unknown multivariable function to its partial derivatives.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "algebra.absolute_value",
+      "domain_id": "algebra",
+      "preferred_label": "absolute value",
+      "definition": "Nonnegative magnitude of a real number, equal to its distance from zero.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.square_root",
+      "domain_id": "algebra",
+      "preferred_label": "principal square root",
+      "definition": "Nonnegative square root of a nonnegative real number.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.exponentiation",
+      "domain_id": "algebra",
+      "preferred_label": "exponentiation",
+      "definition": "Repeated multiplication and its extensions, governed by exponent laws.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.logarithm",
+      "domain_id": "algebra",
+      "preferred_label": "logarithm",
+      "definition": "Exponent to which a base is raised to obtain a given positive value.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.factorial",
+      "domain_id": "algebra",
+      "preferred_label": "factorial",
+      "definition": "Product of positive integers from one through n, with zero factorial equal to one.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.binomial_coefficient",
+      "domain_id": "algebra",
+      "preferred_label": "binomial coefficient",
+      "definition": "Number of ways to choose k elements from n distinct elements.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.polynomial",
+      "domain_id": "algebra",
+      "preferred_label": "polynomial",
+      "definition": "Finite sum of coefficients multiplied by nonnegative integer powers of a variable.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.floor_ceiling",
+      "domain_id": "algebra",
+      "preferred_label": "floor and ceiling functions",
+      "definition": "Floor gives greatest integer at most x; ceiling gives least integer at least x.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.modular_remainder",
+      "domain_id": "algebra",
+      "preferred_label": "modular congruence",
+      "definition": "Two integers are congruent modulo n when they have the same remainder modulo n.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "algebra.gcd_lcm",
+      "domain_id": "algebra",
+      "preferred_label": "greatest common divisor and least common multiple",
+      "definition": "GCD is greatest positive common divisor; LCM is least positive common multiple.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.vector",
+      "domain_id": "linear_algebra",
+      "preferred_label": "vector",
+      "definition": "Element of a vector space, often represented by an ordered coordinate column or row.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.matrix",
+      "domain_id": "linear_algebra",
+      "preferred_label": "matrix",
+      "definition": "Rectangular array representing a linear map or structured data.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.matrix_transpose",
+      "domain_id": "linear_algebra",
+      "preferred_label": "matrix transpose",
+      "definition": "Matrix obtained by interchanging rows and columns.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.matrix_inverse",
+      "domain_id": "linear_algebra",
+      "preferred_label": "matrix inverse",
+      "definition": "Two-sided multiplicative inverse of an invertible square matrix.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.determinant",
+      "domain_id": "linear_algebra",
+      "preferred_label": "determinant",
+      "definition": "Scalar associated with a square matrix encoding invertibility and signed volume scaling.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.trace",
+      "domain_id": "linear_algebra",
+      "preferred_label": "matrix trace",
+      "definition": "Sum of the diagonal entries of a square matrix.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.dot_product",
+      "domain_id": "linear_algebra",
+      "preferred_label": "dot product",
+      "definition": "Scalar product computed as the sum of pairwise coordinate products.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.inner_product",
+      "domain_id": "linear_algebra",
+      "preferred_label": "inner product",
+      "definition": "Positive-definite sesquilinear or bilinear pairing, according to vector-space convention.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.norm",
+      "domain_id": "linear_algebra",
+      "preferred_label": "vector norm",
+      "definition": "Function assigning a nonnegative length to a vector and satisfying norm axioms.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.eigenvalue",
+      "domain_id": "linear_algebra",
+      "preferred_label": "eigenvalue equation",
+      "definition": "Scalar λ and nonzero vector v satisfying Av=λv.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.rank",
+      "domain_id": "linear_algebra",
+      "preferred_label": "matrix rank",
+      "definition": "Dimension of the column space, equal to the dimension of the row space.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.null_space",
+      "domain_id": "linear_algebra",
+      "preferred_label": "null space",
+      "definition": "Set of vectors mapped to zero by a linear transformation.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.span",
+      "domain_id": "linear_algebra",
+      "preferred_label": "linear span",
+      "definition": "Set of all finite linear combinations of a given collection of vectors.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.identity_matrix",
+      "domain_id": "linear_algebra",
+      "preferred_label": "identity matrix",
+      "definition": "Square matrix with ones on the main diagonal and zeros elsewhere.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "linear_algebra.orthogonality",
+      "domain_id": "linear_algebra",
+      "preferred_label": "orthogonality",
+      "definition": "Vectors are orthogonal when their inner product equals zero.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "probability.probability_event",
+      "domain_id": "probability",
+      "preferred_label": "probability of an event",
+      "definition": "Number from zero to one assigning likelihood to an event in a specified probability space.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.conditional_probability",
+      "domain_id": "probability",
+      "preferred_label": "conditional probability",
+      "definition": "Probability of A given B, defined when P(B)>0 by P(A∩B)/P(B).",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.independence",
+      "domain_id": "probability",
+      "preferred_label": "event independence",
+      "definition": "Events A and B are independent when intersection probability equals the product of their probabilities.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.random_variable",
+      "domain_id": "probability",
+      "preferred_label": "random variable",
+      "definition": "Measurable function from a probability space to a value space.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.expectation",
+      "domain_id": "probability",
+      "preferred_label": "expectation",
+      "definition": "Probability-weighted average of a random variable when the expectation exists.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.variance",
+      "domain_id": "probability",
+      "preferred_label": "variance",
+      "definition": "Expected squared deviation of a random variable from its mean.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.covariance",
+      "domain_id": "probability",
+      "preferred_label": "covariance",
+      "definition": "Expected product of centered random variables, measuring linear co-variation.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.normal_distribution",
+      "domain_id": "probability",
+      "preferred_label": "normal distribution",
+      "definition": "Continuous distribution parameterized by mean μ and variance σ².",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.probability_density",
+      "domain_id": "probability",
+      "preferred_label": "probability density function",
+      "definition": "Density whose integral over a measurable set gives the probability of that set.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.cumulative_distribution",
+      "domain_id": "probability",
+      "preferred_label": "cumulative distribution function",
+      "definition": "Function F_X(x)=P(X≤x) describing cumulative probability.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "probability.bayes_theorem",
+      "domain_id": "probability",
+      "preferred_label": "Bayes theorem",
+      "definition": "Rule updating conditional probability using likelihood and prior probability.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "concept_id": "statistics.sample_mean",
+      "domain_id": "statistics",
+      "preferred_label": "sample mean",
+      "definition": "Arithmetic average of observed sample values.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.sample_variance",
+      "domain_id": "statistics",
+      "preferred_label": "sample variance",
+      "definition": "Squared deviations from the sample mean divided by n−1 for the usual unbiased estimator.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.population_parameters",
+      "domain_id": "statistics",
+      "preferred_label": "population mean and standard deviation",
+      "definition": "Population mean μ and standard deviation σ describe central tendency and spread.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.standard_score",
+      "domain_id": "statistics",
+      "preferred_label": "standard score",
+      "definition": "Number of standard deviations an observation lies above or below a reference mean.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.confidence_interval",
+      "domain_id": "statistics",
+      "preferred_label": "confidence interval",
+      "definition": "Interval procedure whose repeated-sampling coverage is specified by a confidence level.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.p_value",
+      "domain_id": "statistics",
+      "preferred_label": "p-value",
+      "definition": "Under a specified null model, probability of a test statistic at least as extreme as observed.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "statistics.chi_square_statistic",
+      "domain_id": "statistics",
+      "preferred_label": "chi-square statistic",
+      "definition": "Sum of squared standardized deviations used in several inference procedures.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "concept_id": "set_theory.set_membership",
+      "domain_id": "set_theory",
+      "preferred_label": "set membership",
+      "definition": "Relation stating that an object is an element of a set.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.subset",
+      "domain_id": "set_theory",
+      "preferred_label": "subset relation",
+      "definition": "A is a subset of B when every element of A is also an element of B.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.union",
+      "domain_id": "set_theory",
+      "preferred_label": "set union",
+      "definition": "Set containing elements that belong to at least one of the specified sets.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.intersection",
+      "domain_id": "set_theory",
+      "preferred_label": "set intersection",
+      "definition": "Set containing elements common to all specified sets.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.set_difference",
+      "domain_id": "set_theory",
+      "preferred_label": "set difference",
+      "definition": "Elements of A that are outside B.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.power_set",
+      "domain_id": "set_theory",
+      "preferred_label": "power set",
+      "definition": "Set of all subsets of a given set.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.cardinality",
+      "domain_id": "set_theory",
+      "preferred_label": "set cardinality",
+      "definition": "Size of a finite set, or cardinal number of a set in general.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.cartesian_product",
+      "domain_id": "set_theory",
+      "preferred_label": "Cartesian product",
+      "definition": "Set of ordered pairs formed by taking one element from each factor set.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "set_theory.empty_set",
+      "domain_id": "set_theory",
+      "preferred_label": "empty set",
+      "definition": "Unique set containing zero elements.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.summation",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "summation operator",
+      "definition": "Indexed sum of a sequence or family of terms.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.product_operator",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "product operator",
+      "definition": "Indexed product of a sequence or family of factors.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.recurrence_relation",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "recurrence relation",
+      "definition": "Rule defining sequence terms from earlier terms and initial conditions.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.graph",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "graph",
+      "definition": "Graph consists of a vertex set and an edge set connecting selected vertex pairs.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.degree_vertex",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "vertex degree",
+      "definition": "Number of incident edges at a vertex under the graph's loop convention.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "discrete_mathematics.binomial_expansion",
+      "domain_id": "discrete_mathematics",
+      "preferred_label": "binomial theorem",
+      "definition": "Expansion of an integer power of a binomial using binomial coefficients.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "geometry.distance",
+      "domain_id": "geometry",
+      "preferred_label": "Euclidean distance",
+      "definition": "Square root of the sum of squared coordinate differences in Euclidean space.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "geometry.angle",
+      "domain_id": "geometry",
+      "preferred_label": "angle measure",
+      "definition": "Measure of rotation between two rays, commonly expressed in radians or degrees.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "geometry.radian",
+      "domain_id": "geometry",
+      "preferred_label": "radian measure",
+      "definition": "Angle subtended by an arc whose length equals the radius.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "geometry.circle_constant",
+      "domain_id": "geometry",
+      "preferred_label": "circle constant pi",
+      "definition": "Ratio of a circle's circumference to its diameter.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "concept_id": "topology.open_ball",
+      "domain_id": "topology",
+      "preferred_label": "open ball",
+      "definition": "Set of points whose distance from a center is strictly less than a specified radius.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "topology.topology_collection",
+      "domain_id": "topology",
+      "preferred_label": "topology on a set",
+      "definition": "Collection of subsets containing empty and whole sets and closed under arbitrary unions and finite intersections.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "topology.homeomorphism",
+      "domain_id": "topology",
+      "preferred_label": "homeomorphism",
+      "definition": "Continuous bijection with continuous inverse, expressing topological equivalence.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "optimization.argmin",
+      "domain_id": "optimization",
+      "preferred_label": "argument of the minimum",
+      "definition": "Set of input values at which an objective function attains its minimum.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "concept_id": "optimization.argmax",
+      "domain_id": "optimization",
+      "preferred_label": "argument of the maximum",
+      "definition": "Set of input values at which an objective function attains its maximum.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "concept_id": "optimization.constraint",
+      "domain_id": "optimization",
+      "preferred_label": "optimization constraint",
+      "definition": "Condition restricting the feasible set of an optimization problem.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "concept_id": "optimization.lagrangian",
+      "domain_id": "optimization",
+      "preferred_label": "Lagrangian function",
+      "definition": "Objective combined with weighted constraints under a stated sign convention.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "concept_id": "optimization.kkt_conditions",
+      "domain_id": "optimization",
+      "preferred_label": "Karush–Kuhn–Tucker conditions",
+      "definition": "First-order necessary optimality conditions under stated regularity assumptions.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "concept_id": "number_theory.divisibility",
+      "domain_id": "number_theory",
+      "preferred_label": "integer divisibility",
+      "definition": "a divides b when b is an integer multiple of a.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "number_theory.prime",
+      "domain_id": "number_theory",
+      "preferred_label": "prime number",
+      "definition": "Integer greater than one whose positive divisors are one and itself.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "number_theory.congruence",
+      "domain_id": "number_theory",
+      "preferred_label": "congruence modulo n",
+      "definition": "Integers are congruent modulo n when n divides their difference.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "concept_id": "complex_analysis.complex_number",
+      "domain_id": "complex_analysis",
+      "preferred_label": "complex number",
+      "definition": "Number with real and imaginary parts, represented as a+bi with i²=−1.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "complex_analysis.complex_conjugate",
+      "domain_id": "complex_analysis",
+      "preferred_label": "complex conjugate",
+      "definition": "Complex number obtained by negating the imaginary component.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "complex_analysis.real_imaginary_parts",
+      "domain_id": "complex_analysis",
+      "preferred_label": "real and imaginary parts",
+      "definition": "Real and imaginary components of a complex number.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "complex_analysis.euler_formula",
+      "domain_id": "complex_analysis",
+      "preferred_label": "Euler formula",
+      "definition": "Identity connecting complex exponentials with trigonometric functions.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "concept_id": "complex_analysis.residue",
+      "domain_id": "complex_analysis",
+      "preferred_label": "complex residue",
+      "definition": "Coefficient of (z−a)⁻¹ in the Laurent expansion around an isolated singularity.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
       ]
     }
   ],
@@ -4120,6 +5480,3699 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-limit-sym-1",
+      "concept_id": "calculus.limit",
+      "text": "lim_{x→a} f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-limit-sym-2",
+      "concept_id": "calculus.limit",
+      "text": "lim_{x→a⁻} f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-limit-sym-3",
+      "concept_id": "calculus.limit",
+      "text": "lim_{x→a⁺} f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-limit-plain",
+      "concept_id": "calculus.limit",
+      "text": "limit of a function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-continuity-sym-1",
+      "concept_id": "calculus.continuity",
+      "text": "lim_{x→a} f(x)=f(a)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-continuity-plain",
+      "concept_id": "calculus.continuity",
+      "text": "continuity at a point",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-derivative-sym-1",
+      "concept_id": "calculus.derivative",
+      "text": "f′(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-derivative-sym-2",
+      "concept_id": "calculus.derivative",
+      "text": "dy/dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-derivative-sym-3",
+      "concept_id": "calculus.derivative",
+      "text": "df/dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-derivative-plain",
+      "concept_id": "calculus.derivative",
+      "text": "derivative of a function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-higher_derivative-sym-1",
+      "concept_id": "calculus.higher_derivative",
+      "text": "f⁽ⁿ⁾(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-higher_derivative-sym-2",
+      "concept_id": "calculus.higher_derivative",
+      "text": "dⁿy/dxⁿ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-higher_derivative-plain",
+      "concept_id": "calculus.higher_derivative",
+      "text": "higher-order derivative",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-differential-sym-1",
+      "concept_id": "calculus.differential",
+      "text": "dy=f′(x)dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-differential-sym-2",
+      "concept_id": "calculus.differential",
+      "text": "df",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-differential-plain",
+      "concept_id": "calculus.differential",
+      "text": "differential of a function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-indefinite_integral-sym-1",
+      "concept_id": "calculus.indefinite_integral",
+      "text": "∫f(x)dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-indefinite_integral-sym-2",
+      "concept_id": "calculus.indefinite_integral",
+      "text": "F′(x)=f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-indefinite_integral-plain",
+      "concept_id": "calculus.indefinite_integral",
+      "text": "indefinite integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-definite_integral-sym-1",
+      "concept_id": "calculus.definite_integral",
+      "text": "∫ₐᵇ f(x)dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-definite_integral-plain",
+      "concept_id": "calculus.definite_integral",
+      "text": "definite integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-fundamental_theorem-sym-1",
+      "concept_id": "calculus.fundamental_theorem",
+      "text": "d/dx ∫ₐˣ f(t)dt=f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-fundamental_theorem-sym-2",
+      "concept_id": "calculus.fundamental_theorem",
+      "text": "∫ₐᵇ f′(x)dx=f(b)−f(a)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-fundamental_theorem-plain",
+      "concept_id": "calculus.fundamental_theorem",
+      "text": "fundamental theorem of calculus",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-riemann_sum-sym-1",
+      "concept_id": "calculus.riemann_sum",
+      "text": "∑ᵢ₌₁ⁿ f(xᵢ*)Δxᵢ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-riemann_sum-plain",
+      "concept_id": "calculus.riemann_sum",
+      "text": "Riemann sum",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-improper_integral-sym-1",
+      "concept_id": "calculus.improper_integral",
+      "text": "∫ₐ∞ f(x)dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-improper_integral-sym-2",
+      "concept_id": "calculus.improper_integral",
+      "text": "lim_{b→∞}∫ₐᵇ f(x)dx",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-improper_integral-plain",
+      "concept_id": "calculus.improper_integral",
+      "text": "improper integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-series-sym-1",
+      "concept_id": "calculus.series",
+      "text": "∑ₙ₌₀∞ aₙ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-series-plain",
+      "concept_id": "calculus.series",
+      "text": "infinite series",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-taylor_series-sym-1",
+      "concept_id": "calculus.taylor_series",
+      "text": "∑ₙ₌₀∞ f⁽ⁿ⁾(a)(x−a)ⁿ/n!",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-taylor_series-plain",
+      "concept_id": "calculus.taylor_series",
+      "text": "Taylor series",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-maclaurin_series-sym-1",
+      "concept_id": "calculus.maclaurin_series",
+      "text": "∑ₙ₌₀∞ f⁽ⁿ⁾(0)xⁿ/n!",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-maclaurin_series-plain",
+      "concept_id": "calculus.maclaurin_series",
+      "text": "Maclaurin series",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-sequence_convergence-sym-1",
+      "concept_id": "calculus.sequence_convergence",
+      "text": "lim_{n→∞} aₙ=L",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-sequence_convergence-plain",
+      "concept_id": "calculus.sequence_convergence",
+      "text": "sequence convergence",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-big_o-sym-1",
+      "concept_id": "calculus.big_o",
+      "text": "f(x)=O(g(x))",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-calculus-big_o-plain",
+      "concept_id": "calculus.big_o",
+      "text": "Big-O asymptotic bound",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v1",
+        "math-openstax-calculus-v2"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-partial_derivative-sym-1",
+      "concept_id": "multivariable_calculus.partial_derivative",
+      "text": "∂f/∂x",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-partial_derivative-sym-2",
+      "concept_id": "multivariable_calculus.partial_derivative",
+      "text": "∂ₓf",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-partial_derivative-plain",
+      "concept_id": "multivariable_calculus.partial_derivative",
+      "text": "partial derivative",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-second_partial-sym-1",
+      "concept_id": "multivariable_calculus.second_partial",
+      "text": "∂²f/∂x²",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-second_partial-sym-2",
+      "concept_id": "multivariable_calculus.second_partial",
+      "text": "∂²f/∂x∂y",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-second_partial-plain",
+      "concept_id": "multivariable_calculus.second_partial",
+      "text": "second partial derivative",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-gradient-sym-1",
+      "concept_id": "multivariable_calculus.gradient",
+      "text": "∇f",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-gradient-sym-2",
+      "concept_id": "multivariable_calculus.gradient",
+      "text": "grad f",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-gradient-plain",
+      "concept_id": "multivariable_calculus.gradient",
+      "text": "gradient",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-directional_derivative-sym-1",
+      "concept_id": "multivariable_calculus.directional_derivative",
+      "text": "Dᵤf",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-directional_derivative-sym-2",
+      "concept_id": "multivariable_calculus.directional_derivative",
+      "text": "∇f·u",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-directional_derivative-plain",
+      "concept_id": "multivariable_calculus.directional_derivative",
+      "text": "directional derivative",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-multiple_integral-sym-1",
+      "concept_id": "multivariable_calculus.multiple_integral",
+      "text": "∬ᴰ f(x,y)dA",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-multiple_integral-sym-2",
+      "concept_id": "multivariable_calculus.multiple_integral",
+      "text": "∭ᵥ f(x,y,z)dV",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-multiple_integral-plain",
+      "concept_id": "multivariable_calculus.multiple_integral",
+      "text": "multiple integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-jacobian-sym-1",
+      "concept_id": "multivariable_calculus.jacobian",
+      "text": "J_F",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-jacobian-sym-2",
+      "concept_id": "multivariable_calculus.jacobian",
+      "text": "det(∂(u,v)/∂(x,y))",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-jacobian-plain",
+      "concept_id": "multivariable_calculus.jacobian",
+      "text": "Jacobian matrix and determinant",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-hessian-sym-1",
+      "concept_id": "multivariable_calculus.hessian",
+      "text": "H_f=∇²f",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-hessian-plain",
+      "concept_id": "multivariable_calculus.hessian",
+      "text": "Hessian matrix",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-chain_rule-sym-1",
+      "concept_id": "multivariable_calculus.chain_rule",
+      "text": "D(f∘g)(x)=Df(g(x))Dg(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-multivariable_calculus-chain_rule-plain",
+      "concept_id": "multivariable_calculus.chain_rule",
+      "text": "multivariable chain rule",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-divergence-sym-1",
+      "concept_id": "vector_calculus.divergence",
+      "text": "∇·F",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-divergence-sym-2",
+      "concept_id": "vector_calculus.divergence",
+      "text": "div F",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-divergence-plain",
+      "concept_id": "vector_calculus.divergence",
+      "text": "divergence of a vector field",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-curl-sym-1",
+      "concept_id": "vector_calculus.curl",
+      "text": "∇×F",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-curl-sym-2",
+      "concept_id": "vector_calculus.curl",
+      "text": "curl F",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-curl-plain",
+      "concept_id": "vector_calculus.curl",
+      "text": "curl of a vector field",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-laplacian-sym-1",
+      "concept_id": "vector_calculus.laplacian",
+      "text": "Δf",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-laplacian-sym-2",
+      "concept_id": "vector_calculus.laplacian",
+      "text": "∇²f",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-laplacian-sym-3",
+      "concept_id": "vector_calculus.laplacian",
+      "text": "div(∇f)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-laplacian-plain",
+      "concept_id": "vector_calculus.laplacian",
+      "text": "Laplacian operator",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-line_integral-sym-1",
+      "concept_id": "vector_calculus.line_integral",
+      "text": "∫ᶜ f ds",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-line_integral-sym-2",
+      "concept_id": "vector_calculus.line_integral",
+      "text": "∫ᶜ F·dr",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-line_integral-plain",
+      "concept_id": "vector_calculus.line_integral",
+      "text": "line integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-surface_integral-sym-1",
+      "concept_id": "vector_calculus.surface_integral",
+      "text": "∬ₛ F·n dS",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-surface_integral-sym-2",
+      "concept_id": "vector_calculus.surface_integral",
+      "text": "∬ₛ f dS",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-surface_integral-plain",
+      "concept_id": "vector_calculus.surface_integral",
+      "text": "surface integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-closed_contour_integral-sym-1",
+      "concept_id": "vector_calculus.closed_contour_integral",
+      "text": "∮ᶜ F·dr",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-closed_contour_integral-sym-2",
+      "concept_id": "vector_calculus.closed_contour_integral",
+      "text": "∮ᶜ f(z)dz",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-vector_calculus-closed_contour_integral-plain",
+      "concept_id": "vector_calculus.closed_contour_integral",
+      "text": "closed contour integral",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-ordinary_differential_equation-sym-1",
+      "concept_id": "differential_equations.ordinary_differential_equation",
+      "text": "y′=f(x,y)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-ordinary_differential_equation-sym-2",
+      "concept_id": "differential_equations.ordinary_differential_equation",
+      "text": "F(x,y,y′,…,y⁽ⁿ⁾)=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-ordinary_differential_equation-plain",
+      "concept_id": "differential_equations.ordinary_differential_equation",
+      "text": "ordinary differential equation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-initial_value_problem-sym-1",
+      "concept_id": "differential_equations.initial_value_problem",
+      "text": "y(x₀)=y₀",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-initial_value_problem-sym-2",
+      "concept_id": "differential_equations.initial_value_problem",
+      "text": "y′(x₀)=v₀",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-initial_value_problem-plain",
+      "concept_id": "differential_equations.initial_value_problem",
+      "text": "initial value problem",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-partial_differential_equation-sym-1",
+      "concept_id": "differential_equations.partial_differential_equation",
+      "text": "F(x,u,∂u/∂x,∂²u/∂x²,…)=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-differential_equations-partial_differential_equation-plain",
+      "concept_id": "differential_equations.partial_differential_equation",
+      "text": "partial differential equation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v2",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-absolute_value-sym-1",
+      "concept_id": "algebra.absolute_value",
+      "text": "abs(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-absolute_value-plain",
+      "concept_id": "algebra.absolute_value",
+      "text": "absolute value",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-square_root-sym-1",
+      "concept_id": "algebra.square_root",
+      "text": "√x",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-square_root-plain",
+      "concept_id": "algebra.square_root",
+      "text": "principal square root",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-exponentiation-sym-1",
+      "concept_id": "algebra.exponentiation",
+      "text": "aⁿ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-exponentiation-sym-2",
+      "concept_id": "algebra.exponentiation",
+      "text": "aᵐaⁿ=aᵐ⁺ⁿ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-exponentiation-plain",
+      "concept_id": "algebra.exponentiation",
+      "text": "exponentiation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-logarithm-sym-1",
+      "concept_id": "algebra.logarithm",
+      "text": "log_b(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-logarithm-sym-2",
+      "concept_id": "algebra.logarithm",
+      "text": "ln(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-logarithm-plain",
+      "concept_id": "algebra.logarithm",
+      "text": "logarithm",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-factorial-sym-1",
+      "concept_id": "algebra.factorial",
+      "text": "n!",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-factorial-plain",
+      "concept_id": "algebra.factorial",
+      "text": "factorial",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-binomial_coefficient-sym-1",
+      "concept_id": "algebra.binomial_coefficient",
+      "text": "(n choose k)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-binomial_coefficient-sym-2",
+      "concept_id": "algebra.binomial_coefficient",
+      "text": "C(n,k)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-binomial_coefficient-sym-3",
+      "concept_id": "algebra.binomial_coefficient",
+      "text": "n!/(k!(n−k)!)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-binomial_coefficient-plain",
+      "concept_id": "algebra.binomial_coefficient",
+      "text": "binomial coefficient",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-polynomial-sym-1",
+      "concept_id": "algebra.polynomial",
+      "text": "P(x)=∑ₖ₌₀ⁿ aₖxᵏ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-polynomial-plain",
+      "concept_id": "algebra.polynomial",
+      "text": "polynomial",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-floor_ceiling-sym-1",
+      "concept_id": "algebra.floor_ceiling",
+      "text": "⌊x⌋",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-floor_ceiling-sym-2",
+      "concept_id": "algebra.floor_ceiling",
+      "text": "⌈x⌉",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-floor_ceiling-plain",
+      "concept_id": "algebra.floor_ceiling",
+      "text": "floor and ceiling functions",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-modular_remainder-sym-1",
+      "concept_id": "algebra.modular_remainder",
+      "text": "a≡b (mod n)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-modular_remainder-plain",
+      "concept_id": "algebra.modular_remainder",
+      "text": "modular congruence",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-gcd_lcm-sym-1",
+      "concept_id": "algebra.gcd_lcm",
+      "text": "gcd(a,b)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-gcd_lcm-sym-2",
+      "concept_id": "algebra.gcd_lcm",
+      "text": "lcm(a,b)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-algebra-gcd_lcm-plain",
+      "concept_id": "algebra.gcd_lcm",
+      "text": "greatest common divisor and least common multiple",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-algebra",
+        "math-openstax-calculus-v1"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-vector-sym-1",
+      "concept_id": "linear_algebra.vector",
+      "text": "v⃗",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-vector-sym-2",
+      "concept_id": "linear_algebra.vector",
+      "text": "𝐯",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-vector-sym-3",
+      "concept_id": "linear_algebra.vector",
+      "text": "[v₁,…,vₙ]ᵀ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-vector-plain",
+      "concept_id": "linear_algebra.vector",
+      "text": "vector",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix-sym-1",
+      "concept_id": "linear_algebra.matrix",
+      "text": "A=[aᵢⱼ]",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix-plain",
+      "concept_id": "linear_algebra.matrix",
+      "text": "matrix",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix_transpose-sym-1",
+      "concept_id": "linear_algebra.matrix_transpose",
+      "text": "Aᵀ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix_transpose-plain",
+      "concept_id": "linear_algebra.matrix_transpose",
+      "text": "matrix transpose",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix_inverse-sym-1",
+      "concept_id": "linear_algebra.matrix_inverse",
+      "text": "A⁻¹",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix_inverse-sym-2",
+      "concept_id": "linear_algebra.matrix_inverse",
+      "text": "AA⁻¹=A⁻¹A=I",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-matrix_inverse-plain",
+      "concept_id": "linear_algebra.matrix_inverse",
+      "text": "matrix inverse",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-determinant-sym-1",
+      "concept_id": "linear_algebra.determinant",
+      "text": "det(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-determinant-plain",
+      "concept_id": "linear_algebra.determinant",
+      "text": "determinant",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-trace-sym-1",
+      "concept_id": "linear_algebra.trace",
+      "text": "tr(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-trace-plain",
+      "concept_id": "linear_algebra.trace",
+      "text": "matrix trace",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-dot_product-sym-1",
+      "concept_id": "linear_algebra.dot_product",
+      "text": "u·v",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-dot_product-plain",
+      "concept_id": "linear_algebra.dot_product",
+      "text": "dot product",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-inner_product-sym-1",
+      "concept_id": "linear_algebra.inner_product",
+      "text": "⟨u,v⟩",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-inner_product-plain",
+      "concept_id": "linear_algebra.inner_product",
+      "text": "inner product",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-norm-sym-1",
+      "concept_id": "linear_algebra.norm",
+      "text": "‖v‖",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-norm-sym-2",
+      "concept_id": "linear_algebra.norm",
+      "text": "‖v‖₂",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-norm-plain",
+      "concept_id": "linear_algebra.norm",
+      "text": "vector norm",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-eigenvalue-sym-1",
+      "concept_id": "linear_algebra.eigenvalue",
+      "text": "Av=λv",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-eigenvalue-sym-2",
+      "concept_id": "linear_algebra.eigenvalue",
+      "text": "det(A−λI)=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-eigenvalue-plain",
+      "concept_id": "linear_algebra.eigenvalue",
+      "text": "eigenvalue equation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-rank-sym-1",
+      "concept_id": "linear_algebra.rank",
+      "text": "rank(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-rank-plain",
+      "concept_id": "linear_algebra.rank",
+      "text": "matrix rank",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-null_space-sym-1",
+      "concept_id": "linear_algebra.null_space",
+      "text": "ker(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-null_space-sym-2",
+      "concept_id": "linear_algebra.null_space",
+      "text": "N(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-null_space-plain",
+      "concept_id": "linear_algebra.null_space",
+      "text": "null space",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-span-sym-1",
+      "concept_id": "linear_algebra.span",
+      "text": "span{v₁,…,vₖ}",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-span-plain",
+      "concept_id": "linear_algebra.span",
+      "text": "linear span",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-identity_matrix-sym-1",
+      "concept_id": "linear_algebra.identity_matrix",
+      "text": "Iₙ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-identity_matrix-sym-2",
+      "concept_id": "linear_algebra.identity_matrix",
+      "text": "I",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-identity_matrix-plain",
+      "concept_id": "linear_algebra.identity_matrix",
+      "text": "identity matrix",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-orthogonality-sym-1",
+      "concept_id": "linear_algebra.orthogonality",
+      "text": "u⊥v",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-orthogonality-sym-2",
+      "concept_id": "linear_algebra.orthogonality",
+      "text": "⟨u,v⟩=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-linear_algebra-orthogonality-plain",
+      "concept_id": "linear_algebra.orthogonality",
+      "text": "orthogonality",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1806",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-probability_event-sym-1",
+      "concept_id": "probability.probability_event",
+      "text": "P(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-probability_event-plain",
+      "concept_id": "probability.probability_event",
+      "text": "probability of an event",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-conditional_probability-sym-1",
+      "concept_id": "probability.conditional_probability",
+      "text": "P(A∣B)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-conditional_probability-sym-2",
+      "concept_id": "probability.conditional_probability",
+      "text": "P(A∩B)/P(B)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-conditional_probability-plain",
+      "concept_id": "probability.conditional_probability",
+      "text": "conditional probability",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-independence-sym-1",
+      "concept_id": "probability.independence",
+      "text": "P(A∩B)=P(A)P(B)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-independence-plain",
+      "concept_id": "probability.independence",
+      "text": "event independence",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-random_variable-sym-1",
+      "concept_id": "probability.random_variable",
+      "text": "X:Ω→ℝ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-random_variable-plain",
+      "concept_id": "probability.random_variable",
+      "text": "random variable",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-expectation-sym-1",
+      "concept_id": "probability.expectation",
+      "text": "E[X]",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-expectation-sym-2",
+      "concept_id": "probability.expectation",
+      "text": "𝔼[X]",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-expectation-plain",
+      "concept_id": "probability.expectation",
+      "text": "expectation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-variance-sym-1",
+      "concept_id": "probability.variance",
+      "text": "Var(X)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-variance-sym-2",
+      "concept_id": "probability.variance",
+      "text": "E[(X−μ)²]",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-variance-plain",
+      "concept_id": "probability.variance",
+      "text": "variance",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-covariance-sym-1",
+      "concept_id": "probability.covariance",
+      "text": "Cov(X,Y)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-covariance-plain",
+      "concept_id": "probability.covariance",
+      "text": "covariance",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-normal_distribution-sym-1",
+      "concept_id": "probability.normal_distribution",
+      "text": "X∼N(μ,σ²)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-normal_distribution-plain",
+      "concept_id": "probability.normal_distribution",
+      "text": "normal distribution",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-probability_density-sym-1",
+      "concept_id": "probability.probability_density",
+      "text": "f_X(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-probability_density-plain",
+      "concept_id": "probability.probability_density",
+      "text": "probability density function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-cumulative_distribution-sym-1",
+      "concept_id": "probability.cumulative_distribution",
+      "text": "F_X(x)=P(X≤x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-cumulative_distribution-plain",
+      "concept_id": "probability.cumulative_distribution",
+      "text": "cumulative distribution function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-bayes_theorem-sym-1",
+      "concept_id": "probability.bayes_theorem",
+      "text": "P(A∣B)=P(B∣A)P(A)/P(B)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-probability-bayes_theorem-plain",
+      "concept_id": "probability.bayes_theorem",
+      "text": "Bayes theorem",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-mit-1805",
+        "math-openstax-statistics"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-sample_mean-sym-1",
+      "concept_id": "statistics.sample_mean",
+      "text": "x̄=(1/n)∑ᵢ₌₁ⁿxᵢ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-sample_mean-plain",
+      "concept_id": "statistics.sample_mean",
+      "text": "sample mean",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-sample_variance-sym-1",
+      "concept_id": "statistics.sample_variance",
+      "text": "s²=∑(xᵢ−x̄)²/(n−1)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-sample_variance-plain",
+      "concept_id": "statistics.sample_variance",
+      "text": "sample variance",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-population_parameters-sym-1",
+      "concept_id": "statistics.population_parameters",
+      "text": "μ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-population_parameters-sym-2",
+      "concept_id": "statistics.population_parameters",
+      "text": "σ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-population_parameters-plain",
+      "concept_id": "statistics.population_parameters",
+      "text": "population mean and standard deviation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-standard_score-sym-1",
+      "concept_id": "statistics.standard_score",
+      "text": "z=(x−μ)/σ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-standard_score-plain",
+      "concept_id": "statistics.standard_score",
+      "text": "standard score",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-confidence_interval-sym-1",
+      "concept_id": "statistics.confidence_interval",
+      "text": "CI₁₋α",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-confidence_interval-plain",
+      "concept_id": "statistics.confidence_interval",
+      "text": "confidence interval",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-p_value-sym-1",
+      "concept_id": "statistics.p_value",
+      "text": "p-value",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-p_value-plain",
+      "concept_id": "statistics.p_value",
+      "text": "p-value",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-chi_square_statistic-sym-1",
+      "concept_id": "statistics.chi_square_statistic",
+      "text": "χ²=∑(O−E)²/E",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-statistics-chi_square_statistic-plain",
+      "concept_id": "statistics.chi_square_statistic",
+      "text": "chi-square statistic",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-statistics",
+        "math-mit-1805"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-set_membership-sym-1",
+      "concept_id": "set_theory.set_membership",
+      "text": "x∈A",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-set_membership-plain",
+      "concept_id": "set_theory.set_membership",
+      "text": "set membership",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-subset-sym-1",
+      "concept_id": "set_theory.subset",
+      "text": "A⊆B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-subset-sym-2",
+      "concept_id": "set_theory.subset",
+      "text": "A⊂B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-subset-plain",
+      "concept_id": "set_theory.subset",
+      "text": "subset relation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-union-sym-1",
+      "concept_id": "set_theory.union",
+      "text": "A∪B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-union-plain",
+      "concept_id": "set_theory.union",
+      "text": "set union",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-intersection-sym-1",
+      "concept_id": "set_theory.intersection",
+      "text": "A∩B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-intersection-plain",
+      "concept_id": "set_theory.intersection",
+      "text": "set intersection",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-set_difference-sym-1",
+      "concept_id": "set_theory.set_difference",
+      "text": "A∖B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-set_difference-plain",
+      "concept_id": "set_theory.set_difference",
+      "text": "set difference",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-power_set-sym-1",
+      "concept_id": "set_theory.power_set",
+      "text": "𝒫(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-power_set-plain",
+      "concept_id": "set_theory.power_set",
+      "text": "power set",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-cardinality-sym-1",
+      "concept_id": "set_theory.cardinality",
+      "text": "card(A)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-cardinality-plain",
+      "concept_id": "set_theory.cardinality",
+      "text": "set cardinality",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-cartesian_product-sym-1",
+      "concept_id": "set_theory.cartesian_product",
+      "text": "A×B",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-cartesian_product-plain",
+      "concept_id": "set_theory.cartesian_product",
+      "text": "Cartesian product",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-empty_set-sym-1",
+      "concept_id": "set_theory.empty_set",
+      "text": "∅",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-set_theory-empty_set-plain",
+      "concept_id": "set_theory.empty_set",
+      "text": "empty set",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-summation-sym-1",
+      "concept_id": "discrete_mathematics.summation",
+      "text": "∑ᵢ₌₁ⁿ aᵢ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-summation-plain",
+      "concept_id": "discrete_mathematics.summation",
+      "text": "summation operator",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-product_operator-sym-1",
+      "concept_id": "discrete_mathematics.product_operator",
+      "text": "∏ᵢ₌₁ⁿ aᵢ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-product_operator-plain",
+      "concept_id": "discrete_mathematics.product_operator",
+      "text": "product operator",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-recurrence_relation-sym-1",
+      "concept_id": "discrete_mathematics.recurrence_relation",
+      "text": "aₙ=c₁aₙ₋₁+⋯+cₖaₙ₋ₖ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-recurrence_relation-plain",
+      "concept_id": "discrete_mathematics.recurrence_relation",
+      "text": "recurrence relation",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-graph-sym-1",
+      "concept_id": "discrete_mathematics.graph",
+      "text": "G=(V,E)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-graph-plain",
+      "concept_id": "discrete_mathematics.graph",
+      "text": "graph",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-degree_vertex-sym-1",
+      "concept_id": "discrete_mathematics.degree_vertex",
+      "text": "deg(v)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-degree_vertex-plain",
+      "concept_id": "discrete_mathematics.degree_vertex",
+      "text": "vertex degree",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-binomial_expansion-sym-1",
+      "concept_id": "discrete_mathematics.binomial_expansion",
+      "text": "(x+y)ⁿ=∑ₖ₌₀ⁿ C(n,k)xⁿ⁻ᵏyᵏ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-discrete_mathematics-binomial_expansion-plain",
+      "concept_id": "discrete_mathematics.binomial_expansion",
+      "text": "binomial theorem",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-distance-sym-1",
+      "concept_id": "geometry.distance",
+      "text": "d(x,y)=‖x−y‖₂",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-distance-plain",
+      "concept_id": "geometry.distance",
+      "text": "Euclidean distance",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-angle-sym-1",
+      "concept_id": "geometry.angle",
+      "text": "θ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-angle-plain",
+      "concept_id": "geometry.angle",
+      "text": "angle measure",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-radian-sym-1",
+      "concept_id": "geometry.radian",
+      "text": "θ=s/r",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-radian-plain",
+      "concept_id": "geometry.radian",
+      "text": "radian measure",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-circle_constant-sym-1",
+      "concept_id": "geometry.circle_constant",
+      "text": "π=C/d",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-geometry-circle_constant-plain",
+      "concept_id": "geometry.circle_constant",
+      "text": "circle constant pi",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-openstax-discrete"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-open_ball-sym-1",
+      "concept_id": "topology.open_ball",
+      "text": "Bᵣ(x)={y:d(x,y)<r}",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-open_ball-plain",
+      "concept_id": "topology.open_ball",
+      "text": "open ball",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-topology_collection-sym-1",
+      "concept_id": "topology.topology_collection",
+      "text": "𝒯⊆𝒫(X)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-topology_collection-plain",
+      "concept_id": "topology.topology_collection",
+      "text": "topology on a set",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-homeomorphism-sym-1",
+      "concept_id": "topology.homeomorphism",
+      "text": "f:X≅ₜY",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-topology-homeomorphism-plain",
+      "concept_id": "topology.homeomorphism",
+      "text": "homeomorphism",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-argmin-sym-1",
+      "concept_id": "optimization.argmin",
+      "text": "argminₓ f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-argmin-plain",
+      "concept_id": "optimization.argmin",
+      "text": "argument of the minimum",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-argmax-sym-1",
+      "concept_id": "optimization.argmax",
+      "text": "argmaxₓ f(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-argmax-plain",
+      "concept_id": "optimization.argmax",
+      "text": "argument of the maximum",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-constraint-sym-1",
+      "concept_id": "optimization.constraint",
+      "text": "gᵢ(x)≤0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-constraint-sym-2",
+      "concept_id": "optimization.constraint",
+      "text": "hⱼ(x)=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-constraint-plain",
+      "concept_id": "optimization.constraint",
+      "text": "optimization constraint",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-lagrangian-sym-1",
+      "concept_id": "optimization.lagrangian",
+      "text": "ℒ(x,λ,μ)=f(x)+λᵀh(x)+μᵀg(x)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-lagrangian-plain",
+      "concept_id": "optimization.lagrangian",
+      "text": "Lagrangian function",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-kkt_conditions-sym-1",
+      "concept_id": "optimization.kkt_conditions",
+      "text": "∇ₓℒ=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-kkt_conditions-sym-2",
+      "concept_id": "optimization.kkt_conditions",
+      "text": "μᵢgᵢ(x)=0",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-optimization-kkt_conditions-plain",
+      "concept_id": "optimization.kkt_conditions",
+      "text": "Karush–Kuhn–Tucker conditions",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-calculus-v3",
+        "math-mit-1806"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-divisibility-sym-1",
+      "concept_id": "number_theory.divisibility",
+      "text": "a∣b",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-divisibility-plain",
+      "concept_id": "number_theory.divisibility",
+      "text": "integer divisibility",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-prime-sym-1",
+      "concept_id": "number_theory.prime",
+      "text": "p prime",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-prime-sym-2",
+      "concept_id": "number_theory.prime",
+      "text": "p∈ℙ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-prime-plain",
+      "concept_id": "number_theory.prime",
+      "text": "prime number",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-congruence-sym-1",
+      "concept_id": "number_theory.congruence",
+      "text": "a≡b (mod n)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-number_theory-congruence-plain",
+      "concept_id": "number_theory.congruence",
+      "text": "congruence modulo n",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-openstax-discrete",
+        "math-openstax-algebra"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-complex_number-sym-1",
+      "concept_id": "complex_analysis.complex_number",
+      "text": "z=x+iy",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-complex_number-sym-2",
+      "concept_id": "complex_analysis.complex_number",
+      "text": "i²=−1",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-complex_number-plain",
+      "concept_id": "complex_analysis.complex_number",
+      "text": "complex number",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-complex_conjugate-sym-1",
+      "concept_id": "complex_analysis.complex_conjugate",
+      "text": "z̄=x−iy",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-complex_conjugate-plain",
+      "concept_id": "complex_analysis.complex_conjugate",
+      "text": "complex conjugate",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-real_imaginary_parts-sym-1",
+      "concept_id": "complex_analysis.real_imaginary_parts",
+      "text": "Re(z)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-real_imaginary_parts-sym-2",
+      "concept_id": "complex_analysis.real_imaginary_parts",
+      "text": "Im(z)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-real_imaginary_parts-plain",
+      "concept_id": "complex_analysis.real_imaginary_parts",
+      "text": "real and imaginary parts",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-euler_formula-sym-1",
+      "concept_id": "complex_analysis.euler_formula",
+      "text": "eⁱθ=cos θ+i sin θ",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-euler_formula-plain",
+      "concept_id": "complex_analysis.euler_formula",
+      "text": "Euler formula",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-residue-sym-1",
+      "concept_id": "complex_analysis.residue",
+      "text": "Res(f,a)",
+      "label_type": "symbolic_notation",
+      "language": "en",
+      "audience": "expert",
+      "register": "formal",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
+      ]
+    },
+    {
+      "label_id": "lbl-complex_analysis-residue-plain",
+      "concept_id": "complex_analysis.residue",
+      "text": "complex residue",
+      "label_type": "preferred_plain_language",
+      "language": "en",
+      "audience": "general",
+      "register": "plain_language",
+      "status": "candidate",
+      "source_ids": [
+        "math-nist-dlmf",
+        "math-openstax-calculus-v3"
       ]
     }
   ],

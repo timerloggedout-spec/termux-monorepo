@@ -75,5 +75,5 @@ JSON input accepts the same fields as an array of records or an object with
 
 `data/private/asd-ste100-issue9.json` and `data/private/nomenclature-matrix-asd-ste100.sqlite` are ignored by Git. The importer marks
 its output `distribution: local-only`; the feed reads it when available and
-reports only family metadata when it is absent. Generated corpus entries,
+reports only count-level family metadata when present and zero-count family metadata when absent. Generated corpus entries,
 source PDF extracts, and examples stay in the authorized local environment.

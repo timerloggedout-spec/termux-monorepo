@@ -129,7 +129,7 @@ def main(argv=None):
     p_enqueue = sub.add_parser("enqueue", help="enqueue a task for a device role")
     p_enqueue.add_argument("--kind", required=True,
                            help="task kind (allowlist: deepagent-run, git-commit-push, "
-                                "git-sync, shell-allowlisted, heartbeat-only)")
+                                "git-sync, shell-allowlisted, heartbeat-only, linguist-matrice-asd-ste100)")
     p_enqueue.add_argument("--role", default="engineer", help="device role (default: engineer)")
     p_enqueue.add_argument("--payload", default=None,
                            help="JSON payload, or @path to a file containing it")

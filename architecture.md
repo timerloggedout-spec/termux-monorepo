@@ -67,6 +67,7 @@ The monorepo is an Android/Termux-first execution environment, agent-development
 - Local model API: `llm_api_hub/` and [routing contract](llm_api_hub/ROUTING.md).
 - Provider clients and adapters: provider-specific clients, protocol extensions, and governed adapter contracts.
 - Integration registry: [integration catalog](docs/integrations/README.md), [adapter contract](docs/integrations/ADAPTER-CONTRACT.md), and `docs/integrations/schemas/`.
+- Cross-system architecture roles: [architecture category catalogue](docs/integrations/ARCHITECTURE-CATEGORIES.md), [machine-readable taxonomy](docs/integrations/architecture-categories.json), and [comparison matrix](docs/integrations/ARCHITECTURE-CATEGORY-COMPARISON.md). Categories use many-to-many membership and keep discovery, implementation, validation, and promotion distinct.
 - Capacity and entitlement: `ops/quota/` and [quota registry](docs/ops/QUOTA-REGISTRY.md).
 
 ### 2.4 Evidence, telemetry, and data plane

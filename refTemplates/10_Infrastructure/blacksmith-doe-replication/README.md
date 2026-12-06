@@ -19,7 +19,7 @@ Blacksmith's Quickstart makes managed runners available to GitHub organizations.
 runs-on: blacksmith-4vcpu-ubuntu-2604
 ```
 
-Verify the label and organization eligibility in the selected organization workspace before enabling this template. Dashboard inspection confirmed both `Research-Astute` and `search-astute-ly` organization workspaces are accessible through the account selector. The personal `timerloggedout-spec` account context is distinct from an organization workspace; Blacksmith's managed-runner eligibility applies to organization repositories.
+Verify the label and organization eligibility in the selected organization workspace before enabling this template. The Nov 25 integration-mesh poll recorded `blacksmith-sh` installations in `Research-Astute` and `search-astute-ly`. PR #5873 merged on Dec 2 and transferred the `search-astute-ly` repositories to `AsAstraNeoNexus`. Verify the destination installation and repository-selection scope through a current access receipt. `Research-Astute/glowing-rotary-phone` is the designated Research Staging target.
 
 Blacksmith documents transparent acceleration for official GitHub cache actions, including `actions/cache`, and advertises 25 GB of cache storage per repository per week. Treat this as a vendor-published allowance; confirm the live account quota and usage in the dashboard.
 

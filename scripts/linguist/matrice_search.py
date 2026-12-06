@@ -27,6 +27,9 @@ from pathlib import Path
 DEFAULT_LEAN_DICTIONARY = (
     "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md"
 )
+DEFAULT_LEAN_MAPPING = (
+    "docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md"
+)
 LEAN_DOMAIN = "shorthand_lean"
 BATTERIES_REVISION = "36cc05ca2d0e469bfbeea9437f460e19238e885e"
 LEAN_DICTIONARY_SOURCE = {
@@ -35,6 +38,21 @@ LEAN_DICTIONARY_SOURCE = {
     "url": DEFAULT_LEAN_DICTIONARY,
     "source_type": "repository_document",
     "authority": "termux-monorepo Linguist/Siglary dictionary",
+}
+LEAN_MAPPING_SOURCE = {
+    "source_id": "lean-notation-mapping",
+    "title": "Lean ⇔ Fleet Notation Mapping — Matrices & Vector Stores",
+    "url": DEFAULT_LEAN_MAPPING,
+    "source_type": "repository_document",
+    "authority": "termux-monorepo Linguist lane",
+}
+MATHLIB_PIN = "cc8b65263ab8ef05dd813bccd999400f0303fdcc"
+MATHLIB_PIN_SOURCE = {
+    "source_id": "mathlib-pin-cc8b6526",
+    "title": "Lean Mathlib pinned dependency for NSE-023",
+    "url": "https://github.com/leanprover-community/mathlib4/tree/" + MATHLIB_PIN,
+    "source_type": "pinned_repository_dependency",
+    "authority": "leanprover-community/mathlib4 @ " + MATHLIB_PIN,
 }
 BATTERIES_PIN_SOURCE = {
     "source_id": "batteries-fork-pin-36cc05ca",
@@ -304,10 +322,195 @@ def sync_lean_dictionary(seed, dictionary_path):
     return rows
 
 
+
+def _clean_markdown_cell(value):
+    return value.replace("`", "").replace("**", "").strip()
+
+
+def _mapping_slug(value):
+    value = _clean_markdown_cell(value).lower()
+    return re.sub(r"[^a-z0-9]+", "_", value).strip("_")[:96]
+
+
+def parse_lean_notation_mapping(path):
+    """Parse the two graded Lean/Mathlib crosswalk tables, retaining raw rows."""
+    path = Path(path)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    section = None
+    rows = []
+    seen = set()
+    for line_no, line in enumerate(lines, 1):
+        if line.startswith("## Class 1 — MATRICES"):
+            section = "matrices"
+            continue
+        if line.startswith("## Class 2 — VECTOR STORES"):
+            section = "vector_stores"
+            continue
+        if line.startswith("## "):
+            section = None
+            continue
+        if section is None or not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) != 4 or cells[0].lower() in (
+            "fleet term/symbol", "store/fleet term"
+        ) or all(set(cell) <= {"-", ":"} for cell in cells):
+            continue
+        fleet_term, notation, grade, kernel_loss = cells
+        fleet_label = _clean_markdown_cell(fleet_term)
+        notation_label = _clean_markdown_cell(notation)
+        suffix = _mapping_slug(fleet_label)
+        if not suffix:
+            raise ValueError(f"empty Lean mapping term at line {line_no}")
+        concept_id = f"lean_notation_mapping.{section}.{suffix}"
+        if concept_id in seen:
+            raise ValueError(f"duplicate Lean notation mapping key {concept_id}")
+        seen.add(concept_id)
+        grade_lower = grade.lower()
+        if grade_lower.startswith("exact"):
+            grade_class = "exact"
+        elif "≈" in grade:
+            grade_class = "approximate"
+        else:
+            grade_class = "ungraded"
+        source_ids = [LEAN_MAPPING_SOURCE["source_id"]]
+        if section == "matrices" and suffix in (
+            "cell_access_m_i_j", "vector_literal"
+        ):
+            source_ids.append(BATTERIES_PIN_SOURCE["source_id"])
+        elif section == "matrices" and suffix not in (
+            "notation_label_registry_seed_json", "proof_gated_else"
+        ):
+            source_ids.append(MATHLIB_PIN_SOURCE["source_id"])
+        elif section == "vector_stores" and any(
+            marker in notation_label
+            for marker in ("Matrix", "Fin n", "EuclideanSpace",
+                            "InnerProductSpace", "Finset")
+        ):
+            source_ids.append(MATHLIB_PIN_SOURCE["source_id"])
+        rows.append({
+            "concept_id": concept_id,
+            "domain_id": "lean_notation_mapping",
+            "mapping_class": section,
+            "fleet_term": fleet_label,
+            "lean_notation": notation_label,
+            "grade": grade,
+            "equivalence_grade": grade_class,
+            "kernel_loss": _clean_markdown_cell(kernel_loss),
+            "dictionary_class": "lean-mathlib-crosswalk",
+            "dictionary_source_path": str(path).replace("\\", "/"),
+            "dictionary_source_line": line_no,
+            "dictionary_row": line.strip(),
+            "source_ids": source_ids,
+            "dependency_revision": (
+                BATTERIES_REVISION
+                if BATTERIES_PIN_SOURCE["source_id"] in source_ids
+                else MATHLIB_PIN if MATHLIB_PIN_SOURCE["source_id"] in source_ids
+                else None
+            ),
+        })
+    if len(rows) != 22:
+        raise ValueError(
+            f"expected 22 Lean/Mathlib crosswalk rows across both classes; found {len(rows)}"
+        )
+    classes = {row["mapping_class"] for row in rows}
+    if classes != {"matrices", "vector_stores"}:
+        raise ValueError("expected both MATRICES and VECTOR STORES crosswalk classes")
+    return rows
+
+
+def sync_lean_notation_mapping(seed, mapping_path):
+    """Import graded Lean/Mathlib matrix + vector-store crosswalk records."""
+    rows = parse_lean_notation_mapping(mapping_path)
+    sources = {item["source_id"]: item for item in seed["sources"]}
+    required_sources = (LEAN_MAPPING_SOURCE, MATHLIB_PIN_SOURCE)
+    for source in required_sources:
+        prior = sources.get(source["source_id"])
+        if prior and prior != source:
+            raise ValueError(f"source registry conflict: {source['source_id']}")
+        if not prior:
+            seed["sources"].append(dict(source))
+            sources[source["source_id"]] = source
+    concepts = {item["concept_id"]: item for item in seed["concepts"]}
+    labels = {item["concept_id"]: item for item in seed["labels"]
+              if item.get("concept_id", "").startswith("lean_notation_mapping.")}
+
+    for row in rows:
+        concept = concepts.get(row["concept_id"])
+        if concept is None:
+            concept = {
+                "concept_id": row["concept_id"],
+                "domain_id": row["domain_id"],
+                "preferred_label": row["fleet_term"],
+                "definition": (
+                    f"Fleet-to-Lean crosswalk: {row['fleet_term']} maps to "
+                    f"{row['lean_notation']} (grade {row['grade']}); "
+                    f"kernel/loss: {row['kernel_loss']}"
+                ),
+                "status": "candidate",
+                "version": 1,
+                "source_ids": [],
+            }
+            seed["concepts"].append(concept)
+            concepts[row["concept_id"]] = concept
+        if concept.get("domain_id") != row["domain_id"]:
+            raise ValueError(f"domain collision for {row['concept_id']}")
+        concept["preferred_label"] = row["fleet_term"]
+        concept["source_ids"] = _append_unique(
+            concept.get("source_ids"), row["source_ids"]
+        )
+        for key in (
+            "mapping_class", "lean_notation", "grade",
+            "equivalence_grade", "kernel_loss", "dictionary_class",
+            "dictionary_source_path", "dictionary_source_line",
+            "dictionary_row",
+        ):
+            concept[key] = row[key]
+        if row["dependency_revision"]:
+            concept["dependency_revision"] = row["dependency_revision"]
+        else:
+            concept.pop("dependency_revision", None)
+
+        if row["lean_notation"] == "—":
+            continue
+        label = labels.get(row["concept_id"])
+        if label is None:
+            label = {
+                "label_id": "lbl-lean-map-" + row["concept_id"].split(".", 1)[1].replace(".", "-"),
+                "concept_id": row["concept_id"],
+                "text": row["lean_notation"],
+                "label_type": "related_term",
+                "language": "en",
+                "audience": "expert",
+                "register": "formal",
+                "status": "candidate",
+                "source_ids": [],
+            }
+            seed["labels"].append(label)
+            labels[row["concept_id"]] = label
+        label["text"] = row["lean_notation"]
+        label["source_ids"] = _append_unique(
+            label.get("source_ids"), row["source_ids"]
+        )
+        for key in (
+            "mapping_class", "grade", "equivalence_grade", "kernel_loss",
+            "dictionary_class", "dictionary_source_path",
+            "dictionary_source_line", "dictionary_row",
+        ):
+            label[key] = row[key]
+        if row["dependency_revision"]:
+            label["dependency_revision"] = row["dependency_revision"]
+        else:
+            label.pop("dependency_revision", None)
+    return rows
+
+
+
 def cmd_sync_lean(seed, args):
     before = json.dumps(seed, ensure_ascii=False, sort_keys=True)
     try:
-        rows = sync_lean_dictionary(seed, args.dictionary)
+        chord_rows = sync_lean_dictionary(seed, args.dictionary)
+        mapping_rows = sync_lean_notation_mapping(seed, args.notation_mapping)
     except (OSError, ValueError) as exc:
         print(f"error: LEAN dictionary sync failed: {exc}", file=sys.stderr)
         return 2
@@ -316,7 +519,7 @@ def cmd_sync_lean(seed, args):
         if before != after:
             print("drift: run matrice_search.py sync-lean to reconcile the Matrice")
             return 1
-        print(f"OK: {len(rows)} LEAN/Batteries dictionary rows synchronized (check-only)")
+        print(f"OK: {len(chord_rows)} LEAN/Batteries chords + {len(mapping_rows)} graded Lean/Mathlib crosswalk rows synchronized (check-only)")
         return 0
     target = Path(args.seed)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -336,10 +539,11 @@ def cmd_sync_lean(seed, args):
             pass
         raise
     counts = {}
-    for row in rows:
+    for row in chord_rows:
         counts[row["dictionary_class"]] = counts.get(row["dictionary_class"], 0) + 1
     print(
-        f"synced {len(rows)} LEAN/Batteries dictionary rows "
+        f"synced {len(chord_rows)} LEAN/Batteries chord rows + "
+        f"{len(mapping_rows)} graded Lean/Mathlib crosswalk rows "
         f"({counts.get('lean-vocabulary', 0)} LEAN · "
         f"{counts.get('batteries-compression-device', 0)} Batteries); "
         f"{len(seed['concepts'])} concepts · {len(seed['labels'])} labels"
@@ -357,6 +561,7 @@ def main():
     sub.add_parser("validate")
     sy = sub.add_parser("sync-lean")
     sy.add_argument("--dictionary", default=DEFAULT_LEAN_DICTIONARY)
+    sy.add_argument("--notation-mapping", default=DEFAULT_LEAN_MAPPING)
     sy.add_argument("--check", action="store_true")
     args = ap.parse_args()
     seed = load_seed(args.seed)

@@ -6,6 +6,7 @@
 
 - [Machine-readable architecture categories](architecture-categories.json) — category definitions, boundaries, interfaces, comparison dimensions, system evidence and registry cross-references.
 - [Category record schema](schemas/architecture-category.schema.json) — validation contract for each category record.
+- [Catalogue schema](schemas/architecture-catalogue.schema.json) — validation contract for the complete category collection.
 - [Integration registry](registry.json) — vendor/product inventory and session/adapter lifecycle.
 - [Integration portfolio](INTEGRATION-PORTFOLIO.md) — dated readiness evidence.
 - [Platform comparison](PLATFORM-COMPARISON.md) — CEEL-specific evaluator comparison.

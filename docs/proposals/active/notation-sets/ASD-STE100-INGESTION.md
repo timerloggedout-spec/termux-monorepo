@@ -65,10 +65,10 @@ JSON input accepts the same fields as an array of records or an object with
   locators remain separate fields.
 - Unapproved entries require at least one approved alternative.
 - Import validation checks unique term/POS/status records and reconciles counts.
-- Similar strings do not establish synonymy or semantic equivalence.
+- String similarity carries zero synonymy or semantic-equivalence authority.
 - ASD vocabulary is a terminology reference layer. Linguist review governs
   crosswalks into repo concepts and labels.
-- ASD words do not become Siglary GLYPHS, CHORDS, or OPERATORS by ingestion.
+- Linguist assigns ASD words to Siglary GLYPHS, CHORDS, or OPERATORS through a separate class review.
   Siglary class and accuracy rules remain independently enforced.
 
 ## Local output and privacy boundary

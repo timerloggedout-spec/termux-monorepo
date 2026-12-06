@@ -15,6 +15,20 @@ SPEC.loader.exec_module(smoke)
 
 
 class SmokeCompileTests(unittest.TestCase):
+    def test_environment_plane_marks_hosted_ci(self):
+        with patch.dict(smoke.os.environ, {"GITHUB_ACTIONS": "true"}, clear=True):
+            with patch.object(smoke.os.path, "isdir", return_value=False):
+                environment = smoke.detect_environment()
+        self.assertEqual(environment["execution_plane"], "hosted_ci")
+        self.assertEqual(environment["device_release_validation"], "unperformed_by_portable_smoke")
+
+    def test_environment_plane_marks_termux_device(self):
+        with patch.dict(smoke.os.environ, {"PREFIX": "/data/data/com.termux/files/usr"}, clear=True):
+            with patch.object(smoke.os.path, "isdir", return_value=False):
+                environment = smoke.detect_environment()
+        self.assertEqual(environment["execution_plane"], "termux_device")
+        self.assertEqual(environment["device_release_validation"], "unperformed_by_portable_smoke")
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

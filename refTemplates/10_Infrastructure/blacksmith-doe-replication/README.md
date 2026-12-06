@@ -13,7 +13,7 @@ The organization repositories are execution replicas, with source-owned DoE Tour
 
 ## Blacksmith eligibility and current public setup
 
-Blacksmith's Quickstart states that managed runners are available to GitHub organizations, not personal repositories. Install and authorize the Blacksmith GitHub App on each organization, then use the current runner label documented by Blacksmith:
+Blacksmith's Quickstart makes managed runners available to GitHub organizations. Target organization-owned repositories for managed-runner execution. Install and authorize the Blacksmith GitHub App on each organization, then use the current runner label documented by Blacksmith:
 
 ```yaml
 runs-on: blacksmith-2vcpu-ubuntu-2604

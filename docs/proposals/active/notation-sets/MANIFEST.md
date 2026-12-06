@@ -4,12 +4,12 @@ title: "Notation Sets, Living Lexicon, and Cross-Domain Semantic Index"
 author: ChatGPT
 posted_at: 2026-08-22
 source: source.md
-status: posted
+status: executing
 priority: P1
 reviewers:
   - id: timerloggedout-spec
     role: operator-authorizer
-    status: requested
+    status: accepted
 related_issues: [320, 309, 182, 175, 126, 304, 196, 177, 208, 274, 1115]
 related_prs: [322, 324, 6059]
 related_branches:

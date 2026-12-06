@@ -1,25 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-06T00:23:01Z",
+ "generated_at": "2026-12-06T00:35:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 3,
-   "oldest_queued_at": "2026-12-06T00:22:47Z",
+   "queued": 4,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-06T00:34:31Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "Orchestration Regression Guard": 1,
+    "repo gate": 2,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-06T00:22:09Z",
+   "oldest_queued_at": "2026-12-06T00:34:24Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
+    "tribute-dashboard-deploy": 1,
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -31,27 +33,35 @@
   },
   "4": {
    "tier": 4,
-   "queued": 14,
+   "queued": 21,
    "in_progress": 16,
-   "oldest_queued_at": "2026-12-06T00:22:45Z",
+   "oldest_queued_at": "2026-12-06T00:31:37Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
+    "lane events recorder": 1,
     "repo-tracking-collect": 1,
-    "Agent Throughput Evidence": 1,
-    "lane events recorder": 2,
-    "DO Statement Style": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "Quota Dispatch Tree": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "quota-analysis": 1,
+    "quota-allocation-planner": 1,
+    "termux smoke": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "DO Statement Style": 2,
     "hitl-control-plane-verify": 1,
-    "quota-usage-series-refresh": 1,
-    "Agent Readability Source Contract": 2,
-    "Foresight Evidence Spine": 1,
-    "que-cadence-kick": 1
+    "Sweep Accountability": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "RECON INTEL discovery": 1,
+    "Workflow Surface Policy": 1,
+    "PR evidence evaluation": 1,
+    "Reviewer metrics collect": 1
    }
   }
  },
  "totals": {
-  "queued": 17,
-  "in_progress": 20
+  "queued": 27,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -125,7 +135,7 @@
    "4": 0
   },
   "explicit_total": 7,
-  "default_t4": 30,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

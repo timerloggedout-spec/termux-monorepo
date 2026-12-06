@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/integrations/schemas/architecture-catalogue.schema.json",
+  "title": "Architecture Category Catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalogue_id",
+    "updated_at",
+    "authority",
+    "purpose",
+    "category_schema",
+    "integration_registry",
+    "categories"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "catalogue_id": {
+      "type": "string",
+      "const": "termux-monorepo.architecture-categories"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category_schema": {
+      "type": "string",
+      "const": "docs/integrations/schemas/architecture-category.schema.json"
+    },
+    "integration_registry": {
+      "type": "string",
+      "const": "docs/integrations/registry.json"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "architecture-category.schema.json"
+      },
+      "uniqueItems": true
+    }
+  }
+}

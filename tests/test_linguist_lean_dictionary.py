@@ -100,5 +100,6 @@ def test_panel_feed_exposes_all_lean_batteries_dictionary_rows():
         line = entry["provenance"]["line"]
         source_line = path.read_text(encoding="utf-8").splitlines()[line - 1]
         assert entry["variants"][0] in source_line
+        assert entry["dictionary_term"] in source_line
         assert entry["round_trip_verified"] is None
         assert entry["status"] == "candidate"

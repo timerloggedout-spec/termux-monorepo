@@ -15,6 +15,8 @@ on:
       - 'harmony_hub/config/grimoire/**'
       - 'harmony_hub/config/GRIMOIRE_DICTIONARY.md'
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/seed.json'
+      - 'docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md'
+      - 'scripts/linguist/matrice_search.py'
       - 'docs/schemas/routing-notation.yaml'
       - 'archwiz/pointer_index.json'
       - 'scripts/linguist/linguist_panel_feed.py'
@@ -52,12 +54,14 @@ jobs:
       - name: Collect the feed
         run: |
           set -euo pipefail
+          python3 scripts/linguist/matrice_search.py \
+            --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean
           python3 -B scripts/linguist/linguist_panel_feed.py \
             --root . --out apps/tribute-dashboard/data/linguist-panel-feed.json
       - name: Propose the refresh as a PR
         run: |
           set -euo pipefail
-          if git diff --quiet -- apps/tribute-dashboard/data/linguist-panel-feed.json; then
+          if git diff --quiet -- docs/proposals/active/notation-sets/nomenclature-matrix/seed.json apps/tribute-dashboard/data/linguist-panel-feed.json; then
             echo "feed unchanged; no refresh PR"
             exit 0
           fi
@@ -65,12 +69,12 @@ jobs:
           git config user.name "linguist-panel-feed-collect"
           git config user.email "actions@github.com"
           git checkout -B "$branch"
-          git add apps/tribute-dashboard/data/linguist-panel-feed.json
+          git add docs/proposals/active/notation-sets/nomenclature-matrix/seed.json apps/tribute-dashboard/data/linguist-panel-feed.json
           git commit -m "chore(linguist): refresh linguist-panel-feed.json"
           git push -f origin "$branch"
           gh pr create --base master --head "$branch" \
-            --title "chore(linguist): refresh linguist-panel-feed.json" \
-            --body "Automated Linguist Panel feed refresh (collector: scripts/linguist/linguist_panel_feed.py; contract: docs/ops/LINGUIST-PANEL-FEED.md). Data is derived from the mapping sources of record at collection time; nothing is copied forward." \
+            --title "chore(linguist): sync LEAN dictionary and refresh panel feed" \
+            --body "Automated Linguist Matrice + panel feed refresh. LEAN/Batteries records are reconciled from CAVEMAN-MICRO-DENSE-V2.md; panel entries retain source lines and the pinned Batteries revision." \
             || echo "refresh PR already open"
         env:
           GH_TOKEN: ${{ steps.swarm.outputs.token }}

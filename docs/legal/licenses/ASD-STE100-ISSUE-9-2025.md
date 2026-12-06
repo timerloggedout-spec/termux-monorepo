@@ -62,9 +62,13 @@ through --pdf "$HOME/storage/shared/ASD-STE100_ISSUE9.pdf".
     python3 scripts/linguist/matrice_search.py validate
     python3 scripts/linguist/matrice_search.py vocabulary-stats
 
+To rebuild the SQLite Matrice from the normalized local corpus after a schema update:
+
+    python3 scripts/linguist/matrice_search.py matrix-rebuild
+
 Select the rights basis that applies to the organization or use case. For written authority, add --authority-reference with the approval identifier. The importer checks the extracted unique-word counts against the Issue 9 dictionary introduction (875 approved; 1,274 unapproved) before it accepts a production import. --allow-count-mismatch produces a diagnostic local corpus for parser refinement.
 
-The queue task kind linguist-matrice-asd-ste100 invokes the same wrapper with a validated local PDF path and rights basis.
+The queue task kind linguist-matrice-asd-ste100 invokes the same wrapper with either the official-source fetch flag or a validated local PDF path and the rights basis.
 
 ## Primary references
 

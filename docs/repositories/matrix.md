@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-05T13:23:44.370295Z`
+Observed: `2026-12-06T13:32:52.492143Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-12-05T13:23:44.370295Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (19):** `antinuous/grpc-mojo`, `antinuous/mojo-flare`, `antinuous/mojo-http2`, `antinuous/mojo-json`, `antinuous/mojo-mozz`, `antinuous/mojo-net`, `antinuous/mojo-tls`, `antinuous/protomojo`, `heydamir/RuneMine`, `heydamir/filters`, `heydamir/heydamir`, `heydamir/latent-x`, `heydamir/monte`, `heydamir/nova-lab`, `heydamir/olympiad`, `heydamir/oxxi-landing`, `heydamir/portfolio`, `heydamir/spider-lens`, `heydamir/vapor`
-- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred, watching → issue, owned, starred, watching)
+- **Added (1):** `anymorph-ai/morph-code`
+- **Removed (2):** `anymorph-ai/Claudable`, `heydamir/ticks-contracts`
+- **Provenance changed (0):** —
 
 ## Owned
 
@@ -1322,6 +1322,7 @@ Observed: `2026-12-05T13:23:44.370295Z`
 | [akshat12/herdr-muse](https://github.com/akshat12/herdr-muse) | starred | agent, ai, developer-tools | medium | — |
 | [alexei-led/ccgram](https://github.com/alexei-led/ccgram) | starred | agent, ai, developer-tools | medium | — |
 | [anthonystepvoy/caveman-opencode](https://github.com/anthonystepvoy/caveman-opencode) | starred | agent, ai, developer-tools | medium | — |
+| [anymorph-ai/morph-code](https://github.com/anymorph-ai/morph-code) | starred | agent, ai, developer-tools | medium | — |
 | [asheshgoplani/agent-deck](https://github.com/asheshgoplani/agent-deck) | starred | agent, ai, developer-tools | medium | — |
 | [aws/amazon-q-developer-cli](https://github.com/aws/amazon-q-developer-cli) | starred | agent, ai, developer-tools | medium | — |
 | [BaLaurent/agent-desktop](https://github.com/BaLaurent/agent-desktop) | starred | agent, ai, developer-tools | medium | — |
@@ -1541,7 +1542,6 @@ Observed: `2026-12-05T13:23:44.370295Z`
 | [timerloggedout-spec/HyperAgent_fork](https://github.com/timerloggedout-spec/HyperAgent_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/metatron_fork](https://github.com/timerloggedout-spec/metatron_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent, context | high | — |
-| [anymorph-ai/Claudable](https://github.com/anymorph-ai/Claudable) | starred | agent, context, developer-tools | high | — |
 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | starred | agent, context, developer-tools | high | — |
 | [Wbaker7702/ReAgent](https://github.com/Wbaker7702/ReAgent) | starred | agent, context, platform | high | upstream-comparison |
 | [timerloggedout-spec/interpretable-context-methodology_fork](https://github.com/timerloggedout-spec/interpretable-context-methodology_fork) | owned, starred | agent, context, research | high | dependency-candidate, upstream-comparison |
@@ -3363,7 +3363,6 @@ Observed: `2026-12-05T13:23:44.370295Z`
 | [hellcat-xyz/Secure-Login-System](https://github.com/hellcat-xyz/Secure-Login-System) | starred | unclassified | medium | — |
 | [hellcat-xyz/Ultimate-Win11-Setup](https://github.com/hellcat-xyz/Ultimate-Win11-Setup) | starred | unclassified | medium | upstream-comparison |
 | [hesamsheikh/awesome-openclaw-usecases](https://github.com/hesamsheikh/awesome-openclaw-usecases) | starred | unclassified | medium | — |
-| [heydamir/ticks-contracts](https://github.com/heydamir/ticks-contracts) | starred | unclassified | medium | — |
 | [hiddendevj/Crawler_Illegal_Cases_In_China](https://github.com/hiddendevj/Crawler_Illegal_Cases_In_China) | starred | unclassified | medium | — |
 | [HikariObfuscator/Core](https://github.com/HikariObfuscator/Core) | starred | unclassified | medium | — |
 | [hjertis/rust-gantt-app](https://github.com/hjertis/rust-gantt-app) | starred | unclassified | medium | — |
@@ -5511,7 +5510,6 @@ Observed: `2026-12-05T13:23:44.370295Z`
 | [timerloggedout-spec/icm-cctv_fork](https://github.com/timerloggedout-spec/icm-cctv_fork) | owned | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/metatron_fork](https://github.com/timerloggedout-spec/metatron_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent, context | high | — |
-| [anymorph-ai/Claudable](https://github.com/anymorph-ai/Claudable) | starred | agent, context, developer-tools | high | — |
 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | starred | agent, context, developer-tools | high | — |
 | [Wbaker7702/ReAgent](https://github.com/Wbaker7702/ReAgent) | starred | agent, context, platform | high | upstream-comparison |
 | [timerloggedout-spec/interpretable-context-methodology_fork](https://github.com/timerloggedout-spec/interpretable-context-methodology_fork) | owned, starred | agent, context, research | high | dependency-candidate, upstream-comparison |

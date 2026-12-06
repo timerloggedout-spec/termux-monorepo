@@ -15,12 +15,43 @@ This tool is the automated search 🔎 + add surface over it:
             "candidate" (issuance is a separate act).
   validate— schema sanity over the whole seed (ids unique,
             label->concept refs resolve, required keys).
+  sync-lean— reconcile the LEAN + Batteries chord dictionaries
+              into the Matrice seed, preserving provenance.
 
 Stdlib only. Exit codes: 0 ok · 1 collision/validation failure ·
 2 usage/IO error.
 """
-import argparse, json, sys
+import argparse, json, os, re, sys, tempfile
 from pathlib import Path
+
+DEFAULT_LEAN_DICTIONARY = (
+    "docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md"
+)
+LEAN_DOMAIN = "shorthand_lean"
+BATTERIES_REVISION = "36cc05ca2d0e469bfbeea9437f460e19238e885e"
+LEAN_DICTIONARY_SOURCE = {
+    "source_id": "siglary-lean-batteries-dictionaries",
+    "title": "Siglary LEAN and Lean Batteries shorthand dictionaries",
+    "url": DEFAULT_LEAN_DICTIONARY,
+    "source_type": "repository_document",
+    "authority": "termux-monorepo Linguist/Siglary dictionary",
+}
+BATTERIES_PIN_SOURCE = {
+    "source_id": "batteries-fork-pin-36cc05ca",
+    "title": "Lean Batteries fork at the NSE-023 pinned revision",
+    "url": "https://github.com/timerloggedout-spec/batteries_fork/tree/" + BATTERIES_REVISION,
+    "source_type": "pinned_repository_dependency",
+    "authority": "timerloggedout-spec/batteries_fork @ " + BATTERIES_REVISION,
+}
+LEAN_CHORD_CONCEPTS = {
+    "bat": "batteries", "thm": "theorem", "lem": "lemma",
+    "axm": "axiom", "krn": "kernel", "orc": "oracle",
+    "adp": "adapter", "prop": "proposition", "cmpl": "compile",
+    "dcd": "decide", "sry": "sorry", "tch": "toolchain",
+    "ntc": "notation_declaration", "mcr": "macro",
+    "tsx": "tactic_syntax", "bcn": "by_contra",
+    "abs": "absurd_tac", "spa": "split_ands",
+}
 
 DEFAULT_SEED = "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json"
 REQUIRED_CONCEPT = {"concept_id", "domain_id", "preferred_label", "definition", "status", "version", "source_ids"}
@@ -115,6 +146,207 @@ def cmd_validate(seed, args):
     return 1 if problems else 0
 
 
+
+def parse_lean_dictionary(path):
+    """Parse the two source-owned LEAN/Batteries chord tables with line provenance."""
+    path = Path(path)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    in_domain = False
+    dictionary_class = "lean-vocabulary"
+    rows = []
+    seen_chords = set()
+    seen_concepts = set()
+    for line_no, line in enumerate(lines, 1):
+        if "### LEAN Batteries — formal domain (\x60shorthand_lean\x60)" in line:
+            in_domain = True
+            continue
+        if in_domain and line.startswith("## "):
+            break
+        if not in_domain:
+            continue
+        if line.startswith("**Mined compression devices"):
+            dictionary_class = "batteries-compression-device"
+        match = re.match(r"^\|\s*\x60([^ \x60|]+)\x60\s*\|\s*(.*?)\s*\|\s*$", line)
+        if not match:
+            continue
+        chord, term = match.group(1).strip(), match.group(2).strip()
+        if chord == "Chord":
+            continue
+        if chord in seen_chords:
+            raise ValueError(f"duplicate LEAN dictionary chord {chord!r} at line {line_no}")
+        suffix = LEAN_CHORD_CONCEPTS.get(chord)
+        if suffix is None:
+            raise ValueError(f"unregistered LEAN dictionary chord {chord!r} at line {line_no}")
+        concept_id = f"{LEAN_DOMAIN}.{suffix}"
+        if concept_id in seen_concepts:
+            raise ValueError(f"duplicate LEAN dictionary concept {concept_id!r}")
+        seen_chords.add(chord)
+        seen_concepts.add(concept_id)
+        source_ids = [LEAN_DICTIONARY_SOURCE["source_id"]]
+        if dictionary_class == "batteries-compression-device" or chord == "bat":
+            source_ids.append(BATTERIES_PIN_SOURCE["source_id"])
+        rows.append({
+            "chord": chord,
+            "term": term,
+            "concept_id": concept_id,
+            "dictionary_class": dictionary_class,
+            "source_path": str(path).replace("\\", "/"),
+            "source_line": line_no,
+            "dependency_revision": (
+                BATTERIES_REVISION
+                if dictionary_class == "batteries-compression-device" or chord == "bat"
+                else None
+            ),
+            "source_ids": source_ids,
+        })
+    if not rows:
+        raise ValueError(f"LEAN dictionary section is empty or missing: {path}")
+    classes = {row["dictionary_class"] for row in rows}
+    if classes != {"lean-vocabulary", "batteries-compression-device"}:
+        raise ValueError("expected both LEAN vocabulary and Batteries compression-device tables")
+    return rows
+
+
+def _append_unique(values, additions):
+    result = list(values or [])
+    for value in additions:
+        if value not in result:
+            result.append(value)
+    return result
+
+
+def sync_lean_dictionary(seed, dictionary_path):
+    """Idempotently reconcile the source dictionaries into the Matrice seed."""
+    rows = parse_lean_dictionary(dictionary_path)
+    sources = {item["source_id"]: item for item in seed["sources"]}
+    for source in (LEAN_DICTIONARY_SOURCE, BATTERIES_PIN_SOURCE):
+        prior = sources.get(source["source_id"])
+        if prior and prior != source:
+            raise ValueError(f"source registry conflict: {source['source_id']}")
+        if not prior:
+            seed["sources"].append(dict(source))
+            sources[source["source_id"]] = source
+
+    concepts = {item["concept_id"]: item for item in seed["concepts"]}
+    labels = {
+        item["concept_id"]: item for item in seed["labels"]
+        if item.get("label_type") == "symbolic_notation"
+        and item.get("concept_id", "").startswith(LEAN_DOMAIN + ".")
+    }
+    domain_labels = {
+        item["text"]: item["concept_id"] for item in seed["labels"]
+        if item.get("concept_id", "").startswith(LEAN_DOMAIN + ".")
+    }
+
+    for row in rows:
+        concept_id = row["concept_id"]
+        concept = concepts.get(concept_id)
+        if concept is None:
+            preferred = concept_id.rsplit(".", 1)[-1].replace("_", " ")
+            concept = {
+                "concept_id": concept_id,
+                "domain_id": LEAN_DOMAIN,
+                "preferred_label": preferred,
+                "definition": (
+                    "Source-dictionary entry in the LEAN/Batteries formal domain; "
+                    "detailed semantics pending domain review."
+                ),
+                "status": "candidate",
+                "version": 1,
+                "source_ids": [],
+            }
+            seed["concepts"].append(concept)
+            concepts[concept_id] = concept
+        if concept.get("domain_id") != LEAN_DOMAIN:
+            raise ValueError(f"domain collision for {concept_id}")
+        concept["source_ids"] = _append_unique(concept.get("source_ids"), row["source_ids"])
+        concept["dictionary_source_path"] = row["source_path"]
+        concept["dictionary_source_line"] = row["source_line"]
+        concept["dictionary_class"] = row["dictionary_class"]
+        concept["dictionary_term"] = row["term"]
+        if row["dependency_revision"]:
+            concept["dependency_revision"] = row["dependency_revision"]
+        else:
+            concept.pop("dependency_revision", None)
+
+        label = labels.get(concept_id)
+        if label is None:
+            label_id = "lbl-sh-" + concept_id.replace(".", "-")
+            label = {
+                "label_id": label_id,
+                "concept_id": concept_id,
+                "text": row["chord"],
+                "label_type": "symbolic_notation",
+                "language": "en",
+                "audience": "expert",
+                "register": "formal",
+                "status": "candidate",
+                "source_ids": [],
+            }
+            seed["labels"].append(label)
+            labels[concept_id] = label
+        prior_owner = domain_labels.get(row["chord"])
+        if prior_owner and prior_owner != concept_id:
+            raise ValueError(
+                f"symbolic chord collision {row['chord']!r}: {prior_owner} vs {concept_id}"
+            )
+        label["text"] = row["chord"]
+        label["source_ids"] = _append_unique(label.get("source_ids"), row["source_ids"])
+        label["dictionary_source_path"] = row["source_path"]
+        label["dictionary_source_line"] = row["source_line"]
+        label["dictionary_class"] = row["dictionary_class"]
+        label["dictionary_term"] = row["term"]
+        if row["dependency_revision"]:
+            label["dependency_revision"] = row["dependency_revision"]
+        else:
+            label.pop("dependency_revision", None)
+        domain_labels[row["chord"]] = concept_id
+    return rows
+
+
+def cmd_sync_lean(seed, args):
+    before = json.dumps(seed, ensure_ascii=False, sort_keys=True)
+    try:
+        rows = sync_lean_dictionary(seed, args.dictionary)
+    except (OSError, ValueError) as exc:
+        print(f"error: LEAN dictionary sync failed: {exc}", file=sys.stderr)
+        return 2
+    after = json.dumps(seed, ensure_ascii=False, sort_keys=True)
+    if args.check:
+        if before != after:
+            print("drift: run matrice_search.py sync-lean to reconcile the Matrice")
+            return 1
+        print(f"OK: {len(rows)} LEAN/Batteries dictionary rows synchronized (check-only)")
+        return 0
+    target = Path(args.seed)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=target.parent,
+        prefix=target.name + ".", suffix=".tmp", delete=False
+    )
+    try:
+        with handle:
+            json.dump(seed, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+        os.replace(handle.name, target)
+    except Exception:
+        try:
+            os.unlink(handle.name)
+        except OSError:
+            pass
+        raise
+    counts = {}
+    for row in rows:
+        counts[row["dictionary_class"]] = counts.get(row["dictionary_class"], 0) + 1
+    print(
+        f"synced {len(rows)} LEAN/Batteries dictionary rows "
+        f"({counts.get('lean-vocabulary', 0)} LEAN · "
+        f"{counts.get('batteries-compression-device', 0)} Batteries); "
+        f"{len(seed['concepts'])} concepts · {len(seed['labels'])} labels"
+    )
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed", default=DEFAULT_SEED)
@@ -123,9 +355,15 @@ def main():
     sc = sub.add_parser("screen"); sc.add_argument("entry")
     a = sub.add_parser("add"); a.add_argument("entry")
     sub.add_parser("validate")
+    sy = sub.add_parser("sync-lean")
+    sy.add_argument("--dictionary", default=DEFAULT_LEAN_DICTIONARY)
+    sy.add_argument("--check", action="store_true")
     args = ap.parse_args()
     seed = load_seed(args.seed)
-    return {"search": cmd_search, "screen": cmd_screen, "add": cmd_add, "validate": cmd_validate}[args.cmd](seed, args)
+    return {
+        "search": cmd_search, "screen": cmd_screen, "add": cmd_add,
+        "validate": cmd_validate, "sync-lean": cmd_sync_lean,
+    }[args.cmd](seed, args)
 
 
 if __name__ == "__main__":

@@ -326,10 +326,10 @@ Its JSON payload carries:
 
 ```json
 {
-  "source_pdf": "$HOME/storage/shared/ASD-STE100_ISSUE9.pdf",
+  "fetch_official": true,
   "rights_basis": "university-research-education",
   "authority_reference": ""
 }
 ```
 
-The poller validates that the PDF path resolves to a local file beneath the Termux home directory and that the rights basis belongs to the Issue 9 special-usage-rights list or has a written ASD authority reference. It invokes the fixed runner at `scripts/termux/linguist-matrice-asd-ste100.sh`; the task payload supplies data; the runner command remains fixed. The runner imports into the existing Matrice CLI, validates the canonical seed, and reports local corpus counts. The full dictionary remains in Termux-local storage.
+The poller validates either an official-source fetch request or a local PDF path beneath the Termux home directory, and checks that the rights basis belongs to the Issue 9 special-usage-rights list or has a written ASD authority reference. It invokes the fixed runner at `scripts/termux/linguist-matrice-asd-ste100.sh`; the task payload supplies data; the runner command remains fixed. The runner imports into the existing Matrice CLI, validates the canonical seed, and reports local corpus counts. The full dictionary remains in Termux-local storage.

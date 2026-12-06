@@ -79,3 +79,5 @@ The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temp
 - Schedule verdict: re-registration restored schedule-event activity but observed delivery remains far below declared cadence. The 15-minute que-drain-drive remains the mechanism of record/prosthesis until sustained Actions schedule delivery meets the declared cadence. Source pointers: docs/ops/context-continuity/POINTERS.md and docs/ops/flywheel-comms/REGISTRY.json.
 
 - Implementation PR: https://github.com/timerloggedout-spec/termux-monorepo/pull/6060
+
+- Schedule-run queue/start latency (latest 20 per workflow): executor queue p50/p90 0/0 s and completed duration p50/p90 30/97 s; watchdog 0/0 s and 258/336 s; mesh probe 0/0 s and 32/161 s. GitHub Actions timestamps are second-resolution; 0 s is the API-observed value.

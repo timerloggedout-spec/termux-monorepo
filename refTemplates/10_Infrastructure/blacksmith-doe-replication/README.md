@@ -139,7 +139,7 @@ Use the following lane model in each organization DoE repository:
 |---|---|---|---|
 | Baseline attestation | Record complete source history and pinned submodule SHAs | One full-history root clone | Every comparison |
 | Dependency-sensitive suite | Exercise code requiring submodule contents | Hydrate pinned submodules only when the suite needs them | On demand / selected tournament rounds |
-| Incumbent benchmark | Measure the established self-hosted system | Run on the incumbent's own controlled runner | Matched test inputs |
+| GitHub-hosted incumbent benchmark | Measure the standard public-repository runner | Run on `ubuntu-latest` | Matched test inputs |
 | Blacksmith free-trial candidate benchmark | Measure the managed-runner candidate | Run on Blacksmith | Matched test inputs |
 | Regression / matrix lanes | Independent OS, architecture, or suite partitions | Separate clones only where work is genuinely independent | Change-triggered |
 

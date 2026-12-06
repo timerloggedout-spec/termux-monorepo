@@ -125,15 +125,17 @@ B6 adds four advisory controls: actionlint for changed automation surfaces, depe
 [3]: [Issue #192 source evidence](source.md)
 
 
-## AR-32 — Runner-plane census and Blacksmith free-trial benchmark
+## AR-32 — Three-plane runner census and Blacksmith free-trial benchmark
 
-**Status:** executing; design/template committed in PR #5798; organization deployment and matched runs pending access receipt.
+**Status:** executing; benchmark design/template committed in PR #5798; live census workflow queued; organization deployment and matched runs pending access receipt.
 
 - Source authority: Issue #5882 and the accepted actions-refinements proposal item AR-32.
-- Benchmark control: GitHub-hosted `ubuntu-latest` on the Research Staging repository.
-- Candidate: Blacksmith-managed `blacksmith-4vcpu-ubuntu-2604`, matched by vCPU class and measured hardware.
-- Cohorts: cold-cache and warm-cache, with lane-isolated source Git caches and one immutable source SHA.
-- Workload: `scripts/ci/termux_smoke.py` after a full-history checkout.
+- Plane 1 — GitHub-hosted: incumbent compute control for standard Actions jobs.
+- Plane 2 — Blacksmith: organization-managed 4-vCPU candidate, matched by measured hardware.
+- Plane 3 — Fleet self-host: owner-defined service surfaces reachable through GitHub Workflows and owner accounts. Gravitee selfhost is the reference, with successful run #40757552515 and an ephemeral APIM stack on ubuntu-latest.
+- Compute cohorts: cold-cache and warm-cache, with lane-isolated source Git caches and one immutable source SHA.
+- Compute workload: scripts/ci/termux_smoke.py after a full-history checkout.
 - Evidence: runner image/hardware, source SHA/history count, cache hit/restore duration, checkout duration, smoke duration, job duration, workflow run ID/attempt, queue latency from the Actions run record, and account-level free-credit usage.
+- Schedule verdict: executor 416155269 (15m cron) has median observed schedule gap 8.38h; watchdog 405572638 (15m cron) has 8.51h. The 15-minute que-drain-drive remains the mechanism of record until schedule delivery meets its declared cadence.
 - Access gate: Research-Astute/glowing-rotary-phone is the designated staging target. The connected GitHub integration currently returns 403 for branch creation; approved Contents: write access and a current Blacksmith app repository-selection receipt are required for deployment.
 - Decision: keep Blacksmith active through optimization and matched runs; source DoE adjudication determines the final keep/adopt/retire disposition.

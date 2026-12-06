@@ -257,6 +257,59 @@ def pair(first: Any, second: Any) -> str:
     return f"{left}/{right}"
 
 
+def assignment_recommendation(row: dict[str, Any]) -> dict[str, Any]:
+    plane = row.get("runner_plane")
+    physical = row.get("physical_runner_plane")
+    runs = int(row.get("runs_7d") or 0)
+    failures = int(row.get("failure_count") or 0)
+    cache = bool(row.get("cache_actions"))
+    p90 = row.get("job_duration_p90_seconds")
+    failure_rate = round(failures / runs, 3) if runs else None
+
+    if plane == "fleet-self-host":
+        recommended = "fleet-self-host"
+        status = "established"
+        rationale = "Owner-defined service surface; retain the Gravitee selfhost reference and its cache/state handoff."
+    elif physical == "blacksmith-managed":
+        recommended = "blacksmith"
+        status = "established"
+        rationale = "Current workflow uses a Blacksmith-managed runner; capture trial quota and matched performance receipts."
+    elif physical == "self-hosted-runner":
+        recommended = "review-required"
+        status = "owner-mapping-required"
+        rationale = "Self-hosted runner label requires owner mapping to the fleet self-host service definition."
+    elif physical == "github-hosted":
+        if runs and failure_rate is not None and failure_rate > 0.2:
+            recommended = "github-hosted"
+            status = "stabilize-before-migration"
+            rationale = "Failure history exceeds 20%; stabilize reliability before changing runner plane."
+        elif runs >= 3 and cache and p90 is not None and p90 >= 300:
+            recommended = "blacksmith"
+            status = "trial-candidate"
+            rationale = "Long-running cache-enabled workload; compare against Blacksmith with matched inputs and quota receipt."
+        elif runs >= 3 and p90 is not None and p90 >= 600:
+            recommended = "blacksmith"
+            status = "trial-candidate"
+            rationale = "Long-duration compute workload; compare against Blacksmith with matched inputs and quota receipt."
+        else:
+            recommended = "github-hosted"
+            status = "retain-incumbent"
+            rationale = "Short, low-volume, or orchestration workload; preserve the incumbent pending measured benefit."
+    else:
+        recommended = "review-required"
+        status = "owner-review"
+        rationale = "Runner label, workflow registration, or execution plane requires owner mapping."
+
+    return {
+        "recommended_plane": recommended,
+        "recommendation_status": status,
+        "assignment_rationale": rationale,
+        "quota_gate": "account-trial-receipt-pending" if recommended == "blacksmith" else "not-applicable",
+        "cache_signal": "actions-cache-detected" if cache else "cache-not-detected",
+        "failure_rate": failure_rate,
+    }
+
+
 def cell(value: Any) -> str:
     if value is None or value == "":
         return "—"
@@ -431,8 +484,12 @@ def main() -> None:
             **job_metrics(records, base, token),
         })
 
+    for row in rows:
+        row.update(assignment_recommendation(row))
+
     rows.sort(key=lambda row: (str(row.get("name") or "").lower(), str(row.get("workflow_id") or "")))
     runner_counts = dict(sorted(Counter(row["runner_plane"] for row in rows).items()))
+    recommendation_counts = dict(sorted(Counter(row["recommended_plane"] for row in rows).items()))
     sample_start = min((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
     sample_end = max((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
     pagination_complete = all(run_event_complete.values()) and len(run_records) >= all_run_total
@@ -450,6 +507,7 @@ def main() -> None:
         "job_sampled_workflow_count": sum(1 for row in rows if row.get("job_sample_runs", 0) > 0),
         "job_fetch_errors_total": sum(row.get("job_fetch_errors", 0) for row in rows),
         "runner_plane_counts": runner_counts,
+        "recommended_plane_counts": recommendation_counts,
         "run_api_total_count": run_total,
         "run_all_events_api_total_count": all_run_total,
         "run_event_partition_coverage": round(run_total / all_run_total, 4) if all_run_total else 1.0,
@@ -536,6 +594,27 @@ def main() -> None:
             "yes" if row.get("cache_actions") else "—",
         ]
         lines.append("| " + " | ".join(values) + " |")
+    lines.extend([
+        "",
+        "## Recommended per-workflow assignment",
+        "",
+        "| ID | Workflow | Current plane | Recommended plane | Status | Rationale | Runs 7d | Failures | Cache | Job p90 s | Quota gate |",
+        "|---:|---|---|---|---|---|---:|---:|---|---:|---|",
+    ])
+    for row in rows:
+        lines.append("| " + " | ".join([
+            cell(row.get("workflow_id")),
+            cell(row.get("name")),
+            cell(row.get("runner_plane")),
+            cell(row.get("recommended_plane")),
+            cell(row.get("recommendation_status")),
+            cell(row.get("assignment_rationale")),
+            cell(row.get("runs_7d")),
+            cell(row.get("failure_count")),
+            cell(row.get("cache_signal")),
+            cell(row.get("job_duration_p90_seconds")),
+            cell(row.get("quota_gate")),
+        ]) + " |")
     lines.extend([
         "",
         "## Interpretation",

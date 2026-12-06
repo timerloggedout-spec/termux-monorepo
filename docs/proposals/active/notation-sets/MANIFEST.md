@@ -134,6 +134,7 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 ## ASD-STE100 controlled-language vocabulary
 
 - Ingestion contract: [ASD-STE100 → Linguist Notation Matrice](./ASD-STE100-INGESTION.md)
+- Siglary governance: [SIGLARY-STANDARD.md](./SIGLARY-STANDARD.md)
 - Official source: ASD-STE100 Issue 9 (January 2025)
 - Matrix registration: `nomenclature-matrix/seed.json`
 - Relational lexical layer: `nomenclature-matrix/schema.sql`

@@ -238,6 +238,6 @@ vocabulary metadata; the Linguist Panel carries count-only family metadata.
 The legal/source record lives at
 [docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md](../../../legal/licenses/ASD-STE100-ISSUE-9-2025.md).
 
-Approved dictionary status is a lexical property. It does not itself establish
-equivalence to another concept or authorize a Siglary GLYPH, CHORD, or OPERATOR.
+Approved dictionary status supplies lexical evidence. Linguist review establishes
+equivalence to another concept and assigns each Siglary GLYPH, CHORD, or OPERATOR.
 Those classifications remain separate Linguist review decisions.

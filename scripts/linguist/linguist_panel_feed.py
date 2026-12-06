@@ -488,7 +488,7 @@ def build(root: Path) -> dict:
                 SOURCES["nomenclature_seed"], len(seed["mappings"]),
                 rt=feed.rt_counts(fid))
 
-    # --- ASD-STE100 vocabulary (authorized local corpus only) ---------------
+    # --- ASD-STE100 vocabulary (authorized local corpus; count-only) --------
     fid = "asd-ste100-vocabulary"
     local_records = root / SOURCES["asd_ste100_local_records"]
     if local_records.is_file():
@@ -498,45 +498,25 @@ def build(root: Path) -> dict:
                 or not isinstance(asd_data.get("entries"), list)):
             raise ValueError("ASD-STE100 local corpus failed schema/distribution checks")
         asd_entries = asd_data["entries"]
-        for item in asd_entries:
-            alternatives = item.get("approved_alternatives", [])
-            feed.entry(
-                fid, item["term"], alternatives, "definitional",
-                SOURCES["asd_ste100_manifest"], "ASD-STE100",
-                None,
-                extra={
-                    "lexical_status": item["status"],
-                    "part_of_speech": item["part_of_speech"],
-                    "approved_meaning": item.get("approved_meaning"),
-                    "approved_alternatives": alternatives,
-                    "example_ste": item.get("example_ste"),
-                    "example_non_ste": item.get("example_non_ste"),
-                    "source_issue": 9,
-                    "source_page": item.get("page"),
-                    "entry_id": item["entry_id"],
-                    "provenance": {
-                        "path": SOURCES["asd_ste100_manifest"],
-                        "source_path": SOURCES["asd_ste100_official"],
-                        "detail": f"Issue 9 page {item.get('page') or 'unrecorded'}",
-                        "page": item.get("page"),
-                    },
-                })
+        approved_count = sum(x.get("status") == "approved" for x in asd_entries)
+        unapproved_count = sum(x.get("status") == "unapproved" for x in asd_entries)
         feed.family(
             fid, "ASD-STE100 Issue 9 controlled vocabulary", "controlled-vocabulary",
             SOURCES["asd_ste100_manifest"], "definitional",
             SOURCES["asd_ste100_official"], len(asd_entries),
-            included=True, rt=feed.rt_counts(fid),
-            note="authorized local corpus; approved/unapproved status and POS preserved; "
-                 "lexical entries remain local-only and require separate Linguist review "
-                 "for any concept crosswalk")
+            included=False, rt=feed.rt_counts(fid),
+            note=f"count-only panel projection: {approved_count} approved, "
+                 f"{unapproved_count} unapproved; lexical records remain in "
+                 "the ignored local JSON/SQLite Matrice and are excluded from "
+                 "the public feed under the Issue 9 reproduction notice")
     else:
         feed.family(
             fid, "ASD-STE100 Issue 9 controlled vocabulary", "controlled-vocabulary",
             SOURCES["asd_ste100_manifest"], "definitional",
             SOURCES["asd_ste100_official"], 0, included=False,
             note="authorized dictionary export has not been imported in this environment; "
-                 "run scripts/linguist/import_asd_ste100.py locally; corpus entries remain "
-                 "outside version control")
+                 "run scripts/linguist/import_asd_ste100.py locally; lexical records "
+                 "remain outside version control and the public feed")
 
     # --- routing notation (definitional vocabulary) -----------------------
     fid = "routing-notation"

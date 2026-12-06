@@ -500,7 +500,7 @@ def build(root: Path) -> dict:
     for lab in lean_labels:
         concept = lean_concepts[lab["concept_id"]]
         source_path = lab["dictionary_source_path"]
-        needle = f'| `{lab["text"]}` |'
+        needle = f'| `{lab["text"]}` | {lab["dictionary_term"]} |'
         feed.entry(
             fid, concept["preferred_label"], [lab["text"]], "definitional",
             source_path, needle, None,

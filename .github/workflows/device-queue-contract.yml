@@ -1,16 +1,7 @@
 name: device queue contract
 
 on:
-  pull_request:
-    paths:
-      - 'ops/device-queue/**'
-      - 'scripts/termux/devices/queue-poll.sh'
-      - 'scripts/termux/devices/queue-allowlist.default.txt'
-      - 'scripts/termux/linguist-matrice-asd-ste100.sh'
-      - 'tests/test_device_queue_*.py'
-      - '.github/workflows/device-queue-contract.yml'
-      - '.github/workflows/device-queue-install.yml'
-      - '.github/workflows/device-queue-enqueue.yml'
+  workflow_dispatch:
   push:
     branches: [master, master-staging]
     paths:

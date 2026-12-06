@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -48,6 +49,40 @@ class ASDSTE100ImporterTests(unittest.TestCase):
         self.assertEqual("local-only", records["rights"]["distribution"])
         self.assertEqual(1, records["counts"]["approved_words"])
         self.assertEqual(1, records["counts"]["entries"])
+
+    def test_official_pdf_fetch_stores_pdf_bytes_locally(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"%PDF-1.7 synthetic fixture"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "official.pdf"
+            with patch.object(MODULE.urllib.request, "urlopen", return_value=Response()):
+                result = MODULE.fetch_official_pdf(output)
+            self.assertEqual(output, result)
+            self.assertTrue(output.read_bytes().startswith(b"%PDF-"))
+
+    def test_official_fetch_rejects_html_response(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"<html>request access</html>"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(MODULE.urllib.request, "urlopen", return_value=Response()):
+                with self.assertRaisesRegex(RuntimeError, "non-PDF"):
+                    MODULE.fetch_official_pdf(Path(tmp) / "official.pdf")
 
     def test_written_authority_requires_reference(self):
         with self.assertRaisesRegex(ValueError, "--authority-reference"):

@@ -56,3 +56,13 @@ The current `master-staging` surface was rechecked before implementation. Syntax
 The repair branch contains no conflict markers in the AR-01 surface. `python3 scripts/ci/repo_gate.py --base origin/master-staging` and `python3 scripts/ci/termux_smoke.py` passed. The proposal registry validator remains blocked by the pre-existing unregistered `docs/proposals/active/manus-critical-eval` directory; no unrelated proposal repair was made.
 
 The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temporarily rejected pull-request creation first through GraphQL as submitted too quickly and then through REST with a secondary content-creation limit at `2026-08-19 05:18:39 UTC` (request ID `A1BA:3AC918:2402CE4:76F458A:6A853CAF`). No pull request was created in that rate-limited interval.
+
+
+## AR-32 source evidence — 2026-12-06
+
+- Queue task: https://github.com/timerloggedout-spec/termux-monorepo/issues/5882
+- Benchmark design and workflow template: https://github.com/timerloggedout-spec/termux-monorepo/pull/5798
+- Blacksmith organization installation observation: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45582407792
+- Research Staging target: https://github.com/Research-Astute/glowing-rotary-phone
+- Current Blacksmith public terms: https://docs.blacksmith.sh/blacksmith-runners/overview and https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions
+- Current access observation: repository metadata is readable through the connected GitHub integration; branch creation returns HTTP 403 Resource not accessible by integration. Record this as an external deployment gate until Contents: write is granted.

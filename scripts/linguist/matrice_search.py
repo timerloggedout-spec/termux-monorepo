@@ -471,7 +471,7 @@ def sync_lean_notation_mapping(seed, mapping_path):
         else:
             concept.pop("dependency_revision", None)
 
-        if row["lean_notation"] == "—":
+        if row["lean_notation"].startswith("—"):
             continue
         label = labels.get(row["concept_id"])
         if label is None:

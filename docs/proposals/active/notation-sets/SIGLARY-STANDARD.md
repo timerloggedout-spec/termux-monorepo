@@ -245,6 +245,7 @@ and page provenance in the local Matrice lexical layer.
 
 Siglary issuance remains governed by this standard: Linguist reviews each
 candidate before assigning a GLYPH, CHORD, or OPERATOR. The ASD lexical
-status alone carries no Siglary class assignment. Dictionary corpus records
+status serves as evidence only; Linguist assigns each Siglary class through
+standard review. Dictionary corpus records
 remain local-only under the ASD Issue 9 reproduction notice; the public
 Linguist feed publishes count-level family metadata.

@@ -132,8 +132,7 @@ The canonical Matrice seed registers ASD-STE100 Issue 9 and its rights record.
 The local importer stores lexical rows in the Termux user data directory.
 The panel emits the vocabulary family with `entries_included: false` and
 count-level metadata only; approved words, alternatives, examples, and page
-extracts stay local. The family count is zero when the collector has no local
-corpus. The rights record is `docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.
+extracts stay local. The family count is zero until the collector finds a local corpus. The rights record is `docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.
 
 ## Verified round-trip results (at first collection, master `c1bae36`)
 

@@ -251,6 +251,12 @@ def job_metrics(records: list[dict[str, Any]], base: str, token: str, sample_siz
     }
 
 
+def pair(first: Any, second: Any) -> str:
+    left = first if first is not None else "—"
+    right = second if second is not None else "—"
+    return f"{left}/{right}"
+
+
 def cell(value: Any) -> str:
     if value is None or value == "":
         return "—"
@@ -284,6 +290,13 @@ def main() -> None:
     workflow_pages = list(api_pages(f"{base}/actions/workflows?per_page=100", token))
     workflow_total = workflow_pages[0].get("total_count", 0) if workflow_pages else 0
     workflows = [item for page in workflow_pages for item in page.get("workflows", [])]
+
+    all_run_query = urllib.parse.urlencode({
+        "per_page": 100,
+        "created": f"{start_date}..{end_date}",
+    })
+    all_run_pages = list(api_pages(f"{base}/actions/runs?{all_run_query}", token))
+    all_run_total = all_run_pages[0].get("total_count", 0) if all_run_pages else 0
 
     run_events = [
         "push", "pull_request", "pull_request_target", "workflow_run",
@@ -422,7 +435,7 @@ def main() -> None:
     runner_counts = dict(sorted(Counter(row["runner_plane"] for row in rows).items()))
     sample_start = min((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
     sample_end = max((r.get("created_at") for r in run_records if r.get("created_at")), default=None)
-    pagination_complete = all(run_event_complete.values())
+    pagination_complete = all(run_event_complete.values()) and len(run_records) >= all_run_total
     inventory_sha = git_text("rev-parse", args.ref)
 
     summary = {
@@ -438,7 +451,10 @@ def main() -> None:
         "job_fetch_errors_total": sum(row.get("job_fetch_errors", 0) for row in rows),
         "runner_plane_counts": runner_counts,
         "run_api_total_count": run_total,
+        "run_all_events_api_total_count": all_run_total,
+        "run_event_partition_coverage": round(run_total / all_run_total, 4) if all_run_total else 1.0,
         "run_records_returned": len(run_records),
+        "run_records_unique_count": len(run_records_by_id),
         "run_pagination_complete": pagination_complete,
         "run_event_api_totals": run_event_totals,
         "run_window_days": args.window_days,
@@ -492,12 +508,12 @@ def main() -> None:
         "",
         "## Workflow inventory",
         "",
-        "| ID | Workflow | State | File status | Execution plane | Physical runner plane | runs-on | Triggers | Cron | Runs 7d | Job queue p50/p90 s | Job duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |", 
-        "|---:|---|---|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|",
+        "| ID | Workflow | State | File status | Execution plane | Physical runner plane | runs-on | Triggers | Cron | Runs 7d | Job samples | Job queue p50/p90 s | Job duration p50/p90 s | Failures | Timeout min | Concurrency | Cache |",
+        "|---:|---|---|---|---|---|---|---|---|---|---:|---|---|---:|---|---|---|---|",
     ])
     for row in rows:
-        queue = f"{row.get('job_queue_p50_seconds')}/{row.get('job_queue_p90_seconds')}"
-        duration = f"{row.get('job_duration_p50_seconds')}/{row.get('job_duration_p90_seconds')}"
+        queue = pair(row.get("job_queue_p50_seconds"), row.get("job_queue_p90_seconds"))
+        duration = pair(row.get("job_duration_p50_seconds"), row.get("job_duration_p90_seconds"))
         concurrency = row.get("concurrency") or {}
         concurrency_text = f"group={concurrency.get('group')};cancel={concurrency.get('cancel_in_progress')}" if concurrency else "—"
         values = [
@@ -511,6 +527,7 @@ def main() -> None:
             cell(row.get("triggers")),
             cell(row.get("schedule_crons")),
             cell(row.get("runs_7d")),
+            cell(row.get("job_sample_started_runs")),
             cell(queue),
             cell(duration),
             cell(row.get("failure_count")),

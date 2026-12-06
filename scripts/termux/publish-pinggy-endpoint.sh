@@ -1,15 +1,19 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
-REPO="${TERMUX_BRIDGE_REPO:-timerloggedout-spec/termux-monorepo}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=devices/lib.sh
+. "$SCRIPT_DIR/devices/lib.sh"
+tmx_require_identity
+[ "${TERMUX_DEVICE_ROLE:-}" = "bridge" ] || tmx_die "publisher requires bridge role"
+[ "$TERMUX_DEVICE_ID" = "$TMX_ORIGIN_DEVICE_ID" ] || tmx_die "publisher requires Origin device identity"
+REPO="${TERMUX_BRIDGE_REPO:-$TMX_REPO}"
 BRANCH="${TERMUX_BRIDGE_BRANCH:-master}"
 PATH_IN_REPO="${TERMUX_BRIDGE_PATH:-ops/termux-bridge/current.json}"
 LOG="${TERMUX_REVERSE_SSH_LOG:-$HOME/.local/state/termux-mcp/reverse-ssh.log}"
 USER_NAME="${TERMUX_SSH_USER:-$USER}"
 TTL_MINUTES="${TERMUX_BRIDGE_TTL_MINUTES:-60}"
-# Opaque public node tokens only. No make/model/IMEI/serial/MAC/secrets.
-# Operator sets TERMUX_DEVICE_ID on each physical unit (e.g. tmx-node-a7f3c91e).
-DEVICE_ID="${TERMUX_DEVICE_ID:-tmx-node-primary}"
-DEVICE_ROLE="${TERMUX_DEVICE_ROLE:-bridge}"
+DEVICE_ID="$TERMUX_DEVICE_ID"
+DEVICE_ROLE="$TERMUX_DEVICE_ROLE"
 command -v gh >/dev/null || { echo "gh is required" >&2; exit 1; }
 command -v python >/dev/null || { echo "python is required" >&2; exit 1; }
 test -r "$LOG" || { echo "reverse SSH log not found: $LOG" >&2; exit 1; }

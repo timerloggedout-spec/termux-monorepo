@@ -63,6 +63,14 @@ Run the same approved input, suite revision, source SHA, candidate version, and 
 
 Keep credentials, caches, and artifacts scoped to their execution lane. Start with one Blacksmith job per organization per comparison. Expand concurrency when the suite partitioning and evidence model justify it.
 
+## Optimization and decision gate
+
+Keep the Blacksmith free-trial lane active alongside the incumbent until the comparison is complete. Record live trial entitlements and expiry before planning the cohort. Optimize each lane independently, then run matched workloads with identical source SHA, suite revision, inputs, and acceptance criteria.
+
+Compare queue time, wall-clock duration, throughput, cache hit rate, failure/retry rate, resource use, and trial/steady-state cost. Repeat cohorts sufficiently to characterize variance and preserve immutable receipts for every run.
+
+The source DoE authority makes the keep/adopt/retire decision only after optimization, matched execution, and evidence adjudication. PR lifecycle state, architecture preference, or an isolated successful run does not substitute for that decision gate.
+
 ## Evidence integrity and security gates
 
 Run repository hygiene and secret scanning before executing organization-controlled code. Review tracked shell histories, session files, workflow scripts, package hooks, and credential-bearing configuration. Rotate or revoke exposed credentials and remove sensitive artifacts from repository history as indicated by the scan.

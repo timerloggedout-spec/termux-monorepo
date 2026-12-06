@@ -56,6 +56,13 @@ def test_sync_is_idempotent_and_preserves_candidate_lifecycle():
               and item["concept_id"].startswith("shorthand_lean.")}
     assert len([key for key in concepts if key.startswith("shorthand_lean.")]) == 18
     assert len(labels) == 18
+    mapping_concepts = [item for item in seed["concepts"]
+                        if item["domain_id"] == "lean_notation_mapping"]
+    mapping_labels = [item for item in seed["labels"]
+                      if item.get("concept_id", "").startswith("lean_notation_mapping.")]
+    assert len(mapping_concepts) == 22
+    assert len(mapping_labels) == 20
+    assert all(item["status"] == "candidate" for item in mapping_concepts)
     for row in rows:
         concept = concepts[row["concept_id"]]
         label = labels[row["concept_id"]]
@@ -82,6 +89,7 @@ def test_lean_notation_mapping_preserves_classes_grades_and_gaps():
     assert any(row["lean_notation"] == "—" for row in rows)
     assert all(row["dictionary_source_line"] > 0 for row in rows)
     assert all(row["dictionary_row"].startswith("|") for row in rows)
+    assert grades == {"approximate": 11, "exact": 6, "ungraded": 5}
 
 
 
@@ -142,3 +150,24 @@ def test_panel_feed_exposes_all_lean_batteries_dictionary_rows():
         assert entry["dictionary_row"] == source_line.strip()
         assert entry["round_trip_verified"] is None
         assert entry["status"] == "candidate"
+    mapping_entries = [entry for entry in feed["entries"]
+                       if entry["family"] == "lean-notation-mapping"]
+    mapping_counts = Counter(entry["mapping_class"] for entry in mapping_entries)
+    grade_counts = Counter(entry["equivalence_grade"] for entry in mapping_entries)
+    assert len(mapping_entries) == 22
+    assert mapping_counts == {"matrices": 12, "vector_stores": 10}
+    assert grade_counts == {"approximate": 11, "exact": 6, "ungraded": 5}
+    mapping_family = next(item for item in feed["families"]
+                          if item["id"] == "lean-notation-mapping")
+    assert mapping_family["entry_count"] == 22
+    assert mapping_family["entries_included"] is True
+    assert sum(not entry["variants"] for entry in mapping_entries) == 2
+    for entry in mapping_entries:
+        path = ROOT / entry["provenance"]["path"]
+        line = path.read_text(encoding="utf-8").splitlines()[
+            entry["provenance"]["line"] - 1
+        ]
+        assert entry["dictionary_row"] == line.strip()
+        assert entry["grade"] in ("exact", "≈", "exact (monoid identity)",
+                                  "exact (formula)", "—", "≈")
+        assert entry["round_trip_verified"] is None

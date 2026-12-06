@@ -4,7 +4,7 @@
 
 `timerloggedout-spec/termux-monorepo` is the authoritative DoE control plane for the related organization repositories. The source repository owns the canonical tournament definitions, factor and treatment specifications, test-suite revisions, acceptance criteria, adjudication rules, and version history.
 
-The repositories owned by `Research-Astute` and `search-astute-ly` are execution replicas. They are intended to provide organization-local workflow adapters and runner capacity. They consume version-pinned instructions from the source control plane and return attributable evidence.
+`Research-Astute` is the confirmed organization-level Blacksmith candidate; the Nov 25 integration-mesh poll recorded a `blacksmith-sh` installation there. `Research-Astute/glowing-rotary-phone` is the designated Research Staging target. PR #5873 transferred the former `search-astute-ly` repositories to `AsAstraNeoNexus`; a current Blacksmith installation and repository-selection receipt for that destination remains pending. Selected organization repositories act as execution adapters, consuming version-pinned instructions from the source control plane and returning attributable evidence.
 
 The authority chain is:
 

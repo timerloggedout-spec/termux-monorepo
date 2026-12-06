@@ -16,7 +16,7 @@ The selected organization repositories are planned execution adapters, with sour
 Blacksmith's Quickstart makes managed runners available to GitHub organizations. Target organization-owned repositories for managed-runner execution. Install and authorize the Blacksmith GitHub App on each organization, then use the current runner label documented by Blacksmith:
 
 ```yaml
-runs-on: blacksmith-2vcpu-ubuntu-2604
+runs-on: blacksmith-4vcpu-ubuntu-2604
 ```
 
 Verify the label and organization eligibility in the selected organization workspace before enabling this template. Dashboard inspection confirmed both `Research-Astute` and `search-astute-ly` organization workspaces are accessible through the account selector. The personal `timerloggedout-spec` account context is distinct from an organization workspace; Blacksmith's managed-runner eligibility applies to organization repositories.

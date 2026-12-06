@@ -64,11 +64,12 @@ Organization adapters provide execution mechanics. The source repository remains
 
 Run the same approved input, suite revision, source SHA, candidate version, and output schema across:
 
-- **Incumbent lane:** the established personal self-hosted runner and its pinned configuration.
-- **Blacksmith lane:** the organization-managed runner and pinned image.
-- **Optional independent lanes:** only independently attributable OS, architecture, or treatment partitions.
+- **Incumbent runner lane:** GitHub-hosted `ubuntu-latest` on the public Research Staging repository.
+- **Blacksmith candidate lane:** organization-managed `blacksmith-4vcpu-ubuntu-2604`, matched to the public GitHub runner's 4-vCPU class.
+- **Owner-controlled self-host topology:** the Gravitee service-hosting pattern, currently executed on GitHub-hosted `ubuntu-latest`; record it as a workload treatment rather than a separate runner provider.
+- **Optional independent lanes:** independently attributable OS, architecture, or treatment partitions.
 
-Keep credentials, caches, and artifacts scoped to their execution lane. Start with one Blacksmith job per organization per comparison. Expand concurrency when the suite partitioning and evidence model justify it.
+Keep credentials, caches, and artifacts scoped to their execution lane. Start with one Blacksmith job per comparison. Expand concurrency when suite partitioning and evidence justify it. Record actual vCPU, memory, storage, image version, and any free runner-size upgrade in every receipt.
 
 ## Optimization and decision gate
 

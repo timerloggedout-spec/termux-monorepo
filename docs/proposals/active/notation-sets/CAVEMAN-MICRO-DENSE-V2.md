@@ -300,7 +300,8 @@ Seed registry: one nomenclature domain per shorthand domain
 as its symbolic label.
 
 **Machine ingestion (Linguist).** The two tables above are the source
-for the Matrice's `shorthand_lean` domain. Reconcile them with
+for the Matrice's `shorthand_lean` domain; the graded matrix/vector-store
+crosswalk is sourced separately from `LEAN-NOTATION-MAPPING.md`. Reconcile them with
 `seed.json` using `python3 scripts/linguist/matrice_search.py
 --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json
 sync-lean`. The importer preserves reviewed definitions and lifecycle

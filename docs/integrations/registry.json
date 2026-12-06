@@ -18,7 +18,10 @@
       "authority": "methodology-only",
       "write_boundary": "No provider writes; repository changes remain governed by proposal, review, and dual-gate policy.",
       "next_step": "Adopt the repository-local skill in collaborator workflows; verify the skill-quality lane on the current PR head.",
-      "sensitivity": "repository-metadata-only"
+      "sensitivity": "repository-metadata-only",
+      "architecture_category_ids": [
+        "requirements-and-change-analysis"
+      ]
     },
     {
       "id": "api-impact-mapper",
@@ -32,7 +35,10 @@
       "authority": "advisory-analysis-only",
       "write_boundary": "Consumes supplied diffs/specifications; no independent repository crawling, code mutation, or merge authority.",
       "next_step": "Build a PR workflow adapter with fixtures and explicit consumer/test/documentation impact evidence.",
-      "sensitivity": "public-source-and-repository-diff"
+      "sensitivity": "public-source-and-repository-diff",
+      "architecture_category_ids": [
+        "requirements-and-change-analysis"
+      ]
     },
     {
       "id": "domino-data-lab",
@@ -46,7 +52,11 @@
       "authority": "experiment-evidence-provider",
       "write_boundary": "No project, dataset, job, model, or deployment writes until authentication, scope, budget, and approval are explicitly validated.",
       "next_step": "Map existing research/data contracts and verify a supported API/auth path before adapter implementation.",
-      "sensitivity": "research-data-and-model-metadata"
+      "sensitivity": "research-data-and-model-metadata",
+      "architecture_category_ids": [
+        "research-intelligence",
+        "deployment-runtime-hosting"
+      ]
     },
     {
       "id": "empiriolabs-ai",
@@ -60,7 +70,11 @@
       "authority": "model-output-as-attributed-observation",
       "write_boundary": "Bound model calls by explicit task scope, model allowlist, token/credit ceiling, timeout, and provenance; outputs do not self-authorize code changes.",
       "next_step": "Design a provider-neutral model-run manifest and cost/evidence adapter.",
-      "sensitivity": "prompt-and-research-data"
+      "sensitivity": "prompt-and-research-data",
+      "architecture_category_ids": [
+        "provider-model-discovery",
+        "request-routing-gateway"
+      ]
     },
     {
       "id": "tldraw",
@@ -74,7 +88,10 @@
       "authority": "visual-projection-only",
       "write_boundary": "Boards are not canonical source; approved models and source-linked exports must remain reviewable in the repository.",
       "next_step": "Define source-linked architecture board and Mermaid/D3/SVG export/reconciliation workflow.",
-      "sensitivity": "architecture-and-project-metadata"
+      "sensitivity": "architecture-and-project-metadata",
+      "architecture_category_ids": [
+        "collaboration-coordination"
+      ]
     },
     {
       "id": "cache-stats",
@@ -88,7 +105,11 @@
       "authority": "local-runtime-measurement-only",
       "write_boundary": "Do not infer repository-wide or CI cache metrics from local Windows runtime observations.",
       "next_step": "Specify privacy-safe aggregate metrics and map only verified measurements into ATES/WTCV.",
-      "sensitivity": "aggregate-usage-metadata"
+      "sensitivity": "aggregate-usage-metadata",
+      "architecture_category_ids": [
+        "telemetry-retention-interoperability",
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "alloy",
@@ -102,7 +123,10 @@
       "authority": "domain-specific-observation-provider",
       "write_boundary": "Read-only evidence lane by default; mission execution, device configuration, and physical-world actions require explicit scoped authorization.",
       "next_step": "Define a segregated robotics/edge research lane and data classification before ingestion.",
-      "sensitivity": "device-and-mission-data"
+      "sensitivity": "device-and-mission-data",
+      "architecture_category_ids": [
+        "edge-and-physical-systems"
+      ]
     },
     {
       "id": "klaviyo",
@@ -116,7 +140,10 @@
       "authority": "communications-provider-only",
       "write_boundary": "No marketing profile creation or campaign send from GitHub identities by default; require explicit opt-in, lawful basis, unsubscribe handling, and campaign approval.",
       "next_step": "Keep deferred until an explicit consent-based release/research communications use case is approved.",
-      "sensitivity": "personal-and-marketing-data"
+      "sensitivity": "personal-and-marketing-data",
+      "architecture_category_ids": [
+        "consent-based-communications"
+      ]
     },
     {
       "id": "context7",
@@ -130,7 +157,11 @@
       "authority": "upstream-documentation-reference",
       "write_boundary": "Read-only documentation retrieval. Pin library IDs and versions; never treat snippets as authority over the installed dependency lock or source.",
       "next_step": "Add a bounded documentation lookup workflow for changed dependencies, pinned to package versions and recorded with source references.",
-      "sensitivity": "public-documentation"
+      "sensitivity": "public-documentation",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication",
+        "research-intelligence"
+      ]
     },
     {
       "id": "mintlify",
@@ -144,7 +175,10 @@
       "authority": "repository-source-plus-mintlify-publication",
       "write_boundary": "Repository docs and docs.json remain canonical. Do not publish from this audit; changes must land through the repository review path.",
       "next_step": "Expose the integration portfolio in docs.json navigation and reconcile Agent Ready findings through the repository-backed docs workflow.",
-      "sensitivity": "public-documentation-and-deployment-metadata"
+      "sensitivity": "public-documentation-and-deployment-metadata",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication"
+      ]
     },
     {
       "id": "devin-deepwiki",
@@ -158,7 +192,10 @@
       "authority": "provider-generated-discovery-only",
       "write_boundary": "Names-only secret references. Keep DEVIN_API_KEY separate from DEEPWIKI_TOKEN and DEEPWIKI_LLM_API_KEY. No credential values in repository docs, issues, logs, or artifacts.",
       "next_step": "Observe a bounded reconcile-devin-wiki-access run and verify redacted per-branch status plus org/effort variable readiness.",
-      "sensitivity": "restricted-credential-presence-metadata"
+      "sensitivity": "restricted-credential-presence-metadata",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication"
+      ]
     },
     {
       "id": "deepwiki-com",
@@ -172,7 +209,10 @@
       "authority": "generated-external-discovery-only",
       "write_boundary": "Public DeepWiki MCP is read-only. No undocumented indexing API. UI refresh remains on the existing webWrapper/Jules campaign; do not bypass its assigned builder/evaluator separation.",
       "sensitivity": "public-generated-documentation",
-      "next_step": "Continue the existing issue #3346 refresh campaign through its assigned builder/evaluator process; verify the indexed commit and page freshness after the approved refresh completes."
+      "next_step": "Continue the existing issue #3346 refresh campaign through its assigned builder/evaluator process; verify the indexed commit and page freshness after the approved refresh completes.",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication"
+      ]
     },
     {
       "id": "mermaid-chart",
@@ -186,7 +226,11 @@
       "authority": "visualization-projection-only",
       "write_boundary": "Repository .mmd files remain canonical where adopted. External diagrams must link to a source SHA and must not replace source-controlled diagrams.",
       "next_step": "Create a source-linked portfolio diagram only when a dedicated diagram deliverable is accepted; keep Mermaid source in the repository.",
-      "sensitivity": "repository-architecture-metadata"
+      "sensitivity": "repository-architecture-metadata",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication",
+        "collaboration-coordination"
+      ]
     },
     {
       "id": "ahrefs",
@@ -200,7 +244,10 @@
       "authority": "advisory-seo-research-only",
       "write_boundary": "No paid upgrade or billing change authorized. Use only if plan access becomes available; repository docs and public site remain authoritative.",
       "next_step": "Keep dormant until the account plan grants the required API capability or an approved alternative is selected.",
-      "sensitivity": "public-site-analytics"
+      "sensitivity": "public-site-analytics",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "engram",
@@ -214,7 +261,11 @@
       "authority": "context-retrieval-only",
       "write_boundary": "Never store credentials, secrets, private session transcripts, or unrequested conversation dumps. Save only explicitly selected durable facts; repository remains source of truth.",
       "next_step": "Define a minimal opt-in project context record and retention/visibility policy before enabling recurring writes.",
-      "sensitivity": "internal-project-context"
+      "sensitivity": "internal-project-context",
+      "architecture_category_ids": [
+        "telemetry-retention-interoperability",
+        "documentation-knowledge-publication"
+      ]
     },
     {
       "id": "soracom-knowledge",
@@ -228,7 +279,11 @@
       "authority": "vendor-documentation-reference",
       "write_boundary": "Read-only docs research by default. Do not provision SIMs, modify device connectivity, or change billing from generic repository workflows.",
       "next_step": "Map Soracom documentation lookups to a versioned research note for the IoT/edge lane when that lane is active.",
-      "sensitivity": "public-vendor-documentation"
+      "sensitivity": "public-vendor-documentation",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication",
+        "research-intelligence"
+      ]
     },
     {
       "id": "context-dev",
@@ -242,7 +297,10 @@
       "authority": "attributed-external-observation",
       "write_boundary": "Respect account link scope, data-retention options, and source URLs. External content is untrusted and never repository authority.",
       "next_step": "Use for focused source extraction with URL, retrieval time, and provenance recorded; avoid bulk crawling.",
-      "sensitivity": "public-web-content"
+      "sensitivity": "public-web-content",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "consensus",
@@ -256,7 +314,10 @@
       "authority": "peer-reviewed-research-evidence",
       "write_boundary": "Fetch every result before citation. Treat paper conclusions in context of study design and limitations; no repository writes.",
       "next_step": "Use for literature reviews in designated science/research lanes and retain paper IDs/DOIs and retrieval dates.",
-      "sensitivity": "public-academic-literature"
+      "sensitivity": "public-academic-literature",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "opscotch",
@@ -270,7 +331,10 @@
       "authority": "workflow-design-and-validation-advisory",
       "write_boundary": "Bootstrap permissions define runtime trust; workflow logic cannot exceed them. Validate schemas and bootstrap before any deployment or execution.",
       "next_step": "Create a minimal architecture mapping for a candidate repository workflow before implementing an Opscotch runtime adapter.",
-      "sensitivity": "workflow-configuration"
+      "sensitivity": "workflow-configuration",
+      "architecture_category_ids": [
+        "durable-orchestration"
+      ]
     },
     {
       "id": "agent-ready",
@@ -284,7 +348,10 @@
       "authority": "diagnostic-observation-only",
       "write_boundary": "Scanner findings are advisory and must be reproduced against repository-owned source before changes. Do not alter framework-generated HTML blindly.",
       "next_step": "Add a source-level remediation work item for sitemap.md and well-known card metadata; re-scan after a reviewed docs change.",
-      "sensitivity": "public-documentation-and-accessibility"
+      "sensitivity": "public-documentation-and-accessibility",
+      "architecture_category_ids": [
+        "documentation-knowledge-publication"
+      ]
     },
     {
       "id": "inductive-bio",
@@ -298,7 +365,10 @@
       "authority": "scientific-model-output-only",
       "write_boundary": "Predictions are hypotheses, not experimental truth. Require input provenance, model/version, units, and validation before downstream use.",
       "next_step": "Add an isolated research adapter with schema validation and explicit model-version capture if the molecular research lane is activated.",
-      "sensitivity": "scientific-research-inputs"
+      "sensitivity": "scientific-research-inputs",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "temporal",
@@ -312,7 +382,10 @@
       "authority": "workflow-execution-engine-candidate",
       "write_boundary": "Workflow code must obey Temporal determinism and versioning constraints. No claim of a running Temporal cluster or deployed worker.",
       "next_step": "Reconcile with the existing temporal-langsmith-adapter proposal before creating duplicate work; select a bounded workflow use case.",
-      "sensitivity": "workflow-metadata"
+      "sensitivity": "workflow-metadata",
+      "architecture_category_ids": [
+        "durable-orchestration"
+      ]
     },
     {
       "id": "site-triage",
@@ -326,7 +399,11 @@
       "authority": "read-only-diagnostic-observation",
       "write_boundary": "DNS/TLS/HTTP diagnostics only by default. No DNS, certificate, hosting, or production configuration mutations.",
       "next_step": "Add a read-only diagnostic runbook and evidence schema for public service incidents.",
-      "sensitivity": "public-infrastructure-metadata"
+      "sensitivity": "public-infrastructure-metadata",
+      "architecture_category_ids": [
+        "deployment-runtime-hosting",
+        "telemetry-retention-interoperability"
+      ]
     },
     {
       "id": "ai-task-brief-builder",
@@ -340,7 +417,10 @@
       "authority": "requirements-normalization-advisory",
       "write_boundary": "Separate confirmed requirements from suggestions and unknowns. Do not invent acceptance criteria or authorize scope expansion.",
       "next_step": "Integrate brief output with proposal ITEMS.md generation using explicit evidence links and operator approval.",
-      "sensitivity": "internal-project-requirements"
+      "sensitivity": "internal-project-requirements",
+      "architecture_category_ids": [
+        "requirements-and-change-analysis"
+      ]
     },
     {
       "id": "google-calendar",
@@ -354,7 +434,11 @@
       "authority": "scheduling-projection-only",
       "write_boundary": "Read/write calendar actions require a user-directed scheduling task. Do not create or modify events as part of repository maintenance.",
       "next_step": "Document optional event-linking for project milestones, with least-privilege access and explicit event-write confirmation.",
-      "sensitivity": "personal-calendar-metadata"
+      "sensitivity": "personal-calendar-metadata",
+      "architecture_category_ids": [
+        "collaboration-coordination",
+        "durable-orchestration"
+      ]
     },
     {
       "id": "product-design",
@@ -368,7 +452,11 @@
       "authority": "design-research-and-prototype-advisory",
       "write_boundary": "Use the focused design skill and brief gate; no prototype or production UI change without an identified visual target and workflow authorization.",
       "next_step": "Document how Product Design audits and prototypes feed reviewed repository PRs without replacing source code.",
-      "sensitivity": "product-design-artifacts"
+      "sensitivity": "product-design-artifacts",
+      "architecture_category_ids": [
+        "collaboration-coordination",
+        "requirements-and-change-analysis"
+      ]
     },
     {
       "id": "precise-special-functions",
@@ -382,7 +470,10 @@
       "authority": "deterministic-computation-provider",
       "write_boundary": "Record function, precision, inputs, and output provenance. Validate numerical domains and precision requirements.",
       "next_step": "Add reproducible fixtures for scientific computations only when a repository consumer is identified.",
-      "sensitivity": "scientific-computation-inputs"
+      "sensitivity": "scientific-computation-inputs",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "flow-collaboration",
@@ -396,7 +487,10 @@
       "authority": "collaboration-work-item-projection",
       "write_boundary": "External task updates require a scoped user-directed operation. GitHub proposal registry remains the repository work authority.",
       "next_step": "Map Flow work items to proposal IDs and evidence links before any bidirectional sync.",
-      "sensitivity": "internal-collaboration-metadata"
+      "sensitivity": "internal-collaboration-metadata",
+      "architecture_category_ids": [
+        "collaboration-coordination"
+      ]
     },
     {
       "id": "tinyfish",
@@ -410,7 +504,10 @@
       "authority": "bounded-browser-observation-and-user-directed-actions",
       "write_boundary": "One user-directed website task per run. Never use for broad crawling; browser writes require explicit task scope and provenance. Do not silently retry timed-out runs.",
       "next_step": "Use only for named webWrapper workflows such as the existing DeepWiki refresh campaign, respecting assigned builder/evaluator ownership.",
-      "sensitivity": "website-session-data"
+      "sensitivity": "website-session-data",
+      "architecture_category_ids": [
+        "durable-orchestration"
+      ]
     },
     {
       "id": "manus",
@@ -424,7 +521,11 @@
       "authority": "delegated-research-and-task-execution",
       "write_boundary": "Dispatch bounded briefs with source requirements and cost limits. Verify returned artifacts independently; no automatic merge or deployment authority.",
       "next_step": "Map Manus tasks to proposal IDs and evidence artifacts, then compare output quality against existing manager-evaluation criteria.",
-      "sensitivity": "task-brief-and-research-data"
+      "sensitivity": "task-brief-and-research-data",
+      "architecture_category_ids": [
+        "research-intelligence",
+        "durable-orchestration"
+      ]
     },
     {
       "id": "sixtyfour-intelligence",
@@ -438,7 +539,10 @@
       "authority": "external-entity-research-only",
       "write_boundary": "Use only for legitimate, scoped company research. Avoid sensitive personal data and do not infer identity or sensitive attributes.",
       "next_step": "Define an explicit public-company/vendor research use case and privacy review before any adapter implementation.",
-      "sensitivity": "potentially-personal-or-commercial-data"
+      "sensitivity": "potentially-personal-or-commercial-data",
+      "architecture_category_ids": [
+        "research-intelligence"
+      ]
     },
     {
       "id": "workos",
@@ -452,7 +556,10 @@
       "authority": "identity-platform-control-plane-candidate",
       "write_boundary": "No account creation, SSO/Directory Sync changes, billing changes, or identity mutations performed. WorkOS account setup is an explicit provisioning prerequisite.",
       "next_step": "Create/attach a WorkOS dashboard account only through the supported setup flow, then inspect operations and scopes before integration.",
-      "sensitivity": "identity-and-access-control"
+      "sensitivity": "identity-and-access-control",
+      "architecture_category_ids": [
+        "identity-access-security"
+      ]
     },
     {
       "id": "langfuse",
@@ -466,7 +573,10 @@
       "authority": "observational-tracing-and-evaluation-candidate",
       "write_boundary": "Read-only/metadata-only by default. No prompt, completion, trace, dataset or customer-data export until privacy, retention, scope and redaction contracts are validated.",
       "next_step": "Verify official documentation for a pinned version, then implement sanitized fixtures and a bounded read-only adapter proof.",
-      "sensitivity": "prompt-and-trace-metadata"
+      "sensitivity": "prompt-and-trace-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "promptlayer",
@@ -480,7 +590,10 @@
       "authority": "observational-prompt-lifecycle-candidate",
       "write_boundary": "No prompt publication, mutation, external account write or raw prompt export. Validate API scopes, retention and redaction before runtime adapter.",
       "next_step": "Verify version pinning, prompt lineage, export and rollback from official documentation and a bounded fixture-backed test.",
-      "sensitivity": "prompt-and-request-metadata"
+      "sensitivity": "prompt-and-request-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "posthog",
@@ -494,7 +607,10 @@
       "authority": "observational-event-and-experiment-candidate",
       "write_boundary": "No user-level event ingestion, identity enrichment, feature-flag mutation or customer-data transfer until privacy, consent, retention and least-privilege scopes are validated.",
       "next_step": "Verify assignment/exposure semantics, export, cohort integrity and privacy controls; use synthetic fixtures first.",
-      "sensitivity": "event-and-experiment-metadata"
+      "sensitivity": "event-and-experiment-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "braintrust",
@@ -508,7 +624,10 @@
       "authority": "observational-evaluation-candidate",
       "write_boundary": "No dataset upload, prompt/completion transfer, scoring mutation or deployment until data classification, retention, scopes and cost ceiling are approved.",
       "next_step": "Verify dataset/version lineage, scorer reproducibility, experiment export and cost controls using sanitized fixtures.",
-      "sensitivity": "evaluation-dataset-and-score-metadata"
+      "sensitivity": "evaluation-dataset-and-score-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "weights-biases-models",
@@ -522,7 +641,10 @@
       "authority": "observational-experiment-lineage-candidate",
       "write_boundary": "Metadata-first. Preserve source SHA, run IDs, dataset/model/artifact versions and aggregate metrics. Artifact uploads, registry mutations and account writes require scoped authorization; credentials and private data stay in approved storage.",
       "next_step": "Map canonical EXPERIMENT and artifact lineage to W&B Models run/project/artifact identities with synthetic fixtures; verify export, retention, API scopes, reproducibility and cost.",
-      "sensitivity": "experiment-and-model-metadata"
+      "sensitivity": "experiment-and-model-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation"
+      ]
     },
     {
       "id": "wandb-weave",
@@ -536,7 +658,11 @@
       "authority": "observational-agent-tracing-compatibility",
       "write_boundary": "Metadata-first. Allowlist trace metadata, span/session/turn/step IDs, hashes and evaluator versions. Keep raw prompts, completions, private traces and customer data outside repository artifacts; account writes require separate scoped authorization.",
       "next_step": "Preserve existing W&B Weave trace compatibility; verify dual-ingestion parity and migration continuity to Agent Lens; reconcile the official successor-versus-complement wording; limit new Weave work to compatibility support.",
-      "sensitivity": "trace-and-evaluation-metadata"
+      "sensitivity": "trace-and-evaluation-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation",
+        "telemetry-retention-interoperability"
+      ]
     },
     {
       "id": "coreweave-agent-lens",
@@ -550,7 +676,12 @@
       "authority": "primary-agent-observability-successor-candidate",
       "write_boundary": "Metadata-first. Use synthetic fixtures while validating PII redaction, deployment, retention, export, account scope and cost. Keep raw customer traces and private payloads outside repository artifacts.",
       "next_step": "Validate Agent Lens OpenTelemetry/native ingestion, failure clustering, custom judges, evaluation-case curation, PII redaction, deployment/residency, export/retention/cost; verify trace continuity with existing Weave and confirm account-specific entitlement.",
-      "sensitivity": "production-agent-trace-metadata"
+      "sensitivity": "production-agent-trace-metadata",
+      "architecture_category_ids": [
+        "measurement-evaluation",
+        "telemetry-retention-interoperability"
+      ]
     }
-  ]
+  ],
+  "architecture_categories_ref": "architecture-categories.json"
 }

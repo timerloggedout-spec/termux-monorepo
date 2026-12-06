@@ -3,6 +3,8 @@
 **Purpose:** fair participant selection for CEEL and the DoE family.  
 **Status:** candidate comparison design; external account, deployment, and runtime validation remain pending.
 
+For cross-system architectural roles and an extensible comparison template, see [Architecture categories](ARCHITECTURE-CATEGORIES.md) and [Architecture category comparison](ARCHITECTURE-CATEGORY-COMPARISON.md).
+
 ## 1. Candidate matrix
 
 | Candidate | Proposed role | Evidence state | Required verification |

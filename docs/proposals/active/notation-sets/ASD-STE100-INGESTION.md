@@ -24,10 +24,10 @@ before storing or distributing dictionary entries.
    page locators and the original lexical fields.
 3. Run:
 
-   \`python scripts/linguist/import_asd_ste100.py /path/to/authorized-export.csv --format csv\`
+   `python scripts/linguist/import_asd_ste100.py /path/to/authorized-export.csv --format csv`
 
 4. The importer writes
-   \`data/private/asd-ste100-issue9.json\` by default. Override with \`--out\`
+   `data/private/asd-ste100-issue9.json` by default. Override with `--out`
    for a controlled local destination.
 5. Populate the SQLite Matrice from the normalized local records:
 
@@ -37,8 +37,8 @@ before storing or distributing dictionary entries.
    external vocabulary tables at
    `data/private/nomenclature-matrix-asd-ste100.sqlite`. Override paths with
    `--records` and `--out`.
-6. The Linguist Panel feed discovers that generated file and emits the
-   \`asd-ste100-vocabulary\` family. When the local corpus is absent, the feed
+6. The Linguist Panel feed discovers the normalized JSON and emits the
+   `asd-ste100-vocabulary` family. When the local corpus is absent, the feed
    emits the family metadata with zero enumerated entries and an explicit
    source-locality note.
 
@@ -46,17 +46,17 @@ Input columns:
 
 | Field | Meaning |
 |---|---|
-| \`term\` | Dictionary headword |
-| \`status\` | \`approved\` or \`unapproved\` |
-| \`part_of_speech\` | Source POS label |
-| \`approved_meaning\` | Meaning supplied by the source |
-| \`approved_alternatives\` | Approved alternatives for an unapproved term; separate with \`;\` or \`|\` |
-| \`example_ste\` | STE example, when supplied |
-| \`example_non_ste\` | Non-STE example, when supplied |
-| \`page\` | PDF page or source locator |
+| `term` | Dictionary headword |
+| `status` | `approved` or `unapproved` |
+| `part_of_speech` | Source POS label |
+| `approved_meaning` | Meaning supplied by the source |
+| `approved_alternatives` | Approved alternatives for an unapproved term; separate with `;` or `|` |
+| `example_ste` | STE example, when supplied |
+| `example_non_ste` | Non-STE example, when supplied |
+| `page` | PDF page or source locator |
 
 JSON input accepts the same fields as an array of records or an object with
-\`entries[]\`. JSONL accepts one record per line.
+`entries[]`. JSONL accepts one record per line.
 
 ## Matrice semantics
 
@@ -73,7 +73,7 @@ JSON input accepts the same fields as an array of records or an object with
 
 ## Local output and privacy boundary
 
-\`data/private/asd-ste100-issue9.json\` is ignored by Git. The importer marks
-its output \`distribution: local-only\`; the feed reads it when available and
+`data/private/asd-ste100-issue9.json` and `data/private/nomenclature-matrix-asd-ste100.sqlite` are ignored by Git. The importer marks
+its output `distribution: local-only`; the feed reads it when available and
 reports only family metadata when it is absent. Generated corpus entries,
 source PDF extracts, and examples stay in the authorized local environment.

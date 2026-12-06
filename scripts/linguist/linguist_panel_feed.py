@@ -138,7 +138,7 @@ FAMILY_DESCRIPTION = {
     "nomenclature-mappings": "Concept-to-concept mappings with SKOS-style relations and confidence.",
     "routing-notation": "Canonical routing/experiment notation vocabulary (topology, operators, evidence, experiment axes).",
     "archwiz-pointer-index": "ArchWiz pointer index: 16-hex hash to session/manifest references. Count-only in this feed — session data, not lexical mappings.",
-    "asd-ste100-vocabulary": "ASD-STE100 Issue 9 approved and unapproved vocabulary imported from an authorized local export; entries remain local-only and are never promoted automatically into Siglary classes.",
+    "asd-ste100-vocabulary": "ASD-STE100 Issue 9 approved and unapproved vocabulary imported from an authorized local export; entries remain local-only; Siglary class promotion requires separate Linguist review.",
 }
 
 DIRECTION_PANEL = {
@@ -514,7 +514,7 @@ def build(root: Path) -> dict:
             fid, "ASD-STE100 Issue 9 controlled vocabulary", "controlled-vocabulary",
             SOURCES["asd_ste100_manifest"], "definitional",
             SOURCES["asd_ste100_official"], 0, included=False,
-            note="authorized dictionary export has not been imported in this environment; "
+            note="authorized dictionary export awaits local import in this environment; "
                  "run scripts/linguist/import_asd_ste100.py locally; lexical records "
                  "remain outside version control and the public feed")
 

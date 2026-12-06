@@ -47,7 +47,7 @@ class ASDSTE100ImporterTests(unittest.TestCase):
         self.assertEqual([], MODULE.validate_records(records))
         self.assertEqual("local-only", records["rights"]["distribution"])
         self.assertEqual(1, records["counts"]["approved_words"])
-        self.assertEqual("1", records["counts"]["entries"] if isinstance(records["counts"]["entries"], str) else str(records["counts"]["entries"]))
+        self.assertEqual(1, records["counts"]["entries"])
 
     def test_written_authority_requires_reference(self):
         with self.assertRaisesRegex(ValueError, "--authority-reference"):

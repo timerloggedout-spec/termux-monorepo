@@ -231,7 +231,8 @@ ASD-STE100 Simplified Technical English is registered as a controlled-language
 concept and external vocabulary in the canonical seed. Its Issue 9 dictionary
 contains approved and unapproved lexical records with part-of-speech and usage
 information. The Termux importer extracts the dictionary tables from the official
-PDF and feeds the existing Matrice search surface.
+PDF, materializes the canonical seed and lexical rows into a local SQLite
+Matrice database, and routes search through that relational vocabulary layer.
 
 The lexical payload remains Termux-local. The public seed carries source and
 vocabulary metadata; the Linguist Panel carries count-only family metadata.

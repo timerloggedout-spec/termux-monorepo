@@ -160,8 +160,9 @@ supports an official-source fetch:
 The poller validates the rights basis and either the official-source flag or a
 local PDF path resolved beneath the Termux home directory. The wrapper invokes
 the existing Matrice CLI, performs nomenclature and Siglary mandate validation,
-and returns approved/unapproved word counts in the task receipt. The PDF and
-normalized lexical corpus remain in Termux-local application data.
+and materializes the SQLite Matrice. The task receipt carries approved/unapproved
+word counts and count-check state. The PDF, normalized lexical corpus, and database
+remain in Termux-local application data.
 
 
 ## Activation sequence for the ASD-STE100 queue task

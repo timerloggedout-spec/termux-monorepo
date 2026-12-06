@@ -58,7 +58,7 @@ concurrency:
 jobs:
   baseline:
     name: Clone and attest source baseline
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
     steps:
       - name: Verify push event freshness
@@ -194,7 +194,7 @@ The DoE Tournaments authority adjudicates acceptance. Runner success records exe
 - Keep organization runner groups scoped to the DoE repositories that need them.
 - Keep secrets out of fork and pull-request execution paths.
 - Use immutable commit SHAs for official tournament evidence.
-- Keep personal self-hosted runners isolated from Blacksmith jobs and their caches.
+- Keep any owner-controlled self-hosted runner credentials, caches, and artifacts isolated from Blacksmith jobs.
 - Keep baseline and candidate artifacts separately named and attributable.
 - Review any workflow that executes repository-controlled scripts before granting write permissions.
 

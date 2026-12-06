@@ -15,6 +15,7 @@ systems of record — and nothing else:
   - docs/proposals/active/notation-sets/nomenclature-matrix/seed.json
   - docs/schemas/routing-notation.yaml
   - archwiz/pointer_index.json (count-only; session data, not lexical)
+  - authorized local ASD-STE100 Issue 9 export (local-only lexical records)
 
 Contract: docs/ops/LINGUIST-PANEL-FEED.md. Canonical registry: the
 family table in that contract names one source of truth per family;

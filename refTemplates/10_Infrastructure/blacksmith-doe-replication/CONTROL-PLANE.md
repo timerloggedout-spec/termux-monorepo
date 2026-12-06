@@ -76,7 +76,7 @@ Keep the Blacksmith free-trial lane active alongside the incumbent until the com
 
 Compare queue time, wall-clock duration, throughput, cache hit rate, failure/retry rate, resource use, and trial/steady-state cost. Repeat cohorts sufficiently to characterize variance and preserve immutable receipts for every run.
 
-The source DoE authority makes the keep/adopt/retire decision only after optimization, matched execution, and evidence adjudication. PR lifecycle state, architecture preference, or an isolated successful run does not substitute for that decision gate.
+The source DoE authority makes the keep/adopt/retire decision after optimization, matched execution, and evidence adjudication. PR lifecycle state, architecture preference, and isolated successful runs remain separate from that decision gate.
 
 ## Evidence integrity and security gates
 

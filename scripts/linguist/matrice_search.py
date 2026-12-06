@@ -316,6 +316,7 @@ def populate_matrix_db(data, seed_path, schema_path, db_path):
                 "vocabulary_entries": db.execute(
                     "SELECT COUNT(*) FROM vocabulary_entries").fetchone()[0],
             }
+        os.chmod(temp_path, 0o600)
         temp_path.replace(db_path)
         return result
     except Exception:

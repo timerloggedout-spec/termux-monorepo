@@ -147,7 +147,7 @@ Start the pilot in `Research-Astute/glowing-rotary-phone`, the designated Resear
 
 ## Free-trial optimization and cache leverage
 
-Keep the Blacksmith free trial active as a comparison candidate through the optimization cycle. Capture the live trial start/end dates, included runner minutes, eligible runner sizes, cache quota, concurrency limits, and any usage restrictions before scheduling benchmark cohorts. Treat vendor-published free allowances as hypotheses until verified in the live workspace.
+Keep the Blacksmith free trial active as a comparison candidate through the optimization cycle. Capture account-specific trial dates, remaining credits, cache usage, and repository selection from a live access receipt before scheduling cohorts. Public documentation provides 3,000 x64 2-vCPU minutes per organization per month; a 4-vCPU runner consumes credits at 2x. The published free allowance informs planning while the live account receipt establishes available capacity.
 
 Optimize the incumbent and Blacksmith lanes independently, then freeze identical source SHAs, suite revisions, inputs, and acceptance criteria. Compare queue time, wall-clock duration, throughput, cache hit rate, failure/retry rate, resource use, and trial/steady-state cost. Make a keep/adopt/retire decision only after matched runs and the evidence review are complete.
 

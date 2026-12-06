@@ -133,3 +133,12 @@ These records remain the source authority. The organization dispatch/receipt ada
 - The source GitHub App inventory records one installation limited to the source repository with read-only permissions. Organization repository writes through the current GitHub connector returned HTTP 403. The authenticated browser profile exposed repository controls, while the attempted security-remediation browser runs ended in execution failure or budget exhaustion. These attempts produced zero verified organization-repository changes.
 
 This inventory is a dated observation. Refresh repository IDs, heads, tree SHAs, access, and security findings before dispatching a tournament.
+
+
+## Ownership and access update — 2026-12-06
+
+- PR #5873 merged on 2026-12-02 and transferred the former search-astute-ly repositories to AsAstraNeoNexus. The Nov 25 installation observation remains historical evidence; the destination organization's current Blacksmith installation and repository-selection scope require a fresh receipt.
+- Research-Astute/glowing-rotary-phone is the public Research Staging repository and currently contains only its staging README. It is the designated pilot target for the matched runner workflow.
+- Research-Astute/manus-ui-research-hub is the integration hub. Its README constrains it to documentation, repository metadata, and local tests; it remains outside the runner benchmark.
+- The blacksmith-sh installation is recorded for Research-Astute by integration-mesh run https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45582407792. A successful benchmark workflow run in the staging repository will provide definitive repository-selection and runner-eligibility evidence.
+- The connected GitHub integration currently has read access to the staging repository metadata. Repository branch creation returned HTTP 403 Resource not accessible by integration; obtain approved Contents: write access before deploying the benchmark workflow.

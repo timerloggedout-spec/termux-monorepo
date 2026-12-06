@@ -117,7 +117,11 @@ class ASDSTE100ImporterTests(unittest.TestCase):
                     "SELECT term, lexical_status FROM vocabulary_entries ORDER BY term"
                 ).fetchall()
             self.assertEqual([("commence", "unapproved"), ("start", "approved")], rows)
-            env = dict(os.environ, ASD_STE100_DATA=str(local))
+            env = dict(
+                os.environ,
+                ASD_STE100_DATA=str(local),
+                LINGUIST_MATRICE_DB=str(database),
+            )
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/linguist/matrice_search.py"),
                  "search", "commence"],
@@ -133,6 +137,7 @@ class ASDSTE100ImporterTests(unittest.TestCase):
             )
             self.assertEqual(0, stats.returncode, stats.stderr)
             self.assertIn('"distribution": "local-only"', stats.stdout)
+            self.assertIn('"matrix_db_entries": 2', stats.stdout)
 
 
 if __name__ == "__main__":

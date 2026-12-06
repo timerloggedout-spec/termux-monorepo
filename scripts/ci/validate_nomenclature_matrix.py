@@ -89,7 +89,7 @@ def main():
     if errors:
         print("\n".join(f"ERROR: {e}" for e in errors), file=sys.stderr)
         return 1
-    print(f"OK: {len(data['concepts'])} concepts, {len(data['labels'])} labels, {len(data['mappings'])} mappings, {len(data['sources'])} sources (candidate data only)")
+    print(f"OK: {len(data['concepts'])} concepts, {len(data['labels'])} labels, {len(data['mappings'])} mappings, {len(data['sources'])} sources, {len(data.get('vocabularies', []))} vocabularies (candidate metadata)")
     return 0
 
 if __name__ == "__main__":

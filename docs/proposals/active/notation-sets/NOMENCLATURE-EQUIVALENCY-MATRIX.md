@@ -223,3 +223,24 @@ A label is a string attached to a concept. A mapping is an assertion connecting 
 - `near_synonym` / `related_term`: useful for discovery but not sufficient evidence for interchangeability.
 
 The implementation remains candidate-only. Source discovery by Wolfram, Parallel Search, Liner, Firecrawl, or SciSpace is a provenance lead; it does not independently promote a row. Scite was not used because its trial gate required a payment card, and no subscription was activated.
+
+
+## Mathematical notation register — candidate expansion (2026-12-06)
+
+Machine-readable import catalog: nomenclature-matrix/math-notation-catalog.json. The catalog contributes 110 concept records and 268 labels across 15 mathematical domains to the canonical seed.
+
+Coverage includes calculus and real analysis; multivariable and vector calculus; differential equations; algebra; linear algebra; probability; statistics; set theory; discrete mathematics; geometry; topology; optimization; number theory; and complex analysis.
+
+Run the deterministic import and validation sequence:
+
+```sh
+python3 scripts/linguist/matrice_search.py import-catalog docs/proposals/active/notation-sets/nomenclature-matrix/math-notation-catalog.json
+python3 scripts/linguist/matrice_search.py validate
+python3 scripts/ci/validate_nomenclature_matrix.py
+```
+
+Each concept carries domain-scoped symbolic labels, a plain-language label, and source provenance. Imported records remain candidate pending domain review.
+
+**Register boundary:** symbolic_notation is the mathematical dictionary class. Mathematical symbols are not automatically Siglary OPERATORS, GLYPHS, or CHORDS. A symbol may be shared across domains with distinct meanings; resolve it through domain_id and its definition. Siglary builders consume only reviewed/accepted records with an explicit class and register ruling. Preserve direction, order, type, and assumptions for convention-sensitive forms.
+
+The catalog importer performs deterministic batch admission, source/reference checks, same-domain exact-label collision screening, idempotent replay, and atomic seed replacement. Near-duplicate semantics and mathematical correctness remain domain-review decisions.

@@ -143,7 +143,7 @@ Use the following lane model in each organization DoE repository:
 | Blacksmith free-trial candidate benchmark | Measure the organization-managed 4-vCPU runner | Run on `blacksmith-4vcpu-ubuntu-2604` | Matched test inputs |
 | Owner-controlled self-host topology | Measure the Gravitee service-hosting pattern as a separate workload treatment | Current pattern uses `ubuntu-latest`; classify separately from runner-provider comparisons | Matched service contract |\n| Regression / matrix lanes | Independent OS, architecture, or suite partitions | Separate clones only where work is genuinely independent | Change-triggered |
 
-Each organization runs its own baseline and benchmark record. Keep the same source SHA, candidate version, suite revision, test inputs, and output schema across the two organizations.
+Start the pilot in `Research-Astute/glowing-rotary-phone`, the designated Research Staging repository, after confirming Blacksmith app repository selection. Record one source SHA, suite revision, input set, and output schema across both runner lanes.
 
 ## Free-trial optimization and cache leverage
 

@@ -64,7 +64,7 @@ The queue task kind linguist-matrice-asd-ste100 invokes the same wrapper with a 
 
 ## Primary references
 
-- ASD-STE100 Issue 9 copyright and special-usage-rights notice, PDF front matter, page 1.
+- ASD-STE100 Issue 9 copyright and special-usage-rights notice, PDF front matter, page 2.
 - ASD-STE100 Issue 9 dictionary introduction, Part 2, page 2-0-3.
 - ASD-STE100 official downloads page and official copy request.
 

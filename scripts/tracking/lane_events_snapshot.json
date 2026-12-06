@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-06T21:16:30Z",
+ "read_at": "2026-12-06T21:17:27Z",
  "status": "ok",
- "count": 133846,
+ "count": 133848,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "27baf8aeef327dceca8e062192bb550ddb63d5f2",
+   "occurred_at": "2026-12-06 21:16:41+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "32d397c9e4689bfa6e8540b9c143bc1b4dbc2874",
+   "occurred_at": "2026-12-06 21:16:17+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -811,7 +829,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "9459545d41a7affbe0ea5aaecd09cdbf6b89da42",
+   "head_sha": "9f12566752666f851e6a0fa3a0a9b6798ac72af2",
    "occurred_at": "2026-12-06 20:48:44+00"
   },
   {
@@ -820,7 +838,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "9f12566752666f851e6a0fa3a0a9b6798ac72af2",
+   "head_sha": "9459545d41a7affbe0ea5aaecd09cdbf6b89da42",
    "occurred_at": "2026-12-06 20:48:44+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "12f506e93b933caa0ece28b1e6afde7654d545e7",
    "occurred_at": "2026-12-06 19:54:19+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "12f506e93b933caa0ece28b1e6afde7654d545e7",
-   "occurred_at": "2026-12-06 19:53:39+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "12f506e93b933caa0ece28b1e6afde7654d545e7",
-   "occurred_at": "2026-12-06 19:53:23+00"
   }
  ]
 }

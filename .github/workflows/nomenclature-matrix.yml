@@ -12,6 +12,7 @@ on:
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/**'
       - 'scripts/ci/validate_nomenclature_matrix.py'
       - 'tests/test_nomenclature_matrix.py'
+      - 'scripts/linguist/**'
       - '.github/workflows/nomenclature-matrix.yml'
   workflow_dispatch:
 permissions:

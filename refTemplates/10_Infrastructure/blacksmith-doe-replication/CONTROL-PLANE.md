@@ -66,7 +66,7 @@ Run the same approved input, suite revision, source SHA, candidate version, and 
 
 - **Incumbent runner lane:** GitHub-hosted `ubuntu-latest` on the public Research Staging repository.
 - **Blacksmith candidate lane:** organization-managed `blacksmith-4vcpu-ubuntu-2604`, matched to the public GitHub runner's 4-vCPU class.
-- **Owner-controlled self-host topology:** the Gravitee service-hosting pattern, currently executed on GitHub-hosted `ubuntu-latest`; record it as a workload treatment rather than a separate runner provider.
+- **Fleet self-host plane:** owner-defined service surfaces reachable via GitHub Workflows and owner accounts; Gravitee selfhost is the reference implementation (ephemeral APIM stack on `ubuntu-latest` with image-cache and mesh-state handoff). Record the service plane separately from the physical runner label.
 - **Optional independent lanes:** independently attributable OS, architecture, or treatment partitions.
 
 Keep credentials, caches, and artifacts scoped to their execution lane. Start with one Blacksmith job per comparison. Expand concurrency when suite partitioning and evidence justify it. Record actual vCPU, memory, storage, image version, and any free runner-size upgrade in every receipt.

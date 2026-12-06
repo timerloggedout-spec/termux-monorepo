@@ -1,0 +1,24 @@
+name: Gravitee Fleet Self-Host Benchmark
+
+on:
+  push:
+    branches:
+      - ops/gravitee-selfhost-benchmark-20261206
+    paths:
+      - .github/workflows/gravitee-selfhost-benchmark.yml
+      - .github/workflows/gravitee-selfhost.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gravitee-selfhost-benchmark
+  cancel-in-progress: false
+
+jobs:
+  fleet-self-host:
+    name: Run owner-defined Gravitee self-host plane
+    uses: ./.github/workflows/gravitee-selfhost.yml
+    with:
+      apim_version: latest

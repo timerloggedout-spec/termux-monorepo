@@ -446,3 +446,16 @@ Source: `docs/ops/flywheel-comms/channels/cue-work-comms.jsonl`.
   (owner directive, 2026-12-03 06:18 PT, via ›03) → ALL
   collaborators…` — ⌖ scope + › hierarchy-path carrying
   the routing in 2 glyphs.
+
+
+## External controlled vocabulary — ASD-STE100 Issue 9
+
+The nomenclature seed registers ASD-STE100 as a candidate controlled-language
+concept and cites the official Issue 9 source. The relational Matrice schema
+adds `external_vocabularies` and `external_vocabulary_entries`: dictionary
+headwords remain lexical records with explicit approved/unapproved status,
+part of speech, alternatives, examples, and source page locators. The local
+SQLite builder rebuilds the Matrice from the canonical seed and imports the
+authorized dictionary records into that lexical layer. Lexical ingestion
+creates no inferred concept equivalence and no Siglary glyph, chord, or
+operator assignment. See [ASD-STE100 ingestion](ASD-STE100-INGESTION.md).

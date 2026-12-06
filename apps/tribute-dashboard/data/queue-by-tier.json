@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-06T07:49:17Z",
+ "generated_at": "2026-12-06T08:09:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 0,
-   "in_progress": 0,
+   "in_progress": 1,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-06T07:48:45Z",
+   "oldest_queued_at": "2026-12-06T08:08:21Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -30,21 +30,27 @@
    "tier": 4,
    "queued": 13,
    "in_progress": 17,
-   "oldest_queued_at": "2026-12-06T07:47:19Z",
+   "oldest_queued_at": "2026-12-06T08:07:36Z",
    "by_workflow_queued": {
-    "lane events recorder": 4,
-    "repo-tracking-collect": 1,
-    "Quota Dispatch Tree": 1,
-    "Agent Throughput Evidence": 4,
     "n8n SHE bridge": 1,
-    "quota-served-probe": 1,
-    "telemetry-ingest": 1
+    "repo-tracking-collect": 1,
+    "Gemini review after peers": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "PR production ledger": 1,
+    "CellCog review": 1,
+    "Sweep Accountability": 1,
+    "Workflow Surface Policy": 1,
+    "RECON INTEL discovery": 1,
+    "termux smoke": 1
    }
   }
  },
  "totals": {
   "queued": 14,
-  "in_progress": 19
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -112,12 +118,12 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
+  "explicit_total": 4,
   "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 10,

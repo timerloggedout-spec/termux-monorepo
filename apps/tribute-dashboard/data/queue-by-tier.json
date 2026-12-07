@@ -1,23 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-07T02:51:30Z",
+ "generated_at": "2026-12-07T03:04:17Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
+   "queued": 1,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-07T03:04:09Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1
+   }
+  },
+  "2": {
+   "tier": 2,
    "queued": 0,
    "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
-  },
-  "2": {
-   "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-07T02:50:15Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
   },
   "3": {
    "tier": 3,
@@ -28,25 +28,22 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-07T02:50:21Z",
+   "queued": 6,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-07T03:03:15Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Quota Dispatch Tree": 1,
-    "lane events recorder": 1,
-    "PR production ledger": 2,
-    "Repository development evaluation": 1,
-    "RECON INTEL discovery": 1,
-    "Workflow Surface Policy": 1,
-    "PR evidence evaluation": 1
+    "hark enqueue on failure": 1,
+    "Foresight Evidence Spine": 1,
+    "quota-analysis": 1,
+    "termux smoke": 1,
+    "telemetry-ingest": 1,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 20
+  "queued": 7,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -114,13 +111,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 28,
+  "default_t4": 21,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -1,6 +1,6 @@
 # Help-Wanted Living Status · with Tribute
 
-_Generated 2026-12-06T23:44:47Z UTC · receipts=3962 · foreign_open=7 · tributes=131_
+_Generated 2026-12-07T01:33:46Z UTC · receipts=3962 · foreign_open=7 · tributes=131_
 
 ## Tributes (contributor ledger)
 

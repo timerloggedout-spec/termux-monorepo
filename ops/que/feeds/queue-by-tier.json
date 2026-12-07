@@ -1,23 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-07T12:53:12Z",
+ "generated_at": "2026-12-07T13:06:40Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-07T13:06:23Z",
+   "by_workflow_queued": {
+    "repo gate": 1,
+    "Orchestration Regression Guard": 1
+   }
+  },
+  "2": {
+   "tier": 2,
    "queued": 0,
    "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
-  },
-  "2": {
-   "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-07T12:52:53Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
   },
   "3": {
    "tier": 3,
@@ -28,19 +29,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 11,
+   "queued": 13,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
+    "lane events recorder": 4,
+    "n8n SHE bridge": 1,
+    "quota-analysis": 1,
+    "que-cadence-kick": 1,
+    "Foresight Evidence Spine": 1,
+    "quota-allocation-planner": 1,
     "Quota Dispatch Tree": 1,
-    "DO Statement Style": 1,
+    "hark enqueue on failure": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
     "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 4,
-  "in_progress": 15
+  "queued": 15,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -109,12 +117,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 2,
-   "2": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 14,
+  "explicit_total": 4,
+  "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

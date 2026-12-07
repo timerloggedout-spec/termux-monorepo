@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-07T03:54:56Z",
+ "generated_at": "2026-12-07T04:22:28Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-07T03:54:48Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-07T03:54:16Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,22 +26,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
+   "queued": 3,
    "in_progress": 15,
-   "oldest_queued_at": "2026-12-07T03:54:40Z",
+   "oldest_queued_at": "2026-12-07T04:21:22Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "quota-usage-series-refresh": 1,
-    "hitl-control-plane-verify": 2,
-    "Agent Readability Source Contract": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-served-probe": 1,
-    "que-cadence-kick": 1
+    "Agent Throughput Evidence": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 11,
+  "queued": 3,
   "in_progress": 18
  },
  "wedged_ancient": [
@@ -115,13 +106,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 23,
+  "explicit_total": 3,
+  "default_t4": 18,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

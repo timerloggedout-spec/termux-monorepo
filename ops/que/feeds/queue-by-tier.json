@@ -1,23 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-07T16:55:14Z",
+ "generated_at": "2026-12-07T17:28:33Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 5,
    "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-07T17:28:23Z",
+   "by_workflow_queued": {
+    "repo gate": 2,
+    "PR scope guard": 2,
+    "Orchestration Regression Guard": 1
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-07T16:53:35Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -28,22 +30,40 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
-   "in_progress": 16,
+   "queued": 25,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
+    "PR production ledger": 1,
+    "Action Effectiveness Ledger": 1,
+    "Sweep Accountability": 1,
+    "Agent PR Jules Handoff": 1,
+    "Lane matrix event-driven inventory": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Repository development evaluation": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 2,
-    "Agent Throughput Evidence": 1,
-    "Workflow Surface Policy": 1
+    "termux smoke": 1,
+    "Workflow Surface Policy": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "DO Statement Style": 2,
+    "RECON INTEL discovery": 1,
+    "quota-analysis": 1,
+    "Foresight Evidence Spine": 1,
+    "Agent Readability Source Contract": 1,
+    "que-cadence-kick": 1,
+    "quota-served-probe": 1,
+    "graph-matrix-probe": 1,
+    "quota-allocation-planner": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 1,
+    "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 19
+  "queued": 30,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -111,13 +131,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
-   "2": 3,
+   "1": 6,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 24,
+  "explicit_total": 8,
+  "default_t4": 40,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

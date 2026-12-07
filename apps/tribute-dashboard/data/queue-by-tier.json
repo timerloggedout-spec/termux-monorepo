@@ -1,16 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-06T23:57:35Z",
+ "generated_at": "2026-12-07T00:26:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-06T23:57:26Z",
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-07T00:25:57Z",
    "by_workflow_queued": {
     "Orchestration Regression Guard": 1,
-    "PR scope guard": 2,
+    "PR scope guard": 1,
     "repo gate": 1
    }
   },
@@ -30,35 +30,38 @@
   },
   "4": {
    "tier": 4,
-   "queued": 19,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-06T23:57:27Z",
+   "queued": 24,
+   "in_progress": 13,
+   "oldest_queued_at": "2026-12-07T00:25:55Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-served-probe": 1,
     "Agent Readability Source Contract": 1,
+    "quota-allocation-planner": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "hitl-control-plane-verify": 1,
     "que-cadence-kick": 1,
+    "Foresight Evidence Spine": 1,
     "graph-matrix-probe": 1,
-    "quota-allocation-planner": 1,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
+    "quota-served-probe": 1,
+    "quota-analysis": 1,
+    "termux smoke": 2,
     "Action Effectiveness Ledger": 1,
-    "Repository development evaluation": 1,
-    "Agent PR Jules Handoff": 1,
-    "DO Statement Style": 1,
+    "Sweep Accountability": 1,
+    "PR production ledger": 2,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "PR production ledger": 1,
+    "Workflow Surface Policy": 1,
+    "Repository development evaluation": 1,
+    "DO Statement Style": 1,
     "DeepSeek CI \u2013 Agentic Automation": 1,
-    "CellCog review": 1,
-    "Lane matrix event-driven inventory": 1,
-    "RECON INTEL discovery": 1
+    "Agent PR Jules Handoff": 1,
+    "RECON INTEL discovery": 1,
+    "Peer review orchestrator": 1,
+    "PR evidence evaluation": 1
    }
   }
  },
  "totals": {
-  "queued": 23,
-  "in_progress": 16
+  "queued": 27,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -132,7 +135,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 34,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

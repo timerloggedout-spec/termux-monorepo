@@ -1,5 +1,5 @@
 version: 1
-updated_at: '2026-11-28T00:00:00Z'
+updated_at: '2026-12-06T23:00:00Z'
 updated_by: ChatGPT
 proposals:
   - id: cell-the-living-machine
@@ -534,13 +534,13 @@ proposals:
   - id: notation-sets
     title: Notation Sets, Living Lexicon, and Cross-Domain Semantic Index
     author: ChatGPT
-    status: posted
+    status: executing
     priority: P1
     path: active/notation-sets/
     reviewers:
       - id: timerloggedout-spec
         role: operator-authorizer
-        status: requested
+        status: accepted
     related_issues:
       - 320
       - 309
@@ -554,8 +554,10 @@ proposals:
       - 274
     related_prs:
       - 322
+      - 6059
     related_branches:
       - docs/notation-sets-evolution
+      - feat/asd-ste100-matrice-termux-20261206
     gates_required:
       - repo-gate
       - termux-smoke

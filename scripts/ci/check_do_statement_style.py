@@ -18,13 +18,13 @@ NEGATIVE_FIRST = re.compile(
 )
 IMPERATIVE = {
     "accept", "account", "allow", "add", "align", "apply", "assert", "audit", "bind", "build", "bump", "check", "clarify", "close",
-    "correct", "cover", "centralize", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
+    "correct", "cover", "centralize", "enable", "export", "format", "implement", "initialize", "invoke", "isolate", "link", "normalize",
     "parse", "pin", "rank", "recognize", "reject", "sort", "specify", "affirm",
-    "compare", "create", "define", "deploy", "document", "enforce", "expand", "fix", "gate",
-    "include", "inspect", "keep", "measure", "migrate", "move", "open", "preserve", "guard",
-    "publish", "record", "reconcile", "refresh", "refine", "register", "remove", "rename", "repair",
-    "replace", "require", "restore", "route", "run", "set", "snapshot", "split", "sync",
-    "test", "update", "use", "validate", "verify", "wire", "collect", "generate", "regenerate", "rebuild",
+    "compare", "create", "define", "deploy", "document", "enforce", "expand", "extend", "fix", "gate",
+    "include", "improve", "import", "ingest", "integrate", "inspect", "expose", "keep", "measure", "migrate", "move", "open", "populate", "preserve", "project", "guard",
+    "publish", "protect", "record", "reconcile", "refresh", "refine", "register", "rephrase", "report", "remove", "rename", "repair",
+    "replace", "require", "restore", "route", "run", "search", "set", "ship", "snapshot", "split", "store", "support", "sync",
+    "test", "update", "use", "validate", "verify", "watch", "wire", "collect", "generate", "regenerate", "rebuild",
 }
 STYLE_PATHS = [
     "AGENTS.md", "moniker.md", "CLAUDE.md", "GEMINI.md", "SKILLS.md",

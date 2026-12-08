@@ -60,7 +60,7 @@ tables and the nomenclature `seed.json`/`schema.sql` vocabularies.
   "contract": "docs/ops/LINGUIST-PANEL-FEED.md",
   "sources": { "<key>": "<repo path>", "...": "..." },
   "counts": {
-    "families": 15,
+    "families": 16,
     "entries_total": 7575,        // includes count-only families
     "entries_included": 288,      // entries actually enumerated
     "per_family": { "<family id>": 0 }
@@ -125,6 +125,14 @@ remain. Panel consumers should key on these:
   where `note` names the phrase `REV_MAP` actually decodes to).
 - **`null`** = round-trip does not apply (definitional/prose families,
   single characters whose ambiguity resolves only at token level).
+
+## ASD-STE100 controlled vocabulary projection
+
+The canonical Matrice seed registers ASD-STE100 Issue 9 and its rights record.
+The local importer stores lexical rows in the Termux user data directory.
+The panel emits the vocabulary family with `entries_included: false` and
+count-level metadata only; approved words, alternatives, examples, and page
+extracts stay local. The family count is zero until the collector finds a local corpus. The rights record is `docs/legal/licenses/ASD-STE100-ISSUE-9-2025.md`.
 
 ## Verified round-trip results (at first collection, master `c1bae36`)
 

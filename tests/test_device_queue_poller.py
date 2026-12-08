@@ -74,6 +74,10 @@ def sandbox(tmp_path, free_mb, with_queue_env=True):
     repo = tmp_path / "repo"
     (home / ".config/tmx-device").mkdir(parents=True)
     (repo / "scripts/termux").mkdir(parents=True)
+    (repo / "scripts/termux/devices").mkdir(parents=True)
+    (repo / "scripts/termux/devices/queue-allowlist.default.txt").write_text(
+        "heartbeat-only\nlinguist-matrice-asd-ste100\n"
+    )
     (repo / "scripts/termux-resource-snapshot.sh").write_text(
         f"#!/bin/sh\nprintf 'storage_available_mib={free_mb}\\nstatus=OK\\n'\n")
     (repo / "scripts/termux/run-deepagent-task.sh").write_text(
@@ -142,3 +146,79 @@ def test_missing_queue_env_exits_zero_silently(tmp_path):
     r = run_poller(home)
     assert r.returncode == 0
     assert r.stdout == "" and r.stderr == ""
+
+
+def queued_asd_task(payload, tid="dq-asd-ste100"):
+    return {
+        "id": tid,
+        "kind": "linguist-matrice-asd-ste100",
+        "role": "engineer",
+        "payload": json.dumps(payload),
+        "state": "queued",
+        "expires_at": future_iso(),
+    }
+
+
+def test_asd_ste100_official_fetch_runs_fixed_termux_handler_and_reports_counts(tmp_path):
+    stub = Stub()
+    tid = "dq-asd-ste100"
+    stub.tasks[tid] = queued_asd_task({
+        "fetch_official": True,
+        "rights_basis": "university-research-education",
+        "authority_reference": "",
+    })
+    srv, url = serve(stub)
+    try:
+        home, repo = sandbox(tmp_path, free_mb=5000)
+        wrapper = repo / "scripts/termux/linguist-matrice-asd-ste100.sh"
+        wrapper.write_text(
+            "#!/bin/sh\n"
+            "printf '%s\\n' \"$@\" > \"$HOME/asd-ste100-args.txt\"\n"
+            "printf '\"approved_words\":875\\n\"unapproved_words\":1274\\n\"count_check\":\"passed\"\\n'\n"
+        )
+        r = run_poller(home, url)
+        assert r.returncode == 0, r.stderr
+        assert stub.tasks[tid]["state"] == "done"
+        args = (home / "asd-ste100-args.txt").read_text().splitlines()
+        assert args == ["official", "university-research-education", ""]
+        note = stub.receipts[tid]["note"]
+        assert "asd-ste100-matrice" in note
+        assert "approved_words" in note and "unapproved_words" in note
+    finally:
+        srv.shutdown()
+
+
+def test_asd_ste100_queue_rejects_untrusted_local_path(tmp_path):
+    stub = Stub()
+    tid = "dq-asd-ste100-path"
+    stub.tasks[tid] = queued_asd_task({
+        "source_pdf": "/tmp/outside.pdf",
+        "rights_basis": "university-research-education",
+    }, tid)
+    srv, url = serve(stub)
+    try:
+        home, _ = sandbox(tmp_path, free_mb=5000)
+        r = run_poller(home, url)
+        assert r.returncode == 0, r.stderr
+        assert stub.tasks[tid]["state"] == "failed"
+        assert stub.receipts[tid]["note"] == "rejected:asd-ste100-payload-invalid"
+    finally:
+        srv.shutdown()
+
+
+def test_asd_ste100_queue_rejects_unrecognized_rights_basis(tmp_path):
+    stub = Stub()
+    tid = "dq-asd-ste100-rights"
+    stub.tasks[tid] = queued_asd_task({
+        "fetch_official": True,
+        "rights_basis": "public-domain",
+    }, tid)
+    srv, url = serve(stub)
+    try:
+        home, _ = sandbox(tmp_path, free_mb=5000)
+        r = run_poller(home, url)
+        assert r.returncode == 0, r.stderr
+        assert stub.tasks[tid]["state"] == "failed"
+        assert stub.receipts[tid]["note"] == "rejected:asd-ste100-payload-invalid"
+    finally:
+        srv.shutdown()

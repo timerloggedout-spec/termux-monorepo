@@ -45,6 +45,7 @@ footprint_mb() {
     git-sync) echo 100 ;;
     git-commit-push) echo 50 ;;
     shell-allowlisted) echo 25 ;;
+    linguist-matrice-asd-ste100) echo 75 ;;
     *) echo 1 ;;
   esac
 }
@@ -207,9 +208,63 @@ case "$KIND" in
     # Execute the allowlist file's own string, never the payload's copy.
     set +e; bash -c "${LINE#cmd:}" >"$WORK/shell.out" 2>&1; RC=$?; set -e
     make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json" ;;
+  linguist-matrice-asd-ste100)
+    python3 - "$WORK/payload.json" "$WORK" "$HOME" <<'PY' || reject "asd-ste100-payload-invalid"
+import json, os, sys
+from pathlib import Path
+payload = json.load(open(sys.argv[1], encoding="utf-8"))
+work = Path(sys.argv[2])
+home = Path(sys.argv[3]).resolve()
+fetch_official = payload.get("fetch_official") is True
+source_value = payload.get("source_pdf", "")
+if fetch_official:
+    source_value = "official"
+else:
+    source = Path(str(source_value)).expanduser()
+    try:
+        source = source.resolve(strict=True)
+    except Exception:
+        raise SystemExit(1)
+    if not source.is_file() or source.suffix.lower() != ".pdf":
+        raise SystemExit(1)
+    if os.path.commonpath((str(home), str(source))) != str(home):
+        raise SystemExit(1)
+basis = payload.get("rights_basis", "")
+allowed = {
+    "asd-member-association", "aia-aiac-member", "iccaia-member",
+    "customer-of-eligible-member", "defense-ministry", "airlines-for-america",
+    "airworthiness-authority", "university-research-education",
+    "written-asd-authority",
+}
+if basis not in allowed:
+    raise SystemExit(1)
+authority = payload.get("authority_reference", "")
+if not isinstance(authority, str) or len(authority) > 200 or any(ord(c) < 32 for c in authority):
+    raise SystemExit(1)
+if basis == "written-asd-authority" and not authority.strip():
+    raise SystemExit(1)
+(work / "asd_source_pdf").write_text(str(source_value), encoding="utf-8")
+(work / "asd_rights_basis").write_text(basis, encoding="utf-8")
+(work / "asd_authority_reference").write_text(authority, encoding="utf-8")
+PY
+    SOURCE_PDF="$(cat "$WORK/asd_source_pdf")"
+    RIGHTS_BASIS="$(cat "$WORK/asd_rights_basis")"
+    AUTHORITY_REFERENCE="$(cat "$WORK/asd_authority_reference")"
+    set +e
+    bash "$REPO_ROOT/scripts/termux/linguist-matrice-asd-ste100.sh" \
+      "$SOURCE_PDF" "$RIGHTS_BASIS" "$AUTHORITY_REFERENCE" \
+      >"$WORK/linguist.out" 2>"$WORK/linguist.err"
+    RC=$?
+    set -e
+    make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json"
+    if [ "$RC" -eq 0 ]; then
+      RECEIPT_NOTE="asd-ste100-matrice; $( (grep -E '"(approved_words|unapproved_words|count_check)"' "$WORK/linguist.out" || true) | tr '\n' ' ' | cut -c1-220)"
+    else
+      RECEIPT_NOTE="asd-ste100-matrice failed; $(tail -n 2 "$WORK/linguist.err" | tr '\n' ' ' | cut -c1-180)"
+    fi ;;
   *) reject "kind-unhandled" ;;
 esac
 
-send_receipt ""
+send_receipt "${RECEIPT_NOTE:-}"
 log "done $TASK_ID kind=$KIND"
 exit 0

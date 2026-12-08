@@ -52,3 +52,44 @@ CREATE INDEX IF NOT EXISTS idx_labels_concept ON labels(concept_id);
 CREATE INDEX IF NOT EXISTS idx_labels_text ON labels(text);
 CREATE INDEX IF NOT EXISTS idx_mappings_source ON mappings(source_concept_id);
 CREATE INDEX IF NOT EXISTS idx_mappings_target ON mappings(target_concept_id);
+
+
+-- External controlled vocabulary layer. The canonical seed owns metadata;
+-- the lexical payload is imported into Termux-local storage under its rights record.
+CREATE TABLE IF NOT EXISTS vocabularies (
+  vocabulary_id TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(source_id),
+  concept_id TEXT NOT NULL REFERENCES concepts(concept_id),
+  title TEXT NOT NULL,
+  edition TEXT NOT NULL,
+  release_date TEXT NOT NULL,
+  language TEXT NOT NULL,
+  source_pdf_sha256 TEXT,
+  source_pdf_size_bytes INTEGER CHECK(source_pdf_size_bytes IS NULL OR source_pdf_size_bytes >= 0),
+  count_check TEXT CHECK(count_check IN ('passed','diagnostic')),
+  expected_approved_words INTEGER NOT NULL CHECK(expected_approved_words >= 0),
+  expected_unapproved_words INTEGER NOT NULL CHECK(expected_unapproved_words >= 0),
+  local_store TEXT NOT NULL,
+  distribution TEXT NOT NULL CHECK(distribution = 'local-only'),
+  rights_record TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS vocabulary_entries (
+  entry_id TEXT PRIMARY KEY,
+  vocabulary_id TEXT NOT NULL REFERENCES vocabularies(vocabulary_id),
+  term TEXT NOT NULL,
+  display_term TEXT NOT NULL,
+  lexical_status TEXT NOT NULL CHECK(lexical_status IN ('approved','unapproved')),
+  part_of_speech TEXT NOT NULL,
+  approved_meaning TEXT,
+  meaning_or_alternatives TEXT,
+  approved_alternatives_json TEXT NOT NULL,
+  example_ste TEXT,
+  example_non_ste TEXT,
+  pdf_page INTEGER,
+  page_label TEXT,
+  rights_basis TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_vocabulary_entries_term
+  ON vocabulary_entries(term);
+CREATE INDEX IF NOT EXISTS idx_vocabulary_entries_status
+  ON vocabulary_entries(vocabulary_id, lexical_status);

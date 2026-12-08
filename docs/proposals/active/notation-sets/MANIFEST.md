@@ -4,17 +4,18 @@ title: "Notation Sets, Living Lexicon, and Cross-Domain Semantic Index"
 author: ChatGPT
 posted_at: 2026-08-22
 source: source.md
-status: posted
+status: executing
 priority: P1
 reviewers:
   - id: timerloggedout-spec
     role: operator-authorizer
-    status: requested
+    status: accepted
 related_issues: [320, 309, 182, 175, 126, 304, 196, 177, 208, 274, 1115]
-related_prs: [322, 324]
+related_prs: [322, 324, 6059]
 related_branches:
   - docs/notation-sets-evolution
   - docs/mintlify-notation-sets-page
+  - feat/asd-ste100-matrice-termux-20261206
 gates_required: [repo-gate, termux-smoke]
 ---
 
@@ -129,3 +130,27 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+## ASD-STE100 controlled vocabulary
+
+- Matrice concept and vocabulary metadata: `nomenclature-matrix/seed.json`
+- Relational vocabulary schema: `nomenclature-matrix/schema.sql`
+- Termux PDF importer: `../../../../scripts/linguist/asd_ste100.py`
+- Existing Matrice CLI extension: `../../../../scripts/linguist/matrice_search.py`
+- Termux runner and queue task: `../../../../scripts/termux/linguist-matrice-asd-ste100.sh`
+- Linguist Panel family: `asd-ste100-vocabulary` (count-only public projection)
+- Rights/source record: [ASD-STE100 Issue 9 — legal and licensing](../../../legal/licenses/ASD-STE100-ISSUE-9-2025.md)
+
+The dictionary parser retains approved/unapproved status, part of speech, meaning,
+alternatives, examples, and PDF page provenance. The lexical corpus is stored in
+Termux-local application data. Linguist reviews concept mappings and Siglary class
+assignments independently of dictionary ingestion.
+
+
+### 2026-12-06 — ASD-STE100 controlled vocabulary integration
+
+- Disposition: implementation PR opened; NSE-025 executing
+- Evidence: [PR #6059](https://github.com/timerloggedout-spec/termux-monorepo/pull/6059)
+- Commit marker: Implements: NSE-025
+- Notes: Registered ASD-STE100 Issue 9 as an external controlled vocabulary in the canonical Matrice seed and relational schema. Extended the existing Matrice CLI, Termux device queue, and Linguist Panel count-only projection. The full lexical corpus remains Termux-local under the rights record in docs/legal/licenses/.

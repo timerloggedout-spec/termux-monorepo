@@ -5,12 +5,34 @@ on:
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/**'
       - 'scripts/ci/validate_nomenclature_matrix.py'
       - 'tests/test_nomenclature_matrix.py'
+      - 'scripts/linguist/asd_ste100.py'
+      - 'scripts/linguist/matrice_search.py'
+      - 'scripts/linguist/requirements-asd-ste100.txt'
+      - 'scripts/linguist/tests/test_asd_ste100.py'
+      - 'scripts/ci/validate_nomenclature_matrix.py'
+      - 'docs/legal/licenses/**'
+      - 'docs/proposals/active/notation-sets/ITEMS.md'
+      - 'docs/proposals/active/notation-sets/MANIFEST.md'
+      - 'docs/proposals/active/notation-sets/NOMENCLATURE-EQUIVALENCY-MATRIX.md'
+      - 'docs/proposals/active/notation-sets/SIGLARY-STANDARD.md'
+      - 'docs/ops/LINGUIST-PANEL-FEED.md'
       - '.github/workflows/nomenclature-matrix.yml'
   pull_request:
     paths:
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/**'
       - 'scripts/ci/validate_nomenclature_matrix.py'
       - 'tests/test_nomenclature_matrix.py'
+      - 'scripts/linguist/asd_ste100.py'
+      - 'scripts/linguist/matrice_search.py'
+      - 'scripts/linguist/requirements-asd-ste100.txt'
+      - 'scripts/linguist/tests/test_asd_ste100.py'
+      - 'scripts/ci/validate_nomenclature_matrix.py'
+      - 'docs/legal/licenses/**'
+      - 'docs/proposals/active/notation-sets/ITEMS.md'
+      - 'docs/proposals/active/notation-sets/MANIFEST.md'
+      - 'docs/proposals/active/notation-sets/NOMENCLATURE-EQUIVALENCY-MATRIX.md'
+      - 'docs/proposals/active/notation-sets/SIGLARY-STANDARD.md'
+      - 'docs/ops/LINGUIST-PANEL-FEED.md'
       - '.github/workflows/nomenclature-matrix.yml'
   workflow_dispatch:
 permissions:
@@ -26,8 +48,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python scripts/ci/validate_nomenclature_matrix.py
+      - run: python3 scripts/ci/validate_siglary_mandate.py --base origin/master
       - run: python -m unittest tests/test_nomenclature_matrix.py
+      - run: python -m unittest discover -s scripts/linguist/tests -p 'test_asd_ste100.py'

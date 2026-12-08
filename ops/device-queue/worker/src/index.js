@@ -30,6 +30,7 @@ export const KINDS = [
   'git-sync',
   'shell-allowlisted',
   'heartbeat-only',
+  'linguist-matrice-asd-ste100',
 ];
 
 const PAYLOAD_MAX_BYTES = 4096;

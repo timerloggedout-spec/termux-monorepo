@@ -18,13 +18,14 @@ on:
           - git-sync
           - shell-allowlisted
           - heartbeat-only
+          - linguist-matrice-asd-ste100
       role:
         description: "Queue role the task is addressed to"
         type: string
         required: true
         default: engineer
       payload:
-        description: "Task payload as a JSON object string"
+        description: "JSON object; ASD-STE100 fields: fetch_official, rights_basis, authority_reference"
         type: string
         required: false
         default: "{}"

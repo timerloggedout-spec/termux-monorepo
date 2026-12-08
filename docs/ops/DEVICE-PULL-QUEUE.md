@@ -1,4 +1,4 @@
-# Device Pull-Queue — Runbook (P1, Phase 1)
+# Device Pull-Queue — Runbook (P1)
 
 The rendezvous that replaces push-based device tasking (SSH manifest + tunnel
 + opaque on-device scheduler) with a pull model: producers enqueue tasks to a
@@ -6,18 +6,15 @@ small Cloudflare Worker backed by D1; devices poll outbound HTTPS, claim one
 task atomically, run it locally, and post a receipt.
 
 **Design of record:** `docs/ops/P1-PULL-QUEUE-SPEC.md`.
-**Phase 1 (this document's code):** Worker + D1 schema + `queuectl` CLI +
-account-free tests. **Phase 2** (device poller, Termux job 43112) and
-**Phase 3** (Actions producer workflow) are separate follow-ups — nothing in
-Phase 1 touches a device or a workflow.
+**Current implementation:** Worker + D1 schema + queuectl CLI + Termux device poller + Actions producer workflow + account-free tests. The device poller executes fixed, allowlisted task handlers and posts receipts.
 
 ## Architecture
 
 ```
  producers                          rendezvous (Cloudflare Free)        devices
  ─────────                          ────────────────────────────          ───────
- Actions (Phase 3) ─POST /tasks──▶  Worker  ops/device-queue/worker/     Termux poller
- queuectl (owner)  ──POST /tasks──▶    │  D1: tasks + events ledger       (Phase 2)
+ Actions producer ─POST /tasks──▶  Worker  ops/device-queue/worker/     Termux poller
+ queuectl (owner)  ──POST /tasks──▶    │  D1: tasks + events ledger       Termux device
  chats             ──POST /tasks──▶    │  binding: DB                       │
                                        └──── GET /tasks/next (claim) ──────┘
                                              POST /tasks/:id/receipt
@@ -30,7 +27,7 @@ Key invariants:
 - Payloads are references, not blobs (≤ 4096 bytes, JSON). Larger artifacts
   live in the repo or R2 and are referenced by path/URL.
 - Task kinds are an allowlist: `deepagent-run`, `git-commit-push`, `git-sync`,
-  `shell-allowlisted`, `heartbeat-only`. No free-form remote shell in v1.
+  `shell-allowlisted`, `heartbeat-only`, `linguist-matrice-asd-ste100`. The ASD-STE100 handler runs a fixed local importer; payloads carry source metadata and rights basis, while the runner command remains fixed. Free-form remote shell remains outside the task contract.
 - Claims carry a 45-minute lease. A reaper inside every claim request returns
   expired leases to `queued` (or `dead` at `max_attempts`) and marks
   TTL-expired queued tasks `expired`. No cron is required.
@@ -101,7 +98,7 @@ DEVICE_QUEUE_TOKEN=<producer value> \
 ```
 
 Distribute token values to their holders through the vault route only
-(Actions secret for the Phase 3 producer; each device's
+(Actions secret for the producer; each device's
 `~/.config/tmx-device/queue.env`, mode 600).
 
 ## Token rotation
@@ -146,3 +143,34 @@ A `dead` count above zero in `/health` means tasks exhausted their attempts —
 inspect them with `show`, fix the cause, and re-enqueue under a new
 `dedupe_key` (dead rows are terminal by design; they are the audit trail,
 not a retry queue).
+
+
+## ASD-STE100 Matrice task
+
+The allowlisted task kind linguist-matrice-asd-ste100 runs the fixed Termux
+wrapper at scripts/termux/linguist-matrice-asd-ste100.sh. The queue payload
+supports an official-source fetch:
+
+    {
+      "fetch_official": true,
+      "rights_basis": "university-research-education",
+      "authority_reference": ""
+    }
+
+The poller validates the rights basis and either the official-source flag or a
+local PDF path resolved beneath the Termux home directory. The wrapper invokes
+the existing Matrice CLI, validates the nomenclature seed and local vocabulary,
+and materializes the SQLite Matrice. CI runs the Siglary mandate validator. The task receipt carries approved/unapproved
+word counts and count-check state. The PDF, normalized lexical corpus, and database
+remain in Termux-local application data.
+
+
+## Activation sequence for the ASD-STE100 queue task
+
+1. Merge the implementation PR after CI approval.
+2. Deploy the updated Worker from ops/device-queue/worker with the existing owner-authenticated Wrangler deployment process.
+3. Run the Device Queue Install workflow with confirm set exactly to INSTALL after the bridge manifest reports fresh. The installer preserves the device allowlist and appends the ASD-STE100 task kind.
+4. Enqueue linguist-matrice-asd-ste100 through the Device Queue Enqueue workflow or queuectl, with fetch_official=true and an applicable rights_basis.
+5. Read the task receipt for approved/unapproved counts and the count-check result.
+
+The install workflow retains its fresh-bridge gate and existing device-token handling. The task handler writes the PDF and lexical records to Termux-local application data.

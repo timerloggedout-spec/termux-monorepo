@@ -1,0 +1,9 @@
+# Citations — Unique Games Theorem family
+
+Intake 2026-12-08 via Polylog video FPspja2HQ0s (companion intake: refTemplates/13_Third_Party_Refs/unique-games-sdp.md). All links verified live 2026-12-08.
+
+- **OpenAI (2026).** *The Unique Games Theorem.* Manuscript dated 2026-09-23; posted 2026-10-06, openai/math, pinned commit 3344da59991ed94f9ba711217b29c1d760badfa6. https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf — Claims proof of Khot's Unique Games Conjecture (2002): for every fixed ε, δ ∈ (0, 1/2), deterministic poly-time reduction from 3SAT to explicit unweighted Unique Games over K = F₂^s, completeness ≥ 1−ε, soundness ≤ δ. Lean formalization included. **Status: not peer reviewed**; Moshkovitz ECCC exposition TR26-353 (2026-11-28) states the conjecture was proved by OpenAI.
+- **Goemans, M. X. & Williamson, D. P.** *Improved Approximation Algorithms for Maximum Cut and Satisfiability Problems Using Semidefinite Programming.* JACM. https://math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf — SDP rounding, α_GW ≈ 0.878.
+- **Khot, S., Kindler, G., Mossel, E. & O'Donnell, R.** *Optimal Inapproximability Results for MAX-CUT and Other 2-Variable CSPs?* SIAM J. Comput. https://doi.org/10.1137/S0097539705447372 — UGC implies Max-Cut hardness at the Goemans–Williamson constant.
+- **Raghavendra, P. (2008).** *Optimal Algorithms and Inapproximability Results for Every CSP?* STOC 2008. https://www.cs.utexas.edu/~danama/courses/projection/raghavendra.pdf — Under UGC, the basic SDP relaxation gives the optimal approximation ratio for every CSP.
+- **Moshkovitz, D. (2026).** Exposition of the OpenAI proof, ECCC TR26-353 (2026-11-28); public talk: https://www.youtube.com/watch?v=de-CszI9YXc · Interview: https://vasekrozhon.substack.com/p/dana-moshkovitz-on-the-unique-games

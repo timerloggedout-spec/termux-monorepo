@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-08T11:43:27Z",
+ "read_at": "2026-12-08T11:45:30Z",
  "status": "ok",
- "count": 139149,
+ "count": 139150,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "0d6310c8e7302aa092f49e4bf61ac135ff4f268d",
+   "occurred_at": "2026-12-08 11:43:28+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -676,7 +685,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "a43bc56a379d917fe965cbf3d827d8e5ec0b4420",
+   "head_sha": "9a60a22b325e3928ccb8f8d83e0f94e023562504",
    "occurred_at": "2026-12-08 11:16:03+00"
   },
   {
@@ -685,7 +694,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "9a60a22b325e3928ccb8f8d83e0f94e023562504",
+   "head_sha": "a43bc56a379d917fe965cbf3d827d8e5ec0b4420",
    "occurred_at": "2026-12-08 11:16:03+00"
   },
   {
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "da35a7199780ad1084d21e1c3ab3e488fa46b44d",
    "occurred_at": "2026-12-08 10:10:21+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "54d25e5d9ce80e951ca048d14c02dd1a9f14b6aa",
-   "occurred_at": "2026-12-08 10:09:57+00"
   }
  ]
 }

@@ -10,3 +10,4 @@
 | DLM-006 | Pilot 1 contract: context routing x CedrLang compression | posted | factor levels from Linguist PRs #1607/#1642/#1679; outcomes: semantic fidelity, token density, decode failures |
 | DLM-007 | Pilot 2 contract: dispatch topology x quota policy | posted | dispatcher node verdict timing x max-parallel/max-busy; outcomes: queue delay, admission pauses, settled-build rate |
 | DLM-008 | Lane/artifact coverage ledger with dispositions | posted | Phase 1-2 deliverable; unknowns and blocked areas must be visible |
+| DLM-009 | Compare QUE #5646 methods M1–M9 against FLY-001–033 outcomes; publish DRAFT ARM for QDesk/DoE countersign | posted | docs/ops/flywheel-comms/SCORING-5646-NINE-METHOD-COMPARISON.md; ranked tables, 33-channel coverage, agreement/divergence, countersign gates |

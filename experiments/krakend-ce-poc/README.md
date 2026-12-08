@@ -6,7 +6,12 @@ Compare direct and KrakenD-proxied calls to the local mocker, `llm_api_hub`, and
 
 ## Pinned runtime and config
 
-Use image `krakend:3.0.6`. KrakenD CE 3.x requires config syntax `"version": 4`. The config references the official v3.0 JSON schema. CE 3.0 removes Go plugin support; this POC uses native components.
+Use image `krakend:3.0.6`. KrakenD CE 3.x requires config syntax `"version": 4`. The profiles reference the official v3.0 JSON schema. CE 3.0 removes Go plugin support; this POC uses native components.
+
+- `krakend.json`: transparent `no-op` pass-through profile with endpoint/client router rate limiting.
+- `krakend-qos.json`: JSON-encoded proxy profile with backend proxy rate limiting and circuit breakers enabled.
+
+KrakenD documents that `no-op` bypasses backend proxy-pipe features while retaining router-pipe features. Use the JSON profile for backend QoS experiments and the `no-op` profile for opaque payload fidelity.
 
 Upstreams in `krakend.json` are placeholders:
 - mocker: `http://host.docker.internal:9001/`
@@ -20,11 +25,11 @@ The sample MCP route assumes JSON-RPC POST at `/mcp`. Confirm the actual MCP tra
 ## Run
 
 ```bash
-docker run --rm --name krakend-poc \
+docker run --detach --name krakend-poc \
   --add-host=host.docker.internal:host-gateway \
   -p 8080:8080 \
   -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
-  krakend:3.0.6
+  krakend:3.0.6 run --config /etc/krakend/krakend.json
 
 # Validate with the pinned CE runtime
 docker run --rm --add-host=host.docker.internal:host-gateway \
@@ -33,7 +38,8 @@ docker run --rm --add-host=host.docker.internal:host-gateway \
 
 export POC_AUTH_TOKEN='short-lived-test-token'
 python3 harness.py --target all --mode both --order direct-first \
-  --requests 50 --concurrency 1 --container krakend-poc
+  --requests 50 --warmup-requests 10 --concurrency 1 \
+  --min-interval-ms 125 --container krakend-poc
 ```
 
 Set `MOCKER_DIRECT_URL`, `LLM_API_HUB_DIRECT_URL`, and `MCP_DIRECT_URL` to override direct URLs. Set `KRAKEND_BASE_URL` to override the gateway URL. The harness records response hashes and metadata, never response bodies or bearer-token values. Use the `--order` option to alternate which path runs first across measurement blocks.

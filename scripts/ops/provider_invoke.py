@@ -30,6 +30,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -158,9 +159,12 @@ def authorize_invocation(
     if now.tzinfo is None or now.utcoffset() is None:
         return None, "invalid_guard_clock"
     now = now.astimezone(dt.timezone.utc)
-    if provider not in research_providers.ENDPOINTS:
+    if (not isinstance(provider, str) or not provider or
+            not isinstance(secret_names, (tuple, list)) or not secret_names or
+            any(not isinstance(name, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", name)
+                for name in secret_names)):
         return None, "provider_not_admitted"
-    if not isinstance(model, str) or not research_providers._valid_model(model):
+    if not isinstance(model, str) or not research_providers._valid_exact_model(model):
         return None, "explicit_exact_model_required"
 
     try:
@@ -169,7 +173,7 @@ def authorize_invocation(
         return None, exc.code
     matches = [entry for entry in policy.get("entries", [])
                if isinstance(entry, dict) and entry.get("provider") == provider and entry.get("model") == model]
-    if len(matches) != 1 or not research_providers._entry_valid(matches[0]):
+    if len(matches) != 1:
         return None, "provider_model_admission_missing_or_ambiguous"
     admission = matches[0]
     try:
@@ -272,10 +276,12 @@ def main() -> int:
 
     provider = args.provider
     verdict = {"provider": provider, "ok": False, "diagnosis": "", "model": None,
-               "http": None, "latency_ms": None, "catalog_http": None}
+               "http": None, "latency_ms": None, "catalog_http": None,
+               "admission": {"status": "not_evaluated", "reason": None}}
     url, secret_names, catalog_url, note = resolve_provider(provider)
     if url is None:
         verdict["diagnosis"] = note or "unresolved provider"
+        verdict["admission"] = {"status": "blocked", "reason": "provider_endpoint_unresolved"}
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
 
@@ -311,18 +317,22 @@ def main() -> int:
     verdict["model"] = model
     if not model:
         verdict["diagnosis"] = "blocked: an explicit exact model is required"
+        verdict["admission"] = {"status": "blocked", "reason": "explicit_exact_model_required"}
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
     if isinstance(args.max_tokens, bool) or not 1 <= args.max_tokens <= MAX_TOKENS:
         verdict["diagnosis"] = f"blocked: max_tokens must be between 1 and {MAX_TOKENS}"
+        verdict["admission"] = {"status": "blocked", "reason": "invalid_max_tokens"}
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
 
     token, denial = authorize_invocation(provider, model, secret_names, args.quota_evidence_file)
     if denial:
         verdict["diagnosis"] = "blocked: " + denial
+        verdict["admission"] = {"status": "blocked", "reason": denial}
         print("INVOKE_VERDICT " + json.dumps(verdict))
         return 0
+    verdict["admission"] = {"status": "qualified", "reason": None}
     verdict["credential"] = next((name for name in secret_names if os.environ.get(name)), None)
 
     try:

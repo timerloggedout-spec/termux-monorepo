@@ -11,6 +11,7 @@ def candidate(**overrides):
         "provenance": {
             "declared_source": "llm-peers.yaml/model-success-matrix.yaml",
             "trusted": True,
+            "runtime_admission": {"status": "qualified", "reason": None},
         },
         "policy_enabled": True,
         "requires_current_sha": False,
@@ -47,6 +48,20 @@ def test_exhausted_quota_is_not_rankable():
     exhausted = candidate(usage=10)
     assert exhausted["eligible"] is False
     assert exhausted["exclusion"] == "soft budget exhausted (10/10)"
+
+
+def test_missing_current_proof_is_not_rankable_and_local_counter_is_labeled_soft_budget():
+    unknown = candidate(provenance={
+        "declared_source": "llm-peers.yaml/model-success-matrix.yaml",
+        "trusted": True,
+        "runtime_admission": {"status": "blocked", "reason": "quota_evidence_missing_or_invalid"},
+    })
+    assert unknown["eligible"] is False
+    assert unknown["production_admission"] == {
+        "status": "blocked", "reason": "quota_evidence_missing_or_invalid"
+    }
+    assert unknown["quota"]["kind"] == "local_soft_budget_not_provider_quota"
+    assert unknown["quota"]["source"] == "routing-counter"
 
 
 def test_missing_openrouter_catalog_blocks_nonlegacy_model():
@@ -126,6 +141,7 @@ def test_decision_is_observe_only_and_bounded():
     assert compact["recommendation"] is not None
     assert compact["candidates"][0]["effect"] == "read_only_analysis"
     assert compact["candidates"][0]["sha_binding"]["required"] is False
+    assert compact["candidates"][0]["production_admission"]["status"] == "qualified"
 
 
 def test_active_mode_is_rejected():

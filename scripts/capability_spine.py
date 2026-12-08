@@ -133,7 +133,20 @@ def make_candidate(
     elif usage >= limit:
         quota_reason = f"soft budget exhausted ({usage}/{limit})"
 
-    exclusion = gate_reason or availability_reason or quota_reason
+    runtime_admission = provenance.get("runtime_admission")
+    if not isinstance(runtime_admission, dict):
+        runtime_admission = {
+            "status": "unknown",
+            "reason": "exact provider/model/account free, USD-zero, and current-quota evidence not evaluated",
+        }
+    admission_status = runtime_admission.get("status")
+    admission_reason = runtime_admission.get("reason")
+    if admission_status != "qualified" and not admission_reason:
+        admission_reason = "exact provider/model/account free, USD-zero, and current-quota evidence not verified"
+
+    exclusion = gate_reason or availability_reason or quota_reason or (
+        None if admission_status == "qualified" else admission_reason
+    )
     if gate_reason or quota_reason:
         availability = "blocked"
 
@@ -172,7 +185,17 @@ def make_candidate(
             "current_sha": current_sha if requires_current_sha else None,
         },
         "availability": availability,
-        "quota": {"used": usage, "limit": limit, "headroom": round(quota_headroom, 4)},
+        "production_admission": {
+            "status": admission_status if admission_status in {"qualified", "blocked"} else "unknown",
+            "reason": admission_reason if admission_status != "qualified" else None,
+        },
+        "quota": {
+            "kind": "local_soft_budget_not_provider_quota",
+            "source": "routing-counter",
+            "used": usage,
+            "limit": limit,
+            "headroom": round(quota_headroom, 4),
+        },
         "repository_evidence": {
             "kind": "historic_3l0_prior" if success_entry else "missing",
             "sample_count": 0,
@@ -254,6 +277,7 @@ def compact_envelope(decision: dict[str, Any]) -> dict[str, Any]:
                 "provenance": candidate["provenance"],
                 "sha_binding": candidate["sha_binding"],
                 "availability": candidate["availability"],
+                "production_admission": candidate["production_admission"],
                 "eligible": candidate["eligible"],
                 "exclusion": candidate["exclusion"],
                 "quota": candidate["quota"],

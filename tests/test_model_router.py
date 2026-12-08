@@ -130,6 +130,7 @@ def test_main_routing_decision_openrouter(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("HAS_GEMINI", "false")
     monkeypatch.setenv("COUNTER_DIR", str(tmp_path))
     monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified", "reason": None})
 
     # Create mock success matrix
     matrix_content = """
@@ -181,6 +182,7 @@ def test_main_emits_observe_decision_without_changing_legacy_selection(tmp_path,
     monkeypatch.setenv("HAS_GEMINI", "false")
     monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "true")
     monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified", "reason": None})
     matrix_file = tmp_path / "model-success-matrix.yaml"
     matrix_file.write_text(
         "models:\n  \"google/gemma-4-31b-it:free\":\n    elo: 1300\n    role_suitability:\n      triage: 1.3\n"
@@ -212,6 +214,7 @@ def test_observe_feature_gate_keeps_execution_route_and_marks_decision_disabled(
     monkeypatch.setenv("HAS_GEMINI", "true")
     monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "false")
     monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified", "reason": None})
     output_file = tmp_path / "github_output.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output_file))
 
@@ -232,6 +235,7 @@ def test_stale_target_sha_fails_closed_in_observe_decision_only(tmp_path, monkey
     monkeypatch.setenv("TARGET_SHA", "a" * 40)
     monkeypatch.setenv("CURRENT_SHA", "b" * 40)
     monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    monkeypatch.setattr(mr, "current_route_admission", lambda provider, model: {"status": "qualified", "reason": None})
     output_file = tmp_path / "github_output.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output_file))
 
@@ -242,6 +246,33 @@ def test_stale_target_sha_fails_closed_in_observe_decision_only(tmp_path, monkey
     assert '"exclusion":"current-SHA gate is missing or stale"' in outputs
     assert "provider=gemini" in outputs
     assert "skip=false" in outputs
+
+
+def test_catalog_availability_without_current_proof_blocks_execution(tmp_path, monkeypatch):
+    monkeypatch.setenv("ROLE", "triage")
+    monkeypatch.setenv("HAS_OMNI", "false")
+    monkeypatch.setenv("HAS_OPENROUTER", "true")
+    monkeypatch.setenv("HAS_GEMINI", "false")
+    monkeypatch.setenv("CAPABILITY_SPINE_OBSERVE", "false")
+    monkeypatch.setattr(mr, "COUNTER_DIR", str(tmp_path))
+    matrix_file = tmp_path / "model-success-matrix.yaml"
+    matrix_file.write_text("models:\n  \"google/gemma-4-31b-it:free\":\n    elo: 1300\n")
+    original_parse_yaml = mr.parse_yaml
+    monkeypatch.setattr(mr, "parse_yaml", lambda path: original_parse_yaml(str(matrix_file)) if "success" in path else {})
+    monkeypatch.setattr(
+        mr,
+        "fetch_openrouter_free_models_cached_with_source",
+        lambda: (["google/gemma-4-31b-it:free"], "live"),
+    )
+    output_file = tmp_path / "github_output.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output_file))
+
+    mr.main()
+
+    outputs = output_file.read_text()
+    assert "provider=none" in outputs
+    assert "skip=true" in outputs
+    assert "admission_state=blocked" in outputs
 
 
 def test_path_traversal_prevention(tmp_path, monkeypatch):

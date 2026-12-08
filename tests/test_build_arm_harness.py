@@ -90,3 +90,34 @@ def test_census_marker_empty_and_absent_are_distinguishable(monkeypatch):
     loop = absent["checks"]["agent_loop"]
     assert loop["marker_state"] == "absent"
     assert loop["final_reply_excerpt"] == "I could not read the file."
+
+
+def test_malformed_cadence_shapes_fail_closed_without_raising():
+    shapes = [
+        None,
+        [],
+        {"schema": "pool-cadence/v1", "census": ["bad"], "sources": ["bad"],
+         "ledger_read": ["bad"], "pool": ["bad"], "arms": None},
+    ]
+    for shape in shapes:
+        allowed, reason = harness.cadence_gate(
+            "baseten-gpt-oss", shape,
+            registry_path=ROOT / "ops" / "dispatch" / "build-arms.json",
+            census_source_path=ROOT / "ops" / "que" / "feeds" / "arm-census.json",
+            quota_registry_path=ROOT / "ops" / "quota" / "registry.json",
+        )
+        assert allowed is False
+        assert reason.startswith("quota_unknown:")
+
+
+def test_checked_in_stale_pool_projection_is_not_selectable():
+    cadence = harness.load_cadence(ROOT / "ops" / "que" / "feeds" / "pool-cadence.json")
+    allowed, reason = harness.cadence_gate(
+        "baseten-gpt-oss", cadence,
+        registry_path=ROOT / "ops" / "dispatch" / "build-arms.json",
+        census_source_path=ROOT / "ops" / "que" / "feeds" / "arm-census.json",
+        quota_registry_path=ROOT / "ops" / "quota" / "registry.json",
+    )
+    assert allowed is False
+    assert "quota_unknown" in reason
+    assert "ledger_snapshot_unavailable_or_stale" in reason

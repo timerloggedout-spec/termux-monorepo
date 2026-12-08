@@ -4,12 +4,15 @@
 Intended chain (AGENT-TEAM-ORCHESTRATION / SCOUT-ROSTER):
 
   provider catalogs (OR|Felo|Omni)
-    → normalized eligible free/zero/trial rows
+    → catalog-eligible free/zero/trial discovery rows
+    → exact account/price/current-quota admission
     → model-router peer candidates (runtime pick)
     → invocation telemetry
     → MoneyBall/3L0 scoring (post-success; not runtime pick)
 
-Catalog is evidence + eligibility. MoneyBall does not pick the next HTTP model.
+Catalog data is discovery evidence only. Runtime eligibility additionally requires
+current exact account, USD-zero pricing, positive quota, and credentials. MoneyBall
+does not pick the next HTTP model.
 """
 from __future__ import annotations
 
@@ -114,6 +117,49 @@ def _pricing_classification(model_id: str, free: bool, access: str | None) -> st
     return "free_zero_price"
 
 
+def _runtime_admission(provider: str, model: str) -> dict[str, str | None]:
+    """Use the shared fail-closed gate; never infer entitlement from catalog data."""
+    try:
+        from scripts.ops.provider_invoke import authorize_invocation
+    except ImportError:
+        return {"status": "blocked", "reason": "shared_admission_gate_unavailable"}
+    env = SECRET_ENV.get(provider)
+    names = (env,) if isinstance(env, str) else tuple(env or ())
+    _, denial = authorize_invocation(
+        provider, model, names, os.environ.get("PROVIDER_QUOTA_EVIDENCE_FILE")
+    )
+    if denial:
+        return {"status": "blocked", "reason": denial}
+    return {"status": "qualified", "reason": None}
+
+
+def _apply_runtime_admission(doc: dict[str, Any]) -> dict[str, Any]:
+    catalog_rows = [dict(row) for row in doc.get("models") or []
+                    if isinstance(row, dict) and row.get("free")]
+    runtime_qualified: list[dict[str, Any]] = []
+    catalog_by_provider: dict[str, list[str]] = {}
+    runtime_by_provider: dict[str, list[str]] = {}
+    for row in catalog_rows:
+        provider, model = row.get("provider"), row.get("id")
+        if not isinstance(provider, str) or not isinstance(model, str):
+            continue
+        admission = _runtime_admission(provider, model)
+        row["runtime_admission"] = admission
+        catalog_by_provider.setdefault(provider, []).append(model)
+        if admission.get("status") == "qualified":
+            runtime_qualified.append(row)
+            runtime_by_provider.setdefault(provider, []).append(model)
+    doc["catalog_eligible"] = catalog_rows
+    # Compatibility alias for discovery-only consumers; route selection below
+    # intentionally reads runtime_qualified, never this catalog-only field.
+    doc["eligible"] = catalog_rows
+    doc["eligible_ids_by_provider"] = catalog_by_provider
+    doc["catalog_eligible_ids_by_provider"] = catalog_by_provider
+    doc["runtime_qualified"] = runtime_qualified
+    doc["runtime_qualified_ids_by_provider"] = runtime_by_provider
+    return doc
+
+
 def _row(provider: str, mid: str, free: bool, access: str | None, context_length: Any, raw_source: str) -> dict[str, Any]:
     return {
         "provider": provider,
@@ -205,7 +251,7 @@ def load_eligible(
                 cached["catalog_state"] = "cached"
                 cached["peer_limit"] = peer_limit
                 cached["min_peer_score"] = min_peer_score
-                return cached
+                return _apply_runtime_admission(cached)
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             pass
 
@@ -216,26 +262,17 @@ def load_eligible(
         states[p] = state
         all_rows.extend(rows)
 
-    eligible: list[dict[str, Any]] = []
-    by_p: dict[str, list[str]] = {}
-    for r in all_rows:
-        if not r.get("free"):
-            continue
-        eligible.append(r)
-        by_p.setdefault(r["provider"], []).append(r["id"])
-
     doc = {
         "schema": "live-catalog-feed/v1",
         "timestamp": time.time(),
         "catalog_state": "live" if any(s == "live" for s in states.values()) else "unavailable",
         "provider_states": states,
         "models": all_rows,
-        "eligible": eligible,
-        "eligible_ids_by_provider": by_p,
         "ttl_sec": ttl,
         "peer_limit": peer_limit,
         "min_peer_score": min_peer_score,
     }
+    _apply_runtime_admission(doc)
 
     try:
         cache_path.write_text(json.dumps(doc), encoding="utf-8")
@@ -247,8 +284,10 @@ def load_eligible(
             "timestamp": doc["timestamp"],
             "catalog_state": doc["catalog_state"],
             "provider_states": states,
-            "eligible_count": len(eligible),
-            "eligible_ids_by_provider": by_p,
+            "catalog_eligible_count": len(doc["catalog_eligible"]),
+            "catalog_eligible_ids_by_provider": doc["catalog_eligible_ids_by_provider"],
+            "runtime_qualified_count": len(doc["runtime_qualified"]),
+            "runtime_qualified_ids_by_provider": doc["runtime_qualified_ids_by_provider"],
             "ttl_sec": ttl,
             "peer_limit": peer_limit,
             "min_peer_score": min_peer_score,
@@ -260,8 +299,8 @@ def load_eligible(
 
 
 def peer_candidates_for_role(role: str, feed: dict[str, Any]) -> list[tuple[str, str]]:
-    """Build (provider, model) peers from live eligible, ranked for role."""
-    eligible = feed.get("eligible") or []
+    """Build runtime peers only from rows passing the exact admission gate."""
+    eligible = feed.get("runtime_qualified") or []
     ranked = rank_eligible(role, eligible)
     limit = feed.get("peer_limit")
     if not isinstance(limit, int):
@@ -281,9 +320,6 @@ def peer_candidates_for_role(role: str, feed: dict[str, Any]) -> list[tuple[str,
         out.append(key)
         if limit > 0 and len(out) >= limit:
             break
-    # Always allow omni auto aggregate if secret present
-    if _token("omni") and ("omni", "auto/best-free") not in seen:
-        out.insert(0, ("omni", "auto/best-free"))
     return out
 
 
@@ -293,8 +329,9 @@ if __name__ == "__main__":
         json.dumps(
             {
                 "state": feed.get("catalog_state"),
-                "eligible": len(feed.get("eligible") or []),
-                "by_provider": {k: len(v) for k, v in (feed.get("eligible_ids_by_provider") or {}).items()},
+                "catalog_eligible": len(feed.get("catalog_eligible") or []),
+                "runtime_qualified": len(feed.get("runtime_qualified") or []),
+                "by_provider": {k: len(v) for k, v in (feed.get("catalog_eligible_ids_by_provider") or {}).items()},
                 "provider_states": feed.get("provider_states"),
                 "ttl_sec": feed.get("ttl_sec"),
                 "peer_limit": feed.get("peer_limit"),

@@ -8,6 +8,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import urllib.error
 import urllib.request
@@ -17,6 +18,12 @@ BASE = "https://openrouter.ai/api/v1"
 MODEL = "liquid/lfm-2.5-2.6b:free"
 MAX_BYTES = 2 * 1024 * 1024
 TIMEOUT = 30
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts import provider_quota_service
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -62,11 +69,69 @@ def free_model(row):
             and all(zero(price) for price in pricing.values()))
 
 
+def _timestamp(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def quota_decision(observation, now=None):
+    """Validate one fresh observation from the established private quota reader."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None or now.utcoffset() is None:
+        return "quota_clock_unverified", False, False, False
+    now = now.astimezone(dt.timezone.utc)
+    if (not isinstance(observation, dict)
+            or observation.get("schema") != "provider-quota-service-observation/v1"
+            or observation.get("service_id") != "openrouter.key"
+            or observation.get("provider_family") != "openrouter"
+            or observation.get("source") != provider_quota_service.OPENROUTER_KEY_URL
+            or observation.get("scope") != "key:primary"
+            or observation.get("scope_status") != "credential_selected_key_account_identity_unverified"
+            or observation.get("status") != "observed"
+            or observation.get("request_quota") != "observed"):
+        return "quota_observation_unverified", False, False, False
+    signals = observation.get("signals")
+    if not isinstance(signals, dict) or signals.get("openrouter_is_free_tier") is not True:
+        return "free_account_unverified", False, False, False
+    used = signals.get("free_model_daily_used")
+    limit = signals.get("free_model_daily_limit")
+    remaining = signals.get("free_model_daily_remaining")
+    if any(type(value) is not int or value < 0 for value in (used, limit, remaining)) or limit <= 0 or used + remaining != limit:
+        return "free_model_quota_unverified", True, False, False
+    observed = _timestamp(observation.get("observed_at"))
+    valid_until = _timestamp(observation.get("valid_until"))
+    if (observed is None or valid_until is None or observed > now
+            or (now - observed).total_seconds() > 60 or valid_until <= now):
+        return "stale_or_expired_quota_evidence", True, False, False
+    if remaining <= 0:
+        return "free_model_quota_exhausted", True, True, False
+    return None, True, True, True
+
+
+def _apply_quota_observation(report, observation):
+    reason, free_account, quota_verified, positive = quota_decision(observation)
+    report.update(free_account_verified=free_account,
+                  free_model_quota_verified=quota_verified,
+                  positive_remaining_quota_verified=positive)
+    if isinstance(observation, dict) and isinstance(observation.get("observed_at"), str):
+        report["quota_observed_at"] = observation["observed_at"]
+    return reason
+
+
 def observe(token, execute=False):
-    report = {"schema": "provider-free-smoke/v1", "provider": "openrouter",
+    report = {"schema": "provider-free-smoke/v2", "provider": "openrouter",
               "credential_environment": "OPENROUTER_API_KEY", "credential_present": bool(token),
               "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-              "model": MODEL, "free_account_verified": False, "zero_price_verified": False,
+              "model": MODEL, "free_account_verified": False, "free_model_quota_verified": False,
+              "positive_remaining_quota_verified": False, "quota_observed_at": None,
+              "zero_price_verified": False,
               "inference_attempted": False, "inference_ok": False,
               "completion_requests": 0, "paid_fallback_allowed": False,
               "production_admission_changed": False, "reason": "explicit_smoke_not_requested"}
@@ -75,13 +140,13 @@ def observe(token, execute=False):
     if not token:
         report["reason"] = "missing_secret"
         return report
-    stage = "account"
+    stage = "quota"
     try:
-        account = request("/key", token).get("data")
-        if not isinstance(account, dict) or account.get("is_free_tier") is not True:
-            report["reason"] = "free_account_unverified"
+        first_quota = provider_quota_service.observe_service("openrouter.key", token, scope="key:primary")
+        quota_reason = _apply_quota_observation(report, first_quota)
+        if quota_reason:
+            report["reason"] = quota_reason
             return report
-        report["free_account_verified"] = True
         # Do not persist labels, balances, quotas, identifiers, or account responses.
         stage = "catalog"
         models = request("/models", token).get("data")
@@ -90,6 +155,14 @@ def observe(token, execute=False):
             report["reason"] = "exact_zero_price_model_unverified"
             return report
         report["zero_price_verified"] = True
+        # Re-read immediately before the POST: no reservation exists, and another
+        # job may consume the credential-scoped daily free-model request pool.
+        stage = "quota"
+        final_quota = provider_quota_service.observe_service("openrouter.key", token, scope="key:primary")
+        quota_reason = _apply_quota_observation(report, final_quota)
+        if quota_reason:
+            report["reason"] = quota_reason
+            return report
         payload = {"model": MODEL, "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
                    "max_tokens": 16, "stream": False,
                    "provider": {"allow_fallbacks": False, "require_parameters": True,

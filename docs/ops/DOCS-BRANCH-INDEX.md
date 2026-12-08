@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-06T15:40:14Z` UTC  
+**Generated:** `2026-12-08T18:26:30Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 347 docs-lane branch(es)
+**Count:** 348 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -41,6 +41,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/apk-signing`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/apk-signing) | `ab8f46a19100` | — | — | orphan lane |
 | [`docs/approxination-skill-competition-20261115`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/approxination-skill-competition-20261115) | `b03936910ddc` | [#5445](https://github.com/timerloggedout-spec/termux-monorepo/pull/5445)→`master` | — | PR without registry link |
 | [`docs/ar08-issue175-status-alignment`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ar08-issue175-status-alignment) | `7048b361fd1d` | — | — | orphan lane |
+| [`docs/architecture-category-catalogue-20261206`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/architecture-category-catalogue-20261206) | `5f04cb945217` | — | — | orphan lane |
 | [`docs/architecture-index`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/architecture-index) | `e11826295242` | — | — | orphan lane |
 | [`docs/architecture-index-cmdb-landed`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/architecture-index-cmdb-landed) | `17f110b31329` | — | — | orphan lane |
 | [`docs/architecture-index-uum-2026-10-28`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/architecture-index-uum-2026-10-28) | `9bd8781e0e8a` | — | — | orphan lane |

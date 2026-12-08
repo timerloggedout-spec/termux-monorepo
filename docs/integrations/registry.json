@@ -551,6 +551,20 @@
       "write_boundary": "Metadata-first. Use synthetic fixtures while validating PII redaction, deployment, retention, export, account scope and cost. Keep raw customer traces and private payloads outside repository artifacts.",
       "next_step": "Validate Agent Lens OpenTelemetry/native ingestion, failure clustering, custom judges, evaluation-case curation, PII redaction, deployment/residency, export/retention/cost; verify trace continuity with existing Weave and confirm account-specific entitlement.",
       "sensitivity": "production-agent-trace-metadata"
+    },
+    {
+      "id": "opik",
+      "name": "Opik",
+      "category": "open-source-llm-observability-and-evaluation",
+      "priority": "P1",
+      "discovery_state": "discovered",
+      "session_evidence": "Reviewed official comet-ml/opik source at commit 316de6f5b3a04e883048a944ba6e1d31b1401e50 (version 2.4.8), including README, root and component Apache-2.0 license files, and SECURITY.md. Open-source self-hosted authentication defaults to AUTH_ENABLED=false; runtime compatibility remains pending.",
+      "repo_skill_path": null,
+      "repo_adapter_state": "repo_adapter_planned",
+      "authority": "observational-tracing-and-evaluation-candidate",
+      "write_boundary": "Use synthetic or redacted traces; keep Opik observational while merge and promotion decisions remain repository-owned; store credentials and restricted payloads in approved runtime secret stores; place every OSS self-hosted deployment behind an authenticated reverse proxy, VPN, or trusted network boundary.",
+      "next_step": "Create timerloggedout-spec/opik_fork from the reviewed upstream source, add TERMUX-MONOREPO-ADAPTATION.md, pin the exact customized commit under refTemplates/smods/opik_fork, then validate license preservation, submodule integrity, OpenTelemetry/JSONL mapping, export, redaction, and supported-host resource requirements.",
+      "sensitivity": "sanitized-trace-and-evaluation-metadata"
     }
   ]
 }

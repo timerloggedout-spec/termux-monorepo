@@ -718,6 +718,77 @@
         "coreweave-forge",
         "candidate"
       ]
+    },
+    {
+      "id": "opik",
+      "kind": "external_platform",
+      "name": "Opik",
+      "lifecycle_state": "discovered",
+      "source": {
+        "source_type": "source_repository",
+        "locator": "https://github.com/comet-ml/opik",
+        "revision": "316de6f5b3a04e883048a944ba6e1d31b1401e50",
+        "observed_at": "2026-12-05T10:09:04Z"
+      },
+      "capabilities": [
+        {
+          "capability_id": "llm.trace.observability",
+          "status": "hypothesis"
+        },
+        {
+          "capability_id": "llm.experiment.evaluation",
+          "status": "hypothesis"
+        },
+        {
+          "capability_id": "llm.eval.dataset",
+          "status": "hypothesis"
+        },
+        {
+          "capability_id": "llm.eval.pytest",
+          "status": "hypothesis"
+        },
+        {
+          "capability_id": "llm.otel.ingestion",
+          "status": "hypothesis"
+        },
+        {
+          "capability_id": "agent.prompt.optimization",
+          "status": "hypothesis"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "opik-source-review-2026-12-05",
+          "status": "partial",
+          "reference": "https://github.com/comet-ml/opik/tree/316de6f5b3a04e883048a944ba6e1d31b1401e50",
+          "notes": "Official README, root and component Apache-2.0 license files, version.txt, and SECURITY.md inspected. Runtime, adapter, export, and Termux compatibility proof remain pending."
+        },
+        {
+          "evidence_id": "opik-oss-security-boundary",
+          "status": "partial",
+          "reference": "https://github.com/comet-ml/opik/blob/316de6f5b3a04e883048a944ba6e1d31b1401e50/SECURITY.md",
+          "notes": "Open-source self-hosted deployments default to AUTH_ENABLED=false; require an independently authenticated reverse proxy, VPN, or trusted network boundary."
+        }
+      ],
+      "owner": "integration-intelligence",
+      "internal_consumers": [
+        "doe-family",
+        "agent-evaluation-lane-registry",
+        "ates",
+        "integration-intelligence"
+      ],
+      "risk_notes": [
+        "Open-source self-hosted authentication is disabled by default; network boundary is mandatory.",
+        "Full multi-service platform uses Java, React/TypeScript, databases/caches, Docker, and Kubernetes; Android/Termux compatibility is unverified.",
+        "Repository adapter, account connection, export proof, and runtime evaluation remain pending."
+      ],
+      "tags": [
+        "llm-observability",
+        "agent-tracing",
+        "evaluation",
+        "foss",
+        "candidate"
+      ]
     }
   ],
   "edges": [
@@ -910,6 +981,30 @@
       "evidence_refs": [
         "https://docs.coreweave.com/products/wandb/weave"
       ]
+    },
+    {
+      "from": "opik",
+      "to": "doe-family",
+      "relationship": "measures",
+      "status": "hypothesis"
+    },
+    {
+      "from": "opik",
+      "to": "langfuse",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "opik",
+      "to": "phoenix",
+      "relationship": "competes_with",
+      "status": "hypothesis"
+    },
+    {
+      "from": "opik",
+      "to": "coreweave-agent-lens",
+      "relationship": "competes_with",
+      "status": "hypothesis"
     }
   ]
 }

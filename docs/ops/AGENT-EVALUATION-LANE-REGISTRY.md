@@ -20,6 +20,7 @@ External evaluators consume that evidence through bounded adapters.
 | **GAMUT benchmark** | factual completeness of open-ended generation | research benchmark for completeness/factuality cohorts | observational; benchmark-scoped |
 | Langfuse | traces, datasets, experiments, scores | hosted experiment/evaluation adapter; CEEL candidate | observational |
 | Phoenix | traces, evaluations, datasets, experiments | open/self-hosted experiment/evaluation adapter | observational |
+| Opik | open-source agent/LLM trace trees, datasets, experiments, LLM-as-a-judge, PyTest evaluation, prompt/agent optimization, and OpenTelemetry | separate FOSS observability/evaluation lane; compare on a frozen cohort | observational; auth boundary and runtime validation required |
 | Weights & Biases Models | experiment tracking, sweeps, artifacts, model/dataset lineage | supporting experiment metadata and model-version lineage | observational |
 | Weights & Biases Weave | existing agent traces, evaluations, datasets, OpenTelemetry/framework instrumentation | compatibility/transition surface; dual-ingestion continuity check | observational; new adapter work deferred |
 | CoreWeave Agent Lens | production trace analysis, failure clustering, monitors, custom judges, evaluation-case generation | primary successor candidate for production agent observability | observational; account entitlement pending |

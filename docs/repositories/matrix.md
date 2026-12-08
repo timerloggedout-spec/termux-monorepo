@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-07T15:27:17.418118Z`
+Observed: `2026-12-08T15:32:28.927086Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-12-07T15:27:17.418118Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (1):** `debpalash/VoiceStudio`
-- **Provenance changed (3):** `frappe/gantt` (issue, starred → starred), `gravitee-io/gravitee-api-management` (issue, starred → starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred, watching → owned, starred, watching)
+- **Added (1):** `debpalash/VoiceStudio`
+- **Removed (0):** —
+- **Provenance changed (0):** —
 
 ## Owned
 
@@ -1685,6 +1685,7 @@ Observed: `2026-12-07T15:27:17.418118Z`
 | [dappuniversity/chainlink_betting_game](https://github.com/dappuniversity/chainlink_betting_game) | starred | ai | medium | — |
 | [day-mon/sports-betting-ai](https://github.com/day-mon/sports-betting-ai) | starred | ai | medium | — |
 | [ddelmoli/rainbow24-sailing-sim](https://github.com/ddelmoli/rainbow24-sailing-sim) | starred | ai | medium | — |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | starred | ai | medium | workflow-candidate |
 | [deekshithaswarna/ChronosAI](https://github.com/deekshithaswarna/ChronosAI) | starred | ai | medium | — |
 | [deepseek-ai/awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration) | starred, watching | ai | medium | — |
 | [deepseek-ai/DeepSeek-MoE](https://github.com/deepseek-ai/DeepSeek-MoE) | starred | ai | medium | — |
@@ -6363,6 +6364,7 @@ Observed: `2026-12-07T15:27:17.418118Z`
 | [CharlesCreativeContent/toolhouse-examples](https://github.com/CharlesCreativeContent/toolhouse-examples) | starred | ai | medium | dependency-candidate |
 | [cogwheel0/open-webui](https://github.com/cogwheel0/open-webui) | starred | ai | medium | upstream-comparison |
 | [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) | starred | ai | medium | workflow-candidate |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | starred | ai | medium | workflow-candidate |
 | [Dicklesworthstone/franken_networkx](https://github.com/Dicklesworthstone/franken_networkx) | starred | ai | medium | dependency-candidate |
 | [Dicklesworthstone/frankentui](https://github.com/Dicklesworthstone/frankentui) | starred | ai | medium | dependency-candidate |
 | [diekaiju/duckAssist](https://github.com/diekaiju/duckAssist) | starred | ai | medium | upstream-comparison |

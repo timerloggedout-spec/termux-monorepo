@@ -462,14 +462,15 @@
         "session_uuid_confidence": "unavailable",
         "task": "Cross-session correlation and live status reconciliation",
         "branch": "chatgpt/session-correlation",
-        "head_sha": "d98396b96e6fcab6dd5483512947338b29d8b1b8",
+        "head_sha": null,
         "artifacts": [
           "file:CHATGPT-SESSION-CORRELATIONS.md",
           "file:CHATGPT-SESSION-GRAPH.json",
           "file:CHATGPT-SESSION-TENSOR.json"
         ],
         "delta": "Current workstream; this session's ChatGPT UUID is unavailable through the connected repository interfaces.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "head_ref_source": "PR #6066 live head; resolved dynamically"
       }
     },
     {
@@ -1253,8 +1254,9 @@
       "confidence": "verified",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
-        "head_sha": "d98396b96e6fcab6dd5483512947338b29d8b1b8",
-        "note": "Created from master; commit will be added in this PR."
+        "head_sha": null,
+        "note": "Created from master; commit will be added in this PR.",
+        "head_ref_source": "PR #6066 live head; resolved dynamically"
       }
     }
   ],

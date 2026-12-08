@@ -1,12 +1,12 @@
-# Lane matrix status (2026-12-08T20:52:12Z)
+# Lane matrix status (2026-12-08T20:54:59Z)
 
-- Master: `949f96e73e8622deecf85ea578e481c1a3d0381d`
-- Open PRs: **637**
-- Oldest: #47 (125.21d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
+- Master: `44d863bc1cf5baf0d87e099c77ed804d1f063053`
+- Open PRs: **639**
+- Oldest: #47 (125.22d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
 | Lane | Count |
 |------|------:|
-| CANDIDATE | 249 |
+| CANDIDATE | 251 |
 | EXTRACT | 9 |
 | NEED_EVIDENCE | 180 |
 | SUPERSEDE | 199 |
@@ -14,7 +14,7 @@
 | Age bucket | Count |
 |------------|------:|
 | ancient | 97 |
-| fresh | 40 |
+| fresh | 42 |
 | mid | 139 |
 | stale | 361 |
 
@@ -22,7 +22,7 @@
 
 | PR | Days | Lane | Reasons | Title |
 |---:|-----:|------|---------|-------|
-| #1436 | 48.59 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
+| #1436 | 48.6 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 38.19 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 35.69 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 35.0 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
@@ -31,25 +31,25 @@
 | #5722 | 18.15 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 18.15 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 18.15 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
-| #47 | 125.21 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
+| #47 | 125.22 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 122.96 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 121.83 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 84.54 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
-| #605 | 81.12 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
+| #605 | 81.13 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 79.1 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 76.55 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 68.46 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
-| #990 | 67.59 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
+| #990 | 67.6 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 66.33 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 50.48 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
-| #1441 | 48.54 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
-| #1469 | 48.32 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
+| #1441 | 48.55 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
+| #1469 | 48.33 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1495 | 47.77 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 47.53 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 47.52 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 47.52 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 47.51 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
-| #1537 | 47.49 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
+| #1537 | 47.5 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 47.38 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 46.83 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 45.74 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |

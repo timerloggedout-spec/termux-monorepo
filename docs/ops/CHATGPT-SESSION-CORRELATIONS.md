@@ -1,16 +1,16 @@
 # ChatGPT Session Correlations — Phase 3
 
 **Repository:** `timerloggedout-spec/termux-monorepo`  
-**Snapshot:** 2026-12-08T20:48:43Z  
-**Base:** `master` @ `949f96e73e8622deecf85ea578e481c1a3d0381d`  
+**Snapshot:** 2026-12-08T21:04:33Z  
+**Base:** `master` @ `0779372b0cb6ba59c2b5c9370489faee4c3c568e`  
 **Branch:** `chatgpt/session-correlation`  
-**Coverage:** bounded evidence-backed reconciliation; session-store enumeration unavailable.
+**Coverage:** evidence-backed workstream reconciliation; pre-21-November session-list tail remains source-blocked.
 
 ## Scope and evidence boundary
 
 This ledger correlates the supplied 3 December seed, fleet Tabs A–E, visible project conversation context, GitHub PR/issue/branch state, and the FLY-009 names-only coordination record. GitHub is authoritative for artifact lifecycle. ChatGPT session UUID/title/liveness is included only where directly supplied or visible. PR titles serve as workstream labels when the actual ChatGPT title is unavailable.
 
-The connected interfaces expose repository artifacts and the FLY-009 coordination file; they do not expose a complete index of all ChatGPT sessions or per-session request telemetry. Therefore session UUIDs, unobserved titles, exact session start times, and request counts remain explicitly unestablished. The repository graph manifest collected 7 Dec 2026 is partial: 50 PRs + 50 issues, `next_start_page=2`, 44,479 nodes, 67,208 edges, 62,101 verified edges, 5,107 candidate edges. It is a useful index, not complete session coverage.
+The connected interfaces expose repository artifacts and the FLY-009 names-only coordination file. The pre-21-November project session-list tail is absent from the accessible project context, so its rows remain unenumerated pending a project-list export. User-verified per-tab request counts are recorded separately below; session UUIDs and unobserved titles remain unestablished. The repository graph manifest collected 7 Dec 2026 is partial: 50 PRs + 50 issues, `next_start_page=2`, 44,479 nodes, 67,208 edges, 62,101 verified edges, 5,107 candidate edges. It is a useful index, not complete session coverage.
 
 **Status semantics:** `open`, `complete`, `idle`, `max-length` describe the correlated workstream/session disposition. `session_liveness` separately records whether the actual ChatGPT session heartbeat is visible. An open PR is evidence of an open artifact, not proof that its original chat remains active.
 
@@ -31,20 +31,24 @@ The connected interfaces expose repository artifacts and the FLY-009 coordinatio
 | QUE execution-route schema (session title unavailable) | 2026-12-03 | **open** | QUE #6010 execution-route completion evidence | pr:6032 | feat/que-6010-execution-route-schema | e48e8b86cc98 | Still open; seed e48e8b86 matches current head. Live dispatch wiring remains a separate acceptance task. |
 | 16M video interpretation and endpoint pool (session title unavailable) | 2026-12-03 | **open** | 16M server lessons and logical endpoint-pool model | pr:6034 | chatgpt/video-16m-interpretation | 14e025a2e19b | Still open; current head advanced from seed 499a774b. Inventory is read-only; active transport counts remain unobserved. |
 | Thinking Styles for Termux Repo | 2026-12-03 | **complete** | Adaptive thinking-style orchestration contract (TSO-001) | pr:6031, pr:6033 | feat/adaptive-thinking-style-orchestration-20261203-r3 | 5bb2b28cee29 | Session ID supplied: 6b11e6ce-92fc-83e8-8392-00e72c8b8211. #6031 closed unmerged; #6033 superseded it and merged 3 Dec. |
-| Fleet Tab A — scoring / QUE #5646 (session title unavailable) | UNOBSERVED | **open** | QUE #5646 conversion-leg repair; scoring amendment context | issue:5646, pr:5927, pr:5986 | chatgpt/scoring-5646 | — | Branch absent from live branch search. #5646 currently names conversion-leg repair; scoring amendment #5927 is merged; implementation follow-up #5986 is open on fix/5646-claim-conversion-cycle2-20261201-v2. |
+| Fleet Tab A — scoring / QUE #5646 (session title unavailable) | UNOBSERVED | **open** | QUE #5646 conversion-leg repair; scoring amendment context | issue:5646, pr:5927, pr:5986 | chatgpt/scoring-5646 | — | Tab A reports one LAND timeout and an active rerun. Rerun branch/head awaits its LAND receipt. #5646 is conversion-leg repair; scoring amendment #5927 is merged; implementation follow-up #5986 is open on fix/5646-claim-conversion-cycle2-20261201-v2. |
 | Fleet Tab B — Termux continuity (session title unavailable) | 2026-12-03 | **open** | Termux continuity lead and device release gates | issue:6030, pr:6015 | chatgpt/termux-continuity-6030 | 97e73b058944 | Issue #6030 remains open and was updated 8 Dec 20:24Z. Branch exists; no linked PR found in the inspected evidence. PR #6015 is the related THUB-018 device-evidence gate, branch feat/device-release-evidence-gates-r2-20261203. |
-| Fleet Tab C — Pages UX repair (session title unavailable) | 2026-12-03 | **open** | Pages UX availability and provider×Actions repair | issue:6011 | chatgpt/pages-6011-repair | — | Issue #6011 remains open with dispatch-queued + dispatch-claimed labels. Supplied branch absent from live branch search; no PR #6011 exists. |
+| Fleet Tab C — Pages UX repair (session title unavailable) | 2026-12-03 | **open** | Pages UX availability and provider×Actions repair | issue:6011, pr:6065, org-pages-pr:56 | chatgpt/pages-6011-repair | 723ff0deba78 | Monorepo evidence PR #6065 is OPEN at 723ff0de; source Pages PR #56 in timerloggedout-spec.github.io is OPEN at 0c25558c. Both expose the `chatgpt/pages-6011-repair` branch. |
 | Fleet Tab D — THUB-017 / MSM-005 (session title unavailable) | 2026-10-22 | **open** | Research admission and MSM-005 paper accounting | pr:1541 | cue/implement-thub017-msm005 | 42fa18f0d189 | PR #1541 remains open. Current branch head advanced from seed 8c2e5735 to 42fa18f0. |
 | FLEET TAB E — session-correlation — Phase 3 | 2026-12-08 | **open** | Cross-session correlation and live status reconciliation | file:CHATGPT-SESSION-CORRELATIONS.md, file:CHATGPT-SESSION-GRAPH.json, file:CHATGPT-SESSION-TENSOR.json | chatgpt/session-correlation | — | Current workstream; this session's ChatGPT UUID is unavailable through the connected repository interfaces. |
 | Build Or Publish Project | UNOBSERVED | **idle** | Recent project conversation; task linkage unestablished | — | — | — | Visible in project conversation index; date, session UUID, and repository artifact linkage unavailable. |
+
+## Pre-November 21 session tail
+
+The requested older-session tail remains **BLOCKED ON SOURCE**. The accessible project conversation context exposes the recent `Build Or Publish Project` conversation and the supplied Tab D workstream dated 2026-10-22; it does not expose the complete older project conversation list or its session identifiers. Project-file search returns historical working documents, which are not a canonical session index. The repository context graph manifest is also partial (`next_start_page=2`). A complete tail requires the project conversation-list export or an equivalent session-index source. This ledger keeps the missing tail explicit rather than synthesizing session rows.
 
 ## Fleet tab reconciliation
 
 | Tab | Task identity | Live state | Branch evidence | Artifacts landed |
 |---|---|---|---|---:|
-| A — scoring | #5646 QUE conversion repair; #5927 scoring amendment | #5646 open; #5927 merged; #5986 open | `chatgpt/scoring-5646` absent; #5986 branch exists | 1 merged PR (#5927) |
+| A — scoring | #5646 QUE conversion repair; #5927 scoring amendment | #5646 open; #5927 merged; #5986 open; LAND rerun active after one timeout | `chatgpt/scoring-5646` provenance supplied; rerun branch/head pending receipt | 1 merged PR (#5927) |
 | B — continuity | #6030 | Issue open; updated 8 Dec 20:24Z | `chatgpt/termux-continuity-6030` exists @ `97e73b05` | 0 merged PRs established |
-| C — Pages | #6011 | Issue open; dispatch-queued + dispatch-claimed | `chatgpt/pages-6011-repair` absent | 0 |
+| C — Pages | #6011 | Issue open; monorepo #6065 open; Pages source #56 open | `chatgpt/pages-6011-repair`; #6065 head `723ff0de`; source #56 head `0c25558c` | 0 merged PRs; 2 open PRs |
 | D — THUB-017 | #1541 | PR open | `cue/implement-thub017-msm005` exists @ `42fa18f0` | 0 merged PRs; 1 open PR |
 | E — correlation | Phase 3 | Current workstream open | `chatgpt/session-correlation` created from master | 3 files in this PR branch |
 
@@ -104,7 +108,7 @@ This section records the decision rationale and convergence summary. It is an au
 - **Canonical artifact truth:** use live PR/issue/branch API state for current status; use the 3 Dec seed as the historical baseline.
 - **Session identity:** accept the one supplied UUID for Thinking Styles; keep every other unavailable UUID/title explicitly null or labelled as a proxy.
 - **Relationship confidence:** direct task references, branch refs, PR head SHAs, merge/close state, and explicit supersession text are verified. Session-to-task identity is candidate unless a session identifier or FLY-009 receipt directly ties them.
-- **Quota:** count only landed artifacts from observed repository state. Request counts require session/request telemetry; leave them unestablished until the per-tab ledger is available.
+- **Quota:** preserve request counts as a distinct unit from commits and artifacts. The five tab counts in this revision are user-verified and recorded with that provenance.
 
 ### Alternatives considered
 
@@ -121,11 +125,23 @@ This section records the decision rationale and convergence summary. It is an au
 - **Converged:** #6020/#6016, #6028/#6029, and #6031/#6033 now have explicit supersession edges.
 - **Converged:** current branch heads replace seed SHAs where GitHub exposes a newer head.
 - **Divergent:** Tab A's scoring label differs from #5646's current issue title; Tab C's #6011 Pages task differs from #6027's receipt-poster artifact.
-- **Unresolved:** complete ChatGPT session enumeration, actual session titles/UUIDs for most rows, session heartbeat/liveness, per-tab request counts, and Tab C's missing branch.
+- **Unresolved:** complete pre-21-November ChatGPT session enumeration, actual session titles/UUIDs for most rows, session heartbeat/liveness, and Tab A rerun branch/head receipt.
 
 ## Quota / request-count policy
 
-The tensor carries a quota axis for Tabs A–E. Request estimates are `null / UNESTABLISHED` because neither GitHub commits nor PR comments are a defensible proxy for ChatGPT/QUE request units. Artifact counts are reported separately and include their landing scope (master vs feature branch).
+The tensor carries user-verified request counts for Tabs A–E: A=2, B=2, C=2, D=2, E=2 (Tab E: one initial request plus this update). Total=10 requests. Counts are recorded as observed user-supplied telemetry; `requests_estimate` remains null. Artifact counts remain separate from request units.
+
+### Per-tab request telemetry
+
+| Tab | Verified requests | Basis | Artifact delta |
+|---|---:|---|---|
+| A | 2 | Initial + continue/LAND | One timeout; LAND rerun active |
+| B | 2 | Initial + verification pass | — |
+| C | 2 | Initial + verification pass | #6065 evidence PR + org Pages #56 source PR; both currently open |
+| D | 2 | Initial + PR-status check | — |
+| E | 2 | Initial request + this update | Three correlation artifacts on the PR branch |
+
+**Tab C live-state reconciliation:** monorepo PR [#6065](https://github.com/timerloggedout-spec/termux-monorepo/pull/6065) is OPEN at `723ff0deba782abdc05fba096a50c0fc222de277`; Pages source PR [#56](https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56) is OPEN at `0c25558cab05f6d7c8d0bf88e79a64a10ef006a8`. Both report `merged=false` in the live GitHub API. The user-provided `landed` label is therefore represented as committed PR work, with merge status preserved as OPEN.
 
 ## Sources
 
@@ -138,6 +154,6 @@ The tensor carries a quota axis for Tabs A–E. Request estimates are `null / UN
 
 ## Closeout
 
-**Coverage:** 19 correlated workstream/session rows; direct ChatGPT session inventory remains partial.  
-**Verified:** artifact lifecycle, current branch refs/heads, supplied Thinking Styles session UUID, named issue/PR relationships, and explicit supersession.  
-**Pending evidence:** complete session export/index, session UUIDs/titles for remaining workstreams, per-tab request telemetry, and Tab C branch/PR provenance.
+**Coverage:** 19 correlated workstream/session rows; pre-21-November project-list tail remains source-blocked.  
+**Verified:** artifact lifecycle, current branch refs/heads, supplied Thinking Styles session UUID, named issue/PR relationships, explicit supersession, and user-provided Tab A–E request counts.  
+**Pending evidence:** project conversation-list export for the pre-21-November tail; session UUIDs/titles for remaining workstreams; Tab A rerun branch/head receipt. Per-tab request counts are now recorded from the user's verified telemetry.

@@ -1,7 +1,7 @@
 {
   "schema_version": "chatgpt-session-correlation-tensor/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "snapshot_at": "2026-12-08T20:48:43Z",
+  "snapshot_at": "2026-12-08T21:04:33Z",
   "axes": {
     "session": [
       "session:seed-6018",
@@ -50,7 +50,9 @@
       "pr:1541",
       "file:CHATGPT-SESSION-CORRELATIONS.md",
       "file:CHATGPT-SESSION-GRAPH.json",
-      "file:CHATGPT-SESSION-TENSOR.json"
+      "file:CHATGPT-SESSION-TENSOR.json",
+      "pr:6065",
+      "pr:org-pages-56"
     ],
     "status": [
       "open",
@@ -306,6 +308,24 @@
         "2026-12-08": "idle"
       },
       "basis": "project conversation title visible; task linkage unestablished"
+    },
+    {
+      "session": "session:tab-C-pages",
+      "artifact": "pr:6065",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "Live GitHub API; monorepo evidence PR head 723ff0deba782abdc05fba096a50c0fc222de277; merged=false."
+    },
+    {
+      "session": "session:tab-C-pages",
+      "artifact": "pr:org-pages-56",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "Live GitHub API; Pages source PR head 0c25558cab05f6d7c8d0bf88e79a64a10ef006a8; merged=false."
     }
   ],
   "scoring_cube": {
@@ -341,52 +361,85 @@
       "tab": "A",
       "task": "#5646 scoring / conversion",
       "requests_estimate": null,
-      "requests_observed": null,
+      "requests_observed": 2,
       "artifacts_landed": 1,
-      "artifact_scope": "master: PR #5927 merged; PR #5986 open feature branch",
-      "confidence": "partial",
-      "basis": "No per-tab request telemetry."
+      "artifact_scope": "master: PR #5927 merged; PR #5986 open feature branch; one LAND timeout; rerun in progress, rerun SHA pending",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + continue/LAND; one timeout and active LAND rerun.",
+      "artifacts_open": 1
     },
     {
       "tab": "B",
       "task": "#6030 Termux continuity",
       "requests_estimate": null,
-      "requests_observed": null,
+      "requests_observed": 2,
       "artifacts_landed": 0,
       "artifact_scope": "feature branch exists; no merged PR established",
-      "confidence": "partial",
-      "basis": "No per-tab request telemetry."
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + verification pass."
     },
     {
       "tab": "C",
       "task": "#6011 Pages UX",
       "requests_estimate": null,
-      "requests_observed": null,
+      "requests_observed": 2,
       "artifacts_landed": 0,
-      "artifact_scope": "issue open; branch absent in live branch search",
-      "confidence": "partial",
-      "basis": "No per-tab request telemetry."
+      "artifact_scope": "issue #6011 open; monorepo evidence PR #6065 open @ 723ff0de; Pages source PR #56 open @ 0c25558c",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + verification pass.",
+      "artifacts_open": 2
     },
     {
       "tab": "D",
       "task": "#1541 THUB-017 / MSM-005",
       "requests_estimate": null,
-      "requests_observed": null,
+      "requests_observed": 2,
       "artifacts_landed": 0,
       "artifact_scope": "one open PR; current branch head 42fa18f0",
-      "confidence": "verified",
-      "basis": "No per-tab request telemetry."
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + PR-status check.",
+      "artifacts_open": 1
     },
     {
       "tab": "E",
       "task": "Phase 3 session correlation",
       "requests_estimate": null,
-      "requests_observed": null,
+      "requests_observed": 2,
       "artifacts_landed": 3,
-      "artifact_scope": "three files committed on chatgpt/session-correlation",
-      "confidence": "verified",
-      "basis": "Request counts remain unobserved; GitHub artifact count is separate."
+      "artifact_scope": "three correlation files committed on chatgpt/session-correlation; PR #6066 state verified separately",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + this update."
     }
   ],
-  "quota_note": "Request-count estimates remain UNESTABLISHED. Do not infer requests from commits, files, comments, or PR count; ingest a per-tab queue/session telemetry source to populate this axis."
+  "quota_note": "requests_observed records the user's verified per-tab counts (A=2, B=2, C=2, D=2, E=2; total=10). requests_estimate remains null because these are observed counts, not estimates. Artifact counts remain a separate unit. Tab A has one timeout and an active LAND rerun. Tab C's monorepo evidence PR #6065 and Pages source PR #56 are both open in the live GitHub API.",
+  "execution_events": [
+    {
+      "tab": "A",
+      "event": "LAND timeout",
+      "count": 1,
+      "subsequent_state": "rerun in progress",
+      "rerun_head_sha": null,
+      "provenance": "user-verified in this update"
+    }
+  ],
+  "request_count_summary": {
+    "requests_by_tab": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2,
+      "E": 2
+    },
+    "total": 10,
+    "unit": "ChatGPT requests",
+    "provenance": "user-verified in this update",
+    "tab_E_breakdown": "1 initial request + this update = 2",
+    "estimates": null
+  },
+  "coverage": {
+    "pre_nov21_tail": "blocked: project conversation-list export required; no session rows inferred",
+    "tab_request_counts": "user-verified: A2 B2 C2 D2 E2",
+    "tab_A_land_rerun": "in-progress; timeout_count=1; branch/head receipt pending",
+    "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open"
+  }
 }

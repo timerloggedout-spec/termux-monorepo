@@ -2,9 +2,9 @@
   "schema_version": "chatgpt-session-correlation-graph/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
   "snapshot": {
-    "observed_at": "2026-12-08T20:48:43Z",
+    "observed_at": "2026-12-08T21:04:33Z",
     "base_ref": "master",
-    "base_sha": "949f96e73e8622deecf85ea578e481c1a3d0381d"
+    "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e"
   },
   "coverage": {
     "status": "partial",
@@ -13,10 +13,10 @@
     "session_uuid_observed": 1,
     "session_uuid_unobserved": 18,
     "source_limits": [
-      "ChatGPT conversation/session enumeration unavailable through connected interfaces",
+      "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
       "FLY-009 channel stores names-only; session material excluded",
-      "per-tab request telemetry unavailable",
-      "context graph manifest history pagination incomplete (next_start_page=2)"
+      "Per-tab request counts are user-verified in this update; independent platform telemetry remains unavailable",
+      "Context graph manifest history pagination incomplete (next_start_page=2)"
     ],
     "manifest": {
       "observed_at": "2026-12-07T19:33:32.445328Z",
@@ -27,6 +27,26 @@
       "pr_count": 50,
       "issue_count": 50,
       "next_start_page": 2
+    },
+    "pre_nov21_tail": {
+      "status": "blocked",
+      "complete": false,
+      "enumerated_session_rows": 0,
+      "required_source": "Project conversation-list export or canonical session-index endpoint",
+      "basis": "Accessible project context exposes only recent conversation title and Tab D 2026-10-22 workstream; project-file search is not a canonical session index."
+    },
+    "request_counts": {
+      "status": "recorded",
+      "provenance": "user-verified in this update",
+      "requests_by_tab": {
+        "A": 2,
+        "B": 2,
+        "C": 2,
+        "D": 2,
+        "E": 2
+      },
+      "total": 10,
+      "unit": "ChatGPT requests"
     }
   },
   "node_types": [
@@ -358,7 +378,7 @@
       "label": "Fleet Tab A — scoring / QUE #5646 (session title unavailable)",
       "source_url": null,
       "confidence": "candidate",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": null,
         "session_status": "open",
@@ -373,8 +393,15 @@
           "pr:5927",
           "pr:5986"
         ],
-        "delta": "Branch absent from live branch search. #5646 currently names conversion-leg repair; scoring amendment #5927 is merged; implementation follow-up #5986 is open on fix/5646-claim-conversion-cycle2-20261201-v2.",
-        "confidence": "candidate"
+        "delta": "One LAND attempt timed out; Tab A reports an active rerun. Rerun branch/head awaits its LAND receipt. #5927 is merged; #5986 remains open.",
+        "confidence": "candidate",
+        "request_count": 2,
+        "request_count_provenance": "user-verified: initial + continue/LAND",
+        "land_attempts": {
+          "timeout_count": 1,
+          "rerun_status": "in-progress",
+          "rerun_head_sha": null
+        }
       }
     },
     {
@@ -383,7 +410,7 @@
       "label": "Fleet Tab B — Termux continuity (session title unavailable)",
       "source_url": null,
       "confidence": "candidate",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
@@ -398,7 +425,9 @@
           "pr:6015"
         ],
         "delta": "Issue #6030 remains open and was updated 8 Dec 20:24Z. Branch exists; no linked PR found in the inspected evidence. PR #6015 is the related THUB-018 device-evidence gate, branch feat/device-release-evidence-gates-r2-20261203.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "request_count": 2,
+        "request_count_provenance": "user-verified: initial + verification pass"
       }
     },
     {
@@ -407,7 +436,7 @@
       "label": "Fleet Tab C — Pages UX repair (session title unavailable)",
       "source_url": null,
       "confidence": "candidate",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
@@ -416,12 +445,24 @@
         "session_uuid_confidence": "unavailable",
         "task": "Pages UX availability and provider×Actions repair",
         "branch": "chatgpt/pages-6011-repair",
-        "head_sha": null,
+        "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
         "artifacts": [
-          "issue:6011"
+          "issue:6011",
+          "pr:6065",
+          "pr:org-pages-56"
         ],
-        "delta": "Issue #6011 remains open with dispatch-queued + dispatch-claimed labels. Supplied branch absent from live branch search; no PR #6011 exists.",
-        "confidence": "candidate"
+        "delta": "Monorepo evidence PR #6065 is open at 723ff0de; Pages source PR #56 is open at 0c25558c. Both expose chatgpt/pages-6011-repair.",
+        "confidence": "candidate",
+        "request_count": 2,
+        "request_count_provenance": "user-verified: initial + verification pass",
+        "branch_provenance": {
+          "monorepo_pr": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+          "monorepo_head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
+          "pages_source_pr": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+          "pages_source_head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
+          "both_pr_states": "open",
+          "merged": false
+        }
       }
     },
     {
@@ -430,7 +471,7 @@
       "label": "Fleet Tab D — THUB-017 / MSM-005 (session title unavailable)",
       "source_url": null,
       "confidence": "candidate",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-10-22",
         "session_status": "open",
@@ -444,7 +485,9 @@
           "pr:1541"
         ],
         "delta": "PR #1541 remains open. Current branch head advanced from seed 8c2e5735 to 42fa18f0.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "request_count": 2,
+        "request_count_provenance": "user-verified: initial + PR-status check"
       }
     },
     {
@@ -453,7 +496,7 @@
       "label": "FLEET TAB E — session-correlation — Phase 3",
       "source_url": null,
       "confidence": "candidate",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-08",
         "session_status": "open",
@@ -470,7 +513,9 @@
         ],
         "delta": "Current workstream; this session's ChatGPT UUID is unavailable through the connected repository interfaces.",
         "confidence": "candidate",
-        "head_ref_source": "PR #6066 live head; resolved dynamically"
+        "head_ref_source": "PR #6066 live head; resolved dynamically",
+        "request_count": 2,
+        "request_count_provenance": "user-verified: initial + this update"
       }
     },
     {
@@ -1258,6 +1303,60 @@
         "note": "Created from master; commit will be added in this PR.",
         "head_ref_source": "PR #6066 live head; resolved dynamically"
       }
+    },
+    {
+      "id": "pr:6065",
+      "type": "pr",
+      "label": "Pages #6011 monorepo evidence snapshot",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:04:33Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+        "state": "open",
+        "branch": "chatgpt/pages-6011-repair",
+        "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:org-pages-56",
+      "type": "pr",
+      "label": "Pages source repair",
+      "source_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:04:33Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+        "state": "open",
+        "branch": "chatgpt/pages-6011-repair",
+        "head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
+        "repository": "timerloggedout-spec/timerloggedout-spec.github.io"
+      }
+    },
+    {
+      "id": "branch:monorepo-pages-6011-repair",
+      "type": "branch",
+      "label": "chatgpt/pages-6011-repair (monorepo evidence)",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/pages-6011-repair",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:04:33Z",
+      "attributes": {
+        "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:org-pages-6011-repair",
+      "type": "branch",
+      "label": "chatgpt/pages-6011-repair (Pages source)",
+      "source_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/tree/chatgpt/pages-6011-repair",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:04:33Z",
+      "attributes": {
+        "head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
+        "repository": "timerloggedout-spec/timerloggedout-spec.github.io"
+      }
     }
   ],
   "edges": [
@@ -1748,6 +1847,38 @@
       "confidence": "verified",
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo",
       "observed_at": "2026-12-08T20:48:43Z"
+    },
+    {
+      "source": "task:pages-ux",
+      "target": "pr:6065",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+      "observed_at": "2026-12-08T21:04:33Z"
+    },
+    {
+      "source": "task:pages-ux",
+      "target": "pr:org-pages-56",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+      "observed_at": "2026-12-08T21:04:33Z"
+    },
+    {
+      "source": "pr:6065",
+      "target": "branch:monorepo-pages-6011-repair",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+      "observed_at": "2026-12-08T21:04:33Z"
+    },
+    {
+      "source": "pr:org-pages-56",
+      "target": "branch:org-pages-6011-repair",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+      "observed_at": "2026-12-08T21:04:33Z"
     }
   ],
   "adjacency": {
@@ -2031,6 +2162,16 @@
         "type": "landed-as",
         "target": "issue:6011",
         "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6065",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:org-pages-56",
+        "confidence": "verified"
       }
     ],
     "task:thub017-msm005": [
@@ -2186,6 +2327,26 @@
     "branch:fix/5646-claim-conversion-cycle2-20261201-v2": [],
     "branch:chatgpt/termux-continuity-6030": [],
     "branch:cue/implement-thub017-msm005": [],
-    "branch:chatgpt/session-correlation": []
+    "branch:chatgpt/session-correlation": [],
+    "pr:6065": [
+      {
+        "type": "landed-as",
+        "target": "branch:monorepo-pages-6011-repair",
+        "confidence": "verified"
+      }
+    ],
+    "pr:org-pages-56": [
+      {
+        "type": "landed-as",
+        "target": "branch:org-pages-6011-repair",
+        "confidence": "verified"
+      }
+    ],
+    "branch:monorepo-pages-6011-repair": [
+      []
+    ],
+    "branch:org-pages-6011-repair": [
+      []
+    ]
   }
 }

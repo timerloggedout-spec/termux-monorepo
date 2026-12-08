@@ -21,3 +21,15 @@ Mesh census of record: 42 services (mesh-service-probe, rebuilt 2026-12-03; late
 ## Pattern (matches the 2026-11-02 census)
 
 For all nine: the fleet-adapted build or wiring exists; the gap is deployment/activation/measurement, not construction. Utilization is provable today only where a hard denominator exists (n8n 0/1, Witness 0/1, HindSight 0/388, Provenance 1/4 corpora). Every other figure waits on a named measurement, carried by QUE #6074.
+
+## Added rows — set is NOT closed (amendment 2026-12-08 15:53 PT)
+
+Mining pass 1 (QDesk, 2026-12-08): dictionary scan of all 417 harvest session titles+prompts. Yield beyond the original set: OpenRouter (3 sessions), G4F (1 session). Prompts under-report platforms — the deep pass over all 31,333 activity records (open vocabulary) rides QUE #6073's classification and appends further rows here. Repo-record candidates added with cites:
+
+| Platform | Category | Fleet analogue / build | Deployment form | Mesh availability | Utilization | Gap -> next lever |
+|---|---|---|---|---|---|---|
+| OpenRouter | LLM gateway / routing | Live arm in the provider pool (sole live-read arm at 2026-12-03 preflight) | SaaS | Pool-adjacent (pool rows in census) | NOT_ESTABLISHED — transacts, no benefit denominator | Fold into the gateway-slot decision with Bifrost |
+| G4F | Provider catalogue source | Harvest merged (PR #2025: 60 providers / 4,242 models into the catalogue) | Repo data | n/a (data source) | NOT_ESTABLISHED | Keep catalogue current via Compounding |
+| KrakenD | API gateway | FOSS benefits assessment open (#6071, 2026-12-08) | Proposal | Not a census row | NOT_ESTABLISHED | Assessment -> DoE vs Gravitee for the gateway slot |
+| Spacefast | Publishing / deployment surface | Standby build surface (owner 2026-11-18); publishing of record = GitHub Releases in parallel | SaaS (standby) | Not a census row | NOT_ESTABLISHED — standby, deliberately unused | Activate only on an owner order |
+| OpenLIT | Telemetry / observability | Enrolled as refTemplates intake (2026-12-01); OpenTelemetry-adjacent | Proposal | Not a census row | NOT_ESTABLISHED — not wired | Wire to Provenance consumers or drop |

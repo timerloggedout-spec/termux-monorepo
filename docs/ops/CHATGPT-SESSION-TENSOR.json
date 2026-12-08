@@ -1,7 +1,7 @@
 {
   "schema_version": "chatgpt-session-correlation-tensor/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "snapshot_at": "2026-12-08T21:04:33Z",
+  "snapshot_at": "2026-12-08T21:52:00Z",
   "axes": {
     "session": [
       "session:seed-6018",
@@ -22,7 +22,12 @@
       "session:tab-C-pages",
       "session:tab-D-thub017",
       "session:tab-E-correlation",
-      "session:recent-build-publish"
+      "session:recent-build-publish",
+      "session:pr-5779-status",
+      "session:research-krakend-foss-benefits",
+      "session:monitor-ridp-delivery-efficiency",
+      "session:tab-F-corpus-completion",
+      "session:archw1z-repo-evaluation"
     ],
     "artifact": [
       "pr:6018",
@@ -52,17 +57,33 @@
       "file:CHATGPT-SESSION-GRAPH.json",
       "file:CHATGPT-SESSION-TENSOR.json",
       "pr:6065",
-      "pr:org-pages-56"
+      "pr:org-pages-56",
+      "pr:6064",
+      "pr:6067",
+      "pr:6068",
+      "pr:6069",
+      "pr:6070",
+      "pr:6071",
+      "pr:6072",
+      "pr:5779",
+      "pr:5872"
     ],
     "status": [
       "open",
       "complete",
       "idle",
-      "max-length"
+      "max-length",
+      "COMPLETE-LANDED",
+      "COMPLETE-UNLANDED",
+      "INCOMPLETE",
+      "SUPERSEDED",
+      "DUPLICATE",
+      "UNKNOWN"
     ],
     "time_snapshot": [
       "2026-12-03T23:59:59Z",
-      "2026-12-08T20:48:43Z"
+      "2026-12-08T20:48:43Z",
+      "2026-12-08T21:52:00Z"
     ]
   },
   "cells": [
@@ -73,7 +94,10 @@
         "2026-12-03": "open",
         "2026-12-08": "open"
       },
-      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
     },
     {
       "session": "session:seed-6019",
@@ -163,7 +187,10 @@
         "2026-12-03": "complete",
         "2026-12-08": "complete"
       },
-      "basis": "closed unmerged"
+      "basis": "closed unmerged",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
     },
     {
       "session": "session:seed-6029",
@@ -199,7 +226,10 @@
         "2026-12-03": "complete",
         "2026-12-08": "complete"
       },
-      "basis": "superseded by #6033"
+      "basis": "superseded by #6033",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
     },
     {
       "session": "session:thinking-styles-6b11e6ce",
@@ -208,7 +238,10 @@
         "2026-12-03": "complete",
         "2026-12-08": "complete"
       },
-      "basis": "merged"
+      "basis": "merged",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
     },
     {
       "session": "session:tab-A-scoring",
@@ -326,6 +359,51 @@
         "2026-12-08": "open"
       },
       "basis": "Live GitHub API; Pages source PR head 0c25558cab05f6d7c8d0bf88e79a64a10ef006a8; merged=false."
+    },
+    {
+      "session": "session:pr-5779-status",
+      "artifact": "pr:5779",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-UNLANDED"
+      },
+      "classification": "COMPLETE-UNLANDED",
+      "basis": "User-verified session disposition; PR #5779 closed unmerged. Live PR metadata reports close/update on 2026-11-25 and explicitly names #5872 as successor; discrepancy retained."
+    },
+    {
+      "session": "session:research-krakend-foss-benefits",
+      "artifact": "pr:6071",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      },
+      "classification": "COMPLETE-LANDED",
+      "basis": "PR #6071 branch commit verified; PR remains open/unmerged."
+    },
+    {
+      "session": "session:monitor-ridp-delivery-efficiency",
+      "artifact": "pr:6072",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      },
+      "classification": "COMPLETE-LANDED",
+      "basis": "PR #6072 branch commit verified; PR remains open/unmerged."
+    },
+    {
+      "session": "session:tab-F-corpus-completion",
+      "artifact": "pr:6066",
+      "status_by_snapshot": {
+        "2026-12-08": "INCOMPLETE"
+      },
+      "classification": "INCOMPLETE",
+      "basis": "Ledger request active; full Project conversation-list export and approximately 417-session enumeration remain pending."
+    },
+    {
+      "session": "session:archw1z-repo-evaluation",
+      "artifact": "status:unknown@2026-12-08",
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN"
+      },
+      "classification": "UNKNOWN",
+      "basis": "Oldest visible entry supplied by user; session cannot be opened/rendered through available interfaces."
     }
   ],
   "scoring_cube": {
@@ -409,9 +487,20 @@
       "artifact_scope": "three correlation files committed on chatgpt/session-correlation; PR #6066 state verified separately",
       "confidence": "user-supplied-verified",
       "basis": "User-verified per-tab request count; initial + this update."
+    },
+    {
+      "tab": "F",
+      "task": "Phase 4 corpus-completion ledger",
+      "requests_estimate": null,
+      "requests_observed": 3,
+      "artifacts_landed": 3,
+      "artifact_scope": "Two driven sessions (#6071, #6072) plus this ledger request; three correlation artifacts updated on chatgpt/session-correlation; PR #6066 remains open/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified Phase 4 request count: 2 driven sessions + this ledger request.",
+      "artifacts_open": 1
     }
   ],
-  "quota_note": "requests_observed records the user's verified per-tab counts (A=2, B=2, C=2, D=2, E=2; total=10). requests_estimate remains null because these are observed counts, not estimates. Artifact counts remain a separate unit. Tab A has one timeout and an active LAND rerun. Tab C's monorepo evidence PR #6065 and Pages source PR #56 are both open in the live GitHub API.",
+  "quota_note": "Phase 3 Tabs A–E: 2 requests each, total 10. Phase 4 Tab F: 3 requests (2 driven sessions + this ledger request). Cumulative A–F observed requests=13. requests_estimate remains null; artifact counts are separate. PR #6066 remains open/unmerged.",
   "execution_events": [
     {
       "tab": "A",
@@ -428,18 +517,36 @@
       "B": 2,
       "C": 2,
       "D": 2,
-      "E": 2
+      "E": 2,
+      "F": 3
     },
-    "total": 10,
+    "total": 13,
     "unit": "ChatGPT requests",
-    "provenance": "user-verified in this update",
-    "tab_E_breakdown": "1 initial request + this update = 2",
+    "provenance": "user-verified in this request",
+    "tab_F_breakdown": "2 driven sessions + this ledger request = 3",
+    "phase3_tabs_A_E_total": 10,
     "estimates": null
   },
   "coverage": {
-    "pre_nov21_tail": "blocked: project conversation-list export required; no session rows inferred",
-    "tab_request_counts": "user-verified: A2 B2 C2 D2 E2",
+    "pre_nov21_tail": "blocked: Project conversation-list export required; oldest named entry supplied as ArchW1z Repo Evaluation (2026-08-03), not opened/rendered",
+    "tab_request_counts": "A2 B2 C2 D2 E2 F3; cumulative 13",
     "tab_A_land_rerun": "in-progress; timeout_count=1; branch/head receipt pending",
-    "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open"
+    "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open",
+    "project_list_enumeration": "0 direct Project-list entries enumerated; 24 correlation records maintained (19 Phase 3 proxies + 5 Phase 4 records)",
+    "expected_session_scale": 417,
+    "classification_counts": {
+      "COMPLETE-LANDED": 5,
+      "COMPLETE-UNLANDED": 1,
+      "INCOMPLETE": 1,
+      "SUPERSEDED": 0,
+      "DUPLICATE": 0,
+      "UNKNOWN": 17
+    },
+    "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
+    "wall_hits": {
+      "list_loading": 0,
+      "render_failures": "unobserved",
+      "max_length": 1
+    }
   }
 }

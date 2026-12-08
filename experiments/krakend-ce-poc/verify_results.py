@@ -27,8 +27,11 @@ def main():
                     f"FAIL: {target}/{mode} request {row['request_index']} "
                     f"status={row['status']} error={row['error_class']}"
                 )
-            if not row["request_id_echo"]:
-                raise SystemExit(f"FAIL: {target}/{mode} missing X-Request-ID echo")
+            if row["request_id_echo"] != row.get("request_id"):
+                raise SystemExit(
+                    f"FAIL: {target}/{mode} request {row['request_index']} "
+                    f"request ID echo={row['request_id_echo']!r} expected={row.get('request_id')!r}"
+                )
     checked = 0
     for (run_id, target), modes in pairs.items():
         if set(modes) != {"direct", "proxy"}:
@@ -49,10 +52,18 @@ def main():
                     )
             checked += 1
     expected_targets = {"mocker", "llm_api_hub", "mcp"}
-    observed_targets = {target for _, target, _ in cohorts}
-    if observed_targets != expected_targets:
-        raise SystemExit(f"FAIL: targets={sorted(observed_targets)} expected={sorted(expected_targets)}")
-    print(f"PASS: {len(pairs)} target/block pairs; {checked} direct/proxy request pairs")
+    run_ids = {run_id for run_id, _, _ in cohorts}
+    if len(run_ids) != 5:
+        raise SystemExit(f"FAIL: expected exactly 5 measurement blocks; observed {len(run_ids)}")
+    for run_id in run_ids:
+        observed_targets = {target for candidate_run, target, _ in cohorts if candidate_run == run_id}
+        if observed_targets != expected_targets:
+            raise SystemExit(
+                f"FAIL: run={run_id} targets={sorted(observed_targets)} expected={sorted(expected_targets)}"
+            )
+    if len(pairs) != 15:
+        raise SystemExit(f"FAIL: expected 15 target/block pairs; observed {len(pairs)}")
+    print(f"PASS: {len(run_ids)} blocks; {len(pairs)} target/block pairs; {checked} direct/proxy request pairs")
     print("PASS: 2xx status, response hash, content type, and X-Request-ID echo")
     return 0
 

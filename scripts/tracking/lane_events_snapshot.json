@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-08T16:00:01Z",
+ "read_at": "2026-12-08T16:02:40Z",
  "status": "ok",
- "count": 139691,
+ "count": 139693,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "080b4876734c294f2d9bab4d9870ec5274950539",
+   "occurred_at": "2026-12-08 16:01:25+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "8c25d54bc66ab9f84fc10091863b8f6a92bb0f46",
+   "occurred_at": "2026-12-08 16:00:47+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -1549,7 +1567,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "0eb188d100dd39c9980be8c777dd5aaffe5f9e0f",
+   "head_sha": "0bae569efeed80a252c67c3212c947cfffc57d37",
    "occurred_at": "2026-12-08 14:39:07+00"
   },
   {
@@ -1558,7 +1576,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "0bae569efeed80a252c67c3212c947cfffc57d37",
+   "head_sha": "0eb188d100dd39c9980be8c777dd5aaffe5f9e0f",
    "occurred_at": "2026-12-08 14:39:07+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "8b9ed0e7671cae1f505cd57f94e3b072861d1d4a",
    "occurred_at": "2026-12-08 14:29:04+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "5c4ecd3712781f588dd78a02f8229319204da64d",
-   "occurred_at": "2026-12-08 14:28:58+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "5c4ecd3712781f588dd78a02f8229319204da64d",
-   "occurred_at": "2026-12-08 14:28:50+00"
   }
  ]
 }

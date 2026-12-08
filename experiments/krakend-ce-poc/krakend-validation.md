@@ -2,11 +2,14 @@
 
 ## Result
 
-<badge>Schema review: PASS</badge> <badge>Runtime check: PENDING</badge>
-
-The checked-in `krakend.json` was parsed as JSON and reviewed against KrakenD's official v3.0 JSON Schema and component schemas. The schema version is the KrakenD v3 schema line; the pinned CE 3.0.6 container's own `check` command remains the definitive runtime validation and must run in an environment with Docker.
+- **Schema review:** PASS for the CE 3.0 schema field and placement rules.
+- **Pinned runtime check:** `krakend.json` PASS in workflow run `47507567421` (`Syntax OK!`, three endpoints, no route collisions).
+- **QoS profile runtime check:** CI validation added for `krakend-qos.json`; result pending the post-fix workflow run.
+- **Measurement:** run `47507567421` completed all five smoke blocks but its fidelity verifier failed because the fixture treated a chunked backend request as an empty body. The fixture parser now decodes chunked transfer encoding; the follow-up workflow is the acceptance gate.
 
 ## Schema checks
+
+Both profiles use `"version": 4` and the official KrakenD v3.0 schema line.
 
 | Area | Checked rule | Result |
 |---|---|---|
@@ -27,19 +30,23 @@ Official schema references:
 
 ## Behavioral constraints found during review
 
-1. The backend rate-limit counter is scoped to each backend entry. Each configured backend has its own `max_rate: 100` and `capacity: 100`; this is not a shared 100 RPS budget across all three backends.
-2. The standard CE circuit breaker with `no-op` encoding does not evaluate HTTP response status codes. The configured breaker detects connectivity/network, timeout, security, and component errors. An upstream HTTP 500 is passed through and does not, by itself, count toward `max_errors`.
-3. The router `client_max_rate: 10` and `client_capacity: 10` are a token bucket per client and endpoint. The sample uses the caller-provided `X-Client-ID` for lab isolation; this is unsuitable as a production identity unless a trusted layer validates or replaces it.
-4. The configuration forwards `Authorization`; it does not enable JWT validation. Authentication acceptance/rejection remains an upstream behavior in this POC.
+1. The backend rate-limit counter is scoped to each backend entry. Each backend in `krakend-qos.json` has its own `max_rate: 100` and `capacity: 100`; this is not a shared 100 RPS budget across all three backends.
+2. KrakenD documents `no-op` as a transparent proxy pipe that bypasses backend proxy-pipe features, including backend rate limiting and circuit breaking. Router-pipe features such as endpoint/client rate limiting remain available. The original combination of `no-op` and backend QoS components was therefore split into two explicit profiles.
+3. `krakend.json` uses `no-op` for opaque payload fidelity and retains router rate limiting only. `krakend-qos.json` uses JSON encoding and carries backend proxy rate limiting and circuit-breaker settings.
+4. The standard CE circuit breaker does not count an ordinary upstream HTTP 500 response as a breaker error. Validate connectivity refusal and timeout separately from HTTP 500 pass-through.
+5. The router `client_max_rate: 10` and `client_capacity: 10` form a token bucket per client and endpoint. The sample uses caller-provided `X-Client-ID` for lab isolation; production identity should come from a trusted, validated identity source.
+6. Both profiles forward `Authorization`; neither enables JWT validation. Authentication acceptance/rejection remains an upstream behavior in this POC.
 
 ## Runtime validation procedure
 
 Run from this directory on a Docker host:
 
 ```bash
-docker run --rm \
-  -v "$PWD:/etc/krakend:ro" \
-  krakend:3.0.6 check --lint -t -d -c /etc/krakend/krakend.json
+for config in krakend.json krakend-qos.json; do
+  docker run --rm \
+    -v "$PWD:/etc/krakend:ro" \
+    krakend:3.0.6 check --lint -t -d -c "/etc/krakend/$config"
+done
 ```
 
-The flags request online official-schema lint (`--lint`), Gin route-collision testing (`-t`), and an interpreted config summary (`-d`). For offline schema lint, use `--lint-no-network` instead of `--lint`. The GitHub Actions workflow runs this exact check in a GitHub-hosted Docker runner, then starts the same pinned image and executes the deterministic integration measurement protocol. See [runtime-runbook.md](runtime-runbook.md). The earlier authoring environment lacked Docker; runtime validation is delegated to the PR workflow and its retained run artifact.
+The flags request online official-schema lint (`--lint`), Gin route-collision testing (`-t`), and an interpreted config summary (`-d`). For offline schema lint, use `--lint-no-network` instead of `--lint`. The GitHub Actions workflow runs both checks in a GitHub-hosted Docker runner, then starts the transparent profile and executes the deterministic integration measurement protocol. See [runtime-runbook.md](runtime-runbook.md).

@@ -67,7 +67,7 @@ session:seed-6018 -> task:provider-compounding -> pr:6018 -> branch:chatgpt/comp
 session:seed-6019 -> task:gvs5h-tournament -> pr:6019 -> branch:chatgpt/gvs5h-tournament-spec
 session:seed-6020 -> task:fly017-status-sync -> pr:6020 -> branch:chatgpt/fly017-status-sync
 task:fly017-status-sync -> pr:6016 [landed-as; merged]
-pr:6020 -> pr:6016 [supersedes]
+pr:6016 -> pr:6020 [supersedes]
 session:seed-6021 -> task:delphi-openness -> pr:6021 -> branch:chatgpt/debate-openness
 session:seed-6022 -> task:krakend-poc -> pr:6022 -> branch:chatgpt/krakend-ce-poc
 session:seed-6023 -> task:endpoints-db-join -> pr:6023 -> branch:chatgpt/endpoints-db-live-join
@@ -76,13 +76,13 @@ task:wager-feeds -> issue:5987
 task:wager-feeds -> pr:moneyball-74 [landed-as; Moneyball repo]
 session:seed-6027 -> task:receipt-poster -> issue:6014 -> pr:6027 -> branch:chatgpt/que-6014-receipt-poster
 session:seed-6028 -> task:environment-stats -> pr:6028
-pr:6028 -> pr:6029 [supersedes]
+pr:6029 -> pr:6028 [supersedes]
 task:environment-stats -> issue:6012
 session:seed-6029 -> task:environment-stats -> pr:6029 -> branch:chatgpt/que-6012-telemetry
 session:seed-6032 -> task:execution-route-schema -> pr:6032 -> branch:feat/que-6010-execution-route-schema
 session:seed-6034 -> task:video-16m-endpoint-pool -> pr:6034 -> branch:chatgpt/video-16m-interpretation
 session:thinking-styles-6b11e6ce -> task:thinking-styles -> pr:6031
-pr:6031 -> pr:6033 [supersedes]
+pr:6033 -> pr:6031 [supersedes]
 task:thinking-styles -> pr:6033 -> branch:feat/adaptive-thinking-style-orchestration-20261203-r3
 session:tab-A-scoring -> task:que-5646 -> issue:5646
 task:que-5646 -> pr:5927 [scoring amendment; merged]

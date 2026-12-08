@@ -213,6 +213,25 @@ jobs:
         run: |
           gh issue comment 5176 --body "**DISPATCH-EXECUTOR ERROR** — run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} failed. Receipt artifact: dispatch-executor-receipt. No filing was claimed or fired by this run; the failure is fail-visible here, not silent."
 
+      - name: Capture dispatch-time workflow provenance
+        if: always()
+        env:
+          RECEIPT_INFERENCE_PROVIDER: "not_applicable: queue-executor"
+          RECEIPT_MODEL: "not_applicable: queue-executor"
+          RECEIPT_DOE_POOL_TOURNAMENT_ARM: "dynamic_per_filing: see dispatch-executor-receipt artifact"
+          RECEIPT_CONTEXT_AVAILABLE: "admitted issues + build arms + arm census + quota ledger + bucket headroom"
+          RECEIPT_ROUTING: "${{ github.event_name }}"
+          RECEIPT_PROMPT_TOOL_REFS: "scripts/ops/dispatch_executor.py; scripts/ops/auto_quota_cadence.py; .github/workflows/build-dispatch.yml"
+        run: python3 scripts/dispatch/write_workflow_provenance.py --output "$RUNNER_TEMP/workflow-provenance.json"
+      - name: Upload workflow provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-provenance.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Summary
         if: always()
         run: |

@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-08T22:35:49Z",
+ "generated_at": "2026-12-08T22:48:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -28,15 +28,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
-   "in_progress": 13,
+   "queued": 13,
+   "in_progress": 12,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
+    "que-cadence-kick": 1,
+    "Foresight Evidence Spine": 1,
+    "DO Statement Style": 1,
+    "quota-analysis": 1,
+    "Quota Dispatch Tree": 2,
     "termux smoke": 1,
     "Sweep Accountability": 1,
     "CellCog review": 1,
     "hitl-control-plane-verify": 1,
-    "Quota Dispatch Tree": 1,
     "quota-served-probe": 1,
     "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
@@ -44,8 +48,8 @@
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 16
+  "queued": 14,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -119,7 +123,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 21,
+  "default_t4": 25,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

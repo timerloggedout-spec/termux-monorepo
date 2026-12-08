@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: krakend-ce-poc-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   runtime-and-measurement:
     runs-on: ubuntu-latest
@@ -29,7 +33,15 @@ jobs:
             experiments/krakend-ce-poc/harness.py \
             experiments/krakend-ce-poc/mock_upstreams.py \
             experiments/krakend-ce-poc/verify_results.py
-          python -c 'import json; json.load(open("experiments/krakend-ce-poc/krakend.json", encoding="utf-8"))'
+          python - <<'PY'
+          import json
+          for path in (
+              "experiments/krakend-ce-poc/krakend.json",
+              "experiments/krakend-ce-poc/krakend-qos.json",
+          ):
+              with open(path, encoding="utf-8") as stream:
+                  json.load(stream)
+          PY
 
       - name: Pull pinned KrakenD CE image
         run: docker pull krakend:3.0.6
@@ -38,10 +50,13 @@ jobs:
         working-directory: experiments/krakend-ce-poc
         run: |
           set -o pipefail
-          docker run --rm \
-            -v "$PWD:/etc/krakend:ro" \
-            krakend:3.0.6 check --lint -t -d -c /etc/krakend/krakend.json \
-            2>&1 | tee "$RUNNER_TEMP/krakend-check.log"
+          for config in krakend.json krakend-qos.json; do
+            echo "Validating $config"
+            docker run --rm \
+              -v "$PWD:/etc/krakend:ro" \
+              krakend:3.0.6 check --lint -t -d -c "/etc/krakend/$config" \
+              2>&1 | tee -a "$RUNNER_TEMP/krakend-check.log"
+          done
 
       - name: Start deterministic upstream fixtures
         working-directory: experiments/krakend-ce-poc
@@ -81,7 +96,7 @@ jobs:
           mkdir -p results
           docker image inspect krakend:3.0.6 \
             --format='image={{index .RepoDigests 0}}' > results/runtime.txt
-          sha256sum krakend.json harness.py mock_upstreams.py verify_results.py \
+          sha256sum krakend.json krakend-qos.json harness.py mock_upstreams.py verify_results.py \
             >> results/runtime.txt
           docker logs krakend-poc > results/krakend-startup.log 2>&1
 

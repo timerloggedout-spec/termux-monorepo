@@ -2,13 +2,13 @@
   "schema_version": "chatgpt-session-correlation-graph/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
   "snapshot": {
-    "observed_at": "2026-12-08T21:04:33Z",
+    "observed_at": "2026-12-08T21:52:00Z",
     "base_ref": "master",
     "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e"
   },
   "coverage": {
     "status": "partial",
-    "workstream_rows": 19,
+    "workstream_rows": 24,
     "session_inventory_complete": false,
     "session_uuid_observed": 1,
     "session_uuid_unobserved": 18,
@@ -33,36 +33,67 @@
       "complete": false,
       "enumerated_session_rows": 0,
       "required_source": "Project conversation-list export or canonical session-index endpoint",
-      "basis": "Accessible project context exposes only recent conversation title and Tab D 2026-10-22 workstream; project-file search is not a canonical session index."
+      "basis": "Full Project conversation list unavailable through connected repository interfaces; oldest named entry supplied by user but not opened/rendered."
     },
     "request_counts": {
       "status": "recorded",
-      "provenance": "user-verified in this update",
+      "provenance": "user-verified in this request",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
         "C": 2,
         "D": 2,
-        "E": 2
+        "E": 2,
+        "F": 3
       },
-      "total": 10,
-      "unit": "ChatGPT requests"
+      "total": 13,
+      "unit": "ChatGPT requests",
+      "phase4": {
+        "tab": "F",
+        "requests": 3,
+        "basis": "2 driven sessions + this ledger request"
+      }
+    },
+    "expected_session_scale": 417,
+    "verified_project_list_range": {
+      "newest": "2026-12-08",
+      "oldest": "2026-08-03",
+      "oldest_title": "ArchW1z Repo Evaluation",
+      "provenance": "user-verified"
+    },
+    "enumeration": {
+      "project_list_scrolled_to_bottom": false,
+      "conversation_list_entries_enumerated": 0,
+      "correlation_records": 24,
+      "expected_scale": 417,
+      "list_loading_wall_hits": 0,
+      "render_failures": "unobserved; Project list UI unavailable",
+      "max_length_hits": 1,
+      "max_length_basis": "Prior Phase 3 Wager feeds / Tab 8 session marked max-length; no new event observed",
+      "new_chat_entries": "unobserved; Project list UI unavailable"
+    },
+    "classification_counts": {
+      "COMPLETE-LANDED": 5,
+      "COMPLETE-UNLANDED": 1,
+      "INCOMPLETE": 1,
+      "SUPERSEDED": 0,
+      "DUPLICATE": 0,
+      "UNKNOWN": 17
     }
   },
   "node_types": [
     "session",
     "task",
-    "branch",
     "pr",
     "issue",
-    "status"
+    "status",
+    "branch"
   ],
   "edge_types": [
     "spawned",
     "landed-as",
-    "claimed-by",
     "supersedes",
-    "blocked-by"
+    "claimed-by"
   ],
   "nodes": [
     {
@@ -85,7 +116,13 @@
           "pr:6018"
         ],
         "delta": "Still open; current head verified. PR body records HOLD_UNKNOWN admission for all 50 candidates.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Design wiring wave plan",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "User-supplied title/artifact anchor; linked commit/merge evidence supports this class.",
+        "artifact_last_updated": "2026-12-03T22:23:22Z"
       }
     },
     {
@@ -108,7 +145,12 @@
           "pr:6019"
         ],
         "delta": "Still open; worked example is explicitly synthetic and outcome is HOLD — NO PROMOTION.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "GVS5H tournament adaptation (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -132,7 +174,12 @@
           "pr:6016"
         ],
         "delta": "#6020 closed unmerged 3 Dec; #6016 merged 4 Dec and carries the integrated Rule 14/status-sync work. Superseded relationship verified from #6020 body.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "FLY-017 status synchronization (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -155,7 +202,12 @@
           "pr:6021"
         ],
         "delta": "Still open at the same verified head.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Delphi openness-to-revision scoring (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -178,7 +230,12 @@
           "pr:6022"
         ],
         "delta": "Still open; head advanced from seed 66f3b9d0. CI runtime/measurement gates remain the acceptance path.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "KrakenD CE POC (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -201,7 +258,12 @@
           "pr:6023"
         ],
         "delta": "Still open. VM-side scheduler installation and live probes remain pending per PR body.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "G4F endpoint pool and endpoints-db join (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -226,7 +288,12 @@
           "issue:5987"
         ],
         "delta": "Session marked max-length by supplied seed; successor chat is implied, successor session ID unavailable. #6026 and Moneyball #74 remain open.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Wager feeds (Tab 8; session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -250,7 +317,12 @@
           "issue:6014"
         ],
         "delta": "Still open. Seed hash 759d8c91 matches current PR head. The separate #6011 issue is Pages UX availability, not the receipt-poster task.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Workflow completion receipt poster (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -275,7 +347,13 @@
           "issue:6012"
         ],
         "delta": "#6028 closed unmerged; replacement #6029 is open on chatgpt/que-6012-telemetry.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Complete Build Output",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "User-supplied title/artifact anchor; linked commit/merge evidence supports this class.",
+        "artifact_last_updated": "2026-12-03T20:55:19Z"
       }
     },
     {
@@ -299,7 +377,12 @@
           "issue:6012"
         ],
         "delta": "Still open; seed f2e56e3e matches current head.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Environment Stats replacement (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -322,7 +405,12 @@
           "pr:6032"
         ],
         "delta": "Still open; seed e48e8b86 matches current head. Live dispatch wiring remains a separate acceptance task.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "QUE execution-route schema (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -345,7 +433,12 @@
           "pr:6034"
         ],
         "delta": "Still open; current head advanced from seed 499a774b. Inventory is read-only; active transport counts remain unobserved.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "16M video interpretation and endpoint pool (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -369,7 +462,12 @@
           "pr:6033"
         ],
         "delta": "Session ID supplied: 6b11e6ce-92fc-83e8-8392-00e72c8b8211. #6031 closed unmerged; #6033 superseded it and merged 3 Dec.",
-        "confidence": "verified"
+        "confidence": "verified",
+        "title": "Thinking Styles for Termux Repo",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "User-supplied title/artifact anchor; linked commit/merge evidence supports this class."
       }
     },
     {
@@ -401,7 +499,12 @@
           "timeout_count": 1,
           "rerun_status": "in-progress",
           "rerun_head_sha": null
-        }
+        },
+        "title": "Fleet Tab A — scoring / QUE #5646 (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -427,7 +530,12 @@
         "delta": "Issue #6030 remains open and was updated 8 Dec 20:24Z. Branch exists; no linked PR found in the inspected evidence. PR #6015 is the related THUB-018 device-evidence gate, branch feat/device-release-evidence-gates-r2-20261203.",
         "confidence": "candidate",
         "request_count": 2,
-        "request_count_provenance": "user-verified: initial + verification pass"
+        "request_count_provenance": "user-verified: initial + verification pass",
+        "title": "Fleet Tab B — Termux continuity (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -462,7 +570,12 @@
           "pages_source_head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
           "both_pr_states": "open",
           "merged": false
-        }
+        },
+        "title": "Fleet Tab C — Pages UX repair (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -487,7 +600,12 @@
         "delta": "PR #1541 remains open. Current branch head advanced from seed 8c2e5735 to 42fa18f0.",
         "confidence": "candidate",
         "request_count": 2,
-        "request_count_provenance": "user-verified: initial + PR-status check"
+        "request_count_provenance": "user-verified: initial + PR-status check",
+        "title": "Fleet Tab D — THUB-017 / MSM-005 (session title unavailable)",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -515,7 +633,12 @@
         "confidence": "candidate",
         "head_ref_source": "PR #6066 live head; resolved dynamically",
         "request_count": 2,
-        "request_count_provenance": "user-verified: initial + this update"
+        "request_count_provenance": "user-verified: initial + this update",
+        "title": "FLEET TAB E — session-correlation — Phase 3",
+        "last_updated": null,
+        "session_kind": "unknown",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -536,7 +659,12 @@
         "head_sha": null,
         "artifacts": [],
         "delta": "Visible in project conversation index; date, session UUID, and repository artifact linkage unavailable.",
-        "confidence": "candidate"
+        "confidence": "candidate",
+        "title": "Build Or Publish Project",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "UNKNOWN",
+        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
       }
     },
     {
@@ -1357,6 +1485,437 @@
         "head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
         "repository": "timerloggedout-spec/timerloggedout-spec.github.io"
       }
+    },
+    {
+      "id": "session:pr-5779-status",
+      "type": "session",
+      "label": "PR 5779 Status",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "title": "PR 5779 Status",
+        "last_updated": "2026-12-06 (user-reported)",
+        "session_kind": "original",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_reason": "User-verified session disposition; PR #5779 closed unmerged. Live PR metadata reports close/update on 2026-11-25 and explicitly names #5872 as successor; discrepancy retained.",
+        "artifact_last_updated": "2026-11-25T14:51:11Z",
+        "artifacts": [
+          "pr:5779"
+        ],
+        "session_liveness": "unobserved",
+        "session_uuid": null,
+        "session_uuid_confidence": "unavailable"
+      }
+    },
+    {
+      "id": "task:pr5779-status",
+      "type": "task",
+      "label": "pr5779 status",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "session_id": "session:pr-5779-status",
+        "classification": "COMPLETE-UNLANDED"
+      }
+    },
+    {
+      "id": "session:research-krakend-foss-benefits",
+      "type": "session",
+      "label": "Research KrakenD FOSS Benefits",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "title": "Research KrakenD FOSS Benefits",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6071 branch commit verified; PR remains open/unmerged.",
+        "artifact_last_updated": "2026-12-08T21:44:55Z",
+        "artifacts": [
+          "pr:6071"
+        ],
+        "session_liveness": "unobserved",
+        "session_uuid": null,
+        "session_uuid_confidence": "unavailable"
+      }
+    },
+    {
+      "id": "task:krakend-foss-benefits",
+      "type": "task",
+      "label": "krakend foss benefits",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "session_id": "session:research-krakend-foss-benefits",
+        "classification": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "id": "session:monitor-ridp-delivery-efficiency",
+      "type": "session",
+      "label": "Monitor RIDP delivery and efficiency",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "title": "Monitor RIDP delivery and efficiency",
+        "last_updated": null,
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6072 branch commit verified; PR remains open/unmerged.",
+        "artifact_last_updated": "2026-12-08T21:52:22Z",
+        "artifacts": [
+          "pr:6072"
+        ],
+        "session_liveness": "unobserved",
+        "session_uuid": null,
+        "session_uuid_confidence": "unavailable"
+      }
+    },
+    {
+      "id": "task:ridp-weekly-efficiency",
+      "type": "task",
+      "label": "ridp weekly efficiency",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "session_id": "session:monitor-ridp-delivery-efficiency",
+        "classification": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "id": "session:tab-F-corpus-completion",
+      "type": "session",
+      "label": "Tab F — corpus-completion (Max Siglary)",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "title": "Tab F — corpus-completion (Max Siglary)",
+        "last_updated": "2026-12-08T21:52:00Z",
+        "session_kind": "original",
+        "classification": "INCOMPLETE",
+        "classification_reason": "Ledger request active; full Project conversation-list export and approximately 417-session enumeration remain pending.",
+        "artifact_last_updated": null,
+        "artifacts": [
+          "pr:6066"
+        ],
+        "session_liveness": "unobserved",
+        "session_uuid": null,
+        "session_uuid_confidence": "unavailable"
+      }
+    },
+    {
+      "id": "task:phase4-corpus-completion",
+      "type": "task",
+      "label": "phase4 corpus completion",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "session_id": "session:tab-F-corpus-completion",
+        "classification": "INCOMPLETE"
+      }
+    },
+    {
+      "id": "session:archw1z-repo-evaluation",
+      "type": "session",
+      "label": "ArchW1z Repo Evaluation",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "title": "ArchW1z Repo Evaluation",
+        "last_updated": "2026-08-03 (user-verified oldest entry)",
+        "session_kind": "original",
+        "classification": "UNKNOWN",
+        "classification_reason": "Oldest visible entry supplied by user; session cannot be opened/rendered through available interfaces.",
+        "artifact_last_updated": null,
+        "artifacts": [],
+        "session_liveness": "unobserved",
+        "session_uuid": null,
+        "session_uuid_confidence": "unavailable"
+      }
+    },
+    {
+      "id": "pr:6064",
+      "type": "pr",
+      "label": "docs(ops): add Termux continuity QUE 6030 build packet",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/termux-continuity-6030",
+        "head_sha": "b75f65a63045d01501350c2afaafe969c6031e03",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6067",
+      "type": "pr",
+      "label": "[DRAFT] QUE #5646 — nine-method Flywheel scoring ARM",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/scoring-5646",
+        "head_sha": "bfe1bc6f53a4cb62ae552425a87fe4fdd77f2597",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/scoring-5646",
+      "type": "branch",
+      "label": "chatgpt/scoring-5646",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/scoring-5646",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "bfe1bc6f53a4cb62ae552425a87fe4fdd77f2597",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6068",
+      "type": "pr",
+      "label": "docs(ops): add KrakenD runtime validation execution packet",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/krakend-runtime-validation",
+        "head_sha": "16c5c3cd8e496329c59555d24231d04f0a4ab547",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/krakend-runtime-validation",
+      "type": "branch",
+      "label": "chatgpt/krakend-runtime-validation",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/krakend-runtime-validation",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "16c5c3cd8e496329c59555d24231d04f0a4ab547",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6069",
+      "type": "pr",
+      "label": "docs(ops): add provider resolution P1 integration spec",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/provider-resolution-p1",
+        "head_sha": "9a2b5910d130b35679350a95dab94692d0b44a35",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/provider-resolution-p1",
+      "type": "branch",
+      "label": "chatgpt/provider-resolution-p1",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/provider-resolution-p1",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "9a2b5910d130b35679350a95dab94692d0b44a35",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6070",
+      "type": "pr",
+      "label": "docs(ops): Wager #6026 rebase and validation packet",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/wager-rebase-validation",
+        "head_sha": "f0744c28bcc6dbbc3ef89161eb28c63c9a40ad63",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/wager-rebase-validation",
+      "type": "branch",
+      "label": "chatgpt/wager-rebase-validation",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/wager-rebase-validation",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "f0744c28bcc6dbbc3ef89161eb28c63c9a40ad63",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6071",
+      "type": "pr",
+      "label": "docs(ops): consolidate KrakenD FOSS benefits assessment",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6071",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6071",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/krakend-foss-assessment",
+        "head_sha": "acebf26e415176c2be2411ebf5153d33f56be98b",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/krakend-foss-assessment",
+      "type": "branch",
+      "label": "chatgpt/krakend-foss-assessment",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/krakend-foss-assessment",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "acebf26e415176c2be2411ebf5153d33f56be98b",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:6072",
+      "type": "pr",
+      "label": "docs(ridp): weekly delivery and efficiency report — 2026-12-08",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6072",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6072",
+        "state": "open",
+        "merged": false,
+        "branch": "chatgpt/ridp-weekly-2026-12-08",
+        "head_sha": "7f0991b19786cccc15f4623a8b927d9a6e58592a",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "branch:chatgpt/ridp-weekly-2026-12-08",
+      "type": "branch",
+      "label": "chatgpt/ridp-weekly-2026-12-08",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/chatgpt/ridp-weekly-2026-12-08",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "head_sha": "7f0991b19786cccc15f4623a8b927d9a6e58592a",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:5779",
+      "type": "pr",
+      "label": "feat(research-astute): establish domain controller and collection bootstrap",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "state": "closed",
+        "merged": false,
+        "closed_at": "2026-11-25T14:51:10Z",
+        "user_reported_close_date": "2026-12-06",
+        "branch": "feat/research-astute-observatory-domain-control-20261122",
+        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c"
+      }
+    },
+    {
+      "id": "pr:5872",
+      "type": "pr",
+      "label": "feat(research-astute): create verified organization collection bootstrap",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5872",
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "state": "open",
+        "merged": false,
+        "branch": "feat/research-astute-observatory-20261125b",
+        "head_sha": "6951379e10841b8206d0d4915de75c1c649a48c"
+      }
+    },
+    {
+      "id": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "type": "task",
+      "label": "Fleet Tabs A–E + max-leverage Q1–Q5 delivery set",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "artifact_range": "PR #6064–#6070",
+        "mapping": "Group-level relation supplied by user; individual work-item-to-PR mapping unassigned where PR evidence does not establish it.",
+        "classification": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "id": "status:unknown@2026-12-08",
+      "type": "status",
+      "label": "UNKNOWN @ 2026-12-08",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "value": "UNKNOWN",
+        "snapshot": "2026-12-08"
+      }
+    },
+    {
+      "id": "status:incomplete@2026-12-08",
+      "type": "status",
+      "label": "INCOMPLETE @ 2026-12-08",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "value": "INCOMPLETE",
+        "snapshot": "2026-12-08"
+      }
+    },
+    {
+      "id": "status:complete-landed@2026-12-08",
+      "type": "status",
+      "label": "COMPLETE-LANDED @ 2026-12-08",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "value": "COMPLETE-LANDED",
+        "snapshot": "2026-12-08"
+      }
+    },
+    {
+      "id": "status:complete-unlanded@2026-12-08",
+      "type": "status",
+      "label": "COMPLETE-UNLANDED @ 2026-12-08",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-08T21:52:00Z",
+      "attributes": {
+        "value": "COMPLETE-UNLANDED",
+        "snapshot": "2026-12-08"
+      }
     }
   ],
   "edges": [
@@ -1879,6 +2438,382 @@
       "confidence": "verified",
       "evidence_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
       "observed_at": "2026-12-08T21:04:33Z"
+    },
+    {
+      "source": "session:pr-5779-status",
+      "target": "task:pr5779-status",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:pr5779-status",
+      "target": "pr:5779",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:research-krakend-foss-benefits",
+      "target": "task:krakend-foss-benefits",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:krakend-foss-benefits",
+      "target": "pr:6071",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:monitor-ridp-delivery-efficiency",
+      "target": "task:ridp-weekly-efficiency",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:ridp-weekly-efficiency",
+      "target": "pr:6072",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-F-corpus-completion",
+      "target": "task:phase4-corpus-completion",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:phase4-corpus-completion",
+      "target": "pr:6066",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6064",
+      "target": "branch:chatgpt/termux-continuity-6030",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6067",
+      "target": "branch:chatgpt/scoring-5646",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6068",
+      "target": "branch:chatgpt/krakend-runtime-validation",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6069",
+      "target": "branch:chatgpt/provider-resolution-p1",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6070",
+      "target": "branch:chatgpt/wager-rebase-validation",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6071",
+      "target": "branch:chatgpt/krakend-foss-assessment",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6071",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:6072",
+      "target": "branch:chatgpt/ridp-weekly-2026-12-08",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6072",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "pr:5872",
+      "target": "pr:5779",
+      "type": "supersedes",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6064",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6065",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6066",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6067",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6068",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6069",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "task:fleet-tabs-a-e-max-leverage-q1-q5",
+      "target": "pr:6070",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070",
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6018",
+      "target": "status:complete-landed@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6019",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6020",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6021",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6022",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6023",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:wager-tab8",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6027",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6028",
+      "target": "status:complete-landed@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6029",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6032",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:seed-6034",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:thinking-styles-6b11e6ce",
+      "target": "status:complete-landed@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-A-scoring",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-B-continuity",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-C-pages",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-D-thub017",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-E-correlation",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:recent-build-publish",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:pr-5779-status",
+      "target": "status:complete-unlanded@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:research-krakend-foss-benefits",
+      "target": "status:complete-landed@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:monitor-ridp-delivery-efficiency",
+      "target": "status:complete-landed@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:tab-F-corpus-completion",
+      "target": "status:incomplete@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:archw1z-repo-evaluation",
+      "target": "status:unknown@2026-12-08",
+      "type": "claimed-by",
+      "confidence": "candidate",
+      "evidence_url": null,
+      "observed_at": "2026-12-08T21:52:00Z"
     }
   ],
   "adjacency": {
@@ -1887,12 +2822,22 @@
         "type": "spawned",
         "target": "task:provider-compounding",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-landed@2026-12-08",
+        "confidence": "verified"
       }
     ],
     "session:seed-6019": [
       {
         "type": "spawned",
         "target": "task:gvs5h-tournament",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1901,12 +2846,22 @@
         "type": "spawned",
         "target": "task:fly017-status-sync",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:seed-6021": [
       {
         "type": "spawned",
         "target": "task:delphi-openness",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1915,12 +2870,22 @@
         "type": "spawned",
         "target": "task:krakend-poc",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:seed-6023": [
       {
         "type": "spawned",
         "target": "task:endpoints-db-join",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1929,12 +2894,22 @@
         "type": "spawned",
         "target": "task:wager-feeds",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:seed-6027": [
       {
         "type": "spawned",
         "target": "task:receipt-poster",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1943,12 +2918,22 @@
         "type": "spawned",
         "target": "task:environment-stats",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-landed@2026-12-08",
+        "confidence": "verified"
       }
     ],
     "session:seed-6029": [
       {
         "type": "spawned",
         "target": "task:environment-stats",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1957,12 +2942,22 @@
         "type": "spawned",
         "target": "task:execution-route-schema",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:seed-6034": [
       {
         "type": "spawned",
         "target": "task:video-16m-endpoint-pool",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1971,12 +2966,22 @@
         "type": "spawned",
         "target": "task:thinking-styles",
         "confidence": "verified"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-landed@2026-12-08",
+        "confidence": "verified"
       }
     ],
     "session:tab-A-scoring": [
       {
         "type": "spawned",
         "target": "task:que-5646",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1985,12 +2990,22 @@
         "type": "spawned",
         "target": "task:termux-continuity",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:tab-C-pages": [
       {
         "type": "spawned",
         "target": "task:pages-ux",
+        "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
         "confidence": "candidate"
       }
     ],
@@ -1999,6 +3014,11 @@
         "type": "spawned",
         "target": "task:thub017-msm005",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
     "session:tab-E-correlation": [
@@ -2006,9 +3026,20 @@
         "type": "spawned",
         "target": "task:session-correlation",
         "confidence": "candidate"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
       }
     ],
-    "session:recent-build-publish": [],
+    "session:recent-build-publish": [
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
+      }
+    ],
     "task:provider-compounding": [
       {
         "type": "landed-as",
@@ -2343,6 +3374,193 @@
       }
     ],
     "branch:monorepo-pages-6011-repair": [],
-    "branch:org-pages-6011-repair": []
+    "branch:org-pages-6011-repair": [],
+    "session:pr-5779-status": [
+      {
+        "type": "spawned",
+        "target": "task:pr5779-status",
+        "confidence": "verified"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-unlanded@2026-12-08",
+        "confidence": "verified"
+      }
+    ],
+    "task:pr5779-status": [
+      {
+        "type": "landed-as",
+        "target": "pr:5779",
+        "confidence": "verified"
+      }
+    ],
+    "session:research-krakend-foss-benefits": [
+      {
+        "type": "spawned",
+        "target": "task:krakend-foss-benefits",
+        "confidence": "verified"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-landed@2026-12-08",
+        "confidence": "verified"
+      }
+    ],
+    "task:krakend-foss-benefits": [
+      {
+        "type": "landed-as",
+        "target": "pr:6071",
+        "confidence": "verified"
+      }
+    ],
+    "session:monitor-ridp-delivery-efficiency": [
+      {
+        "type": "spawned",
+        "target": "task:ridp-weekly-efficiency",
+        "confidence": "verified"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:complete-landed@2026-12-08",
+        "confidence": "verified"
+      }
+    ],
+    "task:ridp-weekly-efficiency": [
+      {
+        "type": "landed-as",
+        "target": "pr:6072",
+        "confidence": "verified"
+      }
+    ],
+    "session:tab-F-corpus-completion": [
+      {
+        "type": "spawned",
+        "target": "task:phase4-corpus-completion",
+        "confidence": "verified"
+      },
+      {
+        "type": "claimed-by",
+        "target": "status:incomplete@2026-12-08",
+        "confidence": "verified"
+      }
+    ],
+    "task:phase4-corpus-completion": [
+      {
+        "type": "landed-as",
+        "target": "pr:6066",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6064": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/termux-continuity-6030",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6067": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/scoring-5646",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6068": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/krakend-runtime-validation",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6069": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/provider-resolution-p1",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6070": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/wager-rebase-validation",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6071": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/krakend-foss-assessment",
+        "confidence": "verified"
+      }
+    ],
+    "pr:6072": [
+      {
+        "type": "landed-as",
+        "target": "branch:chatgpt/ridp-weekly-2026-12-08",
+        "confidence": "verified"
+      }
+    ],
+    "pr:5872": [
+      {
+        "type": "supersedes",
+        "target": "pr:5779",
+        "confidence": "verified"
+      }
+    ],
+    "task:fleet-tabs-a-e-max-leverage-q1-q5": [
+      {
+        "type": "landed-as",
+        "target": "pr:6064",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6065",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6066",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6067",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6068",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6069",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "pr:6070",
+        "confidence": "verified"
+      }
+    ],
+    "session:archw1z-repo-evaluation": [
+      {
+        "type": "claimed-by",
+        "target": "status:unknown@2026-12-08",
+        "confidence": "candidate"
+      }
+    ],
+    "branch:chatgpt/scoring-5646": [],
+    "branch:chatgpt/krakend-runtime-validation": [],
+    "branch:chatgpt/provider-resolution-p1": [],
+    "branch:chatgpt/wager-rebase-validation": [],
+    "branch:chatgpt/krakend-foss-assessment": [],
+    "branch:chatgpt/ridp-weekly-2026-12-08": [],
+    "pr:5779": [],
+    "status:unknown@2026-12-08": [],
+    "status:incomplete@2026-12-08": [],
+    "status:complete-landed@2026-12-08": [],
+    "status:complete-unlanded@2026-12-08": []
   }
 }

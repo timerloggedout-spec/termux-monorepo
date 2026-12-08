@@ -17,16 +17,16 @@ Repair the existing GitHub Pages consumers identified by QUE #6011: root traffic
 
 ## Boundaries
 
-- Preserve the Pages source repository as the deployment source; termux-monorepo gh-pages is not the served home.
+- GitHub Pages publishes from the org-site repository; termux-monorepo gh-pages remains archival.
 - Preserve FLY-020 append-only JSONL history; repair the consumer.
-- Preserve Free-Tier unknown/stale semantics; publish rows only after canonical Basksweep/EPS gates.
-- Reuse existing HTTP LLM invocation, Moneyball and EPS evidence; add no telemetry source, poller or scheduler.
-- Keep actual code validation, Actions execution, publication and promotion as separate states.
+- Preserve Free-Tier unknown/stale semantics; session publication requires canonical Basksweep/EPS gates.
+- Reuse existing HTTP LLM invocation, Moneyball and EPS evidence; retain the current telemetry source and publication contract.
+- Keep code validation, Actions execution, publication and promotion as separate states.
 
 ## Acceptance
 
-1. Traffic requests use a root-relative URL, no-store, bounded timeout and explicit terminal error state.
+1. Traffic requests use a root-relative URL, cache-bypassing request, bounded timeout and explicit terminal error state.
 2. Flywheel renderer supports canonical and legacy event shapes and safely renders object bodies.
-3. Stale or unknown Free-Tier snapshots contribute no current headline totals and remain visibly stale/unknown.
+3. Stale or unknown Free-Tier snapshots are excluded from current headline totals and remain visibly stale/unknown.
 4. Regression tests cover successful traffic load, timeout, structured/legacy activity, HTML escaping and stale/fresh empty feed states.
-5. Free-Tier publication remains blocked until source identity, Basksweep, validation, public-safety, pricing and billing evidence are complete.
+5. Free-Tier publication requires source identity, Basksweep, validation, public-safety, pricing and billing evidence.

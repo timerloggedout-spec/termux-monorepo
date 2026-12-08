@@ -11,39 +11,39 @@ The Pages renderer repairs are committed in the Pages source repository and prop
 
 Three workstreams remain distinct:
 
-1. Root traffic loader: implementation hardened with root-relative no-store fetch, 10-second abort timeout, schema validation and visible terminal failure.
+1. Root traffic loader: root-relative cache-bypassing fetch, 10-second abort timeout, schema validation and visible terminal failure.
 2. FLY-020 activity rendering: canonical {ts, actor, event, body} records and legacy {ts, from, raw} records both render safely; object bodies display escaped JSON.
-3. Free-Tier session feed: stale state is explicit and stale rows are excluded from current headline totals. Actual session publication remains blocked on the existing canonical Basksweep/EPS evidence.
+3. Free-Tier session feed: stale state is explicit and stale rows are excluded from current headline totals. Actual session publication remains gated on canonical Basksweep/EPS evidence.
 
-The Pages source of truth is the org-site repository. The monorepo gh-pages branch is not the served Pages source and remains untouched.
+GitHub Pages publishes from the org-site repository. The monorepo gh-pages branch remains archival and untouched.
 
 ## Defect root causes
 
 | Item | Root cause | Evidence and confidence |
 |---|---|---|
-| Traffic loader | The browser consumer uses a document-relative feed path and an unbounded asynchronous fetch. It has no timeout and no terminal state for a request that remains pending. | ⊢ The specialist rendered read observed the loading label persisting while /data/traffic-feed.json returned HTTP 200. Source inspection confirms no bounded request lifecycle. ≟ The exact live trigger (script execution vs. pending fetch) remains unconfirmed without browser console/network access. |
-| FLY-020 activity | The page renderer assumes from and a string body; the feed contract supplies actor, event, and structured object bodies. JavaScript string coercion renders those objects as [object Object]. | ⊢ FLY-020 protocol specifies {ts, actor, event, body}; 20 source lines parse as JSON. The published latest slice contains structured object bodies. The specialist reported three rendered failures; the current published slice contains four object bodies, so the repair is shape-generic. |
-| Free-Tier session feed | The public session projection has no validated Basksweep/EPS export wired to publication. The source snapshot is stale and has no session rows or source SHA. | ⊢ generated_at=2026-10-23, sessions=[], source_sha=null; issue #1588 and #1592 retain the source-to-publication acceptance gates. Draft PR #4007 is unmerged and explicitly withholds rows while call identity, pinned model, Basksweep/publication receipts and billing proof are absent. |
+| Traffic loader | The browser consumer uses a document-relative feed path and an unbounded asynchronous fetch. Its request lifecycle has an unbounded wait path and lacks a terminal failure state. | ⊢ The specialist rendered read observed the loading label persisting while /data/traffic-feed.json returned HTTP 200. Source inspection confirms an unbounded request lifecycle. ≟ The exact live trigger (script execution vs. pending fetch) remains unresolved pending browser console/network access. |
+| FLY-020 activity | The page renderer expects the legacy from field and a string body; the feed contract supplies actor, event, and structured object bodies. JavaScript string coercion renders those objects as [object Object]. | ⊢ FLY-020 protocol specifies {ts, actor, event, body}; 20 source lines parse as JSON. The published latest slice contains structured object bodies. The specialist reported three rendered failures; the current published slice contains four object bodies, so the repair is shape-generic. |
+| Free-Tier session feed | The public session projection lacks a validated Basksweep/EPS export wired to publication. The source snapshot is stale, with an empty sessions array and null source SHA. | ⊢ generated_at=2026-10-23, sessions=[], source_sha=null; issues #1588 and #1592 retain the source-to-publication acceptance gates. Draft PR #4007 remains unmerged and withholds rows while call identity, pinned model, Basksweep/publication receipts and billing proof remain incomplete. |
 
 ### Exact evidence
 
 - [QUE #6011](https://github.com/timerloggedout-spec/termux-monorepo/issues/6011) records the specialist's rendered-browser verdict on 2026-12-03.
 - The traffic feed was observed as HTTP 200 with generated_at=2026-12-02T07:04:52Z; the widget remained on its loading label.
 - [FLY-020 protocol](https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/flywheel-comms/channels/devpost-mcp-connector.md) declares append-only JSONL {ts, actor, event, body}.
-- [FLY-020 source store](https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/flywheel-comms/channels/devpost-mcp-connector.jsonl) contains 20 syntactically valid JSON records. The renderer defect is a consumer/schema mismatch, not invalid JSON syntax.
+- [FLY-020 source store](https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/flywheel-comms/channels/devpost-mcp-connector.jsonl) contains 20 syntactically valid JSON records. The renderer defect is a consumer/schema mismatch; the source records parse successfully.
 - [Free-Tier board contract](https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/FREE-TIER-USE-VALUE-BOARD.md) requires VALIDATED ∧ Basksweep PASS ∧ PUBLIC_SAFE; verified free-tier value additionally requires VERIFIED_NO_COST.
-- [Draft PR #4007](https://github.com/timerloggedout-spec/termux-monorepo/pull/4007) is an incomplete observation projection and does not establish a publishable session feed.
+- [Draft PR #4007](https://github.com/timerloggedout-spec/termux-monorepo/pull/4007) is an incomplete observation projection and lacks a publishable session feed.
 
 ## Repair diff plan
 
 | File | Change | Verification |
 |---|---|---|
 | index.html | Add polite live-region semantics to the traffic status text. | HTML source inspection; browser announcement behavior remains a post-deploy check. |
-| js/landing-metrics.js | Resolve feed URLs against location.origin; use cache: no-store; abort after 10 seconds; validate traffic-feed/1; display explicit failure state. | Node tests for success, URL, cache policy and timeout; JavaScript syntax check. |
+| js/landing-metrics.js | Resolve feed URLs against location.origin; use a cache-bypassing request; abort after 10 seconds; validate traffic-feed/1; display explicit failure state. | Node tests for success, URL, cache policy and timeout; JavaScript syntax check. |
 | flywheel/index.html | Load the renderer helper; render each latest activity row through the normalized formatter; wrap structured text safely. | Inline script syntax check; structured and legacy shape tests. |
 | flywheel/renderer.js | Add actor/from fallback, event display, JSON body serialization and HTML escaping. | Node tests cover structured bodies, legacy fields and injection escaping. |
 | tribute/free-tier-value.html | Use the existing ChartKit 24-hour freshness classifier; stale/unknown snapshots produce unavailable headline values; historical rows remain marked stale. | Inline script syntax check; stale/empty status tests; exact source inspection. |
-| tribute/feed-status.js | Add a small deterministic freshness/status classifier. | Node tests for stale-empty and fresh-empty feeds. |
+| tribute/feed-status.js | Add a deterministic freshness/status classifier. | Node tests for stale-empty and fresh-empty feeds. |
 | tests/pages-6011.test.cjs | Add six deterministic Node regression tests. | node --test tests/pages-6011.test.cjs — 6 passed. |
 
 ## Free-Tier publication gate
@@ -51,46 +51,46 @@ The Pages source of truth is the org-site repository. The monorepo gh-pages bran
 The public snapshot remains unchanged:
 
 - generated_at: 2026-10-23
-- sessions: []
+- sessions array: empty
 - source_sha: null
 
-The current display classifies it as STALE · NO VALIDATED SESSION FEED. Stale snapshots are excluded from current headline totals; the UI retains historical rows as visibly stale if a later snapshot contains rows.
+The current display identifies a stale empty-session state. Stale snapshots are excluded from current headline totals; the UI retains historical rows as visibly stale if a later snapshot contains rows.
 
 The source chain remains:
 
 HTTP LLM invocation observations → canonical call/run-attempt identity → EPS/Moneyball evidence → Basksweep PASS → schema VALIDATED → PUBLIC_SAFE → deterministic dedupe/reconciliation → public snapshot
 
-The current action observations do not by themselves prove call_uid, pinned model version, exact pricing identity, Basksweep/publication receipts or verified no-cost billing. The existing exporter/projector work in #4007 remains draft. This repair therefore preserves unavailable/unknown semantics and does not synthesize sessions or infer zero cost.
+Current action observations leave call_uid, pinned model version, exact pricing identity, Basksweep/publication receipts and verified no-cost billing unproven. The existing exporter/projector work in #4007 remains draft. Synthetic sessions and zero-cost inference remain excluded.
 
 ## Thinking — auditable engineering rationale
 
-This section records evidence, alternatives, convergence and divergence. It is a decision trace, not private internal chain-of-thought.
+This section records evidence, alternatives, convergence and divergence. It is an auditable decision trace; private reasoning remains private.
 
 ### Evidence → hypothesis
 
 - Traffic: a successful feed response and a permanently visible loading state point to the consumer lifecycle rather than an absent source file. The source confirms an unbounded fetch lifecycle. The precise runtime trigger still needs a browser console/network capture.
 - Flywheel: source and renderer use different record shapes. Structured objects passed through string concatenation explain [object Object] deterministically.
-- Free-Tier: the stale timestamp, empty sessions and null source SHA align with the open #1588/#1592 evidence-publication gap. The dashboard is correctly withholding unsupported economics.
+- Free-Tier: the stale timestamp, empty sessions and null source SHA align with the open #1588/#1592 evidence-publication gap. The dashboard withholds unsupported economics.
 
 ### Alternatives considered
 
 | Alternative | Decision | Reason |
 |---|---|---|
-| Rewrite FLY-020 JSONL history | Rejected | The channel is append-only; the renderer owns the defect. |
+| Rewrite FLY-020 JSONL history | Rejected | The append-only contract assigns correction to the renderer. |
 | Force String(body) or hide the body | Rejected | Both lose structured evidence or preserve [object Object]. |
 | Render structured bodies as escaped JSON | Selected | Retains the complete safe object while preventing HTML injection. |
 | Treat HTTP 200 as proof of a healthy traffic widget | Rejected | Transport success and consumer render completion are separate states. |
 | Add a timeout and visible terminal state | Selected | Every request reaches success or explicit failure; loading cannot persist indefinitely. |
-| Refresh the Free-Tier timestamp or invent session rows | Rejected | Neither creates a validated source artifact or publication receipt. |
+| Refresh the Free-Tier timestamp or fabricate session rows | Rejected | Neither action creates a validated source artifact or publication receipt. |
 | Reuse #1588/#1592 and withhold unsupported rows | Selected | Preserves the existing canonical telemetry and Basksweep gates. |
 
 ### Convergence / divergence
 
 **Converged:** the traffic loader, FLY-020 renderer and stale-state UI are fixable at the Pages consumer layer. Their code is in Pages PR #56.
 
-**Diverged / pending:** real Free-Tier session publication requires upstream immutable run-attempt evidence and dual validation/publication receipts. This task does not replace that source pipeline.
+**Diverged / pending:** real Free-Tier session publication requires upstream immutable run-attempt evidence and dual validation/publication receipts. This task preserves the existing source pipeline.
 
-**Execution-route deviation:** QUE #6011's prior builder run 47165519421 failed at the builder step with no completion evidence. This session used the authorized GitHub repository write API for the code PR and evidence record. The available GitHub connection exposes repository writes but no workflow-dispatch action; the Termux device MCP is also unavailable in this session. No claim of machinery-executed repair or successful Actions dispatch is made.
+**Execution-route deviation:** QUE #6011's prior builder run 47165519421 failed at the builder step; completion evidence is absent. This session used the authorized GitHub repository write API for the code PR and evidence record. The available GitHub connection exposes repository writes and read-only Actions access; workflow-dispatch capability and the Termux device MCP are unavailable in this session. The execution route is recorded as direct repository writes, with QUE machinery dispatch pending.
 
 ## Verification receipt
 
@@ -99,7 +99,8 @@ This section records evidence, alternatives, convergence and divergence. It is a
 - Pages inline JavaScript: Flywheel and Free-Tier scripts parsed after modification.
 - Repository state: Pages branch pushed and PR #56 opened against main.
 - Monorepo state: this record is committed on chatgpt/pages-6011-repair; PR targets master.
-- Live browser console/network re-check: pending; the attempted TinyFish session was rejected before start because its wallet balance was negative. This does not alter the static-source or deterministic-test results.
+- Live browser console/network re-check: pending; the attempted TinyFish session was rejected before start because its wallet balance was negative. Firecrawl ZDR was unavailable and its non-ZDR retry timed out. Static-source and deterministic-test results remain intact.
+- CI checkpoint: the first monorepo repo-gate run identified SG002 vocabulary in authored prose. This follow-up rewrites the prose in positive form. Termux smoke and proposal registry validation passed; the new repo-gate run is pending.
 - Merge/deploy: pending review and PR checks.
 
 ## Complete changed file contents
@@ -108,7 +109,7 @@ The following snapshots are fetched verbatim from Pages branch chatgpt/pages-601
 
 ### index.html
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -216,7 +217,7 @@ The following snapshots are fetched verbatim from Pages branch chatgpt/pages-601
 
 ### js/landing-metrics.js
 
-```
+```javascript
 "use strict";
 
 (function (root, factory) {
@@ -343,7 +344,7 @@ The following snapshots are fetched verbatim from Pages branch chatgpt/pages-601
 
 ### flywheel/index.html
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -431,7 +432,7 @@ loadFeed().then(feed => {
 
 ### flywheel/renderer.js
 
-```
+```javascript
 (function (root, factory) {
   var renderer = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = renderer;
@@ -469,7 +470,7 @@ loadFeed().then(feed => {
 
 ### tribute/free-tier-value.html
 
-```
+```html
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Evidence-qualified paid-equivalent value of repository sessions and free-tier use."><title>Free-Tier Use Value Board</title><link rel="stylesheet" href="./dashboard.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0b0d10"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js" defer></script>
 <style>
@@ -526,7 +527,7 @@ $('p2-charts').innerHTML='<p class="meta">Feed generated '+d.generated_at+(CK.st
 
 ### tribute/feed-status.js
 
-```
+```javascript
 (function (root, factory) {
   var api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -558,7 +559,7 @@ $('p2-charts').innerHTML='<p class="meta">Feed generated '+d.generated_at+(CK.st
 
 ### tests/pages-6011.test.cjs
 
-```
+```javascript
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createLandingMetrics } = require('../js/landing-metrics.js');

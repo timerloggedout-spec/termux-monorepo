@@ -6,7 +6,7 @@ never response bodies or bearer-token values.
 """
 from __future__ import annotations
 import argparse, concurrent.futures, csv, hashlib, json, os, statistics, subprocess
-import time, urllib.error, urllib.request, uuid
+import threading, time, urllib.error, urllib.request, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from collections import Counter
@@ -48,9 +48,13 @@ def call(url, body, headers, timeout):
             status, response_headers = resp.status, {k.lower(): v for k, v in resp.headers.items()}
         error_class = ""
     except urllib.error.HTTPError as exc:
-        raw = exc.read()
         status, response_headers = exc.code, {k.lower(): v for k, v in exc.headers.items()}
-        error_class = "http_error"
+        try:
+            raw = exc.read()
+            error_class = "http_error"
+        except Exception as read_exc:
+            raw = b""
+            error_class = type(read_exc).__name__
     except Exception as exc:
         raw, status, response_headers = b"", 0, {}
         error_class = type(exc).__name__
@@ -93,6 +97,8 @@ def main():
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--client-id", default="krakend-poc-client")
+    ap.add_argument("--client-ids", default="",
+                    help="Comma-separated client IDs rotated per request; overrides --client-id")
     ap.add_argument("--token-env", default="POC_AUTH_TOKEN")
     ap.add_argument("--container", default=os.getenv("KRAKEND_CONTAINER", ""))
     ap.add_argument("--out", default="results")
@@ -107,7 +113,9 @@ def main():
     aggregate = out / f"krakend-poc-{stamp}-summary.csv"
     token = os.getenv(args.token_env, "")
     targets = TARGETS if args.target == "all" else {args.target: TARGETS[args.target]}
-    body_override = json.loads(Path(args.body_file).read_text()) if args.body_file else None
+    has_body_override = args.body_file is not None
+    body_override = json.loads(Path(args.body_file).read_text()) if has_body_override else None
+    client_ids = [value.strip() for value in args.client_ids.split(",") if value.strip()] or [args.client_id]
     rows = []
 
     with jsonl.open("w") as jf:
@@ -118,29 +126,35 @@ def main():
                 modes = [args.mode]
             for mode in modes:
                 url = direct_url if mode == "direct" else args.proxy_base.rstrip("/") + spec["proxy_path"]
-                body = body_override if body_override is not None else spec["default_body"]
                 results = []
-                cohort_started = time.monotonic()
                 interval_seconds = args.min_interval_ms / 1000
+                admission_lock = threading.Lock()
+                next_start = [0.0]
                 def one(i):
-                    slot = i + args.warmup_requests
-                    scheduled_start = cohort_started + slot * interval_seconds
-                    delay = scheduled_start - time.monotonic()
-                    if delay > 0:
-                        time.sleep(delay)
+                    # One shared admission gate spaces request starts across all workers,
+                    # including warm-ups, so concurrency cannot create catch-up bursts.
+                    with admission_lock:
+                        now = time.monotonic()
+                        delay = next_start[0] - now
+                        if delay > 0:
+                            time.sleep(delay)
+                        actual_start = time.monotonic()
+                        next_start[0] = actual_start + interval_seconds
                     rid = str(uuid.uuid4())
+                    client_id = client_ids[i % len(client_ids)]
                     headers = {
                         "Content-Type": "application/json", "Accept": "application/json",
-                        "X-Client-ID": args.client_id, "X-Request-ID": rid
+                        "X-Client-ID": client_id, "X-Request-ID": rid
                     }
                     if token: headers["Authorization"] = "Bearer " + token
+                    body = body_override if has_body_override else spec["default_body"]
                     result = call(url, body, headers, args.timeout)
                     return {
                         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
                         "run_id": stamp, "target": target, "mode": mode,
-                        "request_index": i,
+                        "request_index": i, "request_id": rid,
                         "request_body_sha256": hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest(),
-                        "auth_configured": bool(token), "client_id": args.client_id, **result
+                        "auth_configured": bool(token), "client_id": client_id, **result
                     }
                 with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
                     # Warm-up traffic is intentionally discarded from all result files.
@@ -153,6 +167,7 @@ def main():
                 success = sum(200 <= r["status"] < 300 for r in results)
                 rows.append({
                     "run_id": stamp, "target": target, "mode": mode,
+                    "client_ids": ",".join(client_ids),
                     "requests": len(results), "warmup_requests": args.warmup_requests,
                     "min_interval_ms": args.min_interval_ms, "concurrency": args.concurrency,
                     "success_count": success, "error_count": len(results)-success,

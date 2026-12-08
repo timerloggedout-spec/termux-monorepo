@@ -137,6 +137,27 @@ AgentRouter is now a **pre-registered conditional arm** in `experiments/doe/util
 
 One dispatched/executed run = one experiment observation. A catalog/registry entry is not an executed DoE observation. AgentRouter's conditional pre-registration does not make it dispatchable. No campaign result or provider promotion may be claimed until actual run records exist. The campaign observes desk assignment; it does not mutate the desk's routing rule.
 
+
+## Temporal/provider observation bridge
+
+The shared provider contract has a machine-readable schema at `ops/telemetry/provider-observation.schema.json`, a standard-library normalizer at `scripts/temporal/provider_observation.py`, and a Temporal Activity/workflow adapter at `scripts/temporal/provider_observation_activity.py`.
+
+The normalizer:
+- projects provider invocation metadata onto the allowlisted `provider-observation/v1` envelope;
+- joins authoritative `workflow_id`, `run_id`, `run_attempt`, `temporal_workflow_id`, `doe_campaign_id`, and experiment-instance identifiers supplied by the caller; accepts the desk auditor's `provider` and `ts` aliases and preserves `selection_reason`/`dispatch_ts`;
+- rejects conflicting source and caller correlation identifiers;
+- derives a deterministic SHA-256 `event_id` from canonical, non-secret identity fields;
+- preserves provider-reported scalar usage/performance metrics with source metadata; accepts the existing auditor's `source_timestamp` shape and normalizes it to `observed_at`;
+- normalizes timestamps to UTC and derives elapsed latency only when both timestamps exist;
+- keeps absent metrics absent and measured zero distinct from unknown;
+- exports allowlisted metadata while excluding prompts, completions, credentials, headers, arbitrary payloads, and unrecognized fields.
+
+Run the focused contract suite with `python3 -m unittest discover -s tests -p 'test_ates_provider_observation_receipt.py' -v`. The repository's existing ATES receipt gate executes this suite. `ProviderObservationWorkflow` runs the normalizer as a Temporal Activity and obtains `temporal_workflow_id` from ActivityInfo. `hello_workflow.py` runs a fixture smoke with `outcome=unknown` and `data_class=test-fixture`; this validates workflow correlation and conversion. The fixture is excluded from provider inference and DoE scoring. The CLI accepts sanitized invocation JSONL and optional authoritative correlation flags.
+
+**Integration state:** schema, normalizer, and Temporal Activity adapter are implemented on the TPO work branch; runtime emission from provider Activities, QUE producers, registered workers, and migrated schedules remains receipt-gated under issue #5632. Adapter availability establishes the contract and conversion path; live provider invocation and fleet-wide Temporal execution require authoritative execution receipts.
+
+DoE attribution remains owned by the existing `util-1-provider-rotation` campaign and its desk-stamped dispatch rules. ATES/WTCV remains the measurement reducer; throughput and quality remain separate evidence dimensions.
+
 ## Integration sequence and acceptance gates
 
 | Phase | Deliverable | Acceptance gate |
@@ -144,7 +165,7 @@ One dispatched/executed run = one experiment observation. A catalog/registry ent
 | P0 | Consolidated inventory, schema, ownership and status | No duplicate systems of record; ForeSight existing radar/evidence spine linked |
 | P1 | AgentRouter authenticated model discovery | Adapter and unit coverage added in this PR (pending merge); owner reports key provisioned; authenticated account model observation pending; inference remains disabled pending separate admission review |
 | P2 | Quota manager and dashboard projection | Provider-specific documented signals only; unknown/stale states preserved; tests cover null/zero, resets, 401/402/429/5xx |
-| P3 | Temporal/HindSight/Provenance/Witness correlation | Shared IDs and evidence digests; independent sink failures; no prompt/secret leakage |
+| P3 | Temporal/provider correlation adapter + HindSight/Provenance/Witness correlation | Versioned schema and tested normalizer; live workflow IDs and evidence digests; independent sink failures; metadata-only export |
 | P4 | n8n/Gravitee/Platform201/Bifrost integration edges | Each edge has live evidence; no mock/console/evaluation state promoted to production |
 | P5 | DoE campaign amendment + ATES/3L0 outcome joins | Committed design + per-run records; no synthetic observations; evidence-based cull/promote |
 | P6 | Unified dashboard projection | Existing results-index remains intact; every card exposes source, observed-at, state, gaps and drill-through |
@@ -178,3 +199,39 @@ One dispatched/executed run = one experiment observation. A catalog/registry ent
 - `experiments/doe/util-1-provider-rotation/DESIGN.json` + `docs/ops/DOE-FAMILY.md` — live provider-rotation experiment contract.
 
 This document records an integration baseline. It does not assert that all integrations are credentialed, deployed, healthy, or approved for production traffic.
+
+## Temporal native provider invocation
+
+`scripts/temporal/provider_invocation_activity.py` exposes the current native execution roster through `provider_execution_catalog()`, sourced directly from `llm_api_hub.server.research_providers.ENDPOINTS`. `ProviderInvocationWorkflow` calls the hub's `research_providers.authorize` preflight or `research_providers.complete` invocation path. The hub enforces `research-provider-admission/v1` exact provider/model admission. Protocol identity follows the adapter: Cohere uses `cohere-v2`, Typhoon uses `typhoon-native`, and the remaining registered native endpoints use `openai-compatible`.
+
+Execution contract:
+- `execute=False` is the default and performs policy authorization only.
+- Actual inference requires an explicit `execute=True` workflow input.
+- `data_class=public` is mandatory.
+- Requests use text-only messages, at most 16 messages and 32,000 total characters, with `max_tokens ≤ 1024`.
+- The Activity uses a 90-second provider timeout; the Temporal Activity timeout is 120 seconds with `maximum_attempts=1`.
+- Streaming, automatic fallback, and automatic retries are disabled.
+- Provider/model/protocol identity, desk-stamp selection reason, dispatch timestamp, DoE identifiers, request ID, sanitized usage metrics, outcome, and Temporal workflow ID flow into the observation envelope.
+- Completion text is returned to the workflow result; prompts, completions, credentials, headers, and arbitrary error text remain outside the telemetry envelope.
+
+The adapter covers every native chat endpoint currently registered in `research_providers.ENDPOINTS`. Catalog-only candidates such as AgentRouter remain observation-only until their native endpoint and admission policy are registered. The bounded client/worker pair reads `TEMPORAL_ADDRESS` and `TEMPORAL_NAMESPACE`, with explicit CLI overrides, and uses task queue `provider-invocation`; the client starts one workflow and launches a worker that exits when that workflow completes. Run `python3 scripts/temporal/provider_invocation_client.py --request-file request.json --correlation-file correlation.json` for policy preflight. Add `--execute` only for an explicitly authorized public-data invocation. The worker inherits the existing policy file and credential environment; credentials remain outside CLI arguments and receipts. The CI smoke runs policy preflight with `execute=False`; it performs zero provider inference.
+
+The provider invocation client exposes both existing reducer boundaries as JSONL streams. `--emit-observation-jsonl` projects `provider-observation/v1` into the existing util-1 auditor with `--temporal-observations -`; `--emit-ates-event-jsonl` projects actual provider-call outcomes into the closed Agent Throughput Event schema and the existing pure reducer. The DoE request requires `selection_reason`, `dispatch_ts`, and an experiment/task instance key whenever `doe_campaign_id` is supplied. The auditor keeps `first_pass_success` unset until merge/rework evidence arrives. The ATES projection emits a `tool_call` only for success/failed/error outcomes; preflight and unknown outcomes remain in provider-observation evidence. Task complexity and sequential baseline remain external evidence, so WTCV/ATES stay null until their required inputs exist. Both paths reuse existing reducers and records; the bridge creates no competing telemetry store.
+
+Example DoE reduction:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-observation-jsonl \
+  | python3 experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py --temporal-observations -
+```
+
+Example ATES event reduction:
+
+```bash
+python3 scripts/temporal/provider_invocation_client.py \
+  --request-file request.json --correlation-file correlation.json \
+  --execute --emit-ates-event-jsonl \
+  | python3 scripts/ci/reduce_agent_throughput.py --events-file -
+```

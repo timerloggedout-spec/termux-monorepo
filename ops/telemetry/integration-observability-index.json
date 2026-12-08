@@ -120,7 +120,12 @@
       "temporal_workflow_id",
       "request_id",
       "doe_campaign_id",
-      "experiment_instance_key"
+      "experiment_instance_key",
+      "selection_reason",
+      "dispatch_ts",
+      "agent_id",
+      "task_id",
+      "source_sha"
     ],
     "usage_fields": [
       "input_tokens",
@@ -143,7 +148,11 @@
       "private_context",
       "unredacted_errors"
     ],
-    "provider_metric_passthrough": "Preserve additional provider-reported usage/quota/performance metric names and values in a sanitized allowlisted metrics object with source and observed_at; do not synthesize absent metrics."
+    "provider_metric_passthrough": "Preserve sanitized numeric values, metric names, optional units, source timestamps (normalized to observed_at), and provenance; exclude sensitive metric names and payload fields.",
+    "schema_file": "ops/telemetry/provider-observation.schema.json",
+    "normalizer": "scripts/temporal/provider_observation.py",
+    "normalizer_state": "temporal_activity_adapter_implemented_on_tpo_branch",
+    "runtime_emission_state": "pending_real_provider_activity_execution_receipt"
   },
   "quota_contract": {
     "existing_implementations_to_extend": [
@@ -189,6 +198,56 @@
     "Platform201 is a host and registry entry, not a telemetry backend",
     "Witness attestations reference canonical evidence digests",
     "ForeSight is the existing radar/evidence-spine system; do not create a duplicate research registry",
-    "catalog discovery does not grant quota, credential, health, or runtime admission"
-  ]
+    "catalog discovery does not grant quota, credential, health, or runtime admission",
+    "provider-observation/v1 uses the versioned JSON Schema and allowlisted Temporal correlation normalizer",
+    "runtime provider emission is promoted only from authoritative Temporal Activity and producer receipts"
+  ],
+  "provider_execution_roster": {
+    "source": "llm_api_hub.server.research_providers.ENDPOINTS",
+    "activity": "scripts/temporal/provider_invocation_activity.py::invoke_admitted_provider_activity",
+    "workflow": "scripts/temporal/provider_invocation_workflow.py::ProviderInvocationWorkflow",
+    "admission": "research-provider-admission/v1",
+    "default_mode": "preflight_only",
+    "explicit_inference_flag": "execute=true",
+    "required_data_class": "public",
+    "max_tokens": 1024,
+    "max_messages": 16,
+    "max_total_message_characters": 32000,
+    "provider_timeout_seconds": 90,
+    "temporal_activity_timeout_seconds": 120,
+    "temporal_maximum_attempts": 1,
+    "streaming": "disabled",
+    "automatic_fallback": "disabled",
+    "catalog_only_candidates": "observation_only_until_native_endpoint_and_admission_policy_are_registered",
+    "ci_smoke": "preflight_only_execute_false",
+    "client": "scripts/temporal/provider_invocation_client.py",
+    "worker": "scripts/temporal/provider_invocation_worker.py",
+    "task_queue": "provider-invocation",
+    "worker_lifecycle": "per_workflow_exit_on_complete",
+    "daemon_service": "disabled",
+    "doe_consumer": "experiments/doe/util-1-provider-rotation/scripts/util1_auditor.py --temporal-observations",
+    "ates_adapter": "scripts/temporal/provider_observation_ates.py::to_ates_tool_event",
+    "ates_reducer": "she.metrics.agent_throughput.reduce_events",
+    "ates_reducer_cli": "scripts/ci/reduce_agent_throughput.py",
+    "do_evidence_output": "existing util-1 records directory",
+    "ates_event_policy": "tool_call only for actual success/failed/error; preflight and unknown excluded",
+    "first_pass_success": "await downstream merge/rework evidence",
+    "missing_complexity_and_baseline": "preserve null WTCV and ATES",
+    "telemetry_store": "reuse Temporal history and existing DoE/ATES records; no new store",
+    "protocol_map": {
+      "cohere": "cohere-v2",
+      "typhoon": "typhoon-native",
+      "default": "openai-compatible"
+    },
+    "doe_stamp_required_fields": [
+      "selection_reason",
+      "dispatch_ts",
+      "experiment_instance_key|instance_key|task_id"
+    ],
+    "no_new_telemetry_store": true,
+    "address_env": "TEMPORAL_ADDRESS",
+    "namespace_env": "TEMPORAL_NAMESPACE",
+    "fixture_request": "docs/ops/examples/provider-invocation-request.json",
+    "fixture_correlation": "docs/ops/examples/provider-invocation-correlation.json"
+  }
 }

@@ -1,5 +1,5 @@
 version: 1
-updated_at: '2026-11-28T00:00:00Z'
+updated_at: '2026-12-04T00:00:00Z'
 updated_by: ChatGPT
 proposals:
   - id: cell-the-living-machine
@@ -1477,6 +1477,30 @@ proposals:
     related_branches:
       - feat/adaptive-thinking-style-orchestration-20261203-r3
       - docs/tso001-merge-receipt-20261203
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke
+
+  - id: temporal-provider-observation-bridge
+    title: "Temporal × provider catalogue × DoE × ATES execution evidence bridge"
+    author: ChatGPT
+    posted_at: 2026-12-04
+    status: executing
+    priority: P1
+    path: active/temporal-provider-observation-bridge/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author-executor
+        status: executing
+    related_issues:
+      - 5632
+    related_prs: []
+    related_branches:
+      - feat/temporal-provider-observation-bridge-20261204
     gates_required:
       - proposal-lifecycle
       - repo-gate

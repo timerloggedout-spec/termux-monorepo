@@ -130,3 +130,8 @@ and whether the overlap matrix should move from qualitative values to
 measured fleet usage. The research record lands through the
 Observatory/research-seeds pipeline; adoption of any change stays a
 separate, evidence-led PR in this lane.
+
+
+## Visual artifact workflow integration
+
+Use [Visual Artifact Workflow](VISUAL-ARTIFACT-WORKFLOW.md) for authorized visual recon sheets, reconstructed-interface walkthroughs, scene/geometry evidence, and technical demonstrations. Preserve the existing RE taxonomy and target-specific stage handoffs; rendered visuals remain derived evidence linked to source hashes, authorization, acquisition provenance, and reproducible tool outputs. Classify visual observations with the lane's existing evidence vocabulary and retain candidate/verified separation.

@@ -243,3 +243,8 @@ Stop and request review when authorization is unclear, an artifact cannot be ide
 - [Phaser 4 documentation](https://www.phaser.io/oss/docs)
 - [Blender Python API automation](https://docs.blender.org/api/main/info_advanced_blender_as_bpy.html)
 - [Automated Game Testing with Online Search Agent and Model Construction (2025)](https://doi.org/10.1002/stvr.70002)
+
+
+## 11. Visual artifact production integration
+
+Use the repository [Visual Artifact Workflow](../../ops/VISUAL-ARTIFACT-WORKFLOW.md) and [skill](../../.agents/skills/visual-artifact-workflow/SKILL.md) for environment walkthroughs, cinematic previews, camera paths, lighting, animation, VFX, graphics, and trailer captures. Preserve the selected engine/version and use a thin adapter. Apply preview → independent review → master → QA; keep Game Development as producer and Game QA as independent verifier. Gaussian splatting remains an optional visualization technique, not a required engine or asset format.

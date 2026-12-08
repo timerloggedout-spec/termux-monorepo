@@ -57,3 +57,8 @@ Enrolment ≠ completion. Manual side-chat execution ✗ (Route C rejected).
 - L2–L6: ∅ plan/∅ evidence; windows NOT_ESTABLISHED (start = prior rung cleared, plan-before-spend).
 - FCC auto-username change = HOLD (registry-lane authority; request logged on #506).
 - Gates encountered by this program → docs/ops/GATES-REGISTER.md via the tree ↑ main.
+
+
+## VISUAL DEMONSTRATION ARTIFACTS
+
+Use [Visual Artifact Workflow](VISUAL-ARTIFACT-WORKFLOW.md) for course-project demos, lab walkthroughs, portfolio media, and evidence packaging. Capture source notes, project versions, screenshots, demo recordings, and citations during coursework. Review factual narration and overlays against sources. Preserve issuer artifacts, fleet run IDs, telemetry references, per-model attribution, and the evidence-index rules above. A polished demonstration supports a portfolio or learning record; certification completion continues to require every condition in the COMPLETION RULE.

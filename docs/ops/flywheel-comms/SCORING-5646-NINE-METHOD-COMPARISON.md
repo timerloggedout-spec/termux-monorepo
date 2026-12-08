@@ -10,9 +10,9 @@
 
 ⊗ **The full 33-channel comparison remains coverage-limited.** M1–M5 rank 10/33 channels (30.3%); three are partial-linkage rows. M6 ranks 5/33 (15.2%). M7–M9 have 0/33 fully rankable channels.
 
-⊢ **The full-cohort outcome leaders sit outside the QUE-linked scoring cohort:** FLY-003 export receipts, FLY-006 retirement merge, FLY-021 TSO-001 merge, FLY-015 implementation push, FLY-017 fix-contract push, FLY-020 verified registration, FLY-023 ACK/read proof. Their method state is UNSCORED / QUE linkage=∅, not zero value.
+⊢ **The full-cohort outcome leaders sit outside the QUE-linked scoring cohort:** FLY-003 export receipts, FLY-006 retirement merge, FLY-021 TSO-001 merge, FLY-015 implementation push, FLY-017 fix-contract push, FLY-020 verified registration, FLY-023 ACK/read proof. Their method state is UNSCORED / QUE linkage=∅; value remains outside this queue-scoring view.
 
-⊬ **M4 is a candidate, not a selected winner.** Its B/U/E numeric terms have no item-level evidence coverage in the examined queue records; its current rank delta comes from the required-upgrade class for #5587. That class elevates FLY-013 and FLY-014 together; FLY-014 is a frozen census channel whose #5587 relationship is a fix-spec reference.
+⊬ **M4 remains a countersign candidate; DoE selection is pending.** Its B/U/E numeric terms have evidence coverage=∅ in the examined queue records; its current rank delta comes from the required-upgrade class for #5587. That class elevates FLY-013 and FLY-014 together; FLY-014 is a frozen census channel whose #5587 relationship is a fix-spec reference.
 
 ⊗ **The channel aggregate is incomplete.** POLICY defines highest-ranked open QUE item + blocker flags + open-item count. The current dispatch feed exposes item rank and state, while blocker flags/dependency edges are absent. Tables below therefore show the best-item ordering, linkage coverage, and open-count context; blocker tie-breaks remain UNOBSERVED.
 
@@ -55,7 +55,7 @@
 
 ## 2. Ground-truth rubric
 
-This is a **provisional ordinal outcome benchmark**, derived from observed movement, state changes, seals, delivered outcomes, and blocker history. It is a countersign proposal, not a pre-existing Flywheel scalar.
+This is a **provisional ordinal outcome benchmark**, derived from observed movement, state changes, seals, delivered outcomes, and blocker history. It is a countersign proposal; pre-existing Flywheel scalar=∅.
 
 | Tier | Meaning | Evidence rule |
 |---|---|---|
@@ -77,7 +77,7 @@ This is a **provisional ordinal outcome benchmark**, derived from observed movem
 | T3 | FLY-005 · cue-comms | 36 lines; 14 in-scope export/backup-coordination lines; 16 off-scope + 6 borderline lines retained as historical scope evidence |
 | T3 | FLY-009 · chatgpt-comms | nine lines; two T1 requests; PR #6017 draft open; physical-device evidence pending |
 | T3 | FLY-011 · grok-comms | four lines; peer ACK and registration established; RFP #5918 routed to recon |
-| T3 | FLY-013 · doe-stress-test | 18/89 fired; one activation; 71 never fired; verdict ledger remains frozen |
+| T3 | FLY-013 · doe-stress-test | 18/89 fired; one activation; 71 unfired; verdict ledger remains frozen |
 | T3 | FLY-015 · thub017-msm005-comparison | round-2 fix push: 15 files, head 42fa18f0; PR #1541 OPEN / UNMERGED |
 | T3 | FLY-016 · backup-export-recovery | two verified export artifacts with manifests/hashes; three Cue staging failures; re-archive loop identified as root cause |
 | T3 | FLY-017 · provider-catalogue-review | F1/F2 fix contracts applied to PR #5759; PR OPEN / UNMERGED |
@@ -93,7 +93,7 @@ This is a **provisional ordinal outcome benchmark**, derived from observed movem
 | T1 | FLY-022 · pr-completion | eight lines; census of 603 open PRs; completion receipts=∅ |
 | T1 | FLY-024 · pr-groups | 15 lines; 14 PR groups; completion receipts=∅ |
 | T1 | FLY-033 · issue-groups | 22 lines; 801 true open issues; 19 groups; census/grouping only |
-| T0 | FLY-007 · mistralai-comms | reserved; traffic=∅; #5905 has no current dispatch rank |
+| T0 | FLY-007 · mistralai-comms | reserved; traffic=∅; #5905 feed rank=∅ |
 | T0 | FLY-025 · pr-5503 | one genesis line; first cadence/ACK pending |
 | T0 | FLY-026 · pr-5531 | one genesis line; first cadence/ACK pending |
 | T0 | FLY-027 · pr-5709 | one genesis line; first cadence/ACK pending |
@@ -170,7 +170,7 @@ rank_basis: best open item rank + blocker flags + open count. blocker_flags=UNOB
 
 **Formula:** S_v2 = 0.75P_v1 + 0.15D + 0.10A. D=dependency-phase evidence; A=AST snapshot evidence.
 
-Current D/A coverage is 0 for the scored cohort. The shadow therefore records a v1-only generation at 75% nominal weight; D/A remain UNAVAILABLE, with no zero-imputation.
+Current D/A coverage is 0 for the scored cohort. The shadow therefore records a v1-only generation at 75% nominal weight; D/A remain UNAVAILABLE, with zero-imputation=∅.
 
 | Rank | Channel | S_v2 v1-only shadow | D coverage | A coverage | Result |
 |---:|---|---:|---:|---:|---|
@@ -225,7 +225,7 @@ M3 changes the selected item inside FLY-001/033 from #5001 to #5309; the channel
 | 9= | FLY-018 | #5641 | V1 FALLBACK | UNPROVEN / +0 applied | v1 order |
 | 9= | FLY-032 | #5641 | V1 FALLBACK | UNPROVEN / +0 applied | v1 order |
 
-**B/U/E evidence status:** the examined linked issue scopes (#5309, #5554, #5584, #5587, #5614, #5641, #5646, #5588, #5929) contain no explicit blocks/opens/enables stamp. The dispatch feed also carries no Gantt dependency-edge field. Treat B/U/E as UNPROVEN; applied uplift=0. The current code remains que-task-rank/v1, so M4 is a policy-order simulation, not a materialized method-version score.
+**B/U/E evidence status:** the examined linked issue scopes (#5309, #5554, #5584, #5587, #5614, #5641, #5646, #5588, #5929) explicit blocks/opens/enables stamps=∅. Gantt dependency-edge field=∅. Treat B/U/E as UNPROVEN; applied uplift=0. The current code remains que-task-rank/v1; M4 is a policy-order simulation; method-version materialization=∅.
 
 **Divergence:** FLY-014 rises with FLY-013 because both reference #5587. The FLY-014 relationship is a fix-spec reference; direct task ownership and dependency links require distinct relation types.
 
@@ -270,7 +270,7 @@ The code's age-only comparator sorts **unclaimed rows only** by age_min descendi
 |---|---:|---|
 | FLY-001–FLY-033 | 0/33 | FCE observation set=∅; combined M7 rank=∅ |
 
-PR #5616 remains OPEN / UNMERGED. Repository search surfaced zero FCE observation identifiers. Keep v1 fallback rows in a separate cohort; M1 fallback order remains the fallback reference, not a combined M7 ranking.
+PR #5616 remains OPEN / UNMERGED. Repository search surfaced FCE observation identifiers=0. Keep v1 fallback rows in a separate cohort; M1 fallback order remains the fallback reference; combined M7 ranking=∅.
 
 ### M8 — #5641 System1 / System2
 
@@ -283,7 +283,7 @@ PR #5616 remains OPEN / UNMERGED. Repository search surfaced zero FCE observatio
 | #5587 | placement_failed; claim-class=∅ | System2 audit candidate |
 | Classifier F1 register | live-2 0.985; tier1 0.962; nc-1 0.753; bf-1 0.330 | model-to-item mapping absent |
 
-**Eligible full ranking:** 0/33. The current evidence contains useful class labels, while classifier ID/confidence/F1 provenance and full-cohort System1 outputs remain unavailable. M8 is a composition contract, not an independent scalar ranker in this evidence state.
+**Eligible full ranking:** 0/33. The current evidence contains useful class labels, while classifier ID/confidence/F1 provenance and full-cohort System1 outputs remain unavailable. M8 is a composition contract; independent scalar ranker=∅ in this evidence state.
 
 ### M9 — value-recognition proposed
 

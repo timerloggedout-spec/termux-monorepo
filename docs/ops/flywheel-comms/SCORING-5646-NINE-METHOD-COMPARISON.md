@@ -1,6 +1,6 @@
 # QUE #5646 — Nine-method Flywheel Registry priority comparison
 
-**DRAFT ARM** · **QDesk / DoE countersign pending** · Cohort: **FLY-001–FLY-033**  
+**DRAFT ARM** · **QDesk / DoE countersign pending** · Scored cohort: **33 channels, FLY-001–FLY-033** · **FLY-034: UNSCORED-NEW** (enrolled 2026-12-05; outside cohort)  
 **Decision state:** M1 remains binding · M2 remains shadow · M3–M5 remain comparative arms · M6 remains control · M7–M9 remain evidence-gated  
 **Registry writes:** 0/34 priority objects · **Promotion:** ⏸
 
@@ -20,13 +20,19 @@
 
 ## 1. Scope, cohort, and source integrity
 
-### Cohort lock
+### Cohort lock — explicit accounting
 
-- Requested cohort: FLY-001 through FLY-033 inclusive.
-- Current master Registry: 34 rows; FLY-034 is excluded from this comparison.
-- Current master Registry blob: f2015d29f5b1f2793276af339c30cf8d4c50348b.
-- 33-row mirror snapshot: d4be673b564f81e45a43f7943733ff3336deba03.
-- The 33 channel row objects in the mirror snapshot deep-match current master rows FLY-001–FLY-033: **33/33 equal**.
+| Cohort class | Channels | Count | Treatment |
+|---|---|---:|---|
+| Scored comparison cohort | FLY-001–FLY-033 | **33** | Full cohort denominator for each of M1–M9; method eligibility and rank coverage shown separately |
+| Historical member | FLY-006 | 1 of 33 | Retired channel retained as historical ground-truth outcome; included in cohort denominator, method rankability depends on QUE linkage |
+| Unscored-new | FLY-034 | **1** | Enrolled 2026-12-05; outside the scored cohort; shown for accounting only |
+
+- Cohort basis is **33 scored channels (FLY-001–FLY-033), including retired FLY-006 as historical**. The phrase “scored cohort” defines the evaluation denominator; it does not imply every method can produce a numeric rank for every channel.
+- FLY-034 is **UNSCORED-NEW**, enrolled 2026-12-05, and excluded from every method denominator and agreement statistic.
+- Watcher stopped at **2026-12-03 23:02Z**. Registry snapshot watermark is **2026-12-03T18:44:55Z**. Both precede FLY-034 enrollment; the snapshot cannot establish post-enrollment watcher coverage for FLY-034.
+- Current master Registry: 34 rows; FLY-034 is outside this 33-channel comparison. Current master Registry blob: f2015d29f5b1f2793276af339c30cf8d4c50348b.
+- 33-row mirror snapshot: d4be673b564f81e45a43f7943733ff3336deba03. The 33 channel row objects in the mirror snapshot deep-match current master rows FLY-001–FLY-033: **33/33 equal**.
 - The request's blob prefix 8cb1d1a1 resolves as a blob identifier; direct ref lookup returns 404. Cohort identity is cross-checked through the mirror snapshot and current master row equality.
 - Current Registry updated remains 2026-12-03T18:44:55Z although FLY-034 was registered on 2026-12-05. Treat updated as a stale watermark; use row-level comparison and source commits.
 
@@ -296,6 +302,54 @@ PR #5616 remains OPEN / UNMERGED. Repository search surfaced FCE observation ide
 
 **Eligible full ranking:** 0/33. Formula weights and DoE ruling remain pending; retain M9 as a proposal arm.
 
+
+## 4A. Full 33-channel × 9-method disposition matrix
+
+**Reading rule:** every one of the 33 channels is represented under every method. Numeric rank = method produced a rank from available inputs; **U** = unscored with the method-specific reason shown in the status column. M1–M5 rank 10/33 (with three partial-linkage cases among those ten); M6 ranks 5/33; M7–M9 rank 0/33. FLY-034 appears separately below and is outside the denominator.
+
+| Channel | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | Ground truth |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| FLY-001 | 1= | 1= | 1= | 1= | 1= | 1= | U | U | U | T3 |
+| FLY-002 | 3 | 3 | 3 | 5 | 3 | 3 | U | U | U | T2 |
+| FLY-003 | U | U | U | U | U | U | U | U | U | T4 |
+| FLY-004 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-005 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-006 | U | U | U | U | U | U | U | U | U | T4 |
+| FLY-007 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-008 | U | U | U | U | U | U | U | U | U | T2 |
+| FLY-009 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-010 | U | U | U | U | U | U | U | U | U | T2 |
+| FLY-011 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-012 | 5 | 5 | 5 | 7 | 5 | 5 | U | U | U | T2 |
+| FLY-013 | 6= | 6= | 6= | 3= | 6= | U | U | U | U | T3 |
+| FLY-014 | 6= | 6= | 6= | 3= | 6= | U | U | U | U | T2 |
+| FLY-015 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-016 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-017 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-018 | 9= | 9= | 9= | 9= | 9= | U | U | U | U | T1 |
+| FLY-019 | 4 | 4 | 4 | 6 | 4 | 4 | U | U | U | T2 |
+| FLY-020 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-021 | U | U | U | U | U | U | U | U | U | T4 |
+| FLY-022 | U | U | U | U | U | U | U | U | U | T1 |
+| FLY-023 | U | U | U | U | U | U | U | U | U | T3 |
+| FLY-024 | U | U | U | U | U | U | U | U | U | T1 |
+| FLY-025 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-026 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-027 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-028 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-029 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-030 | U | U | U | U | U | U | U | U | U | T0 |
+| FLY-031 | 8 | 8 | 8 | 8 | 8 | U | U | U | U | T0 |
+| FLY-032 | 9= | 9= | 9= | 9= | 9= | U | U | U | U | T0 |
+| FLY-033 | 1= | 1= | 1= | 1= | 1= | 1= | U | U | U | T1 |
+
+**U reason by method:** M1–M5: no direct QUE-ranked item in the dispatch feed (including partial references without a dispatch rank); M6: no eligible unclaimed ranked item or claimed-state exclusion; M7: FCE observation set empty; M8: full-cohort System1/System2 classifier outputs and provenance unavailable; M9: pre-registered weights and complete value-recognition measures unavailable. For M1–M5, FLY-002, FLY-018, and FLY-033 have partial linkage; ranks derive from the ranked subset, not the unranked references. FLY-007 has a QUE reference (#5905) with no current dispatch rank and remains U.
+
+| Outside-cohort row | Enrollment | M1–M9 disposition | Reason |
+|---|---|---|---|
+| FLY-034 | 2026-12-05 | **UNSCORED-NEW** | Outside FLY-001–FLY-033; enrollment postdates watcher stop and Registry snapshot watermark |
+
+
 ## 5. Agreement and divergence
 
 ### Ground-truth tiers on the 10-channel scored cohort
@@ -460,4 +514,4 @@ This section records alternatives, evidence gates, and convergence/divergence fo
 **Implements:** DLM-009  
 **Related:** QUE #5646  
 **Review state:** DRAFT · QDesk/DoE countersign pending  
-**Execution state:** documentation committed on the requested branch; Registry priority objects remain unchanged.
+**Execution state:** documentation branch update pending verification; Registry priority objects remain unchanged.

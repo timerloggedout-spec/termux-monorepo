@@ -60,7 +60,7 @@ The source chain remains:
 
 HTTP LLM invocation observations → canonical call/run-attempt identity → EPS/Moneyball evidence → Basksweep PASS → schema VALIDATED → PUBLIC_SAFE → deterministic dedupe/reconciliation → public snapshot
 
-Current action observations leave call_uid, pinned model version, exact pricing identity, Basksweep/publication receipts and verified no-cost billing unproven. The existing exporter/projector work in #4007 remains draft. Synthetic sessions and zero-cost inference remain excluded.
+Current action observations leave call_uid, pinned model version, exact pricing identity, Basksweep/publication receipts and verified free-tier billing unproven. The existing exporter/projector work in #4007 remains draft. Synthetic sessions and zero-cost inference remain excluded.
 
 ## Thinking — auditable engineering rationale
 

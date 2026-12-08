@@ -514,4 +514,4 @@ This section records alternatives, evidence gates, and convergence/divergence fo
 **Implements:** DLM-009  
 **Related:** QUE #5646  
 **Review state:** DRAFT · QDesk/DoE countersign pending  
-**Execution state:** documentation branch update pending verification; Registry priority objects remain unchanged.
+**Execution state:** documentation committed and branch/PR verified; Registry priority objects remain unchanged.

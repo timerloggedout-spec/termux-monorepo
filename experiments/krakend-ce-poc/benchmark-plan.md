@@ -21,6 +21,8 @@ Keep request bodies, auth credentials, client identity, network placement, upstr
 
 Within each stage, execute five measured blocks. Alternate path order by block: 1 direct-first, 2 proxy-first, 3 direct-first, 4 proxy-first, 5 randomized. Use `--order direct-first` or `--order proxy-first` for the corresponding harness invocation. Run a 100-request warm-up per path before measured traffic and discard warm-up data. Allow the upstream to return to a steady state between blocks.
 
+The CI smoke profile is deliberately smaller: 10 warm-ups plus 50 measured requests per target/path/block at concurrency 1. Its global admission gate spaces request starts at 125 ms (8 RPS), including warm-ups, to remain below the configured 10 RPS per-client router bucket. The full load matrix uses a separately hashed profile with rate limits removed or raised above the tested load; record its exact config hash and pace to the intended offered load. The CI smoke result is a runtime/fidelity gate, not a substitute for the full load matrix.
+
 ## Sample sizes
 
 | Workload | Concurrency | Measured requests per block, per path | Blocks | Total per path |
@@ -39,13 +41,14 @@ The 5,000-request deterministic cells provide approximately 50 observations in t
 
 ## Load-profile controls
 
-The checked-in config's client limiter is 10 requests/second per client with a bucket capacity of 10. The proxy limiter is 100 requests/second per backend entry with capacity 100. These limits will cap or distort the unconstrained latency/load curve.
+The transparent `krakend.json` profile uses `no-op` encoding. KrakenD's documented `no-op` proxy pipe bypasses backend proxy-pipe features, including backend rate limiting and circuit breaking; router-pipe features such as endpoint/client rate limiting remain available. The separate `krakend-qos.json` profile uses JSON encoding to activate backend proxy-pipe components. Keep the two profiles distinct and hash each config used.
 
-Run two profiles:
-- **Gateway overhead profile:** raise or disable both limiter settings consistently for the duration of the baseline latency/load matrix. Keep the gateway topology and all other config identical; record the profile hash.
-- **QoS enforcement profile:** restore the checked-in limits. Use one stable `X-Client-ID` for client-bucket tests. Test each backend limiter independently because counters are per backend entry.
+Run three profiles:
+- **Transparent fidelity profile (`krakend.json`):** preserve opaque request/response bodies, headers, and statuses; test router/client rate limiting only.
+- **Gateway overhead profile:** clone `krakend-qos.json`, raise or remove router and backend rate limits, and disable circuit breakers for the baseline latency/load matrix. Keep topology and other config identical; record the profile hash.
+- **QoS enforcement profile (`krakend-qos.json`):** restore the configured router 10 RPS / 10-token client bucket and independent backend 100 RPS / 100-token buckets. Use one stable `X-Client-ID` for router-bucket tests.
 
-For client rate limiting, issue a burst of 15 requests from one client and verify the 10-token initial capacity, then sustain 10 requests/second for 120 seconds and probe recovery/refill. Run a second client concurrently to confirm independent client buckets. For backend limiting, drive each endpoint independently above 100 requests/second; verify that one backend's bucket does not consume another backend's budget. Record the actual CE status/body behavior rather than assuming the backend limiter emits a specific status.
+For client rate limiting, issue a burst of 15 requests from one client and verify the 10-token initial capacity, then sustain 10 requests/second for 120 seconds and probe recovery/refill. Run a second client concurrently to confirm independent client buckets. For each backend limiter, distribute 120 requests/second across at least 12 distinct `X-Client-ID` values (10 requests/second/client) for 120 seconds. Use the harness `--client-ids` option to rotate identities. This keeps each client below the router limit while exercising the 100 RPS backend bucket. Test each endpoint independently because counters are per backend entry. Keep the combined router-and-backend test as a separate step. Record actual CE status/body behavior rather than assuming a specific rejection status.
 
 ## Metric gates
 

@@ -32,9 +32,11 @@ docker run --detach --name krakend-poc \
   krakend:3.0.6 run --config /etc/krakend/krakend.json
 
 # Validate with the pinned CE runtime
-docker run --rm --add-host=host.docker.internal:host-gateway \
-  -v "$PWD/krakend.json:/etc/krakend/krakend.json:ro" \
-  krakend:3.0.6 check --config /etc/krakend/krakend.json
+for config in krakend.json krakend-qos.json; do
+  docker run --rm --add-host=host.docker.internal:host-gateway \
+    -v "$PWD:/etc/krakend:ro" \
+    krakend:3.0.6 check --lint -t -d -c "/etc/krakend/$config"
+done
 
 export POC_AUTH_TOKEN='short-lived-test-token'
 python3 harness.py --target all --mode both --order direct-first \
@@ -42,7 +44,7 @@ python3 harness.py --target all --mode both --order direct-first \
   --min-interval-ms 125 --container krakend-poc
 ```
 
-Set `MOCKER_DIRECT_URL`, `LLM_API_HUB_DIRECT_URL`, and `MCP_DIRECT_URL` to override direct URLs. Set `KRAKEND_BASE_URL` to override the gateway URL. The harness records response hashes and metadata, never response bodies or bearer-token values. Use the `--order` option to alternate which path runs first across measurement blocks.
+Set `MOCKER_DIRECT_URL`, `LLM_API_HUB_DIRECT_URL`, and `MCP_DIRECT_URL` to override direct URLs. Set `KRAKEND_BASE_URL` to override the gateway URL. The harness records response hashes and metadata, never response bodies or bearer-token values. Use the `--order` option to alternate which path runs first across measurement blocks. Use `--client-ids id-01,id-02,...` to rotate client identities for backend limiter tests.
 
 ## Benchmark plan
 
@@ -59,8 +61,8 @@ See [runtime-runbook.md](runtime-runbook.md) for the exact CE 3.0.6 container ch
 ## Operational caveats
 
 - Router rate limits apply per endpoint/client. The sample identifies clients by `X-Client-ID`; this is a lab convenience. Production identity should come from a trusted, validated identity source.
-- Backend proxy rate-limit counters are per backend entry; the configured 100 requests/second applies independently to each of the three backend entries.
-- The sample uses `no-op` encoding to preserve opaque upstream payloads. KrakenD's standard circuit breaker therefore detects connectivity/network, timeout, security, and component failures, but does not count ordinary upstream HTTP 500 responses as circuit-breaker errors. Test HTTP 500 pass-through separately. A status-aware HTTP circuit breaker is an Enterprise feature.
+- Backend proxy rate-limit counters are per backend entry; the configured 100 requests/second applies independently to each backend entry in `krakend-qos.json`.
+- The transparent `no-op` profile bypasses backend proxy-pipe rate limiting and circuit breakers. The JSON-encoded QoS profile enables those components. Standard CE circuit breakers evaluate connectivity/network, timeout, security, and component failures; ordinary HTTP 500 responses require a separate pass-through test and do not by themselves count as breaker errors.
 - The config forwards Authorization and does not validate JWTs at the gateway. The upstream remains the authentication authority.
 - OpenTelemetry exporter configuration is intentionally left to the deployment environment. Validate actual gateway logs, traces, and metrics; a response trace header alone does not prove export completeness.
 - Resource sampling in the original harness is a single Docker stats snapshot at the end of each cohort. Capture time-series gateway and upstream resource metrics externally for benchmark decisions.

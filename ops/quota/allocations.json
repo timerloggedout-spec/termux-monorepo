@@ -45,6 +45,11 @@
       "id": "agentrouter.models",
       "date": "2026-11-05",
       "reason": "Catalog-only provider metadata. The registry row represents authenticated model-catalog visibility, not a quota entitlement or consumable balance; no account quota/reset source is documented. Excluded from quota allocation until a separate authoritative quota service is established."
+    },
+    {
+      "id": "local.bonsai_llama_server",
+      "date": "2026-11-26",
+      "reason": "Self-hosted, unmetered local inference service. Registry limit is null and capacity is governed by host RAM/CPU rather than provider quota; retain as an explicit non-quota exclusion."
     }
   ],
   "pools": [
@@ -744,13 +749,14 @@
           "lane": "provisioning",
           "claim": 6520538214,
           "primary_services": [
-            "github.api.user_token"
+            "github.api.user_token",
+            "github.actions.minutes"
           ],
           "fallback_service": null,
           "fallback_mode": "none",
           "routine_draw_on_fallback": false,
           "date": "2026-10-30",
-          "reason": "ENROLL claim 6520538214: PAT core + Actions, one-shot provisioning passes; timers none owned; priority routine."
+          "reason": "ENROLL claim 6520538214: PAT core + Actions, one-shot provisioning passes; timers none owned; priority routine. Includes .github/workflows/research-astute-organization-bootstrap.yml: manual workflow_dispatch only, 15-minute timeout cap, one-shot repository bootstrap."
         },
         {
           "lane": "delphi-validation",

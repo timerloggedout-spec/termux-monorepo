@@ -1,5 +1,5 @@
 version: 1
-updated_at: '2026-11-28T00:00:00Z'
+updated_at: '2026-12-08T20:52:00Z'
 updated_by: ChatGPT
 proposals:
   - id: cell-the-living-machine
@@ -1479,5 +1479,31 @@ proposals:
       - docs/tso001-merge-receipt-20261203
     gates_required:
       - proposal-lifecycle
+      - repo-gate
+      - termux-smoke
+
+  - id: pages-6011-repair
+    title: GitHub Pages traffic, Flywheel activity, and Free-Tier freshness repair
+    author: ChatGPT
+    status: executing
+    priority: P1
+    path: active/pages-6011-repair/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: ChatGPT
+        role: author+executor
+        status: executing
+    related_issues:
+      - 6011
+      - 1588
+      - 1592
+    related_prs: []
+    related_branches:
+      - chatgpt/pages-6011-repair
+    related_repos:
+      - https://github.com/timerloggedout-spec/timerloggedout-spec.github.io
+    gates_required:
       - repo-gate
       - termux-smoke

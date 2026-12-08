@@ -1,0 +1,15 @@
+# ITEMS — automata-linq-integration
+
+| ID | Item | Priority | Status | Owner lane | Evidence of completion | Dependencies |
+|---|---|---:|---|---|---|---|
+| ALI-01 | Establish source-backed Automata LINQ capability, API, security, licensing, and commercial evidence register. | P1 | in_progress | Research & Intelligence | Versioned source register, observed date, claim/evidence classification, open diligence questions, and source snapshots. | None |
+| ALI-02 | Define a vendor-neutral laboratory workflow and planning adapter contract. | P1 | proposed | Research & Intelligence + Delivery Reliability / CI-CD | Versioned workflow envelope, capability mapping, normalized validation/plan receipts, webhook event contract, and fixture tests. | ALI-01 |
+| ALI-03 | Map LINQ planning and digital-workcell concepts into CELL Engineering Studio, Factory/Automation, Research Lab, and Digital Twin modes. | P1 | proposed | Game Development & Production + Engineering & Manufacturing | Crosswalk from game design artifacts to workcell/task/resource/plan concepts, with engine-neutral fixtures and acceptance criteria. | ALI-01, CLM-05, CLM-12 |
+| ALI-04 | Establish security, privacy, safety, rights, and human-authorization controls for external laboratory services. | P1 | proposed | Game QA & Accessibility + Research & Intelligence + Delivery Reliability | Threat model, credential boundary, webhook verification requirements, data-minimization rules, biosafety/professional review gates, and explicit execution authorization record. | ALI-01 |
+| ALI-05 | Build a deterministic, simulation-only LINQ adapter proof of concept using fixtures and optional SDK validation/planning. | P2 | proposed | Tools & Content Pipeline + Research & Intelligence | Pinned SDK environment, sanitized synthetic workflow, reproducible plan receipt, offline contract tests, and opt-in live validation evidence when access is available. | ALI-02, ALI-04 |
+| ALI-06 | Map normalized workflow and planning events into OpenTelemetry/SHE/ATES/Moneyball evidence. | P2 | proposed | Agent Observability + Design of Experiments | Event mapping, run/plan/task correlation, privacy-safe metrics, provenance and attribution fixtures, and adapter comparison protocol. | ALI-02, ALI-05 |
+| ALI-07 | Complete vendor, procurement, and operational fit assessment before any production adoption. | P1 | proposed | Research & Intelligence + Engineering & Manufacturing | Documented pricing/contract, support/SLA, tenancy, deployment, data residency, hardware compatibility, security review, exit/export, and total-cost findings. | ALI-01, ALI-04 |
+
+## Execution boundary
+
+This proposal authorizes research and planning artifacts. SDK installation, credential provisioning, tenant connection, workflow publication, workcell deployment, and physical execution each require their own approved scope and evidence. Physical laboratory operation remains subject to qualified operators, facility controls, biosafety/ethics review where applicable, and explicit operator authorization.

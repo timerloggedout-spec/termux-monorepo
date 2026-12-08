@@ -43,17 +43,18 @@ docker run --detach --name krakend-poc \
 
 curl --fail http://127.0.0.1:8080/__health
 
-python3 harness.py \
-  --target all --mode both --order direct-first \
-  --requests 50 --warmup-requests 10 --concurrency 1 \
-  --min-interval-ms 125 \
-  --container krakend-poc --out results/block-1
-
-python3 harness.py \
-  --target all --mode both --order proxy-first \
-  --requests 50 --warmup-requests 10 --concurrency 1 \
-  --min-interval-ms 125 \
-  --container krakend-poc --out results/block-2
+for block in 1 2 3 4 5; do
+  case "$block" in
+    1|3) order=direct-first ;;
+    2|4) order=proxy-first ;;
+    5) order="$(python3 -c 'import random; print(random.choice(["direct-first", "proxy-first"]))')" ;;
+  esac
+  python3 harness.py \
+    --target all --mode both --order "$order" \
+    --requests 50 --warmup-requests 10 --concurrency 1 \
+    --min-interval-ms 125 \
+    --container krakend-poc --out "results/block-$block"
+done
 
 python3 verify_results.py results
 docker logs krakend-poc

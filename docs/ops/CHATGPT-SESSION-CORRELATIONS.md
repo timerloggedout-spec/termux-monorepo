@@ -157,3 +157,105 @@ The tensor carries user-verified request counts for Tabs A–E: A=2, B=2, C=2, D
 **Coverage:** 19 correlated workstream/session rows; pre-21-November project-list tail remains source-blocked.  
 **Verified:** artifact lifecycle, current branch refs/heads, supplied Thinking Styles session UUID, named issue/PR relationships, explicit supersession, and user-provided Tab A–E request counts.  
 **Pending evidence:** project conversation-list export for the pre-21-November tail; session UUIDs/titles for remaining workstreams; Tab A rerun branch/head receipt. Per-tab request counts are now recorded from the user's verified telemetry.
+
+
+# Phase 4 — Corpus-completion ledger (2026-12-08)
+
+## Thinking — decision record
+
+This is an evidence summary, not private chain-of-thought. The decision is to preserve an auditable partial ledger while retaining the Project conversation-list export as the completion dependency.
+
+- **Evidence hierarchy:** user-supplied session titles/dates and anchors establish session-level claims; live GitHub metadata establishes branch, commit, merge, close, and successor state; repository proxies remain candidates until joined to an actual ChatGPT session record.
+- **Alternatives considered:** (1) infer all approximately 417 sessions from GitHub PRs — rejected because one PR may span multiple sessions and session identity/liveness is distinct; (2) treat every Phase 3 workstream row as a real session — rejected because most rows are proxies; (3) declare inventory complete from 19 rows — rejected because the Project list is unenumerated; (4) preserve 24 known/proxy rows and mark the remainder UNKNOWN — selected.
+- **Convergence:** #6018, #6028, #6071 and #6072 have branch/commit evidence; #6033 is merged; #5779 is closed unmerged and its PR-level successor #5872 is identified.
+- **Divergence:** #5779 session last-updated is user-reported as 6 Dec, while live GitHub metadata reports the PR was updated/closed on 25 Nov. Session date and PR lifecycle date remain separate. #6018/#6071/#6072 are landed at branch-commit level while their PRs remain open/unmerged.
+- **Decision:** classify only evidenced sessions; use UNKNOWN where the actual session cannot be opened/rendered or where only a workstream proxy exists. Preserve #6028 runtime acceptance as pending.
+
+## Enumeration coverage and wall-hit register
+
+| Measure | Recorded value | Evidence / limitation |
+|---|---:|---|
+| Requested date range | 2026-12-08 → 2026-08-03 | User-verified |
+| Oldest named entry | ArchW1z Repo Evaluation · 2026-08-03 | User-verified; unable to open/render |
+| Expected Project scale | ~417 chats | User estimate; exact total unverified |
+| Direct Project-list entries enumerated in this pass | 0 | Project conversation-list UI unavailable through connected tools |
+| Correlation ledger rows | 24 | 19 prior Phase 3 workstream/proxy rows + 5 Phase 4 records |
+| List-loading wall hits | 0 | User-reported; no list-loading wall hit |
+| Render failures | UNOBSERVED | Project list/session renderer inaccessible in this execution surface |
+| Max-length events | 1 prior recorded event | Wager feeds / Tab 8 marked max-length in Phase 3; no new event observed |
+| New Chat entries | UNOBSERVED | Project list unavailable; count unestablished |
+
+**Completeness:** PARTIAL. The 24 ledger rows are an exact count of records maintained here, not an exact count of Project chats. The approximately 417-chat expectation remains unverified. Full enumeration requires a canonical Project conversation-list export or access to the actual list UI.
+
+## Session classification ledger
+
+Each row has exactly one classification. “Original” means the supplied title lacks the Branch · prefix; “Unknown” means actual title/session kind is unavailable and a workstream proxy is retained. Unknown last-updated values mean session timestamps are unobserved; artifact timestamps are separate.
+
+| Session title / proxy | Session last-updated | Kind | Classification | Evidence / reason |
+|---|---|---|---|---|
+| Design wiring wave plan | unknown (artifact updated 2026-12-03) | Original | COMPLETE-LANDED | #6018 · 9ce2869d8e43375786edb5183ca5feb12f37598b |
+| GVS5H tournament adaptation (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| FLY-017 status synchronization (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; #6016 merged, but session identity unavailable |
+| Delphi openness-to-revision scoring (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| KrakenD CE POC (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| G4F endpoint pool and endpoints-db join (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| Wager feeds (Tab 8; session title unavailable) | unknown | Unknown | UNKNOWN | Prior record marks max-length; successor session ID unavailable |
+| Workflow completion receipt poster (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| Complete Build Output | unknown (artifact updated 2026-12-03) | Original | COMPLETE-LANDED | #6028 closed unmerged; replacement #6029; runtime acceptance pending |
+| Environment Stats replacement (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; #6029 remains open |
+| QUE execution-route schema (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| 16M video interpretation and endpoint pool (session title unavailable) | unknown | Unknown | UNKNOWN | Proxy row; session render/title unavailable |
+| Thinking Styles for Termux Repo | unknown | Original | COMPLETE-LANDED | #6033 merged; #6031 superseded |
+| Fleet Tab A — scoring / QUE #5646 (session title unavailable) | unknown | Unknown | UNKNOWN | #6067 open/draft; actual session unavailable |
+| Fleet Tab B — Termux continuity (session title unavailable) | unknown | Unknown | UNKNOWN | #6064 open; actual session unavailable |
+| Fleet Tab C — Pages UX repair (session title unavailable) | unknown | Unknown | UNKNOWN | #6065 and Pages #56 open; actual session unavailable |
+| Fleet Tab D — THUB-017 / MSM-005 (session title unavailable) | unknown | Unknown | UNKNOWN | #1541 open; actual session unavailable |
+| Fleet Tab E — session-correlation — Phase 3 | unknown | Unknown | UNKNOWN | Current branch workstream; session title/UUID unavailable |
+| Build Or Publish Project | unknown | Original | UNKNOWN | Visible title only; date and task linkage unestablished |
+| PR 5779 Status | 2026-12-06 (user-reported) | Original | COMPLETE-UNLANDED | #5779 closed unmerged; GitHub metadata says closed 2026-11-25; successor #5872 identified |
+| Research KrakenD FOSS Benefits | unknown; PR updated 2026-12-08 21:44:55Z | Original | COMPLETE-LANDED | #6071 · acebf26e415176c2be2411ebf5153d33f56be98b |
+| Monitor RIDP delivery and efficiency | unknown; PR updated 2026-12-08 21:52:22Z | Original | COMPLETE-LANDED | #6072 · 7f0991b19786cccc15f4623a8b927d9a6e58592a |
+| Tab F — corpus-completion (Max Siglary) | 2026-12-08 21:52:00Z | Original | INCOMPLETE | Full Project conversation-list export and ~417-session enumeration pending |
+| ArchW1z Repo Evaluation | 2026-08-03 (user-verified oldest entry) | Original | UNKNOWN | Cannot open/render through available interface |
+
+**Class counts — 24 ledger records:** COMPLETE-LANDED=5 · COMPLETE-UNLANDED=1 · INCOMPLETE=1 · SUPERSEDED=0 · DUPLICATE=0 · UNKNOWN=17. These counts describe the 24 maintained records, not the unenumerated 417-chat Project inventory.
+
+## Branch-prefix, duplicate, and successor policy
+
+- Branch · prefixed sessions receive session_kind=branched; SUPERSEDED or DUPLICATE requires an identified successor/duplicate record.
+- Other exact titles are marked original; proxy rows remain unknown until session-list evidence is available.
+- No new Branch · title or New chat entry was directly observed in the accessible source. Their total counts remain UNOBSERVED.
+- PR #5779's live body explicitly identifies PR #5872 as its successor. The requested session classification remains COMPLETE-UNLANDED; the PR-level supersession edge is recorded separately.
+
+## Fleet delivery anchors
+
+User-supplied delivery grouping: Fleet Tabs A–E plus max-leverage Q1–Q5 are represented by PRs #6064–#6070. The live PR records confirm the range; individual mapping of ten tab/question work items onto seven PRs remains unassigned where PR evidence does not establish it. All seven PRs are OPEN; #6067 is DRAFT. “Landed” means committed to the PR branch, with merge state preserved separately.
+
+| PR | Verified branch | Head SHA | Live state |
+|---:|---|---|---|
+| #6064 | chatgpt/termux-continuity-6030 | b75f65a63045d01501350c2afaafe969c6031e03 | OPEN |
+| #6065 | chatgpt/pages-6011-repair | 723ff0deba782abdc05fba096a50c0fc222de277 | OPEN |
+| #6066 | chatgpt/session-correlation | 67e66a5f9707b0d8879c1697cf30c8a39fb3555f (pre-update) | OPEN |
+| #6067 | chatgpt/scoring-5646 | bfe1bc6f53a4cb62ae552425a87fe4fdd77f2597 | OPEN / DRAFT |
+| #6068 | chatgpt/krakend-runtime-validation | 16c5c3cd8e496329c59555d24231d04f0a4ab547 | OPEN |
+| #6069 | chatgpt/provider-resolution-p1 | 9a2b5910d130b35679350a95dab94692d0b44a35 | OPEN |
+| #6070 | chatgpt/wager-rebase-validation | f0744c28bcc6dbbc3ef89161eb28c63c9a40ad63 | OPEN |
+
+## Phase 4 request-count axis
+
+| Tab | Task | Requests | Basis | Artifacts |
+|---|---|---:|---|---:|
+| F | Corpus-completion ledger | 3 | Two driven sessions (#6071, #6072) + this ledger request | 3 correlation artifacts updated on PR #6066 branch |
+
+Phase 3 Tabs A–E retain 2 requests each (10 total). Phase 4 Tab F adds 3. **Cumulative A–F observed requests = 13.** Requests remain distinct from commits and PR counts.
+
+## Sources and state
+
+- PR #6018: https://github.com/timerloggedout-spec/termux-monorepo/pull/6018
+- PR #6028: https://github.com/timerloggedout-spec/termux-monorepo/pull/6028; replacement #6029: https://github.com/timerloggedout-spec/termux-monorepo/pull/6029
+- PR #5779: https://github.com/timerloggedout-spec/termux-monorepo/pull/5779; successor #5872: https://github.com/timerloggedout-spec/termux-monorepo/pull/5872
+- PR #6071: https://github.com/timerloggedout-spec/termux-monorepo/pull/6071
+- PR #6072: https://github.com/timerloggedout-spec/termux-monorepo/pull/6072
+- Fleet delivery PRs #6064–#6070: https://github.com/timerloggedout-spec/termux-monorepo/pulls?q=is%3Apr+6064..6070
+
+**LAND state:** artifact edits committed to chatgpt/session-correlation; full Project conversation enumeration remains BLOCKED on source access. PR #6066 remains OPEN / unmerged.

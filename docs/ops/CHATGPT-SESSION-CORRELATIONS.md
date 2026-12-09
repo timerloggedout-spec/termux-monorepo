@@ -2696,3 +2696,84 @@ Fleet send **#55 / generation #53**; cumulative **55 sends / 53 generations**. *
 ### Next batch
 
 Next: **Nov 22 tail, rows 200–205** — New chat dup 8/11; New chat dup 9/11; Research Antinuous Infrastructure; Camel Integration RFP Review; Add GitLab Hackathons Observatory; Fix Referral Feed.
+
+
+## Batch 16 — Nov 22 tail rows 206–208 + Nov 21 start rows 209–211
+
+**Snapshot:** 2026-12-09  
+**Branch:** `chatgpt/session-correlation`  
+**Starting PR #6080 head:** `8070a66a6273154ed4d6d7838a72a9a49ead6812`  
+**Fleet accounting:** send #58 / generation #56; cumulative 58 sends / 56 generations.  
+**Census:** 500 sessions; six firsthand joins; zero census additions; two first-turn date corrections.
+
+### Correlation table
+
+| Row | Session / UUID | Census date | First-turn evidence | Classification | Artifacts / landing |
+|---:|---|---|---|---|---|
+| 206 | Plan GitHub Migration — `6b02b3bd-117c-83e8-84ce-4aba5f9c81de` | Nov 22 | Nov 22 01:19 | **COMPLETE-LANDED** | PR #5762 closed as superseded by #5873; #5873 merged. Its patch carries all 17 paths from #5762, plus one test. |
+| 207 | Integrate Devpost Operations — `6b02a2b7-5d64-83e8-ac15-112e45a64e94` | Nov 22 | Nov 22 00:07 | **COMPLETE-UNLANDED** | Draft PR #5758 OPEN, mergeable. |
+| 208 | Add Referral Surfaces — `6b01a39d-dcc4-83e8-af66-bd510802d38a` | **Nov 21** | Nov 21 05:59 | **COMPLETE-UNLANDED** | #5745 merged (MermaidChart); #5760 OPEN (Antinuous); website PRs #53/#54 OPEN. |
+| 209 | Evaluate Devpost Intelligence — `6b025db7-d26c-83e8-91a2-c17d80e234ac` | Nov 21 | First-turn date unverified; earliest dated turn Nov 21 23:47 | **COMPLETE-UNLANDED** | Evaluation/design complete in-chat; no PR. Approach A implementation awaits user decision. |
+| 210 | Evaluate Code Claims — `6b01da9e-eb48-83e8-8bd8-fd092b56012d` | Nov 21 | Nov 21 09:58 | **COMPLETE-LANDED** | Four direct-to-master files verified: `refTemplates/smods/INSPIRATION-SOURCES.md`, `refTemplates/11_Evaluation_Quality/README.md`, `refTemplates/00_Index/SOURCE-MAP.md`, `refTemplates/00_Index/README.md`. |
+| 211 | New chat dup 10/12 — `6af52eaf-61a8-83e8-9ce0-8ed6041c484b` | **Nov 11** | Nov 11 19:14 | **COMPLETE-UNLANDED** | PR #5198 CLOSED/unmerged; PR #5045 OPEN. Actual title retained from the long first user turn. |
+
+### Batch 16 classification and date reconciliation
+
+| Classification | Batch 16 |
+|---|---:|
+| COMPLETE-LANDED | 2 |
+| COMPLETE-UNLANDED | 4 |
+| INCOMPLETE | 0 |
+| RENDER-BLOCKED | 0 |
+| UNKNOWN | 0 |
+
+**Row 206 landing rule:** #5762 itself is CLOSED with `merged=false`; GitHub identifies #5873 as its replacement. #5873 is MERGED, and its patch contains the same 17 changed paths as #5762 plus `tests/test_enterprise_org_provisioner.py`. The successor merge therefore lands the migration-preservation deliverables attributable to row 206. Record #5762 as superseded and #5873 as the landing successor.
+
+**Row 208 rule:** #5760 is OPEN/unmerged. Keep COMPLETE-UNLANDED; #5745's merged MermaidChart portion does not complete the Antinuous portion. Website PRs #53 and #54 are OPEN/unmerged.
+
+**Date corrections:** row 208 Nov 22 → Nov 21 (first turn Nov 21 05:59); row 211 Nov 21 → Nov 11 (first turn Nov 11 19:14). Row 209 retains census date Nov 21; first-turn date remains unverified.
+
+### Live artifact state at Batch 16
+
+| Repository | PR / issue | State | Merged | Mergeable | Evidence |
+|---|---:|---|---:|---:|---|
+| termux-monorepo | #5762 | CLOSED | false | false | Superseded by #5873 |
+| termux-monorepo | #5873 | CLOSED | true | false | Landing successor; 17/17 paths overlap |
+| termux-monorepo | #5758 | OPEN · draft | false | true | Devpost Observatory expansion |
+| termux-monorepo | #5745 | CLOSED | true | false | Merge `577330f018c39dbed4efda1f3646c4a022c9039e` |
+| termux-monorepo | #5760 | OPEN | false | false | Antinuous affiliate lane |
+| timerloggedout-spec.github.io | #53 | OPEN | false | false | MermaidChart partner card |
+| timerloggedout-spec.github.io | #54 | OPEN | false | false | Antinuous partner card |
+| termux-monorepo | #5198 | CLOSED | false | false | Superseded / unmerged delivery branch |
+| termux-monorepo | #5045 | OPEN | false | false | LangGraph orchestration implementation |
+| termux-monorepo | #6080 | OPEN | false | true | Starting head verified as `8070a66a6273154ed4d6d7838a72a9a49ead6812`; post-write head recorded in Batch 16 receipt |
+
+### Auditable Thinking — expanded Batch 16 decision record
+
+**⌖ Scope.** Join six firsthand sessions into census rows 206–211. Preserve census cardinality 500, the separate 417-session Jules harvest, UUID-to-row identity, date corrections, graph lineage, three-file write boundary, and PR #6080's OPEN/unmerged lifecycle.
+
+**⊢ Evidence hierarchy.** Firsthand rendered session turns establish work completed, dates and title variants. Live GitHub PR metadata establishes current state. PR patch comparison establishes successor continuity. Master file fetches establish row 210's direct-to-master artifacts. Census row IDs preserve stable ordinal placement. Explicit session/workstream references establish related-session edges.
+
+**⊩ Classification decisions.** Row 206 is COMPLETE-LANDED through successor #5873: #5762 is closed superseded, #5873 is merged, and 17 changed paths match exactly. Row 207 is COMPLETE-UNLANDED: design and expansion are committed to open draft #5758; implementation and cadence remain pending. Row 208 is COMPLETE-UNLANDED: MermaidChart landed via #5745, while Antinuous remains in open #5760 and companion website PR #54. Row 209 is COMPLETE-UNLANDED: research, pattern extraction and attribution design are complete; the implementation decision is pending. Row 210 is COMPLETE-LANDED: all four stated files are present on master; validation gates remain a separate follow-up. Row 211 is COMPLETE-UNLANDED: work is committed to closed-unmerged #5198; #5045 remains open and the LangGraph gate is outstanding.
+
+**Δ Relationship map.**
+- Row 206 → rows 193, 177, 119, 226; PRs #5762 and successor #5873.
+- Row 207 → rows 190, 193, 199, 135, 137, 145, 155, 204, 209; PR #5758.
+- Row 208 → rows 186, 197, 205, 202; PRs #5745, #5760, website #53/#54.
+- Row 209 → rows 207, 204, 155, 145, 190, 195, 198, 199, 158, 162, 203.
+- Row 210 → rows 158, 162, 203, 190, 193, 195, 198, 199, 209; four verified master paths.
+- Row 211 → rows 195, 198, 199, 182; issues #5160, #5183, #5189; PRs #5198 and #5045.
+
+**⊗ Confidence boundaries.** Row 209's first-turn date remains unverified; Nov 21 is retained from census and later-turn evidence. Row 211's first-turn date is Nov 11, correcting its census placement. Row 206's session PR remains unmerged as an individual PR; its same-path successor #5873 is the verified landing vehicle. Row 210's files are verified on master; local test and dual-gate validation remain follow-on evidence. Row 208's two website PRs have populated merge-commit fields while `merged=false`; lifecycle status remains OPEN.
+
+**§ Write controls.** Pre-write PR #6080 head matched `8070a66a6273154ed4d6d7838a72a9a49ead6812`. Write correlations Markdown → graph JSON → tensor JSON, sequentially, one file per commit. Verify each commit's sole changed path and parent, aggregate fast-forward comparison, UUID placements, JSON parse, date corrections, requested graph edges, census arithmetic, final PR head and live PR state. Preserve the inherited fourth PR path.
+
+**⤵ Census result.** COMPLETE-LANDED 24; COMPLETE-UNLANDED 86; INCOMPLETE 42; RENDER-BLOCKED 41; UNKNOWN 307. Classified 193/500 (38.6%). Row 206 successor landing changes the supplied tally from one to two landed joins; row 208 remains unlanded.
+
+### Request accounting and quota gate
+
+Fleet send **#58 / generation #56**; cumulative **58 sends / 56 generations**. Quota gate: **CLEAR** — no ChatGPT quota/limit notice observed through this send. GitHub PR mergeability and CI limits remain separate controls.
+
+### Next batch
+
+**Nov 21 continued, rows 212–217:** Branch · Reconstruct Device Sessions; Weekly integration-readiness sweep; Implement Pinecone DoE Integration; Linguist Mapping Testing; Compression intelligence architecture; Reconstruct Device Sessions.

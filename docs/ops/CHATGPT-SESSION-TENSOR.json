@@ -618,7 +618,20 @@
       "commit:b8f70c7e0a86a02826a4128b09f5210e2d271003",
       "session:census-tab-h-94",
       "session:census-tab-h-157",
-      "session:census-tab-h-167"
+      "session:census-tab-h-167",
+      "pr:5802",
+      "pr:5713",
+      "pr:5390",
+      "pr:5800",
+      "pr:awesome-muse:4",
+      "issue:3095",
+      "branch:docs/contribution-style-preflight-v3",
+      "commit:7a2b4f311570fc7526e2410cfff24e3325cffa44",
+      "session:census-tab-h-179",
+      "session:census-tab-h-170",
+      "session:census-tab-h-171",
+      "session:census-tab-h-185",
+      "session:census-tab-h-187"
     ],
     "status": [
       "open",
@@ -5057,31 +5070,56 @@
     },
     {
       "session": "session:census-tab-h-182",
-      "artifact": null,
+      "artifact": "pr:5802",
       "title": "Cite Puter Blockers",
-      "date": "2026-11-23",
+      "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Puter diagnosis and harvesting scope complete in-chat. Puter is present in provider/quota registries, while a working g4f/Puter inference route remains unestablished: zero successful measurements, quota limit Unknown, probe budget one call/day. Historical test: 1,022 catalogued Puter models examined, zero tester-working. G4F experiment: 9,588 provider/model pairs attempted, 160 successful; Puter absent from successful-provider list. Puter uses User-Pays. Blockers prioritized: P0 Invocation, P0 Live verification, P0 Admission, P1 Quota intelligence, P1 Model inventory, P1 Resilience. Draft PR #5802 “Continuous inference endpoint harvesting” (MSM-025) records review scope. Runtime collectors, dispatch enrollment, quota reconciliation and feed-generation changes remain implementation work under MSM-025. Related issue #3095 (original 72-provider unwired census, refuted) and Free Provider Pool family rows 157, 167 and 179. First turn Sat Nov 21, 11:59 PM; census date corrected to Nov 21.",
+      "session_uuid": "6b02a0d2-8cb8-83e8-b0df-e8c3e5186acb",
+      "actual_session_title": "Cite Puter Blockers",
+      "first_turn_date": "2026-11-21",
+      "first_turn_time": "23:59",
+      "related_artifacts": [
+        "issue:3095",
+        "session:census-tab-h-157",
+        "session:census-tab-h-167",
+        "session:census-tab-h-179"
+      ],
+      "artifacts": [
+        "pr:5802"
+      ]
     },
     {
       "session": "session:census-tab-h-183",
       "artifact": null,
       "title": "Contribution Preflight Setup",
-      "date": "2026-11-23",
+      "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Implementation complete in-chat on branch docs/contribution-style-preflight-v3 (v2 was docs/contribution-style-preflight-v2), HEAD 7a2b4f311570fc7526e2410cfff24e3325cffa44. DO Statement Style preflight gate delivered as a validated GitHub Actions workflow with lint-staged check and 10 style gates. DO statement validation: five of five regression tests passed. DO Statement Style CI passed on run #45132410388. Workflow validated with actionlint and YAML parse; three indentation issues fixed. Two workflows now run in parallel: repo gate and preflight. PR remains unopened; no PR number. Latest workflow revision's GitHub Actions validation remains a follow-on. Thematic relation: DO Statement Style workstream, TSO-002 PR #6039 family. First turn Sun Nov 22, 11:25 PM; census date corrected to Nov 22.",
+      "session_uuid": "6b03e9d8-27d0-83e8-bb44-b60222603cac",
+      "actual_session_title": "Contribution Preflight Setup",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "23:25",
+      "related_artifacts": [
+        "task:do-statement-style-workstream"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-184",
@@ -5090,40 +5128,74 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Architecture Intelligence Engine (AIE) design completed in-chat in a single user turn; reply duration 3m 28s. Six capability levels L1–L6: architecture.md regeneration, auto-validation, drift detection, gap identification, change proposal and self-maintaining. Six-phase roadmap P1–P6. Four priority deliverables: ICM reconciliation, L3 architecture drift monitoring, L4 gap identification and L5 change proposals. Human approval gate preserved: all changes proposed through GitHub PRs; no auto-merge. Implementation remains unexecuted; zero repository writes and no PR. Four deliverables remain to be built: architecture-index.json, diagram-registry.yml, architecture-intelligence.yml and icm-reconciliation.py. Related architecture.md, ICM and CRG workstreams; Notation Registry Proposal.txt attachment noted. First turn Mon Nov 23, 1:12 AM.",
+      "session_uuid": "6b04035f-8a9c-83e8-925f-b9d715495721",
+      "actual_session_title": "Automate Architecture Updates",
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "01:12",
+      "related_artifacts": [
+        "task:architecture-md-icm-crg-workstreams"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-185",
-      "artifact": null,
+      "artifact": "pr:5713",
       "title": "Brain implementation status",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First assistant reply completed (“Worked for 7m 31s”). 21-family architecture correction: 12 families correctly linked, seven present but unlinked, two missing from master. PR #5713 collaborator diagnosis: owner added as external collaborator. Manifest fix commit cc2d3b63adcb1a7a4c49b51f85ea7c46238782d8 committed to PR branch (six files; 30 manifest errors resolved, five remaining). CNS-06 next steps recorded; RFP #5501 parked until Dec 16, 2026. Second assistant reply was STILL GENERATING at firsthand observation: Stop button present and no new tokens after 60-second wait. Turn ends mid-sentence while correcting the SIE queue adapter against live stall-gap feed contract ops/que/feeds/stall-gap-feed.json, schema que.stall-gap/v1. SIE taxonomy gap identified: queue adapters absent from the 16-class taxonomy; PR #5390 referenced. The SIE adapter correction and “Connect the systems” instruction remain unfinished. Preserve the observed in-flight state; no interruption. Parent of row 171 (UUID 6b04022a-0a58-83e8-9343-8c29824da5c3), grandparent of row 170 (UUID 6b0434a0-a300-83e8-be3c-f7dbda4f2f80), sibling of row 187. First turn Mon Nov 23, 12:03 AM.",
+      "session_uuid": "6b03e27f-9098-83e8-a129-d9a8df365522",
+      "actual_session_title": "Brain implementation status",
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "00:03",
+      "related_artifacts": [
+        "pr:5390",
+        "session:census-tab-h-187"
+      ],
+      "artifacts": [
+        "pr:5713"
+      ]
     },
     {
       "session": "session:census-tab-h-186",
-      "artifact": null,
+      "artifact": "pr:5800",
       "title": "Repository Split Explained",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Neon click-through fix implemented and verified in-chat: both visible links use tracked referral URL https://neon.com/signup?refcode=BZL02IH2. Awesome Muse PR #4 and Termux MonoRepo PR #5800 were both OPEN at session time; both remain OPEN in the live recheck. README marketing sweep design (Pass 1–6) and generated README block covering nine programmes (Muse, Zed, Antigravity, Windsurf, Cursor, Trae, Kiro, Void, Neon) completed in-chat. Next implementation step: enforce the refcode rule in the shared referral renderer and add validation. First-turn date unverified; older messages remained loading after one scroll-up attempt; census date Nov 23 retained.",
+      "session_uuid": "6b034d84-d7c4-83e8-9e74-da99ed8a3338",
+      "actual_session_title": "Repository Split Explained",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [],
+      "artifacts": [
+        "pr:5800",
+        "pr:awesome-muse:4"
+      ]
     },
     {
       "session": "session:census-tab-h-187",
@@ -5132,12 +5204,22 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Duplicate 2/2 of Brain Implementation Status. Body remained unrendered after three checks and one reload; only “Loading ChatGPT conversation” / blank page observed. “Context window full” banner present. Own PR/artifact linkage unverified. Sibling of row 185 (duplicate 1/2; capitalization differs). Rows 185 and 187 are the unbranched parent sessions for the Branch · Brain Implementation Status chain row 171 → row 170. PR #5713 belongs exclusively to row 185. First-turn date unverified; census date Nov 23 retained.",
+      "session_uuid": "6afc2ef0-3454-83e8-a12b-fa152bc21acd",
+      "actual_session_title": "Brain Implementation Status",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-185"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-188",
@@ -10076,9 +10158,19 @@
       "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #51 / generation #49; six UUID joins; one first-turn date correction; PRs #5795/#5797 merge ancestry verified; #5808 and #6080 live state re-fetched; issues #1477/#1729 re-fetched."
+    },
+    {
+      "tab": "Per-session joins Batch 12g",
+      "task": "Nov 21–23 per-session joins; census rows 182–187; first-turn date corrections for rows 182 and 183; Brain Implementation Status lineage and sibling correction",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #52 / generation #50; six UUID joins; two first-turn date corrections; live PRs #5802/#5713/#5390/#5800/Awesome Muse #4/#6080 and issue #3095 re-fetched."
     }
   ],
-  "quota_note": "Fleet send #51 / generation #49. No ChatGPT quota/limit notice observed during Batch 12f.",
+  "quota_note": "Fleet send #52 / generation #50. No ChatGPT quota/limit notice observed during Batch 12g.",
   "execution_events": [
     {
       "tab": "A",
@@ -10198,6 +10290,19 @@
       "graph_corrections": 0,
       "additional_census_sessions": 0,
       "provenance": "Firsthand session UUIDs/evidence; live GitHub PR/issue metadata; merged PR commit ancestry to master."
+    },
+    {
+      "tab": "Batch 12g",
+      "event": "Six Nov 21–23 session joins reconciled; two first-turn date corrections; Brain implementation parent/grandparent and duplicate sibling graph corrected",
+      "count": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 2,
+      "date_corrections": 2,
+      "classification_corrections": 0,
+      "graph_corrections": 1,
+      "additional_census_sessions": 0,
+      "provenance": "Firsthand session UUIDs/evidence; live GitHub PR/issue metadata; explicit row 185/187 lineage."
     }
   ],
   "request_count_summary": {
@@ -10228,27 +10333,28 @@
       "Per-session joins Batch 12c": 1,
       "Per-session joins Batch 12d": 1,
       "Per-session joins Batch 12e": 1,
-      "Per-session joins Batch 12f": 1
+      "Per-session joins Batch 12f": 1,
+      "Per-session joins Batch 12g": 1
     },
-    "total": 51,
+    "total": 52,
     "unit": "ChatGPT sends",
-    "generations_total": 49,
-    "provenance": "Operator-verified fleet send #51 / generation #49; Batch 12f adds six UUID joins and one first-turn date correction; no ChatGPT quota/limit notice observed.",
+    "generations_total": 50,
+    "provenance": "Operator-verified fleet send #52 / generation #50; Batch 12g adds six UUID joins and two first-turn date corrections; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 50,
-    "pre_current_generations": 48,
+    "pre_current_total_sends": 51,
+    "pre_current_generations": 49,
     "estimates": null,
-    "prior_cumulative_sends": 50,
-    "prior_cumulative_generations": 48,
-    "cumulative_after_current_sends": 51,
-    "cumulative_after_current_generations": 49,
-    "current_request_send_number": 51,
-    "current_request_generation_number": 49
+    "prior_cumulative_sends": 51,
+    "prior_cumulative_generations": 49,
+    "cumulative_after_current_sends": 52,
+    "cumulative_after_current_generations": 50,
+    "current_request_send_number": 52,
+    "current_request_generation_number": 50
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -10804,16 +10910,16 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 163,
+    "known_classifications": 169,
     "classification_counts": {
       "COMPLETE-LANDED": 20,
-      "COMPLETE-UNLANDED": 67,
-      "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 38,
-      "UNKNOWN": 337
+      "COMPLETE-UNLANDED": 71,
+      "INCOMPLETE": 39,
+      "RENDER-BLOCKED": 39,
+      "UNKNOWN": 331
     },
-    "unknown_count": 337,
-    "unknown_basis": "Title/date census establishes existence; 349 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+    "unknown_count": 331,
+    "unknown_basis": "Title/date census establishes existence; 331 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
       "scope": "separate corpus"
@@ -10821,11 +10927,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-12f",
+    "latest_join_batch": "per-session-join-batch-12g",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 3,
-    "date_corrections": 3
+    "corrections": 5,
+    "date_corrections": 5
   },
   "request_count_updates": [
     {
@@ -11244,120 +11350,173 @@
         "generations": 49
       },
       "provenance": "Operator-supplied fleet send #51 / generation #49."
+    },
+    {
+      "after_tab": "Per-session joins Batch 12g",
+      "total": 52,
+      "unit": "ChatGPT sends",
+      "generations_total": 50,
+      "prior_cumulative": {
+        "sends": 51,
+        "generations": 49
+      },
+      "current_request": {
+        "send_number": 52,
+        "generation_number": 50,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 52,
+        "generations": 50
+      },
+      "provenance": "Operator-verified fleet send #52 / generation #50."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-22_to_2026-11-23_batch-12f",
+    "date": "2026-11-21_to_2026-11-23_batch-12g",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
-    "date_corrections": 1,
+    "corrections": 2,
+    "date_corrections": [
+      {
+        "row": 182,
+        "from": "2026-11-23",
+        "to": "2026-11-21",
+        "first_turn": "2026-11-21 23:59"
+      },
+      {
+        "row": 183,
+        "from": "2026-11-23",
+        "to": "2026-11-22",
+        "first_turn": "2026-11-22 23:25"
+      }
+    ],
     "classification_corrections": 0,
+    "graph_corrections": 1,
     "additional_census_sessions": 0,
     "classification_counts": {
       "COMPLETE-LANDED": 20,
-      "COMPLETE-UNLANDED": 67,
-      "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 38,
-      "UNKNOWN": 337
+      "COMPLETE-UNLANDED": 71,
+      "INCOMPLETE": 39,
+      "RENDER-BLOCKED": 39,
+      "UNKNOWN": 331
     },
-    "batch12f": {
-      "date": "2026-11-23_tail_rows_176_181",
+    "batch12g": {
+      "date": "2026-11-23_tail_rows_182_187",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 1,
-      "date_corrections": 1,
+      "corrections": 2,
+      "date_corrections": 2,
       "classification_corrections": 0,
+      "graph_corrections": 1,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 1,
-        "COMPLETE-UNLANDED": 3,
-        "INCOMPLETE": 0,
-        "RENDER-BLOCKED": 2,
+        "COMPLETE-LANDED": 0,
+        "COMPLETE-UNLANDED": 4,
+        "INCOMPLETE": 1,
+        "RENDER-BLOCKED": 1,
         "UNKNOWN": 0
       }
     },
-    "date_correction": {
-      "row": 178,
-      "from": "2026-11-23",
-      "to": "2026-11-22",
-      "first_turn": "2026-11-22 05:33"
+    "graph_correction": {
+      "row185_parent": 171,
+      "row185_grandparent": 170,
+      "row187_sibling": 185,
+      "row187_pr5713_attribution": false,
+      "row182_related": [
+        157,
+        167,
+        179,
+        "issue:3095"
+      ],
+      "row186_artifacts": [
+        "pr:5800",
+        "pr:awesome-muse:4"
+      ]
     },
     "live_prs": [
       {
-        "artifact": "pr:5795",
-        "number": 5795,
-        "state": "closed",
-        "merged": true,
-        "draft": false,
+        "artifact": "pr:5802",
+        "number": 5802,
+        "title": "docs(ops): add continuous inference endpoint harvest contract",
+        "state": "open",
+        "merged": false,
+        "draft": true,
         "mergeable": false,
-        "head_sha": "2ac3ce0de84aef5ec9489f84e24f40bf426150cf",
-        "merge_commit_sha": "77b64203bc4e5cb64090ffb08436c93e191d2200"
+        "head_sha": "1e4d8a69900d1cdafe4f0adf4d5eab0659815871"
       },
       {
-        "artifact": "pr:5797",
-        "number": 5797,
-        "state": "closed",
-        "merged": true,
-        "draft": false,
-        "mergeable": false,
-        "head_sha": "5ed29c3f99bde8443a4ed814bc8d9cef9365d52e",
-        "merge_commit_sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003"
-      },
-      {
-        "artifact": "pr:5808",
-        "number": 5808,
+        "artifact": "pr:5713",
+        "number": 5713,
+        "title": "docs(cns): add CNS-06 integration record",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "b7a2b258b7957ffc9039092d99a487ccbf990fa7",
-        "session_time_head": "871bac07",
-        "session_time_mergeable": true
+        "head_sha": "cc2d3b63adcb1a7a4c49b51f85ea7c46238782d8"
+      },
+      {
+        "artifact": "pr:5390",
+        "number": 5390,
+        "title": "feat(que): establish SIE lifecycle contract and intake receipts",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "88e716f5701344fda0aeb97ce84ce34478c235f8"
+      },
+      {
+        "artifact": "pr:5800",
+        "number": 5800,
+        "title": "fix(marketing): route Neon partner name through referral link",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "2af2d7eabd9f10ba0580c6cf525179b0be64b18a"
+      },
+      {
+        "artifact": "pr:awesome-muse:4",
+        "number": 4,
+        "repository": "timerloggedout-spec/awesome-muse",
+        "title": "fix(referrals): route both Neon links through tracked refcode",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "head_sha": "5f10212d68107e5d826d970ff8a6c2b5ecc414ba"
       },
       {
         "artifact": "pr:6080",
         "number": 6080,
+        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "7b6b316efa69297057c42bba44d6792252773e2d"
+        "head_sha": "cd5f8c30d9d03f7cf3f114317e951f0dd807ffb3"
       }
     ],
     "live_issues": [
       {
-        "artifact": "issue:1477",
-        "number": 1477,
-        "state": "closed",
-        "title": "docs(ops): use opaque device IDs in access directory"
-      },
-      {
-        "artifact": "issue:1729",
-        "number": 1729,
-        "state": "open",
-        "title": "[target] kiroween-devpost-register: session-reuse through Cloudflare-gated Devpost registration + Kiro user ID surface"
+        "artifact": "issue:3095",
+        "number": 3095,
+        "title": "[PROVIDER WIRING] 89/89 burn-down — invoke routes for all registry inference providers (owner order)",
+        "state": "closed"
       }
     ],
-    "verified_master_commits": [
-      {
-        "sha": "77b64203bc4e5cb64090ffb08436c93e191d2200",
-        "master_ancestor": true
-      },
-      {
-        "sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003",
-        "master_ancestor": true
-      }
-    ]
+    "starting_pr6080_head": "cd5f8c30d9d03f7cf3f114317e951f0dd807ffb3",
+    "quota_gate": "none observed"
   },
   "latest_request_accounting": {
-    "fleet_send": 51,
-    "generation": 49,
-    "cumulative_sends": 51,
-    "cumulative_generations": 49,
+    "fleet_send": 52,
+    "generation": 50,
+    "cumulative_sends": 52,
+    "cumulative_generations": 50,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -12315,6 +12474,145 @@
           "master_ancestor": true
         }
       ]
+    },
+    {
+      "date": "2026-11-21_to_2026-11-23_batch-12g",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 2,
+      "date_corrections": [
+        {
+          "row": 182,
+          "from": "2026-11-23",
+          "to": "2026-11-21",
+          "first_turn": "2026-11-21 23:59"
+        },
+        {
+          "row": 183,
+          "from": "2026-11-23",
+          "to": "2026-11-22",
+          "first_turn": "2026-11-22 23:25"
+        }
+      ],
+      "classification_corrections": 0,
+      "graph_corrections": 1,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 20,
+        "COMPLETE-UNLANDED": 71,
+        "INCOMPLETE": 39,
+        "RENDER-BLOCKED": 39,
+        "UNKNOWN": 331
+      },
+      "batch12g": {
+        "date": "2026-11-23_tail_rows_182_187",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0,
+        "corrections": 2,
+        "date_corrections": 2,
+        "classification_corrections": 0,
+        "graph_corrections": 1,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 0,
+          "COMPLETE-UNLANDED": 4,
+          "INCOMPLETE": 1,
+          "RENDER-BLOCKED": 1,
+          "UNKNOWN": 0
+        }
+      },
+      "graph_correction": {
+        "row185_parent": 171,
+        "row185_grandparent": 170,
+        "row187_sibling": 185,
+        "row187_pr5713_attribution": false,
+        "row182_related": [
+          157,
+          167,
+          179,
+          "issue:3095"
+        ],
+        "row186_artifacts": [
+          "pr:5800",
+          "pr:awesome-muse:4"
+        ]
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5802",
+          "number": 5802,
+          "title": "docs(ops): add continuous inference endpoint harvest contract",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": false,
+          "head_sha": "1e4d8a69900d1cdafe4f0adf4d5eab0659815871"
+        },
+        {
+          "artifact": "pr:5713",
+          "number": 5713,
+          "title": "docs(cns): add CNS-06 integration record",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "cc2d3b63adcb1a7a4c49b51f85ea7c46238782d8"
+        },
+        {
+          "artifact": "pr:5390",
+          "number": 5390,
+          "title": "feat(que): establish SIE lifecycle contract and intake receipts",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "88e716f5701344fda0aeb97ce84ce34478c235f8"
+        },
+        {
+          "artifact": "pr:5800",
+          "number": 5800,
+          "title": "fix(marketing): route Neon partner name through referral link",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "2af2d7eabd9f10ba0580c6cf525179b0be64b18a"
+        },
+        {
+          "artifact": "pr:awesome-muse:4",
+          "number": 4,
+          "repository": "timerloggedout-spec/awesome-muse",
+          "title": "fix(referrals): route both Neon links through tracked refcode",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": true,
+          "head_sha": "5f10212d68107e5d826d970ff8a6c2b5ecc414ba"
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "cd5f8c30d9d03f7cf3f114317e951f0dd807ffb3"
+        }
+      ],
+      "live_issues": [
+        {
+          "artifact": "issue:3095",
+          "number": 3095,
+          "title": "[PROVIDER WIRING] 89/89 burn-down — invoke routes for all registry inference providers (owner order)",
+          "state": "closed"
+        }
+      ],
+      "starting_pr6080_head": "cd5f8c30d9d03f7cf3f114317e951f0dd807ffb3",
+      "quota_gate": "none observed"
     }
   ]
 }

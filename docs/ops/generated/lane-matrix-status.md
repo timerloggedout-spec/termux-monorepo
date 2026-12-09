@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T11:37:08Z)
+# Lane matrix status (2026-12-09T11:38:03Z)
 
-- Master: `9dbd8614f5a366ae018d88c5def5b181f03ba7d8`
+- Master: `7f78fe20eb541288e9eaf1c565f96e8f26ca9046`
 - Open PRs: **641**
 - Oldest: #47 (125.83d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -47,10 +47,10 @@
 | #1495 | 48.38 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 48.14 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 48.14 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
-| #1516 | 48.13 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
+| #1516 | 48.14 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 48.12 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 48.11 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
-| #1541 | 47.99 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
+| #1541 | 48.0 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 47.44 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 46.36 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 46.35 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |

@@ -77,7 +77,7 @@ document store, ¬ a dashboard label.
 The design discipline: which arms, which factors, which rules. Records:
 
 - `deepcli/deepcli/observatory/doe.py` — the methods library
-  (full_factorial, taguchi_l9, mvt_shuffle).
+  (full_factorial, taguchi_l9, mvt_shuffle, randomized_block_order).
 - `.agents/skills/multivariate-doe/SKILL.md` — the default agent-team
   factor space and the 12 design rules.
 - The ATES doc §DoE — the first factorial slice (routing × actor_critic

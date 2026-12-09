@@ -46,9 +46,9 @@ a named class with no generator is design-vocabulary, not a member).
 | Central composite (CCD) | Quadratic response surface after screening | candidate |
 | Box–Behnken | Quadratic modeling, several quantitative factors, no corner points | candidate |
 | RSM (as a program) | Screen → surface → confirm, for quantitative-factor optimization | candidate — the skill's adaptive sequence (screen → expand → replicate → validate → promote/cull) is its qualitative analogue |
-| Randomized assignment | `mvt_shuffle` — an **assignment mechanism, not a design class** | **implemented** — reclassified here; DOE-FAMILY previously listed it under design classes (corrected, this PR) |
+| Randomized assignment | `mvt_shuffle` (with-replacement sampling) + `randomized_block_order` (seeded complete-block permutation) — assignment mechanisms | **implemented** — design-class status: NONE |
 | Sequential / adaptive | Evidence-driven allocation with predeclared stopping | skill-named (adaptive design section) — no generator |
-| Randomized block | Group similar units, randomize within blocks | implemented as practice (pilot 1 blocked by task family × stratum); no generator needed |
+| Randomized block | Group similar units, randomize within blocks | implemented as practice (pilot 1 blocked by task family × stratum); `randomized_block_order` supports seeded complete-block assignment |
 | Mixture | Proportions summing to a fixed total (e.g. quota shares) | candidate — natural fit for pilot-2-class quota-policy designs |
 | Split-plot | Hard-to-change factors get a different randomization level | candidate — relevant to dispatch-topology designs (policy levels are hard to change per-run) |
 | Latin hypercube | Space-filling for simulation / continuous parameter exploration | candidate — coverage ≠ factorial effect estimation; do not substitute |

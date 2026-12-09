@@ -276,6 +276,8 @@ test('one shared invocation scans multiple eligible Registry channels and skips 
   assert.match(workflow, /push:/);
   assert.match(workflow, /paths:/);
   assert.match(workflow, /schedule:/);
+  assert.match(workflow, /cron:\s*['"]\*\/15 \* \* \* \*['"]/);
+  assert.match(workflow, /timezone:\s*['"]UTC['"]/);
   assert.doesNotMatch(workflow, /\bmatrix\s*:/i);
   assert.match(workflow, /scripts\/ops\/flywheel-first-ack-promoter\.mjs/);
 });

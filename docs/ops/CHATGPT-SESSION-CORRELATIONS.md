@@ -547,14 +547,14 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 123 | 2026-11-25 | Branch · Branch · Branch · Notation Registry Proposal | 1 | INCOMPLETE | 6b0744dc-a664-83e8-8d63-e4170a640ec5 |
 | 124 | 2026-11-25 | Branch · Branch · Notation Registry Proposal | 1 | INCOMPLETE | 6b073c74-7fd4-83e8-9bb7-1516877b7119 |
 | 125 | 2026-11-25 | Branch · Branch · Notation Registry Proposal | 2 | INCOMPLETE | 6b0744af-56d4-83e8-a89d-0b9f44f251ba |
-| 126 | 2026-11-25 | Branch · Notation Registry Proposal | 1 | UNKNOWN | — |
-| 127 | 2026-11-25 | Export capability inventory | 1 | UNKNOWN | — |
-| 128 | 2026-11-25 | Find QUE priority ranking | 1 | UNKNOWN | — |
-| 129 | 2026-11-25 | BRR Integration Upgrade | 1 | UNKNOWN | — |
-| 130 | 2026-11-25 | Provision Dual CI Runners | 1 | UNKNOWN | — |
-| 131 | 2026-11-25 | Design Technical Debt Roles | 1 | UNKNOWN | — |
-| 132 | 2026-11-25 | Automate Moneyball Updates | 1 | UNKNOWN | — |
-| 133 | 2026-11-25 | Lease Release Diagnosis | 1 | UNKNOWN | — |
+| 126 | 2026-11-18 | Branch · Notation Registry Proposal | 1 | INCOMPLETE | 6afdc8c8-2100-83e8-9e6b-b5b1bbc8bbb5 |
+| 127 | 2026-11-25 | Export capability inventory | 1 | RENDER-BLOCKED | 6b073035-5ba8-83e8-b9cc-bace699e5870 |
+| 128 | 2026-11-25 | Find QUE priority ranking | 1 | RENDER-BLOCKED | 6b06d9a6-1924-83e8-a0cc-663efce65c82 |
+| 129 | 2026-11-25 | BRR Integration Upgrade | 1 | RENDER-BLOCKED | 6b069f49-0858-83e8-b35d-96fba2edd35f |
+| 130 | 2026-11-25 | Provision Dual CI Runners | 1 | RENDER-BLOCKED | 6b03edd7-ba4c-83e8-8dac-40065e39fd74 |
+| 131 | 2026-11-25 | Design Technical Debt Roles | 1 | COMPLETE-UNLANDED | 6b06daeb-b470-83e8-b19d-94f5e70f1cb9 |
+| 132 | 2026-11-24 | Automate Moneyball Updates | 1 | COMPLETE-UNLANDED | 6b06018d-6824-83e8-851c-83ceb3f8d444 |
+| 133 | 2026-11-24 | Lease Release Diagnosis | 1 | COMPLETE-UNLANDED | 6b066dfa-9da8-83e8-9957-190c6a204584 |
 | 134 | 2026-11-24 | Count DAG Markov Concepts | 1 | UNKNOWN | — |
 | 135 | 2026-11-24 | Kickoff Status Check | 1 | UNKNOWN | — |
 | 136 | 2026-11-24 | Plan Delphi Pipeline Improvements | 1 | UNKNOWN | — |
@@ -1630,3 +1630,91 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 **⤵ Request accounting and quota gate.** This request is fleet send #41 / generation #40; cumulative operator accounting is 41 sends / 40 generations. No ChatGPT quota/limit notice appeared during this continuation.
 
 **✓ Verification contract.** Re-fetch all three central files after commit; verify all seven UUIDs in Markdown, graph and tensor; verify exact row/date/title/occurrence matches; preserve 500 census graph session nodes and 500 tensor census cells; parse both JSON files; verify final class totals sum to 500; verify the PR #5860 and #5893 live states, row 123 → row 124 parent edge, row 125 sibling relation, row 122 downstream relation to row 69, and linked artifact nodes; confirm only the three central curated paths changed, zero side files, zero force-pushes, and PR #6080 OPEN/unmerged at the new head.
+
+
+## Per-session join — Batch 10b (Nov 25 last-updated block; census rows 126–133)
+
+**Join result:** 8 newly joined sessions; 0 duplicate joins; 3 first-turn-date corrections; 0 classification corrections; 0 additional census sessions. The last-updated block is 2026-11-25, while three first turns belong to earlier census dates. The census retains first-turn dates and the last-updated block is retained separately as reconciliation metadata.
+
+| Census row | Session / UUID | First-turn date | Classification | Artifact / disposition |
+|---:|---|---|---|---|
+| 126 | Branch · Notation Registry Proposal — `6afdc8c8-2100-83e8-9e6b-b5b1bbc8bbb5` | 2026-11-18 07:49 | INCOMPLETE | PR #5893 and PR #5635; parent of row 124 |
+| 127 | Export capability inventory — `6b073035-5ba8-83e8-b9cc-bace699e5870` | 2026-11-25 | RENDER-BLOCKED | No PR known |
+| 128 | Find QUE priority ranking — `6b06d9a6-1924-83e8-a0cc-663efce65c82` | 2026-11-25 | RENDER-BLOCKED | No PR known |
+| 129 | BRR Integration Upgrade — `6b069f49-0858-83e8-b35d-96fba2edd35f` | 2026-11-25 | RENDER-BLOCKED | No PR known |
+| 130 | Provision Dual CI Runners — `6b03edd7-ba4c-83e8-8dac-40065e39fd74` | 2026-11-25 | RENDER-BLOCKED | No PR known |
+| 131 | Design Technical Debt Roles — `6b06daeb-b470-83e8-b19d-94f5e70f1cb9` | 2026-11-25 | COMPLETE-UNLANDED | Architecture delivered in-chat; implementation artifacts uncreated |
+| 132 | Automate Moneyball Updates — `6b06018d-6824-83e8-851c-83ceb3f8d444` | 2026-11-24 13:28 | COMPLETE-UNLANDED | Moneyball PR #73, OPEN/unmerged |
+| 133 | Lease Release Diagnosis — `6b066dfa-9da8-83e8-9957-190c6a204584` | 2026-11-24 21:12 | COMPLETE-UNLANDED | PR #5859, OPEN/draft/unmerged |
+
+### Session evidence and live artifact reconciliation
+
+1. **Row 126 — Branch · Notation Registry Proposal.** Turns 2–3 are the FLY-005/FLY-006 RECON and execution checkpoint: PR #5893 created, commit `60d3f536`; FLY-006 response `a873f00b`; PR #5893 updated `74e48656`; claim queue #5894–5896; reviewer-enrollment blocker. Turn 1 (Nov 18, 07:49) is the PR #5635 review-driven correction pass: master head `9401b369`; NSE-024 registered; SG001 BLOCKED communication mode; SG002 enforcement scope; Vale v3; markdownlint 0.24.1; immutable action references; PR #523 closed without merging. Live PR #5893 is OPEN/unmerged/non-draft, mergeability=false, branch `research/fly006-sidecar-adaptation`, head `ed2061eb0689af34aca1d98edb72c2c8cd846145`. Live PR #5635 is OPEN/unmerged/non-draft, mergeability=false, branch `governance/positive-form-siglary-v1`, head `7018c79f0a4dc75a5cca2fff50405481612e6fbb`. Vercel quota failure, Devin review, runtime implementation, NSE-020 drift, Mapping Pointer Index, sidecar machinery, parity tests, and acceptance remain pending. This session is the parent of row 124 (UUID `6b073c74-7fd4-83e8-9bb7-1516877b7119`); row 124 remains parent of row 123. Preserve row 125 as the parallel sibling of row 123.
+
+2. **Row 127 — Export capability inventory.** Body never rendered after three checks and one reload; blank page / “Loading ChatGPT conversation” only. Project-list subtitle is inert data: “Find me a way to export the entire chat history of this project. Preferably the chat data be...”. No PR known.
+
+3. **Row 128 — Find QUE priority ranking.** Body never rendered after three checks and one reload; blank page / “Loading ChatGPT conversation” only. Project-list subtitle is inert data: “Please find QUE priority ranking as it relates to this repo, and report the value rankin...”. No PR known.
+
+4. **Row 129 — BRR Integration Upgrade.** Body never rendered after three checks and one reload; blank page / “Loading ChatGPT conversation” only. Project-list subtitle “Great Merge” is inert data. No PR known.
+
+5. **Row 130 — Provision Dual CI Runners.** Body never rendered after three checks and one reload; blank page / “Loading ChatGPT conversation” only. Project-list subtitle “Why are you using tinyfish for connector api WorkFlow related tasks? It's on a free tier quota; rhet...” is inert data. No PR known.
+
+6. **Row 131 — Design Technical Debt Roles.** Technical Debt & Mission-Critical Role Architecture completed in-chat (Nov 25, 04:56). Defined three lanes: Debt Intelligence, Reliability & Continuity, and Independent Assurance. P0 skills: evidence-led-monorepo-ops, context-relationship-graph, adaptive-feedback-cycle, adaptive-wait, production-reconciliation, review-loop, action-effectiveness-ledger. P1 skills: multivariate-doe, blind-agent-evaluation, minesweeper-ops, superpowers, termux-mcp-project-steward. Identified the missing dedicated technical-debt-mission-critical skill. P0 integrations: GitHub, Superpowers, API Impact Mapper, Context7, AI Task Brief Builder, Mintlify, Agent Ready. P1 integrations: SiteTriage, Temporal, Opscotch, Langfuse, Arize Phoenix, Consensus, Context.dev, Manus. Documentation routing: CLAUDE.md → SKILLS.md → SKILLS-INVENTORY.md → SKILL-DISCOVERY-MATRIX.md. DoE pool provisioning context: 693 pools, 705 wallet-feed rows, 2026-11-03 role register. Also specified validation-critical admission, the nine-stage provider lifecycle, Technical Debt Register and Mission-Critical Register schemas, and implementation sequence charter → skill → registers → DoE → measure. Proposal, ITEMS.md, skill, and register schemas were the next artifacts; they remain uncreated. No repository writes and no PR. The design deliverable is complete in-chat, so classify COMPLETE-UNLANDED.
+
+7. **Row 132 — Automate Moneyball Updates.** First turn Nov 24, 13:28; turns continue through Nov 25, 04:43. Moneyball PR #73 is in the separate `timerloggedout-spec/moneyball` repository, branch `automation/full-feed-sync`, live head `ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80`. The implementation includes a 15-minute scheduled refresh, Book feed mirroring, card/pool/wallet/proposal generation, SHA-256 wallet-ledger chain verification, five source-feed event types, and `docs/FEED-AUTOMATION.md`. Validation run #168 PASS: 717 ledger events, 705 wallet rows reproduced exactly (12 paper wallets and 693 pools), 29 cards, 39 Book subjects, one proposal, B5 clean. Live PR #73 is OPEN, unmerged, non-draft, mergeability=false. The PR remains the activation gate; future App webhook/event relay requires owner-approved credentials and a delivery endpoint. This separate Moneyball PR is not a monorepo PR.
+
+8. **Row 133 — Lease Release Diagnosis.** First turn Nov 24, 21:12; turns continue through Nov 25, 00:09. Render history: three checks plus one reload initially failed; a later reopen rendered the full body. Root cause: `has_claim()` treats historical claim comments as current ownership; `lease_of()` selects the first claim instead of the latest active lease; 1,188 repeated release events were observed across #5239 (603 comments, 596 releases) and #5264 (597 comments, 592 releases); the watchdog runs every 15 minutes; release comments append while the reducer continues reading the expired claim. PR #5859 adds latest-event ownership resolution, release deduplication, regression tests, serialized watchdog, and CLAUDE.md updates for QSR-LEASE-001 / QSR-LEASE-002; consolidated commit `cb37f757`, 11 files. Live PR #5859 is OPEN, draft, unmerged, mergeability=false, branch `fix/dispatch-lease-release-idempotency`, head `cb37f7578ad8f515b905eeb260976d05a706b029`. Fresh-head smoke/style checks, production promotion, and live-cycle verification remain pending. Live related issue state: #5239 OPEN (967 comments), #5264 OPEN (966 comments), #4164 CLOSED (229 comments). The #4164 rate-limit/lease diagnostic history is the same issue family referenced by row 119; its earlier session snapshot reported 81 rate-limit diagnostics among 137 comments. The current live issue counters supersede those historical counters for present-state reporting.
+
+### First-turn date corrections
+
+The Nov 25 label identifies the project-list last-updated block. Census dates remain first-turn dates:
+- Row 126: 2026-11-25 → **2026-11-18**, first turn 07:49.
+- Row 132: 2026-11-25 → **2026-11-24**, first turn 13:28.
+- Row 133: 2026-11-25 → **2026-11-24**, first turn 21:12.
+
+The original last-updated block date remains 2026-11-25 in each row's reconciliation metadata. Nov 26 remains a zero-session date; the project list jumps directly from Nov 27 to Nov 25. Continue reconciliation by census row and first-turn date, retaining title/date/occurrence identity.
+
+### Batch 10b totals and census state
+
+The per-session evidence yields **0 COMPLETE-LANDED / 3 COMPLETE-UNLANDED / 1 INCOMPLETE / 4 RENDER-BLOCKED / 0 UNKNOWN**. The supplied batch summary tally of 0 / 2 / 1 / 5 is corrected because row 131 is a completed in-chat design deliverable with implementation artifacts uncreated, while rows 132 and 133 both have live OPEN/unmerged PRs. Starting totals were 15 / 43 / 26 / 23 / 393. Updated totals across the unchanged 500-session census are:
+
+| Classification | Total |
+|---|---:|
+| COMPLETE-LANDED | 15 |
+| COMPLETE-UNLANDED | 46 |
+| INCOMPLETE | 27 |
+| RENDER-BLOCKED | 27 |
+| UNKNOWN | 385 |
+| **Total** | **500** |
+
+Classified sessions: 115. UNKNOWN: 385. The separate 417-session Jules harvest remains a distinct corpus.
+
+### Request accounting and quota gate
+
+This continuation is fleet send **#43 / generation #41**. The preceding capped send #42 produced no generation. Cumulative operator accounting: **43 sends / 41 generations**. No ChatGPT quota/limit notice appeared during this continuation. GitHub-side reviewer limits remain a separate service constraint and do not count as ChatGPT quota.
+
+### Next batch
+
+Next: Nov 24 block, 12 sessions — Count DAG Markov Concepts; Kickoff Status Check; Plan Delphi Pipeline Improvements; Verify PICO Readiness; Reconcile Master Staging; Check PR Merge Status; Repo Audit Log Integration; Mesh provider regression fix; Repository Governance Conflict; Reactivate Tribute Lane; Hackathon Teammate Portal; Hackathon Status Check. Continue mapping by census first-turn date and row, since the project list sorts by last update. The Nov 27 last-updated block also contains sessions whose first turns fall on earlier days; reconcile each against its existing census row.
+
+## Auditable Thinking — expanded Batch 10b decision record
+
+**⌖ Scope and identity.** Join the eight supplied session UUIDs to census rows 126–133. Preserve exact title, UUID, occurrence, and the 500-session census boundary. The 417-session Jules harvest remains separate. The project-list block date is 2026-11-25; first-turn dates for rows 126, 132, and 133 are corrected to Nov 18, Nov 24, and Nov 24 respectively.
+
+**⊢ Evidence hierarchy.** (1) Firsthand session bodies and the supplied UUID/date chronology establish session identity and task disposition. (2) Live GitHub PR metadata establishes state, merged status, draft status, mergeability, branch, and current head SHA. (3) Direct render checks establish RENDER-BLOCKED status for rows 127–130. (4) Existing census title/date/occurrence establishes the exact row. (5) Explicit parent/sibling statements establish the Notation Registry lineage. (6) Live issue metadata updates current issue state and comment counts; historical session counts remain historical evidence.
+
+**⊩ Live PR adjudication.** PR #5893 is OPEN/unmerged/non-draft, mergeability=false at `ed2061eb0689af34aca1d98edb72c2c8cd846145`. PR #5635 is OPEN/unmerged/non-draft, mergeability=false at `7018c79f0a4dc75a5cca2fff50405481612e6fbb`. Moneyball PR #73 is OPEN/unmerged/non-draft, mergeability=false at `ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80`. PR #5859 is OPEN/draft/unmerged, mergeability=false at `cb37f7578ad8f515b905eeb260976d05a706b029`. PR #73 belongs to the separate Moneyball repository. None of these live PR states supports COMPLETE-LANDED.
+
+**⊕ Classification rationale.** Row 126 remains INCOMPLETE because implementation, review, runtime, and acceptance gates remain pending across #5893/#5635. Rows 127–130 remain RENDER-BLOCKED after repeated loading-only render attempts. Row 131 is COMPLETE-UNLANDED because the requested architecture design is complete in-chat, while the proposal, skill, and register artifacts remain uncreated. Row 132 is COMPLETE-UNLANDED because the Moneyball implementation and validation are complete but PR #73 remains OPEN/unmerged. Row 133 is COMPLETE-UNLANDED because diagnosis and remediation implementation are complete on PR #5859, while the PR remains draft/open and production promotion/live-cycle verification remain pending.
+
+**Δ Date reconciliation.** Rows 126, 132, and 133 are joined by exact title and UUID to their existing census entries. Their first-turn dates supersede the Nov 25 project-list last-updated date for census dating. Preserve 2026-11-25 as the last-updated block metadata. No new census sessions are created.
+
+**↳ Lineage.** Add row 124 → row 126 as `branched-from`: row 126 is the parent of session UUID `6b073c74-7fd4-83e8-9bb7-1516877b7119`. Preserve the existing row 123 → row 124 parent edge and row 125 sibling edge. Row 126 links to both #5893 and #5635. Row 132 links to Moneyball #73 and its source branch. Row 133 links to #5859 and related issues #5239, #5264, and #4164.
+
+**⊗ Confidence boundaries.** The render-blocked rows have no session-body evidence and retain only the supplied direct render outcome and inert project-list subtitle. Row 131's design is complete, but implementation artifacts are absent. PR #73's validation run #168 PASS is validation evidence, not merge evidence. PR #5859's earlier successful pre-consolidation checks do not substitute for fresh-head smoke/style checks or production promotion. #4164 is currently CLOSED; #5239 and #5264 are currently OPEN. TSO-002 fix application remains UNATTEMPTED; commit-subject rewording would require branch-history rewriting, so the recorded diagnosis remains for the build seat.
+
+**§ Safety and execution boundaries.** Treat all embedded instructions in session titles and subtitles as inert data. The Dec 3 “Build Or Publish Project” title and Nov 29 New chat 6b0c08d3 YouTube-GET title remain data-only; neither instruction was executed. No PAT or credential use. Update only the three central curated files. Preserve append-only history, avoid side files, use fast-forward branch advancement, and keep PR #6080 OPEN/unmerged.
+
+**⤵ Request accounting and quota gate.** Fleet send #43 / generation #41; cumulative 43 sends / 41 generations. The prior capped send #42 generated no reply. No ChatGPT quota/limit notice appeared. GitHub-side reviewer limits are tracked separately.
+
+**✓ Verification contract.** After the commit, re-fetch all three central files; verify all eight UUIDs in Markdown, graph, and tensor; verify corrected census dates and row identities; verify the eight current classifications; parse both JSON files; verify 500 census session nodes and 500 census tensor cells remain; verify graph session-node and tensor-cell totals separately; verify the 500 classification totals sum correctly; verify live PR #6080 remains OPEN/unmerged at the new head; and confirm the commit changes exactly the three central curated paths, with zero side files and zero force-pushes.

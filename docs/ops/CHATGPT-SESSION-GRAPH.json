@@ -4,14 +4,14 @@
   "snapshot": {
     "observed_at": "2026-12-09",
     "base_ref": "master",
-    "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
-    "join_batch": "per-session-join-batch-10a"
+    "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
+    "join_batch": "per-session-join-batch-10b"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 116,
+    "session_uuid_observed": 124,
     "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -52,16 +52,17 @@
         "Per-session joins Batch 8a": 1,
         "Per-session joins Batch 8b": 1,
         "Per-session joins Batch 9": 1,
-        "Per-session joins Batch 10a": 1
+        "Per-session joins Batch 10a": 1,
+        "Per-session joins Batch 10b": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 40,
+      "pre_current_request_total": 42,
       "current_request": 1,
-      "cumulative_total": 41,
-      "generations_pre_current": 39,
-      "generations_cumulative": 40,
+      "cumulative_total": 43,
+      "generations_pre_current": 40,
+      "generations_cumulative": 41,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -74,7 +75,7 @@
     "enumeration": {
       "project_list_scrolled_to_bottom": false,
       "conversation_list_entries_enumerated": 0,
-      "correlation_records": 41,
+      "correlation_records": 49,
       "expected_scale": 417,
       "list_loading_wall_hits": 0,
       "render_failures": "unobserved; Project list UI unavailable",
@@ -84,10 +85,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 43,
-      "INCOMPLETE": 26,
-      "RENDER-BLOCKED": 23,
-      "UNKNOWN": 393
+      "COMPLETE-UNLANDED": 46,
+      "INCOMPLETE": 27,
+      "RENDER-BLOCKED": 27,
+      "UNKNOWN": 385
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -242,7 +243,7 @@
       "wager_dns": "github.com resolution failed",
       "pr5008_push": "approved worktree required",
       "spacefast_reconnect": "dismissed; no reconnect",
-      "chatgpt_quota_notice": "none observed; ~650 requests/24h remains unverified"
+      "chatgpt_quota_notice": "none observed through fleet send #43 / generation #41"
     },
     "tab_h_census": {
       "count": 500,
@@ -254,22 +255,22 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 107,
+      "known_classifications": 115,
       "classification_counts": {
         "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 43,
-        "INCOMPLETE": 26,
-        "RENDER-BLOCKED": 23,
-        "UNKNOWN": 393
+        "COMPLETE-UNLANDED": 46,
+        "INCOMPLETE": 27,
+        "RENDER-BLOCKED": 27,
+        "UNKNOWN": 385
       },
       "unknown_reason": "Title/date census establishes existence; 400 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 393,
-      "latest_join_batch": "per-session-join-batch-10a",
-      "newly_joined": 7,
+      "unknown_count": 385,
+      "latest_join_batch": "per-session-join-batch-10b",
+      "newly_joined": 8,
       "duplicate_joins": 0,
-      "corrections": 0
+      "corrections": 3
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -287,43 +288,48 @@
         "generations": 26
       },
       "latest_join_request": {
-        "send_number": 32,
-        "generation_number": 31,
+        "send_number": 43,
+        "generation_number": 41,
         "cumulative_after_current": {
-          "sends": 32,
-          "generations": 31
+          "sends": 43,
+          "generations": 41
         }
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-12-04_to_2026-12-03_batch-5a",
+      "date": "2026-11-25_batch-10b",
       "observed_snapshot": "2026-12-09",
-      "joins": 17,
-      "newly_joined": 10,
-      "duplicate_joins": 7,
-      "corrections": 5,
+      "joins": 8,
+      "newly_joined": 8,
+      "duplicate_joins": 0,
+      "corrections": 3,
+      "date_corrections": 3,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
       "classification_counts": {
         "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 18,
-        "INCOMPLETE": 8,
-        "RENDER-BLOCKED": 13,
-        "UNKNOWN": 446
+        "COMPLETE-UNLANDED": 46,
+        "INCOMPLETE": 27,
+        "RENDER-BLOCKED": 27,
+        "UNKNOWN": 385
       },
-      "batch4": {
-        "date": "2026-12-04",
-        "joins": 7,
-        "newly_joined": 5,
-        "duplicate_joins": 2,
-        "corrections": 2
-      },
-      "batch5a": {
-        "date": "2026-12-03_first_10_of_20",
-        "joins": 10,
-        "newly_joined": 5,
-        "duplicate_joins": 5,
-        "corrections": 3
-      },
-      "pages_linkage_updates": 1
+      "batch10b": {
+        "date": "2026-11-25_last_updated_block_rows_126_133",
+        "joins": 8,
+        "newly_joined": 8,
+        "duplicate_joins": 0,
+        "corrections": 3,
+        "date_corrections": 3,
+        "classification_corrections": 0,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 0,
+          "COMPLETE-UNLANDED": 3,
+          "INCOMPLETE": 1,
+          "RENDER-BLOCKED": 4,
+          "UNKNOWN": 0
+        }
+      }
     },
     "per_session_join_batch_history": [
       {
@@ -1866,7 +1872,7 @@
       "attributes": {
         "head_sha": null,
         "note": "Created from master; commit will be added in this PR.",
-        "head_ref_source": "PR #6066 live head; resolved dynamically"
+        "head_ref_source": "Resolve current head from PR #6080 live metadata; this graph snapshot records the batch before post-commit re-fetch."
       }
     },
     {
@@ -6411,18 +6417,48 @@
       "label": "Branch · Notation Registry Proposal",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
-        "date": "2026-11-25",
+        "date": "2026-11-18",
         "title": "Branch · Notation Registry Proposal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "FLY-005/FLY-006 work and the PR #5635 correction pass are in flight; live PR #5893 and #5635 are both OPEN/unmerged with mergeability=false. Runtime implementation, acceptance, and validation remain pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6afdc8c8-2100-83e8-9e6b-b5b1bbc8bbb5",
+          "title": "Branch · Notation Registry Proposal",
+          "date": "2026-11-18",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5893",
+            "pr:5635"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 126,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6afdc8c8-2100-83e8-9e6b-b5b1bbc8bbb5",
+        "session_url": "https://chatgpt.com/c/6afdc8c8-2100-83e8-9e6b-b5b1bbc8bbb5",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5893",
+          "pr:5635"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Parent of census row 124 / session 6b073c74. Turns 2–3 are the FLY-005/FLY-006 RECON and execution checkpoint: PR #5893 created, commit 60d3f536; FLY-006 response a873f00b; PR #5893 updated 74e48656; claim queue #5894–5896; reviewer-enrollment blocker. Turn 1 (2026-11-18 07:49) is the PR #5635 review-driven correction pass: master head 9401b369; NSE-024 registered; SG001 BLOCKED communication mode; SG002 enforcement scope; Vale v3; markdownlint 0.24.1; immutable action references; PR #523 closed without merging. Validation remains open: Vercel quota failure, Devin review pending, runtime implementation pending acceptance; NSE-020 drift, Mapping Pointer Index, sidecar machinery, and parity tests pending. Session reached MAX-LENGTH / Context window full.",
+        "session_status": "max-length",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25",
+        "first_turn_time": "07:49",
+        "first_turn_time_basis": "user-supplied first-turn chronology; timezone unspecified",
+        "date_correction": {
+          "previous_census_date": "2026-11-25",
+          "corrected_first_turn_date": "2026-11-18",
+          "basis": "first-turn chronology supplied for this session; Nov 25 retained as last-updated block date"
+        }
       }
     },
     {
@@ -6431,18 +6467,35 @@
       "label": "Export capability inventory",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
         "date": "2026-11-25",
         "title": "Export capability inventory",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b073035-5ba8-83e8-b9cc-bace699e5870",
+          "title": "Export capability inventory",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 127,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b073035-5ba8-83e8-b9cc-bace699e5870",
+        "session_url": "https://chatgpt.com/c/6b073035-5ba8-83e8-b9cc-bace699e5870",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank page and “Loading ChatGPT conversation” only. Project-list subtitle retained as inert data: “Find me a way to export the entire chat history of this project. Preferably the chat data be...”. No PR known.",
+        "session_status": "render-blocked",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25"
       }
     },
     {
@@ -6451,18 +6504,35 @@
       "label": "Find QUE priority ranking",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
         "date": "2026-11-25",
         "title": "Find QUE priority ranking",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b06d9a6-1924-83e8-a0cc-663efce65c82",
+          "title": "Find QUE priority ranking",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 128,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b06d9a6-1924-83e8-a0cc-663efce65c82",
+        "session_url": "https://chatgpt.com/c/6b06d9a6-1924-83e8-a0cc-663efce65c82",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank page and “Loading ChatGPT conversation” only. Project-list subtitle retained as inert data: “Please find QUE priority ranking as it relates to this repo, and report the value rankin...”. No PR known.",
+        "session_status": "render-blocked",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25"
       }
     },
     {
@@ -6471,18 +6541,35 @@
       "label": "BRR Integration Upgrade",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
         "date": "2026-11-25",
         "title": "BRR Integration Upgrade",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b069f49-0858-83e8-b35d-96fba2edd35f",
+          "title": "BRR Integration Upgrade",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 129,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b069f49-0858-83e8-b35d-96fba2edd35f",
+        "session_url": "https://chatgpt.com/c/6b069f49-0858-83e8-b35d-96fba2edd35f",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank page and “Loading ChatGPT conversation” only. Project-list subtitle retained as inert data: “Great Merge”. No PR known.",
+        "session_status": "render-blocked",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25"
       }
     },
     {
@@ -6491,18 +6578,35 @@
       "label": "Provision Dual CI Runners",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
         "date": "2026-11-25",
         "title": "Provision Dual CI Runners",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b03edd7-ba4c-83e8-8dac-40065e39fd74",
+          "title": "Provision Dual CI Runners",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 130,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b03edd7-ba4c-83e8-8dac-40065e39fd74",
+        "session_url": "https://chatgpt.com/c/6b03edd7-ba4c-83e8-8dac-40065e39fd74",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank page and “Loading ChatGPT conversation” only. Project-list subtitle retained as inert data: “Why are you using tinyfish for connector api WorkFlow related tasks? It's on a free tier quota; rhet...”. No PR known.",
+        "session_status": "render-blocked",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25"
       }
     },
     {
@@ -6511,18 +6615,35 @@
       "label": "Design Technical Debt Roles",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
         "date": "2026-11-25",
         "title": "Design Technical Debt Roles",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "The design deliverable is complete in-chat; repository implementation artifacts and landing remain outstanding.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b06daeb-b470-83e8-b19d-94f5e70f1cb9",
+          "title": "Design Technical Debt Roles",
+          "date": "2026-11-25",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 131,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b06daeb-b470-83e8-b19d-94f5e70f1cb9",
+        "session_url": "https://chatgpt.com/c/6b06daeb-b470-83e8-b19d-94f5e70f1cb9",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Technical Debt & Mission-Critical Role Architecture completed in-chat (2026-11-25 04:56). Defined three lanes: Debt Intelligence, Reliability & Continuity, Independent Assurance. P0 skills: evidence-led-monorepo-ops, context-relationship-graph, adaptive-feedback-cycle, adaptive-wait, production-reconciliation, review-loop, action-effectiveness-ledger; P1: multivariate-doe, blind-agent-evaluation, minesweeper-ops, superpowers, termux-mcp-project-steward. Identified the missing dedicated technical-debt-mission-critical skill. P0 integrations: GitHub, Superpowers, API Impact Mapper, Context7, AI Task Brief Builder, Mintlify, Agent Ready; P1: SiteTriage, Temporal, Opscotch, Langfuse, Arize Phoenix, Consensus, Context.dev, Manus. Defined documentation routing CLAUDE.md → SKILLS.md → SKILLS-INVENTORY.md → SKILL-DISCOVERY-MATRIX.md; DoE pool provisioning (693 pools, 705 wallet-feed rows, 2026-11-03 role register); validation-critical admission; nine-stage provider lifecycle; Technical Debt and Mission-Critical Register schemas; implementation sequence charter → skill → registers → DoE → measure. Proposal, ITEMS.md, skill, and register-schema artifacts were specified as next outputs but were NOT created; no repository writes and no PR.",
+        "session_status": "complete",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25"
       }
     },
     {
@@ -6531,18 +6652,46 @@
       "label": "Automate Moneyball Updates",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
-        "date": "2026-11-25",
+        "date": "2026-11-24",
         "title": "Automate Moneyball Updates",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Implementation and validation are complete, but the live Moneyball PR #73 remains OPEN/unmerged; mergeability is currently false.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b06018d-6824-83e8-851c-83ceb3f8d444",
+          "title": "Automate Moneyball Updates",
+          "date": "2026-11-24",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:moneyball-73"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 132,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b06018d-6824-83e8-851c-83ceb3f8d444",
+        "session_url": "https://chatgpt.com/c/6b06018d-6824-83e8-851c-83ceb3f8d444",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:moneyball-73"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Turns 2026-11-24 13:28 through 2026-11-25 04:43. Moneyball feed automation implemented and validated in timerloggedout-spec/moneyball PR #73, branch automation/full-feed-sync, live head ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80. Includes hourly schedule at minute 17 UTC in the initial implementation, Book feed mirror, agent-card regeneration, pool rebuild, wallet-feed generator, SHA-256 chain verification, 705 rows reproduced exactly, 717 ledger events, 12 paper wallets, 693 pools, 29 cards, 39 Book subjects, one proposal, five source-feed event types, 15-minute refresh, and docs/FEED-AUTOMATION.md. Validate feeds run #168 PASS (705/705). Live PR #73 is OPEN, unmerged, non-draft, mergeability=false. Merge remains the activation gate; future App webhook/event relay requires owner-approved credentials and delivery endpoint.",
+        "session_status": "complete",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25",
+        "first_turn_time": "13:28",
+        "first_turn_time_basis": "user-supplied first-turn chronology; timezone unspecified",
+        "date_correction": {
+          "previous_census_date": "2026-11-25",
+          "corrected_first_turn_date": "2026-11-24",
+          "basis": "first-turn chronology supplied for this session; Nov 25 retained as last-updated block date"
+        }
       }
     },
     {
@@ -6551,18 +6700,50 @@
       "label": "Lease Release Diagnosis",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T06:45:00Z",
       "attributes": {
-        "date": "2026-11-25",
+        "date": "2026-11-24",
         "title": "Lease Release Diagnosis",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Diagnosis and remediation implementation are complete in the PR branch; live PR #5859 remains OPEN/draft/unmerged and mergeability=false, with promotion and live-cycle verification pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b066dfa-9da8-83e8-9957-190c6a204584",
+          "title": "Lease Release Diagnosis",
+          "date": "2026-11-24",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5859"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 133,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b066dfa-9da8-83e8-9957-190c6a204584",
+        "session_url": "https://chatgpt.com/c/6b066dfa-9da8-83e8-9957-190c6a204584",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5859"
+        ],
+        "related_artifacts": [
+          "issue:5239",
+          "issue:5264",
+          "issue:4164"
+        ],
+        "joined_in": "per-session-join-batch-10b",
+        "linkage_confidence": "verified",
+        "evidence": "Turns 2026-11-24 21:12 through 2026-11-25 00:09. Initial render failed after three checks and one reload; a later reopen rendered the full body, so retain COMPLETE-UNLANDED and record the render history. Repository diagnosis: has_claim() treats historical claim comments as current ownership; lease_of() selects the first claim instead of the latest active lease; 1,188 repeated release events across #5239 (603 comments, 596 releases) and #5264 (597 comments, 592 releases); watchdog every 15 minutes; release comments append while the reducer continues reading the expired claim. PR #5859 adds latest-event ownership resolution, release deduplication, regression tests, serialized watchdog, and CLAUDE.md updates QSR-LEASE-001/QSR-LEASE-002; consolidated commit cb37f757, 11 files. Live PR #5859 is OPEN, draft, unmerged, mergeability=false; fresh-head smoke/style checks and production promotion/live-cycle verification remain pending. Related issue #4164 is the same dispatch-lease/rate-limit family referenced by Batch 10a; live #4164 is CLOSED with 229 comments. Related #5239 and #5264 are OPEN with 967 and 966 comments respectively.",
+        "session_status": "complete",
+        "prior_classification": "UNKNOWN",
+        "last_updated_block_date": "2026-11-25",
+        "first_turn_time": "21:12",
+        "first_turn_time_basis": "user-supplied first-turn chronology; timezone unspecified",
+        "date_correction": {
+          "previous_census_date": "2026-11-25",
+          "corrected_first_turn_date": "2026-11-24",
+          "basis": "first-turn chronology supplied for this session; Nov 25 retained as last-updated block date"
+        }
       }
     },
     {
@@ -14944,8 +15125,10 @@
         "repository": "timerloggedout-spec/termux-monorepo",
         "number": 4164,
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/4164",
-        "state": "unverified",
-        "note": "Related issue named in Nov 25 session; current issue state not rechecked in Batch 10a."
+        "state": "closed",
+        "note": "Historical Batch 10a evidence reported 81 rate-limit diagnostics among 137 comments; live issue state and comment count are updated here.",
+        "comments": 229,
+        "updated_at": "2026-12-09T04:37:08Z"
       }
     },
     {
@@ -14961,6 +15144,162 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5219",
         "state": "unverified",
         "note": "Related issue named in Nov 25 session; current issue state not rechecked in Batch 10a."
+      }
+    },
+    {
+      "id": "pr:5635",
+      "type": "pr",
+      "label": "Pull request #5635",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5635",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "governance/positive-form-siglary-v1",
+        "head_sha": "7018c79f0a4dc75a5cca2fff50405481612e6fbb",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5635"
+      }
+    },
+    {
+      "id": "pr:moneyball-73",
+      "type": "pr",
+      "label": "Moneyball pull request #73",
+      "source_url": "https://github.com/timerloggedout-spec/moneyball/pull/73",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/moneyball",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "automation/full-feed-sync",
+        "base": "main",
+        "head_sha": "ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80",
+        "url": "https://github.com/timerloggedout-spec/moneyball/pull/73"
+      }
+    },
+    {
+      "id": "branch:governance/positive-form-siglary-v1",
+      "type": "branch",
+      "label": "governance/positive-form-siglary-v1",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/governance/positive-form-siglary-v1",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "head_sha": "7018c79f0a4dc75a5cca2fff50405481612e6fbb",
+        "pr": "pr:5635"
+      }
+    },
+    {
+      "id": "branch:moneyball/automation/full-feed-sync",
+      "type": "branch",
+      "label": "automation/full-feed-sync (Moneyball)",
+      "source_url": "https://github.com/timerloggedout-spec/moneyball/tree/automation/full-feed-sync",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/moneyball",
+        "head_sha": "ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80",
+        "pr": "pr:moneyball-73"
+      }
+    },
+    {
+      "id": "task:technical-debt-role-architecture",
+      "type": "task",
+      "label": "Technical Debt & Mission-Critical Role Architecture",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "design-complete; implementation-pending",
+        "lanes": [
+          "Debt Intelligence",
+          "Reliability & Continuity",
+          "Independent Assurance"
+        ],
+        "artifacts_uncreated": [
+          "proposal",
+          "ITEMS.md",
+          "technical-debt-mission-critical skill",
+          "register schemas"
+        ],
+        "repository_writes": 0
+      }
+    },
+    {
+      "id": "task:moneyball-feed-automation",
+      "type": "task",
+      "label": "Moneyball source-feed automation",
+      "source_url": "https://github.com/timerloggedout-spec/moneyball/pull/73",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "implemented-and-validated; PR-open",
+        "validation_run": 168,
+        "validation": "PASS",
+        "wallet_rows": 705,
+        "ledger_events": 717,
+        "paper_wallets": 12,
+        "pools": 693,
+        "cards": 29,
+        "book_subjects": 39,
+        "proposal_count": 1
+      }
+    },
+    {
+      "id": "task:dispatch-lease-release-idempotency",
+      "type": "task",
+      "label": "Dispatch lease release idempotency",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "implemented-on-draft-PR; production-promotion-pending",
+        "release_events_observed": 1188,
+        "watchdog_interval_minutes": 15,
+        "related_issues": [
+          "issue:5239",
+          "issue:5264",
+          "issue:4164"
+        ]
+      }
+    },
+    {
+      "id": "issue:5239",
+      "type": "issue",
+      "label": "Issue #5239",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5239",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5239,
+        "state": "open",
+        "comments": 967,
+        "updated_at": "2026-11-30T11:15:36Z",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5239"
+      }
+    },
+    {
+      "id": "issue:5264",
+      "type": "issue",
+      "label": "Issue #5264",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5264",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5264,
+        "state": "open",
+        "comments": 966,
+        "updated_at": "2026-11-30T11:15:30Z",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5264"
       }
     }
   ],
@@ -25050,6 +25389,165 @@
       "evidence_url": null,
       "observed_at": "2026-12-09",
       "evidence": "Parent FLY-005/FLY-006 RECON and execution checkpoint is in flight; PR #5893 remains OPEN/unmerged and mergeability=false. Runtime implementation and acceptance remain pending."
+    },
+    {
+      "source": "session:census-tab-h-126",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "FLY-005/FLY-006 work and the PR #5635 correction pass are in flight; live PR #5893 and #5635 are both OPEN/unmerged with mergeability=false. Runtime implementation, acceptance, and validation remain pending."
+    },
+    {
+      "source": "session:census-tab-h-127",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable."
+    },
+    {
+      "source": "session:census-tab-h-128",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable."
+    },
+    {
+      "source": "session:census-tab-h-129",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable."
+    },
+    {
+      "source": "session:census-tab-h-130",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Direct render attempts repeatedly returned only the loading shell; body evidence remains unavailable."
+    },
+    {
+      "source": "session:census-tab-h-131",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "The design deliverable is complete in-chat; repository implementation artifacts and landing remain outstanding."
+    },
+    {
+      "source": "session:census-tab-h-132",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Implementation and validation are complete, but the live Moneyball PR #73 remains OPEN/unmerged; mergeability is currently false."
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Diagnosis and remediation implementation are complete in the PR branch; live PR #5859 remains OPEN/draft/unmerged and mergeability=false, with promotion and live-cycle verification pending."
+    },
+    {
+      "source": "session:census-tab-h-124",
+      "target": "session:census-tab-h-126",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 126 is the parent of the Nov 18 Branch · Branch · Notation Registry Proposal session at row 124."
+    },
+    {
+      "source": "session:census-tab-h-126",
+      "target": "pr:5893",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "FLY-005/FLY-006 parent session created and updated PR #5893."
+    },
+    {
+      "source": "session:census-tab-h-126",
+      "target": "pr:5635",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Nov 18 review-driven correction pass on PR #5635."
+    },
+    {
+      "source": "session:census-tab-h-131",
+      "target": "task:technical-debt-role-architecture",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Architecture completed in-chat; implementation artifacts remain uncreated."
+    },
+    {
+      "source": "session:census-tab-h-132",
+      "target": "task:moneyball-feed-automation",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Moneyball feed automation implemented and validated in the separate Moneyball repository."
+    },
+    {
+      "source": "session:census-tab-h-132",
+      "target": "pr:moneyball-73",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Moneyball PR #73 contains the feed automation; live state OPEN/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-132",
+      "target": "branch:moneyball/automation/full-feed-sync",
+      "type": "uses-branch",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "task:dispatch-lease-release-idempotency",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Lease-release diagnosis and remediation implementation."
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "pr:5859",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5859 contains the idempotent lease-release remediation; live state OPEN/draft/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "issue:5239",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Related issue identified in the Lease Release Diagnosis session; live issue state re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "issue:5264",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Related issue identified in the Lease Release Diagnosis session; live issue state re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-133",
+      "target": "issue:4164",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Related issue identified in the Lease Release Diagnosis session; live issue state re-fetched."
     }
   ],
   "adjacency": {
@@ -30153,6 +30651,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-126",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-125": [
@@ -30177,6 +30680,21 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5893",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5635",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-127": [
@@ -30188,6 +30706,11 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -30201,6 +30724,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-129": [
@@ -30212,6 +30740,11 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -30225,6 +30758,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-131": [
@@ -30236,6 +30774,16 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "task:technical-debt-role-architecture",
         "confidence": "verified"
       }
     ],
@@ -30249,6 +30797,26 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "task:moneyball-feed-automation",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:moneyball-73",
+        "confidence": "verified"
+      },
+      {
+        "type": "uses-branch",
+        "target": "branch:moneyball/automation/full-feed-sync",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-133": [
@@ -30260,6 +30828,36 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "task:dispatch-lease-release-idempotency",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5859",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5239",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5264",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:4164",
         "confidence": "verified"
       }
     ],

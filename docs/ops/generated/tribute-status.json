@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:53:42Z",
+  "generated_at": "2026-12-09T06:17:32Z",
   "lane": "help-wanted",
   "project": "help-wanted-with-tribute",
   "receipts": 3962,
@@ -4908,19 +4908,6 @@
       "state": "closed"
     },
     {
-      "pr_url": "https://github.com/nesstyx/chesshome/pull/81",
-      "kinds": [
-        "upstream_pr"
-      ],
-      "ok": true,
-      "last_ts": "2026-10-04T20:07:30Z",
-      "providers": [],
-      "repo": "nesstyx/chesshome",
-      "number": 81,
-      "title": "help-wanted: stake + contribute for #40",
-      "state": "closed"
-    },
-    {
       "pr_url": "https://github.com/Magiclovekorean/unbloarchy/pull/5",
       "kinds": [
         "followup_skip_cooldown",
@@ -5621,7 +5608,7 @@
       "state": "closed"
     }
   ],
-  "tribute_count": 131,
+  "tribute_count": 130,
   "issues": {
     "https://github.com/vedantnimbarte/zero/issues/72": [
       {
@@ -42447,7 +42434,7 @@
   },
   "control_surface": {
     "schema_version": "help-wanted.control-surface.v2",
-    "source_sha": "51bdc98e71c88e564a55206e507cb0604cece55c",
+    "source_sha": "2029b74ab9c88f6fe26177e7c717f0f41b1113d3",
     "source_ref": "master",
     "history_complete": false,
     "history_coverage": "lane-local-complete; repository-wide historical accountability requires sweep-accountability backfill",
@@ -42481,12 +42468,12 @@
   },
   "evolution": [
     {
-      "sha": "51bdc98e71c88e564a55206e507cb0604cece55c",
-      "short_sha": "51bdc98e71c8",
-      "date": "2026-12-09T04:51:13Z",
-      "author": "termux-monorepo sweep",
-      "subject": "chore(ops): record sweep accountability receipt",
-      "url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/51bdc98e71c88e564a55206e507cb0604cece55c"
+      "sha": "2029b74ab9c88f6fe26177e7c717f0f41b1113d3",
+      "short_sha": "2029b74ab9c8",
+      "date": "2026-12-09T06:16:52Z",
+      "author": "repo-tracking-collect",
+      "subject": "ops(tracking): refresh repo tracking surface (auto-derived)",
+      "url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/2029b74ab9c88f6fe26177e7c717f0f41b1113d3"
     }
   ],
   "pipeline": [
@@ -42500,27 +42487,17 @@
   ],
   "tribute_audit": {
     "schema_version": "help-wanted.tribute-audit.v1",
-    "generated_at": "2026-12-09T04:54:15.437733+00:00",
-    "source_status_generated_at": "2026-12-09T04:53:42Z",
-    "source_tribute_count": 131,
-    "unique_pr_count": 131,
-    "audited_pr_count": 129,
+    "generated_at": "2026-12-09T06:17:59.019650+00:00",
+    "source_status_generated_at": "2026-12-09T06:17:32Z",
+    "source_tribute_count": 130,
+    "unique_pr_count": 130,
+    "audited_pr_count": 128,
     "audited_this_run_count": 24,
     "attempted_this_run_count": 25,
     "deferred_this_run_count": 0,
     "unknown_this_run_count": 1,
     "partial_this_run_count": 0,
     "audited_this_run_pr_urls": [
-      "https://github.com/aHuddini/UniPlaySong/pull/101",
-      "https://github.com/Soneso/stellar-agent-wallet/pull/349",
-      "https://github.com/O2sa/DevImpact/pull/221",
-      "https://github.com/amponce/archive-movie-browser/pull/437",
-      "https://github.com/CopilotKit/CopilotKit/pull/7594",
-      "https://github.com/pulseaiclub/phi/pull/286",
-      "https://github.com/GlassHaven/Haven/pull/657",
-      "https://github.com/dentalpin/dentalpin/pull/591",
-      "https://github.com/estruyf/playwright-github-actions-reporter/pull/59",
-      "https://github.com/nesstyx/chesshome/pull/81",
       "https://github.com/Magiclovekorean/unbloarchy/pull/5",
       "https://github.com/GRITui/pixel-builder/pull/13",
       "https://github.com/OBLIQ-in/OBLIQ-Website/pull/39",
@@ -42534,20 +42511,30 @@
       "https://github.com/inferstep/ATLAS/pull/278",
       "https://github.com/bmad-code-org/bmad-loop/pull/819",
       "https://github.com/Hugelidus/Pointcast/pull/48",
-      "https://github.com/mergepay/mergepay-web/pull/552"
+      "https://github.com/mergepay/mergepay-web/pull/552",
+      "https://github.com/olcf/olcf-test-harness/pull/280",
+      "https://github.com/umn-adc/ATLAS/pull/42",
+      "https://github.com/lonestill/scope-launcher/pull/45",
+      "https://github.com/lonestill/onyx-launcher/pull/45",
+      "https://github.com/UnityChainxx/StellarHunts/pull/599",
+      "https://github.com/Stellar-songifi/Lyricsflip_server/pull/212",
+      "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge-Backend/pull/587",
+      "https://github.com/vavallee/bindery/pull/2770",
+      "https://github.com/ApexChainx/ApexChainx-Contracts/pull/689",
+      "https://github.com/infagent/merl/pull/43"
     ],
     "not_audited_count": 2,
-    "audit_window_start": 81,
+    "audit_window_start": 90,
     "audit_window_size": 25,
     "stages": {
       "implementation_unproven": 7,
-      "closed_unmerged": 100,
+      "closed_unmerged": 99,
       "accepted": 22,
       "stake_only": 1,
       "unknown": 1
     },
     "audit_statuses": {
-      "observed": 124,
+      "observed": 123,
       "unknown": 6,
       "partial": 1
     },
@@ -45365,39 +45352,8 @@
         "realization_note": "requires a separately linked, independently verified effect receipt"
       },
       {
-        "pr_url": "https://github.com/nesstyx/chesshome/pull/81",
-        "audited_at": "2026-12-09T04:53:54.211996+00:00",
-        "stage": "closed_unmerged",
-        "evidence_gaps": [
-          "solution_proof_missing",
-          "validation_not_verified"
-        ],
-        "realized_effect_verified": false,
-        "audit_status": "observed",
-        "state": "closed",
-        "merged": false,
-        "head_sha": "8c5eee8e03e153ff757f23b62745f2f3eeb44f3f",
-        "contributor_login": "timerloggedout-spec",
-        "base_sha": "25282d9c7f7cddc9372520b0d5290186590f4008",
-        "changed_file_count": 1,
-        "files_total_count": 1,
-        "files_observed_count": 1,
-        "files_truncated": false,
-        "files_complete": true,
-        "implementation_file_count": 0,
-        "stake_marker_present": true,
-        "stake_only": true,
-        "solution_proof_present": false,
-        "checks_observed": 0,
-        "checks_total_count": 0,
-        "checks_truncated": false,
-        "checks_complete": false,
-        "checks_pass": false,
-        "realization_note": "requires a separately linked, independently verified effect receipt"
-      },
-      {
         "pr_url": "https://github.com/Magiclovekorean/unbloarchy/pull/5",
-        "audited_at": "2026-12-09T04:53:55.523970+00:00",
+        "audited_at": "2026-12-09T06:17:32.501793+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45428,7 +45384,7 @@
       },
       {
         "pr_url": "https://github.com/GRITui/pixel-builder/pull/13",
-        "audited_at": "2026-12-09T04:53:56.655419+00:00",
+        "audited_at": "2026-12-09T06:17:33.276583+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -45458,7 +45414,7 @@
       },
       {
         "pr_url": "https://github.com/OBLIQ-in/OBLIQ-Website/pull/39",
-        "audited_at": "2026-12-09T04:53:57.626168+00:00",
+        "audited_at": "2026-12-09T06:17:34.033456+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45489,7 +45445,7 @@
       },
       {
         "pr_url": "https://github.com/speedyk-005/yasbd-lib/pull/363",
-        "audited_at": "2026-12-09T04:53:58.949276+00:00",
+        "audited_at": "2026-12-09T06:17:34.967937+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -45546,13 +45502,13 @@
         "checks_complete": true,
         "checks_pass": true,
         "realization_note": "requires a separately linked, independently verified effect receipt",
-        "last_attempt_at": "2026-12-09T04:54:01.072622+00:00",
+        "last_attempt_at": "2026-12-09T06:17:36.115396+00:00",
         "last_attempt_status": "unknown",
         "last_attempt_evidence_gaps": [
           "http_404"
         ],
         "last_audit_attempt": {
-          "audited_at": "2026-12-09T04:54:01.072622+00:00",
+          "audited_at": "2026-12-09T06:17:36.115396+00:00",
           "audit_status": "unknown",
           "evidence_gaps": [
             "http_404"
@@ -45561,7 +45517,7 @@
       },
       {
         "pr_url": "https://github.com/kawacukennedy/afrpoweros/pull/40",
-        "audited_at": "2026-12-09T04:54:01.262593+00:00",
+        "audited_at": "2026-12-09T06:17:36.258776+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -45591,7 +45547,7 @@
       },
       {
         "pr_url": "https://github.com/LibreUML/LibreUML/pull/130",
-        "audited_at": "2026-12-09T04:54:02.865302+00:00",
+        "audited_at": "2026-12-09T06:17:37.405244+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45622,7 +45578,7 @@
       },
       {
         "pr_url": "https://github.com/StellarCanary/Protocol-Canary/pull/345",
-        "audited_at": "2026-12-09T04:54:04.337911+00:00",
+        "audited_at": "2026-12-09T06:17:38.405266+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45653,7 +45609,7 @@
       },
       {
         "pr_url": "https://github.com/arsova-mx/OpenPoker/pull/69",
-        "audited_at": "2026-12-09T04:54:06.134865+00:00",
+        "audited_at": "2026-12-09T06:17:39.750764+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45684,7 +45640,7 @@
       },
       {
         "pr_url": "https://github.com/Agora-Events/agora/pull/1518",
-        "audited_at": "2026-12-09T04:54:07.312121+00:00",
+        "audited_at": "2026-12-09T06:17:40.688892+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45715,7 +45671,7 @@
       },
       {
         "pr_url": "https://github.com/tarantool/tarantool/pull/13285",
-        "audited_at": "2026-12-09T04:54:08.594366+00:00",
+        "audited_at": "2026-12-09T06:17:41.740555+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45746,7 +45702,7 @@
       },
       {
         "pr_url": "https://github.com/inferstep/ATLAS/pull/278",
-        "audited_at": "2026-12-09T04:54:10.104440+00:00",
+        "audited_at": "2026-12-09T06:17:43.066111+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45777,7 +45733,7 @@
       },
       {
         "pr_url": "https://github.com/bmad-code-org/bmad-loop/pull/819",
-        "audited_at": "2026-12-09T04:54:11.833945+00:00",
+        "audited_at": "2026-12-09T06:17:44.315257+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45808,7 +45764,7 @@
       },
       {
         "pr_url": "https://github.com/Hugelidus/Pointcast/pull/48",
-        "audited_at": "2026-12-09T04:54:13.020130+00:00",
+        "audited_at": "2026-12-09T06:17:45.244716+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45839,7 +45795,7 @@
       },
       {
         "pr_url": "https://github.com/mergepay/mergepay-web/pull/552",
-        "audited_at": "2026-12-09T04:54:14.268156+00:00",
+        "audited_at": "2026-12-09T06:17:46.268374+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -45869,7 +45825,7 @@
       },
       {
         "pr_url": "https://github.com/olcf/olcf-test-harness/pull/280",
-        "audited_at": "2026-12-08T23:46:59.685411+00:00",
+        "audited_at": "2026-12-09T06:17:47.217642+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45900,7 +45856,7 @@
       },
       {
         "pr_url": "https://github.com/umn-adc/ATLAS/pull/42",
-        "audited_at": "2026-12-08T23:47:00.987692+00:00",
+        "audited_at": "2026-12-09T06:17:48.564088+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45931,7 +45887,7 @@
       },
       {
         "pr_url": "https://github.com/lonestill/scope-launcher/pull/45",
-        "audited_at": "2026-12-08T23:47:02.335691+00:00",
+        "audited_at": "2026-12-09T06:17:49.883665+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45962,7 +45918,7 @@
       },
       {
         "pr_url": "https://github.com/lonestill/onyx-launcher/pull/45",
-        "audited_at": "2026-12-08T23:47:03.316800+00:00",
+        "audited_at": "2026-12-09T06:17:50.849520+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -45993,7 +45949,7 @@
       },
       {
         "pr_url": "https://github.com/UnityChainxx/StellarHunts/pull/599",
-        "audited_at": "2026-12-08T23:47:04.552622+00:00",
+        "audited_at": "2026-12-09T06:17:52.078754+00:00",
         "stage": "accepted",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46023,7 +45979,7 @@
       },
       {
         "pr_url": "https://github.com/Stellar-songifi/Lyricsflip_server/pull/212",
-        "audited_at": "2026-12-08T23:47:05.451929+00:00",
+        "audited_at": "2026-12-09T06:17:53.181719+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46054,7 +46010,7 @@
       },
       {
         "pr_url": "https://github.com/C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge-Backend/pull/587",
-        "audited_at": "2026-12-08T18:58:47.358530+00:00",
+        "audited_at": "2026-12-09T06:17:54.249883+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46085,7 +46041,7 @@
       },
       {
         "pr_url": "https://github.com/vavallee/bindery/pull/2770",
-        "audited_at": "2026-12-08T18:58:48.586557+00:00",
+        "audited_at": "2026-12-09T06:17:55.202011+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46115,7 +46071,7 @@
       },
       {
         "pr_url": "https://github.com/ApexChainx/ApexChainx-Contracts/pull/689",
-        "audited_at": "2026-12-08T18:58:50.365399+00:00",
+        "audited_at": "2026-12-09T06:17:56.632719+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing",
@@ -46146,7 +46102,7 @@
       },
       {
         "pr_url": "https://github.com/infagent/merl/pull/43",
-        "audited_at": "2026-12-08T18:58:51.634781+00:00",
+        "audited_at": "2026-12-09T06:17:57.703749+00:00",
         "stage": "closed_unmerged",
         "evidence_gaps": [
           "solution_proof_missing"
@@ -46637,7 +46593,7 @@
   },
   "outcome_slo": {
     "schema": "tribute-outcomes/v1",
-    "generated_at": "2026-12-09T04:54:16Z",
+    "generated_at": "2026-12-09T06:17:59Z",
     "source": "live:search-api",
     "author": "timerloggedout-spec",
     "query": "is:pr author:timerloggedout-spec -user:timerloggedout-spec (merged | closed-unmerged | open)",
@@ -46666,7 +46622,7 @@
       "real_merges": 2,
       "stake_only_merges": 14,
       "self_merges_excluded": 4,
-      "closed_unmerged": 97,
+      "closed_unmerged": 96,
       "open": 7
     },
     "windows": {
@@ -46704,11 +46660,11 @@
         "real_merges": 2,
         "stake_only_merges": 14,
         "self_merges_excluded": 0,
-        "closed_unmerged": 97,
+        "closed_unmerged": 96,
         "opened_still_open": 7,
-        "decided": 113,
-        "real_merge_rate": 0.0177,
-        "weighted_score": -95.0
+        "decided": 112,
+        "real_merge_rate": 0.0179,
+        "weighted_score": -94.0
       }
     },
     "last_real_merge_at": "2026-10-19T17:28:41Z",
@@ -46762,6 +46718,6 @@
       "patch_deadline_days": 14
     },
     "pool_size": 136,
-    "generated_at": "2026-12-09T04:54:41Z"
+    "generated_at": "2026-12-09T06:18:19Z"
   }
 }

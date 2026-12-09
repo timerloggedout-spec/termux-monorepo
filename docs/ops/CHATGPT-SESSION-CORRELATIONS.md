@@ -608,7 +608,7 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 184 | 2026-11-23 | Automate Architecture Updates | 1 | UNKNOWN | — |
 | 185 | 2026-11-23 | Brain implementation status | 1 | UNKNOWN | — |
 | 186 | 2026-11-23 | Repository Split Explained | 1 | UNKNOWN | — |
-| 187 | 2026-11-23 | Brain Implementation Status | 1 | UNKNOWN | — |
+| 187 | Brain Implementation Status (duplicate 2/2) | `6afc2ef0-3454-83e8-a12b-fa152bc21acd` | **Nov 18** | COMPLETE-LANDED | PR #5525 (merged); PR #5799 (open) |
 | 188 | 2026-11-22 | CI throughput architecture | 1 | UNKNOWN | — |
 | 189 | 2026-11-22 | Explain Brain CNS Architecture | 1 | UNKNOWN | — |
 | 190 | 2026-11-22 | Reverse Engineer Repo Prompt | 1 | UNKNOWN | — |
@@ -2376,7 +2376,7 @@ Next: **Batch 12g — Nov 23 tail, rows 182–187**: Cite Puter Blockers; Contri
 
 ## Batch 12g — November 21–23, 2026 (census rows 182–187)
 
-**Six new UUID joins; zero duplicates; two first-turn date corrections; zero classification corrections; zero additional census sessions.** Row 182 corrects Nov 23 → Nov 21; row 183 corrects Nov 23 → Nov 22. Rows 184–187 retain Nov 23.
+**Six new UUID joins; zero duplicates; two first-turn date corrections; zero classification corrections; zero additional census sessions.** Row 182 corrects Nov 23 → Nov 21; row 183 corrects Nov 23 → Nov 22. Rows 184–186 retain Nov 23; row 187 is corrected to Nov 18 in the subsequent reopen correction below.
 
 | Row | Session | UUID | Census date | Classification | Artifact |
 |---:|---|---|---|---|---|
@@ -2399,7 +2399,7 @@ Next: **Batch 12g — Nov 23 tail, rows 182–187**: Cite Puter Blockers; Contri
 
 **Row 186 — Repository Split Explained.** First-turn date unverified; census date Nov 23 retained. Neon click-through fix implemented and verified in-chat: both visible links use tracked referral URL https://neon.com/signup?refcode=BZL02IH2. Awesome Muse PR #4 and Termux MonoRepo PR #5800 were both OPEN at session time and remain OPEN in the live recheck. README marketing sweep design (Pass 1–6) and generated README block covering nine programmes (Muse, Zed, Antigravity, Windsurf, Cursor, Trae, Kiro, Void, Neon) completed in-chat. Next implementation step: enforce the refcode rule in the shared referral renderer and add validation.
 
-**Row 187 — Brain Implementation Status (duplicate 2/2).** Body remained unrendered after three checks and one reload; only “Loading ChatGPT conversation” / blank page observed. “Context window full” banner present. Own PR/artifact linkage unverified. Sibling of row 185 (duplicate 1/2; capitalization differs). Rows 185 and 187 are the unbranched parent sessions for the Branch · Brain Implementation Status chain row 171 → row 170. PR #5713 belongs exclusively to row 185 and is deliberately excluded from row 187. First-turn date unverified; census date Nov 23 retained.
+**Row 187 — Brain Implementation Status (duplicate 2/2).** Re-opened at approximately 10:08 UTC on Dec 9; the complete body rendered after the earlier three-check + one-reload failure at 09:58 UTC. Earliest loaded turn: Wed Nov 18, 6:53 AM (“Finish”); older messages remained loading after two scroll-up attempts, so the first turn is on or before Nov 18, 6:53 AM. Date corrected Nov 23 → Nov 18. The session completed PR #5525 work (Root Brain and MOSAIC formatting/checks/tests/Clippy passed on Rust 1.85.0 and 1.100.0; DO Statement Style scoped-commit parsing fix; quota-accounting and formatting review threads resolved). PR #5525 merged in-session at explicit user direction; live merge commit `1e784aa0f2717c646de66808b88e0dc26ff54ef6`. Brain dashboard canonical source moved to `apps/project-pages-hub/brain-ops/index.html`; PR #5799 created for the 12-phase Brain integration backlog; Pages run #44389744829 succeeded, workflow correction commit `6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0` is a master ancestor, and follow-on run #45136246447 was queued at session time. Remaining blockers at session time: exact-head Rust/style workflows queued, dangling-reference census 66 findings beyond stale baseline, one non-blocking #5525 review suggestion. Row 187 is the unbranched parent of row 171 → row 170. It links to PR #5525 (merged) and PR #5799 (open). Row 185 (duplicate 1/2) remains INCOMPLETE with its own PR #5713; PR #5713 attribution stays exclusive to row 185.
 
 ### Live PR and issue lifecycle verification
 
@@ -2440,11 +2440,11 @@ Fleet send **#52 / generation #50**; cumulative **52 sends / 50 generations**. *
 
 **⊢ Evidence hierarchy.** (1) Firsthand session evidence and UUIDs establish identity, classification and observed outcomes. (2) First-turn timestamps govern census dates; rows 182 and 183 override the Nov 23 list grouping. (3) Live GitHub API reads establish PR and issue lifecycle state, current heads and mergeability. (4) Existing census placeholders establish row ordinals; update six placeholders in place. (5) Explicit parent/sibling statements establish graph relationships. (6) Session-scoped artifact ownership governs PR attribution; row 187 receives no PR #5713 link.
 
-**⊩ Classification rationale.** Row 182 is COMPLETE-UNLANDED because diagnosis and harvesting scope are complete and recorded in draft PR #5802 while runtime collectors, dispatch enrollment, quota reconciliation and feed-generation changes remain implementation work. Row 183 is COMPLETE-UNLANDED because the preflight implementation and its initial tests/CI are complete, while the latest workflow revision remains pending and no PR was opened. Row 184 is COMPLETE-UNLANDED because AIE design is complete while all four deliverables remain unbuilt. Row 185 is INCOMPLETE because the first reply completed, while the second reply remained actively generating and ended mid-correction. Row 186 is COMPLETE-UNLANDED because referral-link changes and README sweep are complete in-chat, with shared-renderer enforcement and validation outstanding. Row 187 is RENDER-BLOCKED because its body remained unrendered after three checks and one reload.
+**⊩ Classification rationale.** Row 182 is COMPLETE-UNLANDED because diagnosis and harvesting scope are complete and recorded in draft PR #5802 while runtime collectors, dispatch enrollment, quota reconciliation and feed-generation changes remain implementation work. Row 183 is COMPLETE-UNLANDED because the preflight implementation and its initial tests/CI are complete, while the latest workflow revision remains pending and no PR was opened. Row 184 is COMPLETE-UNLANDED because AIE design is complete while all four deliverables remain unbuilt. Row 185 is INCOMPLETE because the first reply completed, while the second reply remained actively generating and ended mid-correction. Row 186 is COMPLETE-UNLANDED because referral-link changes and README sweep are complete in-chat, with shared-renderer enforcement and validation outstanding. At the Batch 12g observation, row 187 was RENDER-BLOCKED after three checks and one reload; the subsequent Dec 9 re-open rendered the full body and the correction below reclassifies it COMPLETE-LANDED.
 
-**Δ Date corrections.** Row 182: Nov 23 → Nov 21, first turn Sat Nov 21 11:59 PM. Row 183: Nov 23 → Nov 22, first turn Sun Nov 22 11:25 PM. Rows 184 and 185 retain Nov 23 with verified first turns; rows 186 and 187 retain Nov 23 with first-turn dates unverified.
+**Δ Date corrections.** Row 182: Nov 23 → Nov 21, first turn Sat Nov 21 11:59 PM. Row 183: Nov 23 → Nov 22, first turn Sun Nov 22 11:25 PM. Rows 184 and 185 retain Nov 23 with verified first turns; row 186 retains Nov 23 with first-turn date unverified. Row 187 is corrected Nov 23 → Nov 18 after its later re-open; earliest loaded turn Wed Nov 18, 6:53 AM, with older history still loading.
 
-**Δ Graph lineage.** Row 185 is parent of row 171; row 171 is parent of row 170. Therefore row 185 is grandparent of row 170. Row 187 is sibling of row 185. Preserve the row 185 → row 171 → row 170 chain and the row 185 ↔ row 187 sibling relation. Row 187 receives zero PR #5713 attribution. Row 182 relates to rows 157, 167 and 179 and issue #3095. Row 186 links to Termux PR #5800 and Awesome Muse PR #4.
+**Δ Graph lineage.** Row 187 is the unbranched parent of row 171; row 171 is parent of row 170. Therefore row 187 is grandparent of row 170. Row 185 remains INCOMPLETE and sibling to row 187, with PR #5713 attributed exclusively to row 185. Row 187 links to PR #5525 (merged) and PR #5799 (open). Row 182 relates to rows 157, 167 and 179 and issue #3095. Row 186 links to Termux PR #5800 and Awesome Muse PR #4.
 
 **⊗ Confidence boundaries.** Puter route effectiveness remains unverified; #5802 is a draft scope record. Row 183's latest workflow revision remains pending. Row 184 is design-only. Row 185's second assistant reply is recorded exactly at the observed in-flight state; its remaining adapter correction is unfinished. Row 186's two PRs remain open. Row 187's body and artifact linkage remain unverified.
 
@@ -2455,3 +2455,99 @@ Fleet send **#52 / generation #50**; cumulative **52 sends / 50 generations**. *
 ### Next batch
 
 Next: **Nov 22 first six** — CI throughput architecture; Explain Brain CNS Architecture; Reverse Engineer Repo Prompt; Map Issue Intake Workflows; Branch · New chat; Design Observatory Architecture.
+
+
+## Batch 12g correction — row 187 (applied before Batch 13)
+
+**Correction:** census row 187, UUID `6afc2ef0-3454-83e8-a12b-fa152bc21acd`, changes **RENDER-BLOCKED → COMPLETE-LANDED** and date **Nov 23 → Nov 18**.
+
+**Render history.** At 09:58 UTC on Dec 9, the body failed three checks plus one reload and was correctly recorded RENDER-BLOCKED for Batch 12g. At approximately 10:08 UTC, a later re-open rendered the full body. Apply the rendered evidence, following the Lease Release Diagnosis precedent.
+
+**Rendered work and artifact evidence.** PR #5525 Root Brain and MOSAIC validation completed: formatting, checks, tests and Clippy passed on Rust 1.85.0 and 1.100.0; the DO Statement Style scoped-commit parsing defect was fixed; quota-accounting and formatting review threads were resolved. The session explicitly directed the merge; live GitHub confirms #5525 merged with commit `1e784aa0f2717c646de66808b88e0dc26ff54ef6`. The Brain dashboard moved to canonical `apps/project-pages-hub/brain-ops/index.html`; PR #5799 was created for the 12-phase integration backlog; Pages run #44389744829 succeeded; workflow correction commit `6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0` is a master ancestor; run #45136246447 was queued. Remaining session-time blockers: exact-head Rust/style workflows queued, dangling-reference census 66 findings beyond stale baseline, one non-blocking #5525 review suggestion.
+
+**Date evidence.** Earliest loaded turn is Wed Nov 18, 6:53 AM (“Finish”). Two scroll-up attempts still showed older messages loading. Set census date to Nov 18; first turn is on or before 06:53.
+
+**Lineage and ownership.** Row 187 is the unbranched parent of row 171 → row 170. Link row 187 to merged PR #5525 and open PR #5799. Row 185 remains INCOMPLETE and owns PR #5713 exclusively. Keep row 185 ↔ row 187 as sibling/duplicate context; remove row 185's former parent attribution for rows 171/170.
+
+**Correction delta before Batch 13:** COMPLETE-LANDED +1; RENDER-BLOCKED −1; classified total unchanged. Corrected pre-batch totals: **21 / 71 / 39 / 38 / 331**; classified **169 / 500**.
+
+## Batch 13 — November 22, 2026 (census rows 188–193)
+
+**Six new firsthand UUID joins; zero duplicates; one prior-row classification correction and one prior-row date correction; zero additional census sessions.** Census order confirms rows 188–193 match the six supplied sessions.
+
+| Row | Session | UUID | Census date | Classification | Artifact / relationship |
+|---:|---|---|---|---|---|
+| 188 | CI throughput architecture | `6b03e90f-0af0-83e8-8766-06513bcc41a4` | Nov 22 | COMPLETE-UNLANDED | Design only; no PR |
+| 189 | Explain Brain CNS Architecture | `6b03e2c2-7c88-83e8-a6d1-dcb416a18c27` | Nov 22 | COMPLETE-UNLANDED | Conceptual synthesis; no PR |
+| 190 | Reverse Engineer Repo Prompt | `6b01d324-83e0-83e8-ac8a-edb7a7579a57` | Nov 22 | COMPLETE-UNLANDED | Dynamic Awareness + Context Pack spec v0.1; no PR |
+| 191 | Map Issue Intake Workflows | `6b02c89c-f800-83e8-8de5-6494de1211d1` | Nov 22 | RENDER-BLOCKED | Body unrendered; own artifact linkage unverified |
+| 192 | Branch · New chat | `6b01dc77-b424-83e8-9ade-3aaf1f6f9a89` | Nov 22 | RENDER-BLOCKED | Body unrendered; parent and artifact linkage unverified |
+| 193 | Design Observatory Architecture | `6b02da86-a03c-83e8-9028-694812ffd70f` | Nov 22 | COMPLETE-UNLANDED | PR #5779, closed unmerged |
+
+**Row 188 — CI throughput architecture.** First turn Sun Nov 22, 11:22 PM. Four user turns and four replies completed a federated CI architecture, PR-size enforcement and rollover design. Design includes developer-scoped CodeRabbit cooldown (5/8/10/12 reviews per developer per hour by plan), per-repository GitHub limits, federated validation repositories, SHA-bound evidence and promotion protocols, the 100-file free-tier ceiling with Draft conversion and `coderabbit-size-cap` marker, and a stable file-assignment ledger with exactly 100 files per PR and file 101 starting the next Draft PR. Implementation remains unexecuted: no repository writes and no PR. Related workstreams: CodeRabbit Fair Usage / TSO-002 PR #6039 and PR #5667 mega-PR context (2,807 changed files).
+
+**Row 189 — Explain Brain CNS Architecture.** First turn Sun Nov 22, 10:53 PM. One user turn and one long reply (1m 21s) completed a conceptual “Modularized Brain & CNS Architecture” synthesis: Brain L1–L5 memory layers, CNS control plane, communication pathways, SHE monitoring, learning/adaptation circuit, full topology and Moneyball/3L0 layer. This is a synthesis of documented architecture, not an implementation claim. No PR and no repository writes. Related to Brain Implementation Status rows 170, 171, 185 and 187; CNS-06 row 185; SHE/Moneyball workstreams.
+
+**Row 190 — Reverse Engineer Repo Prompt.** Earliest loaded dated turn: Sun Nov 22, 5:40 AM (“Continue”); older messages remained loading after one scroll-up attempt, so census date Nov 22 is retained without a first-turn correction. Dynamic Awareness architecture and Context Pack design specification v0.1 completed in-chat: Discovery → Context Pack → Issue Template; specification marked READY_FOR_REVIEW with implementation pending approval; BIUDL RECON completed with implementation gated. Validation remained read-only: no files, workflows, issues, branches or PRs changed. Related to Observatory/CEEL/Integration Intelligence, row 191 Map Issue Intake Workflows, and row 193 Design Observatory Architecture.
+
+**Row 191 — Map Issue Intake Workflows.** Body remained unrendered after three checks plus one reload; only “Loading ChatGPT conversation” and a blank page appeared. The project-list subtitle is a dynamic excerpt of the latest message and is excluded as session-content evidence. Own PR linkage remains unverified. A later re-open may change the render classification; retain the render history.
+
+**Row 192 — Branch · New chat.** Body remained unrendered after three checks plus one reload; only “Loading ChatGPT conversation” and a blank page appeared. The project-list subtitle is a dynamic excerpt and is excluded as session-content evidence. Parent session and own PR linkage remain unverified. A later re-open may change the render classification; retain the render history.
+
+**Row 193 — Design Observatory Architecture.** First turn Sun Nov 22, 4:10 AM. Research Astute Observatory control-plane architecture completed in-chat. Initial RECON mapped Research Astute as Domain Controller, Termux MonoRepo as initial execution/integration host, Observatory as discovery/monitoring/deduplication/ingestion, and a graph database. The first permission diagnosis reported repository administration=false, push access=false and no organization membership; the user corrected that identity connection and workflow writes were already established. PR #5779 was created on `feat/research-astute-observatory-domain-control-20261122`, with 10 files and 933+ additions: five private collection repository definitions, organization-aware idempotent provisioning, versioned source metadata and graph schemas, provider registry (NASA NTRS, NASA Open APIs, EPO OPS, OpenAlex, Crossref, arXiv, GitHub REST, SpaceX publications), and WIPO PATENTSCOPE manual-discovery-only. Validation at session time: proposal registry Passed, repo gate Passed, Termux smoke Passed, Actionlint Running, Vercel rate limited, Devin review Pending. Engineering-blueprint contract and seed requests were added; RAO-014/015 done, RAO-016 tracks the full NASA/SpaceX/Tesla maps, which remained follow-on execution. Live GitHub reports PR #5779 **CLOSED, merged=false**; its populated merge-commit field is not merge proof. The session remains COMPLETE-UNLANDED. Related to row 190 and the Dec 6 PR 5779 Status session (row 21) and Dec 4 Branch · Estado BlackSmith PR 5779 Continue session (row 36).
+
+### Live PR lifecycle verification
+
+| Artifact | State | Merged | Draft | Mergeable | Head / merge evidence |
+|---|---|---:|---:|---:|---|
+| [PR #5525](https://github.com/timerloggedout-spec/termux-monorepo/pull/5525) | CLOSED | true | false | — | Head `873da4b9da6a`; merge `1e784aa0f2717c646de66808b88e0dc26ff54ef6` |
+| [PR #5799](https://github.com/timerloggedout-spec/termux-monorepo/pull/5799) | OPEN | false | false | false | Head `42cddef4075d`; merge field populated but non-authoritative |
+| [PR #5779](https://github.com/timerloggedout-spec/termux-monorepo/pull/5779) | CLOSED | false | false | — | Head `e477f5caaf15`; merge field `ae3a52bb00cd` is non-authoritative |
+| [PR #6080](https://github.com/timerloggedout-spec/termux-monorepo/pull/6080) | OPEN | false | false | false | Pre-write head matched `a7ec7a2b5c52eea68de1a7a7340785e66534723d` |
+
+PR #6080 retains its inherited fourth path `docs/ops/PR-5008-MONITOR-2026-12-08.md`; this batch changes only the three authorized ledger paths. No merge operation is part of this batch.
+
+### Batch 13 tally and census state
+
+Batch 13 tally: **0 COMPLETE-LANDED / 4 COMPLETE-UNLANDED / 0 INCOMPLETE / 2 RENDER-BLOCKED / 0 UNKNOWN**.
+
+| Classification | Corrected pre-batch | After Batch 13 |
+|---|---:|---:|
+| COMPLETE-LANDED | 21 | **21** |
+| COMPLETE-UNLANDED | 71 | **75** |
+| INCOMPLETE | 39 | **39** |
+| RENDER-BLOCKED | 38 | **40** |
+| UNKNOWN | 331 | **325** |
+| **Total** | **500** | **500** |
+
+Classified: **175 / 500**. UNKNOWN: **325**. The owner-verified ChatGPT census remains exactly 500 sessions, Sep 22–Dec 8, 2026. The separate 417-session Jules harvest remains a distinct corpus.
+
+### Request accounting and quota gate
+
+Fleet send **#54 / generation #52**; cumulative **54 sends / 52 generations**. **Quota gate: CLEAR** — no ChatGPT quota/limit notice observed in the supplied Batch 13 evidence. GitHub reviewer/check limits remain separate from ChatGPT quota. Browser interruption at 10:12 UTC was recovered in a fresh tab; all six joins had already been recorded firsthand.
+
+## Auditable Thinking — expanded Batch 13 decision record
+
+**⌖ Scope.** Apply row 187's reopen correction first, then join six Nov 22 sessions to census rows 188–193. Preserve 500 census rows, the distinct 417-session Jules corpus, existing row ordinals, all session UUIDs, three-file write boundary, and PR #6080's OPEN/unmerged state.
+
+**⊢ Census placement.** The existing graph census nodes establish rows 188–193 in the same order as the six supplied titles. All six UUIDs are supplied from firsthand-opened sessions. No new census sessions are added; six existing UNKNOWN placeholders become classified.
+
+**⊢ Evidence precedence.** Firsthand rendered session content establishes completed work, implementation state, first-turn evidence and explicit artifact ownership. Render history governs RENDER-BLOCKED. Live GitHub PR metadata governs lifecycle: use `merged=true` as merge evidence; treat a populated `merge_commit_sha` with `merged=false` as unmerged. Existing census ordinals govern row placement. Explicit family/workstream references govern graph edges. Dynamic project-list subtitles remain metadata, not session-body evidence.
+
+**Δ Row 187 correction.** The 09:58 UTC failure justified the Batch 12g RENDER-BLOCKED classification at that observation. The 10:08 UTC re-open rendered the complete body; the later rendered evidence supersedes the earlier render state. PR #5525 is live-verified merged at the exact supplied merge SHA; PR #5799 is live-verified OPEN. The first loaded turn is Nov 18 at 06:53, with earlier messages still loading, so census date moves to Nov 18 and first-turn time remains bounded as on-or-before 06:53. Row 187 becomes COMPLETE-LANDED. Row 185 remains INCOMPLETE and retains PR #5713 exclusively.
+
+**⊩ Classification rationale.** Row 188 is COMPLETE-UNLANDED because architecture, enforcement and rollover contracts are complete while implementation and repository writes remain unexecuted. Row 189 is COMPLETE-UNLANDED because the Brain/CNS synthesis is complete as conceptual architecture, with no implementation claim or PR. Row 190 is COMPLETE-UNLANDED because the Dynamic Awareness and Context Pack v0.1 design is complete and READY_FOR_REVIEW, while implementation is approval-gated and validation remained read-only. Row 191 is RENDER-BLOCKED after three checks and one reload; the dynamic subtitle is excluded as evidence. Row 192 is RENDER-BLOCKED after three checks and one reload; parent and artifact ownership remain unknown. Row 193 is COMPLETE-UNLANDED because the Observatory architecture and PR work are complete in-session, while PR #5779 is closed with `merged=false` and RAO-016 remains follow-on execution.
+
+**Δ Date handling.** Row 187 changes Nov 23 → Nov 18 based on the earliest loaded Nov 18 06:53 turn; actual first turn is on or before that timestamp. Rows 188, 189 and 193 retain Nov 22 with verified first-turn timestamps. Row 190 retains census date Nov 22; older history remains loading and its first-turn date is unverified. Rows 191 and 192 retain Nov 22 with first-turn dates unverified.
+
+**Δ Graph lineage and relationships.** Row 187 is the unbranched parent of row 171 → row 170; preserve row 185 as its duplicate sibling, with row 185 INCOMPLETE and PR #5713 exclusive. Link row 187 to PR #5525 and PR #5799. Link row 188 thematically to PR #6039 and PR #5667. Link row 189 to Brain family rows 170/171/185/187. Link row 190 to row 191 (Issue Intake) and row 193 (Observatory). Link row 193 to PR #5779, row 190, row 21 (Dec 6 PR 5779 Status) and row 36 (Dec 4 Branch · Estado BlackSmith PR 5779 Continue). Row 192 receives no inferred parent edge.
+
+**⊗ Confidence boundaries.** Row 188's architecture is a design contract; implementation is pending. Row 189 is repository-architecture synthesis only. Row 190's first turn may precede 05:40; census date remains Nov 22. Rows 191 and 192 remain body-blocked; own PR and parent linkage remain unverified. Row 193's full NASA/SpaceX/Tesla maps remain RAO-016 follow-on work; PR #5779 remains closed/unmerged. Row 187's exact first-turn timestamp remains bounded by the earliest loaded turn.
+
+**§ Write controls.** Verify the required PR #6080 head before writing. Commit sequentially Correlations → Graph → Tensor, one authorized file per commit, using fast-forward-only updates. Preserve the inherited fourth PR file unchanged. Keep PR #6080 OPEN and unmerged.
+
+**⤵ Structural verification.** Re-fetch all three files; verify the six new UUIDs plus row 187 UUID in each artifact; parse both JSON files; verify rows 187–193 and classifications; verify row 187's Nov 18 correction, PR #5525/#5799 edges, row 187 → row 171 → row 170 lineage, row 185's independent PR #5713 attribution, row 190/191/193 relationships, row 193's #5779 and rows 21/36 relationships, all 500 census rows and totals, one-file-per-commit diffs, three-file aggregate diff, final branch/PR #6080 head and live PR lifecycle states.
+
+### Next batch
+
+Next: **Nov 22 continuation, rows 194–199** — Use LookyLoo Fork; Map GitHub Optimization Plan; Evaluate Self Improvement Skill; New chat; Actions Workflows Governance Review; Integrate GitHub Repositories.

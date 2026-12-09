@@ -2126,6 +2126,80 @@ Fleet send **#48 / generation #46**; cumulative **48 sends / 46 generations**. *
 
 **⤵ Structural verification plan.** Re-fetch all three files after committing; verify six UUIDs in Markdown, graph and tensor; verify rows 158–163 and title variant; verify graph/tensor status totals sum to 500; parse both JSON files; verify issue/PR/commit edges and row 163 cross-session edges; compare branch against pre-batch head and require exactly three changed paths; re-fetch PR #6080 at final head; record send #48 / generation #46 and quota gate CLEAR.
 
+
+## Batch 12d — November 23, 2026 (census rows 164–169)
+
+**Six new UUID joins; zero duplicates; one first-turn date correction; zero classification corrections; zero additional census sessions.** Five census dates remain Nov 23; row 168 is corrected to Nov 20 from its verified first turn at 10:52 PM.
+
+| Row | Session | UUID | Census date | Classification | Artifact |
+|---:|---|---|---|---|---|
+| 164 | Branch · Branch · Optimize Skill Discovery (1) | `6b044d81-fcc0-83e8-a409-01a1ca44a7cc` | Nov 23 | COMPLETE-UNLANDED | PR #5814 |
+| 165 | Branch · Optimize Skill Discovery (1) | `6b043d2b-f0a4-83e8-8971-f0340e68d85f` | Nov 23 | COMPLETE-UNLANDED | PR #5814 |
+| 166 | New chat (duplicate 6/6) | `6b044468-3a34-83e8-995d-b2afed673825` | Nov 23 | RENDER-BLOCKED | No PR established |
+| 167 | Free Provider Pool Integration | `6af7044e-3274-83e8-91bc-e8f642bb6e76` | Nov 23 | RENDER-BLOCKED | Parent of row 157; no artifact attributed |
+| 168 | Branch · Integrate CockroachDB mesh | `6b0436fb-f2d0-83e8-bf68-98d241adac17` | **Nov 20** | INCOMPLETE | PR #5815; replaces #5735 |
+| 169 | Branch · Optimize Skill Discovery | `6b0433da-b658-83e8-adb5-f153760bbf92` | Nov 23 | COMPLETE-UNLANDED | PR #5814 |
+
+### Per-session evidence and adjudication
+
+**Row 164 — Branch · Branch · Optimize Skill Discovery (1).** CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head `45994570a3aba99e6a05f30fc05c03355ac409de`. Four concrete blockers and four unresolved review threads remained. Repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred. Parent: row 165.
+
+**Row 165 — Branch · Optimize Skill Discovery (1).** CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. First turn: Mon Nov 23, 4:39 AM. The session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent: unbranched Optimize Skill Discovery; child: row 164.
+
+**Row 166 — New chat (duplicate 6/6).** The conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established. Classification remains RENDER-BLOCKED, with a later re-open available as the next evidence opportunity. First-turn timestamp unverified; census date Nov 23 retained.
+
+**Row 167 — Free Provider Pool Integration.** Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded while its own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts. First-turn timestamp unverified; census date Nov 23 retained.
+
+**Row 168 — Branch · Integrate CockroachDB mesh.** First turn: Fri Nov 20, 10:52 PM; census date corrected from Nov 23 to Nov 20. Replacement PR #5815 is OPEN/unmerged on `feat/cockroachdb-mesh-resiliency-rebased`, with the submodule gitlink pinned to `d30c905fff79ef825adc96bcc647f1872a90f2ff`, PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Session ends mid-flight: validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent: unbranched Integrate CockroachDB mesh; parent session remains unjoined.
+
+**Row 169 — Branch · Optimize Skill Discovery.** CMP-7 design and PR creation completed. PR #5814 was created on `feat/doe-skill-source-fidelity-cmp7-20261123` with commit `292cb934` and head `45994570a3aba99e6a05f30fc05c03355ac409de`. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote the vendor corpus. Parent: row 165.
+
+### Live PR lifecycle verification
+
+| PR | State | Merged | Draft | Mergeable | Current head |
+|---|---|---:|---:|---:|---|
+| [#5814](https://github.com/timerloggedout-spec/termux-monorepo/pull/5814) | OPEN | false | false | false | `45994570a3ab` |
+| [#5815](https://github.com/timerloggedout-spec/termux-monorepo/pull/5815) | OPEN | false | false | false | `947da0761cb5` |
+| [#5735](https://github.com/timerloggedout-spec/termux-monorepo/pull/5735) | CLOSED | false | false | false | `337e2e8a8e3c` |
+| [#6080](https://github.com/timerloggedout-spec/termux-monorepo/pull/6080) | OPEN | false | false | true | `817e81749305` before this batch |
+
+### Batch 12d tally and census state
+
+Batch tally: **0 COMPLETE-LANDED / 3 COMPLETE-UNLANDED / 1 INCOMPLETE / 2 RENDER-BLOCKED / 0 UNKNOWN**.
+
+| Classification | Total |
+|---|---:|
+| COMPLETE-LANDED | 17 |
+| COMPLETE-UNLANDED | 61 |
+| INCOMPLETE | 38 |
+| RENDER-BLOCKED | 35 |
+| UNKNOWN | 349 |
+| **Total** | **500** |
+
+Classified: **151**. UNKNOWN: **349**. The owner-verified MonoRepo census remains exactly 500 sessions, Sep 22–Dec 8, 2026. The separate 417-session Jules harvest remains a distinct corpus.
+
+### Request accounting and quota gate
+
+Fleet send **#49 / generation #47**; cumulative **49 sends / 47 generations**. **Quota gate: CLEAR** — no ChatGPT quota/limit notice appeared during this send. GitHub reviewer/check limits remain separate from ChatGPT quota. PR #6080's four-file overall count retains the pre-existing `docs/ops/PR-5008-MONITOR-2026-12-08.md`; this batch changes only the three authorized central ledger paths.
+
+## Auditable Thinking — expanded Batch 12d decision record
+
+**⌖ Scope.** Join census rows 164–169 to their six supplied UUIDs. Preserve the 500-session census, the independent 417-session Jules corpus, and the three-file write boundary. Maintain the existing row ordinals and exact session-title variants.
+
+**⊢ Evidence hierarchy.** (1) User-supplied firsthand session summaries and UUIDs establish session identity and the described session-time outcomes. (2) First-turn timestamps govern census dates; row 168's Nov 20 timestamp overrides the Nov 23 project-list grouping. (3) Live GitHub API reads establish PR state, merge state, draft state, mergeability, branch and head SHA. (4) Existing graph/tensor placeholders establish census ordinal and prior UNKNOWN state. (5) The parent/child links are recorded only where the supplied session evidence states them. (6) A PR's current mergeability is a snapshot and remains distinct from the historical session-time mergeability or readiness statement.
+
+**⊩ Classification rationale.** Rows 164, 165 and 169 are COMPLETE-UNLANDED because their in-chat CMP-7 deliverables and/or PR #5814 artifacts are complete, while #5814 remains OPEN/unmerged and the integration/merge sequence is outstanding. Row 166 is RENDER-BLOCKED because three checks and one reload produced only a loading/blank body. Row 167 is RENDER-BLOCKED because its body did not render; its parent edge to row 157 is preserved while child PRs #5816/#5831 remain excluded from its artifact list. Row 168 is INCOMPLETE because replacement PR #5815 and its design are present, while validation, hosted connection/failover evidence and 13 review findings remain open.
+
+**Δ Date and identity corrections.** Row 168 changes census date Nov 23 → Nov 20 using first turn Fri Nov 20, 10:52 PM. Rows 164, 166, 167 and 169 retain Nov 23 because their first-turn timestamps remain unverified. Row 165 retains Nov 23 with a verified first turn at 4:39 AM. Duplicate New chat remains row 166 occurrence 6/6; its body/title remains unavailable.
+
+**⊕ Relationship integrity.** Row 164 is a child of row 165; row 165 is a child of the unbranched Optimize Skill Discovery parent; row 169 is a child of row 165, making row 165 the grandparent of row 164. Row 167 is the parent of row 157; #5816/#5831 remain on row 157 only. Row 168 relates to the unbranched Integrate CockroachDB mesh parent. PR #5815 supersedes closed-unmerged #5735. All three Skill Discovery sessions link to #5814; related #5721/#5681/#523 remain contextual links rather than newly attributed session artifacts.
+
+**⊗ Confidence boundaries.** The render-blocked bodies provide no content-level evidence beyond the supplied status and parent relation. Row 164's first-turn date remains unverified. Row 167's own artifact linkage remains unverified. Row 168's parent session UUID is unavailable. Current #5814/#5815 mergeability is false; current #6080 mergeability is true at the pre-write read. These live values are kept separate from session-time claims. No repository implementation, rebase, PR merge or external workflow execution is inferred from the ledger join.
+
+**§ Write controls.** Preserve append-only history. Update only `docs/ops/CHATGPT-SESSION-CORRELATIONS.md`, `docs/ops/CHATGPT-SESSION-GRAPH.json` and `docs/ops/CHATGPT-SESSION-TENSOR.json`. Commit sequentially in Correlations → Graph → Tensor order on `chatgpt/session-correlation`; verify the expected head after each commit; use ordinary fast-forward commits; leave PR #6080 open and unmerged. Preserve its inherited fourth file unchanged.
+
+**⤵ Structural verification.** Re-fetch all three paths; verify each UUID in all three artifacts; parse graph and tensor JSON; verify census rows 164–169 and row 168 date correction; verify 500 census session nodes, 500 unique census ordinals and classification totals; verify parent/child and PR supersession edges; verify request totals 49/47; compare final PR file list and the three sequential commit diffs against the authorized path set; re-fetch all four PR states at final head; record the ChatGPT quota gate.
+
 ### Next batch
 
-Next: **Batch 12d — Nov 23, next six**: Branch · Branch · Optimize Skill Discovery (1); Branch · Optimize Skill Discovery (1); New chat (dup 6/6); Free Provider Pool Integration; Branch · Integrate CockroachDB mesh; Branch · Optimize Skill Discovery.
+Next: **Batch 12e — Nov 23, next six** (rows 170–175): Branch · Branch · Brain Implementation Status; Branch · Brain Implementation Status; Branch · Add GitLab Quota Accounting; Optimize Skill Discovery; Add GitLab Quota Accounting; Register certification opportunity.

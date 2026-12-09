@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T12:56:48Z)
+# Lane matrix status (2026-12-09T12:57:49Z)
 
-- Master: `3be3e3bc5268287faa7a8722ddd520380a69ca5d`
+- Master: `ab83930c9ef67beac6260af3a9828b53f5a77c8c`
 - Open PRs: **641**
 - Oldest: #47 (125.88d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -39,13 +39,13 @@
 | #684 | 79.77 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 77.22 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 69.13 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
-| #990 | 68.26 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
+| #990 | 68.27 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 67.0 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 51.15 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
 | #1441 | 49.21 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 48.99 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1495 | 48.44 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
-| #1513 | 48.19 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
+| #1513 | 48.2 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 48.19 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 48.19 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 48.18 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |

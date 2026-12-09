@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-09T21:21:43Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-09T21:49:55Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-09T21:21:42Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`146098` read_at=`2026-12-09T21:21:42Z`
+Sources: PR feed read_at=`2026-12-09T21:49:54Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`146178` read_at=`2026-12-09T21:49:54Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
@@ -23,7 +23,7 @@ Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=
 | marketing | `marketing` | FB Pages MVT + challenge promo | in-flight | #5914 `d5783ed994df` 2026-11-26T11:18:42Z | land/close PR #5721 — Skills selective-promote: #5667 payload to master (QUE #5669) |
 | marketing | `marketing-social` | Social connectors (Meta Pages / WhatsApp) | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | opportunities | `challenge-entries` | Challenge OSINT + opportunity ledger | in-flight | #5558 `bca4313025b0` 2026-11-17T14:18:40Z | land/close PR #2235 — chore(osint): refresh coverage + page snapshots |
-| providers | `providers` | Provider registry / catalog / availability | in-flight | #6069 `b8031ec2607a` 2026-12-09T00:45:34Z | land/close PR #3209 — chore(cadence): auto-register providers from surface drift |
+| providers | `providers` | Provider registry / catalog / availability | in-flight | #6069 `b8031ec2607a` 2026-12-09T00:45:34Z | land/close PR #3916 — chore(reviewer-metrics): regenerate provider x context map |
 | providers | `providers-phrases` | Provider-phrases SSOT + JIT phrase layer | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | providers | `telemetry` | HindSight + Provenance telemetry ingest | in-flight | #5930 `9dda7b309757` 2026-11-26T21:10:31Z | land/close PR #3890 — chore(telemetry): refresh HindSight+Provenance ingest |
 | quota | `quota` | Quota registry / allocations / dispatch-tree | in-flight | #5797 `b8f70c7e0a86` 2026-11-23T11:11:55Z | land/close PR #5034 — chore(dashboards): refresh dispatch-tree feed |

@@ -6,7 +6,7 @@
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 160,
+    "session_uuid_observed": 166,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -2674,8 +2674,8 @@
           "2026-11": 362,
           "2026-12": 65
         },
-        "known_classifications": 107,
-        "unknown": 393,
+        "known_classifications": 187,
+        "unknown": 313,
         "jules_harvest_count": 417,
         "jules_corpus_separate": true
       }
@@ -9959,120 +9959,329 @@
       "id": "session:census-tab-h-200",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02cbd4-ba88-83e8-906b-33d50333d1a3",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "New chat",
         "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Sun Nov 22 03:02 AM. One user turn and one long assistant reply, “Architecture Documentation Portal — GitHub Pages.” Designed Architecture Explorer sections Overview, Architecture Domains, Diagram Library and Architecture Documentation; reused architecture.md, docs/architecture/flows/, docs/ops/diagrams/, docs/ops/generated/, scripts/ci/automation_docs.py, automation-docs-continuous-refresh.yml and tribute-dashboard-deploy.yml. Defined publication pipeline, expandable navigation tree, interactive diagram viewer, documentation reader, global search, provenance panel, and three representations per diagram: editable .mmd, interactive .svg, quick-preview .png. Activity log records monorepo clone; portal, registry, manifest, specifications and implementation plan; builder-output fixes, tests, workflows, documentation and diagrams; JavaScript syntax repair and deployment workflow update. Rendered text names no PR; no PR linkage asserted. Related Tribute/Pages row 19, Brain dashboard rows 170/171/185/187, Automate Architecture Updates row 184, and Reverse Engineer Repo Prompt row 190.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02cbd4-ba88-83e8-906b-33d50333d1a3",
+          "title": "New chat",
+          "actual_session_title": "We want another webpage in our gitHub pages. It's to automatically update + publish with imported diagrams && .svg .mmd && related architecture.md Documentation. (.svg in a related lane as well as additional .mmd) etc) Likely nested & expanded interface UX features for navigation.",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-019",
+            "session:census-tab-h-170",
+            "session:census-tab-h-171",
+            "session:census-tab-h-185",
+            "session:census-tab-h-187",
+            "session:census-tab-h-184",
+            "session:census-tab-h-190"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 200,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02cbd4-ba88-83e8-906b-33d50333d1a3",
+        "session_url": "https://chatgpt.com/c/6b02cbd4-ba88-83e8-906b-33d50333d1a3",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "03:02",
+        "actual_session_title": "We want another webpage in our gitHub pages. It's to automatically update + publish with imported diagrams && .svg .mmd && related architecture.md Documentation. (.svg in a related lane as well as additional .mmd) etc) Likely nested & expanded interface UX features for navigation.",
+        "title_variant": "List title “New chat” is ungenerated; actual title is the long first-user-turn text.",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-019",
+          "session:census-tab-h-170",
+          "session:census-tab-h-171",
+          "session:census-tab-h-185",
+          "session:census-tab-h-187",
+          "session:census-tab-h-184",
+          "session:census-tab-h-190"
+        ],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 03:02 AM. One user turn and one long assistant reply, “Architecture Documentation Portal — GitHub Pages.” Designed Architecture Explorer sections Overview, Architecture Domains, Diagram Library and Architecture Documentation; reused architecture.md, docs/architecture/flows/, docs/ops/diagrams/, docs/ops/generated/, scripts/ci/automation_docs.py, automation-docs-continuous-refresh.yml and tribute-dashboard-deploy.yml. Defined publication pipeline, expandable navigation tree, interactive diagram viewer, documentation reader, global search, provenance panel, and three representations per diagram: editable .mmd, interactive .svg, quick-preview .png. Activity log records monorepo clone; portal, registry, manifest, specifications and implementation plan; builder-output fixes, tests, workflows, documentation and diagrams; JavaScript syntax repair and deployment workflow update. Rendered text names no PR; no PR linkage asserted. Related Tribute/Pages row 19, Brain dashboard rows 170/171/185/187, Automate Architecture Updates row 184, and Reverse Engineer Repo Prompt row 190.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-201",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02ca9e-1310-83e8-b612-3b15e2a4c40b",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "New chat",
         "occurrence": 3,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Sun Nov 22 02:57 AM. One user turn and one very long assistant reply, “Architecture Evolution — Termux Monorepo.” Established architecture.md as the authoritative contract and automated versioning; governing cycle RECON → DESIGN → VERSION → IMPLEMENT → VALIDATE → RENDER → RECONCILE → COMMIT → WATCH → REPEAT. Findings: six modular subsystem maps; renderer inventory covers docs/ops/diagrams/*.mmd while six paired maps under docs/architecture/flows/ sit outside it; manifest hashes source + PNG but lacks repository-wide architecture version. Proposed repository-architecture-entry and recorded six work items, dual-gate validation pending. Versioning decisions: PATCH/MINOR/MAJOR plus changelog; new work starts from current master. Integrated Superpowers, Loopy, Monorepo Ops, Context Relationship Graph, BRR, Production Reconciliation and Review Loop. Generator implements SemVer validation, changelog enforcement, SHA-256 fingerprints, stale-manifest detection, missing-render/invalid-version handling. PR #5770 was superseded by #5771, then #5772 rebuilt from valid action-first history; #5744 and #5747 are merged. Local test evidence progressed from 7/14 to 17 focused tests passing; Python compilation and audits passed. Exact-head Actions, Mermaid CLI, repository gates, workflow policy, CodeQL and Termux smoke remain pending terminal evidence. PR #5772 is OPEN and currently mergeable=false. Related rows 184, 200, 198 and 190.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02ca9e-1310-83e8-b612-3b15e2a4c40b",
+          "title": "New chat",
+          "actual_session_title": "Evaluate; Extend; && Improve our architechture.md + related diagrams. Implement a versioning process && Automated Programmatic updates. Use SKILL.md SuperPowers, Loopy, MonoRepo Ops; find other relevant for benefitting compound production leverage. BRR is available. MAXIMUM EFFORT /think DO the Best. Build the Future Now. /continue",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5772"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-184",
+            "session:census-tab-h-200",
+            "session:census-tab-h-198",
+            "session:census-tab-h-190"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 201,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02ca9e-1310-83e8-b612-3b15e2a4c40b",
+        "session_url": "https://chatgpt.com/c/6b02ca9e-1310-83e8-b612-3b15e2a4c40b",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "02:57",
+        "actual_session_title": "Evaluate; Extend; && Improve our architechture.md + related diagrams. Implement a versioning process && Automated Programmatic updates. Use SKILL.md SuperPowers, Loopy, MonoRepo Ops; find other relevant for benefitting compound production leverage. BRR is available. MAXIMUM EFFORT /think DO the Best. Build the Future Now. /continue",
+        "title_variant": "List title “New chat” is ungenerated; actual title is the long first-user-turn text.",
+        "artifacts": [
+          "pr:5772"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-184",
+          "session:census-tab-h-200",
+          "session:census-tab-h-198",
+          "session:census-tab-h-190"
+        ],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 02:57 AM. One user turn and one very long assistant reply, “Architecture Evolution — Termux Monorepo.” Established architecture.md as the authoritative contract and automated versioning; governing cycle RECON → DESIGN → VERSION → IMPLEMENT → VALIDATE → RENDER → RECONCILE → COMMIT → WATCH → REPEAT. Findings: six modular subsystem maps; renderer inventory covers docs/ops/diagrams/*.mmd while six paired maps under docs/architecture/flows/ sit outside it; manifest hashes source + PNG but lacks repository-wide architecture version. Proposed repository-architecture-entry and recorded six work items, dual-gate validation pending. Versioning decisions: PATCH/MINOR/MAJOR plus changelog; new work starts from current master. Integrated Superpowers, Loopy, Monorepo Ops, Context Relationship Graph, BRR, Production Reconciliation and Review Loop. Generator implements SemVer validation, changelog enforcement, SHA-256 fingerprints, stale-manifest detection, missing-render/invalid-version handling. PR #5770 was superseded by #5771, then #5772 rebuilt from valid action-first history; #5744 and #5747 are merged. Local test evidence progressed from 7/14 to 17 focused tests passing; Python compilation and audits passed. Exact-head Actions, Mermaid CLI, repository gates, workflow policy, CodeQL and Termux smoke remain pending terminal evidence. PR #5772 is OPEN and currently mergeable=false. Related rows 184, 200, 198 and 190.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-202",
       "type": "session",
       "label": "Research Antinuous Infrastructure",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0203fa-d174-83e8-8d96-de69c4d276c0",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Research Antinuous Infrastructure",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Three-turn research session. Turn 1 corrected CEEL-006/CCEL-006 scope and verified Antinuous MCP endpoint https://salesgraph.com/api/mcp (Streamable HTTP), sg_live_ API-key prefix, three access paths (ChatGPT connector, Termux runtime adapter, GitHub Actions adapter), DoE role as research consultant, and $20/month Free allowance as experiment budget. Turn 2 observed Salesgraph dashboard 404, tested https://antinuous.com/mcp (HTTP 401 without auth), and identified Antinuous OAuth setup under Settings → Coding agents. Turn 3 selected Antinuous OAuth with Termux as control surface; Salesgraph is origin story rather than MCP endpoint; independent connections per execution surface; ChatGPT web and Termux/Codex CLI paths documented, Actions headless auth remains a validation gate. Termux offline resilience via Bridge redundancy + Receiver Mesh. Defined sequence A–F: OAuth, registry entry, MCP smoke test, Termux adapter, Actions adapter, Research/DoE evaluation. Free plan $20/month. Drafted five-question email to Antinuous team; disabled send button required a recipient. No credentials requested/exposed and no repository changes. Parent of row 180; related provider-pool rows 157/167/179/182 and DoE row 190. Earliest dated turn is Nov 22 02:40 AM, a later turn; first-turn date remains unverified.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0203fa-d174-83e8-8d96-de69c4d276c0",
+          "title": "Research Antinuous Infrastructure",
+          "actual_session_title": "Research Antinuous Infrastructure",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-157",
+            "session:census-tab-h-167",
+            "session:census-tab-h-179",
+            "session:census-tab-h-182",
+            "session:census-tab-h-190"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 202,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0203fa-d174-83e8-8d96-de69c4d276c0",
+        "session_url": "https://chatgpt.com/c/6b0203fa-d174-83e8-8d96-de69c4d276c0",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Research Antinuous Infrastructure",
+        "title_variant": "First-turn date unverified; census date Nov 22 retained; earliest dated turn Nov 22 02:40 AM.",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-157",
+          "session:census-tab-h-167",
+          "session:census-tab-h-179",
+          "session:census-tab-h-182",
+          "session:census-tab-h-190"
+        ],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "verified",
+        "evidence": "Three-turn research session. Turn 1 corrected CEEL-006/CCEL-006 scope and verified Antinuous MCP endpoint https://salesgraph.com/api/mcp (Streamable HTTP), sg_live_ API-key prefix, three access paths (ChatGPT connector, Termux runtime adapter, GitHub Actions adapter), DoE role as research consultant, and $20/month Free allowance as experiment budget. Turn 2 observed Salesgraph dashboard 404, tested https://antinuous.com/mcp (HTTP 401 without auth), and identified Antinuous OAuth setup under Settings → Coding agents. Turn 3 selected Antinuous OAuth with Termux as control surface; Salesgraph is origin story rather than MCP endpoint; independent connections per execution surface; ChatGPT web and Termux/Codex CLI paths documented, Actions headless auth remains a validation gate. Termux offline resilience via Bridge redundancy + Receiver Mesh. Defined sequence A–F: OAuth, registry entry, MCP smoke test, Termux adapter, Actions adapter, Research/DoE evaluation. Free plan $20/month. Drafted five-question email to Antinuous team; disabled send button required a recipient. No credentials requested/exposed and no repository changes. Parent of row 180; related provider-pool rows 157/167/179/182 and DoE row 190. Earliest dated turn is Nov 22 02:40 AM, a later turn; first-turn date remains unverified.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-203",
       "type": "session",
       "label": "Camel Integration RFP Review",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6afaf7fe-c898-83e8-b0e5-8fd6c2dc71d5",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-22",
+        "date": "2026-11-16",
         "title": "Camel Integration RFP Review",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Mon Nov 16 04:34 AM; corrected census date Nov 22 → Nov 16. One user turn and one long assistant reply (5m 17s). Apache Camel governed integration RFP is research-to-adaptation intake, not a full import. Five opportunity areas: MCP interoperability, workflow orchestration, A2A interoperability, event-driven integration, and Kaoto/Karavan visual composition. Landing zone refTemplates/smods. PR #5520 “Apache Camel — Governed Integration RFP” is OPEN/unmerged; proposal apache-camel-smods-integration, P1, execution true for bounded research/isolated experiments, status in_review, branch proposal/apache-camel-smods-integration-rebased, target master, latest session-time commit 32d3735a102b. RFP.md, MANIFEST.md, ITEMS.md, proposal registry entry, metadata-first reference, SOURCE.txt and indexes recorded. Camel CLI MCP P0 first experiment; Camel MCP Server P1; EIP and OTel P1; A2A P2; Kaoto/Karavan P2 optional; LangChain4j/OpenAI P3 deferred. Source provenance: 20/20 recent commits matched upstream; ~1.49 GiB repository; JDK 21 minimum; Apache-2.0. No live gitlink or deployment. Validation gates: proposal lifecycle Failed, repo gate Cancelled during checkout, Termux smoke Cancelled during checkout, continuous evaluation Queued, Devin Review Pending; unrelated pre-existing qdesk-self-repair registry issue identified and recorded. Eight-work-item execution roadmap; promotion awaits provenance, security, runtime evidence, immutable pin review and both repository gates. Related refTemplates rows 158/162, MCP/hub_mcp rows 190/199, and RFP rows 144/185.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6afaf7fe-c898-83e8-b0e5-8fd6c2dc71d5",
+          "title": "Camel Integration RFP Review",
+          "actual_session_title": "Camel Integration RFP Review",
+          "date": "2026-11-16",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5520"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-158",
+            "session:census-tab-h-162",
+            "session:census-tab-h-190",
+            "session:census-tab-h-199",
+            "session:census-tab-h-144",
+            "session:census-tab-h-185"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 203,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6afaf7fe-c898-83e8-b0e5-8fd6c2dc71d5",
+        "session_url": "https://chatgpt.com/c/6afaf7fe-c898-83e8-b0e5-8fd6c2dc71d5",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-16",
+        "first_turn_time": "04:34",
+        "actual_session_title": "Camel Integration RFP Review",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5520"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-158",
+          "session:census-tab-h-162",
+          "session:census-tab-h-190",
+          "session:census-tab-h-199",
+          "session:census-tab-h-144",
+          "session:census-tab-h-185"
+        ],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Mon Nov 16 04:34 AM; corrected census date Nov 22 → Nov 16. One user turn and one long assistant reply (5m 17s). Apache Camel governed integration RFP is research-to-adaptation intake, not a full import. Five opportunity areas: MCP interoperability, workflow orchestration, A2A interoperability, event-driven integration, and Kaoto/Karavan visual composition. Landing zone refTemplates/smods. PR #5520 “Apache Camel — Governed Integration RFP” is OPEN/unmerged; proposal apache-camel-smods-integration, P1, execution true for bounded research/isolated experiments, status in_review, branch proposal/apache-camel-smods-integration-rebased, target master, latest session-time commit 32d3735a102b. RFP.md, MANIFEST.md, ITEMS.md, proposal registry entry, metadata-first reference, SOURCE.txt and indexes recorded. Camel CLI MCP P0 first experiment; Camel MCP Server P1; EIP and OTel P1; A2A P2; Kaoto/Karavan P2 optional; LangChain4j/OpenAI P3 deferred. Source provenance: 20/20 recent commits matched upstream; ~1.49 GiB repository; JDK 21 minimum; Apache-2.0. No live gitlink or deployment. Validation gates: proposal lifecycle Failed, repo gate Cancelled during checkout, Termux smoke Cancelled during checkout, continuous evaluation Queued, Devin Review Pending; unrelated pre-existing qdesk-self-repair registry issue identified and recorded. Eight-work-item execution roadmap; promotion awaits provenance, security, runtime evidence, immutable pin review and both repository gates. Related refTemplates rows 158/162, MCP/hub_mcp rows 190/199, and RFP rows 144/185.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded",
+        "date_correction": {
+          "from": "2026-11-22",
+          "to": "2026-11-16",
+          "first_turn": "2026-11-16 04:34"
+        }
       }
     },
     {
       "id": "session:census-tab-h-204",
       "type": "session",
       "label": "Add GitLab Hackathons Observatory",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02bbdf-1b9c-83e8-b2e4-d612ea221810",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Add GitLab Hackathons Observatory",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Firsthand body-render history: three checks plus one reload; conversation displayed only “Loading ChatGPT conversation” and a blank page. Body remained unavailable at observation. No PR linkage established. First-turn date remains unverified; census date Nov 22 retained. A later reopen may provide new render evidence; preserve the recorded render history.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02bbdf-1b9c-83e8-b2e4-d612ea221810",
+          "title": "Add GitLab Hackathons Observatory",
+          "actual_session_title": "Add GitLab Hackathons Observatory",
+          "date": "2026-11-22",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 204,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02bbdf-1b9c-83e8-b2e4-d612ea221810",
+        "session_url": "https://chatgpt.com/c/6b02bbdf-1b9c-83e8-b2e4-d612ea221810",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Add GitLab Hackathons Observatory",
+        "title_variant": "First-turn date unverified; census date Nov 22 retained; render history: 3 checks + 1 reload.",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "render-history-only",
+        "evidence": "Firsthand body-render history: three checks plus one reload; conversation displayed only “Loading ChatGPT conversation” and a blank page. Body remained unavailable at observation. No PR linkage established. First-turn date remains unverified; census date Nov 22 retained. A later reopen may provide new render evidence; preserve the recorded render history.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-205",
       "type": "session",
       "label": "Fix Referral Feed",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02b24f-b0a8-83e8-a80c-6f049f1dbc51",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Fix Referral Feed",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "First turn Sun Nov 22 01:14 AM. Turn 1 verified PR #5745 merged into master at 577330f018c39dbed4efda1f3646c4a022c9039e; MermaidChart referral feed manually edited; canonical generator scripts/referral/build_feed.py and config/referral_programs.json established. Referrals and Free-tier-value routes HTTP 200; 16 programme records match builder contract; deployment source SHA reconciliation recorded; freshness remains follow-up (feed timestamp 2026-11-21T00:00:00Z and live page marks STALE; free-tier snapshot has zero published validated session rows). Post-merge verification posted to PR #5745, comment #7077055289. Turn 2 identified generator discovery gap and proposed producer/consumer/trigger flow registry with 10-field records, schema, registry, discovery tool, generated views, CI enforcement and collaborator routing. This flow-registry work is follow-on design, not implemented in-session. Related referral row 186, GitHub Profile OS row 197, workflow catalog row 195. Commit prefix 577330f018c3 also appears in row 172; exact identity is verified for PR #5745's merge commit, while row 172 linkage remains a comparison candidate.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02b24f-b0a8-83e8-a80c-6f049f1dbc51",
+          "title": "Fix Referral Feed",
+          "actual_session_title": "Fix Referral Feed",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [
+            "pr:5745"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-186",
+            "session:census-tab-h-197",
+            "session:census-tab-h-195"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 205,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02b24f-b0a8-83e8-a80c-6f049f1dbc51",
+        "session_url": "https://chatgpt.com/c/6b02b24f-b0a8-83e8-a80c-6f049f1dbc51",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "01:14",
+        "actual_session_title": "Fix Referral Feed",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5745"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-186",
+          "session:census-tab-h-197",
+          "session:census-tab-h-195"
+        ],
+        "joined_in": "per-session-join-batch-15",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 01:14 AM. Turn 1 verified PR #5745 merged into master at 577330f018c39dbed4efda1f3646c4a022c9039e; MermaidChart referral feed manually edited; canonical generator scripts/referral/build_feed.py and config/referral_programs.json established. Referrals and Free-tier-value routes HTTP 200; 16 programme records match builder contract; deployment source SHA reconciliation recorded; freshness remains follow-up (feed timestamp 2026-11-21T00:00:00Z and live page marks STALE; free-tier snapshot has zero published validated session rows). Post-merge verification posted to PR #5745, comment #7077055289. Turn 2 identified generator discovery gap and proposed producer/consumer/trigger flow registry with 10-field records, schema, registry, discovery tool, generated views, CI enforcement and collaborator routing. This flow-registry work is follow-on design, not implemented in-session. Related referral row 186, GitHub Profile OS row 197, workflow catalog row 195. Commit prefix 577330f018c3 also appears in row 172; exact identity is verified for PR #5745's merge commit, while row 172 linkage remains a comparison candidate.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_landed"
       }
     },
     {
@@ -16060,9 +16269,9 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6080",
         "state": "open",
         "merged": false,
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/session-correlation",
-        "head_sha": "b8039d7a8dbeb4265fc7d32263241177974e594c",
+        "head_sha": "969f5996867f14899477c28af1a7d788979c9acd",
         "repository": "timerloggedout-spec/termux-monorepo",
         "merge_commit_sha": null,
         "draft": false
@@ -18269,6 +18478,76 @@
       "observed_at": "2026-12-09",
       "attributes": {
         "name": "DoE CMP-7 comparison register"
+      }
+    },
+    {
+      "id": "pr:5772",
+      "type": "pr",
+      "label": "Pull request #5772",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5772",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5772",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "head": "docs/architecture-versioning-automation-20261122-v3",
+        "head_sha": "ec79bc876091965e66d8379bb0ae06d8d006c6e7",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:5520",
+      "type": "pr",
+      "label": "Pull request #5520",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5520",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5520",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "head": "proposal/apache-camel-smods-integration-rebased",
+        "head_sha": "32d3735a102b6a9c4fb97da601b2aac8bb3f7d71",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:5745",
+      "type": "pr",
+      "label": "Pull request #5745",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5745",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5745",
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "head": "add-mermaidchart-affiliate",
+        "head_sha": "624200c1d8a0a2b5accdb176a50fbab8036bc3d8",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": "577330f018c39dbed4efda1f3646c4a022c9039e"
+      }
+    },
+    {
+      "id": "commit:577330f018c39dbed4efda1f3646c4a022c9039e",
+      "type": "commit",
+      "label": "PR #5745 merge commit",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/577330f018c39dbed4efda1f3646c4a022c9039e",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "sha": "577330f018c39dbed4efda1f3646c4a022c9039e",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "verified_master_ancestor": true
       }
     }
   ],
@@ -21889,23 +22168,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-200",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-201",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-201",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -21917,23 +22182,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-202",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-203",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-203",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -21945,23 +22196,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-204",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-205",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-205",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -30233,6 +30470,294 @@
       "confidence": "user-supplied",
       "observed_at": "2026-12-09",
       "evidence": "Related to Tribute/GitHub Pages publishing lane, row 19."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 03:02 AM. One user turn and one long assistant reply, “Architecture Documentation Portal — GitHub Pages.” Designed Architecture Explorer sections Overview, Architecture Domains, Diagram Library and Architecture Documentation; reused architecture.md, docs/architecture/flows/, docs/ops/diagrams/, docs/ops/generated/, scripts/ci/automation_docs.py, automation-docs-continuous-refresh.yml and tribute-dashboard-deploy.yml. Defined publication pipeline, expandable navigation tree, interactive diagram viewer, documentation reader, global search, provenance panel, and three representations per diagram: editable .mmd, interactive .svg, quick-preview .png. Activity log records monorepo clone; portal, registry, manifest, specifications and implementation plan; builder-output fixes, tests, workflows, documentation and diagrams; JavaScript syntax repair and deployment workflow update. Rendered text names no PR; no PR linkage asserted. Related Tribute/Pages row 19, Brain dashboard rows 170/171/185/187, Automate Architecture Updates row 184, and Reverse Engineer Repo Prompt row 190."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-019",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-170",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-171",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-185",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-187",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-184",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-200",
+      "target": "session:census-tab-h-190",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 200."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 02:57 AM. One user turn and one very long assistant reply, “Architecture Evolution — Termux Monorepo.” Established architecture.md as the authoritative contract and automated versioning; governing cycle RECON → DESIGN → VERSION → IMPLEMENT → VALIDATE → RENDER → RECONCILE → COMMIT → WATCH → REPEAT. Findings: six modular subsystem maps; renderer inventory covers docs/ops/diagrams/*.mmd while six paired maps under docs/architecture/flows/ sit outside it; manifest hashes source + PNG but lacks repository-wide architecture version. Proposed repository-architecture-entry and recorded six work items, dual-gate validation pending. Versioning decisions: PATCH/MINOR/MAJOR plus changelog; new work starts from current master. Integrated Superpowers, Loopy, Monorepo Ops, Context Relationship Graph, BRR, Production Reconciliation and Review Loop. Generator implements SemVer validation, changelog enforcement, SHA-256 fingerprints, stale-manifest detection, missing-render/invalid-version handling. PR #5770 was superseded by #5771, then #5772 rebuilt from valid action-first history; #5744 and #5747 are merged. Local test evidence progressed from 7/14 to 17 focused tests passing; Python compilation and audits passed. Exact-head Actions, Mermaid CLI, repository gates, workflow policy, CodeQL and Termux smoke remain pending terminal evidence. PR #5772 is OPEN and currently mergeable=false. Related rows 184, 200, 198 and 190."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "pr:5772",
+      "type": "spawned",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Session evidence identifies PR #5772 as its delivery artifact."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "session:census-tab-h-184",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 201."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "session:census-tab-h-200",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 201."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "session:census-tab-h-198",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 201."
+    },
+    {
+      "source": "session:census-tab-h-201",
+      "target": "session:census-tab-h-190",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 201."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Three-turn research session. Turn 1 corrected CEEL-006/CCEL-006 scope and verified Antinuous MCP endpoint https://salesgraph.com/api/mcp (Streamable HTTP), sg_live_ API-key prefix, three access paths (ChatGPT connector, Termux runtime adapter, GitHub Actions adapter), DoE role as research consultant, and $20/month Free allowance as experiment budget. Turn 2 observed Salesgraph dashboard 404, tested https://antinuous.com/mcp (HTTP 401 without auth), and identified Antinuous OAuth setup under Settings → Coding agents. Turn 3 selected Antinuous OAuth with Termux as control surface; Salesgraph is origin story rather than MCP endpoint; independent connections per execution surface; ChatGPT web and Termux/Codex CLI paths documented, Actions headless auth remains a validation gate. Termux offline resilience via Bridge redundancy + Receiver Mesh. Defined sequence A–F: OAuth, registry entry, MCP smoke test, Termux adapter, Actions adapter, Research/DoE evaluation. Free plan $20/month. Drafted five-question email to Antinuous team; disabled send button required a recipient. No credentials requested/exposed and no repository changes. Parent of row 180; related provider-pool rows 157/167/179/182 and DoE row 190. Earliest dated turn is Nov 22 02:40 AM, a later turn; first-turn date remains unverified."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "session:census-tab-h-157",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 202."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "session:census-tab-h-167",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 202."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "session:census-tab-h-179",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 202."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "session:census-tab-h-182",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 202."
+    },
+    {
+      "source": "session:census-tab-h-202",
+      "target": "session:census-tab-h-190",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 202."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Mon Nov 16 04:34 AM; corrected census date Nov 22 → Nov 16. One user turn and one long assistant reply (5m 17s). Apache Camel governed integration RFP is research-to-adaptation intake, not a full import. Five opportunity areas: MCP interoperability, workflow orchestration, A2A interoperability, event-driven integration, and Kaoto/Karavan visual composition. Landing zone refTemplates/smods. PR #5520 “Apache Camel — Governed Integration RFP” is OPEN/unmerged; proposal apache-camel-smods-integration, P1, execution true for bounded research/isolated experiments, status in_review, branch proposal/apache-camel-smods-integration-rebased, target master, latest session-time commit 32d3735a102b. RFP.md, MANIFEST.md, ITEMS.md, proposal registry entry, metadata-first reference, SOURCE.txt and indexes recorded. Camel CLI MCP P0 first experiment; Camel MCP Server P1; EIP and OTel P1; A2A P2; Kaoto/Karavan P2 optional; LangChain4j/OpenAI P3 deferred. Source provenance: 20/20 recent commits matched upstream; ~1.49 GiB repository; JDK 21 minimum; Apache-2.0. No live gitlink or deployment. Validation gates: proposal lifecycle Failed, repo gate Cancelled during checkout, Termux smoke Cancelled during checkout, continuous evaluation Queued, Devin Review Pending; unrelated pre-existing qdesk-self-repair registry issue identified and recorded. Eight-work-item execution roadmap; promotion awaits provenance, security, runtime evidence, immutable pin review and both repository gates. Related refTemplates rows 158/162, MCP/hub_mcp rows 190/199, and RFP rows 144/185."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "pr:5520",
+      "type": "spawned",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Session evidence identifies PR #5520 as its delivery artifact."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-158",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-162",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-190",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-199",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-144",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-203",
+      "target": "session:census-tab-h-185",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 203."
+    },
+    {
+      "source": "session:census-tab-h-204",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand body-render history: three checks plus one reload; conversation displayed only “Loading ChatGPT conversation” and a blank page. Body remained unavailable at observation. No PR linkage established. First-turn date remains unverified; census date Nov 22 retained. A later reopen may provide new render evidence; preserve the recorded render history."
+    },
+    {
+      "source": "session:census-tab-h-205",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 01:14 AM. Turn 1 verified PR #5745 merged into master at 577330f018c39dbed4efda1f3646c4a022c9039e; MermaidChart referral feed manually edited; canonical generator scripts/referral/build_feed.py and config/referral_programs.json established. Referrals and Free-tier-value routes HTTP 200; 16 programme records match builder contract; deployment source SHA reconciliation recorded; freshness remains follow-up (feed timestamp 2026-11-21T00:00:00Z and live page marks STALE; free-tier snapshot has zero published validated session rows). Post-merge verification posted to PR #5745, comment #7077055289. Turn 2 identified generator discovery gap and proposed producer/consumer/trigger flow registry with 10-field records, schema, registry, discovery tool, generated views, CI enforcement and collaborator routing. This flow-registry work is follow-on design, not implemented in-session. Related referral row 186, GitHub Profile OS row 197, workflow catalog row 195. Commit prefix 577330f018c3 also appears in row 172; exact identity is verified for PR #5745's merge commit, while row 172 linkage remains a comparison candidate."
+    },
+    {
+      "source": "session:census-tab-h-205",
+      "target": "pr:5745",
+      "type": "spawned",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Session evidence identifies PR #5745 as its delivery artifact."
+    },
+    {
+      "source": "session:census-tab-h-205",
+      "target": "session:census-tab-h-186",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 205."
+    },
+    {
+      "source": "session:census-tab-h-205",
+      "target": "session:census-tab-h-197",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 205."
+    },
+    {
+      "source": "session:census-tab-h-205",
+      "target": "session:census-tab-h-195",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit workstream relationship supplied in the Batch 15 firsthand join for row 205."
+    },
+    {
+      "source": "session:census-tab-h-180",
+      "target": "session:census-tab-h-202",
+      "type": "has-child-session",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 202 is explicitly identified as the parent of Branch · Research Antinuous Infrastructure row 180."
+    },
+    {
+      "source": "pr:5745",
+      "target": "commit:577330f018c39dbed4efda1f3646c4a022c9039e",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5745 live metadata reports merged=true and this exact merge commit; commit object fetched and verified."
     }
   ],
   "adjacency": {
@@ -35179,6 +35704,11 @@
         "type": "classified-as",
         "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "has-child-session",
+        "target": "session:census-tab-h-202",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-181": [
@@ -35637,8 +36167,43 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-019",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-170",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-171",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-185",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-187",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-184",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-190",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-201": [
@@ -35649,8 +36214,33 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5772",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-184",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-200",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-198",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-190",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-202": [
@@ -35661,8 +36251,33 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-157",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-167",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-179",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-182",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-190",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-203": [
@@ -35673,8 +36288,43 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5520",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-158",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-162",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-190",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-199",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-144",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-185",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-204": [
@@ -35685,7 +36335,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -35697,8 +36347,28 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-landed@2026-12-09",
         "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5745",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-186",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-197",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-195",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-206": [
@@ -39309,6 +39979,13 @@
         "type": "head-at",
         "target": "commit:7a2b4f311570fc7526e2410cfff24e3325cffa44",
         "confidence": "user-supplied"
+      }
+    ],
+    "pr:5745": [
+      {
+        "type": "landed-as",
+        "target": "commit:577330f018c39dbed4efda1f3646c4a022c9039e",
+        "confidence": "verified"
       }
     ]
   }

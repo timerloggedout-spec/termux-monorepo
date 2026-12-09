@@ -148,6 +148,10 @@ def check_repo_layout(report: SmokeReport) -> None:
         "scripts/ci/validate_sim_memory.py",
         "scripts/agent_evolution/sim_memory.py",
         "tests/fixtures/sim-memory-smoke.jsonl",
+        "config/ref_templates/registry.json",
+        "docs/schemas/REF-TEMPLATES.schema.json",
+        "scripts/ci/validate_ref_templates.py",
+        "tests/test_ref_templates_registry.py",
     ]
     missing = [p for p in required_paths if not (REPO_ROOT / p).exists()]
     if missing:
@@ -343,6 +347,26 @@ def check_archwiz_surface(report: SmokeReport) -> None:
         )
 
 
+def check_ref_templates_contract(report: SmokeReport) -> None:
+    """Validate the typed reference registry and its focused contract tests."""
+    rc, out, err = run_cmd([sys.executable, "-B", "scripts/ci/validate_ref_templates.py"])
+    details = [out or err or f"validator exit={rc}"]
+    if rc == 0:
+        test_rc, test_out, test_err = run_cmd(
+            [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",
+             "-p", "test_ref_templates_registry.py", "-v"],
+            timeout=30.0,
+        )
+        rc = test_rc
+        details.append(test_out or test_err or f"focused tests exit={test_rc}")
+    report.add(CheckResult(
+        "ref-templates-contract",
+        "PASS" if rc == 0 else "FAIL",
+        "; ".join(details),
+        required=True,
+    ))
+
+
 def check_termux_api_hint(report: SmokeReport) -> None:
     if shutil.which("termux-battery-status") or shutil.which("termux-info"):
         report.add(CheckResult("termux-api", "PASS", "termux-api binaries visible", required=False))
@@ -395,6 +419,7 @@ def main() -> int:
 
     check_python_runtime(report)
     check_repo_layout(report)
+    check_ref_templates_contract(report)
     check_repo_gate_importable(report)
     check_self_compile(report)
     check_sim_memory_contract(report)

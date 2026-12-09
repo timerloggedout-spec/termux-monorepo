@@ -2,9 +2,9 @@
 
 **Purpose:** Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority.
 
-**Status:** proposed, effective 2026-12-09.
+**Status:** established, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-041 ∧ first ACK at store line 2, commit 5f83c7980bfa3e41031f4634de3808079bca221a; request/ACK round-trip verified at lines 1→2; task-driven/on-demand for this task, persistent watcher=∅, recurring interval=∅; shared Registry watcher activation=pending
+⌖status=established ∧ prev=proposed ∧ effective=2026-12-09 ∧ evidence=owner order 2026-12-09 (priority package item 3) ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-041 ∧ first ACK at store line 2, commit 5f83c7980bfa3e41031f4634de3808079bca221a; request/ACK round-trip verified at lines 1→2; task-driven/on-demand for this task, persistent watcher=∅, recurring interval=∅; shared Registry watcher activation=pending
 
 ## ⌖scope
 

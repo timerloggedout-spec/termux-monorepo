@@ -131,7 +131,7 @@ not change the verified count above; if the platform is ever found to accept
 the filing, that will be recorded here with its own evidence. **Completed
 2026-10-27** — see the D0 completion record in §4.
 
-## 3. Candidate opportunities (deadline after 2026-10-26)
+## 3. Candidate opportunities (deadline-based and rolling)
 
 Ranked by fit. Fleet assets referenced: **(A)** Delphi Oracle — Strands
 Decider decision-layer RFP + offline MVP (this repo:
@@ -155,6 +155,8 @@ free-tier / mesh-resiliency engineering (device pull queue, quota systems);
 | C9 | Gemma 4 Developer Agent Competition — Google DeepMind × Kaggle | Entry by **Nov 25, 2026, 23:59 UTC**; main submit Dec 2, 23:59 UTC; Paper Track Nov 12, 23:59 UTC (official-derived guide, checked 2026-10-30) | Post-train Gemma 4 → offline coding agent (main) ∨ paper/resource on parsing/embedding/reasoning over complex code repos (Paper Track) | Free; Kaggle account | I1 △ — context-engine = Paper Track resource angle only; main leaderboard = bug-fixing agent ≠ story |
 | C10 | Agentware — Hackathon Raptors | Build **Nov 27–30, 2026**; submissions close Dec 7, 18:00 UTC (organizer page, checked 2026-10-30) | Autonomous agent; **new code only** in the 72h window (pre-window code disqualifies) | Free; Discord | I1 △ — repo-maintenance agent framing; 72h new-code constraint = rebuild, not reuse |
 | C11 | AMD AI League — AMD × lablab.ai. **REGISTERED 2026-10-30 (see R6) — state Approved.** | League Sep 1 – **Dec 1, 2026**; submission deadline **Dec 1, 2026, 11:00 AM PST**; final Match ends Nov 14 (official event page, read 2026-10-30) | **Individual participation only** (no teams). Points league: Onboarding (300 pts: AMD sign-up, claim $100 GPU credits, first Academy course, complete AMD profile, join lablab Discord — **required for Match participation**, join AMD Discord) ∘ Academy course milestones (5 courses = League-podium eligibility gate) ∘ 6 Matches (Match 4 LIVE: Intelligent Web Information Retrieval, 1,800 pts; Match 5: AI-Powered Code Repository Repair, 2,100 pts; Match 6 Nov 10–14, 2,400 pts; closed Matches stay open for points only) ∘ per-Match project submitted via event page (solo-team create ⇒ Submit Project) | Free; lablab account + AMD SSO (live); no card at any step (verified at join) | Prizes: League podium $2,500/$1,500/$1,000 (gate: ≥5 Academy courses) · per Match $500 cash / $250 GPU credits / $100 GPU credits top-50 · Referral Leaders $1,000/$600/$400 · ROCm Certified Associate credential. Fit: Match 4 = web-retrieval agent (fleet web-RE surface); Match 5 = repo-repair multi-agent. **Candidate, unassigned — packet decision = Manager** |
+| C17 | [OpenGame Game Jam #1](https://opengame.io/jam) | **Dec 18, 2026, 11:59 PM PT**; winners **Dec 30** ([official rules](https://opengame.io/rules)) | New, complete static desktop-browser game built during the Jam; account-free player flow; free-to-play; assets owned or licensed | Individual entrant; age 18+ and local age of majority; geographic/sanctions eligibility; one entrant-owned account; up to two entries; release submitted by deadline | **Watch-only** — internal record; game choice and any registration/submission remain unrecorded |
+| H1 | [HackerOne bug bounty programs](https://hackerone.com/opportunities/all) | Rolling; each program sets its own window | Research within a selected program's scope and disclosure policy; individual eligibility and reward terms vary | Owner selects a program, then reviews its live scope, eligibility, rewards, and reporting path | **Watch-only** — directory-level record; program selection pending |
 
 ### Idea bank (unassigned concepts)
 
@@ -167,6 +169,8 @@ $16,800). C2 — $9,000 cash pool + $5,000 Vultr credits; $200 credits per
 participant. C3 — $10,000 cash across 5 places. C4 — $100,000 cash pool. C5 —
 $67,500+ incl. category awards. C6 — first 100 qualifying entries $100 AWS
 credits each + 10 backpack draws (October pattern).
+
+C17 — $100,000 cash pool: $50,000 Best Game Overall plus $5,000 per genre × 10; separate credits from ElevenLabs, fal.ai and Meshy AI. H1 — bounty terms and rewards vary by selected program.
 
 ### Checked and excluded
 

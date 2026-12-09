@@ -2265,6 +2265,209 @@
     }
    },
    "moniker": "Tallyvault \u00b7 Receipts Vault"
+  },
+  {
+   "id": "C17",
+   "name": "OpenGame Game Jam #1",
+   "host": "Vesper Tech, Inc. (doing business as OpenGame)",
+   "platform": "opengame",
+   "official_url": "https://opengame.io/jam",
+   "organizers": [
+    {
+     "name": "Vesper Tech, Inc. (doing business as OpenGame)",
+     "role": "host",
+     "source_url": "https://opengame.io/rules",
+     "fetched_at": "2026-12-09"
+    },
+    {
+     "name": "ElevenLabs",
+     "role": "sponsor",
+     "source_url": "https://opengame.io/jam",
+     "fetched_at": "2026-12-09"
+    },
+    {
+     "name": "fal.ai",
+     "role": "sponsor",
+     "source_url": "https://opengame.io/jam",
+     "fetched_at": "2026-12-09"
+    },
+    {
+     "name": "Meshy AI",
+     "role": "sponsor",
+     "source_url": "https://opengame.io/jam",
+     "fetched_at": "2026-12-09"
+    }
+   ],
+   "status": "active",
+   "entrant_moniker": null,
+   "dates": {
+    "announced": "NOT_ESTABLISHED",
+    "reg_open": "NOT_ESTABLISHED",
+    "reg_close": "NOT_ESTABLISHED",
+    "build_start": {
+     "at": "2026-11-17T21:00:00-08:00",
+     "tz": "America/Los_Angeles",
+     "source": "Official jam timeline, kickoff 17 November 2026 at 9:00 PM PT; fetched 2026-12-09"
+    },
+    "build_end": {
+     "at": "2026-12-18T23:59:00-08:00",
+     "tz": "America/Los_Angeles",
+     "source": "Official jam timeline says build runs from kickoff to the submission deadline; fetched 2026-12-09"
+    },
+    "submissions_open": {
+     "at": "2026-11-18",
+     "tz": "America/Los_Angeles",
+     "source": "Official rules: entries open 18 November 2026; exact time unspecified; fetched 2026-12-09"
+    },
+    "deadline": {
+     "at": "2026-12-18T23:59:00-08:00",
+     "tz": "America/Los_Angeles",
+     "source": "Official rules: entries close 18 December 2026 at 11:59 PM PT; fetched 2026-12-09"
+    },
+    "judging_end": "NOT_ESTABLISHED",
+    "winners_at": {
+     "at": "2026-12-30",
+     "tz": "America/Los_Angeles",
+     "source": "Official rules: winners announced 30 December 2026, subject to winner checks; exact time unspecified; fetched 2026-12-09"
+    }
+   },
+   "constraints": [
+    "\"Individuals, up to two entries.\"",
+    "\"Age 18 or over; the local age of majority applies when higher.\"",
+    "\"Free to enter.\"",
+    "\"Your game must be created during the Jam. Pre-existing games and projects already in development are ineligible.\"",
+    "\"Any engine or library with a web export; the build is static files served to players, and the final game runs in a desktop web browser.\"",
+    "\"A player opens the page and plays, with nothing to fetch or unzip first.\"",
+    "\"Players start without making an account, signing in, or giving an email address.\"",
+    "\"Games are free to play; payment, tips, donations, card details, crypto, ads, and tracking pixels are prohibited.\"",
+    "\"Every asset, including art, audio, models, fonts and code, is yours or properly licensed.\"",
+    "Eligibility follows the official rules' geographic, sanctions, prize-receipt, and conflict-of-interest restrictions."
+   ],
+   "gates": [
+    {
+     "id": "INDIVIDUAL-ELIGIBILITY",
+     "label": "Individual entrant; age and local age-of-majority; residence, prize-receipt, sanctions, and conflict-of-interest eligibility",
+     "blocks": "entry validity",
+     "owner": "owner",
+     "status": "open",
+     "evidence": [
+      "https://opengame.io/rules (fetched 2026-12-09)"
+     ]
+    },
+    {
+     "id": "GAME-REQUIREMENTS",
+     "label": "Jam-window creation; complete static desktop-browser game; account-free player flow; compliant assets and play rules",
+     "blocks": "entry validity",
+     "owner": "builder",
+     "status": "open",
+     "evidence": [
+      "https://opengame.io/rules (fetched 2026-12-09)"
+     ]
+    },
+    {
+     "id": "SUBMISSION",
+     "label": "OpenGame account and game release submitted by 18 December 2026 at 11:59 PM PT",
+     "blocks": "valid entry",
+     "owner": "owner",
+     "status": "open",
+     "evidence": [
+      "https://opengame.io/rules (fetched 2026-12-09)"
+     ]
+    }
+   ],
+   "prizes": {
+    "status": "ESTABLISHED",
+    "pool": "$100,000 cash; sponsor-track credits are separate",
+    "tiers": [
+     {
+      "place": "Best Game Overall \u2014 1st",
+      "award": "$25,000 cash",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Best Game Overall \u2014 2nd",
+      "award": "$17,500 cash",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Best Game Overall \u2014 3rd",
+      "award": "$7,500 cash",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Each of ten genre tracks \u2014 1st",
+      "award": "$2,500 cash per track",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Each of ten genre tracks \u2014 2nd",
+      "award": "$1,500 cash per track",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Each of ten genre tracks \u2014 3rd",
+      "award": "$1,000 cash per track",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "ElevenLabs Best Use API \u2014 1st",
+      "award": "6 months of the Scale plan",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "ElevenLabs Best Use API \u2014 2nd and 3rd",
+      "award": "3 months of the Pro plan each",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "fal.ai Best Use of fal \u2014 three winners",
+      "award": "$1,666 in fal credits each",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Meshy AI Best Use \u2014 1st",
+      "award": "62,500 Meshy credits",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Meshy AI Best Use \u2014 2nd",
+      "award": "37,500 Meshy credits",
+      "source_url": "https://opengame.io/jam"
+     },
+     {
+      "place": "Meshy AI Best Use \u2014 3rd",
+      "award": "25,000 Meshy credits",
+      "source_url": "https://opengame.io/jam"
+     }
+    ],
+    "notes": "The cash pool is $50,000 for Best Game Overall plus $5,000 for each of ten genre tracks. Each entry can win at most one cash award; sponsor-track prizes are separate and may be won alongside a cash award. Sponsor offers to all entrants have first-come redemption limits."
+   },
+   "opportunity_cost": {
+    "outcome": "pending",
+    "top_award": {
+     "value": 25000,
+     "form": "$25,000 cash \u2014 Best Game Overall, 1st place",
+     "source": "https://opengame.io/jam (fetched 2026-12-09)"
+    },
+    "gross_foregone": 0,
+    "non_monetary_foregone": [],
+    "computed_at": "2026-12-09",
+    "ledger_entry": null
+   },
+   "registration": {
+    "state": "watch-only; internal tracking only; account registration unrecorded",
+    "evidence": []
+   },
+   "submission": {
+    "state": "none",
+    "at": null,
+    "confirmation_ref": null
+   },
+   "brief": {
+    "evidence_pack_ref": null,
+    "anchor_lines": []
+   },
+   "projects": []
   }
  ],
  "derived": {
@@ -2511,6 +2714,28 @@
      "note": "Same Model A \u00a7I answer as C15 (Amazon reply 2026-11-03 13:21 PT, Gmail 1a1a3499e3838d9e) applies to \u00a7I generally, but C16 window closed 2026-11-04 23:59 PT - cycle over; future cycles re-open on trigger (b)."
     }
    }
+  },
+  {
+   "id": "HACKERONE",
+   "name": "HackerOne bug bounty programs \u2014 directory-level watch",
+   "host": "HackerOne",
+   "platform": "hackerone",
+   "official_url": "https://hackerone.com/opportunities/all",
+   "status": "watch-only \u2014 directory-level, program selection pending",
+   "window": "Rolling directory; each program controls its own window and policy",
+   "dates": {},
+   "prizes": {
+    "per_program": "Bounty amounts and eligibility are program-specific; amounts are listed per program",
+    "source": "https://www.hackerone.com/bug-bounty-programs (fetched 2026-12-09)"
+   },
+   "triggers": [
+    "Owner selects a specific program for internal review",
+    "Selected program scope, eligibility, reporting policy, or reward terms change"
+   ],
+   "fit_angle": "Directory-level watch only; a specific program and its current authorized scope must be selected before any research is considered.",
+   "gates": "Owner-selected program; review its live scope, eligibility, reporting policy, and reward terms before considering participation.",
+   "source": "HackerOne official Bug Bounty Programs page and opportunities directory, fetched 2026-12-09",
+   "moniker": null
   }
  ],
  "architecture": {

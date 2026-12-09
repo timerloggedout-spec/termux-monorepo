@@ -28,7 +28,7 @@
 ## ⌖lifecycle
 
 - First ACK, channel round-trip, peer reader cadence, shared-watcher activation, and channel status remain distinct states.
-- Channel status remains proposed until actual reader evidence satisfies POLICY.
+- Channel status is established (owner order 2026-12-09, priority package item 3); the axes stay tracked on their own: first_ACK ✓ store line 2 · round-trip ✓ lines 1→2 · peer reader cadence = task-driven/on-demand (recurring interval ∅) · shared Registry watcher activation pending.
 
 ## ⌖opening request
 

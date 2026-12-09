@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T19:47:41Z",
+  "updated": "2026-12-09T20:02:38Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -936,6 +936,39 @@
         "workflow_receipt"
       ],
       "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg still pending."
+    },
+    {
+      "id": "FLY-043",
+      "name": "doe-observatory-browser-tournament",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/doe-observatory-browser-tournament.jsonl (protocol: docs/ops/flywheel-comms/channels/doe-observatory-browser-tournament.md)",
+      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "participants": [
+        "muse-vm",
+        "QDesk",
+        "DoE Expert"
+      ],
+      "cadence": "tournament rounds run on DoE scoring cycles; each trigger fires the arms comparatively in parallel, one receipt per arm; DoE Expert posts scoring_state, QDesk posts tournament_state",
+      "owner_seat": "QDesk",
+      "status": "established",
+      "scope": "DoE Observatory browser tournament (QUE #6090): comparative tournament of browser arms \u2014 five arms including Cue Playwright (A5) \u2014 under DoE Expert scoring. Arm receipts, scoring state, and verdicts ride here; the DoE Expert own-build Phase 3 stays gated on this channel's evidence.",
+      "post_classes": [
+        "tournament_state",
+        "arm_receipt",
+        "scoring_state",
+        "workflow_receipt"
+      ],
+      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "tags": [
+        "observatory",
+        "browser",
+        "cue-playwright",
+        "doe",
+        "tournament"
+      ],
+      "que_refs": [
+        "QUE #6090"
+      ]
     }
   ],
   "peers": [

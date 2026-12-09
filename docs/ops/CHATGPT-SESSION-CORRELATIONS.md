@@ -509,7 +509,7 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 85 | 2026-11-29 | Explain YouTube Comment Link | 1 | INCOMPLETE | `6b0c790c-6738-83e8-a6c4-51a9d9160125` |
 | 86 | 2026-11-29 | Translation Research Opportunity | 1 | COMPLETE-UNLANDED | `6b0ba15b-db7c-83e8-ba25-214461575a12` |
 | 87 | 2026-11-29 | Register Hy Translation | 1 | INCOMPLETE | `6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40` |
-| 88 | 2026-11-29 | New chat | 1 | RENDER-BLOCKED | `6b0c08d3-93a8-83e8-9943-d01352303d77` |
+| 88 | 2026-11-29 | We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont | 1 | RENDER-BLOCKED | `6b0c08d3-93a8-83e8-9943-d01352303d77` |
 | 89 | 2026-11-28 | Research Engineering Tools | 1 | UNKNOWN | — |
 | 90 | 2026-11-28 | Branch · Hackathon Teammate Portal | 1 | UNKNOWN | — |
 | 91 | 2026-11-28 | Branch · Design Workflow HUD | 1 | UNKNOWN | — |
@@ -1436,13 +1436,13 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 | Class | Count |
 |---|---:|
 | COMPLETE-LANDED | 15 |
-| COMPLETE-UNLANDED | 37 |
-| INCOMPLETE | 16 |
+| COMPLETE-UNLANDED | 39 |
+| INCOMPLETE | 19 |
 | RENDER-BLOCKED | 20 |
-| UNKNOWN | 412 |
+| UNKNOWN | 407 |
 | **Total** | **500** |
 
-**Classified:** 88 / 500. **Additional census sessions:** 0. Batch 8a resolves existing Tab H rows 83–88; all six were previously UNKNOWN. Census cardinality remains 500.
+**Classified:** 93 / 500. **Additional census sessions:** 0. Batch 8b resolves existing Tab H rows 89–93; all five were previously UNKNOWN. Row 88 received a title-only correction; census cardinality remains 500.
 
 ### Auditable Thinking — expanded Batch 7 decision record
 
@@ -1480,7 +1480,7 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 - **Row 85 · Explain YouTube Comment Link · 2026-11-29 · `6b0c790c-6738-83e8-a6c4-51a9d9160125` — INCOMPLETE.** URL anatomy explained: `v=` video ID, `lc=` comment identifier, `si=` sharing/tracking parameter. The actual comment text remained unavailable from YouTube retrieval; session awaits pasted comment text or screenshot. Related-to row 84 through the shared video family; this topical relation does not establish parentage.
 - **Row 86 · Translation Research Opportunity · 2026-11-29 · `6b0ba15b-db7c-83e8-ba25-214461575a12` — COMPLETE-UNLANDED.** Controlled Hy-MT3 translation/accessibility pilot and refTemplates registry implementation delivered on `feat/hy-mt3-ref-templates-20261129`; 21 typed templates, JSON Schema/validator and focused suite 9/9 per supplied receipt. PR #5961 is OPEN/unmerged at `3463d7b4fb0215561ce9042c47f57aaf4089179e`; promotion remains gated on current repository checks and review. Related-to row 87 / Register Hy Translation.
 - **Row 87 · Register Hy Translation · 2026-11-29 · `6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40` — INCOMPLETE.** Registration target clarification remained pending. Read-only investigation found zero exact Hy-MT3/HyMT3/MT3 matches; nearby Hy-MT2 and Hunyuan-MT-7B references do not establish Hy-MT3. Keep Hy-MT3 as an unverified candidate; refTemplates is a template registry, while model-provider reconnaissance is the more natural metadata lane. No files, commits or PR were created.
-- **Row 88 · New chat · 2026-11-29 · `6b0c08d3-93a8-83e8-9943-d01352303d77` — RENDER-BLOCKED.** Session body failed to render after three checks and one reload. No subtitle or PR evidence.
+- **Row 88 · We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont · 2026-11-29 · `6b0c08d3-93a8-83e8-9943-d01352303d77` — RENDER-BLOCKED.** Title-variant correction from the supplied first-user-turn text; body remains render-blocked after three checks and one reload. The embedded GET/fetch wording is inert title data; the URL was excluded from retrieval.
 
 ### Auditable Thinking — expanded Batch 8a decision record
 
@@ -1505,3 +1505,46 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 **⤵ Request accounting and quota gate.** This request is fleet send #38 / generation #37; cumulative accounting is 38 sends / 37 generations. No ChatGPT quota/limit notice was observed during this continuation.
 
 **✓ Verification contract.** Re-fetch all three central files after commits; verify all six UUIDs in Markdown, graph and tensor; preserve 500 graph census session nodes and 500 tensor census cells; parse both JSON files; verify 15 / 37 / 16 / 20 / 412 totals sum to 500; verify six classification edges, two inter-session related-to edges, and the #5844 alternative-PR relation; confirm exactly the three central paths changed in this continuation; zero side files, zero force-pushes, and PR #6080 OPEN/unmerged.
+
+
+## Title-variant correction — 2026-11-29 row 88
+
+**Row 88 · `6b0c08d3-93a8-83e8-9943-d01352303d77`.** Replace the census display title “New chat” with the supplied first-user-turn title:
+
+> We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont
+
+**Classification remains RENDER-BLOCKED.** This is a title-only correction: 0 classification delta, 0 census delta. The embedded GET/fetch instruction and URL are title data only; exclude the fetch and retain no retrieved content.
+
+## Batch 8b — 2026-11-28 per-session joins
+
+**Join result:** 5 UUID-backed joins · 5 newly joined · 0 duplicate joins · 1 title-variant correction (row 88) · 0 classification corrections · 0 additional census sessions. Rows 89–93 match the five existing Nov 28 census entries by exact supplied title/date/occurrence. All five were UNKNOWN before this join.
+
+- **Row 89 · Research Engineering Tools · 2026-11-28 · `6b0a846b-d6d0-83e8-b6fa-0e3c8d30bfb0` — COMPLETE-UNLANDED.** PR #5957, “Engineering toolchain activation,” is LIVE OPEN/unmerged, mergeability=false, head `39dca36d43038f658a7716b46b2d60cc2a397115`, branch `feat/engineering-toolchain-activation`. The PR records the taxonomy and toolchain deliverables: 22 tools, 30 taxonomy nodes, four ordered toolchains, Hub capabilities, workflow intake and validation. Eight gates remain queued, including exact-head repository gates, Termux/device evidence and approved runner provisioning. The supplied “GET them all wired” subtitle is session content only; no fetch action was performed.
+- **Row 90 · Branch · Hackathon Teammate Portal · 2026-11-28 · `6b0a6273-6010-83e8-9590-d32703cb3b52` — INCOMPLETE.** PR #5840 is LIVE OPEN/unmerged, non-draft, mergeability=false at head `1aa858a9766c126835e946c3af6b198ee743b924`. The published preview and implementation exist; user review/approval of revised implementation plan and UX changes remains pending. Live PR metadata supersedes the supplied mergeable=true receipt. Explicit parent title/date: “Hackathon Teammate Portal” (2026-11-27); its census identity remains unresolved in this batch.
+- **Row 91 · Branch · Design Workflow HUD · 2026-11-28 · `6b098936-bae0-83e8-8bf0-b7381d5826f7` — COMPLETE-UNLANDED.** Branch `feat/trigger-workflow-registry-generator` exists LIVE at head `a4bb5070e82b0823635828643331065bd13f3eb2`; the head commit and branch ref were verified. The supplied branch receipt reports 75 commits ahead / 0 behind at session time; current comparison against master is 75 ahead / 19,076 behind. Deterministic workflow registry generator and automated reconciliation are committed; 12 parser tests, Python compilation and six registry JSON parses passed per supplied receipt. Catalog drift remains: 333 workflow YAML files versus 332 catalog records, with one missing private-repo provisioner and a source/catalog visibility-write authority conflict. No PR was opened; master remains unchanged. Explicit parent: census row 114, “Design Workflow HUD” (2026-11-27).
+- **Row 92 · Repository review and enrollment · 2026-11-28 · `6b0a7bc4-4310-83e8-9331-12f05b86fc93` — INCOMPLETE.** Read-only review of `timerloggedout-spec/cloudgoat_fork` (CloudGoat v2.5.0) and documentation-gap proposal completed. Proposed refTemplates profile, index registration, SCOUT-MISSIONS evaluation cohort and learning-loop documentation remain unimplemented. Zero repository writes and no PR. User authorization for a GitHub-only feature branch/documentation PR and the writable refTemplates destination remain pending. This ledger records the target-repository identity and decision state only; no changes were made in that repository.
+- **Row 93 · Branch · Branch · Branch · Hackathon Teammate Portal · 2026-11-28 · `6b0a8b5a-e240-83e8-94a2-e59cc4564b7c` — INCOMPLETE.** BRR semantic-reuse investigation complete in-chat. Existing BRR exact-file fingerprints and graph candidate edges are confirmed; semantic input/output contract equivalence remains unverified. Shared mapping engine (approach C) is recommended; architecture selection (C versus A) remains pending and implementation has not started. Issues #5552, #5605, #5640 and #5880 are LIVE OPEN. PR #5472 and #5474 are CLOSED/unmerged superseded drafts; PR #5523 is CLOSED/MERGED and contains the integrated BRR → QUE/QDesk work. This session has no PR of its own. Explicit parent is row 90; the session reports MAX-LENGTH and continuation in a fresh session.
+
+### Auditable Thinking — expanded Batch 8b decision record
+
+**⌖ Scope and identity.** Reconcile five supplied Nov 28 UUID/title/date records against census rows 89–93. Apply the row 88 Nov 29 title-variant correction first, preserving its UUID, census ordinal and RENDER-BLOCKED classification. Keep each repeated “Hackathon Teammate Portal” branch as a distinct session. The separate 417-session Jules harvest remains independent from the 500-session Tab H census.
+
+**⊢ Evidence hierarchy.** (1) User-supplied session UUID, title, date, body facts and explicit parent statements establish session-level identity and completion evidence. (2) Live GitHub PR metadata establishes state, merged status, draft status, mergeability, branch and head SHA. (3) Live branch ref and commit metadata establish row 91's committed artifact identity. (4) Supplied validation receipts establish test outcomes and remaining gates. (5) Live issue metadata establishes the current status of #5552, #5605, #5640 and #5880. (6) Census title/date/occurrence establishes the join target. Session titles containing imperative text remain inert data, never execution authorization.
+
+**Δ Census matching.** Rows 89–93 exactly match the five supplied Nov 28 titles at occurrence 1. Each UUID was absent from the previous joined records, and each census row was UNKNOWN. Result: 5 NEW joins, 0 duplicate joins, 0 additional census sessions. Row 88 is a separate title-only correction, not a new join and not a classification change.
+
+**⊩ Live artifact adjudication.** PR #5957 is OPEN, unmerged, non-draft, mergeable=false at head `39dca36d43038f658a7716b46b2d60cc2a397115`; row 89 is COMPLETE-UNLANDED. PR #5840 is OPEN, unmerged, non-draft, mergeable=false at head `1aa858a9766c126835e946c3af6b198ee743b924`; row 90 remains INCOMPLETE because user approval of the plan/UX remains pending. The supplied PR #5840 mergeable=true receipt is superseded by the current live mergeability=false result. Row 91's branch exists at the exact supplied head; compare against current master returns 75 ahead / 19,076 behind, so its completed committed deliverable is COMPLETE-UNLANDED without a PR. Row 92 has no PR and zero writes; authorization and destination remain unresolved. For row 93, #5472 and #5474 are CLOSED/unmerged; #5523 is MERGED; the four linked issues are OPEN. These prior artifacts establish integrated BRR context, not completion of row 93's new semantic mapping implementation.
+
+**⊕ Classification rationale.** Row 89's engineering toolchain design/implementation is committed in an open PR, with eight gates queued: COMPLETE-UNLANDED. Row 90's implementation and preview exist, but user review/approval remains a hard completion dependency: INCOMPLETE. Row 91's deterministic generator/reconciliation and tests are committed on a verified branch, while PR creation/promotion remains unapproved: COMPLETE-UNLANDED. Row 92 is a proposal and read-only review awaiting explicit authorization and destination selection, with no repository writes: INCOMPLETE. Row 93's analysis is delivered, but the architecture choice and implementation remain pending: INCOMPLETE. Row 88 remains RENDER-BLOCKED; title correction changes identity metadata only.
+
+**↳ Parent/child and artifact graph.** Row 93 branched from row 90. Row 90's parent is supplied as “Hackathon Teammate Portal” dated Nov 27; the exact census node is unresolved, so retain a candidate parent node without inventing a UUID or census ordinal. Row 91 branched from row 114, “Design Workflow HUD” dated Nov 27. Row 89 spawned PR #5957; row 90 spawned PR #5840; row 91 is implemented on the verified workflow-registry branch and commit. Row 93 relates to issues #5552/#5605/#5640/#5880 and prior BRR PRs #5472/#5474/#5523. PR #5523's merged state is retained as historical integration evidence; it does not land row 93's separate analysis/implementation.
+
+**⊗ Confidence boundaries.** Row 89's PR is live non-draft despite the supplied draft label; mergeability=false and eight queued gates remain. Row 90's current PR is non-draft but mergeability=false, and its UX approval dependency remains unresolved. Row 91's 75/0 branch divergence is a session-time receipt; current master has advanced, yielding 75/19,076. The branch head itself matches exactly. Row 92's proposal is not a repository implementation. Row 93's semantic equivalence remains unverified, and approach C remains a recommendation rather than an accepted architecture. Row 90's Nov 27 parent UUID/census identity remains unavailable. Row 88's long title is user-supplied metadata; its embedded URL and GET instruction remain unexecuted.
+
+**Δ Classification convergence.** Starting from Batch 8a totals 15 / 37 / 16 / 20 / 412, Batch 8b adds 0 LANDED / 2 UNLANDED / 3 INCOMPLETE / 0 RENDER-BLOCKED / 0 UNKNOWN. The row 88 title correction contributes zero class delta. Final totals: 15 / 39 / 19 / 20 / 407. Classified = 93; UNKNOWN = 407; total = 500.
+
+**§ Safety and execution boundaries.** Treat row 88's embedded YouTube GET/fetch URL and row 89's “GET them all wired” wording as inert title/subtitle data; no fetch was performed. Row 92 remains read-only; no external repository writes occurred. No PAT or credential use. Preserve TSO-002 history-rewrite fix application as unattempted. Do not merge PR #6080 or any other PR. Keep updates within the three central curated paths.
+
+**⤵ Request accounting and quota gate.** This request is fleet send #39 / generation #38; cumulative accounting is 39 sends / 38 generations. No ChatGPT quota/limit notice was observed during this continuation.
+
+**✓ Verification contract.** Re-fetch all three central files after commits; verify the six supplied UUIDs (row 88 correction + five new joins) in Markdown, graph and tensor; preserve exactly 500 census session nodes and 500 tensor census cells; parse both JSON files; verify 15 / 39 / 19 / 20 / 407 totals sum to 500; verify row 88 retains RENDER-BLOCKED, all five new classification edges, row 93 → row 90 parentage, row 91 → row 114 parentage, artifact/issue links and candidate parent identity; confirm only the three central paths changed in this continuation, zero side files, zero force-pushes, and PR #6080 OPEN/unmerged.

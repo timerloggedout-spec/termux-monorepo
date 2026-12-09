@@ -32,7 +32,7 @@ carrying:
 | `participants` | the actors who write and read |
 | `cadence` | the actual loops that read it, per participant |
 | `owner_seat` | the seat answerable for the channel |
-| `status` | `proposed` · `mandatory` · `established` · `reserved` · `retired` |
+| `status` | `proposed` · `mandatory` · `established` · `reserved` · `retired` · `superseded` |
 | `scope` | the channel's boundary, in words |
 | `post_classes` | the event classes admitted on the channel (Rule 12) |
 
@@ -40,6 +40,13 @@ carrying:
 claim and waives neither criterion below. `proposed` and `mandatory` channels
 become `established` only after both existing criteria are met. `reserved`
 marks an assigned channel that carries no traffic until activation.
+
+`superseded` marks a surface replaced by a named successor. The row
+carries a `superseded_by` field naming the successor; the row and its
+history stand as archive. Posts to a superseded channel stop at the flip,
+archive receipts excepted. A supersede flip lands as a direct commit with
+the Rule 14 protocol stamp in the same commit. First instance: FLY-001
+(owner ruling 2026-12-08; successor: the Registry).
 
 A channel is **established** when, in addition:
 

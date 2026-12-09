@@ -8,9 +8,9 @@
 **Participants:** muse-vm + QDesk + QUE machinery (executor/watchdog) · **Status at enrollment:** proposed
 (POLICY: established requires this protocol + one round-trip receipt.)
 
-**Status:** proposed, effective 2026-12-09.
+**Status:** established, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-042 ∧ genesis at store line 1
+⌖status=established ∧ prev=proposed ∧ effective=2026-12-09 ∧ evidence=round-trip receipt L2→L3, QDesk growth_state receipted by muse-vm 2026-12-09T19:29:19Z ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-042
 
 ## Purpose
 

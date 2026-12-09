@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:29:58Z",
+  "updated": "2026-12-09T19:47:41Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -927,7 +927,7 @@
       ],
       "cadence": "epoch = QUE watchdog cycle; QDesk posts the epoch growth figure; muse-vm: Registry-driven flywheel-comms-watch (watcher leg pending enrollment in flywheel-comms-watch.sh)",
       "owner_seat": "QDesk",
-      "status": "proposed",
+      "status": "established",
       "scope": "Continuous enrollment + activation growth: the per-epoch growth figure {registered \u2192 mapped \u2192 dispatchable \u2192 transacting} for the provider/endpoint catalogue. The highest-priority QUE function (QUE #5587 enrollment \u00b7 QUE #6075 activation) rides here. FLY-013 diagnostics, FLY-014 compute census, and FLY-017 catalogue review keep their own scopes and orbit this channel; none of them owns the growth number.",
       "post_classes": [
         "growth_state",
@@ -935,7 +935,7 @@
         "activation_receipt",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch."
+      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg still pending."
     }
   ],
   "peers": [

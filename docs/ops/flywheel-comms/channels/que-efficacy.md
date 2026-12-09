@@ -2,7 +2,9 @@
 
 **Purpose:** QUE operational performance efficacy: per-epoch conversion counters, sweep effectiveness, claim-order state.
 
-**Status:** proposed.
+**Status:** established, effective 2026-12-09.
+
+⌖status=established ∧ prev=proposed ∧ effective=2026-12-09 ∧ evidence=owner order 2026-12-09 (priority package item 1) ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-012
 
 - Store: `que-efficacy.jsonl` beside this doc.
 - Program of record: QUE #5646.

@@ -2986,7 +2986,7 @@ Fleet send **#61** / generation **#59**. Carry-forward quota gate: **CLEAR**; th
 | 226 | 6b019ec7-c68c-83e8-895e-21cde3e9936d | 11-21 | Nov 21 05:38 | **COMPLETE-LANDED** | PR #5746 |
 | 227 | 6b0177dc-5084-83e8-97c8-3d8e69ddc607 | 11-21 | First-turn date unverified (MAX-LENGTH) | **COMPLETE-UNLANDED** | PR #5743 |
 | 228 | 6b018fb7-dd84-83e8-87aa-9c5ffcc1a7ea | 11-21 | Nov 21 04:34 | **COMPLETE-UNLANDED** | PR #5741 |
-| 229 | 6b01409f-5733-83e8-b940-1ee6e5387bab | 11-21 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 229 | 6b01409f-5733-83e8-b940-1ee6e5387bab | 11-21 | First-turn date unverified | **COMPLETE-UNLANDED** | — |
 
 ### Session joins and dispositions
 
@@ -3000,7 +3000,7 @@ Fleet send **#61** / generation **#59**. Carry-forward quota gate: **CLEAR**; th
 
 **228 — New chat (actual title: “BioFeedBack *brain.* && CNS graph [charted] feeds like EEG activity. Implement --continue”).** One turn/one complete reply. BioFeedback trace added at src/biofeedback/activity_trace.py and docs/ops/biofeedback-activity-trace.md; rendered in docs/ops/brain-cns-graph.html and wired as a chart feed carrying time, source and value; registered as an app feature. PR #5741 created open/unmerged. Repo gate, Termux smoke, PR scope guard and local JS renderer test passed; Vercel build-rate limit; DO Statement Style found two nonconforming commit subjects and clean successor-branch history correction was in progress. ArchWiz dangling-reference census reported 81 repo-wide findings, none in feature files. Live #5741 OPEN, merged=false, draft=true, mergeable=false; PR body marks it superseded by #5742. Preserve COMPLETE-UNLANDED. Related rows 170, 171, 185, 187, 189; PRs #5709/#5713.
 
-**229 — List Ranking Versions.** Three checks plus one reload left conversation body unrendered; page displayed only Loading ChatGPT conversation and blank body. A later reopen may render it; preserve render history. Census Nov 21 retained; first-turn timestamp unverified. No PR known; no related edges supplied.
+**229 — List Ranking Versions.** Batch 19 render history: three checks plus one reload left the body blank, showing only “Loading ChatGPT conversation.” Later re-open at 2026-12-09 12:34 UTC rendered the complete three-turn conversation. Turn 1 contrasted QUE task ranking (live que-task-rank/v1; v3-compounding shadow candidate in PR #5616) with PCDOE-008 compounding prioritization (v2–v6; latest PR #5708); v7, DOE-ranking-comparison.md, and que-task-rank/v7 remained unverified, with feed-to-Desk audit gaps, PR #5622’s ranked_dispatches proposal, legacy desk.html sorting, and a stale DoE dashboard feed. Turn 2’s master audit confirmed v7 unverified, scripts/que/task_ranking.py still at v1, v3 and PCDOE v6 candidate files absent, issue #5546 identifying v1 as control and v2 as shadow-only, and queue feed rank_method=que-task-rank/v1 (latest generation 2026-11-21T10:26:53Z). Turn 3 confirmed ops/doe/ranking_v7.md absent from master and no code-search match; git history remains the next check. Three complete replies; read-only; no PR. First-turn date remains unverified; census Nov 21 retained. Related rows 213, 224 and 231; PRs #5616, #5708, #5622; issue #5546.
 
 ### Date, classification and census reconciliation
 
@@ -3065,3 +3065,106 @@ Fleet send **#62** / generation **#60**; cumulative **62 sends / 60 generations*
 ### Next batch
 
 **Next census tail:** rows 230–235, pending firsthand session joins.
+
+
+## Batch 20 — Nov 20 rows 230–235 + row 229 reopen correction
+
+### Row 229 correction — List Ranking Versions
+
+**Δ Classification:** RENDER-BLOCKED → COMPLETE-UNLANDED. The original three-check / one-reload failure remains in the render history. A later re-open at **2026-12-09 12:34 UTC** rendered the full body: three user turns and three complete assistant replies. First-turn date remains unverified; census Nov 21 remains unchanged. No PR; repository interaction was read-only.
+
+The rendered conversation reconciles two ranking lineages:
+- **QUE task ranking:** live que-task-rank/v1; v3-compounding remained a shadow candidate in PR #5616. No v7 branch, DOE-ranking-comparison.md, or que-task-rank/v7 was located. Feed-to-Desk audit gaps remained; PR #5622 proposed ranked_dispatches; desk.html still used legacy dispatch sorting; the DoE dashboard feed was stale (2 Nov).
+- **PCDOE-008 compounding prioritization:** versions v2 through v6; latest PR #5708 on feat/pcdoe-008-compounding-prioritization-v6.
+- **Master audit:** v7 remained unverified on master; scripts/que/task_ranking.py still contained v1; v3 and PCDOE v6 candidate files were absent. Issue #5546 identified v1 as control and v2 as shadow-only. Queue feed rank_method was que-task-rank/v1, latest generation 2026-11-21T10:26:53Z.
+- **Exact-path audit:** ops/doe/ranking_v7.md was absent from master; ops/doe/ contained component-registry.json and settings-register.json; code search returned no ranking_v7 match. Git history is the next verification step.
+
+Related rows 213, 224 and 231; PRs #5616, #5708 and #5622; issue #5546. Render history is preserved as two observations: initial render-blocked, later full render. Classification follows the later complete evidence.
+
+### Correlation table
+
+| Row | Session UUID | Census date | First-turn evidence | Classification | Primary artifact |
+|---:|---|---|---|---|---|
+| 230 | 6b00b499-2434-83e8-a8b6-776b06f5d308 | 11-20 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 231 | 6afd7fb0-22cc-83e8-8fb6-0f5371295df8 | 11-20 | No turn rendered; date unverified | **RENDER-BLOCKED** | — |
+| 232 | 6b00820b-0b48-83e8-b890-a60301a98fe2 | 11-20 | Nov 20 09:23 | **COMPLETE-UNLANDED** | PR #5725 |
+| 233 | 6b0079d1-c398-83e8-8b65-61abdf5c755b | 11-20 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 234 | 6b001b22-8888-83e8-bee5-9f606d23eb9b | 11-20 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 235 | 6b007138-c5b0-83e8-a3dd-11349052104a | 11-20 | Nov 20 08:12 | **COMPLETE-LANDED** | commit 2e7d5f1b49469158d67f1ba2445de8641c1219e2 |
+
+### Session joins and dispositions
+
+**230 — Integrate CockroachDB mesh.** Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. Preserve RENDER-BLOCKED with a later-reopen opportunity. Parent of row 168 (Branch · Integrate CockroachDB mesh). PR #5815 belongs to child row 168 and remains attributed to that child only; row 230 has no PR. Census Nov 20; first-turn date unverified.
+
+**231 — Compare Queue Scoring Models.** Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. The “Context window full” max-length banner is visible, while zero turns rendered; classification follows render state. Preserve RENDER-BLOCKED and the later-reopen opportunity. QUE ranking workstream: rows 213, 224 and 229. Census Nov 20; first-turn date unverified.
+
+**232 — Add Hackathon Source.** One user turn and one complete reply. Fri Nov 20 09:23 request: Agent Stack 48 discovery and registration under Challenge OSINT. Registered as C13 in ops/challenge/coordinator.json: Challenge Agent Stack 48; Organizer Agent Stack; start 2026-11-01; end 2026-12-15; status open. Six files changed across the coordinator, challenge log, intake proposal and proposal registry. PR #5725 “Agent Stack 48 ingestion” was OPEN/unmerged at session time. Registration and submission remain unclaimed; the submission itself has no PR. Repo gate, Termux smoke and proposal lifecycle were queued; official-page snapshot awaited promotion. Next gates: review #5725, promote the official-page snapshot, and establish a submission claim. Related rows 135, 137, 145, 155, 207, 209, 237 and 239; row 160; PR #5725. First turn Nov 20 09:23; no date correction.
+
+**233 — New chat (dup 11/11).** UUID-based identity check; the generated duplicate label is mutable and the UUID is the stable key. Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. Preserve RENDER-BLOCKED and later-reopen possibility. Census Nov 20; first-turn date unverified; no PR known.
+
+**234 — Validate Jules Usage.** Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. Preserve RENDER-BLOCKED and later-reopen possibility. Jules workstream relationship to row 226 (Repository Provisioning Workflow); the 417-session Jules harvest remains a separate corpus. Census Nov 20; first-turn date unverified; no PR known.
+
+**235 — Add DoE Rust Repository.** One user turn and one complete reply. Fri Nov 20 08:12 request registered timerloggedout-spec/rust-zero-drift_fork as a first-class DoE experimental subject. Five repository changes landed directly on master: docs/ops/DOE-FAMILY.md; docs/integrations/capability-opportunity-graph.json (CEEL capability node and relationship); experiments/doe/rust-zero-drift-evolution/DESIGN.json (preregistered 16-cell factorial design); experiments/doe/rust-zero-drift-evolution/README.md; and the sample protocol alignment in DESIGN.json. Latest implementation commit: 2e7d5f1b49469158d67f1ba2445de8641c1219e2. GitHub compare against current master returned that exact commit as the merge base, proving it is an ancestor of master. Direct-to-master therefore qualifies as COMPLETE-LANDED.
+
+The 2⁴ design covers compiler guardrails, domain modeling, verification and architecture, with 16 treatment combinations, task-family/difficulty blocking, and family evidence gates. Intake recorded All Rights Reserved licensing (public inspection permitted; reuse/derivative republication requires written permission) and a Cargo.toml provenance discrepancy (PNWcoastie/rust-zero-drift versus the fork URL). Source inspection, candidate registration, CEEL graph update and JSON integrity passed; DoE admission, automated Rust runner, experimental dispatch, results and culling remain pending. Related rows 195, 198, 199, 211, 214, 218, 220 and 229; rust-zero-drift_fork; CEEL. First turn Nov 20 08:12; no date correction.
+
+### Batch tally and census reconciliation
+
+- Six new joins; zero duplicate joins; zero date corrections.
+- New-join tally: **1 COMPLETE-LANDED / 1 COMPLETE-UNLANDED / 0 INCOMPLETE / 4 RENDER-BLOCKED / 0 UNKNOWN**.
+- Row 229 correction: **RENDER-BLOCKED −1 / COMPLETE-UNLANDED +1**.
+- Cumulative date corrections: **17**; cumulative classification corrections: **3**.
+- Census additions: **0**; census remains **500**. Jules harvest remains a separate **417**.
+
+| Classification | Before | Batch 20 joins Δ | Row 229 correction Δ | After |
+|---|---:|---:|---:|---:|
+| COMPLETE-LANDED | 30 | +1 | 0 | **31** |
+| COMPLETE-UNLANDED | 94 | +1 | +1 | **96** |
+| INCOMPLETE | 45 | 0 | 0 | **45** |
+| RENDER-BLOCKED | 42 | +4 | −1 | **45** |
+| UNKNOWN | 289 | −6 | 0 | **283** |
+| **Total** | **500** | **0** | **0** | **500** |
+
+Classified: **217/500 (43.4%)**.
+
+### Live GitHub lifecycle and landing evidence
+
+| Artifact | State | Merged | Mergeable | Head / landing evidence |
+|---|---|---:|---:|---|
+| PR #5725 | OPEN | false | false | e91a77657900cdc5fbd63c1ee633b3626889de31 |
+| PR #6080 | OPEN | false | live value recorded in final verification | branch head updated by this batch |
+| Row 235 commit | master ancestor | — | — | 2e7d5f1b49469158d67f1ba2445de8641c1219e2 is the exact merge-base ancestor of current master |
+| PR #5815 | OPEN | false | false | child row 168 only; no row 230 attribution |
+
+merged=false governs over any populated merge-commit metadata. No PR was merged by this batch.
+
+### Auditable Thinking — expanded Batch 20 decision record
+
+**⌖ Scope and identity.** Apply the row 229 correction before six new joins. Match every session by its supplied UUID and census ordinal; duplicate titles such as “New chat” remain distinct sessions. Keep the census at 500 and the Jules harvest at 417 as separate populations. Restrict repository writes to the three authorized correlation artifacts.
+
+**⊢ Evidence hierarchy.** Firsthand rendered conversation evidence governs completed-turn counts and task summaries. The supplied three-check / one-reload observations govern RENDER-BLOCKED classification when no body renders. A max-length banner alone does not establish INCOMPLETE; row 231 has zero rendered turns and therefore remains RENDER-BLOCKED. For row 229, the later full render supersedes the earlier render failure for current classification while preserving both observations. GitHub PR metadata governs PR lifecycle; direct master ancestry governs row 235 landing. Census date remains Nov 20 for rows 230–235; first-turn timestamps remain explicitly unverified except rows 232 and 235.
+
+**⊩ Classification decisions.**
+- Row 229 → COMPLETE-UNLANDED: three complete replies, read-only repository audit, no PR.
+- Rows 230 and 231 → RENDER-BLOCKED: three checks plus one reload; body blank. Row 231’s banner is ancillary evidence only.
+- Row 232 → COMPLETE-UNLANDED: one complete reply; PR #5725 open and merged=false.
+- Rows 233 and 234 → RENDER-BLOCKED: three checks plus one reload; body blank.
+- Row 235 → COMPLETE-LANDED: commit is an ancestor of master; direct-to-master landing is valid evidence.
+
+**Δ Arithmetic.** Start 30 / 94 / 45 / 42 / 289. Six joins move one UNKNOWN to COMPLETE-LANDED, one UNKNOWN to COMPLETE-UNLANDED, and four UNKNOWN to RENDER-BLOCKED. The row 229 correction then moves one RENDER-BLOCKED to COMPLETE-UNLANDED. Final counts are 31 / 96 / 45 / 45 / 283; sum = 500; classified = 217; 217 ÷ 500 = 43.4%. Date corrections remain 17; classification corrections rise to 3.
+
+**⋈ Relationship reconciliation.** Row 229 connects to rows 213, 224 and 231, PRs #5616/#5708/#5622, and issue #5546. Row 230 is parent-of row 168; PR #5815 remains linked through child row 168 only. Row 231 connects to rows 213, 224 and 229. Row 232 connects to rows 135, 137, 145, 155, 207, 209, 237, 239 and 160, plus PR #5725. Row 233 has no supplied edges. Row 234 connects thematically to row 226. Row 235 connects to rows 195, 198, 199, 211, 214, 218, 220 and 229, the Rust experimental subject, its master commit, and CEEL.
+
+**⊗ Confidence and boundary controls.** Preserve the distinction between session completion and artifact landing. PR #5725 remains unmerged, so row 232 stays COMPLETE-UNLANDED. Row 230’s parent relationship does not transfer child PR #5815. Row 235’s direct-master evidence is independently proven by GitHub compare ancestry; pending experiment execution gates do not reverse the completed repository registration. Row 229’s v7 conclusions remain “unverified,” with git history identified as the next check. The four render-blocked rows retain explicit re-open opportunities rather than speculative outcomes.
+
+**§ Write and verification controls.** Commit Markdown → graph JSON → tensor JSON sequentially, one file per commit, on chatgpt/session-correlation. Preserve fast-forward ancestry and the existing fourth PR artifact. Verify every new UUID exactly once per file, row 229’s correction, all requested edges, JSON parsing, census arithmetic, single-file commit scope, final branch head and live PR #6080 metadata. No merge action is in scope.
+
+**⤵ Result.** Six joins + one classification correction; 31 / 96 / 45 / 45 / 283; 217/500 (43.4%); 17 cumulative date corrections; three cumulative classification corrections; no census additions.
+
+### Request accounting and quota gate
+
+Fleet send **#64** / generation **#62**; cumulative **64 sends / 62 generations**. Quota gate: **CLEAR** — no quota/limit notice reported through send #63 or this send. GitHub mergeability and reviewer/check capacity remain separate repository gates.
+
+### Next batch
+
+**Nov 20 census continuation:** rows 236 onward, pending firsthand session joins.

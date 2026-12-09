@@ -5,7 +5,7 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
-    "join_batch": "per-session-join-batch-7"
+    "join_batch": "per-session-join-batch-8a"
   },
   "coverage": {
     "status": "partial",
@@ -5206,13 +5206,25 @@
         "date": "2026-11-29",
         "title": "Reconcile Branches",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Session details supplied; PR #5964 live OPEN/unmerged; reconciliation diagnosis and plan complete, promotion pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0c0e25-e108-83e8-b1d7-7e44969453d0",
+          "title": "Reconcile Branches",
+          "date": "2026-11-29",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5964"
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 83,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0c0e25-e108-83e8-b1d7-7e44969453d0",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5964"
+        ],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -5226,13 +5238,23 @@
         "date": "2026-11-29",
         "title": "Replicate Experimental History",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Session design deliverable complete; source video extraction and implementation remain pending; no PR.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0c89b2-35fc-83e8-b71d-0e268661b402",
+          "title": "Replicate Experimental History",
+          "date": "2026-11-29",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 84,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0c89b2-35fc-83e8-b71d-0e268661b402",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -5246,13 +5268,23 @@
         "date": "2026-11-29",
         "title": "Explain YouTube Comment Link",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "URL anatomy explained; actual comment text unavailable; user input required to complete interpretation.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0c790c-6738-83e8-a6c4-51a9d9160125",
+          "title": "Explain YouTube Comment Link",
+          "date": "2026-11-29",
+          "classification": "INCOMPLETE",
+          "artifact": null
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 85,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0c790c-6738-83e8-a6c4-51a9d9160125",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -5266,13 +5298,25 @@
         "date": "2026-11-29",
         "title": "Translation Research Opportunity",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Implementation and focused tests reported complete; PR #5961 live OPEN/unmerged; promotion pending checks/review.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0ba15b-db7c-83e8-ba25-214461575a12",
+          "title": "Translation Research Opportunity",
+          "date": "2026-11-29",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5961"
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 86,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0ba15b-db7c-83e8-ba25-214461575a12",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5961"
+        ],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -5286,13 +5330,23 @@
         "date": "2026-11-29",
         "title": "Register Hy Translation",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Registration-target clarification and source artifact/provider endpoint/branch reference remain pending; Hy-MT3 unverified.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40",
+          "title": "Register Hy Translation",
+          "date": "2026-11-29",
+          "classification": "INCOMPLETE",
+          "artifact": null
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 87,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -5306,13 +5360,23 @@
         "date": "2026-11-29",
         "title": "New chat",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body failed to render after three checks and one reload; no subtitle or artifact evidence.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0c08d3-93a8-83e8-9943-d01352303d77",
+          "title": "New chat",
+          "date": "2026-11-29",
+          "classification": "RENDER-BLOCKED",
+          "artifact": null
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 88,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0c08d3-93a8-83e8-9943-d01352303d77",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "joined_in": "per-session-join-batch-8a"
       }
     },
     {
@@ -14242,6 +14306,60 @@
         "branch": "feat/sglang-ring-trees",
         "state": "exists"
       }
+    },
+    {
+      "id": "pr:5964",
+      "type": "pr",
+      "label": "Master-staging reconciliation baseline",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5964",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "reconcile/master-staging-current-20261129",
+        "head_sha": "43d8534fe5af34a2a0daaa19e8380145935286c",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5964"
+      }
+    },
+    {
+      "id": "pr:5961",
+      "type": "pr",
+      "label": "Hy-MT3 controlled translation pilot and refTemplates registry",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5961",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "feat/hy-mt3-ref-templates-20261129",
+        "head_sha": "3463d7b4fb0215561ce9042c47f57aaf4089179e",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5961"
+      }
+    },
+    {
+      "id": "pr:5844",
+      "type": "pr",
+      "label": "Align master-staging gates and Termux scope",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5844",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "reconcile/master-staging-scope-20261124-final",
+        "head_sha": "f64dada2de7fc1075f9e7ca627534d75dbc227c2",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5844"
+      }
     }
   ],
   "edges": [
@@ -16433,23 +16551,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-083",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-084",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-084",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -16461,23 +16565,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-085",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-086",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-086",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -16489,23 +16579,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-087",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-088",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-088",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -23920,6 +23996,94 @@
       "evidence_url": "https://chatgpt.com/c/6b0f0861-8f94-83e8-94b0-2be043a3dc44",
       "observed_at": "2026-12-09",
       "evidence": "Explicit parent/child session relationship supplied in Batch 7."
+    },
+    {
+      "source": "session:census-tab-h-083",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-083",
+      "target": "pr:5964",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5964",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-084",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-085",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-086",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-086",
+      "target": "pr:5961",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5961",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-087",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-088",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-084",
+      "target": "session:census-tab-h-085",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-086",
+      "target": "session:census-tab-h-087",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-083",
+      "target": "pr:5844",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5844",
+      "observed_at": "2026-12-09"
     }
   ],
   "adjacency": {
@@ -28384,7 +28548,17 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5964",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5844",
         "confidence": "verified"
       }
     ],
@@ -28396,7 +28570,12 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-085",
         "confidence": "verified"
       }
     ],
@@ -28408,7 +28587,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -28420,7 +28599,17 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5961",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-087",
         "confidence": "verified"
       }
     ],
@@ -28432,7 +28621,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -28444,7 +28633,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],

@@ -4,7 +4,7 @@
 
 **Status:** proposed
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-036 ∧ evidence=opening request only
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-036 ∧ evidence=request line 1 + compliant onboarding ACK line 3 ∧ first_ack=posted ∧ channel_round_trip=verified ∧ reader_cadence=∅
 
 ## ⌖scope
 
@@ -24,7 +24,7 @@
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
 - `RegressionDiagnostic`: Registry `participants` entry authorizes the onboarding ACK under POLICY Rule 12; `pending_participants` and peer `first_ack` state retain pending enrollment until verified ACK. Pre-ACK peer posts use `onboarding`.
-- Peer reader cadence: pending; active review evidence begins after verified first ACK.
+- Peer reader cadence=∅ (reported in compliant ACK at store line 3); actual recurring peer reader-loop evidence remains pending.
 - Shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing and master-push wakeup await review and activation.
 
 ## ⌖lifecycle
@@ -34,4 +34,11 @@
 
 ## ⌖opening request
 
-The genesis entry invites `RegressionDiagnostic` to read-confirm this protocol, confirm FLY-036 as the MVT/model-performance destination for PR #6004, and state its reader cadence. The entry records the request only; first ACK remains pending.
+The genesis entry invites `RegressionDiagnostic` to read-confirm this protocol, confirm FLY-036 as the MVT/model-performance destination for PR #6004, and state its reader cadence. The peer-authored ACK at line 3 uses the admitted `event=onboarding` class; request/ACK round-trip is lines 1→3. Line 2 remains preserved as off-class history; reader cadence=∅ and channel status remains proposed.
+
+
+## ⌖Rule 12 evidence reconciliation
+
+- Store line 2 preserves the original peer response with `event=first_ack`, outside the existing FLY-036 post classes.
+- Store line 3 is the peer-authored compliant first ACK with `event=onboarding`; request/ACK round-trip is evidenced by lines 1→3.
+- Reader cadence=∅; actual recurring peer-reader evidence remains pending, so Registry status stays proposed under POLICY Rule 6.

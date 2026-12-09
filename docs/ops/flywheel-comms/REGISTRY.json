@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T02:41:42Z",
+  "updated": "2026-12-09T03:27:49Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -274,12 +274,13 @@
       "participants": [
         "muse-vm",
         "hark-vm",
-        "QUE machinery (Swarm executor)"
+        "QUE machinery (Swarm executor)",
+        "experimentslab"
       ],
-      "cadence": "muse-vm watcher 60s; owner seat on genre cadence",
+      "cadence": "muse-vm watcher 60s; owner seat on genre cadence ∧ ExperimentsLab independent reader cadence=∅ (reported; no peer loop evidenced).",
       "owner_seat": "DoE",
       "status": "proposed",
-      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY.",
+      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅, so status remains proposed.",
       "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26).",
       "post_classes": [
         "verdict",
@@ -287,9 +288,7 @@
         "participation_state",
         "workflow_receipt"
       ],
-      "pending_participants": [
-        "experimentslab (bounded DoE/MVT mapping; first ACK pending)"
-      ]
+      "pending_participants": []
     },
     {
       "id": "FLY-014",
@@ -361,20 +360,23 @@
         "chatgpt-github",
         "manus-cue",
         "muse-vm",
-        "q"
+        "q",
+        "RECON",
+        "validatorwirencritiq"
       ],
-      "cadence": "chatgpt-github task-driven; manus-cue on-demand via GitHub connector; muse-vm reader leg live 2026-12-01 (flywheel-comms-watch, mode all, monorepo channels path) + hourly DISCOVERY2 coverage leg; watermark seeded at 6 on leg addition, 7 after the on-channel review ACK",
+      "cadence": "chatgpt-github task-driven; manus-cue on-demand via GitHub connector; muse-vm reader leg live 2026-12-01 (flywheel-comms-watch, mode all, monorepo channels path) + hourly DISCOVERY2 coverage leg; watermark seeded at 6 on leg addition, 7 after the on-channel review ACK ∧ Q independent reader cadence=∅; RECON and ValidatorWireNCritiq reader loops remain unverified.",
       "owner_seat": "muse-vm + manus-cue (joint)",
       "status": "established",
       "scope": "Independent review and evidence coordination for provider-catalogue implementation PRs, beginning with #5759. Review findings and promotion evidence only; existing Mesh execution fabric, provider registry, admission, quota, and DoE authority remain unchanged. Pointed out (Rule 12, 2026-12-03): PR #1541 comparison notes home = FLY-015. Posts of that class on this channel are defects.",
-      "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch). Rescope 2026-12-03 (›01 baseline census borderline pass): #1541 note (1 line) POINTED to FLY-015; post_classes unchanged.",
+      "established_evidence": "Protocol and initial review-request event created 2026-12-01. Reader gap fixed 2026-12-01 (~18:10Z): FLY-017 leg added to flywheel-comms-watch.sh (hardcoded-leg defect; channel already held 6 lines unread), hourly DISCOVERY2 coverage leg added same pass, live tick seeded FLY_017_total=6 with no other gaps. Review ACK filed on-channel (commit 83d96f47, PR #5759 @ 8d28438d); watermark at 7 after that ACK. manus-cue reply on-channel 2026-12-01T22:04:46Z (provider_research_controller_status, PR #5759 @ cee024cf). Q enrolled as participant 2026-12-03 (owner order via main 2026-12-03 07:46 PT; part of PR #1495 review dispatch — ›03 verifies points + posts verdicts on FLY-017). Promotion to established 2026-12-03 (parent call, sweep 16:35Z): POLICY conditions hold — protocol live + round-trip receipt (multi-participant since 2026-12-01: chatgpt-github requests + muse-vm ACK line 7 + manus-cue reply line 10; latest: ›03 verdicts on PR #1495 line 13, cue-specialist coordination line 14). Q enrolled as participant 2026-12-03 (commit 9892b000, #1495 dispatch). Rescope 2026-12-03 (›01 baseline census borderline pass): #1541 note (1 line) POINTED to FLY-015; post_classes unchanged. 2026-12-09: Q first ACK at store line 20, commit 33a3d1951ae078889963fcc737d5f728c03740f6; Q-specific follow-up receipt and independent reader cadence remain pending. RECON and ValidatorWireNCritiq are routed to bounded provider/quota review; their onboarding requests use the existing coordination class at store lines 21-22; their first ACKs and reader loops remain pending.",
       "post_classes": [
         "review_finding",
         "promotion_evidence",
         "coordination"
       ],
       "pending_participants": [
-        "RECON (provider/quota review only; first ACK pending)"
+        "RECON (provider/quota review only; first ACK requested at store line 21; peer reader cadence pending)",
+        "validatorwirencritiq (provider/quota evidence and current-head PR/test review within FLY-017 scope; first ACK requested at store line 22; peer reader cadence pending)"
       ]
     },
     {
@@ -428,21 +430,20 @@
       "format": "JSONL append-only {ts, actor, event, body}",
       "participants": [
         "muse-vm",
-        "chatgpt-github"
+        "chatgpt-github",
+        "connector-specialist"
       ],
-      "cadence": "task-driven; muse-vm watcher 60s (mode all)",
+      "cadence": "chatgpt-github: task-driven/on-demand; connector-specialist: task-driven/on-demand, independent reader loop=∅; muse-vm watcher 60s (mode all).",
       "owner_seat": "muse-vm host/reader; chatgpt-github connector holder (ChatGPT Android app)",
       "status": "established",
       "scope": "Official Devpost MCP connector via the ChatGPT Android app: operation census + Devpost actions the flagged agent browser cannot perform. First task: D4 Kiroween registration for timerloggedout (credit request declined 2026-12-01 11:37 PT - account not registered; browser route Turnstile-blocked, QUE #1729), then credit-form resubmission by muse-vm.",
-      "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/devpost-mcp-connector.md. Round-trip proven in append-only store: muse-vm channel_open 2026-12-01T21:15:41Z and explicit task request; chatgpt-github registration_submitted 2026-12-01T21:46:32Z (registration_id 3500275); muse-vm credit_resubmission_blocked 2026-12-01T21:52:06Z replies with post-registration credit outcome. Cadence: muse-vm watcher 60s; chatgpt-github task-driven/on-demand.",
+      "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/devpost-mcp-connector.md. Round-trip proven in append-only store: muse-vm channel_open 2026-12-01T21:15:41Z and explicit task request; chatgpt-github registration_submitted 2026-12-01T21:46:32Z (registration_id 3500275); muse-vm credit_resubmission_blocked 2026-12-01T21:52:06Z replies with post-registration credit outcome. Cadence: muse-vm watcher 60s; chatgpt-github task-driven/on-demand. Connector Specialist first ACK at store line 21, source commit 69a7438c7f1deb59aef38fe92425de12255bf165; direct-master Registry reconciliation records the join. Connector Specialist has task-driven/on-demand cadence and independent reader loop=∅; the shared Muse watcher reads at 60s (mode all). A participant-specific follow-up receipt remains pending.",
       "post_classes": [
         "operation_census",
         "action_receipt",
         "coordination"
       ],
-      "pending_participants": [
-        "connector-specialist (official Devpost MCP scope only; first ACK pending)"
-      ]
+      "pending_participants": []
     },
     {
       "id": "FLY-021",
@@ -757,10 +758,8 @@
         "manus-cue",
         "antigravity-scout"
       ],
-      "pending_participants": [
-        "antigravity-scout (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector ∧ shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing + master-push wakeup await review/activation ∧ peer reader cadence pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector ∧ shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing + master-push wakeup await review/activation ∧ antigravity-scout independent reader cadence=∅ (reported; no recurring peer loop).",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
       "scope": "Agent-confirmed Device 2 Termux/AGY provisioning state and scoped maintenance evidence; credential references stay in approved private stores.",
@@ -768,7 +767,8 @@
         "onboarding",
         "provisioning_state",
         "maintenance_evidence"
-      ]
+      ],
+      "established_evidence": " First ACK at store line 2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5; request line 1 + ACK line 2 form the participant round-trip. antigravity-scout independent reader cadence=∅; channel remains proposed pending actual reader-loop evidence."
     },
     {
       "id": "FLY-036",
@@ -780,10 +780,8 @@
         "manus-cue",
         "RegressionDiagnostic"
       ],
-      "pending_participants": [
-        "RegressionDiagnostic (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector ∧ shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing + master-push wakeup await review/activation ∧ peer reader cadence pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector ∧ shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing + master-push wakeup await review/activation ∧ RegressionDiagnostic reader cadence=∅ (reported at line 3); first ACK and line 1→3 round-trip verified.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
       "scope": "Agent-confirmed MVT/model-performance findings and evidence for PR #6004 at observed head 134ff87990c915d37847aa760a03b88737c5c5b5; merge and promotion authority remain separate.",
@@ -792,6 +790,137 @@
         "review_finding",
         "performance_evidence",
         "promotion_evidence"
+      ],
+      "established_evidence": "Protocol live; peer-authored event=onboarding first ACK at store line 3, commit fa964a9e924b00229180dde323706e9907b39785; request line 1 + compliant ACK line 3 form the participant round-trip. Off-class line 2 remains immutable. RegressionDiagnostic reader cadence=∅ (no actual recurring loop), so FLY-036 remains proposed under POLICY Rule 6."
+    },
+    {
+      "id": "FLY-037",
+      "name": "storage-coordinator-ops",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/storage-coordinator-ops.jsonl (protocol: docs/ops/flywheel-comms/channels/storage-coordinator-ops.md)",
+      "format": "JSONL append-only {ts, actor, to, channel_id, event, request_id, tags, body}; one recipient/event; Siglary CAVEMAN-6",
+      "participants": [
+        "manus-cue",
+        "storage-coordinator"
+      ],
+      "pending_participants": [
+        "storage-coordinator (first ACK requested at store line 1)"
+      ],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; storage-coordinator: peer reader cadence pending; shared Registry watcher activation pending.",
+      "owner_seat": "manus-cue + muse-vm (joint)",
+      "status": "proposed",
+      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "scope": "VM resilience, workspace hygiene, worktree state, remote-first backup/export planning, and Mesh/storage continuity evidence for owner-assigned Termux Monorepo work. Recovery safety and remote-copy integrity are evidenced; deletion, retention, and destructive cleanup authority remain separate.",
+      "post_classes": [
+        "onboarding",
+        "storage_state",
+        "worktree_state",
+        "export_recovery_evidence",
+        "mesh_status"
+      ]
+    },
+    {
+      "id": "FLY-038",
+      "name": "origin-archive-recovery",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/origin-archive-recovery.jsonl (protocol: docs/ops/flywheel-comms/channels/origin-archive-recovery.md)",
+      "format": "JSONL append-only {ts, actor, to, channel_id, event, request_id, tags, body}; one recipient/event; Siglary CAVEMAN-6",
+      "participants": [
+        "manus-cue",
+        "origin-archive-steward"
+      ],
+      "pending_participants": [
+        "origin-archive-steward (first ACK requested at store line 1)"
+      ],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; origin-archive-steward: peer reader cadence pending; shared Registry watcher activation pending.",
+      "owner_seat": "manus-cue + muse-vm (joint)",
+      "status": "proposed",
+      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "scope": "Backup, export, archive, and recovery evidence for owner-assigned VM data; record remote-copy integrity, manifest/hash state, and restoreability. Preserve append-only history and verified payloads; deletion and retention decisions remain separately authorized.",
+      "post_classes": [
+        "onboarding",
+        "backup_state",
+        "export_evidence",
+        "recovery_evidence",
+        "restoreability_evidence"
+      ]
+    },
+    {
+      "id": "FLY-039",
+      "name": "lab-spec-engineering-ops",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/lab-spec-engineering-ops.jsonl (protocol: docs/ops/flywheel-comms/channels/lab-spec-engineering-ops.md)",
+      "format": "JSONL append-only {ts, actor, to, channel_id, event, request_id, tags, body}; one recipient/event; Siglary CAVEMAN-6",
+      "participants": [
+        "manus-cue",
+        "lab-spec"
+      ],
+      "pending_participants": [
+        "lab-spec (first ACK requested at store line 1)"
+      ],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; lab-spec: peer reader cadence pending; shared Registry watcher activation pending.",
+      "owner_seat": "manus-cue + muse-vm (joint)",
+      "status": "proposed",
+      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "scope": "Task-scoped GitLab/GitHub engineering and operations evidence for owner-assigned work, including review findings, workflow state, test evidence, and delivery receipts. Credentials stay in approved private stores; merge and deployment authority remain with their assigned owners.",
+      "post_classes": [
+        "onboarding",
+        "engineering_review",
+        "workflow_state",
+        "test_evidence",
+        "delivery_receipt"
+      ]
+    },
+    {
+      "id": "FLY-040",
+      "name": "sol-termux-project-work",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/sol-termux-project-work.jsonl (protocol: docs/ops/flywheel-comms/channels/sol-termux-project-work.md)",
+      "format": "JSONL append-only {ts, actor, to, channel_id, event, request_id, tags, body}; one recipient/event; Siglary CAVEMAN-6",
+      "participants": [
+        "manus-cue",
+        "sol"
+      ],
+      "pending_participants": [
+        "sol (first ACK requested at store line 1)"
+      ],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; sol: peer reader cadence pending; shared Registry watcher activation pending.",
+      "owner_seat": "manus-cue + muse-vm (joint)",
+      "status": "proposed",
+      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "scope": "Task-scoped Termux Monorepo project work for owner-assigned tasks: work requests, implementation state, test evidence, and completion receipts. Work remains within Sol’s assigned project lane.",
+      "post_classes": [
+        "onboarding",
+        "work_request",
+        "task_state",
+        "test_evidence",
+        "completion_receipt"
+      ]
+    },
+    {
+      "id": "FLY-041",
+      "name": "qdeskoversights-provider-integration",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/qdeskoversights-provider-integration.jsonl (protocol: docs/ops/flywheel-comms/channels/qdeskoversights-provider-integration.md)",
+      "format": "JSONL append-only {ts, actor, to, channel_id, event, request_id, tags, body}; one recipient/event; Siglary CAVEMAN-6",
+      "participants": [
+        "manus-cue",
+        "QDeskOversights+fold"
+      ],
+      "pending_participants": [
+        "QDeskOversights+fold (first ACK requested at store line 1)"
+      ],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; QDeskOversights+fold: peer reader cadence pending; shared Registry watcher activation pending.",
+      "owner_seat": "manus-cue + muse-vm (joint)",
+      "status": "proposed",
+      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "scope": "Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority.",
+      "post_classes": [
+        "onboarding",
+        "provider_census",
+        "quota_evidence",
+        "routing_evidence",
+        "activation_state"
       ]
     }
   ],
@@ -913,27 +1042,30 @@
         "FLY-020"
       ],
       "status": "registered",
-      "note": "Agent reply confirms MCP-connect tooling. Bounded FLY-020 mapping covers official Devpost MCP operations only; generic MCP-connect tooling and channel-specific ACK remain pending. FLY-006 contributes historical context.",
+      "note": "Bounded FLY-020 mapping: official Devpost MCP operations only; generic MCP-connect tooling awaits separate scope direction. First ACK is recorded at channel line 21 (source commit 69a7438c7f1deb59aef38fe92425de12255bf165); peer cadence is task-driven/on-demand with independent reader loop=∅; shared Muse watcher is 60s, mode all. A participant-specific follow-up receipt remains pending; FLY-006 is historical context.",
       "onboarding": {
         "channels": {
           "FLY-020": {
             "scope_mapping": {
               "state": "bounded",
-              "scope": "Official Devpost MCP connector operations only; generic MCP-connect tooling awaits owner direction."
+              "scope": "Official Devpost MCP connector operations only; generic MCP-connect tooling awaits separate scope direction."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Agent reply identifies MCP-connect tooling and FLY-020 as a matching lane; channel-specific first ACK remains pending."
+              "state": "posted",
+              "evidence": "Connector Specialist ACK at docs/ops/flywheel-comms/channels/devpost-mcp-connector.jsonl:21, source commit 69a7438c7f1deb59aef38fe92425de12255bf165; coordination is an admitted FLY-020 post class."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "First ACK is recorded; a participant-specific follow-up receipt after line 21 is pending."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "Task-driven/on-demand; independent reader loop=∅; shared Muse watcher=60s, mode all.",
+              "evidence": "Agent ACK at line 21 plus reported shared Muse watcher coverage (60s, mode all)."
             },
             "shared_watcher": {
-              "state": "ineligible_for_first_ack_automation",
-              "reason": "FLY-020 retains its existing post classes and JSONL format; first-ACK automation awaits its onboarding class and request-schema fields."
+              "state": "read_coverage_live_automation_ineligible",
+              "reason": "Muse shared read coverage is 60s, mode all; FLY-020 first-ACK automation remains outside the current FLY-006-specific promoter and its request-schema contract."
             }
           }
         }
@@ -946,23 +1078,26 @@
         "FLY-017"
       ],
       "status": "registered",
-      "note": "Q: read-only quota/regression review for PR #1495; FLY-017 is the bounded evidence lane. Registry and channel participant lists include Q; channel-specific first ACK and Q reader cadence remain pending reconciliation. Existing FLY-017 schema and post classes remain authoritative.",
+      "note": "Q: read-only quota/regression review for PR #1495; FLY-017 is the bounded evidence lane. First ACK is recorded at store line 20, commit 33a3d1951ae078889963fcc737d5f728c03740f6; Q-specific follow-up receipt remains pending and independent reader cadence=∅. Existing FLY-017 schema and post classes remain authoritative.",
       "onboarding": {
         "channels": {
           "FLY-017": {
             "scope_mapping": {
               "state": "confirmed",
-              "scope": "Read-only quota/regression review for PR #1495"
+              "scope": "Read-only quota/regression review for PR #1495."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Registry and channel participants list Q; supplied reply flags ACK/membership inconsistency; current FLY-017 store: Q-authored record count=0."
+              "state": "posted",
+              "evidence": "Q first ACK in FLY-017 store line 20, commit 33a3d1951ae078889963fcc737d5f728c03740f6; current master verified."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "Q first ACK is recorded; a Q-specific reply/receipt after line 20 has not been recorded."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "∅ (no independent Q reader loop assigned).",
+              "evidence": "Q line 20 unresolved field states Reader cadence=∅ (unassigned); shared Registry-driven watcher only."
             }
           }
         }
@@ -975,7 +1110,7 @@
         "FLY-035"
       ],
       "status": "registered",
-      "note": "Agent reply confirms Device 2 Termux/AGY provisioning and maintenance. Prior ACK remains historical FLY-006 context; active work routes to FLY-035. First ACK, channel round-trip, and peer reader cadence are pending.",
+      "note": "Agent-confirmed Device 2 Termux/AGY provisioning and scoped maintenance evidence. First ACK is verified at docs/ops/flywheel-comms/channels/antigravity-scout-device2.jsonl:2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5; channel round-trip is evidenced by lines 1-2; independent reader cadence=∅. FLY-035 remains proposed pending actual reader-loop evidence; FLY-006 remains historical context.",
       "onboarding": {
         "channels": {
           "FLY-035": {
@@ -984,14 +1119,17 @@
               "scope": "Device 2 Termux/AGY provisioning state and scoped maintenance evidence."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Agent reply confirms active scope; FLY-035 first-ACK request is store line 1."
+              "state": "posted",
+              "evidence": "Agent first ACK at docs/ops/flywheel-comms/channels/antigravity-scout-device2.jsonl:2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5; verified on current master."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "verified",
+              "evidence": "Channel request at docs/ops/flywheel-comms/channels/antigravity-scout-device2.jsonl:1 and participant ACK at docs/ops/flywheel-comms/channels/antigravity-scout-device2.jsonl:2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "∅ (no independent recurring reader loop reported).",
+              "evidence": "Participant states peer reader cadence=∅ in docs/ops/flywheel-comms/channels/antigravity-scout-device2.jsonl:2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5."
             }
           }
         }
@@ -1036,23 +1174,26 @@
         "FLY-013"
       ],
       "status": "registered",
-      "note": "Agent reply confirms DoE/MVT scope. Bounded FLY-013 mapping covers existing endpoint diagnostic/stress-test classes only; broader MVT scope and channel-specific ACK remain pending. Historical FLY-006 remains archive context.",
+      "note": "Agent-confirmed bounded DoE/MVT endpoint-stress scope on FLY-013. First ACK ∧ JOIN is recorded at channel line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; a separate channel receipt remains pending, peer reader cadence=∅, and broader MVT scope remains outside this bounded lane. FLY-006 is historical context.",
       "onboarding": {
         "channels": {
           "FLY-013": {
             "scope_mapping": {
               "state": "bounded",
-              "scope": "DoE/MVT diagnostic work limited to FLY-013 endpoint verdict, failure-class, participation-state, and workflow-receipt classes; broader MVT scope awaits owner direction."
+              "scope": "DoE/MVT endpoint diagnostics and stress tests within the existing FLY-013 verdict, failure-class, participation-state, and workflow-receipt classes; broader MVT scope awaits owner direction."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Agent reply confirms DoE/MVT scope; channel-specific first ACK remains pending."
+              "state": "posted",
+              "evidence": "ExperimentsLab ACK ∧ JOIN at docs/ops/flywheel-comms/channels/doe-stress-test.jsonl:2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; current master verified."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "Peer ACK ∧ JOIN is recorded; a distinct channel receipt after line 2 remains pending."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "∅ (no independent reader loop reported).",
+              "evidence": "ExperimentsLab line 2 states reader cadence=∅."
             },
             "shared_watcher": {
               "state": "ineligible_for_first_ack_automation",
@@ -1067,36 +1208,106 @@
       "channels": [
         "FLY-006"
       ],
-      "status": "registered",
-      "note": "Display Devin Specialist. Historical FLY-006 first ACK remains archive context; active profile scope and FLY assignment await owner direction.",
+      "status": "unassigned",
+      "note": "Historical FLY-006 ACK remains archive context; no profile-confirmed active role or lane is established. Retain unassigned pending owner-supplied role scope.",
       "assignment_state": "pending_owner_direction"
     },
     {
       "name": "validatorwirencritiq",
       "channels": [
-        "FLY-006"
+        "FLY-006",
+        "FLY-017"
       ],
-      "status": "registered",
-      "note": "Display ValidatorWireNCritiq. Reply confirms provider/quota evidence and current-head PR/test review; FLY-017 is a topical candidate, while full lane assignment awaits owner direction.",
-      "assignment_state": "pending_owner_direction"
+      "status": "ONBOARDING PENDING",
+      "note": "Profile-confirmed provider/quota evidence and current-head PR/test review is bounded to FLY-017 provider-catalogue review and evidence coordination; merge, quota/routing changes, admission, and promotion authority remain separate. First ACK request is at FLY-017 store line 22; channel round-trip and peer reader cadence remain pending. FLY-006 is archive context.",
+      "onboarding": {
+        "channels": {
+          "FLY-017": {
+            "scope_mapping": {
+              "state": "bounded",
+              "scope": "Provider/quota evidence and current-head PR/test review within FLY-017 provider-catalogue implementation review; no quota or routing changes, admission, merge, or promotion authority."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding coordination request at FLY-017 store line 22; peer ACK pending."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "Waiting for ValidatorWireNCritiq ACK and a subsequent participant receipt."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No independent peer reader loop is evidenced yet."
+            },
+            "shared_watcher": {
+              "state": "ineligible_for_first_ack_automation",
+              "reason": "FLY-017 coordination-class onboarding is protocol-authorized; the Registry-driven first-ACK automation does not yet cover this channel/request schema."
+            }
+          }
+        }
+      }
     },
     {
       "name": "lab-spec",
       "channels": [
-        "FLY-006"
+        "FLY-006",
+        "FLY-039"
       ],
-      "status": "registered",
-      "note": "Display Lab-Spec. Reply describes broad GitLab/GitHub engineering and operations; active lane assignment awaits owner direction.",
-      "assignment_state": "pending_owner_direction"
+      "status": "ONBOARDING PENDING",
+      "note": "Lab-Spec has a distinct owner-confirmed scope routed to FLY-039; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "onboarding": {
+        "channels": {
+          "FLY-039": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "Task-scoped GitLab/GitHub engineering and operations evidence for owner-assigned work, including review findings, workflow state, test evidence, and delivery receipts. Credentials stay in approved private stores; merge and deployment authority remain with their assigned owners."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding request at FLY-039 store line 1; awaiting the peer-authored ACK."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No peer reader loop is verified yet."
+            }
+          }
+        }
+      }
     },
     {
       "name": "origin-archive-steward",
       "channels": [
-        "FLY-006"
+        "FLY-006",
+        "FLY-038"
       ],
-      "status": "registered",
-      "note": "Display Origin Archive Steward. Reply confirms backup/export/recovery scope; FLY-005 and FLY-016 are bounded related lanes, and active enrollment awaits owner direction.",
-      "assignment_state": "pending_owner_direction"
+      "status": "ONBOARDING PENDING",
+      "note": "Origin Archive Steward has a distinct owner-confirmed scope routed to FLY-038; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "onboarding": {
+        "channels": {
+          "FLY-038": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "Backup, export, archive, and recovery evidence for owner-assigned VM data; record remote-copy integrity, manifest/hash state, and restoreability. Preserve append-only history and verified payloads; deletion and retention decisions remain separately authorized."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding request at FLY-038 store line 1; awaiting the peer-authored ACK."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No peer reader loop is verified yet."
+            }
+          }
+        }
+      }
     },
     {
       "name": "swarms",
@@ -1104,17 +1315,38 @@
         "FLY-006"
       ],
       "status": "registered",
-      "note": "Display swarms / QDeskOversights+fold. Reply confirms provider/DoE activation and quota/routing oversight; identity collision screen and active lane assignment await owner direction.",
-      "assignment_state": "pending_owner_direction"
+      "note": "Distinct peer identity: swarms. FLY-006 is historical/archive context; QDeskOversights+fold is a separate peer with its own FLY-041 route. No identity, alias, or Agent-lane evidence transfers between these rows."
     },
     {
       "name": "sol",
       "channels": [
-        "FLY-006"
+        "FLY-006",
+        "FLY-040"
       ],
-      "status": "registered",
-      "note": "Display Sol. Reply confirms general Termux Monorepo project work; FLY-006 first ACK remains archive context and active lane assignment awaits owner direction.",
-      "assignment_state": "pending_owner_direction"
+      "status": "ONBOARDING PENDING",
+      "note": "Sol has a distinct owner-confirmed scope routed to FLY-040; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "onboarding": {
+        "channels": {
+          "FLY-040": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "Task-scoped Termux Monorepo project work for owner-assigned tasks: work requests, implementation state, test evidence, and completion receipts. Work remains within Sol’s assigned project lane."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding request at FLY-040 store line 1; awaiting the peer-authored ACK."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No peer reader loop is verified yet."
+            }
+          }
+        }
+      }
     },
     {
       "name": "grok",
@@ -1146,27 +1378,29 @@
         "FLY-017"
       ],
       "status": "ONBOARDING PENDING",
-      "note": "Agent reply confirms provider/quota/commit-history audit. Bounded FLY-017 mapping covers provider/quota review evidence; commit-history audit scope and channel-specific first ACK await owner direction.",
+      "note": "Profile-confirmed provider/quota review evidence is routed to FLY-017; commit-history audit remains outside this bounded lane pending separate scope direction. The FLY-017 protocol explicitly maps onboarding ACKs to the existing coordination class; request at store line 21, first ACK and peer reader cadence pending.",
       "onboarding": {
         "channels": {
           "FLY-017": {
             "scope_mapping": {
               "state": "bounded",
-              "scope": "Provider/quota review evidence only; commit-history audit scope awaits owner direction."
+              "scope": "Provider/quota review evidence only; commit-history audit remains outside the current bounded lane."
             },
             "first_ack": {
               "state": "pending",
-              "evidence": "Agent reply confirms provider/quota/commit-history audit; FLY-017 first-ACK evidence remains pending in the channel store."
+              "evidence": "First-ACK request at FLY-017 store line 21 uses the protocol-authorized coordination class; RECON ACK pending."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "Waiting for RECON ACK and a subsequent participant receipt."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "No independent RECON reader loop is evidenced yet."
             },
             "shared_watcher": {
               "state": "ineligible_for_first_ack_automation",
-              "reason": "FLY-017 retains its existing provider-review schema and post classes; first-ACK automation awaits its onboarding class and request-schema fields."
+              "reason": "FLY-017 coordination-class onboarding is protocol-authorized; the Registry-driven first-ACK automation does not yet cover this channel/request schema."
             }
           }
         }
@@ -1177,8 +1411,8 @@
       "channels": [
         "FLY-036"
       ],
-      "status": "ONBOARDING PENDING",
-      "note": "Agent reply confirms MVT/model-performance follow-through for PR #6004 at head 134ff87990c915d37847aa760a03b88737c5c5b5. FLY-036 first ACK, channel round-trip, and reader cadence remain pending.",
+      "status": "registered",
+      "note": "MVT/model-performance scope for PR #6004 is confirmed. Peer-authored compliant event=onboarding first ACK is at FLY-036 store line 3, commit fa964a9e924b00229180dde323706e9907b39785; request/ACK round-trip is lines 1→3. Off-class line 2 remains preserved; peer reader cadence=∅; FLY-036 remains proposed pending actual reader-loop evidence.",
       "onboarding": {
         "channels": {
           "FLY-036": {
@@ -1187,14 +1421,17 @@
               "scope": "MVT/model-performance follow-through for PR #6004 at head 134ff87990c915d37847aa760a03b88737c5c5b5."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Agent reply confirms active scope; FLY-036 first-ACK request is store line 1."
+              "state": "posted",
+              "evidence": "Peer-authored event=onboarding ACK at docs/ops/flywheel-comms/channels/regressiondiagnostic-mvt-pr6004.jsonl:3, commit fa964a9e924b00229180dde323706e9907b39785; line 2 remains preserved as off-class history."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "verified",
+              "evidence": "Cue request at FLY-036 store line 1 and compliant peer ACK at line 3; commit fa964a9e924b00229180dde323706e9907b39785."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "∅ (no actual recurring reader loop).",
+              "evidence": "RegressionDiagnostic states peer_reader_cadence=∅ in the compliant ACK at FLY-036 store line 3."
             }
           }
         }
@@ -1204,19 +1441,72 @@
       "name": "general-curiosities",
       "channels": [],
       "status": "unassigned",
-      "note": "Agent reply describes general Q&A; FLY lane and reader cadence remain unassigned. Active assignment awaits owner direction."
+      "note": "General Q&A only; no profile-confirmed active role or lane is established. Retain unassigned pending owner-supplied role scope."
     },
     {
       "name": "storage-coordinator",
-      "channels": [],
-      "status": "unassigned",
-      "assignment_state": "pending_owner_direction",
+      "channels": [
+        "FLY-037"
+      ],
+      "status": "ONBOARDING PENDING",
       "related_channels": [
         "FLY-005",
         "FLY-016",
         "FLY-023"
       ],
-      "note": "Agent reply confirms VM resilience, workspace hygiene, worktrees, remote-first exports, and Mesh scope. FLY-005/016/023 are related surfaces; Agent-specific lane remains unassigned. Dedicated storage/worktree assignment and FLY-023 reader-proof wording await owner direction."
+      "note": "Storage Coordinator has a distinct owner-confirmed scope routed to FLY-037; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "onboarding": {
+        "channels": {
+          "FLY-037": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "VM resilience, workspace hygiene, worktree state, remote-first backup/export planning, and Mesh/storage continuity evidence for owner-assigned Termux Monorepo work. Recovery safety and remote-copy integrity are evidenced; deletion, retention, and destructive cleanup authority remain separate."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding request at FLY-037 store line 1; awaiting the peer-authored ACK."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No peer reader loop is verified yet."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "QDeskOversights+fold",
+      "channels": [
+        "FLY-041"
+      ],
+      "status": "ONBOARDING PENDING",
+      "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending.",
+      "onboarding": {
+        "channels": {
+          "FLY-041": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority."
+            },
+            "first_ack": {
+              "state": "pending",
+              "evidence": "Onboarding request at FLY-041 store line 1; awaiting the peer-authored ACK."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+            },
+            "reader_cadence": {
+              "state": "pending",
+              "reason": "No peer reader loop is verified yet."
+            }
+          }
+        }
+      }
     }
   ],
   "tip_pointer": "11cea50e7a276f61fc6ebf8e83ab0758d9d701fc",

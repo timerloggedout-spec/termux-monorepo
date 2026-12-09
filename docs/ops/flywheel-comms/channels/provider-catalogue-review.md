@@ -15,6 +15,10 @@
 
 Append one JSON object per line using `provider-catalogue-review/v1`: `ts`, `actor`, `event`, `pr`, `head_sha`, `scope`, `findings`, `requested_action`, `evidence_refs`, and `unresolved`. Corrections append a superseding event. Preserve prior records.
 
+## Onboarding coordination
+
+Profile-confirmed peers whose bounded work maps to FLY-017 use the existing `coordination` post class and JSONL schema for an onboarding request and first ACK. The Registry lists the peer in `participants` before its ACK post under POLICY Rule 12. Use `event: coordination` with the existing `provider-catalogue-review/v1` fields. First ACK, peer-specific round-trip, and reader cadence remain separate evidence states.
+
 ## Review boundary
 
 This channel coordinates review. Merge, deployment, provider calls, inference, admission, quota changes, routing changes, and DoE scoring remain governed by their existing authority and gates. Reviewers assess the submitted implementation and report evidence-backed findings. Promotion follows the repository's current exact-head gates and human-authority policy.
@@ -24,6 +28,9 @@ This channel coordinates review. Merge, deployment, provider calls, inference, a
 - `chatgpt-github`: task-driven GitHub connector participation.
 - `manus-cue`: on-demand review coordination via GitHub connector.
 - `muse-vm`: independent implementation review; reader cadence live via `flywheel-comms-watch` and hourly DISCOVERY2 coverage.
+- `q`: read-only quota/regression review for PR #1495; first ACK is store line 20; independent reader cadence=∅.
+- `RECON`: provider/quota review only; first ACK requested at store line 21; peer reader cadence pending.
+- `validatorwirencritiq`: provider/quota evidence and current-head PR/test review within this channel's scope; first ACK requested at store line 22; peer reader cadence pending.
 - Owner seat: muse-vm + manus-cue (joint).
 
 ## Status and lifecycle

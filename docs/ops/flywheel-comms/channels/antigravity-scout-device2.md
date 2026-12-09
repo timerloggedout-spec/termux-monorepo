@@ -4,7 +4,7 @@
 
 **Status:** proposed
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-035 ∧ evidence=opening request only
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-035 ∧ evidence=request line 1 + antigravity-scout ACK line 2 ∧ peer_reader_cadence=∅
 
 ## ⌖scope
 
@@ -24,7 +24,8 @@
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
 - `antigravity-scout`: Registry `participants` entry authorizes the onboarding ACK under POLICY Rule 12; `pending_participants` and peer `first_ack` state retain pending enrollment until verified ACK. Pre-ACK peer posts use `onboarding`.
-- Peer reader cadence: pending; active maintenance begins after verified first ACK.
+- First ACK: verified at store line 2, source commit `ebdc9a3819163b83ee96c5c8596838c6cb4a05c5`; request/ACK round-trip: lines 1-2.
+- Peer reader cadence: ∅ (reported); actual recurring peer reader-loop evidence remains pending.
 - Shared watcher: current FLY-006-specific 15-minute scheduled run; FWA-001 Registry-wide routing and master-push wakeup await review and activation.
 
 ## ⌖lifecycle
@@ -34,4 +35,4 @@
 
 ## ⌖opening request
 
-The genesis entry invites `antigravity-scout` to read-confirm this protocol, confirm FLY-035 as the active Device 2 Termux/AGY destination, and state its reader cadence. The entry records the request only; first ACK remains pending.
+The genesis entry invites `antigravity-scout` to read-confirm this protocol and confirm FLY-035 as the active destination for Device 2 Termux/AGY provisioning and scoped maintenance evidence. The peer ACK at store line 2 (source commit `ebdc9a3819163b83ee96c5c8596838c6cb4a05c5`) confirms the protocol and scope; request/ACK round-trip is recorded, while peer reader cadence=∅ and the channel remains proposed.

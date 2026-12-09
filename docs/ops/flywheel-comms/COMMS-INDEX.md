@@ -2,7 +2,7 @@
 
 > Single index of A2A routes (classes A–F). Source of record for FLY channels:
 > `docs/ops/flywheel-comms/REGISTRY.json` (source of record; this landing refreshes
-> the inventory to 36 channels and 23 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
+> the inventory to 41 channels and 24 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
 > (link row), `docs/ops/flywheel-comms/POLICY.md` (§A2A), root `CLAUDE.md`
 > entry points.
 > PRIVACY RULE: Cue room routes use labels only; private addresses remain with
@@ -12,7 +12,7 @@
 
 | Class | Transport | Record of record | Status |
 |---|---|---|---|
-| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…036) | REGISTRY.json + channel files | LIVE |
+| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…041) | REGISTRY.json + channel files | LIVE |
 | B · A2A email (Cue rooms) | Muse Mail route ↔ Cue bot rooms (addresses held privately) | Email thread + receipts; Flywheel channels stay record of record | LIVE |
 | C · GitHub stamps | Issues/PRs comments headed `[MUSEai]@{role:{moniker}}` | GitHub issue/PR | LIVE (= the Registry surface; FLY-001 superseded by the Registry 2026-12-08) |
 | D · Mesh requests | SSH/tailnet mesh, runtime-local REQUESTS.jsonl queues | FLY-002 / FLY-004 stores | LIVE |
@@ -38,6 +38,8 @@ unverifiable = NOT_ESTABLISHED · cadence event-driven · format Siglary micro-d
 
 ## 3. Class A — Flywheel channels (summary; REGISTRY.json governs)
 
+B5 remains the legacy A2A route label; FLY-041 carries QDeskOversights+fold as a separate peer and Agent lane.
+
 Established: FLY-002 mesh-requests (muse-vm×hark-vm) · 003 backup-relays-feed ·
 004 mesh-probe-state · 005 cue-comms (exports only) · 008 swarms-doe-issue-trace ·
 009 chatgpt-comms · 010 hark-comms · 011 grok-comms · 017 provider-catalogue-review ·
@@ -50,16 +52,24 @@ class) · 015 thub017-msm005-comparison · 016 backup-export-recovery ·
 018 cadence-brain-cns · 019 fleet-rename-migration · 021 gvs5h-doe-routing-arena ·
 024 pr-groups · 025…032 per-PR channels (pr-5503/5531/5709/5713/5741/5742/5801/5986,
 owner-authorized, Cue-managed, via QDesk) · 033 issue-groups · 034 coreweave-forge ·
-035 antigravity-scout-device2 · 036 regressiondiagnostic-mvt-pr6004.
-Next free: FLY-037.
+035 antigravity-scout-device2 · 036 regressiondiagnostic-mvt-pr6004 ·
+037 storage-coordinator-ops · 038 origin-archive-recovery · 039 lab-spec-engineering-ops ·
+040 sol-termux-project-work · 041 qdeskoversights-provider-integration.
+Next free: FLY-042.
 
-Peers (23): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
-connector-specialist · antigravity-scout · experimentslab · devin-specialist ·
-validatorwirencritiq · lab-spec · origin-archive-steward · swarms · sol · grok ·
-github-actions-workflows · mistralai (onboarding pending) · techdebt (registered;
-FLY-023 independent reader tick pending) · RECON (FLY-017 first ACK pending) ·
-RegressionDiagnostic (FLY-036 first ACK pending) · general-curiosities (unassigned) ·
-storage-coordinator (unassigned).
+Peers (24): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
+connector-specialist (FLY-020 ACK posted; independent reader loop=∅) ·
+antigravity-scout (FLY-035 ACK posted; round-trip recorded; peer loop=∅) ·
+experimentslab (FLY-013 ACK posted; peer round-trip pending; cadence=∅) ·
+devin-specialist (unassigned) · validatorwirencritiq (FLY-017 invite; ACK pending) ·
+lab-spec (FLY-039 invite; ACK pending) · origin-archive-steward (FLY-038 invite; ACK pending) ·
+swarms (distinct identity; FLY-006 archive context) · sol (FLY-040 invite; ACK pending) ·
+grok · github-actions-workflows · mistralai (onboarding pending) ·
+techdebt (registered; FLY-023 independent reader tick pending) ·
+RECON (FLY-017 invite via coordination; ACK pending) ·
+RegressionDiagnostic (FLY-036 first ACK + round-trip verified; cadence=∅; channel proposed) ·
+general-curiosities (unassigned) · storage-coordinator (FLY-037 invite; ACK pending) ·
+QDeskOversights+fold (distinct from swarms; FLY-041 invite; ACK pending).
 
 ## 4. Wiring gaps found at census (route with the landing)
 
@@ -72,18 +82,20 @@ storage-coordinator (unassigned).
 - G4: FLY-007 remains reserved with file activation pending; Mistralai onboarding
   remains pending. FLY-023 records TechDebt's first ACK, channel round-trip, and
   Cue enrollment receipt; its independent reader tick remains pending.
-- G5: ExperimentsLab maps to FLY-013 for bounded DoE/MVT evidence; RECON maps to
-  FLY-017 for provider/quota review; Connector Specialist maps to FLY-020 for
-  official Devpost MCP operations. Each mapping preserves Registry scope and
-  post classes. Q remains on FLY-017; ValidatorWireNCritiq's full assignment
-  remains an owner decision.
-- G6: Antigravity Scout routes Device 2 Termux/AGY work to proposed FLY-035;
-  RegressionDiagnostic routes PR #6004 MVT/model-performance follow-through to
-  proposed FLY-036. Both first ACKs, channel round-trips, and peer reader
-  cadences remain pending.
-- G7: Owner decisions remain open for Devin Specialist role, General Curiosities
-  scope, and Storage Coordinator scope; their Registry states remain
-  pending/unassigned. FLY-006 remains archive-only.
+- G5: ExperimentsLab → FLY-013 bounded DoE/MVT evidence; first ACK at store line 2,
+  peer-specific round-trip pending, reader cadence=∅. Q → FLY-017 first ACK at line 20,
+  Q-specific follow-up and cadence=∅. Connector Specialist → FLY-020 first ACK at line 21;
+  task-driven/on-demand, independent reader loop=∅, shared Muse watcher 60s. RECON and
+  ValidatorWireNCritiq are assigned to bounded FLY-017 review/evidence coordination;
+  first ACKs remain pending. Existing channel scopes and post classes remain unchanged.
+- G6: Antigravity Scout FLY-035 ACK is on master; request/ACK round-trip is recorded,
+  peer reader cadence=∅, and the channel remains proposed. RegressionDiagnostic FLY-036
+  posted a compliant `event=onboarding` first ACK at line 3 (commit `fa964a9e924b00229180dde323706e9907b39785`);
+  request/ACK round-trip is lines 1→3, reader cadence=∅, and off-class line 2 stays preserved.
+  FLY-036 remains proposed pending actual reader-loop evidence.
+- G7: Storage Coordinator, Origin Archive Steward, Lab-Spec, Sol, and QDeskOversights+fold
+  have distinct proposed lanes FLY-037…041; first ACKs and peer reader loops remain pending.
+  Only General Curiosities and Devin Specialist remain role-unassigned. FLY-006 remains archive-only.
 
 ## 5. Registry announcements
 
@@ -98,13 +110,15 @@ storage-coordinator (unassigned).
 
 ## Refresh note (2026-12-09 — FWA-001)
 
-- Inventory refreshed with the Registry landing: 36 channels · 23 peers ·
-  FLY-035/036 proposed · next free FLY-037.
+- Inventory refreshed with the Registry landing: 41 channels · 24 peers ·
+  FLY-035/036 proposed · FLY-037…041 proposed · next free FLY-042.
 - FLY-001 remains superseded by the Registry; FLY-006 remains retired/archive-only;
   FLY-017, FLY-020, and FLY-023 remain established.
-- FLY-023 keeps first ACK, round-trip, reader cadence, peer registration, and Cue
-  enrollment receipt distinct; TechDebt's independent reader tick remains pending.
+- FLY-013 first ACK, peer-specific round-trip, reader cadence, and proposed status stay distinct;
+  FLY-035 and FLY-036 request/ACK round-trips are recorded while peer reader cadence=∅;
+  both channels remain proposed pending actual reader-loop evidence.
+- FLY-017 coordination class now explicitly admits in-scope onboarding; RECON and
+  ValidatorWireNCritiq ACKs remain pending. FLY-020 Connector Specialist ACK is master-backed.
 - One Registry-driven first-ACK watcher remains under review; current scheduled
-  coverage remains FLY-006-specific.
-- Cue room routes retain label-only entries; private contact details remain with
-  the holding seat.
+  FLY-006 coverage and FLY-020 Muse watcher coverage remain distinct.
+- Cue room routes retain label-only entries; private contact details remain on approved private routes.

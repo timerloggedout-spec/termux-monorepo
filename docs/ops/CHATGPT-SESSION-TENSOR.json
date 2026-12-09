@@ -8144,6 +8144,22 @@
       "unknown_count": 475,
       "jules_harvest_separate": 417,
       "august_count": 0
+    },
+    "tab_h_request_count": {
+      "phase5_end": {
+        "sends": 26,
+        "generations": 25
+      },
+      "tab_h_current": {
+        "send_number": 27,
+        "generation_number": 26,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_tab_h": {
+        "sends": 27,
+        "generations": 26
+      }
     }
   },
   "session_resolutions": [
@@ -8438,7 +8454,7 @@
     "chatgpt_quota": "No request quota/limit notice observed; approximately 650 requests/24h unverified.",
     "project_inventory": "17/17 UNKNOWN proxy rows resolved; 417-session Jules harvest remains a separate classification task tracked by issue #6073.",
     "tab_h_census": "Tab H verified 500-session MonoRepo project census appended; 25 existing classifications preserved; 475 UNKNOWN; Jules 417 is a separate corpus.",
-    "tab_h_request_count": "Fleet send #27 / generation #26; cumulative 26 sends / 25 generations."
+    "tab_h_request_count": "Phase 5 end: 26 sends / 25 generations. Tab H: send #27 / generation #26. Cumulative after Tab H: 27 sends / 26 generations."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
@@ -8487,6 +8503,30 @@
         "generations": 1
       },
       "provenance": "User-supplied operator accounting in Tab H census attachment."
+    },
+    {
+      "after_tab": "H",
+      "correction": true,
+      "total": 27,
+      "unit": "ChatGPT sends",
+      "generations_total": 26,
+      "phase5_end": {
+        "sends": 26,
+        "generations": 25
+      },
+      "current_request": {
+        "send_number": 27,
+        "generation_number": 26,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 27,
+        "generations": 26
+      },
+      "supersedes_prior_tab_h_total": 26,
+      "prior_generations_total": 25,
+      "provenance": "Tab H attachment line 1; fleet send #27 and generation #26."
     }
   ]
 }

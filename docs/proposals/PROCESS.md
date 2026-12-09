@@ -50,8 +50,8 @@ All ITEMS terminal + Review log outcome + move active/ → closed/ + registry up
 ```text
 1. Read the applicable Agent-specific machine surface from ../../CLAUDE.md, then registry.yaml
 2. Pick highest-priority accepted/executing todo item
-3. Branch off master-staging
-4. PR → master-staging with Implements: <ITEM-ID>
+3. Branch off master
+4. PR → master with Implements: <ITEM-ID>
 5. Update ITEMS.md + registry when possible
 6. Never close P0 security without Operator evidence
 ```

@@ -71,6 +71,8 @@ def test_mapping_alone_does_not_qualify_dispatchability(tmp_path):
         "not_proven_by_public_projection")
     assert growth["transacting"]["current_success_receipts"] is None
     assert growth["transacting"]["evidence_state"] == "not_measured"
+    assert "separate dated ledger measurement" in growth["transacting"][
+        "reason"]
     assert growth["historical"]["api_verified_families"] == 0
 
 
@@ -150,3 +152,59 @@ def test_repository_mapping_metrics_are_independent_of_population():
     assert feed["summary"]["records_populated"] == sum(
         record["populated"] for provider in feed["providers"]
         for record in provider["records"])
+
+
+def test_fresh_measurements_and_historical_operations_keep_dates_and_scopes():
+    feed = build(Path(__file__).resolve().parents[1])
+    summary = feed["summary"]
+    evidence = summary["activity_evidence"]
+    fresh = evidence["fresh_measurement_epoch"]
+    ledger = fresh["activity"]["inference_ledger_run"]
+
+    assert fresh["epoch_at"] == "2026-12-09T19:22:04Z"
+    assert fresh["source"]["path"] == (
+        "docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl")
+    assert fresh["source"]["url"].endswith("enrollment-activation-growth.jsonl#L2")
+    assert fresh["source"]["receipt_url"].endswith(
+        "enrollment-activation-growth.jsonl#L3")
+    assert fresh["quota_model_records"] == 99
+    assert fresh["providers"] == 97
+    assert fresh["remaining_nonnull_records"] == 0
+    assert fresh["fresh_quota_qualified_routes"] == 0
+    assert ledger["id"] == "48193600138"
+    assert ledger["at"] == "2026-12-09T00:13:00Z"
+    assert ledger["measured_calls_prior_24h"] == 0
+    assert ledger["recent_ok_providers"] == 0
+    assert ledger["url"].endswith("/actions/runs/48193600138")
+    assert fresh["activity"]["epoch_calls"] == {
+        "activation": 0, "enrollment": 0, "inference": 0}
+    assert fresh["spend"] == {"amount": 0, "currency": "USD"}
+    dispatchable = summary["catalogue_growth"]["dispatchable"]
+    assert dispatchable["qualified_routes"] == 0
+    assert dispatchable["evidence_as_of"] == fresh["epoch_at"]
+    assert "fleet counts" in dispatchable["meaning"]
+
+    snapshots = {row["id"]: row
+                 for row in evidence["historical_operational_snapshots"]}
+    nov18 = snapshots["owner-reported-active-endpoints"]
+    assert nov18["snapshot_at"] == "2026-11-18T10:29:48Z"
+    assert nov18["active_endpoints_reported"] == "80+"
+    assert nov18["wired_endpoints_context"] == 89
+    assert nov18["source"]["url"].endswith("issuecomment-6975871317")
+    nov26 = snapshots["issue-5587-ledger-snapshot"]
+    assert nov26["snapshot_at"] == "2026-11-26T21:15:33Z"
+    assert nov26["endpoint_rows"] == nov26["on_duty_denominator"] == 9589
+    assert nov26["provider_classes"] == 68
+    assert nov26["wired_endpoints"] == 89
+    assert nov26["fired_endpoints"] == 18
+    assert nov26["activated_endpoints"] == 1
+    assert nov26["activated_provider"] == "Baseten"
+    assert nov26["agent_loop_proven_arms"] == 4
+    assert nov26["on_duty_endpoints"] == 1
+    assert nov26["source"]["url"].endswith("issuecomment-7203548241")
+
+    denominators = summary["service_denominators"]
+    assert denominators["authoritative_registry"]["service_rows"] == 173
+    assert denominators["quota_feed_model_records"] == 99
+    assert denominators["endpoint_database"]["rows"] == 9588
+    assert denominators["endpoint_database"]["provider_labels"] == 67

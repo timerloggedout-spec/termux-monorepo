@@ -25,6 +25,82 @@ from pathlib import Path
 
 OWNER_REFERENCE_SERVICE_FLOOR = 172
 
+FRESH_MEASUREMENT_EPOCH = {
+    "epoch_at": "2026-12-09T19:22:04Z",
+    "source": {
+        "id": "FLY-042 growth state",
+        "path": "docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl",
+        "line": 2,
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl#L2",
+        "receipt_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl#L3",
+    },
+    "quota_model_records": 99,
+    "providers": 97,
+    "remaining_nonnull_records": 0,
+    "fresh_quota_qualified_routes": 0,
+    "activity": {
+        "inference_ledger_run": {
+            "id": "48193600138",
+            "at": "2026-12-09T00:13:00Z",
+            "measured_calls_prior_24h": 0,
+            "recent_ok_providers": 0,
+            "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48193600138",
+        },
+        "epoch_calls": {
+            "activation": 0,
+            "enrollment": 0,
+            "inference": 0,
+        },
+    },
+    "spend": {"amount": 0, "currency": "USD"},
+    "interpretation": (
+        "Zero counts describe this dated fresh-evidence epoch and activity "
+        "window; historical wiring and active-endpoint snapshots are shown "
+        "separately."
+    ),
+}
+
+HISTORICAL_OPERATIONAL_SNAPSHOTS = [
+    {
+        "id": "owner-reported-active-endpoints",
+        "snapshot_at": "2026-11-18T10:29:48Z",
+        "evidence_kind": "owner_report",
+        "active_endpoints_reported": "80+",
+        "wired_endpoints_context": 89,
+        "source": {
+            "label": "Owner correction on issue #5587",
+            "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5587#issuecomment-6975871317",
+        },
+        "interpretation": (
+            "Historical owner-reported activity; this snapshot is separate "
+            "from the Dec. 9 fresh-measurement epoch."
+        ),
+    },
+    {
+        "id": "issue-5587-ledger-snapshot",
+        "snapshot_at": "2026-11-26T21:15:33Z",
+        "evidence_kind": "merged_ledger_comment",
+        "endpoint_rows": 9589,
+        "provider_classes": 68,
+        "wired_endpoints": 89,
+        "fired_endpoints": 18,
+        "activated_endpoints": 1,
+        "activated_provider": "Baseten",
+        "agent_loop_proven_arms": 4,
+        "on_duty_endpoints": 1,
+        "on_duty_denominator": 9589,
+        "source": {
+            "label": "Merged #5587 ledger snapshot",
+            "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5587#issuecomment-7203548241",
+        },
+        "interpretation": (
+            "Historical ledger counts retain their Nov. 26 denominators; "
+            "the current registry and endpoint-database denominators are "
+            "reported separately."
+        ),
+    },
+]
+
 
 def load(root, rel):
     p = Path(root) / rel
@@ -229,10 +305,11 @@ def build(root):
             "envelope": "aligned with Tracking nested-family/v1 "
                         "{schema, generated_at, generated_by, spec, "
                         "sources, summary, providers, gaps}",
-            "verification_semantics": "API-verified census is historical; "
-            "legacy live_verified fields are compatibility aliases, not "
-            "current entitlement, invocation, remaining quota, or "
-            "dispatchability.",
+            "verification_semantics": "API-verified census and operational "
+            "snapshots are dated historical evidence. Fresh measurement zeros describe "
+            "their source epoch/window. Legacy live_verified fields are "
+            "compatibility aliases; current entitlement, remaining quota, "
+            "and dispatchability require fresh evidence.",
             "swarm_definition": "owner 2026-11-01: ALL providers' "
                                 "inference model endpoints participating "
                                 "in 3L0 DoE",
@@ -252,6 +329,18 @@ def build(root):
             {"id": "static-service-mappings",
              "path": "ops/quota/static-service-mappings.json",
              "generated_at": None},
+            {"id": "fly042-growth-state",
+             "path": FRESH_MEASUREMENT_EPOCH["source"]["path"],
+             "observed_at": FRESH_MEASUREMENT_EPOCH["epoch_at"],
+             "url": FRESH_MEASUREMENT_EPOCH["source"]["url"]},
+            {"id": "issue-5587-nov18-owner-correction",
+             "path": "GitHub issue #5587 comment 6975871317",
+             "observed_at": HISTORICAL_OPERATIONAL_SNAPSHOTS[0]["snapshot_at"],
+             "url": HISTORICAL_OPERATIONAL_SNAPSHOTS[0]["source"]["url"]},
+            {"id": "issue-5587-nov26-ledger-snapshot",
+             "path": "GitHub issue #5587 comment 7203548241",
+             "observed_at": HISTORICAL_OPERATIONAL_SNAPSHOTS[1]["snapshot_at"],
+             "url": HISTORICAL_OPERATIONAL_SNAPSHOTS[1]["source"]["url"]},
             {"id": "rate-limit-events",
              "path": "ops/quota/rate-limit-events.json",
              "generated_at": events_doc.get("generated_at")},
@@ -323,6 +412,11 @@ def build(root):
                                      if p["population"]["state"]
                                      == "gap"]),
             },
+            "activity_evidence": {
+                "fresh_measurement_epoch": FRESH_MEASUREMENT_EPOCH,
+                "historical_operational_snapshots": (
+                    HISTORICAL_OPERATIONAL_SNAPSHOTS),
+            },
             "catalogue_growth": {
                 "registered": {
                     "model_quota_records": len(model_recs),
@@ -343,25 +437,29 @@ def build(root):
                         "mapped_source_kinds"],
                 },
                 "dispatchable": {
-                    "qualified_routes": 0,
+                    "qualified_routes": FRESH_MEASUREMENT_EPOCH[
+                        "fresh_quota_qualified_routes"],
                     "evidence_state": "not_proven_by_public_projection",
+                    "evidence_as_of": FRESH_MEASUREMENT_EPOCH["epoch_at"],
                     "required": "fresh provider-origin evidence for exact "
                     "provider×model×account alias, current $0 entitlement, "
                     "remaining>0, unit, window/reset, and observed_at",
-                    "meaning": "zero routes proved by this public feed; "
-                    "does not claim account quota is zero",
+                    "meaning": "Zero routes had fresh quota evidence in this "
+                    "dated epoch; fleet counts and historical activity are "
+                    "reported in separate dated snapshots.",
                 },
                 "transacting": {
                     "current_success_receipts": None,
                     "evidence_state": "not_measured",
-                    "reason": "no current timestamped inference-receipt "
-                    "source is included in this public feed",
+                    "reason": "The public feed carries no current receipt "
+                    "counter; see activity_evidence for the separate dated "
+                    "ledger measurement.",
                 },
                 "historical": {
                     "api_verified_families": live_verified,
-                    "meaning": "historical census qualification only; not "
-                    "current entitlement, remaining quota, dispatchability, "
-                    "or current transactions",
+                    "meaning": "Prior census qualification only; current "
+                    "entitlement, remaining quota, dispatchability, and "
+                    "transactions each require fresh evidence.",
                 },
             },
         },
@@ -383,6 +481,9 @@ def build(root):
             "dispatchability, or inference success.",
             "historical API-verified families are prior qualification "
             "evidence, not current quota or current transaction evidence.",
+            "fresh-measurement zero counts are scoped to their dated evidence "
+            "epoch and activity window; historical operational snapshots "
+            "retain separate dates and denominators.",
         ],
     }
     return feed

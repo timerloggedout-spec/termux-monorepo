@@ -17,6 +17,7 @@ def test_swarm_feed_shape():
     feed = json.loads(FEED.read_text())
     assert feed["schema"] == "quota.swarm-feed/v1"
     assert feed["generated_at"]
+    assert (ROOT / "ops/quota/swarm-feed.json").read_bytes() == FEED.read_bytes()
     s = feed["summary"]
     assert s["registry_model_records"] >= 90
     assert s["distinct_providers"] >= 90
@@ -39,6 +40,10 @@ def test_swarm_feed_shape():
     assert growth["transacting"]["evidence_state"]
     assert growth["historical"]["api_verified_families"] == (
         s["historical_api_verified_families"])
+    activity = s["activity_evidence"]
+    assert activity["fresh_measurement_epoch"]["epoch_at"] == (
+        "2026-12-09T19:22:04Z")
+    assert len(activity["historical_operational_snapshots"]) == 2
     g4f = next(p for p in feed["providers"] if p["provider"] == "g4f")
     assert g4f["record_count"] >= 60  # aggregator backends nest here
     assert feed["events"]["schema"] == "quota.rate-limit-events/v1"
@@ -53,6 +58,10 @@ def test_page_renders_layers_events_and_tasks():
                    "Catalogue activation stages",
                    "Authoritative quota registry", "Endpoint database",
                    "service_denominators", "owner reference floor",
+                   "Fresh evidence vs. historical operations",
+                   "activity-evidence-cards", "activity_evidence",
+                   "historical_operational_snapshots", "fresh-qualified routes",
+                   "non-null remaining value",
                    "atwork-tree", "CK.bars", "CK.line", "CK.stampState",
                    "participant population"):
         assert marker in html

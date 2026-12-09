@@ -25,6 +25,9 @@
 <section aria-labelledby="activation"><div class="head"><h2 id="activation">Catalogue activation stages</h2><span class="note">Evidence stages · not quota balances</span></div>
 <div class="grid grid-2" id="catalogue-growth-cards" style="margin-top:.5rem"></div>
 <div class="card"><p class="muted" id="catalogue-growth-note">—</p></div></section>
+<section aria-labelledby="activity-evidence"><div class="head"><h2 id="activity-evidence">Fresh evidence vs. historical operations</h2><span class="note">Dated observations · separate denominators</span></div>
+<div class="grid grid-2" id="activity-evidence-cards" style="margin-top:.5rem"></div>
+<div class="card"><p class="muted" id="activity-evidence-note">Zero fresh-evidence counts describe their dated epoch and window; historical wiring and activity snapshots are shown separately.</p></div></section>
 <section aria-labelledby="providers"><div class="head"><h2 id="providers">Provider families</h2><span class="note" id="prov-note">—</span></div>
 <div class="card"><div class="label">Registry records per family</div><div id="chart-families"></div></div>
 <div class="grid grid-2" id="family-cards" style="margin-top:1rem"></div></section>
@@ -81,16 +84,30 @@ async function load(){
   const growth=s.catalogue_growth||{},reg=growth.registered||{},mapped=growth.mapped||{},dispatchable=growth.dispatchable||{},transacting=growth.transacting||{},historical=growth.historical||{};
   const den=s.service_denominators||{},auth=den.authoritative_registry||{},endpointDb=den.endpoint_database||{};
   const serviceDelta=Number(auth.row_delta_vs_floor||0);
+  const activity=s.activity_evidence||{},fresh=activity.fresh_measurement_epoch||{},snapshots=activity.historical_operational_snapshots||[];
+  const ledger=((fresh.activity||{}).inference_ledger_run)||{},epochCalls=(fresh.activity||{}).epoch_calls||{},spend=fresh.spend||{};
+  const countText=v=>v==null?'—':String(v);
+  const formattedCount=v=>v==null?'—':Number(v).toLocaleString();
   const activationCards=[
     {title:'Authoritative quota registry',value:(auth.service_rows||0).toLocaleString()+' service rows',detail:(auth.unique_service_ids||0).toLocaleString()+' unique IDs · owner reference floor '+(auth.owner_reference_floor||0)+' · source delta '+(serviceDelta>0?'+':'')+serviceDelta+' · '+(den.quota_feed_model_records||0)+' quota-feed model records (separate).'},
     {title:'Endpoint database',value:(endpointDb.rows||0).toLocaleString()+' rows',detail:(endpointDb.provider_labels||0)+' provider labels · '+(reg.endpoint_models||0).toLocaleString()+' unique endpoint/model pairs; separate from registry services.'},
     {title:'Mapped',value:(mapped.endpoint_models||0).toLocaleString()+' endpoint models',detail:(mapped.model_quota_records||0)+' quota records · '+(mapped.service_families||0)+' families with static service mappings'},
-    {title:'Dispatchable',value:(dispatchable.qualified_routes||0)+' routes proven',detail:'Requires current exact provider × model × account proof of $0 entitlement and remaining quota > 0.'},
-    {title:'Transacting',value:transacting.current_success_receipts==null?'Not measured':transacting.current_success_receipts+' current receipts',detail:transacting.reason||'Timestamped current success-receipt evidence.'},
-    {title:'Historical qualification',value:(historical.api_verified_families||0)+' families',detail:'Prior API-verification evidence only; it does not qualify current quota or routing.'}
+    {title:'Dispatchable',value:(dispatchable.qualified_routes||0)+' fresh-qualified routes',detail:'Evidence epoch '+(dispatchable.evidence_as_of||fresh.epoch_at||'—')+' · this is a dated evidence-stage count; historical activity appears below.'},
+    {title:'Transacting',value:countText(ledger.measured_calls_prior_24h)+' measured calls / 24h',detail:'Ledger run '+(ledger.id||'—')+' at '+(ledger.at||'—')+' · '+countText(ledger.recent_ok_providers)+' recent-OK providers.'},
+    {title:'Historical qualification',value:(historical.api_verified_families||0)+' families',detail:'Prior API-verification evidence; current quota and route qualification use separately dated fresh evidence.'}
   ];
   $('catalogue-growth-cards').innerHTML=activationCards.map(c=>'<div class="card"><div class="label">'+esc(c.title)+'</div><strong>'+esc(c.value)+'</strong><p class="muted">'+esc(c.detail)+'</p></div>').join('');
-  $('catalogue-growth-note').textContent='Registry service rows/IDs, quota-feed model records, and endpoint database rows/provider labels are distinct denominators. The registry is compared with the owner-stated 172-service floor. Catalogue mapping is linkage evidence, not a quota observation. Zero routes proven means this public projection lacks the required current account evidence; it does not mean provider quota is zero.';
+  $('catalogue-growth-note').textContent='Registry service rows/IDs, quota-feed model records, and endpoint database rows/provider labels are distinct denominators. The registry is compared with the owner-stated 172-service floor. Catalogue mapping is linkage evidence. Zero fresh-qualified routes are scoped to the dated Dec. 9 evidence epoch; historical wiring and activity snapshots below retain their own dates and denominators.';
+  const sourceAnchor=(url,label)=>url?'<a href="'+esc(url)+'" rel="noopener">'+esc(label)+'</a>':'';
+  const evidenceCards=[
+    {title:'Fresh quota evidence · '+(fresh.epoch_at||'—'),value:countText(fresh.remaining_nonnull_records)+' of '+countText(fresh.quota_model_records)+' records with a non-null remaining value · '+countText(fresh.fresh_quota_qualified_routes)+' qualified routes',detail:(fresh.providers||0)+' providers · '+(fresh.interpretation||''),links:[[fresh.source&&fresh.source.url,'FLY-042 epoch'],[fresh.source&&fresh.source.receipt_url,'receipt']]},
+    {title:'Measured activity · '+(ledger.at||'—'),value:countText(ledger.measured_calls_prior_24h)+' calls / 24h · '+countText(ledger.recent_ok_providers)+' recent-OK providers',detail:'Growth-epoch calls: activation '+countText(epochCalls.activation)+' · enrollment '+countText(epochCalls.enrollment)+' · inference '+countText(epochCalls.inference)+' · spend $'+countText(spend.amount)+' '+(spend.currency||''),links:[[ledger.url,'inference ledger'],[fresh.source&&fresh.source.url,'FLY-042 epoch']]},
+    ...snapshots.map(snapshot=>snapshot.id==='owner-reported-active-endpoints'
+      ?{title:'Owner-reported operations · '+snapshot.snapshot_at,value:snapshot.active_endpoints_reported+' endpoints reported active',detail:'Historical report · '+snapshot.wired_endpoints_context+' wired-endpoint context · '+(snapshot.interpretation||''),links:[[snapshot.source&&snapshot.source.url,'owner correction']]}
+      :{title:'Ledger snapshot · '+snapshot.snapshot_at,value:snapshot.wired_endpoints+' wired · '+snapshot.fired_endpoints+' fired · '+snapshot.activated_endpoints+' activated ('+snapshot.activated_provider+')',detail:snapshot.agent_loop_proven_arms+' proven arms · '+snapshot.on_duty_endpoints+'/'+formattedCount(snapshot.on_duty_denominator)+' on duty · '+formattedCount(snapshot.endpoint_rows)+' endpoint rows / '+snapshot.provider_classes+' classes · '+(snapshot.interpretation||''),links:[[snapshot.source&&snapshot.source.url,'Nov. 26 ledger']]})
+  ];
+  $('activity-evidence-cards').innerHTML=evidenceCards.map(c=>'<div class="card"><div class="label">'+esc(c.title)+'</div><strong>'+esc(c.value)+'</strong><p class="muted">'+esc(c.detail)+'</p><p class="muted">'+(c.links||[]).map(([url,label])=>sourceAnchor(url,label)).filter(Boolean).join(' · ')+'</p></div>').join('');
+  $('activity-evidence-note').textContent='Current denominators: '+countText(auth.service_rows)+' registry services · '+countText(den.quota_feed_model_records)+' quota-model records · '+countText(endpointDb.rows)+' endpoint rows / '+countText(endpointDb.provider_labels)+' provider labels. The Nov. 26 snapshot keeps its historical 9,589 / 68 denominator.';
   const fams=(feed.providers||[]).slice().sort((a,b)=>(b.record_count||0)-(a.record_count||0));
   $('prov-note').textContent=fams.length+' families';
   $('chart-families').innerHTML=CK.bars(fams.map(p=>({label:p.provider,value:p.record_count||0})));

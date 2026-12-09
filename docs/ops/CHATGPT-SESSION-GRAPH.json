@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-12a"
+    "join_batch": "per-session-join-batch-12b"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 136,
+    "session_uuid_observed": 142,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -38,7 +38,7 @@
     },
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "User-verified fleet send #46 / generation #44.",
+      "provenance": "User-verified fleet send #47 / generation #45.",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
@@ -56,20 +56,21 @@
         "Per-session joins Batch 10b": 1,
         "Per-session joins Batch 11a": 1,
         "Per-session joins Batch 11b": 1,
-        "Per-session joins Batch 12a": 1
+        "Per-session joins Batch 12a": 1,
+        "Per-session joins Batch 12b": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 45,
+      "pre_current_request_total": 46,
       "current_request": 1,
-      "cumulative_total": 46,
-      "generations_pre_current": 43,
-      "generations_cumulative": 44,
+      "cumulative_total": 47,
+      "generations_pre_current": 44,
+      "generations_cumulative": 45,
       "unit": "ChatGPT sends / generations",
       "current_generation": 1,
-      "current_fleet_send": 46,
-      "current_generation_number": 44
+      "current_fleet_send": 47,
+      "current_generation_number": 45
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -91,10 +92,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 16,
-      "COMPLETE-UNLANDED": 52,
-      "INCOMPLETE": 35,
-      "RENDER-BLOCKED": 30,
-      "UNKNOWN": 367
+      "COMPLETE-UNLANDED": 54,
+      "INCOMPLETE": 36,
+      "RENDER-BLOCKED": 33,
+      "UNKNOWN": 361
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -249,7 +250,7 @@
       "wager_dns": "github.com resolution failed",
       "pr5008_push": "approved worktree required",
       "spacefast_reconnect": "dismissed; no reconnect",
-      "chatgpt_quota_notice": "none observed through fleet send #45 / generation #43"
+      "chatgpt_quota_notice": "none observed through fleet send #47 / generation #45"
     },
     "tab_h_census": {
       "count": 500,
@@ -303,39 +304,57 @@
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-11-25_batch-10b",
+      "date": "2026-11-20_to_2026-11-23_batch-12b",
       "observed_snapshot": "2026-12-09",
-      "joins": 8,
-      "newly_joined": 8,
+      "joins": 6,
+      "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 3,
-      "date_corrections": 3,
+      "corrections": 1,
+      "date_corrections": 1,
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 46,
-        "INCOMPLETE": 27,
-        "RENDER-BLOCKED": 27,
-        "UNKNOWN": 385
+        "COMPLETE-LANDED": 16,
+        "COMPLETE-UNLANDED": 54,
+        "INCOMPLETE": 36,
+        "RENDER-BLOCKED": 33,
+        "UNKNOWN": 361
       },
-      "batch10b": {
-        "date": "2026-11-25_last_updated_block_rows_126_133",
-        "joins": 8,
-        "newly_joined": 8,
-        "duplicate_joins": 0,
-        "corrections": 3,
-        "date_corrections": 3,
-        "classification_corrections": 0,
-        "additional_census_sessions": 0,
-        "classification_counts": {
-          "COMPLETE-LANDED": 0,
-          "COMPLETE-UNLANDED": 3,
-          "INCOMPLETE": 1,
-          "RENDER-BLOCKED": 4,
-          "UNKNOWN": 0
+      "live_prs": [
+        {
+          "artifact": "pr:5743",
+          "number": 5743,
+          "title": "feat(linguist): register playful language lanes and profile switch",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": false,
+          "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0",
+          "branch": "feat/linguist-derpwiki-public-obfuscation"
+        },
+        {
+          "artifact": "pr:5816",
+          "number": 5816,
+          "title": "fix(providers): reconcile AgentRouter and UnoRouter observation",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "f8a48ae79289b824b7c8c2148fa1a37a7e8b1950",
+          "branch": "fix/agentrouter-unorouter-observability-20261123"
+        },
+        {
+          "artifact": "pr:5831",
+          "number": 5831,
+          "title": "feat(mesh): meter Docker Hub pull quota for self-hosted workers",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "a72a817b11b69774ff55edb268686c2667ac5950",
+          "branch": "mesh/docker-hub-quota-checks"
         }
-      }
+      ]
     },
     "per_session_join_batch_history": [
       {
@@ -420,7 +439,7 @@
     "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6.",
     "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged.",
     "correlation_records": 6,
-    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #46 / generation #44."
+    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #47 / generation #45."
   },
   "node_types": [
     "session",
@@ -7545,120 +7564,282 @@
       "id": "session:census-tab-h-152",
       "type": "session",
       "label": "DerpWiki Repository Status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b00cff3-cbd0-83e8-a476-87e78158bc02",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-23",
+        "date": "2026-11-20",
         "title": "DerpWiki Repository Status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Repository-wide wiki RECON complete in-chat. DeepWiki.com stale; DEVINdeepWiki provisioning blocked by Free-plan exhausted credits/no payment card and DEVIN_API_KEY plan gate. deepwiki-rs/wiki-rs runtime validated (run 41445264697 SUCCESS; 713 repositories inventoried); GitHub Wiki publisher implemented; ICM import run 41367735561 SUCCESS with 43 pages unchanged. Forensic correction: run 41301566618 SUCCESS did not mean Devin indexing succeeded; Devin indexing was NOT_PROVISIONED. Canonical naming corrected: DerpWiki; display mark d3pi9W1Ki; ASCII shorthand d3rpWiki; d3rpWiki is distinct from DevinWiki. PR #5743 registers five peer lanes (DevinWiki, Leet, Siglary, DerpWiki, PigLatin). Session-time CI for head 6947a728: repository gate PASS (run 44907984825), lane matrix classifier PASS (run 44908003492), DO Statement Style FAIL (run 44908003432); zero reviews/threads. DWP-01 two-layer model: mutable/versioned semantic layer and Unicode Tag-character payload U+E0000–U+E007F in delimited inert challenge fields. CedrLang phase codec is separate: reversible 1337 transform already implemented, not the Unicode codec. DWP-01 staged; runtime delivery pending. Master had zero DerpWiki labels and zero feed entries; candidate lane declared in PR. Matrix: 18 sources / 122 concepts / 170 labels / 14 mappings; Linguist feed 15 families / 288 enumerated / 7,575 total. DWP-02–06 pending (ingestion, codec, composer, publish/observe). Two design decisions await explicit acceptance: public accessibility/puzzle disclosure and automatic presentation versus voluntary participation. Session-time PR #5743 was six ahead/one behind and mergeable=true on Nov 21; refresh branch sync and checks before promotion. First turn Fri Nov 20 2:55 PM; census date corrected from Nov 23 last-updated block to Nov 20.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b00cff3-cbd0-83e8-a476-87e78158bc02",
+          "title": "DerpWiki Repository Status",
+          "date": "2026-11-20",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5743"
+          ],
+          "related_artifacts": [
+            "issue:5740",
+            "issue:3346",
+            "pr:5659",
+            "pr:5336"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 152,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b00cff3-cbd0-83e8-a476-87e78158bc02",
+        "session_url": "https://chatgpt.com/c/6b00cff3-cbd0-83e8-a476-87e78158bc02",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "2026-11-20 14:55",
+        "actual_session_title": "DerpWiki Repository Status",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5743"
+        ],
+        "related_artifacts": [
+          "issue:5740",
+          "issue:3346",
+          "pr:5659",
+          "pr:5336"
+        ],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Repository-wide wiki RECON complete in-chat. DeepWiki.com stale; DEVINdeepWiki provisioning blocked by Free-plan exhausted credits/no payment card and DEVIN_API_KEY plan gate. deepwiki-rs/wiki-rs runtime validated (run 41445264697 SUCCESS; 713 repositories inventoried); GitHub Wiki publisher implemented; ICM import run 41367735561 SUCCESS with 43 pages unchanged. Forensic correction: run 41301566618 SUCCESS did not mean Devin indexing succeeded; Devin indexing was NOT_PROVISIONED. Canonical naming corrected: DerpWiki; display mark d3pi9W1Ki; ASCII shorthand d3rpWiki; d3rpWiki is distinct from DevinWiki. PR #5743 registers five peer lanes (DevinWiki, Leet, Siglary, DerpWiki, PigLatin). Session-time CI for head 6947a728: repository gate PASS (run 44907984825), lane matrix classifier PASS (run 44908003492), DO Statement Style FAIL (run 44908003432); zero reviews/threads. DWP-01 two-layer model: mutable/versioned semantic layer and Unicode Tag-character payload U+E0000–U+E007F in delimited inert challenge fields. CedrLang phase codec is separate: reversible 1337 transform already implemented, not the Unicode codec. DWP-01 staged; runtime delivery pending. Master had zero DerpWiki labels and zero feed entries; candidate lane declared in PR. Matrix: 18 sources / 122 concepts / 170 labels / 14 mappings; Linguist feed 15 families / 288 enumerated / 7,575 total. DWP-02–06 pending (ingestion, codec, composer, publish/observe). Two design decisions await explicit acceptance: public accessibility/puzzle disclosure and automatic presentation versus voluntary participation. Session-time PR #5743 was six ahead/one behind and mergeable=true on Nov 21; refresh branch sync and checks before promotion. First turn Fri Nov 20 2:55 PM; census date corrected from Nov 23 last-updated block to Nov 20.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-153",
       "type": "session",
       "label": "Recommend Mobile Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b044436-89f0-83e8-84e4-41448c0a8945",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Recommend Mobile Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “DO it all Everything NOW”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b044436-89f0-83e8-84e4-41448c0a8945",
+          "title": "Recommend Mobile Integration",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 153,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b044436-89f0-83e8-84e4-41448c0a8945",
+        "session_url": "https://chatgpt.com/c/6b044436-89f0-83e8-84e4-41448c0a8945",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Recommend Mobile Integration",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “DO it all Everything NOW”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render-blocked"
       }
     },
     {
       "id": "session:census-tab-h-154",
       "type": "session",
       "label": "Phase Planning Mandate",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b040848-fc18-83e8-949f-ac3b87e77d62",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Phase Planning Mandate",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Repo moves fast; Merging when ready is imperative. Continue”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b040848-fc18-83e8-949f-ac3b87e77d62",
+          "title": "Phase Planning Mandate",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 154,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b040848-fc18-83e8-949f-ac3b87e77d62",
+        "session_url": "https://chatgpt.com/c/6b040848-fc18-83e8-949f-ac3b87e77d62",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Phase Planning Mandate",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Repo moves fast; Merging when ready is imperative. Continue”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render-blocked"
       }
     },
     {
       "id": "session:census-tab-h-155",
       "type": "session",
       "label": "Check Hackathon Status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b050fca-2e94-83e8-b90f-ef46e199e8ee",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Check Hackathon Status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Project-context correction and wagerbook reconnaissance completed in-chat; no repository changes and no PR. The assistant corrected its conflation of project capability and hackathon compliance, then inspected CLAUDE.md (FA-ADE, BIUDL cycle, mandatory recon-before-relay), architecture.md, README (Termux Hyper-Forge), Brain documentation (21-family cognitive coordination layer), and uploaded skills (termux-mcp-project-steward, context-relationship-graph, production-reconciliation, Loopy). Read-only throughout. wagerbook.html reconnaissance covered MoneyBall / Agentic Gambling / Wagertome: private append-only source ops/agentic-gambling/book/ledger.jsonl; canonical challenges-book.json and book-feed.json; projection scripts/moneyball/wagering_book_feed.py (moneyball.wagering-book/v2); public read-only surface. Inventory: 39 subjects across 10 families (D1–D5 challenges 16, AMD AI League 6, FCC 1, C12 3, Speculators 12, Proposals 1); 38 INTAKE, one POS-001 position, one settlement (D1 submission confirmed). POS-001: D2-5-placement-top3; $200 Vultr credits stake; $14,000 pool; first-place $5,000 cash + $3,000 credits. Governance DoE B1–B5. Findings: feed generated_at 2026-11-04T09:55:36Z (~18.6 days stale on Nov 23; stale threshold 48h); POS-001 still open despite D2 wall Nov 8, 2026 and absent D2-5 settlement in feed; HTML says 23 subjects while feed has 39. Prioritized RECON: P0 ledger+book and feed generator; P1 MoneyBall, Speculators, DoE/G0; P2 Tribute dashboard. No test suite executed; no repository state changed. Related Nov 24 Hackathon Status Check row 145; wager rebase chain PR #6026 / Moneyball #74 / QUE #5987. No explicitly named BuildHybridAI entry among the 39 subjects. First-turn separator unverified; RECON content dates Nov 23, census date retained.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b050fca-2e94-83e8-b90f-ef46e199e8ee",
+          "title": "Check Hackathon Status",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-145",
+            "pr:6026",
+            "issue:5987"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 155,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b050fca-2e94-83e8-b90f-ef46e199e8ee",
+        "session_url": "https://chatgpt.com/c/6b050fca-2e94-83e8-b90f-ef46e199e8ee",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Check Hackathon Status",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-145",
+          "pr:6026",
+          "issue:5987"
+        ],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Project-context correction and wagerbook reconnaissance completed in-chat; no repository changes and no PR. The assistant corrected its conflation of project capability and hackathon compliance, then inspected CLAUDE.md (FA-ADE, BIUDL cycle, mandatory recon-before-relay), architecture.md, README (Termux Hyper-Forge), Brain documentation (21-family cognitive coordination layer), and uploaded skills (termux-mcp-project-steward, context-relationship-graph, production-reconciliation, Loopy). Read-only throughout. wagerbook.html reconnaissance covered MoneyBall / Agentic Gambling / Wagertome: private append-only source ops/agentic-gambling/book/ledger.jsonl; canonical challenges-book.json and book-feed.json; projection scripts/moneyball/wagering_book_feed.py (moneyball.wagering-book/v2); public read-only surface. Inventory: 39 subjects across 10 families (D1–D5 challenges 16, AMD AI League 6, FCC 1, C12 3, Speculators 12, Proposals 1); 38 INTAKE, one POS-001 position, one settlement (D1 submission confirmed). POS-001: D2-5-placement-top3; $200 Vultr credits stake; $14,000 pool; first-place $5,000 cash + $3,000 credits. Governance DoE B1–B5. Findings: feed generated_at 2026-11-04T09:55:36Z (~18.6 days stale on Nov 23; stale threshold 48h); POS-001 still open despite D2 wall Nov 8, 2026 and absent D2-5 settlement in feed; HTML says 23 subjects while feed has 39. Prioritized RECON: P0 ledger+book and feed generator; P1 MoneyBall, Speculators, DoE/G0; P2 Tribute dashboard. No test suite executed; no repository state changed. Related Nov 24 Hackathon Status Check row 145; wager rebase chain PR #6026 / Moneyball #74 / QUE #5987. No explicitly named BuildHybridAI entry among the 39 subjects. First-turn separator unverified; RECON content dates Nov 23, census date retained.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-unlanded"
       }
     },
     {
       "id": "session:census-tab-h-156",
       "type": "session",
       "label": "C++ Converter Lanes",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b050674-e778-83e8-ab24-d184be888b1f",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "C++ Converter Lanes",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Implement. Commit && push 0ften. Keep your work synced to remote gitHub on each write.” First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b050674-e778-83e8-ab24-d184be888b1f",
+          "title": "C++ Converter Lanes",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 156,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b050674-e778-83e8-ab24-d184be888b1f",
+        "session_url": "https://chatgpt.com/c/6b050674-e778-83e8-ab24-d184be888b1f",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "C++ Converter Lanes",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Implement. Commit && push 0ften. Keep your work synced to remote gitHub on each write.” First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render-blocked"
       }
     },
     {
       "id": "session:census-tab-h-157",
       "type": "session",
       "label": "Branch · Free Provider Pool Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b046aba-292c-83e8-b5fb-8affff69ff68",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Branch · Free Provider Pool Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Continuation branch from parent session Free Provider Pool Integration (census row 167; parent session remains unjoined). First-turn timestamp unverified; earliest loaded turn is undated; only dated turn is Mon Nov 23 8:33 AM. Turn 1 credential diagnosis: AgentRouter provider-batch.yml passes AGENTROUTER_API_KEY while provider-availability.yml omits its env mapping (workflow wiring defect); UnoRouter runtime catalog/inference registered and UNOROUTER_API_KEY wired. Run #855 contracts job failed because test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets had a stale assertion versus proposal-lifecycle.yml, not because of a credential failure. Owner credential path via operator-wake.yml: ARCHWIZ_GITHUB_TOKEN → OPERATOR_GITHUB_TOKEN → OPERATOR_TOKEN secret chain; sandbox holds no raw PAT. PR #5816 implementation: AgentRouter key wired into provider-availability catalog checks with regression coverage; UnoRouter model corrected as an aggregator of multiple upstreams including AI Horde; quota registry, manager metadata, dashboard snapshots, swarm-feed mirrors and docs updated; owner-only wake-provider-availability workflow dispatches trusted master catalog workflow and records run receipt, catalog GETs only, inference disabled. Session-time gates: Devin Review pending; Vercel build-rate-limit failure; DO Statement Style and Sweep Accountability queued; hosted provider-batch, quota-analysis, repo-gate and Termux-smoke validation pending. Session decision required owner authorization for Vercel build-rate-limit bypass to merge #5816. Turn 2 recommended provider-neutral deployment: Cloudflare primary, GitHub Actions orchestrator, self-hosted containers durable fallback; Netlify, Render, Railway and Fly.io pay-as-you-go alternatives; Vercel optional. Proposed order: Cloudflare adapter, Docker/VPS adapter, Netlify, Render/Railway, Vercel optional, consolidated registry/docs/telemetry. Turn 3 corrected Docker's three layers: Engine/Compose free self-hosted; Docker Hub Personal hosted registry; Build Cloud/Sandboxes managed services. MESH continuity remains redundancy mechanism; Fly.io records untouched. Docker Personal published entitlements: 100 pulls/hour/user; authenticated 200 per six hours; anonymous 100 per six hours per IPv4 or IPv6 /64; one private repository; one Docker Scout-enabled repository; Build Cloud seven-day trial; local sandboxes free; cloud sandboxes $0.07/hour. PR #5831 updated quota registry, live poller, tests, MESH evidence matrix, RFP and quota runbook; anonymous reader uses Docker anonymous token endpoint and non-consuming manifest HEAD request; vercel-quota-probe.yml picks up the reader; authenticated Personal account usage remains separately classified pending account-side evidence. Validation at session end: PR mergeable at that time; repository gate, quota analysis, Termux smoke and DO-style checks queued; Vercel preview still build-rate-limited; merge awaited validation gates. Related issue #1622 also relates to Mesh provider regression row 141. Live current PR states are recorded separately below.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b046aba-292c-83e8-b5fb-8affff69ff68",
+          "title": "Branch · Free Provider Pool Integration",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5816"
+          ],
+          "related_artifacts": [
+            "pr:5831",
+            "issue:1622",
+            "session:census-tab-h-167",
+            "session:census-tab-h-141"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 157,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b046aba-292c-83e8-b5fb-8affff69ff68",
+        "session_url": "https://chatgpt.com/c/6b046aba-292c-83e8-b5fb-8affff69ff68",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Branch · Free Provider Pool Integration",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5816"
+        ],
+        "related_artifacts": [
+          "pr:5831",
+          "issue:1622",
+          "session:census-tab-h-167",
+          "session:census-tab-h-141"
+        ],
+        "joined_in": "per-session-join-batch-12b",
+        "linkage_confidence": "verified",
+        "evidence": "Continuation branch from parent session Free Provider Pool Integration (census row 167; parent session remains unjoined). First-turn timestamp unverified; earliest loaded turn is undated; only dated turn is Mon Nov 23 8:33 AM. Turn 1 credential diagnosis: AgentRouter provider-batch.yml passes AGENTROUTER_API_KEY while provider-availability.yml omits its env mapping (workflow wiring defect); UnoRouter runtime catalog/inference registered and UNOROUTER_API_KEY wired. Run #855 contracts job failed because test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets had a stale assertion versus proposal-lifecycle.yml, not because of a credential failure. Owner credential path via operator-wake.yml: ARCHWIZ_GITHUB_TOKEN → OPERATOR_GITHUB_TOKEN → OPERATOR_TOKEN secret chain; sandbox holds no raw PAT. PR #5816 implementation: AgentRouter key wired into provider-availability catalog checks with regression coverage; UnoRouter model corrected as an aggregator of multiple upstreams including AI Horde; quota registry, manager metadata, dashboard snapshots, swarm-feed mirrors and docs updated; owner-only wake-provider-availability workflow dispatches trusted master catalog workflow and records run receipt, catalog GETs only, inference disabled. Session-time gates: Devin Review pending; Vercel build-rate-limit failure; DO Statement Style and Sweep Accountability queued; hosted provider-batch, quota-analysis, repo-gate and Termux-smoke validation pending. Session decision required owner authorization for Vercel build-rate-limit bypass to merge #5816. Turn 2 recommended provider-neutral deployment: Cloudflare primary, GitHub Actions orchestrator, self-hosted containers durable fallback; Netlify, Render, Railway and Fly.io pay-as-you-go alternatives; Vercel optional. Proposed order: Cloudflare adapter, Docker/VPS adapter, Netlify, Render/Railway, Vercel optional, consolidated registry/docs/telemetry. Turn 3 corrected Docker's three layers: Engine/Compose free self-hosted; Docker Hub Personal hosted registry; Build Cloud/Sandboxes managed services. MESH continuity remains redundancy mechanism; Fly.io records untouched. Docker Personal published entitlements: 100 pulls/hour/user; authenticated 200 per six hours; anonymous 100 per six hours per IPv4 or IPv6 /64; one private repository; one Docker Scout-enabled repository; Build Cloud seven-day trial; local sandboxes free; cloud sandboxes $0.07/hour. PR #5831 updated quota registry, live poller, tests, MESH evidence matrix, RFP and quota runbook; anonymous reader uses Docker anonymous token endpoint and non-consuming manifest HEAD request; vercel-quota-probe.yml picks up the reader; authenticated Personal account usage remains separately classified pending account-side evidence. Validation at session end: PR mergeable at that time; repository gate, quota analysis, Termux smoke and DO-style checks queued; Vercel preview still build-rate-limited; merge awaited validation gates. Related issue #1622 also relates to Mesh provider regression row 141. Live current PR states are recorded separately below.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-unlanded"
       }
     },
     {
@@ -15959,6 +16140,130 @@
         "ci_execution": "outstanding",
         "upstream_claim_basis": "Docker Hub overview; direct source inspection pending"
       }
+    },
+    {
+      "id": "pr:5743",
+      "type": "pr",
+      "label": "PR #5743 — feat(linguist): register playful language lanes and profile switch",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5743",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5743",
+        "number": 5743,
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0",
+        "branch": "feat/linguist-derpwiki-public-obfuscation"
+      }
+    },
+    {
+      "id": "pr:5816",
+      "type": "pr",
+      "label": "PR #5816 — fix(providers): reconcile AgentRouter and UnoRouter observation",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5816",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5816",
+        "number": 5816,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "f8a48ae79289b824b7c8c2148fa1a37a7e8b1950",
+        "branch": "fix/agentrouter-unorouter-observability-20261123"
+      }
+    },
+    {
+      "id": "pr:5831",
+      "type": "pr",
+      "label": "PR #5831 — feat(mesh): meter Docker Hub pull quota for self-hosted workers",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5831",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5831",
+        "number": 5831,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "a72a817b11b69774ff55edb268686c2667ac5950",
+        "branch": "mesh/docker-hub-quota-checks"
+      }
+    },
+    {
+      "id": "issue:5740",
+      "type": "issue",
+      "label": "Issue #5740 — DerpWiki",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5740",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5740",
+        "number": 5740
+      }
+    },
+    {
+      "id": "issue:3346",
+      "type": "issue",
+      "label": "Issue #3346",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/3346",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/3346",
+        "number": 3346
+      }
+    },
+    {
+      "id": "pr:5659",
+      "type": "pr",
+      "label": "PR #5659",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5659",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5659",
+        "number": 5659
+      }
+    },
+    {
+      "id": "pr:5336",
+      "type": "pr",
+      "label": "PR #5336 — wiki crawler policy (merged)",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5336",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5336",
+        "number": 5336,
+        "state": "closed",
+        "merged": true
+      }
+    },
+    {
+      "id": "issue:1622",
+      "type": "issue",
+      "label": "Issue #1622 — provider quota evidence",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1622",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1622",
+        "number": 1622
+      }
     }
   ],
   "edges": [
@@ -18948,23 +19253,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-152",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-153",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-153",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -18976,23 +19267,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-154",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-155",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-155",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -19004,23 +19281,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-156",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-157",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-157",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -26516,6 +26779,166 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Explicit relationship in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Repository-wide wiki RECON complete in-chat. DeepWiki.com stale; DEVINdeepWiki provisioning blocked by Free-plan exhausted credits/no payment card and DEVIN_API_KEY plan gate. deepwiki-rs/wiki-rs runtime validated (run 41445264697 SUCCESS; 713 repositories inventoried); GitHub Wiki publisher implemented; ICM import run 41367735561 SUCCESS with 43 pages unchanged. Forensic correction: run 41301566618 SUCCESS did not mean Devin indexing succeeded; Devin indexing was NOT_PROVISIONED. Canonical naming corrected: DerpWiki; display mark d3pi9W1Ki; ASCII shorthand d3rpWiki; d3rpWiki is distinct from DevinWiki. PR #5743 registers five peer lanes (DevinWiki, Leet, Siglary, DerpWiki, PigLatin). Session-time CI for head 6947a728: repository gate PASS (run 44907984825), lane matrix classifier PASS (run 44908003492), DO Statement Style FAIL (run 44908003432); zero reviews/threads. DWP-01 two-layer model: mutable/versioned semantic layer and Unicode Tag-character payload U+E0000–U+E007F in delimited inert challenge fields. CedrLang phase codec is separate: reversible 1337 transform already implemented, not the Unicode codec. DWP-01 staged; runtime delivery pending. Master had zero DerpWiki labels and zero feed entries; candidate lane declared in PR. Matrix: 18 sources / 122 concepts / 170 labels / 14 mappings; Linguist feed 15 families / 288 enumerated / 7,575 total. DWP-02–06 pending (ingestion, codec, composer, publish/observe). Two design decisions await explicit acceptance: public accessibility/puzzle disclosure and automatic presentation versus voluntary participation. Session-time PR #5743 was six ahead/one behind and mergeable=true on Nov 21; refresh branch sync and checks before promotion. First turn Fri Nov 20 2:55 PM; census date corrected from Nov 23 last-updated block to Nov 20."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "pr:5743",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence; live PR metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "issue:5740",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "issue:3346",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "pr:5659",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-152",
+      "target": "pr:5336",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-153",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “DO it all Everything NOW”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen."
+    },
+    {
+      "source": "session:census-tab-h-154",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Repo moves fast; Merging when ready is imperative. Continue”. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen."
+    },
+    {
+      "source": "session:census-tab-h-155",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Project-context correction and wagerbook reconnaissance completed in-chat; no repository changes and no PR. The assistant corrected its conflation of project capability and hackathon compliance, then inspected CLAUDE.md (FA-ADE, BIUDL cycle, mandatory recon-before-relay), architecture.md, README (Termux Hyper-Forge), Brain documentation (21-family cognitive coordination layer), and uploaded skills (termux-mcp-project-steward, context-relationship-graph, production-reconciliation, Loopy). Read-only throughout. wagerbook.html reconnaissance covered MoneyBall / Agentic Gambling / Wagertome: private append-only source ops/agentic-gambling/book/ledger.jsonl; canonical challenges-book.json and book-feed.json; projection scripts/moneyball/wagering_book_feed.py (moneyball.wagering-book/v2); public read-only surface. Inventory: 39 subjects across 10 families (D1–D5 challenges 16, AMD AI League 6, FCC 1, C12 3, Speculators 12, Proposals 1); 38 INTAKE, one POS-001 position, one settlement (D1 submission confirmed). POS-001: D2-5-placement-top3; $200 Vultr credits stake; $14,000 pool; first-place $5,000 cash + $3,000 credits. Governance DoE B1–B5. Findings: feed generated_at 2026-11-04T09:55:36Z (~18.6 days stale on Nov 23; stale threshold 48h); POS-001 still open despite D2 wall Nov 8, 2026 and absent D2-5 settlement in feed; HTML says 23 subjects while feed has 39. Prioritized RECON: P0 ledger+book and feed generator; P1 MoneyBall, Speculators, DoE/G0; P2 Tribute dashboard. No test suite executed; no repository state changed. Related Nov 24 Hackathon Status Check row 145; wager rebase chain PR #6026 / Moneyball #74 / QUE #5987. No explicitly named BuildHybridAI entry among the 39 subjects. First-turn separator unverified; RECON content dates Nov 23, census date retained."
+    },
+    {
+      "source": "session:census-tab-h-155",
+      "target": "session:census-tab-h-145",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-155",
+      "target": "pr:6026",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-155",
+      "target": "issue:5987",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-156",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. List excerpt: “Implement. Commit && push 0ften. Keep your work synced to remote gitHub on each write.” First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for a later reopen."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Continuation branch from parent session Free Provider Pool Integration (census row 167; parent session remains unjoined). First-turn timestamp unverified; earliest loaded turn is undated; only dated turn is Mon Nov 23 8:33 AM. Turn 1 credential diagnosis: AgentRouter provider-batch.yml passes AGENTROUTER_API_KEY while provider-availability.yml omits its env mapping (workflow wiring defect); UnoRouter runtime catalog/inference registered and UNOROUTER_API_KEY wired. Run #855 contracts job failed because test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets had a stale assertion versus proposal-lifecycle.yml, not because of a credential failure. Owner credential path via operator-wake.yml: ARCHWIZ_GITHUB_TOKEN → OPERATOR_GITHUB_TOKEN → OPERATOR_TOKEN secret chain; sandbox holds no raw PAT. PR #5816 implementation: AgentRouter key wired into provider-availability catalog checks with regression coverage; UnoRouter model corrected as an aggregator of multiple upstreams including AI Horde; quota registry, manager metadata, dashboard snapshots, swarm-feed mirrors and docs updated; owner-only wake-provider-availability workflow dispatches trusted master catalog workflow and records run receipt, catalog GETs only, inference disabled. Session-time gates: Devin Review pending; Vercel build-rate-limit failure; DO Statement Style and Sweep Accountability queued; hosted provider-batch, quota-analysis, repo-gate and Termux-smoke validation pending. Session decision required owner authorization for Vercel build-rate-limit bypass to merge #5816. Turn 2 recommended provider-neutral deployment: Cloudflare primary, GitHub Actions orchestrator, self-hosted containers durable fallback; Netlify, Render, Railway and Fly.io pay-as-you-go alternatives; Vercel optional. Proposed order: Cloudflare adapter, Docker/VPS adapter, Netlify, Render/Railway, Vercel optional, consolidated registry/docs/telemetry. Turn 3 corrected Docker's three layers: Engine/Compose free self-hosted; Docker Hub Personal hosted registry; Build Cloud/Sandboxes managed services. MESH continuity remains redundancy mechanism; Fly.io records untouched. Docker Personal published entitlements: 100 pulls/hour/user; authenticated 200 per six hours; anonymous 100 per six hours per IPv4 or IPv6 /64; one private repository; one Docker Scout-enabled repository; Build Cloud seven-day trial; local sandboxes free; cloud sandboxes $0.07/hour. PR #5831 updated quota registry, live poller, tests, MESH evidence matrix, RFP and quota runbook; anonymous reader uses Docker anonymous token endpoint and non-consuming manifest HEAD request; vercel-quota-probe.yml picks up the reader; authenticated Personal account usage remains separately classified pending account-side evidence. Validation at session end: PR mergeable at that time; repository gate, quota analysis, Termux smoke and DO-style checks queued; Vercel preview still build-rate-limited; merge awaited validation gates. Related issue #1622 also relates to Mesh provider regression row 141. Live current PR states are recorded separately below."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "pr:5816",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence; live PR metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "pr:5831",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "issue:1622",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "session:census-tab-h-167",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "session:census-tab-h-141",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship or continuation stated in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-157",
+      "target": "session:census-tab-h-167",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session explicitly identifies Free Provider Pool Integration as its parent continuation; parent census row 167 remains unjoined."
     }
   ],
   "adjacency": {
@@ -32193,7 +32616,32 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5743",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5740",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:3346",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5659",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5336",
         "confidence": "verified"
       }
     ],
@@ -32205,7 +32653,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -32217,7 +32665,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -32229,7 +32677,22 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-145",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:6026",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5987",
         "confidence": "verified"
       }
     ],
@@ -32241,7 +32704,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -32253,7 +32716,37 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5816",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5831",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:1622",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-167",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-141",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-167",
         "confidence": "verified"
       }
     ],

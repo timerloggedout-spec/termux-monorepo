@@ -1345,17 +1345,25 @@
         "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED. Pages linkage update: #6082 open/unmerged at 05d32fc7752e9c5a61d49e8e1818a50ed13aea52; #6065 merged at 21d79e0890fc474c46a35639fbfa2cec4f56ab75; Pages #56 and issue #1588 open. Class unchanged.",
       "session_uuid": "6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
       "linked_artifacts": [
         "pr:6065",
-        "pr:org-pages-56",
+        "pr:6082",
+        "pr:pages-56",
         "issue:1588"
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "DUPLICATE",
       "prior_classification": "COMPLETE-LANDED",
-      "evidence": "Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED."
+      "evidence": "Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED.",
+      "linkage_update": {
+        "pr": "6082",
+        "state": "open",
+        "merged": false,
+        "head_sha": "05d32fc7752e9c5a61d49e8e1818a50ed13aea52",
+        "class_change": false
+      }
     },
     {
       "session": "session:census-tab-h-019",
@@ -1694,12 +1702,22 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Automata LINQ Cloud research/integration plan; branch docs/automata-linq-research-cell-integration-20261204, head 6cad01ba123244da8270ee0bb206e4dfe8680bde, 9 files, 322 additions, 2 commits. Devin Review, production ledger and smoke regression passed; Termux smoke in progress, repo gate/proposal lifecycle queued, Vercel rate-limit failure. #6046 open/unmerged.",
+      "session_uuid": "6b13bec7-6474-83e8-b922-82eee784ce14",
+      "linked_artifacts": [
+        "pr:6046"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Automata LINQ Cloud research/integration plan; branch docs/automata-linq-research-cell-integration-20261204, head 6cad01ba123244da8270ee0bb206e4dfe8680bde, 9 files, 322 additions, 2 commits. Devin Review, production ledger and smoke regression passed; Termux smoke in progress, repo gate/proposal lifecycle queued, Vercel rate-limit failure. #6046 open/unmerged."
     },
     {
       "session": "session:census-tab-h-033",
@@ -1708,12 +1726,20 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Advisory research complete in-chat: Power BI distribution, embedded analytics, acquisition/investment diligence. No repository artifact or PR.",
+      "session_uuid": "6b13bd52-7b04-83e8-96a1-d679188046f0",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Advisory research complete in-chat: Power BI distribution, embedded analytics, acquisition/investment diligence. No repository artifact or PR."
     },
     {
       "session": "session:census-tab-h-034",
@@ -1722,12 +1748,22 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Visual Artifact Workflow skill/spec/source harvested and proposal registered; candidate head f6911f1bfb2b992e329a9dd8269a3ecec7dab057. Devin Review passed; DO Statement Style running; repo gate, Termux smoke, proposal lifecycle and Skill Quality Lane queued. #6045 open/unmerged; master advanced since branch base.",
+      "session_uuid": "6b1314d4-6790-83e8-959e-dc1597b9a500",
+      "linked_artifacts": [
+        "pr:6045"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Visual Artifact Workflow skill/spec/source harvested and proposal registered; candidate head f6911f1bfb2b992e329a9dd8269a3ecec7dab057. Devin Review passed; DO Statement Style running; repo gate, Termux smoke, proposal lifecycle and Skill Quality Lane queued. #6045 open/unmerged; master advanced since branch base."
     },
     {
       "session": "session:census-tab-h-035",
@@ -1736,12 +1772,25 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Preserved prior classification (candidate title mapping); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE-CORRECTION; Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping.",
+      "session_uuid": "6b128fd5-a668-83e8-ad43-faf7033b7286",
+      "linked_artifacts": [
+        "pr:6039",
+        "pr:6037",
+        "pr:6033",
+        "pr:6035"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "RENDER-BLOCKED",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
     },
     {
       "session": "session:census-tab-h-036",
@@ -1750,12 +1799,23 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Supplied session title is “Branch · Estado BlackSmith PR 5779 Continue”; census row omits final “Continue”. Date, unique branch continuation, UUID and parent relationship resolve the title variant. Body failed to render after 3 checks + 1 reload. #5779 closed/unmerged.",
+      "session_uuid": "6b1202ee-0de8-83e8-8c87-baa9fc761a96",
+      "linked_artifacts": [
+        "pr:5779"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Supplied session title is “Branch · Estado BlackSmith PR 5779 Continue”; census row omits final “Continue”. Date, unique branch continuation, UUID and parent relationship resolve the title variant. Body failed to render after 3 checks + 1 reload. #5779 closed/unmerged.",
+      "supplied_session_title": "Branch · Estado BlackSmith PR 5779 Continue"
     },
     {
       "session": "session:census-tab-h-037",
@@ -1764,12 +1824,25 @@
       "date": "2026-12-04",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Preserved prior classification (candidate title mapping); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE-CORRECTION; Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED.",
+      "session_uuid": "6b11e46b-e544-83e8-983a-4c15df476baf",
+      "linked_artifacts": [
+        "pr:6039",
+        "pr:6037",
+        "pr:6033",
+        "pr:6035"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "RENDER-BLOCKED",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
     },
     {
       "session": "session:census-tab-h-038",
@@ -1778,12 +1851,22 @@
       "date": "2026-12-04",
       "occurrence": 2,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Second same-title occurrence; body failed to render after 3 checks + 1 reload; page showed Context window full. TSO workstream/#6039 linkage inferred from sibling sessions, not directly observed. Max-length session.",
+      "session_uuid": "6b11f60d-a278-83e8-87a1-c4983e967c10",
+      "linked_artifacts": [
+        "pr:6039"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Second same-title occurrence; body failed to render after 3 checks + 1 reload; page showed Context window full. TSO workstream/#6039 linkage inferred from sibling sessions, not directly observed. Max-length session."
     },
     {
       "session": "session:census-tab-h-039",
@@ -1792,12 +1875,20 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; First Perplexity research turn completed in-chat. Second turn remained generating after 120+ seconds with Stop button present; activity list still processing metrics, schemas, docs, tests, CI workflows and Wolfram validation. No final receipt or PR observed. Preserve in-flight turn; INCOMPLETE.",
+      "session_uuid": "6b0d5c72-2c9c-83e8-a968-a6b7f0d49be5",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "First Perplexity research turn completed in-chat. Second turn remained generating after 120+ seconds with Stop button present; activity list still processing metrics, schemas, docs, tests, CI workflows and Wolfram validation. No final receipt or PR observed. Preserve in-flight turn; INCOMPLETE."
     },
     {
       "session": "session:census-tab-h-040",
@@ -1806,12 +1897,22 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Body failed to render after 3 checks + 1 reload; title/PR linkage only. #5779 closed/unmerged. Parent of Dec 4 Branch · Estado BlackSmith PR 5779 Continue.",
+      "session_uuid": "6b0d8590-5300-83e8-9082-60dfae4bcb2c",
+      "linked_artifacts": [
+        "pr:5779"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Body failed to render after 3 checks + 1 reload; title/PR linkage only. #5779 closed/unmerged. Parent of Dec 4 Branch · Estado BlackSmith PR 5779 Continue."
     },
     {
       "session": "session:census-tab-h-041",
@@ -1820,12 +1921,20 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Body failed to render after 3 checks + 1 reload; no PR/subtitle linkage observed. Child execution branch of Dec 3 Wire Gemini Decision Integration.",
+      "session_uuid": "6b11fe85-f59c-83e8-8599-c200fc8deac7",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Body failed to render after 3 checks + 1 reload; no PR/subtitle linkage observed. Child execution branch of Dec 3 Wire Gemini Decision Integration."
     },
     {
       "session": "session:census-tab-h-042",
@@ -1834,12 +1943,22 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "RENDER-BLOCKED"
+        "2026-12-08": "RENDER-BLOCKED",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Preserved prior classification (session:seed-6034); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE; Duplicate existing RENDER-BLOCKED class; subtitle MAXIMUM EFFORT /think Use @Superpowers Continue. Body failed to render after 3 checks + 1 reload. #6039 inferred from sibling sessions, not directly observed; live #6039 open/unmerged. Preserve class.",
+      "session_uuid": "6b11e6ce-92fc-83e8-8392-00e72c8b8211",
+      "linked_artifacts": [
+        "pr:6039"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE",
+      "prior_classification": "RENDER-BLOCKED",
+      "evidence": "Duplicate existing RENDER-BLOCKED class; subtitle MAXIMUM EFFORT /think Use @Superpowers Continue. Body failed to render after 3 checks + 1 reload. #6039 inferred from sibling sessions, not directly observed; live #6039 open/unmerged. Preserve class."
     },
     {
       "session": "session:census-tab-h-043",
@@ -1848,12 +1967,20 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Body failed to render after 3 checks + 1 reload; subtitle Keep Going. No PR linkage observed. Parent of Branch · Wire Gemini Decision Integration.",
+      "session_uuid": "6b0d8337-8ef0-83e8-bab3-e79ef0204729",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Body failed to render after 3 checks + 1 reload; subtitle Keep Going. No PR linkage observed. Parent of Branch · Wire Gemini Decision Integration."
     },
     {
       "session": "session:census-tab-h-044",
@@ -1862,12 +1989,20 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "INCOMPLETE"
+        "2026-12-08": "INCOMPLETE",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "INCOMPLETE"
+        "2026-12-08": "INCOMPLETE",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Preserved prior classification (session:recent-build-publish); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE; Duplicate existing INCOMPLETE class. Two Spacefast handoff turns: first retrieved, second cache-miss; no task executed, fresh handoff link pending. Embedded external-fetch instruction remains inert and was not followed.",
+      "session_uuid": "6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE",
+      "prior_classification": "INCOMPLETE",
+      "evidence": "Duplicate existing INCOMPLETE class. Two Spacefast handoff turns: first retrieved, second cache-miss; no task executed, fresh handoff link pending. Embedded external-fetch instruction remains inert and was not followed."
     },
     {
       "session": "session:census-tab-h-045",
@@ -1876,12 +2011,22 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Preserved prior classification (session:seed-6018); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE-CORRECTION; Correct prior COMPLETE-LANDED mapping: #6018 open/unmerged, head 9ce2869d8e43375786edb5183ca5feb12f37598b. Wave plan and W1/W2 manifests committed; both waves 25/25 HOLD_UNKNOWN, zero admitted.",
+      "session_uuid": "6b11c583-3ba8-83e8-9177-cb54890229a6",
+      "linked_artifacts": [
+        "pr:6018"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "COMPLETE-LANDED",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6018 open/unmerged, head 9ce2869d8e43375786edb5183ca5feb12f37598b. Wave plan and W1/W2 manifests committed; both waves 25/25 HOLD_UNKNOWN, zero admitted."
     },
     {
       "session": "session:census-tab-h-046",
@@ -1890,12 +2035,24 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Preserved prior classification (session:seed-6029); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE-CORRECTION; Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending.",
+      "session_uuid": "6b11c5a1-fa6c-83e8-afc8-85655646e2de",
+      "linked_artifacts": [
+        "pr:6032",
+        "pr:6029",
+        "pr:6028"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "COMPLETE-LANDED",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending."
     },
     {
       "session": "session:census-tab-h-047",
@@ -1904,12 +2061,23 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED"
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Preserved prior classification (session:seed-6027); census title/date occurrence retained."
+      "basis": "Batch 4 + 5a UUID join; DUPLICATE-CORRECTION; Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open.",
+      "session_uuid": "6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
+      "linked_artifacts": [
+        "pr:6027",
+        "issue:1588"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "COMPLETE-LANDED",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open."
     },
     {
       "session": "session:census-tab-h-048",
@@ -1918,12 +2086,24 @@
       "date": "2026-12-03",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 4 + 5a UUID join; NEW; Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked.",
+      "session_uuid": "6b11e7d7-4f10-83e8-b540-c524963a2345",
+      "linked_artifacts": [
+        "pr:6026",
+        "pr:moneyball-74",
+        "issue:5987"
+      ],
+      "join_batch": "per-session-join-batches-4-5a",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked."
     },
     {
       "session": "session:census-tab-h-049",
@@ -8406,12 +8586,13 @@
       "Phase 4 max-leverage queue": 5,
       "Phase 5 + expansion": 6,
       "G": 1,
-      "Per-session joins Batches 2–3": 1
+      "Per-session joins Batches 2–3": 1,
+      "Per-session joins Batch 4 + 5a + Pages linkage": 1
     },
-    "total": 30,
+    "total": 32,
     "unit": "ChatGPT sends",
-    "generations_total": 29,
-    "provenance": "Operator-verified cumulative accounting through per-session join Batches 2–3; 29 sends / 28 generations before this message; current fleet send #30 / generation #29.",
+    "generations_total": 31,
+    "provenance": "Operator-verified cumulative accounting through Batch 4 + 5a; 31 sends / 30 generations before this request; send #32 / generation #31.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
@@ -8421,12 +8602,12 @@
     "pre_current_total_sends": 24,
     "pre_current_generations": 23,
     "estimates": null,
-    "prior_cumulative_sends": 29,
-    "prior_cumulative_generations": 28,
-    "cumulative_after_current_sends": 30,
-    "cumulative_after_current_generations": 29,
-    "current_request_send_number": 30,
-    "current_request_generation_number": 29
+    "prior_cumulative_sends": 31,
+    "prior_cumulative_generations": 30,
+    "cumulative_after_current_sends": 32,
+    "cumulative_after_current_generations": 31,
+    "current_request_send_number": 32,
+    "current_request_generation_number": 31
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -8481,20 +8662,21 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 44,
+      "known_classifications": 54,
       "classification_counts": {
-        "COMPLETE-LANDED": 18,
-        "COMPLETE-UNLANDED": 10,
-        "INCOMPLETE": 6,
-        "RENDER-BLOCKED": 10,
-        "UNKNOWN": 456
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 18,
+        "INCOMPLETE": 8,
+        "RENDER-BLOCKED": 13,
+        "UNKNOWN": 446
       },
-      "unknown_count": 456,
+      "unknown_count": 446,
       "jules_harvest_separate": 417,
       "august_count": 0,
-      "latest_join_batch": "per-session-join-batches-2-3",
+      "latest_join_batch": "per-session-join-batches-4-5a",
       "newly_joined": 10,
-      "duplicate_joins": 1
+      "duplicate_joins": 7,
+      "corrections": 5
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -8858,15 +9040,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 44,
+    "known_classifications": 54,
     "classification_counts": {
-      "COMPLETE-LANDED": 18,
-      "COMPLETE-UNLANDED": 10,
-      "INCOMPLETE": 6,
-      "RENDER-BLOCKED": 10,
-      "UNKNOWN": 456
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 18,
+      "INCOMPLETE": 8,
+      "RENDER-BLOCKED": 13,
+      "UNKNOWN": 446
     },
-    "unknown_count": 456,
+    "unknown_count": 446,
     "unknown_basis": "Title/date census establishes existence; 475 sessions lack joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -8875,9 +9057,10 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batches-2-3",
+    "latest_join_batch": "per-session-join-batches-4-5a",
     "newly_joined": 10,
-    "duplicate_joins": 1
+    "duplicate_joins": 7,
+    "corrections": 5
   },
   "request_count_updates": [
     {
@@ -8960,6 +9143,64 @@
         "generations": 29
       },
       "provenance": "User-supplied operator accounting in Batch 2+3 request."
+    },
+    {
+      "after_tab": "Per-session joins Batch 4 + 5a + Pages linkage",
+      "total": 32,
+      "unit": "ChatGPT sends",
+      "generations_total": 31,
+      "prior_cumulative": {
+        "sends": 31,
+        "generations": 30
+      },
+      "current_request": {
+        "send_number": 32,
+        "generation_number": 31,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 32,
+        "generations": 31
+      },
+      "provenance": "User-supplied operator accounting in this request."
     }
-  ]
+  ],
+  "latest_per_session_join_batch": {
+    "date": "2026-12-04_to_2026-12-03_batch-5a",
+    "observed_snapshot": "2026-12-09",
+    "joins": 17,
+    "newly_joined": 10,
+    "duplicate_joins": 7,
+    "corrections": 5,
+    "classification_counts": {
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 18,
+      "INCOMPLETE": 8,
+      "RENDER-BLOCKED": 13,
+      "UNKNOWN": 446
+    },
+    "batch4": {
+      "date": "2026-12-04",
+      "joins": 7,
+      "newly_joined": 5,
+      "duplicate_joins": 2,
+      "corrections": 2
+    },
+    "batch5a": {
+      "date": "2026-12-03_first_10_of_20",
+      "joins": 10,
+      "newly_joined": 5,
+      "duplicate_joins": 5,
+      "corrections": 3
+    },
+    "pages_linkage_updates": 1
+  },
+  "latest_request_accounting": {
+    "fleet_send": 32,
+    "generation": 31,
+    "cumulative_sends": 32,
+    "cumulative_generations": 31,
+    "quota_notice": "none observed"
+  }
 }

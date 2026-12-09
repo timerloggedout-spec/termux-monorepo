@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-09T19:03:41Z",
+ "generated_at": "2026-12-09T19:19:11Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 3,
    "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1,
     "PR scope guard": 1
    }
   },
@@ -16,7 +18,7 @@
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-09T19:01:41Z",
+   "oldest_queued_at": "2026-12-09T19:18:32Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -31,26 +33,31 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 16,
+   "queued": 18,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "Agent Throughput Evidence": 2,
-    "Workflow Surface Policy": 1,
+    "Foresight Evidence Spine": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 2,
+    "DO Statement Style": 1,
+    "Agent Readability Source Contract": 1,
+    "graph-matrix-probe": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "quota-served-probe": 2,
+    "que-cadence-kick": 1,
     "termux smoke": 1,
     "Sweep Accountability": 1,
     "CellCog review": 1,
-    "hitl-control-plane-verify": 1,
     "Quota Dispatch Tree": 1,
-    "quota-served-probe": 1,
+    "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 18
+  "queued": 23,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -118,13 +125,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 4,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 28,
+  "explicit_total": 7,
+  "default_t4": 35,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -1047,3 +1047,79 @@ This Tab H message is fleet send #27 and generation #26. Phase 5 end-state was 2
 - ✓ all supplied per-date counts reconciled.
 - ✓ graph and tensor entries generated from the same ordered census array.
 - ⧖ GitHub read-back and PR #6080 head verification follow commit creation.
+
+
+## Per-session joins — Batch 1 (2026-12-08)
+
+**Join result:** 20 UUID-backed joins · 9 newly classified · 11 duplicate joins against existing title/date classifications · 0 additional census sessions. Duplicate joins retain their original census occurrence and preserved-ledger reference. Current class totals below supersede the Tab H baseline.
+
+| # | Session title | UUID | Current class | Join | Linked PRs / issues | Evidence and live-state result |
+|---:|---|---|---|---|---|---|
+| 1 | Scoring Verification Receipt | `6b18bb5d-8d44-83e8-96ff-3093a2c5b419` | COMPLETE-LANDED | NEW | [#6067](https://github.com/timerloggedout-spec/termux-monorepo/pull/6067), [issue:5646](https://github.com/timerloggedout-spec/termux-monorepo/issues/5646) | PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0; branch chatgpt/scoring-5646. QUE #5646 nine-method scoring; DoE countersign and freshness reconciliation remain follow-ups. |
+| 2 | Selfmerge Remediation Build Packet | `6b18a775-b4a0-83e8-858c-55f3859384d1` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6079](https://github.com/timerloggedout-spec/termux-monorepo/pull/6079) | PR #6079 is open (mergeable=true), head e9e54f5b3d4878422483875ce731ad52ec2b5418; QDESK-SELF-MERGE-P0-REMEDIATION.md is advisory; implementation and CI validation pending. |
+| 3 | Termux monorepo daily stewardship | `6afe0832-d7b4-83e8-a3d4-1195b2497a09` | INCOMPLETE | NEW | [#5876](https://github.com/timerloggedout-spec/termux-monorepo/pull/5876), [issue:5546](https://github.com/timerloggedout-spec/termux-monorepo/issues/5546) | PR #5876 open, mergeable=false; issue #5546 open. Recurring daily audit; P0 QDesk defect reconfirmed on master 8f56c017; executor_unverified; zero repository writes by this session. |
+| 4 | Fix BRR Recovery | `6b0446e0-b234-83e8-b9e4-69b16f553194` | RENDER-BLOCKED | NEW | [#6076](https://github.com/timerloggedout-spec/termux-monorepo/pull/6076), [issue:5546](https://github.com/timerloggedout-spec/termux-monorepo/issues/5546) | PR #6076 open, mergeable=false; VM verification pending. Session body failed repeated loads and one reload; classification retained from project-page subtitle evidence. |
+| 5 | Monitor PR #5008 daily | `6aed0f91-c5a4-83e8-80fc-dbd77078fb6a` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-LANDED) | [#5008](https://github.com/timerloggedout-spec/termux-monorepo/pull/5008) | PR #5008 open, draft=true, mergeable=false, head fa7ccb746ce50a7d2992402e4ecded8f630efc9a. Dec 8 report complete in chat; landing blocked by approved-clean-worktree requirement. |
+| 6 | Rebase Validation Results | `6b189cc2-88f8-83e8-9940-a94097328051` | INCOMPLETE | NEW | [#6026](https://github.com/timerloggedout-spec/termux-monorepo/pull/6026), [#moneyball-74](https://github.com/timerloggedout-spec/moneyball/pull/74), [issue:5987](https://github.com/timerloggedout-spec/termux-monorepo/issues/5987) | Monorepo #6026 and Moneyball #74 open; QUE #5987 open. Rebase/validation/push blocked by github.com DNS failure; Moneyball validate_feeds.py run 47194256461 PASS. |
+| 7 | KrakenD POC Build Plan | `6b11c54c-42cc-83e8-a901-505ad306b14b` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6022](https://github.com/timerloggedout-spec/termux-monorepo/pull/6022) | PR #6022 open, mergeable=true, head 8e251df87c8be563948b27d547833785aa3613a3. Tab I benchmark leg completed: run 48192139894 success; final verifier PASS 2026-12-09T00:09:18Z; artifact 16233540069, 88,196 bytes, SHA-256 05bdc95f88ef2fc8ebf937138c73aac692ded7d8ed9ff91612643f9ee557097d; 2 review threads unresolved. |
+| 8 | Compile Phase 4 Ledger | `6b187c05-c8ec-83e8-a3c8-c0a526ed1420` | COMPLETE-LANDED | DUPLICATE (prior INCOMPLETE) | [#6066](https://github.com/timerloggedout-spec/termux-monorepo/pull/6066) | PR #6066 merged; merge commit 3d3fe62dba764400f5b4e4cb24ceff374081a753. Phase 4 ledger landed; prior INCOMPLETE status superseded by live merge. |
+| 9 | Monitor RIDP delivery and efficiency | `6af3525d-3ddc-83e8-907d-76ca4e58cd31` | COMPLETE-LANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6072](https://github.com/timerloggedout-spec/termux-monorepo/pull/6072), [#5029](https://github.com/timerloggedout-spec/termux-monorepo/pull/5029) | PR #6072 merged; merge commit 8b4b47021a2af8f678c9f9025bbaab08f0e38bcd. Related PR #5029 remains open/draft and unmergeable; weekly report itself is landed. |
+| 10 | Research KrakenD FOSS Benefits | `6b0f85b4-9e8c-83e8-8cba-568ff26087ba` | COMPLETE-LANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6071](https://github.com/timerloggedout-spec/termux-monorepo/pull/6071), [#6022](https://github.com/timerloggedout-spec/termux-monorepo/pull/6022), [#6068](https://github.com/timerloggedout-spec/termux-monorepo/pull/6068) | PR #6071 merged; merge commit 4e128a8b5e55eef63a692d68192928a72b428c66. Related #6022 remains open; #6068 is merged. Production rollout remains gated on measured validation. |
+| 11 | Create Rebase Validation Packet | `6b187447-e91c-83e8-8cd9-c436a0851880` | COMPLETE-LANDED | NEW | [#6070](https://github.com/timerloggedout-spec/termux-monorepo/pull/6070), [#6026](https://github.com/timerloggedout-spec/termux-monorepo/pull/6026) | PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed. |
+| 12 | Provider Resolution Spec | `6b187459-7f68-83e8-abc6-79fff03fbc2a` | COMPLETE-LANDED | NEW | [#6069](https://github.com/timerloggedout-spec/termux-monorepo/pull/6069), [#6034](https://github.com/timerloggedout-spec/termux-monorepo/pull/6034) | PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed. |
+| 13 | Runtime validation packet | `6b18742c-9624-83e8-bfa3-00884280e732` | COMPLETE-LANDED | NEW | [#6068](https://github.com/timerloggedout-spec/termux-monorepo/pull/6068), [#6022](https://github.com/timerloggedout-spec/termux-monorepo/pull/6022) | PR #6068 merged; merge commit dc6091076d2d15e05b1fd5477459195a0ad2d9a0. Related PR #6022 remains open; run 47507567421 mocker body fidelity FAIL, FIX-001 seeded. |
+| 14 | Generate fix packet | `6b186c21-3dd0-83e8-88a8-f180bee984f4` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-UNLANDED) | [#1541](https://github.com/timerloggedout-spec/termux-monorepo/pull/1541) | PR #1541 open, mergeable=true, head 42fa18f0d18916e2114f17e88d5e4056132d7c2e. Advisory 25-finding packet complete in chat; owning-seat P0/P1 application remains pending. |
+| 15 | Flywheel Registry Comparison | `6b186ad6-fcf4-83e8-b1ae-f5e2390417fc` | COMPLETE-LANDED | NEW | [#6067](https://github.com/timerloggedout-spec/termux-monorepo/pull/6067) | PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0. Comparison commit 3e6b57e2, sensitivity appendix head bfe1bc6f; QUE #5646 M4 leads. |
+| 16 | Session correlation reconciliation | `6b186c32-ad0c-83e8-b531-ab59524fa262` | RENDER-BLOCKED | DUPLICATE (prior COMPLETE-LANDED) | [#6066](https://github.com/timerloggedout-spec/termux-monorepo/pull/6066), [#6080](https://github.com/timerloggedout-spec/termux-monorepo/pull/6080) | PR #6066 merged (3d3fe62dba764400f5b4e4cb24ceff374081a753); follow-up #6080 open. Session body failed repeated loads and one reload; preserve RENDER-BLOCKED session evidence classification. |
+| 17 | GitHub Pages Repair Plan | `6b186c0a-8f24-83e8-aec2-37ac3b2aec08` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6065](https://github.com/timerloggedout-spec/termux-monorepo/pull/6065), [#org-pages-56](https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56), [issue:1588](https://github.com/timerloggedout-spec/termux-monorepo/issues/1588) | Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED. |
+| 18 | Write Continuity Spec | `6b186bf3-2590-83e8-a512-56787362730b` | COMPLETE-LANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6064](https://github.com/timerloggedout-spec/termux-monorepo/pull/6064) | PR #6064 merged; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c. Current live state supersedes the earlier receipt that observed it open. |
+| 19 | Apply Kemp Concepts | `6b180045-9f18-83e8-a8c1-d115abc47199` | COMPLETE-UNLANDED | NEW | — | Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact. |
+| 20 | Update session correlation PR | `6b18a8aa-dbe8-83e8-998b-8d6346178076` | COMPLETE-UNLANDED | DUPLICATE (prior COMPLETE-LANDED) | [#6080](https://github.com/timerloggedout-spec/termux-monorepo/pull/6080), [#6066](https://github.com/timerloggedout-spec/termux-monorepo/pull/6066) | PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded. |
+
+### Updated 500-session classification totals
+
+| Class | Count |
+|---|---:|
+| COMPLETE-LANDED | 17 |
+| COMPLETE-UNLANDED | 8 |
+| INCOMPLETE | 4 |
+| RENDER-BLOCKED | 5 |
+| UNKNOWN | 466 |
+| **Total** | **500** |
+
+**Batch contribution:** 9 newly joined (5 landed, 1 unlanded, 2 incomplete, 1 render-blocked); 11 duplicate joins (4 currently landed, 6 currently unlanded, 1 render-blocked). Seven duplicate classifications changed after live evidence review; four retained their prior class.
+
+### Live-state corrections and reconciliations
+
+- Selfmerge Remediation Build Packet: COMPLETE-LANDED → COMPLETE-UNLANDED; #6079 is open.
+- Monitor PR #5008 daily: COMPLETE-LANDED → COMPLETE-UNLANDED; #5008 is open and draft.
+- KrakenD POC Build Plan: COMPLETE-LANDED → COMPLETE-UNLANDED; #6022 is open. Tab I benchmark run 48192139894 and verifier PASS are recorded as completed validation evidence, while PR merge remains pending.
+- Compile Phase 4 Ledger: INCOMPLETE → COMPLETE-LANDED; #6066 is merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753.
+- Session correlation reconciliation: COMPLETE-LANDED → RENDER-BLOCKED; #6066 is merged and #6080 is open, while the session body remains render-blocked after repeated loads.
+- GitHub Pages Repair Plan: COMPLETE-LANDED → COMPLETE-UNLANDED; #6065 is merged at 21d79e0890fc474c46a35639fbfa2cec4f56ab75, while Pages PR #56 and issue #1588 remain open.
+- Update session correlation PR: COMPLETE-LANDED → COMPLETE-UNLANDED; #6080 remains open at head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; #6066 is the prior merged phase.
+- Write Continuity Spec: prior receipt said open, while live #6064 is merged at c2015ead4be5afaa1b0908c247913e9ee758359c; COMPLETE-LANDED stands.
+- RIDP #6072, Research KrakenD #6071, Rebase Validation Packet #6070, Provider Resolution #6069, Runtime Validation #6068, and Scoring/Flywheel #6067 are merged live. Their primary artifacts classify COMPLETE-LANDED even where related source/proposal PRs remain open.
+- Live metadata reports #6026 mergeable=true, #6022 mergeable=true, #6079 mergeable=true, and #1541 mergeable=true; open state still determines COMPLETE-UNLANDED where applicable.
+
+### Auditable Thinking — expanded decision record
+
+**⌖ Scope.** Join the 20 supplied Dec 8 session UUIDs to the existing 500-row census in this three-file ledger set. Keep Jules 417 separate. Preserve the census occurrence keys and every pre-existing graph/tensor record.
+
+**▶ Identity join.** Use exact title + date (2026-12-08) + occurrence as the census key, then attach the supplied UUID. A match to a previously classified row is a duplicate join, not a second census session. This yields 11 duplicate joins and 9 newly classified rows. UUID presence proves the session identity join; it does not by itself prove artifact completion.
+
+**⊗ Evidence precedence.** Apply (1) live GitHub PR state and merge commit for landing, (2) the session-specific verification/evidence supplied with this batch for work completeness and blockers, (3) the preserved title/date ledger mapping for duplicate identity, and (4) project-page subtitle evidence only where the session body remains inaccessible. A linked PR is COMPLETE-LANDED only when its relevant artifact PR is merged. For multi-repository work, retain COMPLETE-UNLANDED while a required linked PR remains open. Render-blocked and incomplete classifications remain distinct from PR merge state when the session body or work itself is blocked.
+
+**⊢ Live PR evidence.** Current reads: merged #6067, #6066, #6072, #6071, #6070, #6069, #6068, #6065, #6064; open #6079, #5876, #6076, #5008, #6026, #6022, #1541, #6080, #5029, #6034, Moneyball #74, and Pages #56. Open issues: #5546, #5987, #5646, and #1588. For merged PRs, the table records the exact merge commit. For open PRs, a non-empty API merge_commit_sha field is treated as non-authoritative unless GitHub also reports merged=true.
+
+**Δ Duplicate reconciliation.** Seven prior labels required correction from live evidence or the session's render status: Selfmerge, PR #5008 monitor, KrakenD POC, Compile Phase 4, Session correlation reconciliation, GitHub Pages Repair Plan, and Update session correlation PR. Four duplicate classifications remain unchanged: RIDP, Research KrakenD FOSS Benefits, Generate fix packet, and Write Continuity Spec. The two earlier “landed” subtitle claims for Pages and Continuity were adjudicated against current live PR state: #6064 is merged; Pages remains open overall because #56 is open.
+
+**⊕ Classification arithmetic.** Baseline Tab H: 17 COMPLETE-LANDED + 2 COMPLETE-UNLANDED + 3 INCOMPLETE + 3 RENDER-BLOCKED + 475 UNKNOWN = 500. Nine new joins contribute 5 / 1 / 2 / 1 across those four classes. Duplicate corrections net −5 landed, +5 unlanded, −1 incomplete, +1 render-blocked. Final: 17 / 8 / 4 / 5 / 466 = 500. UNKNOWN falls by exactly nine; duplicate joins do not change census cardinality.
+
+**⊬ Evidence limits.** The Fix BRR Recovery and Session correlation reconciliation bodies remain render-blocked per supplied evidence; their UUID/title/date joins and linked PR states are recorded without claiming body-level verification. The KrakenD benchmark is complete and its verifier passed, while #6022 remains open with two unresolved review threads. The Wager continuation remains DNS-blocked despite the Moneyball feed-validator PASS. The stewardship session reports zero repository writes and executor_unverified.
+
+**§ Output constraints.** Only the three central curated files are changed. The 500-row census cardinality, monthly counts, occurrence identities, separate Jules corpus, and append-only snapshot history remain intact. No side files, force-push, merge, or unrelated repository mutation is performed.
+
+**⤵ Request accounting.** Operator count before this message: 28 sends / 27 generations. This request is fleet send #29 / generation #28. Cumulative after Batch 1: 29 sends / 28 generations. No ChatGPT quota/limit notice appeared during this operation.
+
+**✓ Validation gates.** Verify all 20 UUIDs appear exactly once in the Dec 8 join set; verify 9 NEW + 11 DUPLICATE; verify current 500-class sum and 466 UNKNOWN; parse both JSON files; re-fetch all three files from the branch; verify PR #6080 points to the final branch head.

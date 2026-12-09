@@ -645,7 +645,7 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 221 | 2026-11-20 | Add Argonaut Taxonomy | 1 | COMPLETE-LANDED | PR #5718; duplicate #5717 closed unmerged |
 | 222 | 2026-11-20 | Operational Intelligence Update | 1 | COMPLETE-LANDED | PR #5687; related #5682/#5665; issue #5632 |
 | 223 | 2026-11-20 | Version Comments Without Duplication | 1 | INCOMPLETE | PR #5749; related #5737/#5736/#5638 |
-| 224 | 2026-11-21 | Reconcile Leetspeak Mappings | 1 | UNKNOWN | — |
+| 224 | 2026-11-20 | Reconcile Leetspeak Mappings | 1 | COMPLETE-UNLANDED | Joined in Batch 19 |
 | 225 | 2026-11-21 | Map Data Flow | 1 | UNKNOWN | — |
 | 226 | 2026-11-21 | Repository Provisioning Workflow | 1 | UNKNOWN | — |
 | 227 | 2026-11-21 | Branch · DerpWiki Repository Status | 1 | UNKNOWN | — |
@@ -2900,7 +2900,7 @@ Fleet send **#60 / generation #58**; cumulative **60 sends / 58 generations**. Q
 
 **222 — Operational Intelligence Update.** Earliest dated turn Fri Nov 20 8:18 AM; first-turn separator remains unavailable. Census date corrected Nov 21 → Nov 20 under the earliest-dated-turn rule. Four complete turns/replies. PR #5687 was corrected to Temporal-only scope and squash-merged at 2026-11-21T15:34:34Z. Merge commit 0c6e444c9421dc9bddaa7fa86747fb8ae60f7107 was fetched and verified as an ancestor of master. Muse VM is the live Temporal host. PR #5682 is the live-routing/ETA companion; #5665 is the shadow-prioritization companion; issue #5632 tracks Temporal operationalization. Temporal, HindSight and Repo Replay remain independent components. Related rows 195, 198, 199, 211, 209, 1, 184 and 190.
 
-**223 — Version Comments Without Duplication.** First turn Fri Nov 20 2:40 PM; census date corrected Nov 21 → Nov 20. Three user turns; the third assistant reply remained GENERATING at firsthand observation after 60 seconds. NSE-021 operator acceptance was recorded and PR #5749 opened. PR #5737 and #5736 are CLOSED; PR #5638 remains OPEN. The third reply had reached ICM-08 review-thread correction and NSE-021 dependency alignment, then remained in flight. Preserve INCOMPLETE. Related rows 119–126, 215, 216, 184, 190, 195, 198, 199, 211, 214 and 218.
+**223 — Version Comments Without Duplication.** First turn Fri Nov 20 2:40 PM; census date corrected Nov 21 → Nov 20. Three user turns; the third assistant reply remained GENERATING at firsthand observation after 60 seconds. NSE-021 operator acceptance was recorded and PR #5749 opened. PR #5737 and #5736 are CLOSED; PR #5638 remains OPEN. The third reply had reached ICM-08 review-thread correction and NSE-021 dependency alignment, then failed with “Message delivery timed out. Please try again.” at 2026-12-09 12:03 UTC. Preserve INCOMPLETE and delivery history; operator directed Retry remain untouched. Related rows 119–126, 215, 216, 184, 190, 195, 198, 199, 211, 214 and 218.
 
 ### Date and classification reconciliation
 
@@ -2973,3 +2973,95 @@ Fleet send **#61** / generation **#59**. Carry-forward quota gate: **CLEAR**; th
 ### Next batch
 
 **Nov 21 tail rows 224–229:** Reconcile Leetspeak Mappings; Map Data Flow; Repository Provisioning Workflow; Branch · DerpWiki Repository Status; New chat dup 10/11; List Ranking Versions.
+
+
+## Batch 19 — Nov 21 tail rows 224–229
+
+### Correlation table
+
+| Row | Session UUID | Census date | First-turn evidence | Classification | Primary artifact |
+|---:|---|---|---|---|---|
+| 224 | 6b00ce73-893c-83e8-9de6-2d0c36a8278c | 11-20 | Nov 20 14:52 | **COMPLETE-UNLANDED** | — |
+| 225 | 6b019b65-9634-83e8-93b1-0dfcf88a9d0e | 11-21 | Nov 21 05:23 | **COMPLETE-LANDED** | PR #5744 |
+| 226 | 6b019ec7-c68c-83e8-895e-21cde3e9936d | 11-21 | Nov 21 05:38 | **COMPLETE-LANDED** | PR #5746 |
+| 227 | 6b0177dc-5084-83e8-97c8-3d8e69ddc607 | 11-21 | First-turn date unverified (MAX-LENGTH) | **COMPLETE-UNLANDED** | PR #5743 |
+| 228 | 6b018fb7-dd84-83e8-87aa-9c5ffcc1a7ea | 11-21 | Nov 21 04:34 | **COMPLETE-UNLANDED** | PR #5741 |
+| 229 | 6b01409f-5733-83e8-b940-1ee6e5387bab | 11-21 | First-turn date unverified | **RENDER-BLOCKED** | — |
+
+### Session joins and dispositions
+
+**224 — Reconcile Leetspeak Mappings.** Four turns/four complete replies. 0.07% (0.0007) is the per-commit documentation-delta threshold, separate from the existing CedrLang per-eligible-character codec probability 0.70 (70%); the latter is a likely 1,000× decimal drift if 0.07% was intended. Both values require one canonical, easily changed config entry; codec converts percentage to 0–1 and commit pipeline reads the same config. phase_codec.py implemented; LEET_MAP 6 substitutions; 31 canonical phase tokens; 61 reversible variants; 30 noncanonical variants; Grimoire 26 entries; Linguist feed 15 families / 7,810 entries / 523 enumerated. README.normy.md and README.hum.md absent; Linguist.html and linguist-panel-feed.json present, refresh overdue. BRR v1 merged via #5523; BRR v2 store reported landed Nov 17; branch census 4,103 branches / 37,841 stranded commits. QDesk runs #44813790192, #44733497614, #44661900706 failed in Observe-promote-learn. BRR defects A/B; #5630 adds is_branch_reconciliation_issue(); #5640 completion evidence outstanding; #5552 related. PRs #1642/#1862 open, unmerged, unmergeable. Zero repo writes; no primary PR. Related rows 119–126, 215, 216, 223; BRR/QDesk rows 195, 198, 199, 211, 218, 220; PRs #5523/#5597/#5630/#1642/#1862; issues #5640/#5552; PR #6039 family thematic.
+
+**225 — Map Data Flow.** Four turns/four complete replies. Added root architecture.md with ToC, seven system planes, nested data-flow taxonomy, directory structure and canonical source index; registered in root CLAUDE.md, README.md, docs/icm/CLAUDE.md and docs/architecture/README.md. Added docs/ops/diagrams/repository-data-flow.mmd (118-line Mermaid; Sources, Producers and collectors, Transformations, Evidence stores and projections, Consumers). PR #5744 merged into master at f8e90b7f06a979f57ad4b52e668fadd76871271a; branch commit 58f114444f814f096169b61ce0a6e0ef632593a0; nine files landed. Hygiene/portability, agentic Termux smoke, proposal registry, 36 architecture links and Mermaid rendering passed. Vercel build-rate limit and one Action Effectiveness Ledger job failed without blocking promotion. SVG companion/layer remains a follow-on design question. Parent of row 219; related rows 184, 190, 200, 201, 213.
+
+**226 — Repository Provisioning Workflow.** Four turns/three complete replies; turns 2 and 3 were answered together. appid-registrar was registered by an application, not a PAT; GitHub POST /user/repos requires Repository creation: write and the fine-grained token on repository_provisioner. Created reusable manual workflow .github/workflows/repository-provisioner.yml and scripts/setup/create_repository.py with -h help, validation and registry docs. PR #5746 merged Nov 21 14:19:05 UTC; merge commit / master head at session time 205da4562047b8f29100821d87d39a783330217f. Hygiene/portability, Termux smoke, Repository Development Evaluation, Proposal Registry, Scope Guard, DO Statement Style, Repository gate and Jules Handoff passed. First creation run pending; first use requires PAT with Repository creation: write; QDesk/Issue-dispatch integration unwired. Related rows 206, 212, 217; issue #184.
+
+**227 — Branch · DerpWiki Repository Status.** MAX-LENGTH; older messages loading, so first-turn date unverified and census Nov 21 retained. Four visible turns/three complete replies. PR #5743 open/draft/unmerged at session time; DWP-01 staged on feat/derpwiki-dwp-01-repo-federation-20261121-r2, commit 5d82baa2; canonical refTemplates/00_Index/README.md updated, DerpWiki lane README and docs/derpwiki/README.md created. Mapping runtime updated with DerpWiki mapping v2 plus alias/collision resolution. PR remains 6 ahead / 6 behind; version-aware resolver, Linguist feed integration and live rendering remain. Branch child of row 152; related rows 162, 216, 224. Live #5743 remains OPEN/draft/unmerged.
+
+**228 — New chat (actual title: “BioFeedBack *brain.* && CNS graph [charted] feeds like EEG activity. Implement --continue”).** One turn/one complete reply. BioFeedback trace added at src/biofeedback/activity_trace.py and docs/ops/biofeedback-activity-trace.md; rendered in docs/ops/brain-cns-graph.html and wired as a chart feed carrying time, source and value; registered as an app feature. PR #5741 created open/unmerged. Repo gate, Termux smoke, PR scope guard and local JS renderer test passed; Vercel build-rate limit; DO Statement Style found two nonconforming commit subjects and clean successor-branch history correction was in progress. ArchWiz dangling-reference census reported 81 repo-wide findings, none in feature files. Live #5741 OPEN, merged=false, draft=true, mergeable=false; PR body marks it superseded by #5742. Preserve COMPLETE-UNLANDED. Related rows 170, 171, 185, 187, 189; PRs #5709/#5713.
+
+**229 — List Ranking Versions.** Three checks plus one reload left conversation body unrendered; page displayed only Loading ChatGPT conversation and blank body. A later reopen may render it; preserve render history. Census Nov 21 retained; first-turn timestamp unverified. No PR known; no related edges supplied.
+
+### Date, classification and census reconciliation
+
+- Date correction: row 224 Nov 21 → Nov 20; first turn Fri Nov 20 14:52.
+- Cumulative date corrections: **17** (16 before Batch 19 + 1).
+- Batch tally: **2 COMPLETE-LANDED / 3 COMPLETE-UNLANDED / 0 INCOMPLETE / 1 RENDER-BLOCKED / 0 UNKNOWN**.
+- Census additions: **0**; six existing census rows joined; duplicate joins: **0**.
+- Row 223 follow-up: its third assistant reply subsequently failed with “Message delivery timed out. Please try again.” at 2026-12-09 12:03 UTC. Classification remains INCOMPLETE; preserve the failed-delivery observation and do not retry.
+
+### Live GitHub lifecycle verification — Batch 19
+
+| PR | State | Merged | Draft | Mergeable | Evidence |
+|---:|---|---:|---:|---:|---|
+| #5744 | CLOSED | YES | NO | NO | merge f8e90b7f06a979f57ad4b52e668fadd76871271a |
+| #5746 | CLOSED | YES | NO | NO | merge 205da4562047b8f29100821d87d39a783330217f |
+| #5743 | OPEN | NO | YES | NO | head 6947a728695c8fd9c058009704b2b8c68afe4df0 |
+| #5741 | OPEN | NO | YES | NO | head 759c006850a6c18658ed2b0fd0a3f324131b16e0; superseded by #5742 |
+| #6080 | OPEN | NO | NO | YES | preflight head c2117ba07bb0ad0a3bed6623321935179bc4151e |
+
+Merged=false governs over populated merge-commit metadata. #5741 remains unmerged despite its populated merge_commit_sha; its current PR body explicitly marks it superseded by #5742. #5744 and #5746 are live-verified merged.
+
+### Census after Batch 19
+
+| Classification | Before | Batch 19 Δ | After |
+|---|---:|---:|---:|
+| COMPLETE-LANDED | 28 | +2 | 30 |
+| COMPLETE-UNLANDED | 91 | +3 | 94 |
+| INCOMPLETE | 45 | 0 | 45 |
+| RENDER-BLOCKED | 41 | +1 | 42 |
+| UNKNOWN | 295 | −6 | 289 |
+| **Total** | **500** | **0** | **500** |
+
+Classified: **211/500 (42.2%)**. Separate Jules harvest: **417**, unchanged.
+
+### Auditable Thinking — expanded Batch 19 decision record
+
+**⌖ Scope and identity.** Join six firsthand UUIDs to census rows 224–229. Preserve census cardinality 500, separate Jules corpus 417, and the three-file authorization boundary. Verify PR #6080 at exact starting head c2117ba07bb0ad0a3bed6623321935179bc4151e before writes.
+
+**⊢ Evidence hierarchy.** Firsthand rendered turns and explicit three-check/one-reload render history govern session disposition. User-supplied turn timestamps govern census dates; row 227 and row 229 retain unverified first-turn dates. Live GitHub PR metadata governs state, merge flag, draft, mergeability and head. Census ordinals preserve identity where titles are duplicated or generated. Row 228 resolves by UUID; “New chat” is the census label while the actual title is the BioFeedBack brain/CNS request.
+
+**⊩ Classification logic.**
+- COMPLETE-LANDED: rows 225 and 226; #5744 and #5746 are live-verified merged.
+- COMPLETE-UNLANDED: rows 224, 227 and 228; visible reply sequences completed; row 224 has no primary PR, #5743 remains open/unmerged, and #5741 remains open/unmerged and superseded by #5742.
+- INCOMPLETE: zero new joins. Row 223 remains INCOMPLETE after the third reply's later delivery-timeout failure; retain the failure and explicit retry hold.
+- RENDER-BLOCKED: row 229; three checks plus one reload produced no rendered body. Retain later-reopen possibility as a render-history note, not current evidence.
+- UNKNOWN: zero new joins remain unknown.
+
+**Δ Date reconciliation.** Row 224 first turn is Fri Nov 20 14:52; correct census date Nov 21 → Nov 20. Rows 225, 226 and 228 retain Nov 21 based on visible first turns. Rows 227 and 229 retain Nov 21 census placement with first-turn uncertainty. Cumulative date corrections become 17; monthly census totals remain unchanged.
+
+**⋈ Relationship reconciliation.** Row 224 links Linguist/Notation rows 119–126, 215, 216 and 223; BRR/QDesk/QUE rows 195, 198, 199, 211, 218 and 220; issues #5640 and #5552; PRs #5523, #5597, #5630, #1642 and #1862; PR #6039 family remains thematic. Row 225 is parent of branch child row 219 and links architecture rows 184, 190, 200, 201 and 213 plus PR #5744. Row 226 links rows 206, 212 and 217, issue #184 and PR #5746. Row 227 is a branch child of row 152 and links rows 162, 216 and 224 plus PR #5743. Row 228 links Brain CNS rows 170, 171, 185, 187 and 189 plus PRs #5741, #5709 and #5713. Row 229 has no supplied relationship edges.
+
+**⊗ Confidence and boundary controls.** Row 224 distinguishes 0.07% documentation-delta configuration from independent historical 0.70 codec probability; preserve decimal drift as a hypothesis and the requirement for one easily changeable canonical value. Row 225 preserves missing SVG companion as a follow-on design gate after merge. Row 226 preserves first-run and token-scope requirements as execution gates. Row 227 preserves MAX-LENGTH and unverified first-turn date. Row 228 preserves actual title, current superseded PR state and unmerged classification. Row 229 preserves exact render-blocked history. Row 223's failed delivery remains recorded without retry.
+
+**§ Write controls.** Update only the three authorized correlation artifacts. Commit Markdown → graph JSON → tensor JSON sequentially, one file per commit. Each ref update uses exact expected parent and force=false. Verify each commit's parent and sole changed path; re-fetch all artifacts; check one UUID placement per file, JSON parsing, requested graph edges, classification arithmetic 500/500, cumulative date corrections, and final PR #6080 head.
+
+**⤵ Result.** Six joins reconcile; totals become 30 / 94 / 45 / 42 / 289; classified 211/500 (42.2%); date corrections 17 cumulative; census additions zero; fleet accounting send #62 / generation #60.
+
+### Request accounting and quota gate
+
+Fleet send **#62** / generation **#60**; cumulative **62 sends / 60 generations**. Quota gate: **CLEAR** — no quota/limit notice reported through send #61; none reported for this send. GitHub Actions, Vercel rate limits and reviewer capacity remain separate operational gates.
+
+### Next batch
+
+**Next census tail:** rows 230–235, pending firsthand session joins.

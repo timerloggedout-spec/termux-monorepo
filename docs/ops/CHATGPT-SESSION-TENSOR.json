@@ -1410,12 +1410,24 @@
       "date": "2026-12-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-UNLANDED"
+        "2026-12-08": "COMPLETE-UNLANDED",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-UNLANDED"
+        "2026-12-08": "COMPLETE-UNLANDED",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Preserved prior classification (session:pr-5779-status); census title/date occurrence retained."
+      "basis": "Batch 2–3 UUID join; duplicate-correction by exact title/date/occurrence; Session body failed to render after 3 checks and 1 reload; title/subtitle only. Live PR #5779 is closed, merged=false; populated merge_commit_sha ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6 is non-authoritative. RENDER-BLOCKED follows session render evidence.",
+      "session_uuid": "6b13e11f-1dec-83e8-8274-23544d853964",
+      "linked_artifacts": [
+        "pr:5779"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "DUPLICATE-CORRECTION",
+      "prior_classification": "COMPLETE-UNLANDED",
+      "evidence": "Session body failed to render after 3 checks and 1 reload; title/subtitle only. Live PR #5779 is closed, merged=false; populated merge_commit_sha ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6 is non-authoritative. RENDER-BLOCKED follows session render evidence.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-022",
@@ -1424,12 +1436,24 @@
       "date": "2026-12-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Architecture-category catalogue complete: 15 categories, 39 integration records; branch docs/architecture-category-catalogue-20261206 at 5f04cb9, 12 files, 16 commits. PR creation/promotion pending; Vercel rate-limit, repo gate and Termux smoke pending.",
+      "session_uuid": "6b13e0cb-5040-83e8-a238-0ca744938a30",
+      "linked_artifacts": [
+        "branch:docs/architecture-category-catalogue-20261206"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Architecture-category catalogue complete: 15 categories, 39 integration records; branch docs/architecture-category-catalogue-20261206 at 5f04cb9, 12 files, 16 commits. PR creation/promotion pending; Vercel rate-limit, repo gate and Termux smoke pending.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-023",
@@ -1438,12 +1462,22 @@
       "date": "2026-12-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: ASD-STE100 dictionary, Linguist, dictionary.json, Matrice. Related to Populate Linguist Matrice.",
+      "session_uuid": "6b159eb6-c04c-83e8-9834-0748fc88122a",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: ASD-STE100 dictionary, Linguist, dictionary.json, Matrice. Related to Populate Linguist Matrice.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-024",
@@ -1452,12 +1486,22 @@
       "date": "2026-12-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: Linguist, Matrice, populate, dictionary.json, ASD-STE100. Related to Integrate ASD STE100 Dictionary.",
+      "session_uuid": "6b159f94-b1c0-83e8-a94a-3032a48cbb56",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: Linguist, Matrice, populate, dictionary.json, ASD-STE100. Related to Integrate ASD STE100 Dictionary.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-025",
@@ -1466,12 +1510,24 @@
       "date": "2026-12-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Implementation complete at repository-write level on feat/linguist-math-notation-matrice-20261206, head c9301ade681b8e6ff94033943bdfd721b03486ac; 13 commits, 9 files; 110 concepts, 268 labels, 15 math domains; Matrice totals 238 concepts, 444 labels, 28 source records. PR creation and merge are separate approval steps. Workflow run 47682215959 was QUEUED at session time.",
+      "session_uuid": "6b159f50-bf44-83e8-836c-1556072d5eb3",
+      "linked_artifacts": [
+        "branch:feat/linguist-math-notation-matrice-20261206"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Implementation complete at repository-write level on feat/linguist-math-notation-matrice-20261206, head c9301ade681b8e6ff94033943bdfd721b03486ac; 13 commits, 9 files; 110 concepts, 268 labels, 15 math domains; Matrice totals 238 concepts, 444 labels, 28 source records. PR creation and merge are separate approval steps. Workflow run 47682215959 was QUEUED at session time.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-026",
@@ -1480,12 +1536,24 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6009 is open, merged=false, head fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87.",
+      "session_uuid": "6b13bc6b-9a90-83e8-b7fa-b4a6720af493",
+      "linked_artifacts": [
+        "pr:6009"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6009 is open, merged=false, head fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-027",
@@ -1494,12 +1562,26 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+      "session_uuid": "6b13e37d-5f30-83e8-839c-7b7c5d007bc4",
+      "linked_artifacts": [
+        "pr:6051",
+        "pr:6047",
+        "pr:6022"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+      "parent_session_uuid": "6b13e309-2c10-83e8-9901-9088f882f04d",
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-028",
@@ -1508,12 +1590,26 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+      "session_uuid": "6b13e309-2c10-83e8-9901-9088f882f04d",
+      "linked_artifacts": [
+        "pr:6051",
+        "pr:6047",
+        "pr:6022"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+      "parent_session_uuid": null,
+      "child_session_uuid": "6b13e37d-5f30-83e8-839c-7b7c5d007bc4"
     },
     {
       "session": "session:census-tab-h-029",
@@ -1522,12 +1618,22 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Full SIE architecture evaluation complete in-chat, including maturity scores and SIE-01..SIE-04 sequence. Repository-grounded SIE-ARCHITECTURE-INTEGRATION.md and four PR scopes remain pending.",
+      "session_uuid": "6b13df75-d4b0-83e8-94b7-add35322ceb2",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Full SIE architecture evaluation complete in-chat, including maturity scores and SIE-01..SIE-04 sequence. Repository-grounded SIE-ARCHITECTURE-INTEGRATION.md and four PR scopes remain pending.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-030",
@@ -1536,12 +1642,24 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6047 is open, merged=false, head 4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4.",
+      "session_uuid": "6b13bcbb-10dc-83e8-a4ab-a58454926e05",
+      "linked_artifacts": [
+        "pr:6047"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6047 is open, merged=false, head 4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-031",
@@ -1550,12 +1668,24 @@
       "date": "2026-12-05",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Batch 2–3 UUID join; new by exact title/date/occurrence; Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending.",
+      "session_uuid": "6b13bd59-af00-83e8-a13e-9497cfa62b09",
+      "linked_artifacts": [
+        "commit:f6a51eef5dbddba29d415e83119245987c3ec1ea"
+      ],
+      "join_batch": "per-session-join-batches-2-3",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending.",
+      "parent_session_uuid": null,
+      "child_session_uuid": null
     },
     {
       "session": "session:census-tab-h-032",
@@ -8275,12 +8405,13 @@
       "F": 3,
       "Phase 4 max-leverage queue": 5,
       "Phase 5 + expansion": 6,
-      "G": 1
+      "G": 1,
+      "Per-session joins Batches 2–3": 1
     },
-    "total": 29,
+    "total": 30,
     "unit": "ChatGPT sends",
-    "generations_total": 28,
-    "provenance": "Operator-verified cumulative count through per-session join Batch 1; 28 sends / 27 generations before this message; current send #29 / generation #28.",
+    "generations_total": 29,
+    "provenance": "Operator-verified cumulative accounting through per-session join Batches 2–3; 29 sends / 28 generations before this message; current fleet send #30 / generation #29.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
@@ -8290,10 +8421,12 @@
     "pre_current_total_sends": 24,
     "pre_current_generations": 23,
     "estimates": null,
-    "prior_cumulative_sends": 28,
-    "prior_cumulative_generations": 27,
-    "cumulative_after_current_sends": 29,
-    "cumulative_after_current_generations": 28
+    "prior_cumulative_sends": 29,
+    "prior_cumulative_generations": 28,
+    "cumulative_after_current_sends": 30,
+    "cumulative_after_current_generations": 29,
+    "current_request_send_number": 30,
+    "current_request_generation_number": 29
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -8303,11 +8436,11 @@
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 8,
-      "INCOMPLETE": 4,
-      "RENDER-BLOCKED": 5,
-      "UNKNOWN": 466
+      "COMPLETE-LANDED": 18,
+      "COMPLETE-UNLANDED": 10,
+      "INCOMPLETE": 6,
+      "RENDER-BLOCKED": 10,
+      "UNKNOWN": 456
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -8348,20 +8481,20 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 34,
+      "known_classifications": 44,
       "classification_counts": {
-        "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 8,
-        "INCOMPLETE": 4,
-        "RENDER-BLOCKED": 5,
-        "UNKNOWN": 466
+        "COMPLETE-LANDED": 18,
+        "COMPLETE-UNLANDED": 10,
+        "INCOMPLETE": 6,
+        "RENDER-BLOCKED": 10,
+        "UNKNOWN": 456
       },
-      "unknown_count": 466,
+      "unknown_count": 456,
       "jules_harvest_separate": 417,
       "august_count": 0,
-      "latest_join_batch": "per-session-join-batch-1",
-      "newly_joined": 9,
-      "duplicate_joins": 11
+      "latest_join_batch": "per-session-join-batches-2-3",
+      "newly_joined": 10,
+      "duplicate_joins": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -8380,18 +8513,38 @@
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-12-08",
+      "date": "2026-12-06_to_2026-12-05",
       "observed_snapshot": "2026-12-09",
-      "joins": 20,
-      "newly_joined": 9,
-      "duplicate_joins": 11,
+      "joins": 11,
+      "newly_joined": 10,
+      "duplicate_joins": 1,
+      "corrections": 1,
       "classification_counts": {
-        "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 8,
-        "INCOMPLETE": 4,
-        "RENDER-BLOCKED": 5,
-        "UNKNOWN": 466
+        "COMPLETE-LANDED": 18,
+        "COMPLETE-UNLANDED": 10,
+        "INCOMPLETE": 6,
+        "RENDER-BLOCKED": 10,
+        "UNKNOWN": 456
+      },
+      "batch2": {
+        "date": "2026-12-06",
+        "joins": 5,
+        "newly_joined": 4,
+        "duplicate_joins": 1
+      },
+      "batch3": {
+        "date": "2026-12-05",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0
       }
+    },
+    "latest_request_accounting": {
+      "fleet_send": 30,
+      "generation": 29,
+      "cumulative_sends": 30,
+      "cumulative_generations": 29,
+      "quota_notice": "none observed"
     }
   },
   "session_resolutions": [
@@ -8688,7 +8841,8 @@
     "tab_h_census": "Tab H verified 500-session MonoRepo project census appended; 25 existing classifications preserved; 475 UNKNOWN; Jules 417 is a separate corpus.",
     "tab_h_request_count": "Phase 5 end: 26 sends / 25 generations. Tab H: send #27 / generation #26. Cumulative after Tab H: 27 sends / 26 generations.",
     "per_session_join_batch_1": "20 UUID joins for Dec 8, 2026: 9 newly joined, 11 duplicate joins; final class totals 17/8/4/5/466; 466 UNKNOWN.",
-    "quota_note": "No ChatGPT quota/limit notice appeared during per-session join Batch 1. Operator-verified cumulative request count: 29 sends / 28 generations."
+    "quota_note": "No ChatGPT quota/limit notice appeared during per-session join Batches 2–3. Operator-verified cumulative request count: 30 sends / 29 generations.",
+    "per_session_join_batches_2_3": "11 UUID joins for Dec 6 and Dec 5: 10 newly joined, 1 duplicate join, 1 correction; live PR state and direct master ancestry adjudicated."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
@@ -8704,15 +8858,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 34,
+    "known_classifications": 44,
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 8,
-      "INCOMPLETE": 4,
-      "RENDER-BLOCKED": 5,
-      "UNKNOWN": 466
+      "COMPLETE-LANDED": 18,
+      "COMPLETE-UNLANDED": 10,
+      "INCOMPLETE": 6,
+      "RENDER-BLOCKED": 10,
+      "UNKNOWN": 456
     },
-    "unknown_count": 466,
+    "unknown_count": 456,
     "unknown_basis": "Title/date census establishes existence; 475 sessions lack joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -8721,9 +8875,9 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-1",
-    "newly_joined": 9,
-    "duplicate_joins": 11
+    "latest_join_batch": "per-session-join-batches-2-3",
+    "newly_joined": 10,
+    "duplicate_joins": 1
   },
   "request_count_updates": [
     {
@@ -8785,6 +8939,27 @@
         "generations": 28
       },
       "provenance": "User-supplied operator accounting in this request."
+    },
+    {
+      "after_tab": "Per-session join Batches 2–3",
+      "total": 30,
+      "unit": "ChatGPT sends",
+      "generations_total": 29,
+      "prior_cumulative": {
+        "sends": 29,
+        "generations": 28
+      },
+      "current_request": {
+        "send_number": 30,
+        "generation_number": 29,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 30,
+        "generations": 29
+      },
+      "provenance": "User-supplied operator accounting in Batch 2+3 request."
     }
   ]
 }

@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T13:16:24Z)
+# Lane matrix status (2026-12-09T13:19:48Z)
 
-- Master: `73c5036e9b2d793700cec52883bb992559e4b557`
+- Master: `dcd21f47f4d209ca5a04b0cc6825569f9a6a9713`
 - Open PRs: **641**
 - Oldest: #47 (125.9d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -24,7 +24,7 @@
 |---:|-----:|------|---------|-------|
 | #1436 | 49.28 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 38.88 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
-| #4069 | 36.37 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
+| #4069 | 36.38 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 35.69 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 35.03 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 32.93 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
@@ -47,20 +47,20 @@
 | #1495 | 48.45 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
 | #1513 | 48.21 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 48.21 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
-| #1516 | 48.2 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
-| #1531 | 48.19 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
+| #1516 | 48.21 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
+| #1531 | 48.2 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 48.18 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
-| #1541 | 48.06 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
+| #1541 | 48.07 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 47.51 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 46.43 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 46.42 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 46.42 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 46.3 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
-| #1645 | 45.53 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
+| #1645 | 45.54 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 45.46 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 43.49 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 43.08 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 43.08 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
-| #1966 | 42.34 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
+| #1966 | 42.35 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

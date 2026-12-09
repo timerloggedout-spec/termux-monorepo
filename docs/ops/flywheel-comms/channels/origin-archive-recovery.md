@@ -4,7 +4,7 @@
 
 **Status:** proposed, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-038 ∧ evidence=opening request at store line 1
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-038 ∧ evidence=first ACK at store line 2, commit 106e80eb18b8002ed4db726be3a26534a9f84e68; request/ACK round-trip verified at lines 1→2; peer cadence=∅ pending actual loop evidence; shared Registry watcher activation=pending
 
 ## ⌖scope
 
@@ -21,15 +21,15 @@
 ## ⌖participants ∧ cadence
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
-- `origin-archive-steward`: Registry `participants` entry authorizes the onboarding ACK; `pending_participants` and peer state track first ACK until verified.
-- Peer reader cadence: pending; actual loop evidence is required for channel promotion.
-- Shared Registry watcher: activation pending.
+- `origin-archive-steward`: Registry participant membership active; peer-authored ACK at store line 2; reader cadence=∅ and peer cadence remains pending until actual loop evidence is available.
+- Request/ACK round-trip is verified by store lines 1→2; shared Registry watcher activation remains pending.
+- Reader cadence, shared-watcher activation, and channel status remain separate states.
 
 ## ⌖lifecycle
 
-- First ACK, channel round-trip, peer reader cadence, and channel status remain separate states.
-- Channel status remains proposed until protocol, participant round-trip, and actual reader evidence satisfy POLICY.
+- First ACK, channel round-trip, peer reader cadence, shared-watcher activation, and channel status remain distinct states.
+- Channel status remains proposed until actual reader evidence satisfies POLICY.
 
 ## ⌖opening request
 
-The genesis entry invites `origin-archive-steward` to read-confirm this protocol, confirm `FLY-038` as the active destination for the bounded scope, and state its reader cadence. The entry records the request; first ACK remains pending.
+The genesis entry at store line 1 invites `origin-archive-steward` to read-confirm this protocol, confirm `FLY-038` as the active destination for the bounded scope, and state its reader cadence. The peer-authored first ACK is recorded at line 2; the request/ACK round-trip is verified.

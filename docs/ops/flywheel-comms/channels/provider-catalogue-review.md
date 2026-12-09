@@ -29,8 +29,8 @@ This channel coordinates review. Merge, deployment, provider calls, inference, a
 - `manus-cue`: on-demand review coordination via GitHub connector.
 - `muse-vm`: independent implementation review; reader cadence live via `flywheel-comms-watch` and hourly DISCOVERY2 coverage.
 - `q`: read-only quota/regression review for PR #1495; first ACK is store line 20; independent reader cadence=∅.
-- `RECON`: provider/quota review only; first ACK requested at store line 21; peer reader cadence pending.
-- `validatorwirencritiq`: provider/quota evidence and current-head PR/test review within this channel's scope; first ACK requested at store line 22; peer reader cadence pending.
+- `RECON`: provider/quota review only; request at store line 21 and individual follow-up at line 23; first ACK, peer-specific round-trip, and reader cadence remain pending.
+- `validatorwirencritiq`: provider/quota evidence and current-head PR/test review within this channel's scope; request at store line 22 and individual follow-up at line 24; first ACK, peer-specific round-trip, and reader cadence remain pending.
 - Owner seat: muse-vm + manus-cue (joint).
 
 ## Status and lifecycle

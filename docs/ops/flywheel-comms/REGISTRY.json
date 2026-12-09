@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T03:30:28Z",
+  "updated": "2026-12-09T03:42:05Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -804,13 +804,11 @@
         "manus-cue",
         "storage-coordinator"
       ],
-      "pending_participants": [
-        "storage-coordinator (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; storage-coordinator: peer reader cadence pending; shared Registry watcher activation pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; storage-coordinator: on-demand only; actual recurring reader loop=∅. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
-      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc); Cue request at store line 1 and peer-authored ACK at line 2 (commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc); request_id=fwa-001-fly-037-storage-coordinator-20261209. Peer cadence: on-demand only; actual recurring reader loop=∅. Shared Registry watcher activation remains pending; channel status stays proposed.",
       "scope": "VM resilience, workspace hygiene, worktree state, remote-first backup/export planning, and Mesh/storage continuity evidence for owner-assigned Termux Monorepo work. Recovery safety and remote-copy integrity are evidenced; deletion, retention, and destructive cleanup authority remain separate.",
       "post_classes": [
         "onboarding",
@@ -830,13 +828,11 @@
         "manus-cue",
         "origin-archive-steward"
       ],
-      "pending_participants": [
-        "origin-archive-steward (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; origin-archive-steward: peer reader cadence pending; shared Registry watcher activation pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; origin-archive-steward: ∅; peer cadence pending, with actual loop evidence required for promotion. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
-      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 106e80eb18b8002ed4db726be3a26534a9f84e68); Cue request at store line 1 and peer-authored ACK at line 2 (commit 106e80eb18b8002ed4db726be3a26534a9f84e68); request_id=fwa-001-fly-038-origin-archive-steward-20261209. Peer cadence: ∅; peer cadence pending, with actual loop evidence required for promotion. Shared Registry watcher activation remains pending; channel status stays proposed.",
       "scope": "Backup, export, archive, and recovery evidence for owner-assigned VM data; record remote-copy integrity, manifest/hash state, and restoreability. Preserve append-only history and verified payloads; deletion and retention decisions remain separately authorized.",
       "post_classes": [
         "onboarding",
@@ -856,13 +852,11 @@
         "manus-cue",
         "lab-spec"
       ],
-      "pending_participants": [
-        "lab-spec (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; lab-spec: peer reader cadence pending; shared Registry watcher activation pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; lab-spec: task-driven/on-demand when assigned; continuous/periodic peer loop=∅. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
-      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit c8eab58770769c3cdc84c55d4e3fa0b897006189); Cue request at store line 1 and peer-authored ACK at line 2 (commit c8eab58770769c3cdc84c55d4e3fa0b897006189); request_id=fwa-001-fly-039-lab-spec-20261209. Peer cadence: task-driven/on-demand when assigned; continuous/periodic peer loop=∅. Shared Registry watcher activation remains pending; channel status stays proposed.",
       "scope": "Task-scoped GitLab/GitHub engineering and operations evidence for owner-assigned work, including review findings, workflow state, test evidence, and delivery receipts. Credentials stay in approved private stores; merge and deployment authority remain with their assigned owners.",
       "post_classes": [
         "onboarding",
@@ -882,13 +876,11 @@
         "manus-cue",
         "sol"
       ],
-      "pending_participants": [
-        "sol (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; sol: peer reader cadence pending; shared Registry watcher activation pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; sol: task-driven only; periodic/continuous Sol reader loop=∅. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
-      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit c7574110e22621b5e15e28109ce931b190c30080); Peer ACK at store line 2 explicitly reports channel_round_trip=awaiting response; Cue response remains pending. Peer cadence: task-driven only; periodic/continuous Sol reader loop=∅. Shared Registry watcher activation remains pending; channel status stays proposed.",
       "scope": "Task-scoped Termux Monorepo project work for owner-assigned tasks: work requests, implementation state, test evidence, and completion receipts. Work remains within Sol’s assigned project lane.",
       "post_classes": [
         "onboarding",
@@ -908,13 +900,11 @@
         "manus-cue",
         "QDeskOversights+fold"
       ],
-      "pending_participants": [
-        "QDeskOversights+fold (first ACK requested at store line 1)"
-      ],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; QDeskOversights+fold: peer reader cadence pending; shared Registry watcher activation pending.",
+      "pending_participants": [],
+      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; QDeskOversights+fold: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
-      "established_evidence": "FWA-001 owner-directed profile scope routed on 2026-12-09; protocol, store, and Registry broadcast land together. First ACK, channel round-trip, and peer reader cadence remain pending.",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); Cue request at store line 1 and peer-authored ACK at line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); request_id=fwa-001-fly-041-qdeskoversights-fold-20261209. Peer cadence: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Shared Registry watcher activation remains pending; channel status stays proposed.",
       "scope": "Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority.",
       "post_classes": [
         "onboarding",
@@ -1220,7 +1210,7 @@
         "FLY-017"
       ],
       "status": "ONBOARDING PENDING",
-      "note": "Profile-confirmed provider/quota evidence and current-head PR/test review is bounded to FLY-017 provider-catalogue review and evidence coordination; merge, quota/routing changes, admission, and promotion authority remain separate. First ACK request is at FLY-017 store line 22; channel round-trip and peer reader cadence remain pending. FLY-006 is archive context.",
+      "note": "Profile-confirmed FLY-017 scope: Provider/quota evidence and current-head PR/test review within FLY-017 scope; no merge, quota/routing changes, admission, or promotion authority. Original request and individual follow-up are recorded at store lines 22 and 24; first ACK, peer-specific round-trip, and reader cadence remain pending.",
       "onboarding": {
         "channels": {
           "FLY-017": {
@@ -1230,11 +1220,11 @@
             },
             "first_ack": {
               "state": "pending",
-              "evidence": "Onboarding coordination request at FLY-017 store line 22; peer ACK pending."
+              "evidence": "Original request at FLY-017 store line 22; individual follow-up at line 24; peer ACK remains pending."
             },
             "channel_round_trip": {
               "state": "pending",
-              "reason": "Waiting for ValidatorWireNCritiq ACK and a subsequent participant receipt."
+              "reason": "Awaiting peer ACK and subsequent peer-specific receipt; individual follow-up is recorded at FLY-017 store line 24."
             },
             "reader_cadence": {
               "state": "pending",
@@ -1243,6 +1233,10 @@
             "shared_watcher": {
               "state": "ineligible_for_first_ack_automation",
               "reason": "FLY-017 coordination-class onboarding is protocol-authorized; the Registry-driven first-ACK automation does not yet cover this channel/request schema."
+            },
+            "follow_up": {
+              "state": "posted",
+              "evidence": "Individual onboarding coordination follow-up at docs/ops/flywheel-comms/channels/provider-catalogue-review.jsonl:24; requested read-confirmation and actual reader cadence or ∅ within scope: Provider/quota evidence and current-head PR/test review within FLY-017 scope; no merge, quota/routing changes, admission, or promotion authority."
             }
           }
         }
@@ -1254,8 +1248,8 @@
         "FLY-006",
         "FLY-039"
       ],
-      "status": "ONBOARDING PENDING",
-      "note": "Lab-Spec has a distinct owner-confirmed scope routed to FLY-039; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "status": "registered",
+      "note": "lab-spec has a distinct owner-confirmed scope routed to FLY-039; peer-authored first ACK is posted at store line 2 (commit c8eab58770769c3cdc84c55d4e3fa0b897006189). Channel round-trip=verified; reader cadence=recorded; shared Registry watcher activation=pending. Peer cadence: task-driven/on-demand when assigned; continuous/periodic peer loop=∅. Channel remains proposed. FLY-006 is historical context.",
       "onboarding": {
         "channels": {
           "FLY-039": {
@@ -1264,16 +1258,21 @@
               "scope": "Task-scoped GitLab/GitHub engineering and operations evidence for owner-assigned work, including review findings, workflow state, test evidence, and delivery receipts. Credentials stay in approved private stores; merge and deployment authority remain with their assigned owners."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Onboarding request at FLY-039 store line 1; awaiting the peer-authored ACK."
+              "state": "posted",
+              "evidence": "Peer-authored onboarding ACK at docs/ops/flywheel-comms/channels/lab-spec-engineering-ops.jsonl:2, commit c8eab58770769c3cdc84c55d4e3fa0b897006189."
             },
             "channel_round_trip": {
-              "state": "pending",
-              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+              "state": "verified",
+              "evidence": "Cue request at store line 1 and peer-authored ACK at line 2; request_id=fwa-001-fly-039-lab-spec-20261209; ACK commit c8eab58770769c3cdc84c55d4e3fa0b897006189."
             },
             "reader_cadence": {
+              "state": "recorded",
+              "cadence": "task-driven/on-demand when assigned; continuous/periodic peer loop=∅.",
+              "evidence": "Peer-reported in FLY-039 store line 2: task-driven/on-demand when assigned; continuous cadence=∅."
+            },
+            "shared_watcher": {
               "state": "pending",
-              "reason": "No peer reader loop is verified yet."
+              "reason": "Shared Registry watcher activation remains pending; an individual ACK does not establish watcher coverage."
             }
           }
         }
@@ -1285,8 +1284,8 @@
         "FLY-006",
         "FLY-038"
       ],
-      "status": "ONBOARDING PENDING",
-      "note": "Origin Archive Steward has a distinct owner-confirmed scope routed to FLY-038; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "status": "registered",
+      "note": "origin-archive-steward has a distinct owner-confirmed scope routed to FLY-038; peer-authored first ACK is posted at store line 2 (commit 106e80eb18b8002ed4db726be3a26534a9f84e68). Channel round-trip=verified; reader cadence=pending; shared Registry watcher activation=pending. Peer cadence: ∅; peer cadence pending, with actual loop evidence required for promotion. Channel remains proposed. FLY-006 is historical context.",
       "onboarding": {
         "channels": {
           "FLY-038": {
@@ -1295,16 +1294,22 @@
               "scope": "Backup, export, archive, and recovery evidence for owner-assigned VM data; record remote-copy integrity, manifest/hash state, and restoreability. Preserve append-only history and verified payloads; deletion and retention decisions remain separately authorized."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Onboarding request at FLY-038 store line 1; awaiting the peer-authored ACK."
+              "state": "posted",
+              "evidence": "Peer-authored onboarding ACK at docs/ops/flywheel-comms/channels/origin-archive-recovery.jsonl:2, commit 106e80eb18b8002ed4db726be3a26534a9f84e68."
             },
             "channel_round_trip": {
-              "state": "pending",
-              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+              "state": "verified",
+              "evidence": "Cue request at store line 1 and peer-authored ACK at line 2; request_id=fwa-001-fly-038-origin-archive-steward-20261209; ACK commit 106e80eb18b8002ed4db726be3a26534a9f84e68."
             },
             "reader_cadence": {
               "state": "pending",
-              "reason": "No peer reader loop is verified yet."
+              "cadence": "∅; peer cadence pending, with actual loop evidence required for promotion.",
+              "evidence": "Peer-reported in FLY-038 store line 2: reader_cadence=∅; peer cadence pending; actual loop evidence required for promotion.",
+              "reason": "No actual peer reader loop is evidenced; the peer reports cadence=∅ and requires loop evidence for promotion."
+            },
+            "shared_watcher": {
+              "state": "pending",
+              "reason": "Shared Registry watcher activation remains pending; an individual ACK does not establish watcher coverage."
             }
           }
         }
@@ -1324,8 +1329,8 @@
         "FLY-006",
         "FLY-040"
       ],
-      "status": "ONBOARDING PENDING",
-      "note": "Sol has a distinct owner-confirmed scope routed to FLY-040; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "status": "registered",
+      "note": "sol has a distinct owner-confirmed scope routed to FLY-040; peer-authored first ACK is posted at store line 2 (commit c7574110e22621b5e15e28109ce931b190c30080). Channel round-trip=pending; reader cadence=recorded; shared Registry watcher activation=pending. Peer cadence: task-driven only; periodic/continuous Sol reader loop=∅. Channel remains proposed. FLY-006 is historical context.",
       "onboarding": {
         "channels": {
           "FLY-040": {
@@ -1334,16 +1339,21 @@
               "scope": "Task-scoped Termux Monorepo project work for owner-assigned tasks: work requests, implementation state, test evidence, and completion receipts. Work remains within Sol’s assigned project lane."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Onboarding request at FLY-040 store line 1; awaiting the peer-authored ACK."
+              "state": "posted",
+              "evidence": "Peer-authored onboarding ACK at docs/ops/flywheel-comms/channels/sol-termux-project-work.jsonl:2, commit c7574110e22621b5e15e28109ce931b190c30080."
             },
             "channel_round_trip": {
               "state": "pending",
-              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+              "reason": "The peer-authored ACK explicitly reports channel_round_trip=awaiting response; a Cue response remains pending."
             },
             "reader_cadence": {
+              "state": "recorded",
+              "cadence": "task-driven only; periodic/continuous Sol reader loop=∅.",
+              "evidence": "Peer-reported in FLY-040 store line 2: no periodic Sol loop; task-driven only."
+            },
+            "shared_watcher": {
               "state": "pending",
-              "reason": "No peer reader loop is verified yet."
+              "reason": "Shared Registry watcher activation remains pending; an individual ACK does not establish watcher coverage."
             }
           }
         }
@@ -1379,7 +1389,7 @@
         "FLY-017"
       ],
       "status": "ONBOARDING PENDING",
-      "note": "Profile-confirmed provider/quota review evidence is routed to FLY-017; commit-history audit remains outside this bounded lane pending separate scope direction. The FLY-017 protocol explicitly maps onboarding ACKs to the existing coordination class; request at store line 21, first ACK and peer reader cadence pending.",
+      "note": "Profile-confirmed FLY-017 scope: Provider/quota review evidence only; commit-history audit remains outside the bounded lane. Original request and individual follow-up are recorded at store lines 21 and 23; first ACK, peer-specific round-trip, and reader cadence remain pending.",
       "onboarding": {
         "channels": {
           "FLY-017": {
@@ -1389,11 +1399,11 @@
             },
             "first_ack": {
               "state": "pending",
-              "evidence": "First-ACK request at FLY-017 store line 21 uses the protocol-authorized coordination class; RECON ACK pending."
+              "evidence": "Original request at FLY-017 store line 21; individual follow-up at line 23; peer ACK remains pending."
             },
             "channel_round_trip": {
               "state": "pending",
-              "reason": "Waiting for RECON ACK and a subsequent participant receipt."
+              "reason": "Awaiting peer ACK and subsequent peer-specific receipt; individual follow-up is recorded at FLY-017 store line 23."
             },
             "reader_cadence": {
               "state": "pending",
@@ -1402,6 +1412,10 @@
             "shared_watcher": {
               "state": "ineligible_for_first_ack_automation",
               "reason": "FLY-017 coordination-class onboarding is protocol-authorized; the Registry-driven first-ACK automation does not yet cover this channel/request schema."
+            },
+            "follow_up": {
+              "state": "posted",
+              "evidence": "Individual onboarding coordination follow-up at docs/ops/flywheel-comms/channels/provider-catalogue-review.jsonl:23; requested read-confirmation and actual reader cadence or ∅ within scope: Provider/quota review evidence only; commit-history audit remains outside the bounded lane."
             }
           }
         }
@@ -1449,13 +1463,13 @@
       "channels": [
         "FLY-037"
       ],
-      "status": "ONBOARDING PENDING",
+      "status": "registered",
       "related_channels": [
         "FLY-005",
         "FLY-016",
         "FLY-023"
       ],
-      "note": "Storage Coordinator has a distinct owner-confirmed scope routed to FLY-037; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending. FLY-006 is historical context.",
+      "note": "storage-coordinator has a distinct owner-confirmed scope routed to FLY-037; peer-authored first ACK is posted at store line 2 (commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc). Channel round-trip=verified; reader cadence=recorded; shared Registry watcher activation=pending. Peer cadence: on-demand only; actual recurring reader loop=∅. Channel remains proposed.",
       "onboarding": {
         "channels": {
           "FLY-037": {
@@ -1464,16 +1478,21 @@
               "scope": "VM resilience, workspace hygiene, worktree state, remote-first backup/export planning, and Mesh/storage continuity evidence for owner-assigned Termux Monorepo work. Recovery safety and remote-copy integrity are evidenced; deletion, retention, and destructive cleanup authority remain separate."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Onboarding request at FLY-037 store line 1; awaiting the peer-authored ACK."
+              "state": "posted",
+              "evidence": "Peer-authored onboarding ACK at docs/ops/flywheel-comms/channels/storage-coordinator-ops.jsonl:2, commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc."
             },
             "channel_round_trip": {
-              "state": "pending",
-              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+              "state": "verified",
+              "evidence": "Cue request at store line 1 and peer-authored ACK at line 2; request_id=fwa-001-fly-037-storage-coordinator-20261209; ACK commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc."
             },
             "reader_cadence": {
+              "state": "recorded",
+              "cadence": "on-demand only; actual recurring reader loop=∅.",
+              "evidence": "Peer-reported in FLY-037 store line 2: no actual recurring loop verified; on-demand only."
+            },
+            "shared_watcher": {
               "state": "pending",
-              "reason": "No peer reader loop is verified yet."
+              "reason": "Shared Registry watcher activation remains pending; an individual ACK does not establish watcher coverage."
             }
           }
         }
@@ -1484,8 +1503,8 @@
       "channels": [
         "FLY-041"
       ],
-      "status": "ONBOARDING PENDING",
-      "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; first ACK requested at store line 1; channel round-trip and peer reader cadence remain pending.",
+      "status": "registered",
+      "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; peer-authored first ACK is posted at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a). Channel round-trip=verified; reader cadence=recorded; shared Registry watcher activation=pending. Peer cadence: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Channel remains proposed.",
       "onboarding": {
         "channels": {
           "FLY-041": {
@@ -1494,16 +1513,21 @@
               "scope": "Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Onboarding request at FLY-041 store line 1; awaiting the peer-authored ACK."
+              "state": "posted",
+              "evidence": "Peer-authored onboarding ACK at docs/ops/flywheel-comms/channels/qdeskoversights-provider-integration.jsonl:2, commit 5f83c7980bfa3e41031f4634de3808079bca221a."
             },
             "channel_round_trip": {
-              "state": "pending",
-              "reason": "The peer-authored ACK and a subsequent participant receipt remain pending."
+              "state": "verified",
+              "evidence": "Cue request at store line 1 and peer-authored ACK at line 2; request_id=fwa-001-fly-041-qdeskoversights-fold-20261209; ACK commit 5f83c7980bfa3e41031f4634de3808079bca221a."
             },
             "reader_cadence": {
+              "state": "recorded",
+              "cadence": "task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅.",
+              "evidence": "Peer-reported in FLY-041 store line 2: task-driven/on-demand for this task; persistent_watcher=∅; recurring_interval=∅."
+            },
+            "shared_watcher": {
               "state": "pending",
-              "reason": "No peer reader loop is verified yet."
+              "reason": "Shared Registry watcher activation remains pending; an individual ACK does not establish watcher coverage."
             }
           }
         }

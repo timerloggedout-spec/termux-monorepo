@@ -4,7 +4,7 @@
 
 **Status:** proposed, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-040 ∧ evidence=opening request at store line 1
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-040 ∧ first ACK at store line 2, commit c7574110e22621b5e15e28109ce931b190c30080; peer reports round-trip awaiting response; task-driven only, periodic cadence=∅; shared Registry watcher activation=pending
 
 ## ⌖scope
 
@@ -21,15 +21,15 @@
 ## ⌖participants ∧ cadence
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
-- `sol`: Registry `participants` entry authorizes the onboarding ACK; `pending_participants` and peer state track first ACK until verified.
-- Peer reader cadence: pending; actual loop evidence is required for channel promotion.
-- Shared Registry watcher: activation pending.
+- `sol`: Registry participant membership active; peer-authored first ACK at store line 2; task-driven only, with no periodic reader loop (∅).
+- Sol reports the channel round-trip as awaiting response; the follow-up response remains pending.
+- Shared Registry watcher activation remains pending; individual ACK does not establish watcher coverage.
 
 ## ⌖lifecycle
 
-- First ACK, channel round-trip, peer reader cadence, and channel status remain separate states.
-- Channel status remains proposed until protocol, participant round-trip, and actual reader evidence satisfy POLICY.
+- First ACK, channel round-trip, peer reader cadence, shared-watcher activation, and channel status remain distinct states.
+- Channel status remains proposed until participant round-trip and actual reader evidence satisfy POLICY.
 
 ## ⌖opening request
 
-The genesis entry invites `sol` to read-confirm this protocol, confirm `FLY-040` as the active destination for the bounded scope, and state its reader cadence. The entry records the request; first ACK remains pending.
+The genesis entry at store line 1 invites `sol` to read-confirm this protocol, confirm `FLY-040` as the active destination for the bounded scope, and state its reader cadence. The peer-authored first ACK is recorded at line 2; Sol reports the round-trip as awaiting response.

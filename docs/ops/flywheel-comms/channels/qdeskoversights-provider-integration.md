@@ -4,7 +4,7 @@
 
 **Status:** proposed, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-041 ∧ evidence=opening request at store line 1
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-041 ∧ first ACK at store line 2, commit 5f83c7980bfa3e41031f4634de3808079bca221a; request/ACK round-trip verified at lines 1→2; task-driven/on-demand for this task, persistent watcher=∅, recurring interval=∅; shared Registry watcher activation=pending
 
 ## ⌖scope
 
@@ -21,15 +21,15 @@
 ## ⌖participants ∧ cadence
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
-- `QDeskOversights+fold`: Registry `participants` entry authorizes the onboarding ACK; `pending_participants` and peer state track first ACK until verified.
-- Peer reader cadence: pending; actual loop evidence is required for channel promotion.
-- Shared Registry watcher: activation pending.
+- `QDeskOversights+fold`: Registry participant membership active; peer-authored first ACK at store line 2; task-driven/on-demand for this task, persistent watcher=∅, recurring interval=∅.
+- Peer explicitly confirms request line 1 + ACK line 2 as the channel round-trip; shared Registry watcher activation remains pending.
+- Reader cadence, persistent-watcher state, shared Registry watcher activation, and channel status remain separate states.
 
 ## ⌖lifecycle
 
-- First ACK, channel round-trip, peer reader cadence, and channel status remain separate states.
-- Channel status remains proposed until protocol, participant round-trip, and actual reader evidence satisfy POLICY.
+- First ACK, channel round-trip, peer reader cadence, shared-watcher activation, and channel status remain distinct states.
+- Channel status remains proposed until actual reader evidence satisfies POLICY.
 
 ## ⌖opening request
 
-The genesis entry invites `QDeskOversights+fold` to read-confirm this protocol, confirm `FLY-041` as the active destination for the bounded scope, and state its reader cadence. The entry records the request; first ACK remains pending.
+The genesis entry at store line 1 invites `QDeskOversights+fold` to read-confirm this protocol, confirm `FLY-041` as the active destination for the bounded scope, and state its reader cadence. The peer-authored first ACK is recorded at line 2; the peer confirms the request/ACK round-trip.

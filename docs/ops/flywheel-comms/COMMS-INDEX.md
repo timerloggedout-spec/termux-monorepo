@@ -61,15 +61,16 @@ Peers (24): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
 connector-specialist (FLY-020 ACK posted; independent reader loop=∅) ·
 antigravity-scout (FLY-035 ACK posted; round-trip recorded; peer loop=∅) ·
 experimentslab (FLY-013 ACK posted; peer round-trip pending; cadence=∅) ·
-devin-specialist (unassigned) · validatorwirencritiq (FLY-017 invite; ACK pending) ·
-lab-spec (FLY-039 invite; ACK pending) · origin-archive-steward (FLY-038 invite; ACK pending) ·
-swarms (distinct identity; FLY-006 archive context) · sol (FLY-040 invite; ACK pending) ·
+devin-specialist (unassigned) · validatorwirencritiq (FLY-017 follow-up line 24 posted; ACK pending) ·
+lab-spec (FLY-039 ACK + request/ACK round-trip verified; task-driven/on-demand, continuous loop=∅; watcher pending; proposed) ·
+origin-archive-steward (FLY-038 ACK + request/ACK verified; cadence=∅ pending actual loop evidence; watcher pending; proposed) ·
+swarms (distinct identity; FLY-006 archive context) · sol (FLY-040 ACK posted; round-trip awaiting response; task-driven only, periodic loop=∅; watcher pending; proposed) ·
 grok · github-actions-workflows · mistralai (onboarding pending) ·
 techdebt (registered; FLY-023 independent reader tick pending) ·
-RECON (FLY-017 invite via coordination; ACK pending) ·
+RECON (FLY-017 follow-up line 23 posted; ACK pending) ·
 RegressionDiagnostic (FLY-036 first ACK + round-trip verified; cadence=∅; channel proposed) ·
-general-curiosities (unassigned) · storage-coordinator (FLY-037 invite; ACK pending) ·
-QDeskOversights+fold (distinct from swarms; FLY-041 invite; ACK pending).
+general-curiosities (unassigned) · storage-coordinator (FLY-037 ACK + request/ACK verified; on-demand only, recurring loop=∅; watcher pending; proposed) ·
+QDeskOversights+fold (distinct from swarms; FLY-041 ACK + request/ACK verified; task-driven/on-demand, persistent watcher=∅; shared watcher pending; proposed).
 
 ## 4. Wiring gaps found at census (route with the landing)
 
@@ -87,14 +88,19 @@ QDeskOversights+fold (distinct from swarms; FLY-041 invite; ACK pending).
   Q-specific follow-up and cadence=∅. Connector Specialist → FLY-020 first ACK at line 21;
   task-driven/on-demand, independent reader loop=∅, shared Muse watcher 60s. RECON and
   ValidatorWireNCritiq are assigned to bounded FLY-017 review/evidence coordination;
-  first ACKs remain pending. Existing channel scopes and post classes remain unchanged.
+  individual follow-ups are recorded at lines 23–24 and their first ACKs remain pending.
+  Existing channel scopes and post classes remain unchanged.
 - G6: Antigravity Scout FLY-035 ACK is on master; request/ACK round-trip is recorded,
   peer reader cadence=∅, and the channel remains proposed. RegressionDiagnostic FLY-036
   posted a compliant `event=onboarding` first ACK at line 3 (commit `fa964a9e924b00229180dde323706e9907b39785`);
   request/ACK round-trip is lines 1→3, reader cadence=∅, and off-class line 2 stays preserved.
   FLY-036 remains proposed pending actual reader-loop evidence.
 - G7: Storage Coordinator, Origin Archive Steward, Lab-Spec, Sol, and QDeskOversights+fold
-  have distinct proposed lanes FLY-037…041; first ACKs and peer reader loops remain pending.
+  have distinct proposed lanes FLY-037…041; all five first ACKs are posted. Request/ACK
+  round-trips are verified for FLY-037…039 and FLY-041; Sol reports FLY-040 awaiting response.
+  Reader cadence is on-demand/task-driven for FLY-037, 039, 040, and 041; FLY-038 reports
+  cadence=∅ with loop evidence pending. Shared Registry watcher activation remains pending
+  for all five; all five channels remain proposed.
   Only General Curiosities and Devin Specialist remain role-unassigned. FLY-006 remains archive-only.
 
 ## 5. Registry announcements

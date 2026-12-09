@@ -4,7 +4,7 @@
 
 **Status:** proposed, effective 2026-12-09.
 
-⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-037 ∧ evidence=opening request at store line 1
+⌖status=proposed ∧ effective=2026-12-09 ∧ Registry=docs/ops/flywheel-comms/REGISTRY.json#FLY-037 ∧ evidence=first ACK at store line 2, commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc; request/ACK round-trip verified at lines 1→2; on-demand only, actual recurring reader loop=∅; shared Registry watcher activation=pending
 
 ## ⌖scope
 
@@ -21,15 +21,15 @@
 ## ⌖participants ∧ cadence
 
 - `manus-cue`: task-driven/on-demand via GitHub connector.
-- `storage-coordinator`: Registry `participants` entry authorizes the onboarding ACK; `pending_participants` and peer state track first ACK until verified.
-- Peer reader cadence: pending; actual loop evidence is required for channel promotion.
-- Shared Registry watcher: activation pending.
+- `storage-coordinator`: Registry participant membership active; peer-authored ACK at store line 2; on-demand only, with no actual recurring reader loop.
+- Request/ACK round-trip is verified by store lines 1→2; shared Registry watcher activation remains pending.
+- Reader cadence, shared-watcher activation, and channel status remain separate states.
 
 ## ⌖lifecycle
 
-- First ACK, channel round-trip, peer reader cadence, and channel status remain separate states.
-- Channel status remains proposed until protocol, participant round-trip, and actual reader evidence satisfy POLICY.
+- First ACK, channel round-trip, peer reader cadence, shared-watcher activation, and channel status remain distinct states.
+- Channel status remains proposed until actual reader evidence satisfies POLICY.
 
 ## ⌖opening request
 
-The genesis entry invites `storage-coordinator` to read-confirm this protocol, confirm `FLY-037` as the active destination for the bounded scope, and state its reader cadence. The entry records the request; first ACK remains pending.
+The genesis entry at store line 1 invites `storage-coordinator` to read-confirm this protocol, confirm `FLY-037` as the active destination for the bounded scope, and state its reader cadence. The peer-authored first ACK is recorded at line 2; the request/ACK round-trip is verified.

@@ -1,8 +1,8 @@
-# Lane matrix status (2026-12-09T03:07:40Z)
+# Lane matrix status (2026-12-09T03:09:21Z)
 
-- Master: `36d4aa5ebc210be3afd1129c490263b93051b8ae`
+- Master: `a3a15357f47957c74690b02aea9eb648d2b2b29d`
 - Open PRs: **639**
-- Oldest: #47 (125.47d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
+- Oldest: #47 (125.48d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
 | Lane | Count |
 |------|------:|
@@ -22,7 +22,7 @@
 
 | PR | Days | Lane | Reasons | Title |
 |---:|-----:|------|---------|-------|
-| #1436 | 48.85 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
+| #1436 | 48.86 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): salvage operational Hindsight das |
 | #2702 | 38.45 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 35.95 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 35.26 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
@@ -31,11 +31,11 @@
 | #5722 | 18.41 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 18.41 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 18.41 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
-| #47 | 125.47 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
+| #47 | 125.48 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 123.22 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 122.09 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 84.8 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
-| #605 | 81.38 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
+| #605 | 81.39 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 79.36 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 76.81 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 68.72 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
@@ -49,7 +49,7 @@
 | #1515 | 47.78 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 47.78 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 47.77 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
-| #1537 | 47.75 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
+| #1537 | 47.76 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 47.64 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 47.09 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 46.0 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |

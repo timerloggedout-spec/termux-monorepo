@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:19:42Z",
+  "updated": "2026-12-09T14:29:58Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -280,7 +280,7 @@
       "cadence": "muse-vm watcher 60s; owner seat on genre cadence ∧ ExperimentsLab independent reader cadence=∅ (reported; no peer loop evidenced).",
       "owner_seat": "DoE",
       "status": "established",
-      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅, so status remains proposed. Established 2026-12-09 by owner order (priority package item 2).",
+      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅. Established 2026-12-09 by owner order (priority package item 2).",
       "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26).",
       "post_classes": [
         "onboarding",
@@ -904,7 +904,7 @@
       "cadence": "manus-cue: task-driven/on-demand via GitHub connector; QDeskOversights+fold: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Shared Registry watcher activation pending.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "established",
-      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); Cue request at store line 1 and peer-authored ACK at line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); request_id=fwa-001-fly-041-qdeskoversights-fold-20261209. Peer cadence: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Shared Registry watcher activation remains pending; channel status stays proposed. Established 2026-12-09 by owner order (priority package item 3).",
+      "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); Cue request at store line 1 and peer-authored ACK at line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a); request_id=fwa-001-fly-041-qdeskoversights-fold-20261209. Peer cadence: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. Shared Registry watcher activation remains pending. Established 2026-12-09 by owner order (priority package item 3).",
       "scope": "Provider-integration census exchange and evidence-only quota/routing oversight for the Cue QDesk/DoE provider-integration agent. Keep this identity separate from swarms; provider calls, inference, admission, quota changes, and routing changes remain under existing authority.",
       "post_classes": [
         "onboarding",

@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-12c"
+    "join_batch": "per-session-join-batch-12d"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 148,
+    "session_uuid_observed": 154,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -38,7 +38,7 @@
     },
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "User-verified fleet send #48 / generation #46.",
+      "provenance": "User-verified fleet send #49 / generation #47.",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
@@ -58,20 +58,21 @@
         "Per-session joins Batch 11b": 1,
         "Per-session joins Batch 12a": 1,
         "Per-session joins Batch 12b": 1,
-        "Per-session joins Batch 12c": 1
+        "Per-session joins Batch 12c": 1,
+        "Per-session joins Batch 12d": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 47,
+      "pre_current_request_total": 48,
       "current_request": 1,
-      "cumulative_total": 48,
-      "generations_pre_current": 45,
-      "generations_cumulative": 46,
+      "cumulative_total": 49,
+      "generations_pre_current": 46,
+      "generations_cumulative": 47,
       "unit": "ChatGPT sends / generations",
       "current_generation": 1,
-      "current_fleet_send": 48,
-      "current_generation_number": 46
+      "current_fleet_send": 49,
+      "current_generation_number": 47
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -93,10 +94,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 58,
-      "INCOMPLETE": 37,
-      "RENDER-BLOCKED": 33,
-      "UNKNOWN": 355
+      "COMPLETE-UNLANDED": 61,
+      "INCOMPLETE": 38,
+      "RENDER-BLOCKED": 35,
+      "UNKNOWN": 349
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -251,7 +252,7 @@
       "wager_dns": "github.com resolution failed",
       "pr5008_push": "approved worktree required",
       "spacefast_reconnect": "dismissed; no reconnect",
-      "chatgpt_quota_notice": "none observed through fleet send #47 / generation #45"
+      "chatgpt_quota_notice": "none observed through fleet send #49 / generation #47"
     },
     "tab_h_census": {
       "count": 500,
@@ -263,22 +264,23 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 115,
+      "known_classifications": 151,
       "classification_counts": {
-        "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 46,
-        "INCOMPLETE": 27,
-        "RENDER-BLOCKED": 27,
-        "UNKNOWN": 385
+        "COMPLETE-LANDED": 17,
+        "COMPLETE-UNLANDED": 61,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 35,
+        "UNKNOWN": 349
       },
       "unknown_reason": "Title/date census establishes existence; 400 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 385,
-      "latest_join_batch": "per-session-join-batch-10b",
-      "newly_joined": 8,
+      "unknown_count": 349,
+      "latest_join_batch": "per-session-join-batch-12d",
+      "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 3
+      "corrections": 1,
+      "date_corrections": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -8150,121 +8152,303 @@
     {
       "id": "session:census-tab-h-164",
       "type": "session",
-      "label": "Branch · Branch · Optimize Skill Discovery",
-      "source_url": null,
+      "label": "Branch · Branch · Optimize Skill Discovery (1)",
+      "source_url": "https://chatgpt.com/c/6b044d81-fcc0-83e8-a409-01a1ca44a7cc",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
-        "title": "Branch · Branch · Optimize Skill Discovery",
+        "title": "Branch · Branch · Optimize Skill Discovery (1)",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b044d81-fcc0-83e8-a409-01a1ca44a7cc",
+          "title": "Branch · Branch · Optimize Skill Discovery (1)",
+          "actual_session_title": "Branch · Branch · Optimize Skill Discovery (1)",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5814"
+          ],
+          "related_artifacts": [
+            "pr:5681",
+            "pr:5721",
+            "pr:523",
+            "session:census-tab-h-165"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 164,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b044d81-fcc0-83e8-a409-01a1ca44a7cc",
+        "session_url": "https://chatgpt.com/c/6b044d81-fcc0-83e8-a409-01a1ca44a7cc",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Branch · Branch · Optimize Skill Discovery (1)",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23. Parent is row 165.",
+        "artifacts": [
+          "pr:5814"
+        ],
+        "related_artifacts": [
+          "pr:5681",
+          "pr:5721",
+          "pr:523",
+          "session:census-tab-h-165"
+        ],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-165",
       "type": "session",
-      "label": "Branch · Optimize Skill Discovery",
-      "source_url": null,
+      "label": "Branch · Optimize Skill Discovery (1)",
+      "source_url": "https://chatgpt.com/c/6b043d2b-f0a4-83e8-8971-f0340e68d85f",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
-        "title": "Branch · Optimize Skill Discovery",
+        "title": "Branch · Optimize Skill Discovery (1)",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b043d2b-f0a4-83e8-8971-f0340e68d85f",
+          "title": "Branch · Optimize Skill Discovery (1)",
+          "actual_session_title": "Branch · Optimize Skill Discovery (1)",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5814"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-164",
+            "task:optimize-skill-discovery-unbranched"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 165,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b043d2b-f0a4-83e8-8971-f0340e68d85f",
+        "session_url": "https://chatgpt.com/c/6b043d2b-f0a4-83e8-8971-f0340e68d85f",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 04:39",
+        "actual_session_title": "Branch · Optimize Skill Discovery (1)",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5814"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-164",
+          "task:optimize-skill-discovery-unbranched"
+        ],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-166",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b044468-3a34-83e8-995d-b2afed673825",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "New chat",
-        "occurrence": 4,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "occurrence": 6,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "New chat duplicate 6/6. Conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established; retain RENDER-BLOCKED pending a later re-open.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b044468-3a34-83e8-995d-b2afed673825",
+          "title": "New chat",
+          "actual_session_title": "New chat",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 166,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b044468-3a34-83e8-995d-b2afed673825",
+        "session_url": "https://chatgpt.com/c/6b044468-3a34-83e8-995d-b2afed673825",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "New chat",
+        "title_variant": "Project-list occurrence 6/6; first-turn title and timestamp unverified because the conversation body did not render.",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "New chat duplicate 6/6. Conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established; retain RENDER-BLOCKED pending a later re-open.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-167",
       "type": "session",
       "label": "Free Provider Pool Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6af7044e-3274-83e8-91bc-e8f642bb6e76",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Free Provider Pool Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded, while this session's own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6af7044e-3274-83e8-91bc-e8f642bb6e76",
+          "title": "Free Provider Pool Integration",
+          "actual_session_title": "Free Provider Pool Integration",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-157"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 167,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6af7044e-3274-83e8-91bc-e8f642bb6e76",
+        "session_url": "https://chatgpt.com/c/6af7044e-3274-83e8-91bc-e8f642bb6e76",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Free Provider Pool Integration",
+        "title_variant": "First-turn date and body unverified; census date retained as Nov 23.",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-157"
+        ],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded, while this session's own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-168",
       "type": "session",
       "label": "Branch · Integrate CockroachDB mesh",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0436fb-f2d0-83e8-bf68-98d241adac17",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-23",
+        "date": "2026-11-20",
         "title": "Branch · Integrate CockroachDB mesh",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0436fb-f2d0-83e8-bf68-98d241adac17",
+          "title": "Branch · Integrate CockroachDB mesh",
+          "actual_session_title": "Branch · Integrate CockroachDB mesh",
+          "date": "2026-11-20",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5815"
+          ],
+          "related_artifacts": [
+            "pr:5735",
+            "task:integrate-cockroachdb-mesh-unbranched"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 168,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0436fb-f2d0-83e8-bf68-98d241adac17",
+        "session_url": "https://chatgpt.com/c/6b0436fb-f2d0-83e8-bf68-98d241adac17",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "2026-11-20 22:52",
+        "actual_session_title": "Branch · Integrate CockroachDB mesh",
+        "title_variant": "First-turn date corrected from Nov 23 to Nov 20: Fri Nov 20, 10:52 PM.",
+        "artifacts": [
+          "pr:5815"
+        ],
+        "related_artifacts": [
+          "pr:5735",
+          "task:integrate-cockroachdb-mesh-unbranched"
+        ],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-169",
       "type": "session",
       "label": "Branch · Optimize Skill Discovery",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0433da-b658-83e8-adb5-f153760bbf92",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Branch · Optimize Skill Discovery",
-        "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "occurrence": 1,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0433da-b658-83e8-adb5-f153760bbf92",
+          "title": "Branch · Optimize Skill Discovery",
+          "actual_session_title": "Branch · Optimize Skill Discovery",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5814"
+          ],
+          "related_artifacts": [
+            "pr:5721",
+            "pr:5681",
+            "session:census-tab-h-165"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 169,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0433da-b658-83e8-adb5-f153760bbf92",
+        "session_url": "https://chatgpt.com/c/6b0433da-b658-83e8-adb5-f153760bbf92",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Branch · Optimize Skill Discovery",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+        "artifacts": [
+          "pr:5814"
+        ],
+        "related_artifacts": [
+          "pr:5721",
+          "pr:5681",
+          "session:census-tab-h-165"
+        ],
+        "joined_in": "per-session-join-batch-12d",
+        "linkage_confidence": "verified",
+        "evidence": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
@@ -14974,9 +15158,10 @@
         "merged": false,
         "mergeable": true,
         "head": "chatgpt/session-correlation",
-        "head_sha": "3402eaf37b2ae8493f98fb485562bd43a4c04a33",
+        "head_sha": "817e817493050aab063446b345552bd786ce23b2",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "merge_commit_sha": null
+        "merge_commit_sha": null,
+        "draft": false
       }
     },
     {
@@ -16574,6 +16759,123 @@
         "path": "refTemplates/00_Index/README.md",
         "message": "docs(refTemplates): index external RE target register",
         "master_ancestor": true
+      }
+    },
+    {
+      "id": "task:optimize-skill-discovery-unbranched",
+      "type": "task",
+      "label": "Optimize Skill Discovery (unbranched parent)",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "parent session unjoined",
+        "census_date": "2026-11-23"
+      }
+    },
+    {
+      "id": "task:integrate-cockroachdb-mesh-unbranched",
+      "type": "task",
+      "label": "Integrate CockroachDB mesh (unbranched parent)",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "parent session unjoined",
+        "census_date": "2026-11-23"
+      }
+    },
+    {
+      "id": "pr:5814",
+      "type": "pr",
+      "label": "Pull request #5814 — feat(doe): preserve original skills as immutable CMP-7 controls",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5814",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5814",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "head": "feat/doe-skill-source-fidelity-cmp7-20261123",
+        "head_sha": "45994570a3aba99e6a05f30fc05c03355ac409de",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:5815",
+      "type": "pr",
+      "label": "Pull request #5815 — feat(mesh): integrate CockroachDB continuity projection",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5815",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5815",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "head": "feat/cockroachdb-mesh-resiliency-rebased",
+        "head_sha": "947da0761cb51f85d7c215b061b58b65b9ea107f",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:5735",
+      "type": "pr",
+      "label": "Pull request #5735 — feat(mesh): add CockroachDB continuity projection",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5735",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5735",
+        "state": "closed",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "head": "feat/cockroachdb-backend-mesh-resiliency",
+        "head_sha": "337e2e8a8e3c3f18ced5c7be7a0f4a5760477344",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:5681",
+      "type": "pr",
+      "label": "Pull request #5681",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5681",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5681",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:5721",
+      "type": "pr",
+      "label": "Pull request #5721",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5721",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5721",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:523",
+      "type": "pr",
+      "label": "Pull request #523",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/523",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/523",
+        "repository": "timerloggedout-spec/termux-monorepo"
       }
     }
   ],
@@ -27394,6 +27696,182 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "PICO kickoff, readiness and wagerbook workstream relationship explicitly identified in the session."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "pr:5814",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "session:census-tab-h-165",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship recorded for census row 164."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "pr:5681",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "pr:5721",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-164",
+      "target": "pr:523",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-165",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child."
+    },
+    {
+      "source": "session:census-tab-h-165",
+      "target": "pr:5814",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child."
+    },
+    {
+      "source": "session:census-tab-h-165",
+      "target": "task:optimize-skill-discovery-unbranched",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship recorded for census row 165."
+    },
+    {
+      "source": "session:census-tab-h-166",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "New chat duplicate 6/6. Conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established; retain RENDER-BLOCKED pending a later re-open."
+    },
+    {
+      "source": "session:census-tab-h-167",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded, while this session's own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts."
+    },
+    {
+      "source": "session:census-tab-h-168",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined."
+    },
+    {
+      "source": "session:census-tab-h-168",
+      "target": "pr:5815",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined."
+    },
+    {
+      "source": "session:census-tab-h-168",
+      "target": "task:integrate-cockroachdb-mesh-unbranched",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship recorded for census row 168."
+    },
+    {
+      "source": "session:census-tab-h-168",
+      "target": "pr:5735",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "pr:5814",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "session:census-tab-h-165",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship recorded for census row 169."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "pr:5721",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "pr:5681",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+    },
+    {
+      "source": "session:census-tab-h-167",
+      "target": "session:census-tab-h-157",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 167 is the parent of Branch · Free Provider Pool Integration, row 157; child PRs remain attributed to row 157."
+    },
+    {
+      "source": "pr:5815",
+      "target": "pr:5735",
+      "type": "supersedes",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5815 is the replacement for closed-unmerged PR #5735."
     }
   ],
   "adjacency": {
@@ -33372,6 +33850,42 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5814",
+        "confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred."
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-165",
+        "confidence": "verified",
+        "evidence": "Explicit parent relationship recorded for census row 164."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5681",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5721",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:523",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
       }
     ],
     "session:census-tab-h-165": [
@@ -33384,6 +33898,24 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5814",
+        "confidence": "verified",
+        "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child."
+      },
+      {
+        "type": "branched-from",
+        "target": "task:optimize-skill-discovery-unbranched",
+        "confidence": "verified",
+        "evidence": "Explicit parent relationship recorded for census row 165."
       }
     ],
     "session:census-tab-h-166": [
@@ -33396,6 +33928,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified",
+        "evidence": "New chat duplicate 6/6. Conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established; retain RENDER-BLOCKED pending a later re-open."
       }
     ],
     "session:census-tab-h-167": [
@@ -33408,6 +33946,18 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified",
+        "evidence": "Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded, while this session's own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts."
+      },
+      {
+        "type": "has-child-session",
+        "target": "session:census-tab-h-157",
+        "confidence": "verified",
+        "evidence": "Row 167 is the parent of Branch · Free Provider Pool Integration, row 157; child PRs remain attributed to row 157."
       }
     ],
     "session:census-tab-h-168": [
@@ -33420,6 +33970,30 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified",
+        "evidence": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5815",
+        "confidence": "verified",
+        "evidence": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined."
+      },
+      {
+        "type": "branched-from",
+        "target": "task:integrate-cockroachdb-mesh-unbranched",
+        "confidence": "verified",
+        "evidence": "Explicit parent relationship recorded for census row 168."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5735",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
       }
     ],
     "session:census-tab-h-169": [
@@ -33432,6 +34006,36 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5814",
+        "confidence": "verified",
+        "evidence": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus."
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-165",
+        "confidence": "verified",
+        "evidence": "Explicit parent relationship recorded for census row 169."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5721",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5681",
+        "confidence": "user-supplied",
+        "evidence": "Related workstream cited by the firsthand session summary; distinct from the session's primary artifact."
       }
     ],
     "session:census-tab-h-170": [
@@ -37550,6 +38154,14 @@
     "pr:5725": [],
     "pr:5823": [],
     "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583": [],
-    "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7": []
+    "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7": [],
+    "pr:5815": [
+      {
+        "type": "supersedes",
+        "target": "pr:5735",
+        "confidence": "verified",
+        "evidence": "PR #5815 is the replacement for closed-unmerged PR #5735."
+      }
+    ]
   }
 }

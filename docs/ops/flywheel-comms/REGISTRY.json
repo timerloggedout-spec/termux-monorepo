@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:07:04Z",
+  "updated": "2026-12-09T20:10:30Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -933,7 +933,7 @@
         "QDesk",
         "QUE machinery (executor/watchdog)"
       ],
-      "cadence": "epoch = QUE watchdog cycle; QDesk posts the epoch growth figure; muse-vm: Registry-driven flywheel-comms-watch (watcher leg pending enrollment in flywheel-comms-watch.sh)",
+      "cadence": "epoch = QUE watchdog cycle; QDesk posts the epoch growth figure; muse-vm: Registry-driven flywheel-comms-watch (watcher leg live, flywheel-comms-watch.sh line 158, field `from`)",
       "owner_seat": "QDesk",
       "status": "established",
       "scope": "Continuous enrollment + activation growth: the per-epoch growth figure {registered \u2192 mapped \u2192 dispatchable \u2192 transacting} for the provider/endpoint catalogue. The highest-priority QUE function (QUE #5587 enrollment \u00b7 QUE #6075 activation) rides here. FLY-013 diagnostics, FLY-014 compute census, and FLY-017 catalogue review keep their own scopes and orbit this channel; none of them owns the growth number.",
@@ -943,7 +943,7 @@
         "activation_receipt",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg still pending.",
+      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg live since 2026-12-09 ~14:33Z (flywheel-comms-watch.sh line 158, field `from`); first growth figure posted at store line 2. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg live since 2026-12-09 ~14:33Z.",
       "tags": ["enrollment", "activation", "growth"],
       "que_refs": ["QUE #5587", "QUE #6075"]
     },

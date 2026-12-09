@@ -22,7 +22,7 @@ JSONL append-only `{ts, from, to, body}`, Siglary{best} (POLICY Rule 9), state-c
 
 ## Cadence
 
-Epoch = QUE watchdog cycle. QDesk posts the epoch growth figure from QUE machinery counters. muse-vm reads via the Registry-driven flywheel-comms-watch; the dedicated watcher leg is pending enrollment in flywheel-comms-watch.sh and is named as pending until its first tick verifies.
+Epoch = QUE watchdog cycle. QDesk posts the epoch growth figure from QUE machinery counters. muse-vm reads via the Registry-driven flywheel-comms-watch; the dedicated watcher leg is live (flywheel-comms-watch.sh line 158, field `from`) since 2026-12-09 ~14:33Z.
 
 ## Completion / lifecycle
 

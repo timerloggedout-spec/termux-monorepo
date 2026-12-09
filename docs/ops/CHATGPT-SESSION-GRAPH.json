@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-12g"
+    "join_batch": "per-session-join-batch-13"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 154,
+    "session_uuid_observed": 160,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -9294,21 +9294,26 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-23",
+        "date": "2026-11-18",
         "title": "Brain Implementation Status",
         "occurrence": 1,
-        "classification": "RENDER-BLOCKED",
-        "classification_basis": "Duplicate 2/2 of Brain Implementation Status. Body remained unrendered after three checks and one reload; only “Loading ChatGPT conversation” / blank page observed. “Context window full” banner present. Own PR/artifact linkage unverified. Sibling of row 185 (duplicate 1/2; capitalization differs). Rows 185 and 187 are the unbranched parent sessions for the Branch · Brain Implementation Status chain row 171 → row 170. PR #5713 belongs exclusively to row 185. First-turn date unverified; census date Nov 23 retained.",
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Re-opened ~10:08 UTC on 2026-12-09 after three checks + one reload at 09:58 UTC had left the body unrendered. Full body then rendered. Earliest loaded turn Wed Nov 18 06:53 AM (“Finish”); older messages remained loading after two scroll-up attempts, so first turn is on or before 06:53. PR #5525 merged in-session at explicit user direction; live merge commit 1e784aa0f2717c646de66808b88e0dc26ff54ef6. Brain dashboard canonical source apps/project-pages-hub/brain-ops/index.html; PR #5799 created for 12-phase backlog; Pages run #44389744829 succeeded; workflow correction commit 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 verified master ancestor; follow-on run #45136246447 queued. Session-time blockers: exact-head Rust/style workflows queued, dangling-reference census 66 findings beyond stale baseline, one non-blocking #5525 review suggestion.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": {
           "session_uuid": "6afc2ef0-3454-83e8-a12b-fa152bc21acd",
           "title": "Brain Implementation Status",
           "actual_session_title": "Brain Implementation Status",
-          "date": "2026-11-23",
-          "classification": "RENDER-BLOCKED",
-          "artifacts": [],
+          "date": "2026-11-18",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [
+            "pr:5525",
+            "pr:5799"
+          ],
           "related_artifacts": [
-            "session:census-tab-h-185"
+            "session:census-tab-h-185",
+            "session:census-tab-h-171",
+            "session:census-tab-h-170"
           ]
         },
         "census_id": "census:tab-h-500",
@@ -9317,139 +9322,310 @@
         "session_uuid": "6afc2ef0-3454-83e8-a12b-fa152bc21acd",
         "session_url": "https://chatgpt.com/c/6afc2ef0-3454-83e8-a12b-fa152bc21acd",
         "session_uuid_confidence": "verified",
-        "first_turn_date": null,
+        "first_turn_date": "2026-11-18",
         "first_turn_time": null,
         "actual_session_title": "Brain Implementation Status",
-        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
-        "artifacts": [],
+        "title_variant": "Earliest loaded turn Wed Nov 18 06:53 AM; older messages still loading after two scroll-up attempts; actual first turn on or before 06:53.",
+        "artifacts": [
+          "pr:5525",
+          "pr:5799"
+        ],
         "related_artifacts": [
-          "session:census-tab-h-185"
+          "session:census-tab-h-185",
+          "session:census-tab-h-171",
+          "session:census-tab-h-170"
         ],
         "joined_in": "per-session-join-batch-12g",
-        "linkage_confidence": "body-render-blocked",
-        "evidence": "Duplicate 2/2 of Brain Implementation Status. Body remained unrendered after three checks and one reload; only “Loading ChatGPT conversation” / blank page observed. “Context window full” banner present. Own PR/artifact linkage unverified. Sibling of row 185 (duplicate 1/2; capitalization differs). Rows 185 and 187 are the unbranched parent sessions for the Branch · Brain Implementation Status chain row 171 → row 170. PR #5713 belongs exclusively to row 185. First-turn date unverified; census date Nov 23 retained.",
-        "prior_classification": "UNKNOWN",
-        "session_status": "render_blocked"
+        "linkage_confidence": "verified",
+        "evidence": "Re-opened ~10:08 UTC on 2026-12-09 after three checks + one reload at 09:58 UTC had left the body unrendered. Full body then rendered. Earliest loaded turn Wed Nov 18 06:53 AM (“Finish”); older messages remained loading after two scroll-up attempts, so first turn is on or before 06:53. PR #5525 merged in-session at explicit user direction; live merge commit 1e784aa0f2717c646de66808b88e0dc26ff54ef6. Brain dashboard canonical source apps/project-pages-hub/brain-ops/index.html; PR #5799 created for 12-phase backlog; Pages run #44389744829 succeeded; workflow correction commit 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 verified master ancestor; follow-on run #45136246447 queued. Session-time blockers: exact-head Rust/style workflows queued, dangling-reference census 66 findings beyond stale baseline, one non-blocking #5525 review suggestion.",
+        "prior_classification": "RENDER-BLOCKED",
+        "session_status": "complete_landed"
       }
     },
     {
       "id": "session:census-tab-h-188",
       "type": "session",
       "label": "CI throughput architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b03e90f-0af0-83e8-8766-06513bcc41a4",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "CI throughput architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Sun Nov 22 11:22 PM. Four user turns and four replies completed federated CI architecture, PR-size enforcement and rollover design: developer-scoped CodeRabbit cooldown by plan, per-repository GitHub limits, federated validation repositories, SHA-bound evidence and promotion protocols, 100-file free-tier Draft conversion with coderabbit-size-cap marker, and a stable exactly-100-file PR assignment ledger where file 101 starts the next Draft PR. Design only; no implementation, repository writes or PR. Related to CodeRabbit Fair Usage / TSO-002 PR #6039 and PR #5667 mega-PR context.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b03e90f-0af0-83e8-8766-06513bcc41a4",
+          "title": "CI throughput architecture",
+          "actual_session_title": "CI throughput architecture",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "pr:6039",
+            "pr:5667"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 188,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b03e90f-0af0-83e8-8766-06513bcc41a4",
+        "session_url": "https://chatgpt.com/c/6b03e90f-0af0-83e8-8766-06513bcc41a4",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "23:22",
+        "title_variant": null,
+        "actual_session_title": "CI throughput architecture",
+        "artifacts": [],
+        "related_artifacts": [
+          "pr:6039",
+          "pr:5667"
+        ],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 11:22 PM. Four user turns and four replies completed federated CI architecture, PR-size enforcement and rollover design: developer-scoped CodeRabbit cooldown by plan, per-repository GitHub limits, federated validation repositories, SHA-bound evidence and promotion protocols, 100-file free-tier Draft conversion with coderabbit-size-cap marker, and a stable exactly-100-file PR assignment ledger where file 101 starts the next Draft PR. Design only; no implementation, repository writes or PR. Related to CodeRabbit Fair Usage / TSO-002 PR #6039 and PR #5667 mega-PR context.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-189",
       "type": "session",
       "label": "Explain Brain CNS Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b03e2c2-7c88-83e8-a6d1-dcb416a18c27",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Explain Brain CNS Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Sun Nov 22 10:53 PM. One user turn and one long reply (1m 21s) completed a conceptual modular Brain/CNS synthesis: Brain L1-L5 memory layers, CNS control plane, communication pathways, SHE monitoring, learning/adaptation, full topology and Moneyball/3L0 layer. Documented-architecture synthesis only; no implementation, PR or repository writes. Related to Brain Implementation Status rows 170, 171, 185 and 187; CNS-06 row 185; SHE/Moneyball workstreams.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b03e2c2-7c88-83e8-a6d1-dcb416a18c27",
+          "title": "Explain Brain CNS Architecture",
+          "actual_session_title": "Explain Brain CNS Architecture",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-170",
+            "session:census-tab-h-171",
+            "session:census-tab-h-185",
+            "session:census-tab-h-187"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 189,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b03e2c2-7c88-83e8-a6d1-dcb416a18c27",
+        "session_url": "https://chatgpt.com/c/6b03e2c2-7c88-83e8-a6d1-dcb416a18c27",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "22:53",
+        "title_variant": null,
+        "actual_session_title": "Explain Brain CNS Architecture",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-170",
+          "session:census-tab-h-171",
+          "session:census-tab-h-185",
+          "session:census-tab-h-187"
+        ],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 10:53 PM. One user turn and one long reply (1m 21s) completed a conceptual modular Brain/CNS synthesis: Brain L1-L5 memory layers, CNS control plane, communication pathways, SHE monitoring, learning/adaptation, full topology and Moneyball/3L0 layer. Documented-architecture synthesis only; no implementation, PR or repository writes. Related to Brain Implementation Status rows 170, 171, 185 and 187; CNS-06 row 185; SHE/Moneyball workstreams.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-190",
       "type": "session",
       "label": "Reverse Engineer Repo Prompt",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b01d324-83e0-83e8-ac8a-edb7a7579a57",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Reverse Engineer Repo Prompt",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Earliest loaded dated turn Sun Nov 22 05:40 AM (“Continue”); older messages remained loading after one scroll-up attempt, so census date Nov 22 retained without first-turn correction. Dynamic Awareness architecture and Context Pack design specification v0.1 completed in-chat: Discovery → Context Pack → Issue Template; READY_FOR_REVIEW with implementation pending approval; BIUDL RECON complete and implementation gated. Read-only validation; no files, workflows, issues, branches or PRs changed. Related to Observatory/CEEL/Integration Intelligence, row 191 Map Issue Intake Workflows, and row 193 Design Observatory Architecture.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b01d324-83e0-83e8-ac8a-edb7a7579a57",
+          "title": "Reverse Engineer Repo Prompt",
+          "actual_session_title": "Reverse Engineer Repo Prompt",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-191",
+            "session:census-tab-h-193"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 190,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b01d324-83e0-83e8-ac8a-edb7a7579a57",
+        "session_url": "https://chatgpt.com/c/6b01d324-83e0-83e8-ac8a-edb7a7579a57",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "title_variant": "Earliest loaded dated turn Nov 22 05:40; older history loading; first-turn date unverified.",
+        "actual_session_title": "Reverse Engineer Repo Prompt",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-191",
+          "session:census-tab-h-193"
+        ],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "verified",
+        "evidence": "Earliest loaded dated turn Sun Nov 22 05:40 AM (“Continue”); older messages remained loading after one scroll-up attempt, so census date Nov 22 retained without first-turn correction. Dynamic Awareness architecture and Context Pack design specification v0.1 completed in-chat: Discovery → Context Pack → Issue Template; READY_FOR_REVIEW with implementation pending approval; BIUDL RECON complete and implementation gated. Read-only validation; no files, workflows, issues, branches or PRs changed. Related to Observatory/CEEL/Integration Intelligence, row 191 Map Issue Intake Workflows, and row 193 Design Observatory Architecture.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-191",
       "type": "session",
       "label": "Map Issue Intake Workflows",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02c89c-f800-83e8-8de5-6494de1211d1",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Map Issue Intake Workflows",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic latest-message excerpt and is excluded as session-content evidence. Own PR linkage unverified; later re-open may render.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02c89c-f800-83e8-8de5-6494de1211d1",
+          "title": "Map Issue Intake Workflows",
+          "actual_session_title": "Map Issue Intake Workflows",
+          "date": "2026-11-22",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 191,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02c89c-f800-83e8-8de5-6494de1211d1",
+        "session_url": "https://chatgpt.com/c/6b02c89c-f800-83e8-8de5-6494de1211d1",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "title_variant": "First-turn date unverified; census date retained as Nov 22.",
+        "actual_session_title": "Map Issue Intake Workflows",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "body-render-blocked",
+        "evidence": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic latest-message excerpt and is excluded as session-content evidence. Own PR linkage unverified; later re-open may render.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-192",
       "type": "session",
       "label": "Branch · New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b01dc77-b424-83e8-9ade-3aaf1f6f9a89",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Branch · New chat",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic excerpt and is excluded as session-content evidence. Parent session and own PR linkage unverified; later re-open may render.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b01dc77-b424-83e8-9ade-3aaf1f6f9a89",
+          "title": "Branch · New chat",
+          "actual_session_title": "Branch · New chat",
+          "date": "2026-11-22",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 192,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b01dc77-b424-83e8-9ade-3aaf1f6f9a89",
+        "session_url": "https://chatgpt.com/c/6b01dc77-b424-83e8-9ade-3aaf1f6f9a89",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "title_variant": "First-turn date unverified; census date retained as Nov 22.",
+        "actual_session_title": "Branch · New chat",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "body-render-blocked",
+        "evidence": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic excerpt and is excluded as session-content evidence. Parent session and own PR linkage unverified; later re-open may render.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-193",
       "type": "session",
       "label": "Design Observatory Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02da86-a03c-83e8-9028-694812ffd70f",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-22",
         "title": "Design Observatory Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "First turn Sun Nov 22 04:10 AM. Research Astute Observatory control-plane architecture completed in-chat; user corrected initial GitHub access diagnosis and confirmed existing identity/workflow writes. PR #5779 created on feat/research-astute-observatory-domain-control-20261122 with 10 files and 933+ additions: five private collection repository definitions, organization-aware idempotent provisioning, versioned source metadata and graph schemas, provider registry across NASA NTRS/Open APIs, EPO OPS, OpenAlex, Crossref, arXiv, GitHub REST and SpaceX publications; WIPO PATENTSCOPE manual discovery only. Session-time gates: proposal registry, repo gate and Termux smoke passed; Actionlint running, Vercel rate limited, Devin review pending. Engineering blueprint contract and seed requests added; RAO-014/015 done, RAO-016 full NASA/SpaceX/Tesla maps remained follow-on execution. Live PR #5779 is CLOSED with merged=false; populated merge_commit_sha is non-authoritative. Related to row 190 and census rows 21 (Dec 6 PR 5779 Status) and 36 (Dec 4 Branch · Estado BlackSmith PR 5779 Continue).",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02da86-a03c-83e8-9028-694812ffd70f",
+          "title": "Design Observatory Architecture",
+          "actual_session_title": "Design Observatory Architecture",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5779"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-190",
+            "session:census-tab-h-021",
+            "session:census-tab-h-036"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 193,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02da86-a03c-83e8-9028-694812ffd70f",
+        "session_url": "https://chatgpt.com/c/6b02da86-a03c-83e8-9028-694812ffd70f",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "04:10",
+        "title_variant": null,
+        "actual_session_title": "Design Observatory Architecture",
+        "artifacts": [
+          "pr:5779"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-190",
+          "session:census-tab-h-021",
+          "session:census-tab-h-036"
+        ],
+        "joined_in": "per-session-join-batch-13",
+        "linkage_confidence": "verified",
+        "evidence": "First turn Sun Nov 22 04:10 AM. Research Astute Observatory control-plane architecture completed in-chat; user corrected initial GitHub access diagnosis and confirmed existing identity/workflow writes. PR #5779 created on feat/research-astute-observatory-domain-control-20261122 with 10 files and 933+ additions: five private collection repository definitions, organization-aware idempotent provisioning, versioned source metadata and graph schemas, provider registry across NASA NTRS/Open APIs, EPO OPS, OpenAlex, Crossref, arXiv, GitHub REST and SpaceX publications; WIPO PATENTSCOPE manual discovery only. Session-time gates: proposal registry, repo gate and Termux smoke passed; Actionlint running, Vercel rate limited, Devin review pending. Engineering blueprint contract and seed requests added; RAO-014/015 done, RAO-016 full NASA/SpaceX/Tesla maps remained follow-on execution. Live PR #5779 is CLOSED with merged=false; populated merge_commit_sha is non-authoritative. Related to row 190 and census rows 21 (Dec 6 PR 5779 Status) and 36 (Dec 4 Branch · Estado BlackSmith PR 5779 Continue).",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
@@ -17408,7 +17584,12 @@
       "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5799",
-        "repository": "timerloggedout-spec/termux-monorepo"
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "head": "docs/brain-integration-backlog",
+        "head_sha": "42cddef4075daa0b9bbdbebe5e9c35a722209727",
+        "merge_commit_sha": "30a045ed56d5a82ede622ba0c5adbf9d6d047bbb"
       }
     },
     {
@@ -17706,6 +17887,23 @@
       "attributes": {
         "sha": "7a2b4f311570fc7526e2410cfff24e3325cffa44",
         "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:5525",
+      "type": "pr",
+      "label": "Pull request #5525 — Root Brain extension contract",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5525",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5525",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "head": "feat/root-brain-extension-contract-20261116",
+        "head_sha": "873da4b9da6a21bf6802094ef4a16b4ab50ee780",
+        "merge_commit_sha": "1e784aa0f2717c646de66808b88e0dc26ff54ef6"
       }
     }
   ],
@@ -29241,43 +29439,11 @@
     },
     {
       "source": "session:census-tab-h-187",
-      "target": "status:render-blocked@2026-12-09",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Duplicate 2/2 of Brain Implementation Status. Body remained unrendered after three checks and one reload; only “Loading ChatGPT conversation” / blank page observed. “Context window full” banner present. Own PR/artifact linkage unverified. Sibling of row 185 (duplicate 1/2; capitalization differs). Rows 185 and 187 are the unbranched parent sessions for the Branch · Brain Implementation Status chain row 171 → row 170. PR #5713 belongs exclusively to row 185. First-turn date unverified; census date Nov 23 retained."
-    },
-    {
-      "source": "session:census-tab-h-187",
       "target": "session:census-tab-h-185",
       "type": "related-to",
       "confidence": "user-supplied",
       "observed_at": "2026-12-09",
       "evidence": "Explicit workstream, session-family, or referenced artifact relationship from firsthand session evidence."
-    },
-    {
-      "source": "session:census-tab-h-171",
-      "target": "session:census-tab-h-185",
-      "type": "branched-from",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Row 185 is the explicit unbranched parent of row 171."
-    },
-    {
-      "source": "session:census-tab-h-185",
-      "target": "session:census-tab-h-171",
-      "type": "has-child-session",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Row 185 is the explicit parent of row 171."
-    },
-    {
-      "source": "session:census-tab-h-185",
-      "target": "session:census-tab-h-170",
-      "type": "related-to",
-      "confidence": "user-supplied",
-      "observed_at": "2026-12-09",
-      "evidence": "Row 185 is the grandparent of row 170 through row 171; direct ancestry remains row 185 → row 171 → row 170."
     },
     {
       "source": "session:census-tab-h-183",
@@ -29294,6 +29460,198 @@
       "confidence": "user-supplied",
       "observed_at": "2026-12-09",
       "evidence": "Branch HEAD SHA supplied in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-187",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Re-opened ~10:08 UTC on 2026-12-09 after three checks + one reload at 09:58 UTC had left the body unrendered. Full body then rendered. Earliest loaded turn Wed Nov 18 06:53 AM (“Finish”); older messages remained loading after two scroll-up attempts, so first turn is on or before 06:53. PR #5525 merged in-session at explicit user direction; live merge commit 1e784aa0f2717c646de66808b88e0dc26ff54ef6. Brain dashboard canonical source apps/project-pages-hub/brain-ops/index.html; PR #5799 created for 12-phase backlog; Pages run #44389744829 succeeded; workflow correction commit 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 verified master ancestor; follow-on run #45136246447 queued. Session-time blockers: exact-head Rust/style workflows queued, dangling-reference census 66 findings beyond stale baseline, one non-blocking #5525 review suggestion."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "session:census-tab-h-187",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 187 is the unbranched parent of row 171."
+    },
+    {
+      "source": "session:census-tab-h-187",
+      "target": "session:census-tab-h-171",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 187 is the unbranched parent of row 171."
+    },
+    {
+      "source": "session:census-tab-h-187",
+      "target": "session:census-tab-h-170",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 187 is the grandparent of row 170 through row 171."
+    },
+    {
+      "source": "session:census-tab-h-187",
+      "target": "pr:5525",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5525 merged in-session at explicit user direction; live merge commit verified."
+    },
+    {
+      "source": "session:census-tab-h-187",
+      "target": "pr:5799",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5799 created for the Brain integration backlog."
+    },
+    {
+      "source": "session:census-tab-h-188",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 11:22 PM. Four user turns and four replies completed federated CI architecture, PR-size enforcement and rollover design: developer-scoped CodeRabbit cooldown by plan, per-repository GitHub limits, federated validation repositories, SHA-bound evidence and promotion protocols, 100-file free-tier Draft conversion with coderabbit-size-cap marker, and a stable exactly-100-file PR assignment ledger where file 101 starts the next Draft PR. Design only; no implementation, repository writes or PR. Related to CodeRabbit Fair Usage / TSO-002 PR #6039 and PR #5667 mega-PR context."
+    },
+    {
+      "source": "session:census-tab-h-188",
+      "target": "pr:6039",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-188",
+      "target": "pr:5667",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-189",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 10:53 PM. One user turn and one long reply (1m 21s) completed a conceptual modular Brain/CNS synthesis: Brain L1-L5 memory layers, CNS control plane, communication pathways, SHE monitoring, learning/adaptation, full topology and Moneyball/3L0 layer. Documented-architecture synthesis only; no implementation, PR or repository writes. Related to Brain Implementation Status rows 170, 171, 185 and 187; CNS-06 row 185; SHE/Moneyball workstreams."
+    },
+    {
+      "source": "session:census-tab-h-189",
+      "target": "session:census-tab-h-170",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-189",
+      "target": "session:census-tab-h-171",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-189",
+      "target": "session:census-tab-h-185",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-189",
+      "target": "session:census-tab-h-187",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-190",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Earliest loaded dated turn Sun Nov 22 05:40 AM (“Continue”); older messages remained loading after one scroll-up attempt, so census date Nov 22 retained without first-turn correction. Dynamic Awareness architecture and Context Pack design specification v0.1 completed in-chat: Discovery → Context Pack → Issue Template; READY_FOR_REVIEW with implementation pending approval; BIUDL RECON complete and implementation gated. Read-only validation; no files, workflows, issues, branches or PRs changed. Related to Observatory/CEEL/Integration Intelligence, row 191 Map Issue Intake Workflows, and row 193 Design Observatory Architecture."
+    },
+    {
+      "source": "session:census-tab-h-190",
+      "target": "session:census-tab-h-191",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-190",
+      "target": "session:census-tab-h-193",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-191",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic latest-message excerpt and is excluded as session-content evidence. Own PR linkage unverified; later re-open may render."
+    },
+    {
+      "source": "session:census-tab-h-192",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks plus one reload; only Loading ChatGPT conversation and blank page observed. Project-list subtitle is a dynamic excerpt and is excluded as session-content evidence. Parent session and own PR linkage unverified; later re-open may render."
+    },
+    {
+      "source": "session:census-tab-h-193",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First turn Sun Nov 22 04:10 AM. Research Astute Observatory control-plane architecture completed in-chat; user corrected initial GitHub access diagnosis and confirmed existing identity/workflow writes. PR #5779 created on feat/research-astute-observatory-domain-control-20261122 with 10 files and 933+ additions: five private collection repository definitions, organization-aware idempotent provisioning, versioned source metadata and graph schemas, provider registry across NASA NTRS/Open APIs, EPO OPS, OpenAlex, Crossref, arXiv, GitHub REST and SpaceX publications; WIPO PATENTSCOPE manual discovery only. Session-time gates: proposal registry, repo gate and Termux smoke passed; Actionlint running, Vercel rate limited, Devin review pending. Engineering blueprint contract and seed requests added; RAO-014/015 done, RAO-016 full NASA/SpaceX/Tesla maps remained follow-on execution. Live PR #5779 is CLOSED with merged=false; populated merge_commit_sha is non-authoritative. Related to row 190 and census rows 21 (Dec 6 PR 5779 Status) and 36 (Dec 4 Branch · Estado BlackSmith PR 5779 Continue)."
+    },
+    {
+      "source": "session:census-tab-h-193",
+      "target": "session:census-tab-h-190",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-193",
+      "target": "session:census-tab-h-021",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-193",
+      "target": "session:census-tab-h-036",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit related workstream/session family from firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-193",
+      "target": "pr:5779",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5779 created in this session."
     }
   ],
   "adjacency": {
@@ -33990,7 +34348,7 @@
       },
       {
         "type": "branched-from",
-        "target": "session:census-tab-h-185",
+        "target": "session:census-tab-h-187",
         "confidence": "verified"
       }
     ],
@@ -34385,16 +34743,6 @@
         "type": "related-to",
         "target": "session:census-tab-h-187",
         "confidence": "user-supplied"
-      },
-      {
-        "type": "has-child-session",
-        "target": "session:census-tab-h-171",
-        "confidence": "verified"
-      },
-      {
-        "type": "related-to",
-        "target": "session:census-tab-h-170",
-        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-186": [
@@ -34436,14 +34784,34 @@
         "confidence": "verified"
       },
       {
+        "type": "related-to",
+        "target": "session:census-tab-h-185",
+        "confidence": "user-supplied"
+      },
+      {
         "type": "classified-as",
-        "target": "status:render-blocked@2026-12-09",
+        "target": "status:complete-landed@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "has-child-session",
+        "target": "session:census-tab-h-171",
         "confidence": "verified"
       },
       {
         "type": "related-to",
-        "target": "session:census-tab-h-185",
-        "confidence": "user-supplied"
+        "target": "session:census-tab-h-170",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5525",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5799",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-188": [
@@ -34456,6 +34824,21 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:6039",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5667",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-189": [
@@ -34468,6 +34851,31 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-170",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-171",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-185",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-187",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-190": [
@@ -34480,6 +34888,21 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-191",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-193",
+        "confidence": "user-supplied"
       }
     ],
     "session:census-tab-h-191": [
@@ -34491,6 +34914,11 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -34504,6 +34932,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-193": [
@@ -34515,6 +34948,31 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-190",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-021",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-036",
+        "confidence": "user-supplied"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5779",
         "confidence": "verified"
       }
     ],

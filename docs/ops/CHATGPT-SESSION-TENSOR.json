@@ -4588,45 +4588,77 @@
     },
     {
       "session": "session:census-tab-h-164",
-      "artifact": null,
-      "title": "Branch · Branch · Optimize Skill Discovery",
+      "artifact": "pr:5814",
+      "title": "Branch · Branch · Optimize Skill Discovery (1)",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "CMP-7 source-fidelity verification and corrected integration strategy completed in-chat. PR #5814 was OPEN at session time at head 45994570a3aba99e6a05f30fc05c03355ac409de. Four concrete blockers and four unresolved review threads remained; repo gate, Termux smoke, Skill Quality Lane, DO Style, SHE clobber and Workflow Surface Policy passed; Dangle failed, CodeQL advisory failed, Vercel was rate-limited, and master had 16 commits of drift. Rebase/repair/integration execution remains outstanding; no checkout, Termux MCP or DNS access was available, and zero repository mutations occurred.",
+      "session_uuid": "6b044d81-fcc0-83e8-a409-01a1ca44a7cc",
+      "actual_session_title": "Branch · Branch · Optimize Skill Discovery (1)",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23. Parent is row 165.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "pr:5681",
+        "pr:5721",
+        "pr:523",
+        "session:census-tab-h-165"
+      ]
     },
     {
       "session": "session:census-tab-h-165",
-      "artifact": null,
-      "title": "Branch · Optimize Skill Discovery",
+      "artifact": "pr:5814",
+      "title": "Branch · Optimize Skill Discovery (1)",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child.",
+      "session_uuid": "6b043d2b-f0a4-83e8-8971-f0340e68d85f",
+      "actual_session_title": "Branch · Optimize Skill Discovery (1)",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 04:39",
+      "related_artifacts": [
+        "session:census-tab-h-164",
+        "task:optimize-skill-discovery-unbranched"
+      ]
     },
     {
       "session": "session:census-tab-h-166",
       "artifact": null,
       "title": "New chat",
       "date": "2026-11-23",
-      "occurrence": 4,
+      "occurrence": 6,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "New chat duplicate 6/6. Conversation body remained on “Loading ChatGPT conversation” / blank page after three checks and one reload. No session content or PR linkage was established; retain RENDER-BLOCKED pending a later re-open.",
+      "session_uuid": "6b044468-3a34-83e8-995d-b2afed673825",
+      "actual_session_title": "New chat",
+      "title_variant": "Project-list occurrence 6/6; first-turn title and timestamp unverified because the conversation body did not render.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": []
     },
     {
       "session": "session:census-tab-h-167",
@@ -4635,40 +4667,73 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Parent session of row 157, Branch · Free Provider Pool Integration. Its own conversation body never rendered after three checks and one reload; parent linkage is recorded, while this session's own artifact linkage remains unverified. PRs #5816 and #5831 belong to child row 157 and are deliberately excluded from this parent session's artifacts.",
+      "session_uuid": "6af7044e-3274-83e8-91bc-e8f642bb6e76",
+      "actual_session_title": "Free Provider Pool Integration",
+      "title_variant": "First-turn date and body unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-157"
+      ]
     },
     {
       "session": "session:census-tab-h-168",
-      "artifact": null,
+      "artifact": "pr:5815",
       "title": "Branch · Integrate CockroachDB mesh",
-      "date": "2026-11-23",
+      "date": "2026-11-20",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Replacement PR #5815 is OPEN/unmerged on feat/cockroachdb-mesh-resiliency-rebased; submodule gitlink pinned to d30c905fff79ef825adc96bcc647f1872a90f2ff; PostgreSQL-wire adapter, append-only event schema/idempotent replay and three-node failure/backup-restore CI workflow. Prior PR #5735 is CLOSED/unmerged and superseded by #5815. Validation and hosted connection/failover evidence pending; PR was non-mergeable at session time with 13 review findings open across CI certificate handling, TLS contract, retry correctness, replay durability, hosted bootstrap, credential admission and reference governance. Parent Integrate CockroachDB mesh is unbranched and remains unjoined.",
+      "session_uuid": "6b0436fb-f2d0-83e8-bf68-98d241adac17",
+      "actual_session_title": "Branch · Integrate CockroachDB mesh",
+      "title_variant": "First-turn date corrected from Nov 23 to Nov 20: Fri Nov 20, 10:52 PM.",
+      "first_turn_date": "2026-11-20",
+      "first_turn_time": "2026-11-20 22:52",
+      "related_artifacts": [
+        "pr:5735",
+        "task:integrate-cockroachdb-mesh-unbranched"
+      ]
     },
     {
       "session": "session:census-tab-h-169",
-      "artifact": null,
+      "artifact": "pr:5814",
       "title": "Branch · Optimize Skill Discovery",
       "date": "2026-11-23",
-      "occurrence": 2,
+      "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "CMP-7 design and PR creation completed. PR #5814 was created on feat/doe-skill-source-fidelity-cmp7-20261123 with commit 292cb934 and head 45994570a3aba99e6a05f30fc05c03355ac409de. Arms A/B/C preserve the original source, normalized derivative and selectively enhanced derivative; source preservation and promotion policy are Original → Candidate → Evaluation → Selection. Related #5721 contains 1,299 original skill documents and 1,300 registry entries; #5681 contains 186 commits and 29 files. Merge sequence remains outstanding: complete CMP-7 validation and merge #5814, revalidate #5721, repair #5681, then promote vendor corpus.",
+      "session_uuid": "6b0433da-b658-83e8-adb5-f153760bbf92",
+      "actual_session_title": "Branch · Optimize Skill Discovery",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "pr:5721",
+        "pr:5681",
+        "session:census-tab-h-165"
+      ]
     },
     {
       "session": "session:census-tab-h-170",
@@ -9829,6 +9894,16 @@
       "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #48 / generation #46; six UUID joins; Bixberry master commits and refTemplates files verified; live PR #5830/#5725/#5823 re-fetched."
+    },
+    {
+      "tab": "Per-session joins Batch 12d",
+      "task": "Nov 23 per-session joins; census rows 164–169; row 168 first-turn date correction to Nov 20",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Append-only update to the three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #49 / generation #47; six UUID joins; one first-turn date correction; four related PR states and PR #6080 re-fetched."
     }
   ],
   "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #48 / generation #46. GitHub-side PR mergeability/reviewer constraints are separate.",
@@ -9952,27 +10027,28 @@
       "Per-session joins Batch 11b": 1,
       "Per-session joins Batch 12a": 1,
       "Per-session joins Batch 12b": 1,
-      "Per-session joins Batch 12c": 1
+      "Per-session joins Batch 12c": 1,
+      "Per-session joins Batch 12d": 1
     },
-    "total": 48,
+    "total": 49,
     "unit": "ChatGPT sends",
-    "generations_total": 46,
-    "provenance": "Operator-verified fleet send #48 / generation #46; Batch 12c adds six joins across the three central ledger artifacts; no ChatGPT quota/limit notice observed.",
+    "generations_total": 47,
+    "provenance": "Operator-verified fleet send #49 / generation #47; Batch 12d adds six UUID joins and one date correction; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 47,
-    "pre_current_generations": 45,
+    "pre_current_total_sends": 48,
+    "pre_current_generations": 46,
     "estimates": null,
-    "prior_cumulative_sends": 47,
-    "prior_cumulative_generations": 45,
-    "cumulative_after_current_sends": 48,
-    "cumulative_after_current_generations": 46,
-    "current_request_send_number": 48,
-    "current_request_generation_number": 46
+    "prior_cumulative_sends": 48,
+    "prior_cumulative_generations": 46,
+    "cumulative_after_current_sends": 49,
+    "cumulative_after_current_generations": 47,
+    "current_request_send_number": 49,
+    "current_request_generation_number": 47
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -9983,10 +10059,10 @@
     "expected_session_scale": 417,
     "classification_counts": {
       "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 58,
-      "INCOMPLETE": 37,
-      "RENDER-BLOCKED": 33,
-      "UNKNOWN": 355
+      "COMPLETE-UNLANDED": 61,
+      "INCOMPLETE": 38,
+      "RENDER-BLOCKED": 35,
+      "UNKNOWN": 349
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -10017,7 +10093,7 @@
       "wager_dns": "github.com DNS failure",
       "pr5008_push": "execution-plane policy requires approved worktree",
       "spacefast_reconnect": "dismissed with Not now; no reconnect",
-      "chatgpt_quota_notice": "none observed through fleet send #47 / generation #45"
+      "chatgpt_quota_notice": "none observed through fleet send #49 / generation #47"
     },
     "tab_h_census": {
       "census_id": "census:tab-h-500",
@@ -10033,16 +10109,16 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 145,
+      "known_classifications": 151,
       "classification_counts": {
         "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 58,
-        "INCOMPLETE": 37,
-        "RENDER-BLOCKED": 33,
-        "UNKNOWN": 355
+        "COMPLETE-UNLANDED": 61,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 35,
+        "UNKNOWN": 349
       },
-      "unknown_count": 355,
-      "unknown_basis": "Title/date census establishes existence; 355 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+      "unknown_count": 349,
+      "unknown_basis": "Title/date census establishes existence; 349 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "jules_harvest": {
         "count": 417,
         "scope": "separate corpus"
@@ -10050,11 +10126,11 @@
       "source": "Owner-verified project-home-page count; per-month queries; reference count",
       "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
       "excluded_august_count": 0,
-      "latest_join_batch": "per-session-join-batch-12c",
+      "latest_join_batch": "per-session-join-batch-12d",
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 0,
-      "date_corrections": 0
+      "corrections": 1,
+      "date_corrections": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -10072,121 +10148,127 @@
         "generations": 26
       },
       "latest_join_request": {
-        "send_number": 48,
-        "generation_number": 46,
+        "send_number": 49,
+        "generation_number": 47,
         "cumulative_after_current": {
-          "sends": 48,
-          "generations": 46
+          "sends": 49,
+          "generations": 47
         }
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-11-23_batch-12c",
+      "date": "2026-11-23_batch-12d",
       "observed_snapshot": "2026-12-09",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 0,
-      "date_corrections": 0,
+      "corrections": 1,
+      "date_corrections": 1,
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
         "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 58,
-        "INCOMPLETE": 37,
-        "RENDER-BLOCKED": 33,
-        "UNKNOWN": 355
+        "COMPLETE-UNLANDED": 61,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 35,
+        "UNKNOWN": 349
       },
-      "batch12c": {
+      "batch12d": {
         "date": "2026-11-23_next_6_of_42",
         "joins": 6,
         "newly_joined": 6,
         "duplicate_joins": 0,
-        "corrections": 0,
-        "date_corrections": 0,
+        "corrections": 1,
+        "date_corrections": 1,
         "classification_corrections": 0,
         "additional_census_sessions": 0,
         "classification_counts": {
-          "COMPLETE-LANDED": 1,
-          "COMPLETE-UNLANDED": 4,
+          "COMPLETE-LANDED": 0,
+          "COMPLETE-UNLANDED": 3,
           "INCOMPLETE": 1,
-          "RENDER-BLOCKED": 0,
+          "RENDER-BLOCKED": 2,
           "UNKNOWN": 0
         }
       },
+      "date_correction": {
+        "row": 168,
+        "from": "2026-11-23",
+        "to": "2026-11-20",
+        "first_turn": "2026-11-20 22:52"
+      },
       "live_prs": [
         {
-          "artifact": "pr:5830",
-          "number": 5830,
-          "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+          "artifact": "pr:5814",
+          "number": 5814,
+          "title": "feat(doe): preserve original skills as immutable CMP-7 controls",
           "state": "open",
           "merged": false,
           "draft": false,
           "mergeable": false,
-          "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
-          "branch": "feat/upstream-intelligence-pipeline"
+          "head_sha": "45994570a3aba99e6a05f30fc05c03355ac409de",
+          "branch": "feat/doe-skill-source-fidelity-cmp7-20261123"
         },
         {
-          "artifact": "pr:5725",
-          "number": 5725,
-          "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+          "artifact": "pr:5815",
+          "number": 5815,
+          "title": "feat(mesh): integrate CockroachDB continuity projection",
           "state": "open",
           "merged": false,
           "draft": false,
           "mergeable": false,
-          "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
-          "branch": "feat/agent-stack-48-intake"
+          "head_sha": "947da0761cb51f85d7c215b061b58b65b9ea107f",
+          "branch": "feat/cockroachdb-mesh-resiliency-rebased"
         },
         {
-          "artifact": "pr:5823",
-          "number": 5823,
-          "title": "DERP language: competing v0.1 specs and discovery entrance",
+          "artifact": "pr:5735",
+          "number": 5735,
+          "title": "feat(mesh): add CockroachDB continuity projection",
+          "state": "closed",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "337e2e8a8e3c3f18ced5c7be7a0f4a5760477344",
+          "branch": "feat/cockroachdb-backend-mesh-resiliency"
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
           "state": "open",
           "merged": false,
-          "draft": true,
-          "mergeable": true,
-          "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
-          "branch": "feat/derp-language-spec-v0.1"
-        }
-      ],
-      "verified_master_commits": [
-        {
-          "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
-          "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
-          "master_ancestor": true
-        },
-        {
-          "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
-          "path": "refTemplates/00_Index/README.md",
-          "master_ancestor": true
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "0cce862e76b992af690ee420ae316117e266a968",
+          "branch": "chatgpt/session-correlation"
         }
       ]
     },
     "latest_request_accounting": {
-      "fleet_send": 48,
-      "generation": 46,
-      "cumulative_sends": 48,
-      "cumulative_generations": 46,
+      "fleet_send": 49,
+      "generation": 47,
+      "cumulative_sends": 49,
+      "cumulative_generations": 47,
       "quota_notice": "none observed"
     },
-    "known_classifications": 145,
-    "unknown_count": 355,
+    "known_classifications": 151,
+    "unknown_count": 349,
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "User-verified fleet send #48 / generation #46.",
+      "provenance": "User-verified fleet send #49 / generation #47.",
       "requests_by_tab": {
         "Per-session joins Batch 12a": 1,
         "Per-session joins Batch 12b": 1,
-        "Per-session joins Batch 12c": 1
+        "Per-session joins Batch 12c": 1,
+        "Per-session joins Batch 12d": 1
       },
-      "pre_current_request_total": 47,
+      "pre_current_request_total": 48,
       "current_request": 1,
-      "cumulative_total": 48,
-      "generations_pre_current": 45,
-      "generations_cumulative": 46,
+      "cumulative_total": 49,
+      "generations_pre_current": 46,
+      "generations_cumulative": 47,
       "current_generation": 1,
-      "current_fleet_send": 48,
-      "current_generation_number": 46,
+      "current_fleet_send": 49,
+      "current_generation_number": 47,
       "unit": "ChatGPT sends / generations"
     }
   },
@@ -10522,16 +10604,16 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 145,
+    "known_classifications": 151,
     "classification_counts": {
       "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 58,
-      "INCOMPLETE": 37,
-      "RENDER-BLOCKED": 33,
-      "UNKNOWN": 355
+      "COMPLETE-UNLANDED": 61,
+      "INCOMPLETE": 38,
+      "RENDER-BLOCKED": 35,
+      "UNKNOWN": 349
     },
-    "unknown_count": 355,
-    "unknown_basis": "Title/date census establishes existence; 355 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+    "unknown_count": 349,
+    "unknown_basis": "Title/date census establishes existence; 349 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
       "scope": "separate corpus"
@@ -10539,11 +10621,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-12c",
+    "latest_join_batch": "per-session-join-batch-12d",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 0,
-    "date_corrections": 0
+    "corrections": 1,
+    "date_corrections": 1
   },
   "request_count_updates": [
     {
@@ -10899,95 +10981,121 @@
         "generations": 46
       },
       "provenance": "User-supplied fleet send #48 / generation #46."
+    },
+    {
+      "after_tab": "Per-session joins Batch 12d",
+      "total": 49,
+      "unit": "ChatGPT sends",
+      "generations_total": 47,
+      "prior_cumulative": {
+        "sends": 48,
+        "generations": 46
+      },
+      "current_request": {
+        "send_number": 49,
+        "generation_number": 47,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 49,
+        "generations": 47
+      },
+      "provenance": "User-supplied fleet send #49 / generation #47."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-23_batch-12c",
+    "date": "2026-11-23_batch-12d",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 0,
-    "date_corrections": 0,
+    "corrections": 1,
+    "date_corrections": 1,
     "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
       "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 58,
-      "INCOMPLETE": 37,
-      "RENDER-BLOCKED": 33,
-      "UNKNOWN": 355
+      "COMPLETE-UNLANDED": 61,
+      "INCOMPLETE": 38,
+      "RENDER-BLOCKED": 35,
+      "UNKNOWN": 349
     },
-    "batch12c": {
+    "batch12d": {
       "date": "2026-11-23_next_6_of_42",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 0,
-      "date_corrections": 0,
+      "corrections": 1,
+      "date_corrections": 1,
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 1,
-        "COMPLETE-UNLANDED": 4,
+        "COMPLETE-LANDED": 0,
+        "COMPLETE-UNLANDED": 3,
         "INCOMPLETE": 1,
-        "RENDER-BLOCKED": 0,
+        "RENDER-BLOCKED": 2,
         "UNKNOWN": 0
       }
     },
+    "date_correction": {
+      "row": 168,
+      "from": "2026-11-23",
+      "to": "2026-11-20",
+      "first_turn": "2026-11-20 22:52"
+    },
     "live_prs": [
       {
-        "artifact": "pr:5830",
-        "number": 5830,
-        "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+        "artifact": "pr:5814",
+        "number": 5814,
+        "title": "feat(doe): preserve original skills as immutable CMP-7 controls",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
-        "branch": "feat/upstream-intelligence-pipeline"
+        "head_sha": "45994570a3aba99e6a05f30fc05c03355ac409de",
+        "branch": "feat/doe-skill-source-fidelity-cmp7-20261123"
       },
       {
-        "artifact": "pr:5725",
-        "number": 5725,
-        "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+        "artifact": "pr:5815",
+        "number": 5815,
+        "title": "feat(mesh): integrate CockroachDB continuity projection",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
-        "branch": "feat/agent-stack-48-intake"
+        "head_sha": "947da0761cb51f85d7c215b061b58b65b9ea107f",
+        "branch": "feat/cockroachdb-mesh-resiliency-rebased"
       },
       {
-        "artifact": "pr:5823",
-        "number": 5823,
-        "title": "DERP language: competing v0.1 specs and discovery entrance",
+        "artifact": "pr:5735",
+        "number": 5735,
+        "title": "feat(mesh): add CockroachDB continuity projection",
+        "state": "closed",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "337e2e8a8e3c3f18ced5c7be7a0f4a5760477344",
+        "branch": "feat/cockroachdb-backend-mesh-resiliency"
+      },
+      {
+        "artifact": "pr:6080",
+        "number": 6080,
+        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
-        "draft": true,
-        "mergeable": true,
-        "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
-        "branch": "feat/derp-language-spec-v0.1"
-      }
-    ],
-    "verified_master_commits": [
-      {
-        "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
-        "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
-        "master_ancestor": true
-      },
-      {
-        "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
-        "path": "refTemplates/00_Index/README.md",
-        "master_ancestor": true
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "0cce862e76b992af690ee420ae316117e266a968",
+        "branch": "chatgpt/session-correlation"
       }
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 48,
-    "generation": 46,
-    "cumulative_sends": 48,
-    "cumulative_generations": 46,
+    "fleet_send": 49,
+    "generation": 47,
+    "cumulative_sends": 49,
+    "cumulative_generations": 47,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -11609,6 +11717,93 @@
           "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
           "path": "refTemplates/00_Index/README.md",
           "master_ancestor": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23_batch-12d",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 17,
+        "COMPLETE-UNLANDED": 61,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 35,
+        "UNKNOWN": 349
+      },
+      "batch12d": {
+        "date": "2026-11-23_next_6_of_42",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0,
+        "corrections": 1,
+        "date_corrections": 1,
+        "classification_corrections": 0,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 0,
+          "COMPLETE-UNLANDED": 3,
+          "INCOMPLETE": 1,
+          "RENDER-BLOCKED": 2,
+          "UNKNOWN": 0
+        }
+      },
+      "date_correction": {
+        "row": 168,
+        "from": "2026-11-23",
+        "to": "2026-11-20",
+        "first_turn": "2026-11-20 22:52"
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5814",
+          "number": 5814,
+          "title": "feat(doe): preserve original skills as immutable CMP-7 controls",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "45994570a3aba99e6a05f30fc05c03355ac409de",
+          "branch": "feat/doe-skill-source-fidelity-cmp7-20261123"
+        },
+        {
+          "artifact": "pr:5815",
+          "number": 5815,
+          "title": "feat(mesh): integrate CockroachDB continuity projection",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "947da0761cb51f85d7c215b061b58b65b9ea107f",
+          "branch": "feat/cockroachdb-mesh-resiliency-rebased"
+        },
+        {
+          "artifact": "pr:5735",
+          "number": 5735,
+          "title": "feat(mesh): add CockroachDB continuity projection",
+          "state": "closed",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "337e2e8a8e3c3f18ced5c7be7a0f4a5760477344",
+          "branch": "feat/cockroachdb-backend-mesh-resiliency"
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "0cce862e76b992af690ee420ae316117e266a968",
+          "branch": "chatgpt/session-correlation"
         }
       ]
     }

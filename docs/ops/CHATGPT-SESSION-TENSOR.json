@@ -1,7 +1,7 @@
 {
   "schema_version": "chatgpt-session-correlation-tensor/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
-  "snapshot_at": "2026-12-08T21:52:00Z",
+  "snapshot_at": "2026-12-09T01:02:00Z",
   "axes": {
     "session": [
       "session:seed-6018",
@@ -502,9 +502,36 @@
       "confidence": "user-supplied-verified",
       "basis": "User-verified Phase 4 request count: 2 driven sessions + this ledger request.",
       "artifacts_open": 1
+    },
+    {
+      "tab": "Phase 4 max-leverage queue",
+      "task": "Five max-leverage queue requests omitted from prior Tab F tensor",
+      "requests_estimate": null,
+      "requests_observed": 5,
+      "artifacts_landed": null,
+      "confidence": "user-supplied-verified",
+      "basis": "Operator log: queue requests; previously omitted from A–F tensor total."
+    },
+    {
+      "tab": "Phase 5 + expansion",
+      "task": "Six fleet sends across five generations",
+      "requests_estimate": null,
+      "requests_observed": 6,
+      "artifacts_landed": 4,
+      "confidence": "user-supplied-verified",
+      "basis": "KrakenD, Wager max-length, PR #5008 monitor, BRR, Tab H, stewardship owner continuation; Wager send produced no generation."
+    },
+    {
+      "tab": "G",
+      "task": "Unknown-resolution ledger and Phase 5 + expansion update",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 4,
+      "confidence": "user-supplied-verified",
+      "basis": "This request; one send and one generation; four ledger/report files committed on PR #6066 branch."
     }
   ],
-  "quota_note": "Phase 3 Tabs A–E: 2 requests each, total 10. Phase 4 Tab F: 3 requests (2 driven sessions + this ledger request). Cumulative A–F observed requests=13. requests_estimate remains null; artifact counts are separate. PR #6066 remains open/unmerged.",
+  "quota_note": "Corrected operator log: 18 sends through Phase 4 = fleet 5 + follow-ups 5 + queue 5 + Phase 4 3. Phase 5 + expansion adds 6 sends across 5 generations; Wager max-length send produced no generation. Pre-current total=24 sends/23 generations. Tab G adds this request=1 send/1 generation. Cumulative=25 sends/24 generations. Prior Tab F tensor total 13 counted A–E=10 plus F=3 and omitted the five max-leverage queue requests.",
   "execution_events": [
     {
       "tab": "A",
@@ -522,35 +549,362 @@
       "C": 2,
       "D": 2,
       "E": 2,
-      "F": 3
+      "F": 3,
+      "Phase 4 max-leverage queue": 5,
+      "Phase 5 + expansion": 6,
+      "G": 1
     },
-    "total": 13,
-    "unit": "ChatGPT requests",
-    "provenance": "user-verified in this request",
-    "tab_F_breakdown": "2 driven sessions + this ledger request = 3",
+    "total": 25,
+    "unit": "ChatGPT sends",
+    "generations_total": 24,
+    "provenance": "user-verified operator log",
     "phase3_tabs_A_E_total": 10,
+    "through_phase4_total": 18,
+    "phase5_expansion_sends": 6,
+    "phase5_expansion_generations": 5,
+    "current_request_sends": 1,
+    "current_request_generations": 1,
+    "pre_current_total_sends": 24,
+    "pre_current_generations": 23,
     "estimates": null
   },
   "coverage": {
-    "pre_nov21_tail": "blocked: Project conversation-list export required; oldest named entry supplied as ArchW1z Repo Evaluation (2026-08-03), not opened/rendered",
-    "tab_request_counts": "A2 B2 C2 D2 E2 F3; cumulative 13",
+    "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
+    "tab_request_counts": "A2 B2 C2 D2 E2 F3 + max-leverage queue 5 + Phase 5/expansion 6 + Tab G 1; cumulative 25 sends / 24 generations",
     "tab_A_land_rerun": "in-progress; timeout_count=1; branch/head receipt pending",
     "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open",
-    "project_list_enumeration": "0 direct Project-list entries enumerated; 24 correlation records maintained (19 Phase 3 proxies + 5 Phase 4 records)",
+    "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 5,
-      "COMPLETE-UNLANDED": 1,
-      "INCOMPLETE": 1,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 2,
+      "INCOMPLETE": 3,
+      "RENDER-BLOCKED": 3,
       "SUPERSEDED": 0,
       "DUPLICATE": 0,
-      "UNKNOWN": 17
+      "UNKNOWN": 0
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
       "list_loading": 0,
       "render_failures": "unobserved",
       "max_length": 1
+    },
+    "phase5_expansion": "6 fleet sends / 5 generations; Wager max-length send produced no generation",
+    "quota_notice": "No ChatGPT request quota/limit notice observed; approximately 650 requests/24h remains unverified",
+    "walls": {
+      "temporary_chat_load_limit": [
+        "Thinking Styles",
+        "Tab A",
+        "Tab B",
+        "Build Or Publish Project",
+        "stewardship"
+      ],
+      "long_conversation_render": [
+        "Tab A",
+        "Tab E",
+        "BRR"
+      ],
+      "global_search_fuzzy": [
+        "Create Docs Config",
+        "ArchW1z",
+        "que-6010"
+      ],
+      "wager_dns": "github.com DNS failure",
+      "pr5008_push": "execution-plane policy requires approved worktree",
+      "spacefast_reconnect": "dismissed with Not now; no reconnect"
     }
+  },
+  "session_resolutions": [
+    {
+      "proxy": "GVS5H #6019",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c5df-a818-83e8-880f-a131790285e2",
+      "evidence": "PR #6019 b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1; hold/no promotion"
+    },
+    {
+      "proxy": "FLY-017 #6020/#6016",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
+      "evidence": "#6020 closed unmerged; integrated via #6016 merged 4 Dec"
+    },
+    {
+      "proxy": "DEBATE #6021",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
+      "evidence": "PR #6021 f55adb933557804cd1a81aaadff6a23961616db4; fixtures committed"
+    },
+    {
+      "proxy": "KrakenD #6022",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c54c-42cc-83e8-a901-505ad306b14b",
+      "evidence": "Phase 5 head 8e251df87c8be563948b27d547833785aa3613a3; CI run queued"
+    },
+    {
+      "proxy": "endpoints-db #6023",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
+      "evidence": "PR #6023 bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4; live-pool CI/VM probes pending"
+    },
+    {
+      "proxy": "Wager #6026",
+      "classification": "INCOMPLETE",
+      "session_url": "https://chatgpt.com/c/6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
+      "evidence": "Successor 6b189cc2-88f8-83e8-9940-a94097328051; DNS block; SHA discrepancy"
+    },
+    {
+      "proxy": "Receipt poster #6027",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
+      "evidence": "PR #6027 759d8c91c617dc6eb32a7899bdb2f2950afcbdfc; re-render pending"
+    },
+    {
+      "proxy": "env-stats #6029",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b11c5a1-fa6c-83e8-afc8-85655646e2de",
+      "evidence": "#6029 replacement PR; runtime acceptance pending"
+    },
+    {
+      "proxy": "QUE schema #6032",
+      "classification": "COMPLETE-LANDED",
+      "session_url": null,
+      "evidence": "PR #6032 e48e8b86; session title/UUID unconfirmed"
+    },
+    {
+      "proxy": "video-16M #6034 session",
+      "classification": "RENDER-BLOCKED",
+      "session_url": "https://chatgpt.com/c/6b11e6ce-92fc-83e8-8392-00e72c8b8211",
+      "evidence": "PR #6034 exists; session body failed three render attempts"
+    },
+    {
+      "proxy": "Tab A session body",
+      "classification": "RENDER-BLOCKED",
+      "session_url": "https://chatgpt.com/c/6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
+      "evidence": "5+ render attempts; associated work separately classified COMPLETE-LANDED"
+    },
+    {
+      "proxy": "Tab A work artifact",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
+      "evidence": "PR #6067 draft, head bfe1bc6f53a4cb62ae552425a87fe4fdd77f2597; countersign pending"
+    },
+    {
+      "proxy": "Tab B #6064",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b186bf3-2590-83e8-a512-56787362730b",
+      "evidence": "Merged 9 Dec; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c"
+    },
+    {
+      "proxy": "Tab C #6065",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
+      "evidence": "PR #6065 + Pages PR #56; gates/rate limit remain"
+    },
+    {
+      "proxy": "Tab D #1541",
+      "classification": "COMPLETE-UNLANDED",
+      "session_url": "https://chatgpt.com/c/6b186c21-3dd0-83e8-88a8-f180bee984f4",
+      "evidence": "Advisory 25-finding packet; owning seat applies"
+    },
+    {
+      "proxy": "Tab E #6066",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b186c32-ad0c-83e8-b531-ab59524fa262",
+      "evidence": "Phase 3/4/5 ledger branch; current PR #6066"
+    },
+    {
+      "proxy": "Build Or Publish Project",
+      "classification": "INCOMPLETE",
+      "session_url": "https://chatgpt.com/c/6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
+      "evidence": "Awaiting fresh handoff; task linkage unestablished"
+    },
+    {
+      "proxy": "ArchW1z Repo Evaluation",
+      "classification": "RENDER-BLOCKED",
+      "session_url": null,
+      "evidence": "Oldest session 2026-08-03; global search failed; project-list scroll untested"
+    }
+  ],
+  "phase5_expansion": {
+    "fleet_sends": 6,
+    "generations": 5,
+    "drives": [
+      {
+        "title": "KrakenD POC Build Plan",
+        "artifacts": [
+          "termux-monorepo#6022"
+        ],
+        "head": "8e251df87c8be563948b27d547833785aa3613a3",
+        "state": "open; CI run 48192139894 queued"
+      },
+      {
+        "title": "Wager Feeds Repair Plan",
+        "artifacts": [
+          "termux-monorepo#6026",
+          "moneyball#74"
+        ],
+        "state": "incomplete; max-length then DNS-blocked continuation; audit SHA discrepancy"
+      },
+      {
+        "title": "PR #5008 monitor",
+        "artifact": "docs/ops/PR-5008-MONITOR-2026-12-08.md",
+        "state": "report transcribed from supplied in-chat values; push policy blocked in source session"
+      },
+      {
+        "title": "BRR / CTF learnings",
+        "artifact": "termux-monorepo#6076",
+        "head": "0381a7d26691b60dec8839284d4b40c12b696739",
+        "state": "open; VM read-back pending"
+      },
+      {
+        "title": "Tab H QDesk self-merge P0",
+        "artifact": "termux-monorepo#6079",
+        "head": "e9e54f5b3d4878422483875ce731ad52ec2b5418",
+        "state": "open; able to merge"
+      },
+      {
+        "title": "Stewardship continuation",
+        "artifact": "termux-monorepo#6064 merged",
+        "state": "owner continuation, not a fleet send; executor_unverified"
+      }
+    ],
+    "pr5008_monitor": {
+      "session_url": "https://chatgpt.com/c/6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
+      "head": "fa7ccb74",
+      "master": "e3b31657b85f",
+      "ahead": 17,
+      "behind": 41771,
+      "mergeable": false,
+      "coderabbit_changes_requested": 2,
+      "threads_resolved": "12/12",
+      "vercel": "rate-limited",
+      "github_api_rate_limit": "unavailable",
+      "source_body_independently_reopened": false
+    }
+  },
+  "platform_census": {
+    "scope": "census only; no evaluation",
+    "excluded": [
+      "Temporal",
+      "Bifrost",
+      "Gravitee",
+      "n8n",
+      "Platform201",
+      "Witness",
+      "HindSight",
+      "Provenance"
+    ],
+    "tier1_opened": [
+      "KrakenD CE 3.0.6",
+      "GVS5H",
+      "G4F",
+      "Moneyball",
+      "Tribute dashboard",
+      "Docker",
+      "Gin",
+      "TinyFish",
+      "OpenRouter",
+      "OpenAI",
+      "Anthropic",
+      "QDesk",
+      "Sprite",
+      "Replit",
+      "Codespaces",
+      "Hark",
+      "Termux MCP",
+      "Gemini",
+      "CellCog",
+      "ArchWiz",
+      "Muse VM",
+      "OverTheWire Bandit",
+      "PicoCTF",
+      "pwn.college",
+      "PortSwigger Academy",
+      "OffSec PEN-200"
+    ],
+    "tier2_unconfirmed": [
+      "Manus Cue",
+      "GitLab",
+      "DeepSeek",
+      "CoreWeave Forge",
+      "Opik",
+      "LangGraph",
+      "Turborepo",
+      "Grasshopper",
+      "Rhino",
+      "Blender",
+      "Hy-MT3",
+      "AlphaGenome 2",
+      "Vultr",
+      "Qoder",
+      "Perplexity",
+      "ASD STE100",
+      "cloudgoat"
+    ]
+  },
+  "remaining_actionable_queue": [
+    "GitHub Repo Evaluation",
+    "Restore Deepseek Integration",
+    "Create Docs Config",
+    "Evaluate PII Sanitization Fix",
+    "Repository Security Hardening",
+    "Siglary Architecture Upgrade",
+    "Turborepo Fit Alternatives",
+    "Parallel Version Upgrades",
+    "Diagnose Pages Publish Failure",
+    "QDesk Queue Workflow Proposal",
+    "DoE Oversight Framework",
+    "WagerBook Upgrade Plan",
+    "Compounding Production Prioritization",
+    "Implement Brain Rust Port",
+    "Harden SHE Operations",
+    "Flywheel Usage Measurement",
+    "Notation Registry Proposal",
+    "Implementation Leverage Comparison",
+    "Found MiroFish Repository",
+    "Website Audit Upgrade",
+    "Markov visualization implementation",
+    "Continue PR review",
+    "QDesk Operational Overview",
+    "HyperForge Status Update",
+    "Validate Jules Usage",
+    "Add DoE Rust Repository",
+    "Map Claude Skills Inventories",
+    "Compare Queue Scoring Models",
+    "Research Engineering Tools",
+    "Reconcile Branches",
+    "Credential Containment Plan",
+    "Enroll Bra Ket Notation",
+    "Investigate GitHub Authorization Triggers",
+    "GitHub API Diagnostics",
+    "Improve Inference Catalogue",
+    "Find QUE priority ranking",
+    "BRR Integration Upgrade",
+    "Count DAG Markov Concepts",
+    "Plan Delphi Pipeline Improvements",
+    "Hackathon Teammate Portal",
+    "Free Provider Pool Integration",
+    "Assess Repository Learnings",
+    "Optimize Skill Discovery",
+    "Brain Implementation Status",
+    "Evaluate Code Claims",
+    "Reconstruct Device Sessions",
+    "Implement Pinecone DoE Integration",
+    "Optimize GitHub Actions",
+    "Evaluate Opik FOSS fit",
+    "Research CoreWeave Forge Benefits",
+    "Research Perplexity Metrics",
+    "Wire Gemini Decision Integration",
+    "Temporal Integration Findings",
+    "Install Qoder Termux",
+    "Integrate ASD STE100 Dictionary",
+    "Populate Linguist Matrice",
+    "Add Math Notation Dictionary"
+  ],
+  "snapshot_notes": {
+    "snapshot": "Dec 9 2026 time-snapshot slice",
+    "quota_correction": "Prior tensor total 13 omitted 5 max-leverage queue requests; corrected operator log is 25 sends / 24 generations after this request.",
+    "chatgpt_quota": "No request quota/limit notice observed; approximately 650 requests/24h unverified.",
+    "project_inventory": "17/17 UNKNOWN proxy rows resolved; 417-session Jules harvest remains a separate classification task tracked by issue #6073."
   }
 }

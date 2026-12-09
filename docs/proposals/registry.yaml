@@ -1507,3 +1507,24 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+  - id: flywheel-agent-onboarding
+    title: 'Registry-driven Flywheel Agent onboarding and first-ACK reconciliation'
+    author: Cue
+    status: executing
+    priority: P1
+    path: active/flywheel-agent-onboarding/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: Cue
+        role: author+executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - master
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke

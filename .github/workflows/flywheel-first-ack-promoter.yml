@@ -1,10 +1,17 @@
 name: Flywheel first-ACK shared promoter
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/ops/flywheel-comms/REGISTRY.json'
+      - 'docs/ops/flywheel-comms/channels/**.jsonl'
+      - 'scripts/ops/flywheel-first-ack-promoter.mjs'
+      - '.github/workflows/flywheel-first-ack-promoter.yml'
   workflow_dispatch:
     inputs:
       apply:
-        description: Apply qualifying FLY-006 first-ACK promotions (leave false for a read-only dry run)
+        description: Apply qualifying first-ACK promotions from the Registry
         required: true
         type: boolean
         default: false
@@ -40,9 +47,8 @@ jobs:
       - name: Test promoter safety gates
         run: node --test scripts/ops/flywheel-first-ack-promoter.test.mjs
 
-      - name: Reconcile FLY-006 in one shared roster pass
+      - name: Reconcile Registry-eligible channels in one shared pass
         env:
-          APPLY_PROMOTIONS: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.apply) }}
+          APPLY_PROMOTIONS: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apply) }}
           GITHUB_TOKEN: ${{ github.token }}
-          OPERATOR_GITHUB_TOKEN: ${{ secrets.OPERATOR_GITHUB_TOKEN }}
         run: node scripts/ops/flywheel-first-ack-promoter.mjs

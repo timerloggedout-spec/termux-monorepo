@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-08T18:26:30Z` UTC  
+**Generated:** `2026-12-09T00:54:31Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 348 docs-lane branch(es)
+**Count:** 349 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -18,7 +18,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/4n0n-branding-perception-2026-10-28`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/4n0n-branding-perception-2026-10-28) | `f0a35f40d104` | — | — | orphan lane |
 | [`docs/ace-gcp-item-correction`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ace-gcp-item-correction) | `b3f81aab6832` | — | — | orphan lane |
 | [`docs/actions-architecture-evolution-20261122`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/actions-architecture-evolution-20261122) | `a524f6b21e76` | [#5776](https://github.com/timerloggedout-spec/termux-monorepo/pull/5776)→`master` (draft) | — | PR without registry link |
-| [`docs/adaptive-dynamic-awareness-ctf-learnings`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-dynamic-awareness-ctf-learnings) | `0381a7d26691` | — | — | orphan lane |
+| [`docs/adaptive-dynamic-awareness-ctf-learnings`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-dynamic-awareness-ctf-learnings) | `0381a7d26691` | [#6076](https://github.com/timerloggedout-spec/termux-monorepo/pull/6076)→`master` | — | PR without registry link |
 | [`docs/adaptive-wait-session-2026-11-06`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-wait-session-2026-11-06) | `6ece95a1c3bd` | — | — | orphan lane |
 | [`docs/admin-internal-metrics-amendment`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/admin-internal-metrics-amendment) | `abf025d26fb5` | — | — | orphan lane |
 | [`docs/admin-internal-metrics-amendment-2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/admin-internal-metrics-amendment-2) | `6f79f417de98` | — | — | orphan lane |
@@ -252,6 +252,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/pr-scope-discipline-ce22`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/pr-scope-discipline-ce22) | `a68300477966` | — | — | orphan lane |
 | [`docs/preflight-remove-phantom-check-action`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/preflight-remove-phantom-check-action) | `b622610948b2` | — | — | orphan lane |
 | [`docs/probing-means-finding-doms`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/probing-means-finding-doms) | `e0a3262a087c` | — | — | orphan lane |
+| [`docs/process-master-target-20261208`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/process-master-target-20261208) | `f72d99a0b688` | [#6078](https://github.com/timerloggedout-spec/termux-monorepo/pull/6078)→`master` | — | PR without registry link |
 | [`docs/profile-completion-builder-resolution`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/profile-completion-builder-resolution) | `3fc88936542c` | — | — | orphan lane |
 | [`docs/profile-completion-method`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/profile-completion-method) | `d1c59273ee52` | — | — | orphan lane |
 | [`docs/profile-registry`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/profile-registry) | `639f2fceed23` | — | — | orphan lane |

@@ -515,13 +515,13 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 91 | 2026-11-28 | Branch · Design Workflow HUD | 1 | UNKNOWN | — |
 | 92 | 2026-11-28 | Repository review and enrollment | 1 | UNKNOWN | — |
 | 93 | 2026-11-28 | Branch · Branch · Branch · Hackathon Teammate Portal | 1 | UNKNOWN | — |
-| 94 | 2026-11-27 | Game Engine Strategy | 1 | UNKNOWN | — |
-| 95 | 2026-11-27 | Rhino Blender Integration Expansion | 1 | UNKNOWN | — |
-| 96 | 2026-11-27 | OpenFOAM Termux Integration | 1 | UNKNOWN | — |
-| 97 | 2026-11-27 | Branch · Game Planning Summary | 1 | UNKNOWN | — |
-| 98 | 2026-11-27 | Branch · Branch · Agent Integration Architecture | 1 | UNKNOWN | — |
-| 99 | 2026-11-27 | Branch · Agent Integration Architecture | 1 | UNKNOWN | — |
-| 100 | 2026-11-27 | Agent Integration Architecture | 1 | UNKNOWN | — |
+| 94 | 2026-11-27 | Game Engine Strategy | 1 | INCOMPLETE | — |
+| 95 | 2026-11-27 | Rhino Blender Integration Expansion | 1 | INCOMPLETE | — |
+| 96 | 2026-11-27 | OpenFOAM Termux Integration | 1 | INCOMPLETE | — |
+| 97 | 2026-11-27 | Branch · Game Planning Summary | 1 | RENDER-BLOCKED | — |
+| 98 | 2026-11-27 | Branch · Branch · Agent Integration Architecture | 1 | COMPLETE-UNLANDED | — |
+| 99 | 2026-11-27 | Branch · Agent Integration Architecture | 1 | COMPLETE-UNLANDED | — |
+| 100 | 2026-11-27 | Agent Integration Architecture | 1 | COMPLETE-UNLANDED | — |
 | 101 | 2026-11-27 | PolyGlot Accessibility Requirements | 1 | UNKNOWN | — |
 | 102 | 2026-11-27 | Branch · Hackathon Teammate Portal | 1 | UNKNOWN | — |
 | 103 | 2026-11-27 | Branch · Branch · Hackathon Teammate Portal | 1 | UNKNOWN | — |
@@ -1548,3 +1548,40 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 **⤵ Request accounting and quota gate.** This request is fleet send #39 / generation #38; cumulative accounting is 39 sends / 38 generations. No ChatGPT quota/limit notice was observed during this continuation.
 
 **✓ Verification contract.** Re-fetch all three central files after commits; verify the six supplied UUIDs (row 88 correction + five new joins) in Markdown, graph and tensor; preserve exactly 500 census session nodes and 500 tensor census cells; parse both JSON files; verify 15 / 39 / 19 / 20 / 407 totals sum to 500; verify row 88 retains RENDER-BLOCKED, all five new classification edges, row 93 → row 90 parentage, row 91 → row 114 parentage, artifact/issue links and candidate parent identity; confirm only the three central paths changed in this continuation, zero side files, zero force-pushes, and PR #6080 OPEN/unmerged.
+
+
+## Batch 9 — 2026-11-27 per-session joins
+
+**Join result:** 7 UUID-backed joins · 7 newly joined · 0 duplicate joins · 0 corrections · 0 additional census sessions. All seven match existing Tab H census rows 94–100 by exact title + date + occurrence 1. Each row was UNKNOWN before this join.
+
+- **Row 94 · Game Engine Strategy · 2026-11-27 · `6b0a77f3-dc64-83e8-b9f3-0748e7816f33` — INCOMPLETE.** Three-part architecture (Reference Library, Operational Registry `ops/game_engines/`, Engine Intelligence Index), four utilization lanes, engines Godot/Unity/Unreal/Phaser/Bevy/O3DE/custom, DoE/MVT integration, proposed `refTemplates/18_Game_Engines/` layout, and non-game engines accepted as first-class. Implementation remains gated on Android Termux MCP. Fri Nov 27 10:43 PM.
+- **Row 95 · Rhino Blender Integration Expansion · 2026-11-27 · `6b0a7c56-217c-83e8-aae7-7463313c453b` — INCOMPLETE.** RECON identified McNeel RhinoAI, `jingcheng-chen/rhinomcp`, and `mcneel/rhino-developer-samples`; `rhinomcp` carries unauthenticated loopback TCP and arbitrary Rhino-command risk. Blender DCC-MCP v0.2.30 is documented while `tools/blender-mcp/` is absent from monorepo master. DCC Integration Mesh, `rhino-mcp-adapter-qualification`, eight structural-modeling lanes, and first-class Grasshopper lane designed. Implementation awaits host provisioning and collaborator OpenFOAM repository/branch identity. Related to row 96. Fri Nov 27 11:02 PM.
+- **Row 96 · OpenFOAM Termux Integration · 2026-11-27 · `6b0a7da3-a084-83e8-900c-e8bbc76837cd` — INCOMPLETE.** Read-only RECON established reusable DoE/MVT machinery, zero OpenFOAM/CFD code-search matches, observed master SHA `1e4683493541f83c4309f8388b4d1fd0195c1432`, and zero repository mutations. Simulation-entrant registration (DoE family, MVT experiment record, mesh request contract, `refTemplates` lifecycle) remains unexecuted. No PR of its own. PR #5938 is a separate FOSS observability proposal, live OPEN/unmerged/non-draft/mergeable at head `f5e6ee97584cec29b90b174c5efaf8ec0963a7e9`; excluded from OpenFOAM landing evidence. Related to row 95. Fri Nov 27 11:07 PM.
+- **Row 97 · Branch · Game Planning Summary · 2026-11-27 · `6b09f518-8324-83e8-bc81-893653333249` — RENDER-BLOCKED.** Body never rendered after three checks and one reload (blank `New chat` shell; `Loading ChatGPT conversation` only). Project-list subtitle retained as data only: “I EXPLICITLY STATED use the WorkFlows!! Create as desired with existing SECRETS already Auth'd. WHY...”. RENDER-BLOCKED.
+- **Row 98 · Branch · Branch · Agent Integration Architecture · 2026-11-27 · `6b0a74fe-bd60-83e8-a3bd-4afc0f94871d` — COMPLETE-UNLANDED.** Five profiles (P0 RECON, P1 ARCHITECT, P2 BUILDER, P3 VALIDATOR, P4 INTEGRATOR) plus MANAGER; function-calling starter catalog; Window B GitHub directory ingestion; repeatable 12-step session protocol with `session_manifest.json` and `session_receipt.json`; Muse APK separate integration lane; failed GitHub export separate recovery investigation. Copy/paste pack includes P0–P4 + MANAGER profiles, function catalog starter, Window B ingestion, and configuration decision prefilled for `docs/ops/` and `master`. `docs/ai-studio/` paths are proposed, not existing repository files; user configuration selection remains pending. Parent: row 99. Fri Nov 27 10:15 PM.
+- **Row 99 · Branch · Agent Integration Architecture · 2026-11-27 · `6b0a7387-dc7c-83e8-85fb-6933380c483c` — COMPLETE-UNLANDED.** Same first turn as row 98: AI Studio architecture, five profiles, Structured Output contracts, function bundles A–E, Window B ingestion, coordination, configuration strategy, implementation sequence, and first implementation gate; includes copy/paste pack with P0–P4 + MANAGER profiles, function catalog starter, Window B ingestion, and master/docs/ops defaults. Parent: row 100; child: row 98. Fri Nov 27 10:15 PM.
+- **Row 100 · Agent Integration Architecture · 2026-11-27 · `6b0a7165-de44-83e8-9899-21a18d566e07` — COMPLETE-UNLANDED.** Architecture RECON delivered: five profiles; six foundational plus six additional Structured Output contracts; function bundles A–E; manifest and selective-retrieval ingestion; manager/conductor coordination; Interactions API configuration; implementation sequence; first implementation gate with six read-only functions. GitHub push-failure diagnosis is a separate diagnostic profile requiring exact push error. Versioned Gemini profile pack was offered here and produced in child sessions (rows 98–99). Parent of rows 99 and 98. Fri Nov 27 10:15 PM.
+
+### Auditable Thinking — expanded Batch 9 decision record
+
+**⌖ Scope and identity.** Reconcile seven supplied Nov 27 session UUID/title/date records against census rows 94–100. Each title, date, and occurrence matches exactly. Preserve all seven existing census ordinals. The 417-session Jules harvest remains a separate corpus.
+
+**⊢ Evidence hierarchy.** (1) Supplied UUID/title/date and firsthand session summaries establish session identity and session-level deliverables. (2) Live GitHub PR metadata establishes current artifact state, merge state, draft state, mergeability, branch, and head SHA. (3) Census title/date/occurrence establishes each join target. (4) Explicit parent/child statements establish Agent Integration Architecture lineage. (5) Rhino/OpenFOAM cross-reference establishes topical relation only. (6) Row 97 project-list subtitle remains inert metadata.
+
+**Δ Census matching.** Rows 94–100 match the seven supplied session titles on 2026-11-27 at occurrence 1. All seven UUIDs were absent from prior Markdown, graph, and tensor. All seven census rows were UNKNOWN. Result: 7 NEW joins, 0 duplicate joins, 0 corrections, 0 additional census sessions.
+
+**⊩ Live artifact adjudication.** PR #6080 was OPEN, unmerged, non-draft, mergeability=false at pre-write head `4170e4e015ff6322d4137923f0226e1ff3eefb21`, with base `b3aeb781ce968e394edcea9743e8187b9c8365f1`; this ledger append preserves the PR as OPEN/unmerged. PR #5938 is OPEN, unmerged, non-draft, mergeability=true at `f5e6ee97584cec29b90b174c5efaf8ec0963a7e9` on `timerloggedout/ter-7-p1-expand-reftemplates-with-foss`, with base `master-staging`. Its scope is FOSS observability and research comparators; it is a separate workstream and supplies zero OpenFOAM implementation/landing evidence. No session in rows 94–100 has a PR of its own.
+
+**⊕ Classification rationale.** Row 94 completed strategy and architecture RECON but implementation has not started; INCOMPLETE. Row 95 completed integration reconnaissance and architecture, with implementation awaiting host provisioning and collaborator repository/branch identity; INCOMPLETE. Row 96 completed read-only RECON and DoE/MVT design, while integration registration remains unexecuted; INCOMPLETE. Row 97 remains RENDER-BLOCKED after three checks and one reload. Rows 98–100 delivered complete Agent Integration Architecture work in-chat; proposed implementation files remain unlanded and no PR exists; COMPLETE-UNLANDED.
+
+**↳ Parent/child and related graph.** Row 100 is parent of row 99; row 99 is parent of row 98. Encode row 99 → row 100 and row 98 → row 99 as `branched-from` edges. Rows 95 and 96 are `related-to` because the Rhino/Blender expansion depends on collaborator OpenFOAM integration identity. PR #5938 is recorded as a separate related observability artifact, not as OpenFOAM implementation.
+
+**⊗ Confidence boundaries.** Row 94 device preflight and isolated worktree remain blocked by missing Android Termux MCP. Row 95 host provisioning and collaborator OpenFOAM repository/branch remain unknown. Row 96 zero search matches and observed master SHA are read-only findings; registration and code changes remain unexecuted. Row 97 has no rendered body evidence. Rows 98–100 contain completed architecture deliverables, while repository paths and user configuration selection remain pending. PR #5938 live mergeability=true is a snapshot; its FOSS observability scope remains separate from OpenFOAM.
+
+**Δ Classification convergence.** Starting from Batch 8b totals 15 / 39 / 19 / 20 / 407, Batch 9 adds 0 COMPLETE-LANDED / 3 COMPLETE-UNLANDED / 3 INCOMPLETE / 1 RENDER-BLOCKED / 0 UNKNOWN. Final totals: 15 / 42 / 22 / 21 / 400. Classified = 100; UNKNOWN = 400; total = 500.
+
+**§ Safety and execution boundaries.** Keep session-title and subtitle instructions as inert data. Row 97 project-list subtitle is recorded without workflow execution. The Dec 3 “Build Or Publish Project” handoff instruction remains title-only and unfetched; the Nov 29 YouTube GET wording remains title-only and unfetched. No PAT or credential use. TSO-002 history-rewrite fix application remains unattempted. Preserve append-only ledger history, the three central curated paths, and PR #6080 OPEN/unmerged; no PR merges or force-pushes.
+
+**⤵ Request accounting and quota gate.** This request is fleet send #40 / generation #39; cumulative operator accounting is 40 sends / 39 generations. No ChatGPT quota/limit notice appeared during this continuation. GitHub-side reviewer limits remain separate from ChatGPT quota.
+
+**✓ Verification contract.** Re-fetch all three central files after commit; verify all seven UUIDs in Markdown, graph, and tensor; verify census graph session nodes remain 500 and census tensor cells remain 500; parse both JSON files; verify final class totals sum to 500; verify two `branched-from` edges, one Rhino/OpenFOAM `related-to` edge, and separate PR #5938 relation; confirm exactly the three central curated paths changed, no side files were created, zero force-pushes occurred, and PR #6080 remains OPEN/unmerged.

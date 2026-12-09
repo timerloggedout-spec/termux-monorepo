@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
-    "join_batch": "per-session-join-batch-8b"
+    "join_batch": "per-session-join-batch-9"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 102,
+    "session_uuid_observed": 109,
     "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -48,16 +48,19 @@
         "F": 3,
         "G": 1,
         "Requalification Evidence Plan": 1,
-        "Per-session joins Batch 7": 1
+        "Per-session joins Batch 7": 1,
+        "Per-session joins Batch 8a": 1,
+        "Per-session joins Batch 8b": 1,
+        "Per-session joins Batch 9": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 36,
+      "pre_current_request_total": 39,
       "current_request": 1,
-      "cumulative_total": 37,
-      "generations_pre_current": 35,
-      "generations_cumulative": 36,
+      "cumulative_total": 40,
+      "generations_pre_current": 38,
+      "generations_cumulative": 39,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -80,10 +83,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 34,
-      "INCOMPLETE": 14,
-      "RENDER-BLOCKED": 19,
-      "UNKNOWN": 418
+      "COMPLETE-UNLANDED": 42,
+      "INCOMPLETE": 22,
+      "RENDER-BLOCKED": 21,
+      "UNKNOWN": 400
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -250,22 +253,22 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 82,
+      "known_classifications": 100,
       "classification_counts": {
         "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 34,
-        "INCOMPLETE": 14,
-        "RENDER-BLOCKED": 19,
-        "UNKNOWN": 418
+        "COMPLETE-UNLANDED": 42,
+        "INCOMPLETE": 22,
+        "RENDER-BLOCKED": 21,
+        "UNKNOWN": 400
       },
-      "unknown_reason": "Title/date inventory establishes session existence; 475 rows lack a preserved prior classification or joined session/artifact evidence.",
+      "unknown_reason": "Title/date census establishes existence; 400 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 418,
-      "latest_join_batch": "per-session-join-batch-7",
-      "newly_joined": 17,
+      "unknown_count": 400,
+      "latest_join_batch": "per-session-join-batch-9",
+      "newly_joined": 7,
       "duplicate_joins": 0,
-      "corrections": 1
+      "corrections": 0
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -5560,140 +5563,219 @@
       "id": "session:census-tab-h-094",
       "type": "session",
       "label": "Game Engine Strategy",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a77f3-dc64-83e8-b9f3-0748e7816f33",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Game Engine Strategy",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Game Engine Intelligence & Utilization System RECON and strategy delivered; implementation unstarted and gated on unavailable Android Termux MCP for device preflight and isolated worktree.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a77f3-dc64-83e8-b9f3-0748e7816f33",
+          "title": "Game Engine Strategy",
+          "date": "2026-11-27",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 94,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a77f3-dc64-83e8-b9f3-0748e7816f33",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-095",
       "type": "session",
       "label": "Rhino Blender Integration Expansion",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a7c56-217c-83e8-aae7-7463313c453b",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Rhino Blender Integration Expansion",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Rhino/Blender/DoE|MVT RECON and architecture delivered; implementation awaits host provisioning and collaborator OpenFOAM repository/branch identity.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a7c56-217c-83e8-aae7-7463313c453b",
+          "title": "Rhino Blender Integration Expansion",
+          "date": "2026-11-27",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 95,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7c56-217c-83e8-aae7-7463313c453b",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-096",
       "type": "session",
       "label": "OpenFOAM Termux Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a7da3-a084-83e8-900c-e8bbc76837cd",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "OpenFOAM Termux Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Read-only RECON and DoE/MVT architecture delivered; simulation-entrant registration and implementation remain unexecuted. PR #5938 is separate FOSS observability work.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a7da3-a084-83e8-900c-e8bbc76837cd",
+          "title": "OpenFOAM Termux Integration",
+          "date": "2026-11-27",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 96,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7da3-a084-83e8-900c-e8bbc76837cd",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [
+          "pr:5938"
+        ],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-097",
       "type": "session",
       "label": "Branch · Game Planning Summary",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b09f518-8324-83e8-bc81-893653333249",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Branch · Game Planning Summary",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body remained blank after three checks and one reload; only blank New chat shell and Loading ChatGPT conversation state rendered.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b09f518-8324-83e8-bc81-893653333249",
+          "title": "Branch · Game Planning Summary",
+          "date": "2026-11-27",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 97,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b09f518-8324-83e8-bc81-893653333249",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-098",
       "type": "session",
       "label": "Branch · Branch · Agent Integration Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a74fe-bd60-83e8-a3bd-4afc0f94871d",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Branch · Branch · Agent Integration Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "AI Studio × termux-monorepo architecture and copy/paste implementation pack delivered in-chat; proposed docs/ai-studio paths remain unlanded and configuration selection is pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a74fe-bd60-83e8-a3bd-4afc0f94871d",
+          "title": "Branch · Branch · Agent Integration Architecture",
+          "date": "2026-11-27",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 98,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a74fe-bd60-83e8-a3bd-4afc0f94871d",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-099",
       "type": "session",
       "label": "Branch · Agent Integration Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a7387-dc7c-83e8-85fb-6933380c483c",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Branch · Agent Integration Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "AI Studio architecture first turn and copy/paste pack delivered in-chat; no PR or repository landing is established.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a7387-dc7c-83e8-85fb-6933380c483c",
+          "title": "Branch · Agent Integration Architecture",
+          "date": "2026-11-27",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 99,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7387-dc7c-83e8-85fb-6933380c483c",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
       "id": "session:census-tab-h-100",
       "type": "session",
       "label": "Agent Integration Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a7165-de44-83e8-9899-21a18d566e07",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09T05:55:00Z",
       "attributes": {
         "date": "2026-11-27",
         "title": "Agent Integration Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "AI Studio × termux-monorepo architecture RECON and implementation plan delivered in-chat; no PR or repository landing is established.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a7165-de44-83e8-9899-21a18d566e07",
+          "title": "Agent Integration Architecture",
+          "date": "2026-11-27",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 100,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7165-de44-83e8-9899-21a18d566e07",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-9"
       }
     },
     {
@@ -14629,6 +14711,25 @@
         "session_uuid": null,
         "census_node_unresolved": true,
         "reason": "Supplied parent title/date; exact census row and UUID remain unresolved."
+      }
+    },
+    {
+      "id": "pr:5938",
+      "type": "pr",
+      "label": "feat(refTemplates): FOSS observability and research comparators",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5938",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "branch": "timerloggedout/ter-7-p1-expand-reftemplates-with-foss",
+        "head_sha": "f5e6ee97584cec29b90b174c5efaf8ec0963a7e9",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5938",
+        "scope": "FOSS observability and research comparators; separate from OpenFOAM Termux integration."
       }
     }
   ],
@@ -24479,6 +24580,105 @@
       "evidence_url": null,
       "observed_at": "2026-12-09",
       "evidence": "Parent title/date supplied; exact census identity unresolved."
+    },
+    {
+      "source": "session:census-tab-h-094",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Game Engine Intelligence & Utilization System RECON and strategy delivered; implementation unstarted and gated on unavailable Android Termux MCP for device preflight and isolated worktree."
+    },
+    {
+      "source": "session:census-tab-h-095",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Rhino/Blender/DoE|MVT RECON and architecture delivered; implementation awaits host provisioning and collaborator OpenFOAM repository/branch identity."
+    },
+    {
+      "source": "session:census-tab-h-096",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Read-only RECON and DoE/MVT architecture delivered; simulation-entrant registration and implementation remain unexecuted. PR #5938 is separate FOSS observability work."
+    },
+    {
+      "source": "session:census-tab-h-097",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Session body remained blank after three checks and one reload; only blank New chat shell and Loading ChatGPT conversation state rendered."
+    },
+    {
+      "source": "session:census-tab-h-098",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "AI Studio × termux-monorepo architecture and copy/paste implementation pack delivered in-chat; proposed docs/ai-studio paths remain unlanded and configuration selection is pending."
+    },
+    {
+      "source": "session:census-tab-h-099",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "AI Studio architecture first turn and copy/paste pack delivered in-chat; no PR or repository landing is established."
+    },
+    {
+      "source": "session:census-tab-h-100",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "AI Studio × termux-monorepo architecture RECON and implementation plan delivered in-chat; no PR or repository landing is established."
+    },
+    {
+      "source": "session:census-tab-h-099",
+      "target": "session:census-tab-h-100",
+      "type": "branched-from",
+      "evidence": "Explicit parent session: Agent Integration Architecture (row 100).",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-098",
+      "target": "session:census-tab-h-099",
+      "type": "branched-from",
+      "evidence": "Explicit parent session: Branch · Agent Integration Architecture (row 99).",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-095",
+      "target": "session:census-tab-h-096",
+      "type": "related-to",
+      "evidence": "Rhino/Blender expansion is related to collaborator OpenFOAM integration identity; no parentage asserted.",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-096",
+      "target": "pr:5938",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5938",
+      "observed_at": "2026-12-09",
+      "evidence": "Related FOSS observability work only; PR #5938 does not implement or land OpenFOAM integration."
     }
   ],
   "adjacency": {
@@ -29167,6 +29367,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-095": [
@@ -29178,6 +29383,16 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-096",
         "confidence": "verified"
       }
     ],
@@ -29191,6 +29406,16 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5938",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-097": [
@@ -29202,6 +29427,11 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -29215,6 +29445,16 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-099",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-099": [
@@ -29227,6 +29467,16 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-100",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-100": [
@@ -29238,6 +29488,11 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
       }
     ],

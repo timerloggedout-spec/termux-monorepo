@@ -36,15 +36,18 @@ def main():
     for (run_id, target), modes in pairs.items():
         if set(modes) != {"direct", "proxy"}:
             raise SystemExit(f"FAIL: incomplete direct/proxy pair for {target} run={run_id}")
-        direct = {r["request_index"]: r for r in modes["direct"]}
-        proxy = {r["request_index"]: r for r in modes["proxy"]}
+        direct_rows, proxy_rows = modes["direct"], modes["proxy"]
+        direct = {r["request_index"]: r for r in direct_rows}
+        proxy = {r["request_index"]: r for r in proxy_rows}
+        if len(direct_rows) != 50 or len(proxy_rows) != 50 or len(direct) != 50 or len(proxy) != 50:
+            raise SystemExit(f"FAIL: expected 50 unique measured requests/path for {target} run={run_id}")
         if set(direct) != set(proxy):
             raise SystemExit(f"FAIL: request-index mismatch for {target} run={run_id}")
-        if len(direct) != 50 or len(proxy) != 50:
-            raise SystemExit(f"FAIL: expected 50 measured requests/path for {target} run={run_id}")
+        if len({r["request_id"] for r in direct_rows}) != 50 or len({r["request_id"] for r in proxy_rows}) != 50:
+            raise SystemExit(f"FAIL: duplicate request IDs for {target} run={run_id}")
         for index in direct:
             left, right = direct[index], proxy[index]
-            for field in ("status", "body_sha256", "content_type"):
+            for field in ("status", "request_body_sha256", "body_sha256", "content_type"):
                 if left[field] != right[field]:
                     raise SystemExit(
                         f"FAIL: {target} request {index} {field}: "

@@ -609,7 +609,16 @@
       "issue:5812",
       "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0,fix(pages): publish Brain Operations dashboard route",
       "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207,fix(pages): trigger Brain Ops dashboard publication",
-      "commit:10c3983ec4540f78943c85cc813412b3f794be33,fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract"
+      "commit:10c3983ec4540f78943c85cc813412b3f794be33,fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+      "pr:5795",
+      "pr:5797",
+      "pr:5808",
+      "issue:1477",
+      "commit:77b64203bc4e5cb64090ffb08436c93e191d2200",
+      "commit:b8f70c7e0a86a02826a4128b09f5210e2d271003",
+      "session:census-tab-h-94",
+      "session:census-tab-h-157",
+      "session:census-tab-h-167"
     ],
     "status": [
       "open",
@@ -4902,40 +4911,75 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Games Development Lane architecture and RECON completed in-chat. Existing foundations: GAME_DEVELOPMENT_LANES.md, GAME_PLAYER_FLEET.md, GAME_DEVELOPMENT_TASK_CARD.yaml and game-development-dispatch.yml route. Four capabilities: GAME STUDIO, GAME QUALITY, DISTRIBUTION and LIVE OPERATIONS. Hardening priorities P0 build reproducibility/runtime verification/platform release; P1 store compliance/live operations. Distribution architecture: platform-neutral publishing layer with storefront adapters for Google Play, F-Droid, Steam, itch.io and Web/PWA; Google Play closed-testing requirement for newer personal accounts. PlayVibe product model is an AI minigame feed. Execution sequence RECON → HARDEN → DISTRIBUTION MVP → PUBLISHING → EXPANSION. Hardening batch P0 GAME_SURFACE_REGISTRY + GAME_ARTIFACT_CONTRACT; P1 GAME_EMULATOR_FLEET + GAME_INTERACTION_HARNESS + GAME_SURFACE_ADAPTERS; P2 ENGINE_CONFORMANCE_SUITE + ENGINE_LANGUAGE_RESEARCH. Implementation remains unexecuted; no repository writes. Commercial-direction decision control and first-distribution-priority control remain unsubmitted. Related to Game Engine Strategy, row 94 (Nov 27, INCOMPLETE; same game-engine workstream). First turn Mon Nov 23, 3:36 AM.",
+      "session_uuid": "6b042529-3d54-83e8-9722-631eefc7d2c8",
+      "actual_session_title": "Games Development Pipeline",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 03:36",
+      "related_artifacts": [
+        "session:census-tab-h-94"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-177",
-      "artifact": null,
+      "artifact": "pr:5795",
       "title": "Map GitHub Quotas",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "BIUDL cycle complete in-chat. PR #5795 GitHub quota and capacity map merged; 388-line inventory on master; merge commit 77b64203bc4e5cb64090ffb08436c93e191d2200. PR #5797 bucket-headroom watcher fix merged; squash merge b8f70c7e0a86a02826a4128b09f5210e2d271003. Watcher schedule minutes 07,17,27,37,47,57; preserves all four X-RateLimit-* response headers. Corrected CI: bucket-headroom pytest 36 passed; existing smoke regression suite 8 passed; core smoke, repo gate, DO Statement Style, Actionlint, PR scope guard and lane inventory passed. Isolated repo-wide dangle census was the only failed check. PR #5808 runtime coverage reconciliation was OPEN at session time, mergeable, four commits ahead/zero behind at head 871bac07; task-specific instruction reserved merge to the designated Desk merge hand. Current live PR #5808 remains OPEN/unmerged, head b7a2b258b7957ffc9039092d99a487ccbf990fa7, currently mergeable false. BIUDL: BROAD mapped quota surfaces and 11-AppID watcher universe; INTEGRATE merged #5797; VALIDATE 36 focused tests + 8 smoke regressions + gates; DEVELOP #5808; LEARN names-only inventory 75 secrets / 22 variables, three App credential pairs, PAT_TOKEN absent, VANTAGE_PAT_GH_SECRETS is a Vantage credential, not a GitHub PAT. Follow-on runtime evidence: eight AppID buckets unreadable; PAT core unreadable; GITHUB_TOKEN 5,000 disputed pending headers; latest scheduled watcher run pre-change at 2026-11-23T03:55:42Z; repo queue approximately 400–464 queued runs. First-turn date unverified; earliest dated turn is Nov 23 1:28 AM, a later turn; census date retained Nov 23.",
+      "session_uuid": "6b0314fc-cfb8-83e8-a5f9-50ead11c5c84",
+      "actual_session_title": "Map GitHub Quotas",
+      "title_variant": "First-turn date unverified; earliest dated turn Nov 23, 1:28 AM is a later turn; census date retained Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [],
+      "artifacts": [
+        "pr:5795",
+        "pr:5797",
+        "pr:5808"
+      ]
     },
     {
       "session": "session:census-tab-h-178",
       "artifact": null,
       "title": "Build AI Server Manager Monorepo",
-      "date": "2026-11-23",
+      "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Owner-Controlled AI System architecture and identity-management design completed in-chat; implementation unexecuted (no repo, PR or code). Kiroween 2026 direction corrected to existing-project capability expansion on timerloggedout-spec/termux-monorepo; new Kiroween project direction dropped and Sentinel product name dropped. Control plane: Discovery, Notifications, Account Operations, Server Management. Surfaces: GitHub, Discord, project services, APIs and notification sources; audit + approval + execution. Identity mechanisms: Owner Identity via OAuth2, Termux Identity Manager, Discord Bot Identity. Discord permission constraints: standard OAuth2 scopes; RPC rpc/rpc.notifications.read/messages.read restricted to approved partners; self-bots prohibited; Android notifications require device validation. Reuse existing config/ + Profile Registry, Secure Vault, hub_mcp/, mcp-hub/, Integration Intelligence, Web Adapter Foundry and ArchWiz. Implementation sequence: Identity Manager → Discord Owner Connector → Discord Notification Sensor → Discord Bot Runtime → Owner AI Orchestrator. The Continue architecture decision control (primary Discord client) remains unsubmitted. Related to Continue Project FLY020, issue #1729, same Kiroween workstream. First turn Sun Nov 22, 5:33 AM; census date corrected to Nov 22.",
+      "session_uuid": "6b02ef3c-25bc-83e8-94f5-c5c108b705e0",
+      "actual_session_title": "Build AI Server Manager Monorepo",
+      "title_variant": "First turn Sun Nov 22, 5:33 AM; census date corrected to Nov 22.",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "2026-11-22 05:33",
+      "related_artifacts": [
+        "issue:1729"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-179",
@@ -4944,12 +4988,24 @@
       "date": "2026-11-23",
       "occurrence": 2,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Branch · Free Provider Pool Integration duplicate 2/2. Body remained unrendered after three checks and one reload; own PR/artifact linkage unverified. Child of row 167 Free Provider Pool Integration (RENDER-BLOCKED); sibling of row 157 Branch · Free Provider Pool Integration (COMPLETE-UNLANDED, PRs #5816/#5831). Record family edges; PRs #5816 and #5831 remain attributed exclusively to row 157. First-turn date unverified; census date Nov 23.",
+      "session_uuid": "6b040bd5-9234-83e8-bad7-2737d69eeabb",
+      "actual_session_title": "Branch · Free Provider Pool Integration",
+      "title_variant": "Duplicate 2/2; first-turn date unverified; census date retained Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-167",
+        "session:census-tab-h-157"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-180",
@@ -4958,12 +5014,21 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Branch · Research Antinuous Infrastructure. Body remained unrendered after three checks and one reload; only Loading ChatGPT conversation / blank page observed. No PR known; no artifact linkage established. First-turn date unverified; census date Nov 23.",
+      "session_uuid": "6b02ab17-f688-83e8-9164-a10a98ea0a51",
+      "actual_session_title": "Branch · Research Antinuous Infrastructure",
+      "title_variant": "First-turn date unverified; census date retained Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-181",
@@ -4972,12 +5037,23 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Single-turn FYI receipt complete in-chat. User supplied issue #1477 and branch docs/device-access-opaque-ids as context; assistant acknowledged them for subsequent work while preserving repository architecture and conventions. Operating alignment: RECON → ACT → COMMIT → WAIT → WATCH → VALIDATE → RE-FETCH → COMPARE → RECORD → REPEAT. No PR or repository change in this session. Issue #1477 is pre-existing, closed, and related; it is not a session-created artifact. First turn Mon Nov 23, 2:08 AM.",
+      "session_uuid": "6b0410b0-99b4-83e8-8d04-d10f20750fb4",
+      "actual_session_title": "Repository Context Acknowledged",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 02:08",
+      "related_artifacts": [
+        "issue:1477"
+      ],
+      "artifacts": []
     },
     {
       "session": "session:census-tab-h-182",
@@ -9990,9 +10066,19 @@
       "artifact_scope": "Append-only update to the three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #50 / generation #48; six UUID joins; one date correction; corrected lineage 173 → 169 → 165 → 164; seven PR/issue states and three master commit ancestors re-fetched."
+    },
+    {
+      "tab": "Per-session joins Batch 12f",
+      "task": "Nov 22–23 per-session joins; census rows 176–181; row 178 first-turn date correction; Free Provider Pool duplicate family linkage",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #51 / generation #49; six UUID joins; one first-turn date correction; PRs #5795/#5797 merge ancestry verified; #5808 and #6080 live state re-fetched; issues #1477/#1729 re-fetched."
     }
   ],
-  "quota_note": "Fleet send #50 / generation #48. No ChatGPT quota/limit notice observed during Batch 12e.",
+  "quota_note": "Fleet send #51 / generation #49. No ChatGPT quota/limit notice observed during Batch 12f.",
   "execution_events": [
     {
       "tab": "A",
@@ -10099,6 +10185,19 @@
       "graph_corrections": 1,
       "additional_census_sessions": 0,
       "provenance": "Firsthand session UUIDs/evidence; live GitHub PR/issue metadata; full-SHA commit ancestry to master."
+    },
+    {
+      "tab": "Batch 12f",
+      "event": "Six Nov 22–23 session joins reconciled; row 178 first-turn date correction; row 179 provider-pool duplicate family relationship recorded",
+      "count": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "graph_corrections": 0,
+      "additional_census_sessions": 0,
+      "provenance": "Firsthand session UUIDs/evidence; live GitHub PR/issue metadata; merged PR commit ancestry to master."
     }
   ],
   "request_count_summary": {
@@ -10128,27 +10227,28 @@
       "Per-session joins Batch 12b": 1,
       "Per-session joins Batch 12c": 1,
       "Per-session joins Batch 12d": 1,
-      "Per-session joins Batch 12e": 1
+      "Per-session joins Batch 12e": 1,
+      "Per-session joins Batch 12f": 1
     },
-    "total": 50,
+    "total": 51,
     "unit": "ChatGPT sends",
-    "generations_total": 48,
-    "provenance": "Operator-verified fleet send #50 / generation #48; Batch 12e adds six UUID joins, one first-turn date correction and one graph-lineage correction; no ChatGPT quota/limit notice observed.",
+    "generations_total": 49,
+    "provenance": "Operator-verified fleet send #51 / generation #49; Batch 12f adds six UUID joins and one first-turn date correction; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 49,
-    "pre_current_generations": 47,
+    "pre_current_total_sends": 50,
+    "pre_current_generations": 48,
     "estimates": null,
-    "prior_cumulative_sends": 49,
-    "prior_cumulative_generations": 47,
-    "cumulative_after_current_sends": 50,
-    "cumulative_after_current_generations": 48,
-    "current_request_send_number": 50,
-    "current_request_generation_number": 48
+    "prior_cumulative_sends": 50,
+    "prior_cumulative_generations": 48,
+    "cumulative_after_current_sends": 51,
+    "cumulative_after_current_generations": 49,
+    "current_request_send_number": 51,
+    "current_request_generation_number": 49
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -10704,15 +10804,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 157,
+    "known_classifications": 163,
     "classification_counts": {
-      "COMPLETE-LANDED": 19,
-      "COMPLETE-UNLANDED": 64,
+      "COMPLETE-LANDED": 20,
+      "COMPLETE-UNLANDED": 67,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 36,
-      "UNKNOWN": 343
+      "RENDER-BLOCKED": 38,
+      "UNKNOWN": 337
     },
-    "unknown_count": 343,
+    "unknown_count": 337,
     "unknown_basis": "Title/date census establishes existence; 349 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -10721,11 +10821,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-12e",
+    "latest_join_batch": "per-session-join-batch-12f",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 2,
-    "date_corrections": 2
+    "corrections": 3,
+    "date_corrections": 3
   },
   "request_count_updates": [
     {
@@ -11123,10 +11223,31 @@
         "generations": 48
       },
       "provenance": "User-supplied fleet send #50 / generation #48."
+    },
+    {
+      "after_tab": "Per-session joins Batch 12f",
+      "total": 51,
+      "unit": "ChatGPT sends",
+      "generations_total": 49,
+      "prior_cumulative": {
+        "sends": 50,
+        "generations": 48
+      },
+      "current_request": {
+        "send_number": 51,
+        "generation_number": 49,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 51,
+        "generations": 49
+      },
+      "provenance": "Operator-supplied fleet send #51 / generation #49."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-22_to_2026-11-23_batch-12e",
+    "date": "2026-11-22_to_2026-11-23_batch-12f",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
@@ -11136,14 +11257,14 @@
     "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
-      "COMPLETE-LANDED": 19,
-      "COMPLETE-UNLANDED": 64,
+      "COMPLETE-LANDED": 20,
+      "COMPLETE-UNLANDED": 67,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 36,
-      "UNKNOWN": 343
+      "RENDER-BLOCKED": 38,
+      "UNKNOWN": 337
     },
-    "batch12e": {
-      "date": "2026-11-23_next_6_of_42",
+    "batch12f": {
+      "date": "2026-11-23_tail_rows_176_181",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
@@ -11152,124 +11273,91 @@
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 2,
+        "COMPLETE-LANDED": 1,
         "COMPLETE-UNLANDED": 3,
         "INCOMPLETE": 0,
-        "RENDER-BLOCKED": 1,
+        "RENDER-BLOCKED": 2,
         "UNKNOWN": 0
       }
     },
     "date_correction": {
-      "row": 172,
+      "row": 178,
       "from": "2026-11-23",
       "to": "2026-11-22",
-      "first_turn": "2026-11-22 08:03"
-    },
-    "graph_correction": {
-      "chain": [
-        173,
-        169,
-        165,
-        164
-      ],
-      "removed_edges": [
-        "session:census-tab-h-169 -> session:census-tab-h-165",
-        "session:census-tab-h-165 -> task:optimize-skill-discovery-unbranched"
-      ],
-      "added_edges": [
-        "session:census-tab-h-169 -> session:census-tab-h-173",
-        "session:census-tab-h-165 -> session:census-tab-h-169"
-      ]
+      "first_turn": "2026-11-22 05:33"
     },
     "live_prs": [
       {
-        "artifact": "pr:5799",
-        "number": 5799,
-        "title": "Brain integration backlog",
-        "state": "open",
-        "merged": false,
+        "artifact": "pr:5795",
+        "number": 5795,
+        "state": "closed",
+        "merged": true,
         "draft": false,
         "mergeable": false,
-        "head_sha": "42cddef4075daa0b9bbdbebe5e9c35a722209727"
+        "head_sha": "2ac3ce0de84aef5ec9489f84e24f40bf426150cf",
+        "merge_commit_sha": "77b64203bc4e5cb64090ffb08436c93e191d2200"
       },
       {
-        "artifact": "pr:5807",
-        "number": 5807,
-        "title": "Add GitLab Quota Accounting",
-        "state": "open",
-        "merged": false,
+        "artifact": "pr:5797",
+        "number": 5797,
+        "state": "closed",
+        "merged": true,
         "draft": false,
         "mergeable": false,
-        "head_sha": "65910c2e85560eca141dcfc21d5b39773c697f5e"
+        "head_sha": "5ed29c3f99bde8443a4ed814bc8d9cef9365d52e",
+        "merge_commit_sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003"
       },
       {
-        "artifact": "pr:5721",
-        "number": 5721,
-        "title": "Skills selective-promote",
+        "artifact": "pr:5808",
+        "number": 5808,
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "bb353b7050637eb8b7a9930a5676a9a220eb57e5"
-      },
-      {
-        "artifact": "pr:5681",
-        "number": 5681,
-        "title": "Nested skill/plugin/tool discovery",
-        "state": "open",
-        "merged": false,
-        "draft": false,
-        "mergeable": false,
-        "head_sha": "dc6a7065f3c9e3dd711404aee174a36592b621ca"
+        "head_sha": "b7a2b258b7957ffc9039092d99a487ccbf990fa7",
+        "session_time_head": "871bac07",
+        "session_time_mergeable": true
       },
       {
         "artifact": "pr:6080",
         "number": 6080,
-        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
         "draft": false,
-        "mergeable": true,
-        "head_sha": "82d69b008336c82cbed8ee1329705ef629efb076"
+        "mergeable": false,
+        "head_sha": "7b6b316efa69297057c42bba44d6792252773e2d"
       }
     ],
     "live_issues": [
       {
-        "artifact": "issue:5812",
-        "number": 5812,
-        "title": "System Design Tycoon — challenge completion evidence",
-        "state": "open"
+        "artifact": "issue:1477",
+        "number": 1477,
+        "state": "closed",
+        "title": "docs(ops): use opaque device IDs in access directory"
       },
       {
-        "artifact": "issue:5366",
-        "number": 5366,
-        "title": "Certification programme",
-        "state": "open"
+        "artifact": "issue:1729",
+        "number": 1729,
+        "state": "open",
+        "title": "[target] kiroween-devpost-register: session-reuse through Cloudflare-gated Devpost registration + Kiro user ID surface"
       }
     ],
     "verified_master_commits": [
       {
-        "sha": "6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
-        "path": "fix(pages): publish Brain Operations dashboard route",
+        "sha": "77b64203bc4e5cb64090ffb08436c93e191d2200",
         "master_ancestor": true
       },
       {
-        "sha": "1db6ab5a18cc104639ef09f869e84b6df1b9a207",
-        "path": "fix(pages): trigger Brain Ops dashboard publication",
-        "master_ancestor": true
-      },
-      {
-        "sha": "10c3983ec4540f78943c85cc813412b3f794be33",
-        "path": "fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+        "sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003",
         "master_ancestor": true
       }
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 50,
-    "generation": 48,
-    "cumulative_sends": 50,
-    "cumulative_generations": 48,
+    "fleet_send": 51,
+    "generation": 49,
+    "cumulative_sends": 51,
+    "cumulative_generations": 49,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -12117,6 +12205,113 @@
         {
           "sha": "10c3983ec4540f78943c85cc813412b3f794be33",
           "path": "fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+          "master_ancestor": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22_to_2026-11-23_batch-12f",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 20,
+        "COMPLETE-UNLANDED": 67,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 38,
+        "UNKNOWN": 337
+      },
+      "batch12f": {
+        "date": "2026-11-23_tail_rows_176_181",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0,
+        "corrections": 1,
+        "date_corrections": 1,
+        "classification_corrections": 0,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 1,
+          "COMPLETE-UNLANDED": 3,
+          "INCOMPLETE": 0,
+          "RENDER-BLOCKED": 2,
+          "UNKNOWN": 0
+        }
+      },
+      "date_correction": {
+        "row": 178,
+        "from": "2026-11-23",
+        "to": "2026-11-22",
+        "first_turn": "2026-11-22 05:33"
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5795",
+          "number": 5795,
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "2ac3ce0de84aef5ec9489f84e24f40bf426150cf",
+          "merge_commit_sha": "77b64203bc4e5cb64090ffb08436c93e191d2200"
+        },
+        {
+          "artifact": "pr:5797",
+          "number": 5797,
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "5ed29c3f99bde8443a4ed814bc8d9cef9365d52e",
+          "merge_commit_sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003"
+        },
+        {
+          "artifact": "pr:5808",
+          "number": 5808,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "b7a2b258b7957ffc9039092d99a487ccbf990fa7",
+          "session_time_head": "871bac07",
+          "session_time_mergeable": true
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "7b6b316efa69297057c42bba44d6792252773e2d"
+        }
+      ],
+      "live_issues": [
+        {
+          "artifact": "issue:1477",
+          "number": 1477,
+          "state": "closed",
+          "title": "docs(ops): use opaque device IDs in access directory"
+        },
+        {
+          "artifact": "issue:1729",
+          "number": 1729,
+          "state": "open",
+          "title": "[target] kiroween-devpost-register: session-reuse through Cloudflare-gated Devpost registration + Kiro user ID surface"
+        }
+      ],
+      "verified_master_commits": [
+        {
+          "sha": "77b64203bc4e5cb64090ffb08436c93e191d2200",
+          "master_ancestor": true
+        },
+        {
+          "sha": "b8f70c7e0a86a02826a4128b09f5210e2d271003",
           "master_ancestor": true
         }
       ]

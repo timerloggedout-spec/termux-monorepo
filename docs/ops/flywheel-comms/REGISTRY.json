@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:03:14Z",
+  "updated": "2026-12-09T14:07:48Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -279,8 +279,8 @@
       ],
       "cadence": "muse-vm watcher 60s; owner seat on genre cadence ∧ ExperimentsLab independent reader cadence=∅ (reported; no peer loop evidenced).",
       "owner_seat": "DoE",
-      "status": "proposed",
-      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅, so status remains proposed.",
+      "status": "established",
+      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅, so status remains proposed. Established 2026-12-09 by owner order (priority package item 2).",
       "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26).",
       "post_classes": [
         "onboarding",

@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
-    "join_batch": "per-session-join-batch-9"
+    "join_batch": "per-session-join-batch-10a"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 109,
+    "session_uuid_observed": 116,
     "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -56,11 +56,11 @@
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 39,
+      "pre_current_request_total": 40,
       "current_request": 1,
-      "cumulative_total": 40,
-      "generations_pre_current": 38,
-      "generations_cumulative": 39,
+      "cumulative_total": 41,
+      "generations_pre_current": 39,
+      "generations_cumulative": 40,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -83,10 +83,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 42,
-      "INCOMPLETE": 22,
-      "RENDER-BLOCKED": 21,
-      "UNKNOWN": 400
+      "COMPLETE-UNLANDED": 43,
+      "INCOMPLETE": 26,
+      "RENDER-BLOCKED": 23,
+      "UNKNOWN": 393
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -253,19 +253,19 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 100,
+      "known_classifications": 107,
       "classification_counts": {
         "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 42,
-        "INCOMPLETE": 22,
-        "RENDER-BLOCKED": 21,
-        "UNKNOWN": 400
+        "COMPLETE-UNLANDED": 43,
+        "INCOMPLETE": 26,
+        "RENDER-BLOCKED": 23,
+        "UNKNOWN": 393
       },
       "unknown_reason": "Title/date census establishes existence; 400 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 400,
-      "latest_join_batch": "per-session-join-batch-9",
+      "unknown_count": 393,
+      "latest_join_batch": "per-session-join-batch-10a",
       "newly_joined": 7,
       "duplicate_joins": 0,
       "corrections": 0
@@ -2639,8 +2639,8 @@
           "2026-11": 362,
           "2026-12": 65
         },
-        "known_classifications": 25,
-        "unknown": 475,
+        "known_classifications": 107,
+        "unknown": 393,
         "jules_harvest_count": 417,
         "jules_corpus_separate": true
       }
@@ -6142,140 +6142,266 @@
       "id": "session:census-tab-h-119",
       "type": "session",
       "label": "GitHub API Diagnostics",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b069e57-2a2c-83e8-bc5c-16cf12bcc61b",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "GitHub API Diagnostics",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Root cause and remediation are complete in-chat and committed to PR #5860, which remains OPEN/unmerged at head bd17ccfeaed04d04579a04744b8581bb83dbc376; current mergeability=false. Validation is mixed: repo gate and CodeQL PASS; Termux smoke, DO Statement Style, dangle census, and Vercel gates fail or remain blocked. Session disposition explicitly EXTRACT; merge authority BLOCK; issue #5614 ACTIVE TARGET.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b069e57-2a2c-83e8-bc5c-16cf12bcc61b",
+          "title": "GitHub API Diagnostics",
+          "date": "2026-11-25",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5860"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 119,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b069e57-2a2c-83e8-bc5c-16cf12bcc61b",
+        "session_url": "https://chatgpt.com/c/6b069e57-2a2c-83e8-bc5c-16cf12bcc61b",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5860"
+        ],
+        "related_artifacts": [
+          "pr:5859",
+          "pr:5887",
+          "issue:4164",
+          "issue:5219",
+          "issue:5614"
+        ],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "Installation-level GitHub API quota exhaustion (installation ID 177357774) caused dispatch-watchdog run 45575427717 to fail at 2026-11-25 08:25 UTC. Issue #4164 has 137 comments including 81 rate-limit diagnostics; one comment amplified into 100 workflow runs in about six seconds. PR #5860 implements quota preflight/reserve, read admission, deferral, concurrency, and feed integrity. Validation: repo gate 45580841570 PASS; Termux smoke 45580841579 FAIL; DO Statement Style 45580841754 FAIL; dangle census 45580841875 FAIL; CodeQL PASS; Vercel failure is a separate provider quota. Related #5859 remains OPEN/draft/unmerged; #5887 is MERGED at 115fb9856f2f0434c7aa3ff2e98a6194246d9527 but is separate QUE freshness work. Issues #4164, #5219, #5614 remain related. Next build target is #5614 on a fresh master branch; port rate-limit handling, repair claim/dispatch and admission, correct pagination/tests/citation."
       }
     },
     {
       "id": "session:census-tab-h-120",
       "type": "session",
       "label": "Improve Inference Catalogue",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b01d207-9388-83e8-b030-047fd2002b38",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Improve Inference Catalogue",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload; retain RENDER-BLOCKED from direct render evidence.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b01d207-9388-83e8-b030-047fd2002b38",
+          "title": "Improve Inference Catalogue",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 120,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b01d207-9388-83e8-b030-047fd2002b38",
+        "session_url": "https://chatgpt.com/c/6b01d207-9388-83e8-b030-047fd2002b38",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank New chat shell and Loading ChatGPT conversation only. Project-list subtitle retained as data only: “Another Collaborator has initialized expansion of the inference catalogue. Do what you do best...”."
       }
     },
     {
       "id": "session:census-tab-h-121",
       "type": "session",
       "label": "Add Siglary Work",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b072fc5-31d8-83e8-9eed-e00212af08e1",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Add Siglary Work",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload; retain RENDER-BLOCKED from direct render evidence.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b072fc5-31d8-83e8-9eed-e00212af08e1",
+          "title": "Add Siglary Work",
+          "date": "2026-11-25",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 121,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b072fc5-31d8-83e8-9eed-e00212af08e1",
+        "session_url": "https://chatgpt.com/c/6b072fc5-31d8-83e8-9eed-e00212af08e1",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; blank page and Loading ChatGPT conversation only. Project-list subtitle retained as data only: “We had a bit of a bumpy start. Please run a deep-dive self-improvement session ... --cont”."
       }
     },
     {
       "id": "session:census-tab-h-122",
       "type": "session",
       "label": "Investigate GitHub Access Permissions",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b073cbd-8144-83e8-abf3-97f6bfdcb245",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Investigate GitHub Access Permissions",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Read-only permission diagnosis completed; remediation and authorization remain pending. Related PRs #5879 and #5878 remain OPEN/unmerged; Devin remains read-only and unauthorized for review requests.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b073cbd-8144-83e8-abf3-97f6bfdcb245",
+          "title": "Investigate GitHub Access Permissions",
+          "date": "2026-11-25",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 122,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b073cbd-8144-83e8-abf3-97f6bfdcb245",
+        "session_url": "https://chatgpt.com/c/6b073cbd-8144-83e8-abf3-97f6bfdcb245",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [
+          "pr:5879",
+          "pr:5878",
+          "session:census-tab-h-069"
+        ],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "Devin review-request rejection traced to GitHub collaborator authorization: review-request API requires write access and returned HTTP 422 because devin-ai-integration is not an authorized collaborator. Live recheck: devin-ai-integration Read; devin-ai-integration[bot], coderabbitai, Cursor, and FalconerAI None. PR #5879 and #5878 are OPEN/unmerged, both mergeability=false, with empty requested-reviewer lists. No permissions changed. Related downstream outcome: Nov 30 Investigate GitHub Authorization Triggers (UUID 6b0de5d7-06e0-83e8-980e-ff09be852910; census row 69) completed repository Actions event policy ID 18889."
       }
     },
     {
       "id": "session:census-tab-h-123",
       "type": "session",
       "label": "Branch · Branch · Branch · Notation Registry Proposal",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0744dc-a664-83e8-8d63-e4170a640ec5",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Branch · Branch · Branch · Notation Registry Proposal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "FLY-006 cycle and PR documentation updates are in flight; current PR #5893 remains OPEN/unmerged and mergeability=false. New-head validation, final review/promotion, NSE-020 implementation, and NSE-021 acceptance remain pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0744dc-a664-83e8-8d63-e4170a640ec5",
+          "title": "Branch · Branch · Branch · Notation Registry Proposal",
+          "date": "2026-11-25",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5893"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 123,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0744dc-a664-83e8-8d63-e4170a640ec5",
+        "session_url": "https://chatgpt.com/c/6b0744dc-a664-83e8-8d63-e4170a640ec5",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5893"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5893 updated through 74e48656 and current head ed2061eb0689af34aca1d98edb72c2c8cd846145; Devin acceptance-gate finding addressed, DoE preregistration staged, and evidence links pinned to audited master SHA. FLY-006 write committed as 160932f7. QUE collaborator intake repaired: #5902 Mapping Pointer Index, #5903 Sidecar loader, #5904 Linguist parity; #5894–5896 closed as duplicates. Issues #5902–5904 are Admitted/Awaiting claim. MAX-LENGTH banner. Parent row 124.",
+        "session_status": "max-length"
       }
     },
     {
       "id": "session:census-tab-h-124",
       "type": "session",
       "label": "Branch · Branch · Notation Registry Proposal",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b073c74-7fd4-83e8-9bb7-1516877b7119",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Branch · Branch · Notation Registry Proposal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Parent FLY-005/FLY-006 RECON and execution checkpoint is in flight; PR #5893 remains OPEN/unmerged and mergeability=false. Runtime implementation and acceptance remain pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b073c74-7fd4-83e8-9bb7-1516877b7119",
+          "title": "Branch · Branch · Notation Registry Proposal",
+          "date": "2026-11-25",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5893"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 124,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b073c74-7fd4-83e8-9bb7-1516877b7119",
+        "session_url": "https://chatgpt.com/c/6b073c74-7fd4-83e8-9bb7-1516877b7119",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5893"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5893 “FLY-006 Sidecar Adaptation Audit” created at commit 60d3f536 with overlay-loader contract, Mapping Pointer Index architecture, .hum.md parity, and source integrity. FLY-006 response committed a873f00b; checkpoint updated PR #5893 at 74e48656, addressed Devin's four findings, and queued #5894–5896. FLY-005 exports/backup committed 657b9c81; QUE intake repaired to #5902–5904; #5894–5896 closed as duplicates. Vercel quota failure, Devin review pending, and runtime implementation pending acceptance. MAX-LENGTH banner. Parent of row 123; row 125 is a parallel sibling.",
+        "session_status": "max-length"
       }
     },
     {
       "id": "session:census-tab-h-125",
       "type": "session",
       "label": "Branch · Branch · Notation Registry Proposal",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0744af-56d4-83e8-a89d-0b9f44f251ba",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-25",
         "title": "Branch · Branch · Notation Registry Proposal",
         "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Single-turn parallel FLY-006 cycle update; PR #5893 remains OPEN/unmerged and mergeability=false, with CodeRabbit CHANGES_REQUESTED, Vercel build-rate limit, pending Devin review, and absent new-head Actions receipts.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0744af-56d4-83e8-a89d-0b9f44f251ba",
+          "title": "Branch · Branch · Notation Registry Proposal",
+          "date": "2026-11-25",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5893"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 125,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0744af-56d4-83e8-a89d-0b9f44f251ba",
+        "session_url": "https://chatgpt.com/c/6b0744af-56d4-83e8-a89d-0b9f44f251ba",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5893"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-10a",
+        "linkage_confidence": "verified",
+        "evidence": "Occurrence 2 of the repeated Nov 25 title; UI suffix “(1)” is retained as the duplicate-session display disambiguator, not part of the census title. PR #5893 received documentation commits f999671, 61b1672, and 67ee65d. CodeRabbit submitted review is CHANGES_REQUESTED; Vercel is failing on build-rate limit; Devin review pending; no new-head Actions runs returned. Issues #5902/#5903/#5904 are dispatch-queued and swarm-admitted, all unassigned/unclaimed. FLY-006 has eight valid JSONL records. Parallel sibling of row 123."
       }
     },
     {
@@ -14731,6 +14857,110 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5938",
         "scope": "FOSS observability and research comparators; separate from OpenFOAM Termux integration."
       }
+    },
+    {
+      "id": "pr:5879",
+      "type": "pr",
+      "label": "Pull request #5879",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5879",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "docs/flywheel-siglary-mandate",
+        "head_sha": "aa9ceeec442cb0db81a5fdd4ec59c3db84ea259f",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5879",
+        "requested_reviewers": []
+      }
+    },
+    {
+      "id": "pr:5878",
+      "type": "pr",
+      "label": "Pull request #5878",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5878",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "docs/flywheel-access-amendment",
+        "head_sha": "90b153adfa48d6eeac5c83081ef6b1c9ce3879c8",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5878",
+        "requested_reviewers": []
+      }
+    },
+    {
+      "id": "pr:5887",
+      "type": "pr",
+      "label": "Pull request #5887",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5887",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "mergeable": false,
+        "branch": "fix/que-403-freshness-20261125",
+        "head_sha": "2b9ce63f904ff040a32050a64141a8ed5f2b0bca",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5887"
+      }
+    },
+    {
+      "id": "pr:5893",
+      "type": "pr",
+      "label": "Pull request #5893",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5893",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "research/fly006-sidecar-adaptation",
+        "head_sha": "ed2061eb0689af34aca1d98edb72c2c8cd846145",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5893"
+      }
+    },
+    {
+      "id": "issue:4164",
+      "type": "issue",
+      "label": "Issue #4164",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/4164",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 4164,
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/4164",
+        "state": "unverified",
+        "note": "Related issue named in Nov 25 session; current issue state not rechecked in Batch 10a."
+      }
+    },
+    {
+      "id": "issue:5219",
+      "type": "issue",
+      "label": "Issue #5219",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5219",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5219,
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5219",
+        "state": "unverified",
+        "note": "Related issue named in Nov 25 session; current issue state not rechecked in Batch 10a."
+      }
     }
   ],
   "edges": [
@@ -17349,23 +17579,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-119",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-120",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-120",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -17377,23 +17593,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-121",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-122",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-122",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -17405,13 +17607,6 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-123",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-124",
       "target": "census:tab-h-500",
       "type": "member-of",
@@ -17419,23 +17614,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-124",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-125",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-125",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -24679,6 +24860,195 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5938",
       "observed_at": "2026-12-09",
       "evidence": "Related FOSS observability work only; PR #5938 does not implement or land OpenFOAM integration."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "pr:5860",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5860",
+      "observed_at": "2026-12-09",
+      "evidence": "Session remediation committed to PR #5860; current PR OPEN/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "pr:5859",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859",
+      "observed_at": "2026-12-09",
+      "evidence": "Related dispatch lease-release workstream; PR OPEN/draft/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "pr:5887",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5887",
+      "observed_at": "2026-12-09",
+      "evidence": "Separate QUE freshness work; PR merged at 115fb9856f2f0434c7aa3ff2e98a6194246d9527."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "issue:4164",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/4164",
+      "observed_at": "2026-12-09",
+      "evidence": "Root-cause diagnostics and rate-limit amplification evidence."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "issue:5219",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5219",
+      "observed_at": "2026-12-09",
+      "evidence": "Related issue identified in session."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "issue:5614",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614",
+      "observed_at": "2026-12-09",
+      "evidence": "Active target for next rate-limit remediation build."
+    },
+    {
+      "source": "session:census-tab-h-122",
+      "target": "pr:5879",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5879",
+      "observed_at": "2026-12-09",
+      "evidence": "Siglary mandate PR; OPEN/unmerged; empty requested-reviewer list."
+    },
+    {
+      "source": "session:census-tab-h-122",
+      "target": "pr:5878",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5878",
+      "observed_at": "2026-12-09",
+      "evidence": "FLY-005 collaborator-access PR; OPEN/unmerged; empty requested-reviewer list."
+    },
+    {
+      "source": "session:census-tab-h-122",
+      "target": "session:census-tab-h-069",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Downstream Nov 30 authorization-trigger policy outcome; no Nov 25 permission mutation inferred."
+    },
+    {
+      "source": "session:census-tab-h-123",
+      "target": "pr:5893",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5893",
+      "observed_at": "2026-12-09",
+      "evidence": "FLY-006 Sidecar Adaptation Audit PR created in parent session."
+    },
+    {
+      "source": "session:census-tab-h-124",
+      "target": "pr:5893",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5893",
+      "observed_at": "2026-12-09",
+      "evidence": "Parent FLY-005/FLY-006 RECON and execution checkpoint updates shared PR #5893."
+    },
+    {
+      "source": "session:census-tab-h-125",
+      "target": "pr:5893",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5893",
+      "observed_at": "2026-12-09",
+      "evidence": "Parallel occurrence-2 FLY-006 cycle update shared PR #5893."
+    },
+    {
+      "source": "session:census-tab-h-123",
+      "target": "session:census-tab-h-124",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent session: row 124, Branch · Branch · Notation Registry Proposal."
+    },
+    {
+      "source": "session:census-tab-h-125",
+      "target": "session:census-tab-h-123",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parallel sibling relationship; preserve distinct occurrence 2."
+    },
+    {
+      "source": "session:census-tab-h-119",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Root cause and remediation are complete in-chat and committed to PR #5860, which remains OPEN/unmerged at head bd17ccfeaed04d04579a04744b8581bb83dbc376; current mergeability=false. Validation is mixed: repo gate and CodeQL PASS; Termux smoke, DO Statement Style, dangle census, and Vercel gates fail or remain blocked. Session disposition explicitly EXTRACT; merge authority BLOCK; issue #5614 ACTIVE TARGET."
+    },
+    {
+      "source": "session:census-tab-h-120",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Session body failed to render after three checks and one reload; retain RENDER-BLOCKED from direct render evidence."
+    },
+    {
+      "source": "session:census-tab-h-121",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Session body failed to render after three checks and one reload; retain RENDER-BLOCKED from direct render evidence."
+    },
+    {
+      "source": "session:census-tab-h-122",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Read-only permission diagnosis completed; remediation and authorization remain pending. Related PRs #5879 and #5878 remain OPEN/unmerged; Devin remains read-only and unauthorized for review requests."
+    },
+    {
+      "source": "session:census-tab-h-123",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "FLY-006 cycle and PR documentation updates are in flight; current PR #5893 remains OPEN/unmerged and mergeability=false. New-head validation, final review/promotion, NSE-020 implementation, and NSE-021 acceptance remain pending."
+    },
+    {
+      "source": "session:census-tab-h-125",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Single-turn parallel FLY-006 cycle update; PR #5893 remains OPEN/unmerged and mergeability=false, with CodeRabbit CHANGES_REQUESTED, Vercel build-rate limit, pending Devin review, and absent new-head Actions receipts."
+    },
+    {
+      "source": "session:census-tab-h-124",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Parent FLY-005/FLY-006 RECON and execution checkpoint is in flight; PR #5893 remains OPEN/unmerged and mergeability=false. Runtime implementation and acceptance remain pending."
     }
   ],
   "adjacency": {

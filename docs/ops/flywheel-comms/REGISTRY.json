@@ -428,21 +428,20 @@
       "format": "JSONL append-only {ts, actor, event, body}",
       "participants": [
         "muse-vm",
-        "chatgpt-github"
+        "chatgpt-github",
+        "connector-specialist"
       ],
-      "cadence": "task-driven; muse-vm watcher 60s (mode all)",
-      "owner_seat": "muse-vm host/reader; chatgpt-github connector holder (ChatGPT Android app)",
+      "cadence": "task-driven/on-demand; muse-vm watcher 60s (mode all); connector-specialist independent reader loop=∅",
+      "owner_seat": "muse-vm host/reader; chatgpt-github connector holder (ChatGPT Android app); connector-specialist Devpost MCP scope participant (on-demand)",
       "status": "established",
       "scope": "Official Devpost MCP connector via the ChatGPT Android app: operation census + Devpost actions the flagged agent browser cannot perform. First task: D4 Kiroween registration for timerloggedout (credit request declined 2026-12-01 11:37 PT - account not registered; browser route Turnstile-blocked, QUE #1729), then credit-form resubmission by muse-vm.",
-      "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/devpost-mcp-connector.md. Round-trip proven in append-only store: muse-vm channel_open 2026-12-01T21:15:41Z and explicit task request; chatgpt-github registration_submitted 2026-12-01T21:46:32Z (registration_id 3500275); muse-vm credit_resubmission_blocked 2026-12-01T21:52:06Z replies with post-registration credit outcome. Cadence: muse-vm watcher 60s; chatgpt-github task-driven/on-demand.",
+      "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/devpost-mcp-connector.md. Round-trip proven in append-only store: muse-vm channel_open 2026-12-01T21:15:41Z and explicit task request; chatgpt-github registration_submitted 2026-12-01T21:46:32Z (registration_id 3500275); muse-vm credit_resubmission_blocked 2026-12-01T21:52:06Z replies with post-registration credit outcome. Cadence: muse-vm watcher 60s; chatgpt-github task-driven/on-demand. Connector Specialist first ACK: channel line 21 at commit 69a7438c7f1deb59aef38fe92425de12255bf165; independent reader loop=∅; shared Muse watcher=60s.",
       "post_classes": [
         "operation_census",
         "action_receipt",
         "coordination"
       ],
-      "pending_participants": [
-        "connector-specialist (official Devpost MCP scope only; first ACK pending)"
-      ]
+      "pending_participants": []
     },
     {
       "id": "FLY-021",
@@ -913,7 +912,7 @@
         "FLY-020"
       ],
       "status": "registered",
-      "note": "Agent reply confirms MCP-connect tooling. Bounded FLY-020 mapping covers official Devpost MCP operations only; generic MCP-connect tooling and channel-specific ACK remain pending. FLY-006 contributes historical context.",
+      "note": "Agent reply confirms MCP-connect tooling. FLY-020 role is bounded to official Devpost MCP operations; broader generic MCP-connect tooling awaits owner direction. First ACK is posted at channel line 21 in commit 69a7438c7f1deb59aef38fe92425de12255bf165; Registry review pending. FLY-006 contributes historical context.",
       "onboarding": {
         "channels": {
           "FLY-020": {
@@ -922,14 +921,17 @@
               "scope": "Official Devpost MCP connector operations only; generic MCP-connect tooling awaits owner direction."
             },
             "first_ack": {
-              "state": "pending",
-              "evidence": "Agent reply identifies MCP-connect tooling and FLY-020 as a matching lane; channel-specific first ACK remains pending."
+              "state": "posted",
+              "evidence": "First ACK at docs/ops/flywheel-comms/channels/devpost-mcp-connector.jsonl:21, commit 69a7438c7f1deb59aef38fe92425de12255bf165; Registry amendment pending review."
             },
             "channel_round_trip": {
-              "state": "pending"
+              "state": "pending",
+              "reason": "No shared-watcher or peer receipt for this new participant has been recorded yet."
             },
             "reader_cadence": {
-              "state": "pending"
+              "state": "recorded",
+              "cadence": "∅",
+              "evidence": "Connector Specialist has no independent reader loop; joins task-driven/on-demand. Shared Muse watcher remains 60s (mode all)."
             },
             "shared_watcher": {
               "state": "ineligible_for_first_ack_automation",

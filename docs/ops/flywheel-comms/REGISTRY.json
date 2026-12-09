@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:16:16Z",
+  "updated": "2026-12-09T14:17:37Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -303,9 +303,9 @@
       ],
       "cadence": "muse-vm watcher 60s; owner seat on genre cadence",
       "owner_seat": "Cadence",
-      "status": "proposed",
+      "status": "established",
       "class": "mandatory",
-      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN). Encoding normalized 2026-12-02 (L-1, expert ruling under owner delegation): lifecycle status and obligation class are separate axes — status=proposed, class=mandatory (this row previously carried status='mandatory', which broke the lifecycle axis). Promotion to established on first round-trip receipt per POLICY; the mandatory class is unaffected by lifecycle promotion.",
+      "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN). Encoding normalized 2026-12-02 (L-1, expert ruling under owner delegation): lifecycle status and obligation class are separate axes — status=proposed, class=mandatory (this row previously carried status='mandatory', which broke the lifecycle axis). Promotion to established on first round-trip receipt per POLICY; the mandatory class is unaffected by lifecycle promotion. Established 2026-12-09 by owner order (priority package item 4); store round-trip receipt pending.",
       "scope": "Compute census freshness: pool registry generations, probe age, endpoints-db join state, provider/participant counts by channel. STALE = FAIL applies (POLICY Rule 11): repeat-identical generations self-stamp SUSPECT.",
       "post_classes": [
         "census_state",

@@ -17,6 +17,7 @@ on:
         default: false
   schedule:
     - cron: '*/15 * * * *'
+      timezone: 'UTC'
 
 permissions:
   contents: read

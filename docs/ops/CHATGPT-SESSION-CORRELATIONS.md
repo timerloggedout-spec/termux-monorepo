@@ -2551,3 +2551,82 @@ Fleet send **#54 / generation #52**; cumulative **54 sends / 52 generations**. *
 ### Next batch
 
 Next: **Nov 22 continuation, rows 194–199** — Use LookyLoo Fork; Map GitHub Optimization Plan; Evaluate Self Improvement Skill; New chat; Actions Workflows Governance Review; Integrate GitHub Repositories.
+
+
+## Batch 14 — November 22, 2026 (census rows 194–199)
+
+**Six firsthand UUID joins; zero duplicates; zero census additions; zero date corrections.** Census order confirms rows 194–199 match the six supplied sessions. Batch tally: **0 COMPLETE-LANDED / 3 COMPLETE-UNLANDED / 3 INCOMPLETE / 0 RENDER-BLOCKED / 0 UNKNOWN**.
+
+| Row | Session | UUID | Census date | Classification | Artifact / relationship |
+|---:|---|---|---|---|---|
+| 194 | Use LookyLoo Fork | `6b02f0fd-4c84-83e8-aca1-fd07bd632a5a` | Nov 22 | COMPLETE-UNLANDED | PR #5784 open; #5783 closed superseded |
+| 195 | Map GitHub Optimization Plan | `6b02f73d-3ea8-83e8-b139-eb0b97367694` | Nov 22 | COMPLETE-UNLANDED | Telemetry/dashboard plan; no PR |
+| 196 | Evaluate Self Improvement Skill | `6b02d2de-5508-83e8-9ab1-bc8036275363` | Nov 22 | INCOMPLETE | PR #5775; continuation undelivered |
+| 197 | New chat (GitHub Profile OS) | `6b02ee93-0a38-83e8-86a5-0922ef25fd9e` | Nov 22 | INCOMPLETE | PR #5781; reply still generating, sign-in gate |
+| 198 | Actions Workflows Governance Review | `6b02c8db-d25c-83e8-bfe7-5f05e2124667` | Nov 22 | INCOMPLETE | Draft PR #5776; continuation undelivered |
+| 199 | Integrate GitHub Repositories | `6b02d012-0790-83e8-a349-531b59503535` | Nov 22 | COMPLETE-UNLANDED | Draft PRs #5769 and #5777; #5761 integration point |
+
+**Row 194 — Use LookyLoo Fork.** First turn Sun Nov 22, 05:41 AM. The initial framing treated Lookyloo as a canonical web-presence engine; the session corrected it to one candidate in the competitive/comparison suite. Registered in the FOSS Procurement Matrix on `recon/lookyloo-competitive-candidate-v2`, status INVESTIGATE. PR #5784 contains one procurement-matrix entry (40 additions; commit `436b2fe`; one commit ahead, zero behind at session time). The fork is public; latest commit metadata points to 2021, leaving maintenance and compatibility open for verification. PR #5783 is closed and superseded. The procurement decision remains INVESTIGATE pending comparative testing. Related to FOSS Procurement Matrix and Observatory rows 190/193.
+
+**Row 195 — Map GitHub Optimization Plan.** First-turn date unverified; generated workbook/JSON report dates corroborate Nov 22, retained. The session measured 1,555 Actions minutes, initially reported as 78% utilization, 326 workflow definition files and 2,500 matching run records. The user corrected the quota interpretation: termux-monorepo is public, so standard public-repository runner minutes are free; reconcile the 1,555-minute figure against private-repository usage. Existing owners include `github-telemetry-snapshot.yml`, `actions_observe.py`, `telemetry_feed.py`, DoE feed and Tribute GitHub Pages deployment; checked-in telemetry snapshot dates Oct 30. Implementation direction: refresh Actions API samples automatically, generate a nested workflow-discovery feed from the 326-file catalog, and publish a dedicated workflow-map page through the existing Tribute Pages publisher. Steps were specified in-chat; no PR, branch or commit is linked to this session. Related to row 188 and completed Map GitHub Quotas row 177 / PRs #5795 and #5797.
+
+**Row 196 — Evaluate Self Improvement Skill.** First-turn date unverified; census date Nov 22 retained. The session corrected ZipFS (filesystem) versus Zipf (frequency distribution), found ZipFS fit unproven, and identified the Linguist ecosystem as incumbent. RECON covered Siglary skills, existing `siglary-a2a`, required `repo-authoring-compliance`, proposed adaptive-capability-evolution (ACE) in PR #5775, and 27 skill paths (25 SKILL.md plus two mirrors). Two-file proposals were outlined for ACE and authoring compliance. The third user turn requested continuation after challenging the ZipFS implementation search; the session received no assistant reply. Inventory refresh, implementation inspection and skill-pair registration remained undelivered. INCOMPLETE.
+
+**Row 197 — New chat / GitHub Profile OS.** First turn Sun Nov 22, 05:32 AM. The list title “New chat” is ungenerated; the actual title is the long first-user-turn profile-marketing request. One very long assistant reply remained actively generating at browser-context setup (Stop button present) after a wait. It covered profile architecture, referral rotation, YouTube Shorts and hackathon highlights, the profile-repository setup gap (the expected profile repository returned 404), proposed `marketing/github-profile/` structure, asset reuse and review findings. PR #5781 workflow/configuration/rendering/validation updates were reviewed in-session. Final publishing required the user's GitHub sign-in through TinyFish browser-context setup; sign-in had not occurred. Preserve the observed in-flight turn; public profile repository creation remained pending. INCOMPLETE.
+
+**Row 198 — Actions Workflows Governance Review.** First-turn date unverified; census date Nov 22 retained. A+B+C were combined as one architecture programme: actions-architecture-evolution, versioned evidence, and Repo-Story reserved as a future extension. Style-led display feed MVP and design baseline v0.1.0 were recorded; PR #5776 opened as draft. Follow-up elevated automated updates and GitHub Pages publishing to P0. The lifecycle was specified as source change → collector → deterministic feed → refresh PR → validation → master merge → Pages publish → live URL/source-SHA verification. P1 covers typed automation registry, lineage/DoE/AppID evidence and Tribute display-feed interface. Collector deployment and live publication verification remained specified, not deployed. The final “Continue” turn received no assistant reply; continuation remained undelivered. INCOMPLETE.
+
+**Row 199 — Integrate GitHub Repositories.** First turn Sun Nov 22, 03:22 AM. Eight public Ksarith repositories were mapped into Observatory/Planning/DoE lanes and six reusable treatment families. Existing integration points included PR #5761, #5388, #5408, #5529 and #5531. PR #5769 is the documentation-only portfolio intake; follow-on PR #5777 adds CMP-7 placement comparison (extend existing versioned tournaments / dedicated tournament lane / shared typed portfolio). Canonical DoE admission requires committed design record plus run evidence. MIT evidence exists for idea-generator-2 and Parlay; six other licenses remained unresolved. No source copied, adapters implemented, DoE runs executed or promotions claimed. Both #5769 and #5777 remain open/unmerged; #5769 needs a base refresh. COMPLETE-UNLANDED.
+
+### Live GitHub lifecycle verification — Batch 14
+
+| PR | Live state | Merged | Mergeable | Live head |
+|---|---|---:|---:|---|
+| [#5784](https://github.com/timerloggedout-spec/termux-monorepo/pull/5784) | OPEN | false | false | `436b2fe78f21` |
+| [#5783](https://github.com/timerloggedout-spec/termux-monorepo/pull/5783) | CLOSED | false | true | `ea586bb02879` |
+| [#5775](https://github.com/timerloggedout-spec/termux-monorepo/pull/5775) | OPEN | false | false | `85b467dcda1b` |
+| [#5781](https://github.com/timerloggedout-spec/termux-monorepo/pull/5781) | OPEN | false | false | `f544a155d164` |
+| [#5776](https://github.com/timerloggedout-spec/termux-monorepo/pull/5776) | OPEN | false | false | `a524f6b21e76` |
+| [#5769](https://github.com/timerloggedout-spec/termux-monorepo/pull/5769) | OPEN | false | false | `bf8fc094b792` |
+| [#5777](https://github.com/timerloggedout-spec/termux-monorepo/pull/5777) | OPEN | false | false | `03a2df5aaa35` |
+| [#5761](https://github.com/timerloggedout-spec/termux-monorepo/pull/5761) | CLOSED | false | true | `27591e14421c` |
+| [#6080](https://github.com/timerloggedout-spec/termux-monorepo/pull/6080) | OPEN | false | true | `b8039d7a8dbeb4265fc7d32263241177974e594c` |
+
+A populated merge-commit field does not establish merge; #5761 and #5783 are CLOSED with `merged=false`. #6080 pre-write head matched the requested SHA.
+
+### Batch 14 tally and census state
+
+| Classification | Before Batch 14 | After Batch 14 |
+|---|---:|---:|
+| COMPLETE-LANDED | 21 | **21** |
+| COMPLETE-UNLANDED | 75 | **78** |
+| INCOMPLETE | 39 | **42** |
+| RENDER-BLOCKED | 40 | **40** |
+| UNKNOWN | 325 | **319** |
+| **Total** | **500** | **500** |
+
+Classified: **181 / 500**. UNKNOWN: **319**. The separate 417-session Jules harvest remains a distinct corpus.
+
+## Auditable Thinking — expanded Batch 14 decision record
+
+**⌖ Scope.** Join six firsthand Nov 22 sessions to census placeholders 194–199. Preserve the 500-session census, the distinct 417-session Jules corpus, all UUIDs, existing row ordinals, the three-file write boundary, and PR #6080's OPEN/unmerged state.
+
+**⊢ Evidence precedence.** Firsthand rendered session content establishes completed work and implementation state. Live GitHub PR metadata establishes current artifact lifecycle. Existing census ordinals establish row placement. Explicit workstream references establish graph edges. Dynamic project-list titles and subtitles remain metadata; row 197's actual first-user-turn title is retained separately from its ungenerated list title.
+
+**⊩ Classification rationale.** Row 194 is COMPLETE-UNLANDED: candidate registration and PR #5784 exist, while evaluation remains INVESTIGATE. Row 195 is COMPLETE-UNLANDED: telemetry analysis and an implementation plan are complete, while the proposed automation/page work has no linked PR or implementation receipt. Row 196 is INCOMPLETE: the final continuation was never delivered. Row 197 is INCOMPLETE: the assistant reply remained actively generating and the required GitHub sign-in had not occurred. Row 198 is INCOMPLETE: the final continuation was never delivered and the automated collector/publication remain specified rather than deployed. Row 199 is COMPLETE-UNLANDED: planning PRs #5769/#5777 exist; license, adapter and DoE execution gates remain.
+
+**Δ Graph relationships.** Row 194 links to FOSS Procurement Matrix, the Observatory/web-presence workstream, rows 190/193, PR #5784 and superseded PR #5783. Row 195 links to CI throughput row 188, Map GitHub Quotas row 177 and PRs #5795/#5797. Row 196 links to Skill Discovery rows 164/165/169/173 and PR #5775. Row 197 links to referral/marketing row 186 and PR #5781. Row 198 links to rows 188/195, Tribute/Pages row 19 and PR #5776. Row 199 links to rows 190/193, PR #5761, PRs #5769/#5777 and the CMP-7 register.
+
+**⊗ Confidence boundaries.** Row 195, 196 and 198 first-turn timestamps remain unverified. Row 197's reply was actively generating at the observed point; retain its observed in-flight state. Row 194's fork maintenance and compatibility remain unverified. Row 199's six repository licenses, adapter implementation and DoE run evidence remain pending. Live mergeability can change independently of the session-time mergeability reports.
+
+**§ Write controls.** Pre-write branch head was verified against `b8039d7a8dbeb4265fc7d32263241177974e594c`. Commit sequentially Correlations → Graph → Tensor, one authorized file per commit, using fast-forward-only ref updates. Preserve the inherited fourth PR file unchanged. Keep PR #6080 OPEN and unmerged.
+
+**⤵ Structural verification.** Verify six UUIDs in each of three files (18 placements); parse both JSON documents; verify row IDs 194–199, dates, classes, PR nodes and graph edges; verify census totals sum to 500; verify each commit changes one authorized file; verify aggregate three-file diff; re-fetch branch and PR #6080 head; re-fetch live PR lifecycle state.
+
+### Request accounting and quota gate
+
+Fleet send **#55 / generation #53**; cumulative **55 sends / 53 generations**. **Quota gate: CLEAR** — no ChatGPT quota/limit notice observed in the supplied Batch 14 evidence. GitHub reviewer/check limits remain separate from ChatGPT quota.
+
+### Next batch
+
+Next: **Nov 22 tail, rows 200–205** — New chat dup 8/11; New chat dup 9/11; Research Antinuous Infrastructure; Camel Integration RFP Review; Add GitLab Hackathons Observatory; Fix Referral Feed.

@@ -6659,7 +6659,7 @@
         "title": "Automate Moneyball Updates",
         "occurrence": 1,
         "classification": "COMPLETE-UNLANDED",
-        "classification_basis": "Implementation and validation are complete, but the live Moneyball PR #73 remains OPEN/unmerged; mergeability is currently false.",
+        "classification_basis": "Implementation and validation are complete, but the live Moneyball PR #73 remains OPEN/unmerged; latest post-commit live metadata reports mergeability=true.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": {
           "session_uuid": "6b06018d-6824-83e8-851c-83ceb3f8d444",
@@ -6682,7 +6682,7 @@
         "related_artifacts": [],
         "joined_in": "per-session-join-batch-10b",
         "linkage_confidence": "verified",
-        "evidence": "Turns 2026-11-24 13:28 through 2026-11-25 04:43. Moneyball feed automation implemented and validated in timerloggedout-spec/moneyball PR #73, branch automation/full-feed-sync, live head ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80. Includes hourly schedule at minute 17 UTC in the initial implementation, Book feed mirror, agent-card regeneration, pool rebuild, wallet-feed generator, SHA-256 chain verification, 705 rows reproduced exactly, 717 ledger events, 12 paper wallets, 693 pools, 29 cards, 39 Book subjects, one proposal, five source-feed event types, 15-minute refresh, and docs/FEED-AUTOMATION.md. Validate feeds run #168 PASS (705/705). Live PR #73 is OPEN, unmerged, non-draft, mergeability=false. Merge remains the activation gate; future App webhook/event relay requires owner-approved credentials and delivery endpoint.",
+        "evidence": "Turns 2026-11-24 13:28 through 2026-11-25 04:43. Moneyball feed automation implemented and validated in timerloggedout-spec/moneyball PR #73, branch automation/full-feed-sync, live head ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80. Includes hourly schedule at minute 17 UTC in the initial implementation, Book feed mirror, agent-card regeneration, pool rebuild, wallet-feed generator, SHA-256 chain verification, 705 rows reproduced exactly, 717 ledger events, 12 paper wallets, 693 pools, 29 cards, 39 Book subjects, one proposal, five source-feed event types, 15-minute refresh, and docs/FEED-AUTOMATION.md. Validate feeds run #168 PASS (705/705). Live PR #73 is OPEN, unmerged, non-draft, mergeability=true. Merge remains the activation gate; future App webhook/event relay requires owner-approved credentials and delivery endpoint.",
         "session_status": "complete",
         "prior_classification": "UNKNOWN",
         "last_updated_block_date": "2026-11-25",
@@ -25728,13 +25728,6 @@
     },
     {
       "source": "session:census-tab-h-134",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-134",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
@@ -25751,25 +25744,11 @@
     },
     {
       "source": "session:census-tab-h-135",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-135",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "PICO Space Program kickoff status check completed in-chat. Event: Build with AI Kickoff + Unity & Android Track Crash Course, organized by XR Bootcamp; Nov 24 2026, 10:00 AM–12:00 PM Pacific, online. Luma confirmation email found in Gmail at 11:26 AM PT; Ticket: Competition Participant — Free. Agenda: 10:00 kickoff/prizes/tracks; 10:30 Android workshop; 11:05 Unity workshop; 11:40 Open Q&A. Event in progress at last check; zero host announcements in Devpost. Related session: Verify PICO Readiness, row 137. No repository artifact or PR."
-    },
-    {
-      "source": "session:census-tab-h-136",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
     },
     {
       "source": "session:census-tab-h-136",
@@ -25813,13 +25792,6 @@
     },
     {
       "source": "session:census-tab-h-137",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-137",
       "target": "status:incomplete@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
@@ -25828,25 +25800,11 @@
     },
     {
       "source": "session:census-tab-h-138",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-138",
       "target": "status:render-blocked@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. Render history retained; revisit classification if a later reopen renders. Thematically related to Nov 29 Reconcile Branches UUID 6b0c0e25 (PR #5964), a distinct session and not a duplicate."
-    },
-    {
-      "source": "session:census-tab-h-139",
-      "target": "census:tab-h-500",
-      "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-09"
     },
     {
       "source": "session:census-tab-h-139",
@@ -25863,6 +25821,22 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Firsthand session evidence links census row 139 to pr:5667; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-135",
+      "target": "session:census-tab-h-137",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Both sessions concern the same PICO Space Program event: one checks kickoff status, the other assesses readiness and registration."
+    },
+    {
+      "source": "session:census-tab-h-138",
+      "target": "session:census-tab-h-083",
+      "type": "thematically-related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "The user identifies Nov 29 Reconcile Branches (row 83, PR #5964) as thematically related; the two session UUIDs and census rows remain distinct."
     }
   ],
   "adjacency": {
@@ -31205,13 +31179,13 @@
         "confidence": "verified"
       },
       {
-        "type": "member-of",
-        "target": "census:tab-h-500",
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
       },
       {
-        "type": "classified-as",
-        "target": "status:complete-unlanded@2026-12-09",
+        "type": "related-to",
+        "target": "session:census-tab-h-137",
         "confidence": "verified"
       }
     ],
@@ -31276,13 +31250,13 @@
         "confidence": "verified"
       },
       {
-        "type": "member-of",
-        "target": "census:tab-h-500",
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       },
       {
-        "type": "classified-as",
-        "target": "status:render-blocked@2026-12-09",
+        "type": "thematically-related-to",
+        "target": "session:census-tab-h-083",
         "confidence": "verified"
       }
     ],

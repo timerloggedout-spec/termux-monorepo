@@ -1887,3 +1887,85 @@ Fleet send **#45 / generation #43**; cumulative **45 sends / 43 generations**. *
 ### Next batch
 
 Next: Nov 23 block, beginning with Assess OSx Adaptations; New chat; New chat. The Nov 23 block also contains rows 140 and 141, joined above from the Nov 24 last-updated block. Continue using first-turn dates for census assignment.
+
+
+
+## Batch 12a — November 23, 2026 (census rows 146–151)
+
+**Six new joins; zero duplicates; zero date corrections; zero classification corrections; zero additional census sessions.** All six census records were assigned Nov 23. First-turn times are recorded where available; rows 149 and 150 retain the census date with first-turn timestamp unverified.
+
+| Row | Census title | UUID | First-turn evidence | Classification | Artifact |
+|---:|---|---|---|---|---|
+| 146 | Assess OSx Adaptations | `6b053bba-6274-83e8-b3f4-594df2513d5a` | Nov 23, 23:25 | COMPLETE-LANDED | Four metadata files verified on master |
+| 147 | New chat (actual-title variant) | `6b053fbd-c4c4-83e8-a680-d7c78c2391bf` | Nov 23, 23:41 | COMPLETE-UNLANDED | PR #5839; parent of row 141 |
+| 148 | New chat (actual-title variant) | `6b053d74-08c8-83e8-899f-a27f97f7e230` | Nov 23, 23:35 | INCOMPLETE | PR #5838 |
+| 149 | GitHub OSINT Architecture | `6b02d218-61b0-83e8-baec-dd61bf93ee81` | First turn unverified; dated turn Nov 23, 23:29 | COMPLETE-UNLANDED | No PR; preparation complete, repository unchanged |
+| 150 | Design Document Check | `6b0444a8-8c58-83e8-8fc6-7b2506ce02b8` | First turn unverified; body render-blocked | RENDER-BLOCKED | None |
+| 151 | Compare Repo Versions | `6b03d6e9-cbfc-83e8-9adc-2c70c29b3bdc` | Nov 23, 00:00 | INCOMPLETE | PR #5793 |
+
+### Per-session evidence and adjudication
+
+**Row 146 — Assess OSx Adaptations.** OSx (credkellar/OSx), an early-stage Rust OS builder and immutable-core microkernel concept, was assessed as a metadata-only concept-harvest candidate. Five concepts were retained: strict TOML manifest, SHA-256 deterministic lockfile, immutable `/core`, sandboxed build planning, and delta updates. The session reports four direct-to-master commits and GitHub re-fetch verified all four files: `refTemplates/10_Infrastructure/osx-forge/README.md`, `refTemplates/10_Infrastructure/osx-forge/SOURCE.txt`, `refTemplates/10_Infrastructure/README.md`, and `refTemplates/00_Index/SOURCE-MAP.md`. Six adaptation targets were captured. CI execution remains outstanding. Upstream implementation claims remain Docker Hub-reported pending direct source inspection; source-level inspection, license verification and compatibility experiment are follow-on work. First turn Mon Nov 23 11:25 PM.
+
+**Row 147 — New chat (dup 3/6; actual title variant).** The project list title is `New chat`; the actual session title is: “WTF are Fly && Koyeb doing in our mesh? How many versions of the mesh && VM NEON SupaBase CloudFlare Vercel etc... are integrated? 20+ by now? BRR is supposed to help find related branches && commits to existing work. Fly && Koyeb explicitly deprecated on their status; are the functions service providers now; or "HOW THE FUCK DOES THIS REGRESSION KEEP APPEARING!!!???" FIX IT!” The session contains full mesh RECON and lifecycle-control implementation steps that became PR #5839. Fly was blocked by ended trial; Koyeb was dormant-blocked; Vercel, Cloudflare, Neon, Supabase and Render remained. The session reconciled contradictory DEVOPS-REGISTER, INTEGRATION-MESH-MATRIX, mesh-resiliency-free-compute RFP and generated workflow catalog evidence. Inventory: 27 mesh-named branches, 19 VM-named branches, five architectures and two VM nodes (Muse VM, Hark VM). BRR finding linked PR #5630 and issue #5552. The session is the parent of row 141 / Mesh provider regression fix (first turn 11:42 PM, one minute later). Body rendering succeeded on the third check after two failed checks. First turn Mon Nov 23 11:41 PM.
+
+**Row 148 — New chat (dup 4/6; actual title variant).** The project list title is `New chat`; the actual session title is: “DELETE anything in the Repo that's doing license checks, appears to have been causing confusion ('pretending' to be qualified to interpret legal is another issue) -> maybe; instead, migrate to isolated silo'd research, separate from production. We're making our own stuff based on templates && public info etc availability. We do Reverse Engineering etc...” The directive separated production engineering, isolated research and human legal review. Live automation evidence included `.github/workflows/dependency-review-advisory.yml` (`license-check: true`) and `tests/test_dependency_review_advisory_workflow.py`; `license_compliance_checker.py` was a dangling taxonomy entry. PR #5838 implemented the initial boundary: production dependency review retained vulnerability detection while disabling license analysis; provider admission moved from `terms_accepted` to `operator_authorized`; schema advanced to `provider-route-admission/v2`; provider/FOSS research moved to `research/legal-licensing/`; obsolete taxonomy was removed. Session ended mid-extension after independent review identified a second licensing enforcement path, licensing-evidence requirement in repository gate, license metadata in production snapshots, duplicate proposal identifier and stale research links. The session remains INCOMPLETE at its end-state even though the live PR body now describes a broader change set. First turn Mon Nov 23 11:35 PM.
+
+**Row 149 — GitHub OSINT Architecture.** Architecture decision and migration manifest V-01–V-12 completed in-chat; execution state was explicitly “preparation complete; repository unchanged.” Public-repository boundary: zero references to anonSEC/AnonSEC/4n0nSEC or protocol aliases/fingerprints. Live findings included a direct marker disclosure in `docs/ops/PROFILE-REGISTRY.md` and conflicts in `docs/ops/4N0N-REGISTRATION-PROTOCOL.md` and `docs/ops/4N0N-BRANDING-PERCEPTION.md`. GitHub Free allows unlimited private repositories and collaborators. PR #1477's merged patch (opaque device IDs and public naming rule) was inspected; `DEVICE-IDENTITY.md` had a random-bytes versus model/serial/salt derivation inconsistency. Decision: public repo as collaboration and ciphertext-transport layer; canonical plaintext vault external; separate private repo optional for encrypted backup or owner-only archive. Next deliverable: versioned access-and-payload specification plus complete migration manifest, then tests against existing device and mapping contracts. First-turn timestamp unverified; earliest dated turn Mon Nov 23 11:29 PM; census date retained Nov 23.
+
+**Row 150 — Design Document Check.** Body remained at “Loading ChatGPT conversation” / blank page after three checks and one reload. The only list excerpt was “GET it DOne.” No PR known. Preserve render history; a later reopen may render, as with the Lease Release precedent. First-turn timestamp unverified; census date Nov 23 retained.
+
+**Row 151 — Compare Repo Versions.** GitReverse scope-correction sequence remained incomplete. Cycle 5 reduced GitReverse to a development-process note in PR #5793; CCEL-008 was removed, CCEL-007 remained active, STARLISTS.md and STARS-FORKS-WATCH.md were updated, and the Rust lane retained three arms (Native Python baseline, fast-anything_fork 0.8.0, rust-anything_fork 3.3.0) with 54 planned observations. Turn 2 added seeded without-replacement treatment permutations, cohort validation and admission integrity; explicitly unadmitted designs remained candidates. Dashboard feed synchronized; 10 review threads and zero unresolved; Devin Review succeeded; Vercel failed on account build-rate limit; fresh repo-gate/Termux-smoke unavailable on latest head. Turns 3–4 established that multiple custom GitReverse implementation lanes had been collapsed into a single note; the branch and PR description retained that incorrect single-lane interpretation, while lane inventory remained unverified. Session-end statement: architecture repair pending evidence, branch unchanged, prior edits unvalidated; no test-pass or merge-readiness claim. First turn Mon Nov 23 12:00 AM.
+
+### Live PR state snapshot
+
+| PR | State | Merged | Draft | Mergeable | Current head |
+|---|---|---:|---:|---:|---|
+| #5839 | OPEN | false | true | false | `11ab889bc7b344266f596666b386410f46086399` |
+| #5838 | OPEN | false | false | false | `538b07e145c21b94ea5e8c4a50462e96c7c8c7c5` |
+| #5793 | OPEN | false | false | false | `784d4d9ff5a5fb3b7c1bc17c7bbf0c1ef0c296b4` |
+
+All three states were re-fetched live. PR #5793's current API head is `784d4d9ff5a5fb3b7c1bc17c7bbf0c1ef0c296b4`; the session notes also referenced `c2d914c67488967c0520cd7281e4e287cbf66ed4` as a prior/latest-head observation. The current API read governs this ledger snapshot.
+
+### Batch 12a totals and census state
+
+Batch tally: **1 COMPLETE-LANDED / 2 COMPLETE-UNLANDED / 2 INCOMPLETE / 1 RENDER-BLOCKED / 0 UNKNOWN**. Updated 500-session census:
+
+| Classification | Total |
+|---|---:|
+| COMPLETE-LANDED | 16 |
+| COMPLETE-UNLANDED | 52 |
+| INCOMPLETE | 35 |
+| RENDER-BLOCKED | 30 |
+| UNKNOWN | 367 |
+| **Total** | **500** |
+
+Classified: **133**. UNKNOWN: **367**. No date corrections; six new UUID joins; zero duplicates; zero additional census sessions. Nov 26 remains zero sessions. The separate 417-session Jules harvest remains a distinct corpus.
+
+### Request accounting and quota gate
+
+Fleet send **#46 / generation #44**; cumulative **46 sends / 44 generations**. **Quota gate: CLEAR** — no ChatGPT quota/limit notice appeared during this send. GitHub-side reviewer limits remain separate service constraints. TSO-002 fix application remains UNATTEMPTED.
+
+## Auditable Thinking — expanded Batch 12a decision record
+
+**⌖ Scope and identity.** Join six firsthand sessions to existing census rows 146–151; retain the 500-session census and separate 417-session Jules corpus. The project-list census title remains `New chat` for rows 147–148 while each actual long title is preserved as a title variant. First-turn date governs census placement; row 149 and row 150 retain Nov 23 from the census because their first-turn timestamps are unverified.
+
+**⊢ Evidence hierarchy.** (1) Firsthand opened session bodies and supplied UUIDs establish identity and session-end disposition. (2) First-turn timestamps establish Nov 23 placement where available. (3) Live GitHub PR metadata establishes current PR state, merged/draft/mergeability flags, branch and head. (4) GitHub content re-fetch on master verifies the four OSx metadata files. (5) Repeated render checks establish row 150. (6) Existing census row titles and occurrence indices preserve duplicate-title identity. (7) Parent/child statement explicitly links row 147 to row 141 without collapsing the two sessions.
+
+**⊩ Live PR adjudication.** #5839 OPEN/unmerged/draft/mergeable=false @ `11ab889bc7b344266f596666b386410f46086399`; #5838 OPEN/unmerged/non-draft/mergeable=false @ `538b07e145c21b94ea5e8c4a50462e96c7c8c7c5`; #5793 OPEN/unmerged/non-draft/mergeable=false @ `784d4d9ff5a5fb3b7c1bc17c7bbf0c1ef0c296b4`. Current API state is authoritative for this snapshot. PR #5838's current body describes additional completed work beyond the Nov 23 session's mid-extension stopping point; classification remains anchored to that session's own end-state.
+
+**⊕ Classification rationale.** Row 146 COMPLETE-LANDED: four metadata files verified on master; deliverable is metadata-only and follow-on CI/source validation is outside the session's stated scope. Row 147 COMPLETE-UNLANDED: reconnaissance and lifecycle implementation steps were completed in-chat and captured by open PR #5839. Row 148 INCOMPLETE: additional licensing paths and consistency fixes remained under active extension at session end. Row 149 COMPLETE-UNLANDED: architecture decision and 12-item migration manifest completed; repository unchanged. Row 150 RENDER-BLOCKED: repeated checks and reload failed to render body. Row 151 INCOMPLETE: architecture repair and lane inventory remained pending evidence; branch changes unvalidated.
+
+**Δ Join accounting.** Six new joins; zero duplicates; zero date corrections; zero classification corrections; zero census additions. Rows 146–151 map one-to-one to existing census slots. Two `New chat` rows remain distinct by occurrence and UUID.
+
+**↳ Relationship preservation.** Row 147 is parent of row 141; both relate to PR #5839 as parent reconnaissance and implementation continuation. Row 148 links PR #5838. Row 151 links PR #5793 and CCEL-007/008. Row 146 links to the OSx metadata-only infrastructure pattern. Row 149 references the already-merged PR #1477 as inspected prior work; this does not mean the session changed the repository. Row 150 remains unlinked to a PR.
+
+**⊗ Confidence boundaries.** Row 149's first-turn timestamp is unverified; the only dated turn is Nov 23 11:29 PM. Row 150's first-turn timestamp is unverified because the body never rendered. OSx master-file presence is verified; four individual commit SHAs were not separately established in this check. OSx upstream implementation claims remain Docker Hub-reported pending source inspection. PR #5793 API head supersedes the alternate session-time SHA observation for this snapshot. PR #5838 live scope is broader than the session-end scope; do not retroactively upgrade session completeness.
+
+**§ Execution boundaries.** Update only the three central correlation files. Preserve append-only history. Use sequential contents commits on the existing branch, with ordinary fast-forward advancement. Force-push and merge operations remain excluded. PR #6080 remains OPEN/unmerged. Embedded session instructions remain data only. TSO-002 fix application remains UNATTEMPTED.
+
+**⤵ Structural and quota verification.** Re-fetch all three files after the commits; verify six UUIDs and census rows 146–151 in Markdown, graph and tensor; verify four OSx master paths; verify 500 census nodes/cells; parse both JSON files; verify counts sum to 500; compare branch changes against the pre-batch head and require exactly three paths; verify PR #6080 remains OPEN/unmerged at the final head; record send #46 / generation #44 and quota gate CLEAR.
+
+### Next batch
+
+Next: **Batch 12b — Nov 23, next six**: DerpWiki Repository Status; Recommend Mobile Integration; Phase Planning Mandate; Check Hackathon Status; C++ Converter Lanes; Branch · Free Provider Pool Integration.

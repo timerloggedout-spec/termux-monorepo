@@ -1,7 +1,7 @@
 # Nomenclature Equivalency Matrix — Research Sources and Evidence Ledger
 
 **Research snapshot:** 2026-10-20  
-**Status:** evidence ledger; no candidate row is promoted by this document  
+**Status:** evidence ledger; promotion is limited to the source-checked x86 mnemonic entries documented below; no crosswalk is accepted here
 **Parent:** [Notation Sets #320](https://github.com/timerloggedout-spec/termux-monorepo/issues/320) · [Domain Composition Matrix #1115](https://github.com/timerloggedout-spec/termux-monorepo/issues/1115)
 
 ## Research question
@@ -96,3 +96,80 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 - Chen, S. [Lexical-semantic Mapping between Chinese and English Controlled Vocabularies in the Domain of Chinese Art](https://doaj.org/article/153f2f1b9bbf4044b5c8210307ec1ef4).
 - [On the Differentiation Between Synonyms and Near-synonyms](https://doi.org/10.3969/j.issn.1000-5218.2002.05.013).
 - Wikipedia contributors. [Simple Knowledge Organization System](https://en.wikipedia.org/wiki/Simple_Knowledge_Organization_System) (orientation only).
+
+
+## Candidate provenance: architecture resource map (2026-12-09)
+
+⌖scope → The user-supplied Markdown export is the content record for the resource map. Its provenance anchor is the [Perplexity thread](https://www.perplexity.ai/search/1e41560c-b989-4a81-872a-65bb6369c127), recorded in the seed as `perplexity-architecture-resource-map-2026-12-09`; the hosted thread may be access-restricted.
+
+▶action → The seed records each map-named locator as a separate source with `discovered_via_source_id` pointing to that anchor. The map and its references are discovery leads; source records added from this map remain `verification_status: unverified`.
+
+⊗constraint → Source-level coverage, artifact format, revision, licensing, and claims remain unreviewed. Project URLs inferred from project names remain candidate locators. Source review precedes evidence-backed or accepted status.
+
+⤵output → The map's named resources, grouped by domain:
+
+| Domain | Candidate references |
+|---|---|
+| x86 | [Intel XED](https://github.com/intelxed/xed), [uops.info](https://uops.info/), [XED-to-XML](https://github.com/andreas-abel/XED-to-XML), [Stack Overflow assembly-database discussion](https://stackoverflow.com/questions/66672516/database-for-assembly-instructions), [MazeGen x86 reference](http://ref.x86asm.net/), [asmdb](https://github.com/mrexodia/asmdb) |
+| Arm | [Arm MRS data guide](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/working-with-mrs-data), [asmdb](https://github.com/mrexodia/asmdb) |
+| AMD GPU | [Machine-readable ISA](https://gpuopen.com/machine-readable-isa/), [architecture programming documentation](https://gpuopen.com/amd-gpu-architecture-programming-documentation/), [ISA specification manager](https://github.com/GPUOpen-Tools/isa_spec_manager), [IsaDecoder API guide](https://gpuopen.com/learn/using-isadecoder-api/) |
+| NVIDIA | [Parallel Thread Execution ISA documentation](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html) |
+| TPU / OpenXLA | [StableHLO specification](https://openxla.org/stablehlo/spec), [XLA operation semantics](https://openxla.org/xla/operation_semantics), [HLO instruction source](https://github.com/openxla/xla/blob/main/xla/hlo/ir/hlo_instruction.cc), [JAX Scaling Book profiling](https://jax-ml.github.io/scaling-book/profiling/), [TPU v1 paper record](https://arxiv.org/abs/1704.04760) |
+| Groq LPU | [Julia Turc video reference](https://youtu.be/yTXHZxXXjPI?is=UHNpycQx0o-a3Ecs) |
+
+~state → At import time, the map’s references had not yet been independently fetched or verified; see the subsequent source-check section for the later review. The candidate set and source metadata live in `nomenclature-matrix/seed.json`.
+
+
+## Source-checked architecture-operation candidates (2026-12-09)
+
+⌖scope → Review of the 13 imported architecture-term records against the seeded operations `operation.add`, `operation.load`, and `operation.matmul`. The original 13 broad records remain unchanged and unmapped; new records are scoped to named instructions, IR operations, or paper-described architecture actions.
+
+▶action → Directly checked the official [Intel SDM, Vol. 2](https://cdrdv2-public.intel.com/835757/325383-sdm-vol-2abcd.pdf), [Arm A32/T32 base-instruction reference](https://developer.arm.com/documentation/ddi0597/2022-06/Base-Instructions?lang=en), [Arm A64 base-instruction reference](https://support.arm.com/documentation/ddi0602/2022-06/Base-Instructions?lang=en), [Armv7 Thumb ADD](https://support.arm.com/documentation/ddi0406/cb/Application-Level-Architecture/Instruction-Details/Alphabetical-list-of-instructions/ADD--immediate--Thumb-), [Armv7 Thumb LDR](https://developer.arm.com/documentation/ddi0406/cb/Application-Level-Architecture/Instruction-Details/Alphabetical-list-of-instructions/LDR--register--Thumb-), [AMD RDNA4 ISA guide](https://gpuopen.com/download/rdna4-instruction-set-architecture.pdf), [AMD CDNA4 ISA guide](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf), [NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html), [TPU v1 paper](https://arxiv.org/abs/1704.04760), [StableHLO specification](https://openxla.org/stablehlo/spec), [XLA operation semantics](https://openxla.org/xla/operation_semantics), and [Groq TSP paper](http://pkamath.com/publications/papers/tsp-isca20.pdf). Exact versions, sections, and evidence notes are attached to source and term records in `seed.json`.
+
+| Parent term | Source-supported candidate operation terms | Evidence boundary |
+|---|---|---|
+| x86 family | ADD; LODS | Intel SDM terminology; candidate does not generalize Intel vendor extensions. |
+| x86-64 | ADD; LODSQ; TDPBSSD | TDPBSSD is AMX signed-byte tile multiply/accumulate, not a generic scalar multiply. |
+| Arm A32 | ADD/ADDS (register); LDR (register) | No matrix-multiply term established for this instruction-set record. |
+| Arm A64 | ADD (immediate); LDR (register) | No matrix-multiply term established for this instruction-set record. |
+| Arm Thumb | ADD (immediate); LDR (register) | ARMv7-A/R Thumb forms; no matrix-multiply term established. |
+| AMD RDNA | V_ADD_F32; GLOBAL_LOAD_B128; V_WMMA_F32_16X16X16_F16 | All three are RDNA4-specific evidence; not generalized to every RDNA generation. |
+| AMD CDNA | S_ADD_I32; S_LOAD_DWORD; V_MFMA_F32_{*}_F16 family | All three are CDNA4-specific; MFMA table variant spelling remains a candidate family pattern pending normalization. |
+| NVIDIA PTX | add; ld; mma | PTX ISA 9.5 instruction sections. |
+| TPU v1 | Read_Host_Memory; Read_Weights; MatrixMultiply/Convolve | Paper-described architecture actions, not a TPU machine-ISA claim. |
+| StableHLO | stablehlo.add | `dot_general` is generalized; its dimensions are not represented by the current relation fields. |
+| HLO | Add; Dot (matrix-matrix case only) | Dot is candidate for matmul only when the documented matrix-matrix case applies. |
+| Groq TSP | VXM add; MEM Read; MXM MatMul | Paper-level execution-unit operations, not a general public ISA claim. |
+| Arm A-profile | — | A profile is too broad to map directly to an operation; retain it as unmapped. |
+
+⤵output → Added 29 term-level candidate records with source IDs, versions, locators, and evidence notes: 11 records for add, 11 for load, and 7 for matrix multiplication. All have `status: candidate`, `mapping_status: candidate`, and `claim_status: partially_verified`; none is accepted or final. Twelve of the 13 imported parent concepts now have at least one scoped candidate row; the broad Arm A-profile record has none. The 13 original parent records remain `mapping_status: unmapped` by design.
+
+⊗constraint → Open items: no source-backed matrix-multiply instruction was established for x86 family or the Arm A32/A64/Thumb records; no mapping is assigned to the broad Arm A-profile; TPU-v1 addition remains open; StableHLO load and matrix multiplication remain open (`dot_general` is not dimension-scoped here); HLO load remains open; RDNA and CDNA candidates are limited to RDNA4 and CDNA4 respectively. Candidate rows for the generic x86-family, RDNA, and CDNA concepts require review before any architecture-wide claim.
+
+~state → The source records are marked verified as consulted; crosswalks remain provisional. No separate proposal or workflow was created.
+
+
+## x86 instruction vocabulary import (2026-12-09)
+
+⌖scope → Extend the x86 portion of the existing Matrice from operation examples to instruction-level vocabulary using the machine-readable [x86-csv repository](https://github.com/GregoryComer/x86-csv/tree/c638bbbaa17f0c81abaa7e84a968335c985542fa).
+
+▶action → The pinned repository commit is `c638bbbaa17f0c81abaa7e84a968335c985542fa` (2021-03-24); the temporary CSV SHA-256 is `9e7eca850c8f7c7e9fd882bcffb4ec3b2163fd1e1b3842f4934cdf71f1dcbf45`. Its [LICENSE](https://github.com/GregoryComer/x86-csv/blob/c638bbbaa17f0c81abaa7e84a968335c985542fa/LICENSE) declares MIT. The [README](https://github.com/GregoryComer/x86-csv/blob/c638bbbaa17f0c81abaa7e84a968335c985542fa/README.md) describes the CSV as a machine-readable representation of instruction encoding tables in Intel SDM Volume 2. The CSV has 3,595 instruction-form rows and 1,309 distinct mnemonic names; at import, one representative valid form was selected for each of 1,308 mnemonics with at least one mode marked valid. Its definition is stored on the corresponding concept; encoding, operands, mode/feature notes, source-row locator, version, and source IDs are stored in the architecture-term row.
+
+⊗constraint → The repository's MIT declaration is recorded as the dataset repository license, not as a conclusion about Intel's upstream manual. The CSV does not pin the Intel SDM order number or edition, instruction-page locators, or upstream licensing; that generic lineage record remains `unverified`. At initial import, concepts and terms were `candidate` and term claims `unverified`; the pinned manual check below now promotes them to `evidence_backed` for mnemonic presence only, with term claims `partially_verified`. Definitions and representative forms remain unchecked field-by-field; mappings remain `unmapped` with null canonical-operation links. The source marks its `ARPL r/m16, r16` row invalid in all three mode columns, so that row was excluded. Other encoding forms are intentionally not copied into the Matrice.
+
+⤵output → At import, added 1,308 candidate instruction concepts and 1,308 machine-ISA term records. The source itself and the one-off parser remained outside the repository; the CSV was read as data only. No source corpus, executable source, or automation was added.
+
+~state → Source/version/license provenance is captured in the seed; instruction definitions and any future crosswalks remain subject to review.
+
+
+## Pinned Intel SDM check for the x86 instruction import (2026-12-09)
+
+⌖scope → Cross-check the imported x86-csv instruction names against one fixed Intel edition. The [official Intel Volume 2 PDF](https://cdrdv2-public.intel.com/835757/325383-sdm-vol-2abcd.pdf) identifies Order Number 325383-085US, October 2024; the local verification copy had SHA-256 `9e7e8214b2ec35082c10e89c4ca63870a733bf91bf45c76421c6cc722d37b72f`. Volume 2 is the A–Z instruction-set reference and includes Chapter 8, the instruction reference unique to Intel Xeon Phi processors.
+
+▶action → Checked all 1,308 distinct imported mnemonic strings on the manual’s instruction-reference pages, including Chapter 8. Every name appears as an exact mnemonic token; each corresponding `architecture_terms` row now carries a printed-page locator. A locator establishes the name’s presence in the reference, not full validation of every source-field value.
+
+⊗constraint → The 1,308 x86 concepts and term records are now `evidence_backed` for mnemonic existence. Each term remains `claim_status: partially_verified`; definition text, representative encoding and operands, mode-validity, and feature annotations remain CSV-derived and were not independently checked field-by-field. Every imported x86 term remains `mapping_status: unmapped` with no canonical operation. The x86-csv repository’s MIT declaration is not a license conclusion about Intel material. Its generic, edition-unspecified upstream-lineage record remains `unverified`.
+
+⤵output → The exact imported-term count is the 1,308 `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix: 1,308 distinct mnemonic values and 1,308 corresponding concepts. This is not the source CSV’s 3,595 form rows, nor the 1,309 raw distinct names before filtering. `ARPL` is excluded because its source row is invalid in all three mode columns. The seed has 1,350 architecture-term rows across the full architecture set. No separate matrix source or dataset literally named “Standard Engineering language” was found; this task’s context ties that phrase to the x86-csv import, so 1,308 is the relevant matrix count.
+
+~state → The pinned edition and each printed-page locator are recorded in `seed.json`. Mnemonic-level evidence supports promotion only to `evidence_backed`; it does not make the records accepted, fully verified, or mapped.

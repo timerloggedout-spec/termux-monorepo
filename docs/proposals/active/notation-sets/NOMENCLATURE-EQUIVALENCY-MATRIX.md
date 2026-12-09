@@ -222,4 +222,57 @@ A label is a string attached to a concept. A mapping is an assertion connecting 
 - `colloquial` / `ad_hoc`: a community-used or locally coined expression. Keep provenance and local scope; do not silently globalize it.
 - `near_synonym` / `related_term`: useful for discovery but not sufficient evidence for interchangeability.
 
-The implementation remains candidate-only. Source discovery by Wolfram, Parallel Search, Liner, Firecrawl, or SciSpace is a provenance lead; it does not independently promote a row. Scite was not used because its trial gate required a payment card, and no subscription was activated.
+The broader terminology proposal and its cross-domain mappings remain candidate-only. The x86 instruction-name records are a separate, evidence-backed (partial) import documented below; they add no canonical operation mapping. Source discovery by Wolfram, Parallel Search, Liner, Firecrawl, or SciSpace is a provenance lead; it does not independently promote a row. Scite was not used because its trial gate required a payment card, and no subscription was activated.
+
+
+## Candidate expansion: architecture vocabulary and term mapping (2026-12-09)
+
+⌖scope → DO keep this addition inside the Linguist Matrice and its existing candidate seed.
+
+▶action → DO use the user-supplied Perplexity resource map as a discovery index for architecture-specific concepts, labels, source locators, and future cross-architecture term mappings.
+
+⊗constraint → At initial import, retain the supplied Markdown export as the content record; mark the hosted thread and each cited locator `unverified` until source-level review. The later source-check sections record narrowly scoped lifecycle changes.
+
+⤵output → DO store architecture terms in `nomenclature-matrix/seed.json` under `architecture_terms`, with relational equivalents in `nomenclature-matrix/schema.sql`. The existing concept `mappings` collection carries typed cross-concept relations; each architecture-term row carries a nullable `canonical_operation_concept_id` to support later alignment to a shared operation vocabulary.
+
+~state → The initial import was candidate-only; later evidence-backed exceptions are recorded in the source-check sections below. Remaining source review and owner-supplied mappings precede broader promotion or a separate proposal.
+
+### Mapping boundaries
+
+- Keep `x64` as a candidate alternate label on `x86-64`; record the `x86-64` → `x86` family relation as `broad_match`, because the target is broader than the source.
+- Keep Arm A32, A64, Thumb, and A-profile; AMD RDNA/CDNA; and NVIDIA PTX as candidate terms at their stated architecture layers. PTX remains a virtual-ISA term.
+- Keep StableHLO and HLO as compiler-IR terms, separate from the TPU architecture concept. Their links to TPU use candidate `related_match` relations, rather than ISA equivalence.
+- Keep TPU and Groq LPU at architecture level. Hardware characteristics, ISA availability, instruction counts, resource coverage, and source versions remain provisional where the supplied map reports them.
+- Seed canonical-operation concepts for addition, load, and matrix multiplication without assigning architecture-specific opcodes. Populate those mappings only after term-level sources and operation scope are reviewed.
+
+### Programmatic architecture-term fields
+
+Each row has `term_record_id`, `concept_id`, nullable `canonical_operation_concept_id`, `arch`, and `architecture_layer`; instruction-level fields include `mnemonic`, `encoding`, `operands`, `category`, and `source_version`. Architecture comparison fields include `scheduling`, `main_memory`, `compute_primitive`, `isa_size`, `isa_size_unit`, `isa_size_basis`, `host_dependent`, `public_isa`, and `public_isa_claim`. `claim_status`, `mapping_status`, `status`, `source_ids`, and `notes` preserve verification, mapping lifecycle, and provenance. Unknown values remain JSON `null` and SQL `NULL`; booleans and numeric size values use typed fields.
+
+The schema stores `architecture_term_sources` separately and indexes architecture, layer, and canonical-operation references. `mappings` continues to distinguish `same_concept_label`, exact/close/broad/narrow/related matches, and other relation types. A populated shared-operation reference supports comparison across architectures while leaving each source-specific mnemonic, encoding, and version independently traceable.
+
+
+### x86 instruction-level catalog import (2026-12-09)
+
+⌖scope → Add instruction-level x86 vocabulary inside the existing candidate seed, without changing the Matrice schema or adding a separate proposal.
+
+▶action → The seed now holds 1,308 distinct-mnemonic concepts with definitions and 1,308 corresponding `machine_isa` term records. Each record represents one valid source form for that mnemonic: `concepts.preferred_label` and `concepts.definition` carry that form's name and source-derived definition; `architecture_terms` carries the mnemonic, representative encoding and operands, source version, source IDs, and a source-row locator in `notes`. The choice prefers a form valid in 64-bit mode where available; otherwise it uses a valid legacy form.
+
+⊗constraint → This is a reduced vocabulary, not a mirror of the 3,595-form source CSV: one representative form per distinct mnemonic is retained and other encoding forms are omitted. At import, the records were `candidate`; the pinned-edition check below now promotes all 1,308 x86 concepts and terms to `evidence_backed` for mnemonic presence only. Term claims stay `partially_verified`; definitions, representative encoding and operands, mode validity, and feature flags remain unchecked field-by-field. All mappings remain `unmapped`, with no canonical operation assigned. The source repository declares MIT, while its README cites Intel SDM Volume 2 without pinning an edition or upstream license; that lineage limitation remains recorded. The CSV row marked invalid in all mode columns (`ARPL`) is excluded.
+
+⤵output → At import, added 1,308 candidate instruction concepts and 1,308 machine-ISA term records. The source corpus and one-off parser remain outside the repository; downloaded content was parsed only as CSV data. Existing ADD/LODS/TDPBSSD operation candidates remain unchanged.
+
+~state → Definitions and operation crosswalks await review; no automation or new data pipeline was added.
+
+
+## Pinned Intel SDM check and x86 import count (2026-12-09)
+
+⌖scope → Verify the x86-csv instruction vocabulary against a pinned official Intel edition and count the terms represented in the Matrice.
+
+▶action → Checked all 1,308 distinct imported mnemonic strings against Intel’s [official Volume 2 instruction reference](https://cdrdv2-public.intel.com/835757/325383-sdm-vol-2abcd.pdf), Order Number 325383-085US, October 2024 (PDF SHA-256 `9e7e8214b2ec35082c10e89c4ca63870a733bf91bf45c76421c6cc722d37b72f`). The manual’s A–Z reference and the separate Xeon Phi Chapter 8 together contain each exact mnemonic token. Each imported x86 term row in `seed.json` records a printed-page locator.
+
+⊗constraint → Promote the 1,308 x86 concepts and term records to `evidence_backed` for mnemonic existence only. Term claims stay `partially_verified`; CSV-derived definitions, representative encodings and operands, mode-validity, and feature annotations remain unchecked field-by-field. Keep all x86 mappings `unmapped` and canonical-operation links null. The unpinned upstream-lineage record remains `unverified`; the cross-check does not establish that the 2021 CSV exactly reproduces or is licensed by this 2024 manual.
+
+⤵output → Use `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix as the imported-term count: **1,308 rows, 1,308 distinct mnemonics, and 1,308 corresponding concepts**. The source CSV instead has 3,595 instruction-form rows and 1,309 raw distinct names; `ARPL` is excluded because all three source mode columns mark its row invalid. The seed-wide total is 1,350 architecture-term rows, so that is not the x86 import count. No separate matrix dataset literally named “Standard Engineering language” was found; the task context identifies the x86-csv import as the intended set, yielding 1,308.
+
+~state → Mnemonic presence is supported by the pinned manual; full field verification and operation mappings remain open. The 13 broad architecture terms and 29 operation-candidate rows retain their existing statuses.

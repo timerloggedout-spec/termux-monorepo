@@ -193,3 +193,16 @@ Route the repo-wide Siglary mandate through the existing Linguist Matrice and ro
 ## TDQS-CI-001 — Read-only TDQS quality-lane coverage
 
 **Status:** executing. Extend the existing Agent Quality Lane to cover TDQS preparation/aggregation: implementation, focused tests, evidence schema, specification, and admission-matrix path filters; compile the focused test, validate schema JSON, and run the deterministic TDQS tests alongside the existing telemetry tests. Acceptance requires the focused commands, repository gate, and Termux smoke to pass. This item does not authorize external rubric evaluation, prompt/tool execution, or acceptance of the broader notation proposal.
+
+
+## NSE-025 — Architecture vocabulary and term crosswalk (candidate-only)
+
+⌖scope → DO keep architecture vocabulary inside the Linguist Matrice.
+
+▶action → DO register Perplexity-supplied architecture terms, labels, resource locators, and candidate concept mappings in the existing seed.
+
+⊗constraint → DO preserve unverified source claims as provisional; keep every imported row `candidate` and each architecture claim `unverified`.
+
+⤵output → DO provide typed architecture-term fields for architecture/layer, mnemonic, encoding, operands, category, source version, scheduling, main memory, compute primitive, ISA size/unit/basis, host dependence, public-ISA claim, and canonical-operation linkage.
+
+~state → DO hold promotion and any separate proposal until the owner supplies the remaining mappings; validate through the existing matrix validator, focused unit tests, and SQLite schema validation.

@@ -129,3 +129,19 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+### Candidate architecture vocabulary extension (2026-12-09)
+
+- NSE-025 registers the scoped addition inside the existing Linguist Matrice: 16 candidate concepts, 18 candidate labels, 4 candidate mappings, 13 architecture-term records, and 19 source records.
+- Provenance anchor: the user-supplied Perplexity resource-map export and its [hosted thread](https://www.perplexity.ai/search/1e41560c-b989-4a81-872a-65bb6369c127). Imported source claims and locators remain `unverified` pending source-level review.
+- `architecture_terms` and `architecture_term_sources` add typed architecture/layer, instruction, provenance, and comparison fields; nullable `canonical_operation_concept_id` provides a future shared-operation anchor across architectures.
+- Validate only through the existing matrix validator, focused unit tests, and SQLite schema validation. Keep promotion and any separate proposal on hold until the owner supplies the remaining mappings.
+
+
+### Candidate x86 instruction-level expansion (2026-12-09)
+
+- The existing seed adds 1,308 distinct-mnemonic concepts and corresponding machine-ISA term records, with definitions, one representative valid encoding/operand form, and source-row locators.
+- Provenance is pinned to `GregoryComer/x86-csv` commit `c638bbbaa17f0c81abaa7e84a968335c985542fa`; the repository declares MIT. Its README cites Intel SDM Volume 2 but does not identify the exact manual edition or upstream licensing, so that lineage remains unverified.
+- All new instruction claims remain candidate/unverified and unmapped; the complete source corpus and one-off parser remain outside the repository. No automation or schema expansion was added.
+- Run only the existing matrix validator, focused test file, and SQLite schema validation for this scoped update.

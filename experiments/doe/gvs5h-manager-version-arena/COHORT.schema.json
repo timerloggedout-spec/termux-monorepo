@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/experiments/doe/gvs5h-manager-version-arena/COHORT.schema.json",
+  "title": "GVS5H Manager Version Arena Frozen Cohort",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cohort_state",
+    "randomization_seed",
+    "repetitions",
+    "tasks",
+    "manager_instances",
+    "worker_instances"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gvs5h-manager-cohort/v1"
+    },
+    "cohort_state": {
+      "enum": [
+        "template",
+        "frozen"
+      ]
+    },
+    "cohort_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "candidate_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "randomization_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "repetitions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "capability_class",
+          "task_ref",
+          "task_sha256",
+          "required_specialties",
+          "task_family",
+          "difficulty_stratum"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability_class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "required_specialties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "task_family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "difficulty_stratum": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "manager_instances": {
+      "type": "object",
+      "properties": {
+        "incumbent-native": {
+          "$ref": "#/$defs/instance"
+        },
+        "gvs5h-ledger-v1": {
+          "$ref": "#/$defs/instance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "worker_instances": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/instance"
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "sha256"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "environment_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tool_inventory_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manager_policy_artifacts": {
+      "type": "object",
+      "properties": {
+        "incumbent-native": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "sha256"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "gvs5h-ledger-v1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "sha256"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_clock_seconds",
+        "total_tokens",
+        "tool_calls",
+        "cost"
+      ],
+      "properties": {
+        "wall_clock_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "manager_inference_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "ref",
+        "sha256"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "instance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "system_prompt",
+        "tools",
+        "role",
+        "moniker",
+        "context",
+        "instance_key"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_prompt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "tools": {
+          "$ref": "#/$defs/artifact"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moniker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance_key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "sha256"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "cohort_state": {
+            "const": "frozen"
+          }
+        },
+        "required": [
+          "cohort_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "cohort_id",
+          "baseline_sha",
+          "candidate_sha",
+          "rubric",
+          "environment_fingerprint",
+          "tool_inventory_sha256",
+          "manager_policy_artifacts",
+          "resource_ceiling",
+          "manager_inference_settings"
+        ],
+        "properties": {
+          "tasks": {
+            "minItems": 1
+          },
+          "manager_instances": {
+            "required": [
+              "incumbent-native",
+              "gvs5h-ledger-v1"
+            ]
+          },
+          "worker_instances": {
+            "minProperties": 1
+          },
+          "manager_policy_artifacts": {
+            "required": [
+              "incumbent-native",
+              "gvs5h-ledger-v1"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -248,21 +248,22 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 44,
+      "known_classifications": 54,
       "classification_counts": {
-        "COMPLETE-LANDED": 18,
-        "COMPLETE-UNLANDED": 10,
-        "INCOMPLETE": 6,
-        "RENDER-BLOCKED": 10,
-        "UNKNOWN": 456
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 18,
+        "INCOMPLETE": 8,
+        "RENDER-BLOCKED": 13,
+        "UNKNOWN": 446
       },
       "unknown_reason": "Title/date inventory establishes session existence; 475 rows lack a preserved prior classification or joined session/artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 456,
-      "latest_join_batch": "per-session-join-batches-2-3",
+      "unknown_count": 446,
+      "latest_join_batch": "per-session-join-batches-4-5a",
       "newly_joined": 10,
-      "duplicate_joins": 1
+      "duplicate_joins": 7,
+      "corrections": 5
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -278,34 +279,45 @@
       "cumulative_after_tab_h": {
         "sends": 27,
         "generations": 26
+      },
+      "latest_join_request": {
+        "send_number": 32,
+        "generation_number": 31,
+        "cumulative_after_current": {
+          "sends": 32,
+          "generations": 31
+        }
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-12-06_to_2026-12-05",
+      "date": "2026-12-04_to_2026-12-03_batch-5a",
       "observed_snapshot": "2026-12-09",
-      "joins": 11,
+      "joins": 17,
       "newly_joined": 10,
-      "duplicate_joins": 1,
-      "corrections": 1,
+      "duplicate_joins": 7,
+      "corrections": 5,
       "classification_counts": {
-        "COMPLETE-LANDED": 18,
-        "COMPLETE-UNLANDED": 10,
-        "INCOMPLETE": 6,
-        "RENDER-BLOCKED": 10,
-        "UNKNOWN": 456
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 18,
+        "INCOMPLETE": 8,
+        "RENDER-BLOCKED": 13,
+        "UNKNOWN": 446
       },
-      "batch2": {
-        "date": "2026-12-06",
-        "joins": 5,
-        "newly_joined": 4,
-        "duplicate_joins": 1
+      "batch4": {
+        "date": "2026-12-04",
+        "joins": 7,
+        "newly_joined": 5,
+        "duplicate_joins": 2,
+        "corrections": 2
       },
-      "batch3": {
-        "date": "2026-12-05",
-        "joins": 6,
-        "newly_joined": 6,
-        "duplicate_joins": 0
-      }
+      "batch5a": {
+        "date": "2026-12-03_first_10_of_20",
+        "joins": 10,
+        "newly_joined": 5,
+        "duplicate_joins": 5,
+        "corrections": 3
+      },
+      "pages_linkage_updates": 1
     },
     "per_session_join_batch_history": [
       {
@@ -348,13 +360,43 @@
           "newly_joined": 6,
           "duplicate_joins": 0
         }
+      },
+      {
+        "date": "2026-12-04_to_2026-12-03_batch-5a",
+        "observed_snapshot": "2026-12-09",
+        "joins": 17,
+        "newly_joined": 10,
+        "duplicate_joins": 7,
+        "corrections": 5,
+        "classification_counts": {
+          "COMPLETE-LANDED": 15,
+          "COMPLETE-UNLANDED": 18,
+          "INCOMPLETE": 8,
+          "RENDER-BLOCKED": 13,
+          "UNKNOWN": 446
+        },
+        "batch4": {
+          "date": "2026-12-04",
+          "joins": 7,
+          "newly_joined": 5,
+          "duplicate_joins": 2,
+          "corrections": 2
+        },
+        "batch5a": {
+          "date": "2026-12-03_first_10_of_20",
+          "joins": 10,
+          "newly_joined": 5,
+          "duplicate_joins": 5,
+          "corrections": 3
+        },
+        "pages_linkage_updates": 1
       }
     ],
     "latest_request_accounting": {
-      "fleet_send": 30,
-      "generation": 29,
-      "cumulative_sends": 30,
-      "cumulative_generations": 29,
+      "fleet_send": 32,
+      "generation": 31,
+      "cumulative_sends": 32,
+      "cumulative_generations": 31,
       "quota_notice": "none observed"
     }
   },
@@ -1178,12 +1220,16 @@
       "label": "Provider compounding waves",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6018",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6018",
+        "repository": "timerloggedout-spec/termux-monorepo",
         "state": "open",
-        "branch": "chatgpt/compounding-wiring-expansion",
-        "head_sha": "9ce2869d8e43375786edb5183ca5feb12f37598b"
+        "merged": false,
+        "mergeable": false,
+        "head": "chatgpt/compounding-wiring-expansion",
+        "head_sha": "9ce2869d8e43375786edb5183ca5feb12f37598b",
+        "merge_commit_sha": "1caeb4026ea084c82ae781bf1a742d45fc765163"
       }
     },
     {
@@ -1279,76 +1325,91 @@
     {
       "id": "pr:6026",
       "type": "pr",
-      "label": "Wager feed freshness",
+      "label": "Wager feeds",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026",
-        "state": "open",
-        "branch": "chatgpt/wager-feeds-5987",
-        "head_sha": "0beac00f7e7ee75e30d2e4f86397996fbcfa199a",
-        "merged": false,
-        "mergeable": true,
-        "head": "chatgpt/wager-feeds-5987",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "merge_commit_sha": null
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head": "chatgpt/wager-feeds-5987",
+        "head_sha": "0beac00f7e7ee75e30d2e4f86397996fbcfa199a",
+        "merge_commit_sha": "3bec81294c8ed2ff6bda663d221bd137b5245874"
       }
     },
     {
       "id": "pr:6027",
       "type": "pr",
-      "label": "Workflow receipt poster",
+      "label": "QUE receipt poster",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6027",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6027",
+        "repository": "timerloggedout-spec/termux-monorepo",
         "state": "open",
-        "branch": "chatgpt/que-6014-receipt-poster",
-        "head_sha": "759d8c91c617dc6eb32a7899bdb2f2950afcbdfc"
+        "merged": false,
+        "mergeable": false,
+        "head": "chatgpt/que-6014-receipt-poster",
+        "head_sha": "759d8c91c617dc6eb32a7899bdb2f2950afcbdfc",
+        "merge_commit_sha": null
       }
     },
     {
       "id": "pr:6028",
       "type": "pr",
-      "label": "Environment Stats first implementation",
+      "label": "QUE #6012 first implementation superseded",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6028",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6028",
-        "state": "closed-unmerged",
-        "branch": "build/issue-6012",
-        "head_sha": "9919d625f038c2fc572be14fad770aa2ac2adc77"
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": false,
+        "mergeable": false,
+        "head": "build/issue-6012",
+        "head_sha": "9919d625f038c2fc572be14fad770aa2ac2adc77",
+        "merge_commit_sha": "23eee6003edbb1edaa760b9774b610f60ba82a3f"
       }
     },
     {
       "id": "pr:6029",
       "type": "pr",
-      "label": "Environment Stats replacement",
+      "label": "QUE #6012 telemetry",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6029",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6029",
+        "repository": "timerloggedout-spec/termux-monorepo",
         "state": "open",
-        "branch": "chatgpt/que-6012-telemetry",
-        "head_sha": "f2e56e3e4b16fa34aeb56492b71e43971bf83f08"
+        "merged": false,
+        "mergeable": false,
+        "head": "chatgpt/que-6012-telemetry",
+        "head_sha": "f2e56e3e4b16fa34aeb56492b71e43971bf83f08",
+        "merge_commit_sha": null
       }
     },
     {
       "id": "pr:6032",
       "type": "pr",
-      "label": "Execution-route schema",
+      "label": "QUE #6010 execution-route schema",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6032",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6032",
+        "repository": "timerloggedout-spec/termux-monorepo",
         "state": "open",
-        "branch": "feat/que-6010-execution-route-schema",
-        "head_sha": "e48e8b86cc98af5e7e75d3afa195360734f6b8eb"
+        "merged": false,
+        "mergeable": false,
+        "head": "feat/que-6010-execution-route-schema",
+        "head_sha": "e48e8b86cc98af5e7e75d3afa195360734f6b8eb",
+        "merge_commit_sha": null
       }
     },
     {
@@ -1368,15 +1429,19 @@
     {
       "id": "pr:6033",
       "type": "pr",
-      "label": "Thinking Styles v3",
+      "label": "Thinking Styles TSO-001",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6033",
       "confidence": "verified",
-      "observed_at": "2026-12-08T20:48:43Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6033",
-        "state": "merged",
-        "branch": "feat/adaptive-thinking-style-orchestration-20261203-r3",
-        "head_sha": "5bb2b28cee29d129417107aced8e6e90a98bd2f8"
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "head": "feat/adaptive-thinking-style-orchestration-20261203-r3",
+        "head_sha": "5bb2b28cee29d129417107aced8e6e90a98bd2f8",
+        "merge_commit_sha": "97be5ffcb023146b46cd63f47e188b046ea34f2b"
       }
     },
     {
@@ -1462,20 +1527,18 @@
     {
       "id": "pr:moneyball-74",
       "type": "pr",
-      "label": "Wager pools feed generation",
+      "label": "Moneyball Wager Feeds validation",
       "source_url": "https://github.com/timerloggedout-spec/moneyball/pull/74",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/moneyball/pull/74",
-        "state": "open",
-        "branch": "chatgpt/wager-feeds-5987",
-        "head_sha": "61798534ec933289867e25b394c359faa49708ff",
-        "merged": false,
-        "mergeable": false,
-        "head": "chatgpt/wager-feeds-5987",
         "repository": "timerloggedout-spec/moneyball",
-        "merge_commit_sha": null
+        "state": "open",
+        "merged": false,
+        "head": "chatgpt/wager-feeds-5987",
+        "head_sha": "61798534ec933289867e25b394c359faa49708ff",
+        "merge_commit_sha": "74e9fc3013f9584e246dc6ff11f00f535fac54ad"
       }
     },
     {
@@ -1781,19 +1844,18 @@
     {
       "id": "pr:6065",
       "type": "pr",
-      "label": "Pages #6011 monorepo evidence snapshot",
+      "label": "GitHub Pages monorepo repair",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
-        "state": "merged",
-        "branch": "chatgpt/pages-6011-repair",
-        "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
         "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
         "merged": true,
         "mergeable": false,
         "head": "chatgpt/pages-6011-repair",
+        "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
         "merge_commit_sha": "21d79e0890fc474c46a35639fbfa2cec4f56ab75"
       }
     },
@@ -2205,20 +2267,18 @@
     {
       "id": "pr:5779",
       "type": "pr",
-      "label": "feat(research-astute): establish domain controller and collection bootstrap",
+      "label": "Estado BlackSmith PR 5779",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
+        "repository": "timerloggedout-spec/termux-monorepo",
         "state": "closed",
         "merged": false,
-        "closed_at": "2026-11-25T14:51:10Z",
-        "user_reported_close_date": "2026-12-06",
-        "branch": "feat/research-astute-observatory-domain-control-20261122",
-        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c",
-        "title": "feat(research-astute): establish domain controller and collection bootstrap",
-        "mergeable": false,
+        "mergeable": true,
         "head": "feat/research-astute-observatory-domain-control-20261122",
+        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c",
         "merge_commit_sha": "ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6"
       }
     },
@@ -3120,15 +3180,18 @@
         "session_uuid_confidence": "owner-supplied-uuid",
         "linked_artifacts": [
           "pr:6065",
-          "pr:org-pages-56",
+          "pr:6082",
+          "pr:pages-56",
           "issue:1588"
         ],
-        "primary_artifact": "pr:6065",
+        "primary_artifact": "pr:6082",
         "join_batch": "per-session-join-batch-1",
         "join_type": "DUPLICATE",
         "prior_classification": "COMPLETE-LANDED",
         "join_evidence": "Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED.",
-        "classification_observed_at": "2026-12-09"
+        "classification_observed_at": "2026-12-09",
+        "linkage_update": "PR #6082 follow-up added; class remains COMPLETE-UNLANDED because #6082 and Pages #56 remain open.",
+        "linkage_observed_at": "2026-12-09"
       }
     },
     {
@@ -3556,340 +3619,529 @@
       "id": "session:census-tab-h-032",
       "type": "session",
       "label": "Research integration plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13bec7-6474-83e8-b922-82eee784ce14",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Research integration plan",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 32,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13bec7-6474-83e8-b922-82eee784ce14",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6046"
+        ],
+        "primary_artifact": "pr:6046",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Automata LINQ Cloud research/integration plan; branch docs/automata-linq-research-cell-integration-20261204, head 6cad01ba123244da8270ee0bb206e4dfe8680bde, 9 files, 322 additions, 2 commits. Devin Review, production ledger and smoke regression passed; Termux smoke in progress, repo gate/proposal lifecycle queued, Vercel rate-limit failure. #6046 open/unmerged.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-033",
       "type": "session",
       "label": "Research The Reporting Hub",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13bd52-7b04-83e8-96a1-d679188046f0",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Research The Reporting Hub",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 33,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13bd52-7b04-83e8-96a1-d679188046f0",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Advisory research complete in-chat: Power BI distribution, embedded analytics, acquisition/investment diligence. No repository artifact or PR.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-034",
       "type": "session",
       "label": "Workflow methodology harvest",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b1314d4-6790-83e8-959e-dc1597b9a500",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Workflow methodology harvest",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 34,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b1314d4-6790-83e8-959e-dc1597b9a500",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6045"
+        ],
+        "primary_artifact": "pr:6045",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Visual Artifact Workflow skill/spec/source harvested and proposal registered; candidate head f6911f1bfb2b992e329a9dd8269a3ecec7dab057. Devin Review passed; DO Statement Style running; repo gate, Termux smoke, proposal lifecycle and Skill Quality Lane queued. #6045 open/unmerged; master advanced since branch base.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-035",
       "type": "session",
       "label": "Branch · Branch · Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b128fd5-a668-83e8-ad43-faf7033b7286",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Branch · Branch · Thinking Styles for Termux Repo",
         "occurrence": 1,
-        "classification": "RENDER-BLOCKED",
-        "classification_basis": "preserved prior class; candidate title mapping",
-        "classification_mapping_confidence": "candidate",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact UUID resolves prior candidate identity; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 35,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b128fd5-a668-83e8-ad43-faf7033b7286",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6039",
+          "pr:6037",
+          "pr:6033",
+          "pr:6035"
+        ],
+        "primary_artifact": "pr:6039",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "RENDER-BLOCKED",
+        "join_evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-036",
       "type": "session",
       "label": "Branch · Estado BlackSmith PR 5779",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b1202ee-0de8-83e8-8c87-baa9fc761a96",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Branch · Estado BlackSmith PR 5779",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 36,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b1202ee-0de8-83e8-8c87-baa9fc761a96",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:5779"
+        ],
+        "primary_artifact": "pr:5779",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Supplied session title is “Branch · Estado BlackSmith PR 5779 Continue”; census row omits final “Continue”. Date, unique branch continuation, UUID and parent relationship resolve the title variant. Body failed to render after 3 checks + 1 reload. #5779 closed/unmerged.",
+        "classification_observed_at": "2026-12-09",
+        "supplied_session_title": "Branch · Estado BlackSmith PR 5779 Continue"
       }
     },
     {
       "id": "session:census-tab-h-037",
       "type": "session",
       "label": "Branch · Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11e46b-e544-83e8-983a-4c15df476baf",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Branch · Thinking Styles for Termux Repo",
         "occurrence": 1,
-        "classification": "RENDER-BLOCKED",
-        "classification_basis": "preserved prior class; candidate title mapping",
-        "classification_mapping_confidence": "candidate",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact UUID resolves prior candidate identity; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 37,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11e46b-e544-83e8-983a-4c15df476baf",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6039",
+          "pr:6037",
+          "pr:6033",
+          "pr:6035"
+        ],
+        "primary_artifact": "pr:6039",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "RENDER-BLOCKED",
+        "join_evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-038",
       "type": "session",
       "label": "Branch · Branch · Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11f60d-a278-83e8-87a1-c4983e967c10",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-04",
         "title": "Branch · Branch · Thinking Styles for Termux Repo",
         "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 38,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11f60d-a278-83e8-87a1-c4983e967c10",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6039"
+        ],
+        "primary_artifact": "pr:6039",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Second same-title occurrence; body failed to render after 3 checks + 1 reload; page showed Context window full. TSO workstream/#6039 linkage inferred from sibling sessions, not directly observed. Max-length session.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-039",
       "type": "session",
       "label": "Research Perplexity Metrics",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d5c72-2c9c-83e8-a968-a6b7f0d49be5",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Research Perplexity Metrics",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 39,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d5c72-2c9c-83e8-a968-a6b7f0d49be5",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "First Perplexity research turn completed in-chat. Second turn remained generating after 120+ seconds with Stop button present; activity list still processing metrics, schemas, docs, tests, CI workflows and Wolfram validation. No final receipt or PR observed. Preserve in-flight turn; INCOMPLETE.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-040",
       "type": "session",
       "label": "Estado BlackSmith PR 5779",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d8590-5300-83e8-9082-60dfae4bcb2c",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Estado BlackSmith PR 5779",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 40,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d8590-5300-83e8-9082-60dfae4bcb2c",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:5779"
+        ],
+        "primary_artifact": "pr:5779",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Body failed to render after 3 checks + 1 reload; title/PR linkage only. #5779 closed/unmerged. Parent of Dec 4 Branch · Estado BlackSmith PR 5779 Continue.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-041",
       "type": "session",
       "label": "Branch · Wire Gemini Decision Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11fe85-f59c-83e8-8599-c200fc8deac7",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Branch · Wire Gemini Decision Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 41,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11fe85-f59c-83e8-8599-c200fc8deac7",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Body failed to render after 3 checks + 1 reload; no PR/subtitle linkage observed. Child execution branch of Dec 3 Wire Gemini Decision Integration.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-042",
       "type": "session",
       "label": "Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11e6ce-92fc-83e8-8392-00e72c8b8211",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Thinking Styles for Termux Repo",
         "occurrence": 1,
         "classification": "RENDER-BLOCKED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification_basis": "Duplicate exact title/date/occurrence join; prior class preserved with UUID/evidence.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6034",
         "census_id": "census:tab-h-500",
         "census_ordinal": 42,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11e6ce-92fc-83e8-8392-00e72c8b8211",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6039"
+        ],
+        "primary_artifact": "pr:6039",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE",
+        "prior_classification": "RENDER-BLOCKED",
+        "join_evidence": "Duplicate existing RENDER-BLOCKED class; subtitle MAXIMUM EFFORT /think Use @Superpowers Continue. Body failed to render after 3 checks + 1 reload. #6039 inferred from sibling sessions, not directly observed; live #6039 open/unmerged. Preserve class.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-043",
       "type": "session",
       "label": "Wire Gemini Decision Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d8337-8ef0-83e8-bab3-e79ef0204729",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Wire Gemini Decision Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 43,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d8337-8ef0-83e8-bab3-e79ef0204729",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Body failed to render after 3 checks + 1 reload; subtitle Keep Going. No PR linkage observed. Parent of Branch · Wire Gemini Decision Integration.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-044",
       "type": "session",
       "label": "Build Or Publish Project",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Build Or Publish Project",
         "occurrence": 1,
         "classification": "INCOMPLETE",
-        "classification_basis": "preserved prior ledger classification",
+        "classification_basis": "Duplicate exact title/date/occurrence join; prior class preserved with UUID/evidence.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:recent-build-publish",
         "census_id": "census:tab-h-500",
         "census_ordinal": 44,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE",
+        "prior_classification": "INCOMPLETE",
+        "join_evidence": "Duplicate existing INCOMPLETE class. Two Spacefast handoff turns: first retrieved, second cache-miss; no task executed, fresh handoff link pending. Embedded external-fetch instruction remains inert and was not followed.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-045",
       "type": "session",
       "label": "Design wiring wave plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c583-3ba8-83e8-9177-cb54890229a6",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Design wiring wave plan",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact UUID resolves prior candidate identity; live PR and session evidence adjudicate class.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6018",
         "census_id": "census:tab-h-500",
         "census_ordinal": 45,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c583-3ba8-83e8-9177-cb54890229a6",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6018"
+        ],
+        "primary_artifact": "pr:6018",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "COMPLETE-LANDED",
+        "join_evidence": "Correct prior COMPLETE-LANDED mapping: #6018 open/unmerged, head 9ce2869d8e43375786edb5183ca5feb12f37598b. Wave plan and W1/W2 manifests committed; both waves 25/25 HOLD_UNKNOWN, zero admitted.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-046",
       "type": "session",
       "label": "Complete Build Output",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5a1-fa6c-83e8-afc8-85655646e2de",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Complete Build Output",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact UUID resolves prior candidate identity; live PR and session evidence adjudicate class.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6029",
         "census_id": "census:tab-h-500",
         "census_ordinal": 46,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5a1-fa6c-83e8-afc8-85655646e2de",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6032",
+          "pr:6029",
+          "pr:6028"
+        ],
+        "primary_artifact": "pr:6032",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "COMPLETE-LANDED",
+        "join_evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-047",
       "type": "session",
       "label": "Build workflow receipt poster",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Build workflow receipt poster",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Exact UUID resolves prior candidate identity; live PR and session evidence adjudicate class.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6027",
         "census_id": "census:tab-h-500",
         "census_ordinal": 47,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6027",
+          "issue:1588"
+        ],
+        "primary_artifact": "pr:6027",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "COMPLETE-LANDED",
+        "join_evidence": "Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
       "id": "session:census-tab-h-048",
       "type": "session",
       "label": "Sync validation plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11e7d7-4f10-83e8-b540-c524963a2345",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Sync validation plan",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Exact census row UUID join; live PR and session evidence adjudicate class.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 48,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11e7d7-4f10-83e8-b540-c524963a2345",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6026",
+          "pr:moneyball-74",
+          "issue:5987"
+        ],
+        "primary_artifact": "pr:6026",
+        "join_batch": "per-session-join-batches-4-5a",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked.",
+        "classification_observed_at": "2026-12-09"
       }
     },
     {
@@ -13137,6 +13389,131 @@
         "head_sha": "3a0410ba1c6f5329d655c13a0262b13e75c78c45",
         "merge_commit_sha": "66dd43309ad28c98e4fb3b51f74940fa4f396b36"
       }
+    },
+    {
+      "id": "pr:6035",
+      "type": "pr",
+      "label": "TSO-001 merge receipt superseded",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6035",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6035",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": false,
+        "mergeable": false,
+        "head": "docs/tso001-merge-receipt-20261203",
+        "head_sha": "23f70d399450a6fbea203dbef0f167f8a0435883",
+        "merge_commit_sha": "d97c73348d590d869482c5753a20a2c6faa5e10e"
+      }
+    },
+    {
+      "id": "pr:6037",
+      "type": "pr",
+      "label": "TSO-001 closeout",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6037",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6037",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "head": "docs/tso001-closeout-20261203-r2",
+        "head_sha": "cf1d1af23c8b7a92a19bb49425c36c3b58234d62",
+        "merge_commit_sha": "ddd4330b477d62f9ac5e05e8d97de3438434e521"
+      }
+    },
+    {
+      "id": "pr:6039",
+      "type": "pr",
+      "label": "Thinking Styles TSO-002",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6039",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6039",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head": "feat/tso002-brain-strategy-adapter-20261203",
+        "head_sha": "af74a204849e429c36061ba138a49442ea2ad9a8",
+        "merge_commit_sha": "df3bf8fbedea29521b700bbbe772aceaa17d79b1"
+      }
+    },
+    {
+      "id": "pr:6045",
+      "type": "pr",
+      "label": "Visual Artifact Workflow harvest",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6045",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6045",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head": "feat/visual-artifact-workflow-20261204",
+        "head_sha": "f6911f1bfb2b992e329a9dd8269a3ecec7dab057",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:6046",
+      "type": "pr",
+      "label": "Automata LINQ Cloud research plan",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6046",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6046",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head": "docs/automata-linq-research-cell-integration-20261204",
+        "head_sha": "6cad01ba123244da8270ee0bb206e4dfe8680bde",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:6082",
+      "type": "pr",
+      "label": "GitHub Pages CLAUDE projection follow-up",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6082",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6082",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "head": "fix/pages-6011-gate-parity-20261209",
+        "head_sha": "05d32fc7752e9c5a61d49e8e1818a50ed13aea52",
+        "merge_commit_sha": "26658838b434b7ee05dfe262d2acd9859dbe43a0"
+      }
+    },
+    {
+      "id": "pr:pages-56",
+      "type": "pr",
+      "label": "GitHub Pages site repair",
+      "source_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
+        "repository": "timerloggedout-spec/timerloggedout-spec.github.io",
+        "state": "open",
+        "merged": false,
+        "head": "chatgpt/pages-6011-repair",
+        "head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
+        "mergeable": false
+      }
     }
   ],
   "edges": [
@@ -21829,6 +22206,374 @@
       "observed_at": "2026-12-09",
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/f6a51eef5dbddba29d415e83119245987c3ec1ea",
       "evidence": "Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending."
+    },
+    {
+      "source": "session:census-tab-h-032",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Automata LINQ Cloud research/integration plan; branch docs/automata-linq-research-cell-integration-20261204, head 6cad01ba123244da8270ee0bb206e4dfe8680bde, 9 files, 322 additions, 2 commits. Devin Review, production ledger and smoke regression passed; Termux smoke in progress, repo gate/proposal lifecycle queued, Vercel rate-limit failure. #6046 open/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-032",
+      "target": "pr:6046",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Automata LINQ Cloud research/integration plan; branch docs/automata-linq-research-cell-integration-20261204, head 6cad01ba123244da8270ee0bb206e4dfe8680bde, 9 files, 322 additions, 2 commits. Devin Review, production ledger and smoke regression passed; Termux smoke in progress, repo gate/proposal lifecycle queued, Vercel rate-limit failure. #6046 open/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-033",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Advisory research complete in-chat: Power BI distribution, embedded analytics, acquisition/investment diligence. No repository artifact or PR."
+    },
+    {
+      "source": "session:census-tab-h-034",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Visual Artifact Workflow skill/spec/source harvested and proposal registered; candidate head f6911f1bfb2b992e329a9dd8269a3ecec7dab057. Devin Review passed; DO Statement Style running; repo gate, Termux smoke, proposal lifecycle and Skill Quality Lane queued. #6045 open/unmerged; master advanced since branch base."
+    },
+    {
+      "source": "session:census-tab-h-034",
+      "target": "pr:6045",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Visual Artifact Workflow skill/spec/source harvested and proposal registered; candidate head f6911f1bfb2b992e329a9dd8269a3ecec7dab057. Devin Review passed; DO Statement Style running; repo gate, Termux smoke, proposal lifecycle and Skill Quality Lane queued. #6045 open/unmerged; master advanced since branch base."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "pr:6039",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "pr:6037",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "pr:6033",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "pr:6035",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID resolves prior candidate mapping. TSO-002 hardened candidate 5029383fe084e004fe9fbc7a6b448eb904a8f3ce; 14 commits/12 files, branch 0 behind master; Brain CI cargo check/test/Clippy passed both toolchains, 7→8 tests. Exact-head reruns and owner approval pending; B160V DEGRADED. #6039 open/unmerged; #6037 merged at ddd4330b477d62f9ac5e05e8d97de3438434e521; #6033 merged at 97be5ffcb023146b46cd63f47e188b046ea34f2b; #6035 closed unmerged. Exact session receipt resolves candidate RENDER-BLOCKED mapping."
+    },
+    {
+      "source": "session:census-tab-h-036",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Supplied session title is “Branch · Estado BlackSmith PR 5779 Continue”; census row omits final “Continue”. Date, unique branch continuation, UUID and parent relationship resolve the title variant. Body failed to render after 3 checks + 1 reload. #5779 closed/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-036",
+      "target": "pr:5779",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Supplied session title is “Branch · Estado BlackSmith PR 5779 Continue”; census row omits final “Continue”. Date, unique branch continuation, UUID and parent relationship resolve the title variant. Body failed to render after 3 checks + 1 reload. #5779 closed/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-037",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
+    },
+    {
+      "source": "session:census-tab-h-037",
+      "target": "pr:6039",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
+    },
+    {
+      "source": "session:census-tab-h-037",
+      "target": "pr:6037",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
+    },
+    {
+      "source": "session:census-tab-h-037",
+      "target": "pr:6033",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
+    },
+    {
+      "source": "session:census-tab-h-037",
+      "target": "pr:6035",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Exact UUID/session receipt resolves prior candidate mapping. Parent TSO-002 workstream; TSO-001 landed via #6033. TSO-002 candidate head 2ab17cc2 in #6039; Brain CI passed both toolchains, 7 tests; exact-head reruns/owner disposition pending. #6039 open/unmerged; #6037/#6033 merged; #6035 closed unmerged. Correct candidate RENDER-BLOCKED mapping to COMPLETE-UNLANDED."
+    },
+    {
+      "source": "session:census-tab-h-038",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Second same-title occurrence; body failed to render after 3 checks + 1 reload; page showed Context window full. TSO workstream/#6039 linkage inferred from sibling sessions, not directly observed. Max-length session."
+    },
+    {
+      "source": "session:census-tab-h-038",
+      "target": "pr:6039",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Second same-title occurrence; body failed to render after 3 checks + 1 reload; page showed Context window full. TSO workstream/#6039 linkage inferred from sibling sessions, not directly observed. Max-length session."
+    },
+    {
+      "source": "session:census-tab-h-039",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "First Perplexity research turn completed in-chat. Second turn remained generating after 120+ seconds with Stop button present; activity list still processing metrics, schemas, docs, tests, CI workflows and Wolfram validation. No final receipt or PR observed. Preserve in-flight turn; INCOMPLETE."
+    },
+    {
+      "source": "session:census-tab-h-040",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body failed to render after 3 checks + 1 reload; title/PR linkage only. #5779 closed/unmerged. Parent of Dec 4 Branch · Estado BlackSmith PR 5779 Continue."
+    },
+    {
+      "source": "session:census-tab-h-040",
+      "target": "pr:5779",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body failed to render after 3 checks + 1 reload; title/PR linkage only. #5779 closed/unmerged. Parent of Dec 4 Branch · Estado BlackSmith PR 5779 Continue."
+    },
+    {
+      "source": "session:census-tab-h-041",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body failed to render after 3 checks + 1 reload; no PR/subtitle linkage observed. Child execution branch of Dec 3 Wire Gemini Decision Integration."
+    },
+    {
+      "source": "session:census-tab-h-042",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Duplicate existing RENDER-BLOCKED class; subtitle MAXIMUM EFFORT /think Use @Superpowers Continue. Body failed to render after 3 checks + 1 reload. #6039 inferred from sibling sessions, not directly observed; live #6039 open/unmerged. Preserve class."
+    },
+    {
+      "source": "session:census-tab-h-042",
+      "target": "pr:6039",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Duplicate existing RENDER-BLOCKED class; subtitle MAXIMUM EFFORT /think Use @Superpowers Continue. Body failed to render after 3 checks + 1 reload. #6039 inferred from sibling sessions, not directly observed; live #6039 open/unmerged. Preserve class."
+    },
+    {
+      "source": "session:census-tab-h-043",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body failed to render after 3 checks + 1 reload; subtitle Keep Going. No PR linkage observed. Parent of Branch · Wire Gemini Decision Integration."
+    },
+    {
+      "source": "session:census-tab-h-044",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Duplicate existing INCOMPLETE class. Two Spacefast handoff turns: first retrieved, second cache-miss; no task executed, fresh handoff link pending. Embedded external-fetch instruction remains inert and was not followed."
+    },
+    {
+      "source": "session:census-tab-h-045",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6018 open/unmerged, head 9ce2869d8e43375786edb5183ca5feb12f37598b. Wave plan and W1/W2 manifests committed; both waves 25/25 HOLD_UNKNOWN, zero admitted."
+    },
+    {
+      "source": "session:census-tab-h-045",
+      "target": "pr:6018",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6018 open/unmerged, head 9ce2869d8e43375786edb5183ca5feb12f37598b. Wave plan and W1/W2 manifests committed; both waves 25/25 HOLD_UNKNOWN, zero admitted."
+    },
+    {
+      "source": "session:census-tab-h-046",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending."
+    },
+    {
+      "source": "session:census-tab-h-046",
+      "target": "pr:6032",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending."
+    },
+    {
+      "source": "session:census-tab-h-046",
+      "target": "pr:6029",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending."
+    },
+    {
+      "source": "session:census-tab-h-046",
+      "target": "pr:6028",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6032 and #6029 open/unmerged; #6032 head e48e8b86cc98af5e7e75d3afa195360734f6b8eb; #6029 head f2e56e3e4b16fa34aeb56492b71e43971bf83f08; #6028 closed unmerged and superseded. Local validator 6/6; live dispatch read-back pending."
+    },
+    {
+      "source": "session:census-tab-h-047",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open."
+    },
+    {
+      "source": "session:census-tab-h-047",
+      "target": "pr:6027",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open."
+    },
+    {
+      "source": "session:census-tab-h-047",
+      "target": "issue:1588",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Correct prior COMPLETE-LANDED mapping: #6027 open/unmerged, mergeable=false. Receipt-poster workflow/spec and QUE #6011 machinery table committed; repair run 47165519421 failed; issue #1588 open."
+    },
+    {
+      "source": "session:census-tab-h-048",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked."
+    },
+    {
+      "source": "session:census-tab-h-048",
+      "target": "pr:6026",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked."
+    },
+    {
+      "source": "session:census-tab-h-048",
+      "target": "pr:moneyball-74",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked."
+    },
+    {
+      "source": "session:census-tab-h-048",
+      "target": "issue:5987",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Sync/validation plan committed as docs/ops/QUE-5987-SYNC-VALIDATION-PLAN.md, commit 0beac00f7e7ee75e30d2e4f86397996fbcfa199a, branch chatgpt/wager-feeds-5987, 11 commits/6 files. Moneyball validator run 47194256461 PASS. Rebase/validation pending due GitHub DNS failure. #6026 and Moneyball #74 open/unmerged; QUE #5987 linked."
+    },
+    {
+      "source": "session:census-tab-h-035",
+      "target": "session:census-tab-h-037",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Dec 4 Thinking Styles child session; parent UUID 6b11e46b-e544-83e8-983a-4c15df476baf."
+    },
+    {
+      "source": "session:census-tab-h-036",
+      "target": "session:census-tab-h-040",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Dec 4 Estado BlackSmith continuation of Dec 3 parent; title variant disclosed."
+    },
+    {
+      "source": "session:census-tab-h-041",
+      "target": "session:census-tab-h-043",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Dec 3 Gemini Decision Integration branch continuation."
+    },
+    {
+      "source": "session:census-tab-h-018",
+      "target": "pr:6082",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Follow-up Pages gate-parity PR open/unmerged at 05d32fc7752e9c5a61d49e8e1818a50ed13aea52."
+    },
+    {
+      "source": "session:census-tab-h-018",
+      "target": "pr:pages-56",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Cross-repository Pages site PR open/unmerged."
+    },
+    {
+      "source": "session:census-tab-h-018",
+      "target": "pr:6065",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Preceding monorepo PR merged at 21d79e0890fc474c46a35639fbfa2cec4f56ab75."
     }
   ],
   "adjacency": {

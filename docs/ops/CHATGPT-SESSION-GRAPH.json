@@ -2298,6 +2298,22 @@
       "attributes": {
         "observed_at": "2026-12-09T01:02:00Z"
       }
+    },
+    {
+      "id": "pr:5008",
+      "type": "pull_request",
+      "label": "PR #5008",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5008",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "head_sha": "fa7ccb74",
+        "state": "open",
+        "mergeable": false,
+        "ahead_by": 17,
+        "behind_by": 41771,
+        "observed_at": "2026-12-08"
+      }
     }
   ],
   "edges": [
@@ -3307,6 +3323,30 @@
       "type": "landed-as",
       "confidence": "verified",
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:thinking-styles",
+      "target": "pr:6034",
+      "type": "artifact-associated",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6034",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:que-5646",
+      "target": "pr:6067",
+      "type": "work-artifact",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:pr-5008-monitor",
+      "target": "pr:5008",
+      "type": "monitors",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5008",
       "observed_at": "2026-12-09T01:02:00Z"
     }
   ],

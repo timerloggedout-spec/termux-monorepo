@@ -11246,27 +11246,28 @@
       "Per-session joins Batch 17": 1,
       "Per-session joins Batch 18": 1,
       "Per-session joins Batch 19": 1,
-      "Per-session joins Batch 20": 1
+      "Per-session joins Batch 20": 1,
+      "Per-session joins Batch 21": 1
     },
-    "total": 64,
+    "total": 65,
     "unit": "ChatGPT sends",
-    "generations_total": 62,
-    "provenance": "Operator-supplied fleet send #64 / generation #62; Batch 20 six-session join, row 229 re-open correction, live PR metadata and master ancestry proof.",
+    "generations_total": 63,
+    "provenance": "Operator-supplied fleet send #65 / generation #63; Batch 21 six-session join and live PR metadata.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 63,
-    "pre_current_generations": 61,
+    "pre_current_total_sends": 64,
+    "pre_current_generations": 62,
     "estimates": null,
     "prior_cumulative_sends": 63,
     "prior_cumulative_generations": 61,
-    "cumulative_after_current_sends": 64,
-    "cumulative_after_current_generations": 62,
-    "current_request_send_number": 64,
-    "current_request_generation_number": 62
+    "cumulative_after_current_sends": 65,
+    "cumulative_after_current_generations": 63,
+    "current_request_send_number": 65,
+    "current_request_generation_number": 63
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -11277,10 +11278,10 @@
     "expected_session_scale": 417,
     "classification_counts": {
       "COMPLETE-LANDED": 31,
-      "COMPLETE-UNLANDED": 96,
+      "COMPLETE-UNLANDED": 100,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 45,
-      "UNKNOWN": 283
+      "RENDER-BLOCKED": 47,
+      "UNKNOWN": 277
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -11532,24 +11533,25 @@
     "unknown_count": 283,
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "Operator-supplied fleet send #64 / generation #62; six firsthand UUID joins; live PR metadata and exact master ancestry proof.",
+      "provenance": "Operator-supplied fleet send #65 / generation #63; six firsthand UUID joins; live PR #5459 and PR #6080 metadata.",
       "requests_by_tab": {
         "Per-session joins Batch 12a": 1,
         "Per-session joins Batch 12b": 1,
         "Per-session joins Batch 12c": 1,
         "Per-session joins Batch 12d": 1
       },
-      "pre_current_request_total": 63,
+      "pre_current_request_total": 64,
       "current_request": 1,
-      "cumulative_total": 64,
-      "generations_pre_current": 61,
-      "generations_cumulative": 62,
-      "current_generation": 62,
-      "current_fleet_send": 64,
-      "current_generation_number": 62,
+      "cumulative_total": 65,
+      "generations_pre_current": 62,
+      "generations_cumulative": 63,
+      "current_generation": 63,
+      "current_fleet_send": 65,
+      "current_generation_number": 63,
       "unit": "ChatGPT sends / generations"
     },
-    "latest_join_batch": "per-session-join-batch-20"
+    "latest_join_batch": "per-session-join-batch-20",
+    "session_uuid_observed": 6
   },
   "session_resolutions": [
     {
@@ -11917,6 +11919,60 @@
       "census_row": 235,
       "evidence": "One user turn and one complete reply, Fri Nov 20 08:12. Registered timerloggedout-spec/rust-zero-drift_fork as a first-class DoE subject. Five repository changes landed directly on master: DOE-FAMILY.md, CEEL capability graph, preregistered 16-cell factorial DESIGN.json, README.md operating notes, and sample-protocol alignment. Commit 2e7d5f1b49469158d67f1ba2445de8641c1219e2 is a proven master ancestor (GitHub compare merge_base_commit equals commit). Source inspection, candidate registration, CEEL update and JSON integrity passed; admission, runner, dispatch, results and culling pending. All Rights Reserved; reuse/derivative republication requires written permission. Cargo.toml provenance points to PNWcoastie/rust-zero-drift rather than fork URL.",
       "joined_in": "per-session-join-batch-20"
+    },
+    {
+      "proxy": "Integrate Gemini Quotas",
+      "actual_session_title": "Integrate Gemini Quotas",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 236,
+      "session_uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
+      "evidence": "One user turn and one complete reply, Fri Nov 20 04:21. Architecture and requirements recorded; runtime integration pending. Gemini free-tier quotas require per-model/per-family daily tracking for QDesk/QUE. build-arms.json should track remaining quota in real time. pool-cadence/v1 uses static rotation and lacks dynamic quota tracking; build arms hold one job each, 35 arms cited. Session cited 1,000–1,500 requests/day for Gemini Flash, Pro and Nano-Banana; exact per-model values unverified. Remaining path: dynamic Gemini API model projection → build-arms.json → arm census → pool-cadence/v1 → dispatch executor → QDesk receipts. Related rows 157,167,179,182,80,82,195,198,199,211; PR #5459 draft dependency; issue #5468. First turn Nov 20 04:21; date correction zero.",
+      "joined_in": "per-session-join-batch-21"
+    },
+    {
+      "proxy": "Hackathon discovery update",
+      "actual_session_title": "Hackathon discovery update",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 237,
+      "session_uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
+      "evidence": "One user turn and one complete reply, Fri Nov 20 04:18. Agent Stack 48 C13 registered in coordinator.json; intake proposal directory missing from proposal-registry wiring; OSINT matrix current through Oct 28 and snapshots stale; issue #5565 post-finalization coverage pending; D2 harvest Nov 3 found one relevant event; Agent Stack 48 only surfaced event with Dec 15, 2026 deadline. Issue #5716 created for explicit proposal registration and OSINT refresh. HackAI Dec 7 and AI & Robotics Hackathon Dec 19, 2025 surfaced outside current coordination lanes. QUE/Delphi/MoneyBall full queue lifecycle pending. Related rows 135,137,145,155,207,209,232,239; issues #5716,#5671,#5565. First turn Nov 20 04:18; date correction zero.",
+      "joined_in": "per-session-join-batch-21"
+    },
+    {
+      "proxy": "Quota failure analysis",
+      "actual_session_title": "Quota failure analysis",
+      "classification": "RENDER-BLOCKED",
+      "census_row": 238,
+      "session_uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
+      "evidence": "Three checks plus one reload left only Loading ChatGPT conversation and blank body. Preserve render history and later-reopen opportunity. Quota/pool workstream rows 182 and 236; provider-pool family. Census Nov 20; first-turn date unverified; PR association none observed.",
+      "joined_in": "per-session-join-batch-21"
+    },
+    {
+      "proxy": "Hackathon Build Plan",
+      "actual_session_title": "Hackathon Build Plan",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 239,
+      "session_uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
+      "evidence": "Two user turns and two complete replies; repository writes zero. Turn 1 Fri Nov 20 02:42: Cloud9 × JetBrains C9 ATLAS plan with ATLAS Tactical VALORANT, ATLAS Draft LoL, ATLAS Arena mini game; $25,000 prizes; Jan 12, 2027 deadline; $1,000 AI workflow bonus; RECON → SPEC → BUILD → DATA → VALIDATE → DEPLOY → SUBMIT. Turn 2 defined C9-01 Tactical, C9-02 Draft, C9-03 Arena as separate projects; gate registration → lane selection → eligibility review → taxonomy assignment → approval; each gets Research Proposal → RFP → Delphi cycle. Integration: ops/challenge/coordinator.json, challenge-entry lane manager/sub-coordinator, Research Silo Delphi stovepipes. Parent opportunity-coordination proposal with three dossiers and independently tracked cycles is next. Registration, proposals, RFPs, Delphi cycles and implementation pending. Related rows 135,137,145,155,207,209,232,237; issue #5716 via row 237. First turn Nov 20 02:42; date correction zero.",
+      "joined_in": "per-session-join-batch-21"
+    },
+    {
+      "proxy": "Reconcile Brain Integration",
+      "actual_session_title": "Reconcile Brain Integration",
+      "classification": "RENDER-BLOCKED",
+      "census_row": 240,
+      "session_uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
+      "evidence": "Three checks plus one reload left only Loading ChatGPT conversation and blank body. Preserve render history and later-reopen opportunity. Brain workstream rows 170,171,185,187,189,228. Census Nov 20; first-turn date unverified; PR association none observed.",
+      "joined_in": "per-session-join-batch-21"
+    },
+    {
+      "proxy": "Assess Paper Benefits",
+      "actual_session_title": "Assess Paper Benefits",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 241,
+      "session_uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
+      "evidence": "Two user turns and two complete replies; repository writes zero. DOI 10.1145/3845965.3845969 could not be matched to a verified publication title or abstract in the available searches. First assessment framework: agent orchestration across Gemini/Jules/OpenRouter; measurement across ATES/WTCV/TCV/3L0; OpenTelemetry/provenance/reproducibility; RECON → ACT → WAIT → WATCH → VALIDATE → REPEAT; operational ROI. DoE-pool clarification shifted assessment to marginal gain across pool generation, capability intelligence, selection quality, experiment design, runtime efficiency and learning loop. Provisional priorities: pool intelligence, selection quality, evidence-driven feedback. Paper-specific assessment awaits PDF/title/abstract. Related rows 157,167,179,182,236 and 195,198,199,211. First turn Nov 20 02:01; date correction zero.",
+      "joined_in": "per-session-join-batch-21"
     }
   ],
   "phase5_expansion": {
@@ -12147,15 +12203,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 217,
+    "known_classifications": 223,
     "classification_counts": {
       "COMPLETE-LANDED": 31,
-      "COMPLETE-UNLANDED": 96,
+      "COMPLETE-UNLANDED": 100,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 45,
-      "UNKNOWN": 283
+      "RENDER-BLOCKED": 47,
+      "UNKNOWN": 277
     },
-    "unknown_count": 283,
+    "unknown_count": 277,
     "unknown_basis": "295 census sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -12164,13 +12220,13 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-20",
+    "latest_join_batch": "per-session-join-batch-21",
     "newly_joined": 6,
     "duplicate_joins": 0,
     "corrections": 18,
     "date_corrections": 17,
     "classification_corrections": 3,
-    "unknown_reason": "283 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
+    "unknown_reason": "277 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
   },
   "request_count_updates": [
     {
@@ -12757,43 +12813,64 @@
         "generations": 62
       },
       "provenance": "Operator-supplied fleet send #64 / generation #62."
+    },
+    {
+      "after_tab": "Per-session joins Batch 21",
+      "total": 65,
+      "unit": "ChatGPT sends",
+      "generations_total": 63,
+      "prior_cumulative": {
+        "sends": 64,
+        "generations": 62
+      },
+      "current_request": {
+        "send_number": 65,
+        "generation_number": 63,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 65,
+        "generations": 63
+      },
+      "provenance": "Operator-supplied fleet send #65 / generation #63."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-20_batch-20_rows-230-235_plus_row-229-correction",
+    "date": "2026-11-20_batch-21_rows-236-241",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
+    "corrections": 0,
     "date_corrections": 0,
-    "classification_corrections": 1,
+    "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
       "COMPLETE-LANDED": 31,
-      "COMPLETE-UNLANDED": 96,
+      "COMPLETE-UNLANDED": 100,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 45,
-      "UNKNOWN": 283
+      "RENDER-BLOCKED": 47,
+      "UNKNOWN": 277
     },
     "batch_tally": {
-      "COMPLETE-LANDED": 1,
-      "COMPLETE-UNLANDED": 1,
+      "COMPLETE-LANDED": 0,
+      "COMPLETE-UNLANDED": 4,
       "INCOMPLETE": 0,
-      "RENDER-BLOCKED": 4,
+      "RENDER-BLOCKED": 2,
       "UNKNOWN": 0
     },
-    "starting_pr6080_head": "282b03941433423e36f555f07015c51976494970",
-    "quota_gate": "CLEAR; no quota/limit notice reported through fleet send #64 / generation #62",
+    "starting_pr6080_head": "88b4f456c8f04212ec793115a461204772b686d0",
+    "quota_gate": "CLEAR; operator reports zero ChatGPT quota/limit notices through fleet send #65 / generation #63",
     "live_prs": [
       {
-        "artifact": "pr:5725",
-        "number": 5725,
+        "artifact": "pr:5459",
+        "number": 5459,
         "state": "open",
         "merged": false,
-        "draft": false,
+        "draft": true,
         "mergeable": false,
-        "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
+        "head_sha": "4a34a22cab4a550646b4283b76031d7dc8ade9e7",
         "merge_commit_sha": null
       },
       {
@@ -12803,55 +12880,44 @@
         "merged": false,
         "draft": false,
         "mergeable": true,
-        "head_sha": "6a489f66912f4ddbca0b19babe135c911164fdcb",
-        "merge_commit_sha": "ca9be8a09cd800c1222ac4f1bae78b68cc975699"
+        "head_sha": "pending-final-head",
+        "merge_commit_sha": "4a5153086364b9d4ba3556b86014bbc23cc4be8a"
       }
     ],
     "row_verification": [
       {
-        "row": 229,
+        "row": 236,
+        "uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
         "classification": "COMPLETE-UNLANDED",
         "artifact": null,
-        "date": "2026-11-21",
-        "first_turn_date": null,
-        "first_turn_time": null,
-        "related_rows": [
-          213,
-          224,
-          231
-        ]
-      },
-      {
-        "row": 230,
-        "classification": "RENDER-BLOCKED",
-        "artifact": null,
-        "date": "2026-11-20",
-        "first_turn_date": null,
-        "first_turn_time": null,
-        "related_rows": [
-          168
-        ]
-      },
-      {
-        "row": 231,
-        "classification": "RENDER-BLOCKED",
-        "artifact": null,
-        "date": "2026-11-20",
-        "first_turn_date": null,
-        "first_turn_time": null,
-        "related_rows": [
-          213,
-          224,
-          229
-        ]
-      },
-      {
-        "row": 232,
-        "classification": "COMPLETE-UNLANDED",
-        "artifact": "pr:5725",
         "date": "2026-11-20",
         "first_turn_date": "2026-11-20",
-        "first_turn_time": "09:23",
+        "first_turn_time": "04:21",
+        "related_rows": [
+          157,
+          167,
+          179,
+          182,
+          80,
+          82,
+          195,
+          198,
+          199,
+          211
+        ],
+        "related_artifacts": [
+          "pr:5459",
+          "issue:5468"
+        ]
+      },
+      {
+        "row": 237,
+        "uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": "issue:5716",
+        "date": "2026-11-20",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "04:18",
         "related_rows": [
           135,
           137,
@@ -12859,57 +12925,105 @@
           155,
           207,
           209,
-          237,
-          239,
-          160
+          232,
+          239
+        ],
+        "related_artifacts": [
+          "issue:5716",
+          "issue:5671",
+          "issue:5565"
         ]
       },
       {
-        "row": 233,
-        "classification": "RENDER-BLOCKED",
-        "artifact": null,
-        "date": "2026-11-20",
-        "first_turn_date": null,
-        "first_turn_time": null,
-        "related_rows": []
-      },
-      {
-        "row": 234,
+        "row": 238,
+        "uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
         "classification": "RENDER-BLOCKED",
         "artifact": null,
         "date": "2026-11-20",
         "first_turn_date": null,
         "first_turn_time": null,
         "related_rows": [
-          226
-        ]
+          182,
+          236
+        ],
+        "render_history": {
+          "checks": 3,
+          "reloads": 1,
+          "body": "blank"
+        }
       },
       {
-        "row": 235,
-        "classification": "COMPLETE-LANDED",
-        "artifact": "commit:2e7d5f1b49469158d67f1ba2445de8641c1219e2",
+        "row": 239,
+        "uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": null,
         "date": "2026-11-20",
         "first_turn_date": "2026-11-20",
-        "first_turn_time": "08:12",
+        "first_turn_time": "02:42",
         "related_rows": [
+          135,
+          137,
+          145,
+          155,
+          207,
+          209,
+          232,
+          237
+        ],
+        "related_artifacts": [
+          "issue:5716"
+        ]
+      },
+      {
+        "row": 240,
+        "uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
+        "classification": "RENDER-BLOCKED",
+        "artifact": null,
+        "date": "2026-11-20",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "related_rows": [
+          170,
+          171,
+          185,
+          187,
+          189,
+          228
+        ],
+        "render_history": {
+          "checks": 3,
+          "reloads": 1,
+          "body": "blank"
+        }
+      },
+      {
+        "row": 241,
+        "uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": null,
+        "date": "2026-11-20",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "02:01",
+        "related_rows": [
+          157,
+          167,
+          179,
+          182,
+          236,
           195,
           198,
           199,
-          211,
-          214,
-          218,
-          220,
-          229
+          211
         ]
       }
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 64,
-    "generation": 62,
-    "cumulative_sends": 64,
-    "cumulative_generations": 62,
-    "quota_notice": "none reported through send #63 and send #64 / generation #62"
+    "fleet_send": 65,
+    "generation": 63,
+    "cumulative_sends": 65,
+    "cumulative_generations": 63,
+    "quota_notice": "none reported through send #64 and send #65 / generation #63"
   },
   "per_session_join_batch_history": [
     {
@@ -15203,7 +15317,191 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-11-20_batch-21_rows-236-241",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "date_corrections": 0,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 31,
+        "COMPLETE-UNLANDED": 100,
+        "INCOMPLETE": 45,
+        "RENDER-BLOCKED": 47,
+        "UNKNOWN": 277
+      },
+      "batch_tally": {
+        "COMPLETE-LANDED": 0,
+        "COMPLETE-UNLANDED": 4,
+        "INCOMPLETE": 0,
+        "RENDER-BLOCKED": 2,
+        "UNKNOWN": 0
+      },
+      "starting_pr6080_head": "88b4f456c8f04212ec793115a461204772b686d0",
+      "quota_gate": "CLEAR; operator reports zero ChatGPT quota/limit notices through fleet send #65 / generation #63",
+      "live_prs": [
+        {
+          "artifact": "pr:5459",
+          "number": 5459,
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": false,
+          "head_sha": "4a34a22cab4a550646b4283b76031d7dc8ade9e7",
+          "merge_commit_sha": null
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": true,
+          "head_sha": "pending-final-head",
+          "merge_commit_sha": "4a5153086364b9d4ba3556b86014bbc23cc4be8a"
+        }
+      ],
+      "row_verification": [
+        {
+          "row": 236,
+          "uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": "2026-11-20",
+          "first_turn_time": "04:21",
+          "related_rows": [
+            157,
+            167,
+            179,
+            182,
+            80,
+            82,
+            195,
+            198,
+            199,
+            211
+          ],
+          "related_artifacts": [
+            "pr:5459",
+            "issue:5468"
+          ]
+        },
+        {
+          "row": 237,
+          "uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "issue:5716",
+          "date": "2026-11-20",
+          "first_turn_date": "2026-11-20",
+          "first_turn_time": "04:18",
+          "related_rows": [
+            135,
+            137,
+            145,
+            155,
+            207,
+            209,
+            232,
+            239
+          ],
+          "related_artifacts": [
+            "issue:5716",
+            "issue:5671",
+            "issue:5565"
+          ]
+        },
+        {
+          "row": 238,
+          "uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
+          "classification": "RENDER-BLOCKED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": null,
+          "first_turn_time": null,
+          "related_rows": [
+            182,
+            236
+          ],
+          "render_history": {
+            "checks": 3,
+            "reloads": 1,
+            "body": "blank"
+          }
+        },
+        {
+          "row": 239,
+          "uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": "2026-11-20",
+          "first_turn_time": "02:42",
+          "related_rows": [
+            135,
+            137,
+            145,
+            155,
+            207,
+            209,
+            232,
+            237
+          ],
+          "related_artifacts": [
+            "issue:5716"
+          ]
+        },
+        {
+          "row": 240,
+          "uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
+          "classification": "RENDER-BLOCKED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": null,
+          "first_turn_time": null,
+          "related_rows": [
+            170,
+            171,
+            185,
+            187,
+            189,
+            228
+          ],
+          "render_history": {
+            "checks": 3,
+            "reloads": 1,
+            "body": "blank"
+          }
+        },
+        {
+          "row": 241,
+          "uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": "2026-11-20",
+          "first_turn_time": "02:01",
+          "related_rows": [
+            157,
+            167,
+            179,
+            182,
+            236,
+            195,
+            198,
+            199,
+            211
+          ]
+        }
+      ]
     }
   ],
-  "latest_join_batch": "per-session-join-batch-20"
+  "latest_join_batch": "per-session-join-batch-21",
+  "quota_gate": "CLEAR; no ChatGPT quota/limit notice reported through fleet send #64 and send #65 / generation #63.",
+  "quota_notice": "No ChatGPT quota/limit notice reported through fleet send #64 or send #65 / generation #63."
 }

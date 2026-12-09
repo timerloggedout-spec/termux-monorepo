@@ -11925,7 +11925,6 @@
       "actual_session_title": "Integrate Gemini Quotas",
       "classification": "COMPLETE-UNLANDED",
       "census_row": 236,
-      "session_uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
       "evidence": "One user turn and one complete reply, Fri Nov 20 04:21. Architecture and requirements recorded; runtime integration pending. Gemini free-tier quotas require per-model/per-family daily tracking for QDesk/QUE. build-arms.json should track remaining quota in real time. pool-cadence/v1 uses static rotation and lacks dynamic quota tracking; build arms hold one job each, 35 arms cited. Session cited 1,000–1,500 requests/day for Gemini Flash, Pro and Nano-Banana; exact per-model values unverified. Remaining path: dynamic Gemini API model projection → build-arms.json → arm census → pool-cadence/v1 → dispatch executor → QDesk receipts. Related rows 157,167,179,182,80,82,195,198,199,211; PR #5459 draft dependency; issue #5468. First turn Nov 20 04:21; date correction zero.",
       "joined_in": "per-session-join-batch-21"
     },
@@ -11934,7 +11933,6 @@
       "actual_session_title": "Hackathon discovery update",
       "classification": "COMPLETE-UNLANDED",
       "census_row": 237,
-      "session_uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
       "evidence": "One user turn and one complete reply, Fri Nov 20 04:18. Agent Stack 48 C13 registered in coordinator.json; intake proposal directory missing from proposal-registry wiring; OSINT matrix current through Oct 28 and snapshots stale; issue #5565 post-finalization coverage pending; D2 harvest Nov 3 found one relevant event; Agent Stack 48 only surfaced event with Dec 15, 2026 deadline. Issue #5716 created for explicit proposal registration and OSINT refresh. HackAI Dec 7 and AI & Robotics Hackathon Dec 19, 2025 surfaced outside current coordination lanes. QUE/Delphi/MoneyBall full queue lifecycle pending. Related rows 135,137,145,155,207,209,232,239; issues #5716,#5671,#5565. First turn Nov 20 04:18; date correction zero.",
       "joined_in": "per-session-join-batch-21"
     },
@@ -11943,7 +11941,6 @@
       "actual_session_title": "Quota failure analysis",
       "classification": "RENDER-BLOCKED",
       "census_row": 238,
-      "session_uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
       "evidence": "Three checks plus one reload left only Loading ChatGPT conversation and blank body. Preserve render history and later-reopen opportunity. Quota/pool workstream rows 182 and 236; provider-pool family. Census Nov 20; first-turn date unverified; PR association none observed.",
       "joined_in": "per-session-join-batch-21"
     },
@@ -11952,7 +11949,6 @@
       "actual_session_title": "Hackathon Build Plan",
       "classification": "COMPLETE-UNLANDED",
       "census_row": 239,
-      "session_uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
       "evidence": "Two user turns and two complete replies; repository writes zero. Turn 1 Fri Nov 20 02:42: Cloud9 × JetBrains C9 ATLAS plan with ATLAS Tactical VALORANT, ATLAS Draft LoL, ATLAS Arena mini game; $25,000 prizes; Jan 12, 2027 deadline; $1,000 AI workflow bonus; RECON → SPEC → BUILD → DATA → VALIDATE → DEPLOY → SUBMIT. Turn 2 defined C9-01 Tactical, C9-02 Draft, C9-03 Arena as separate projects; gate registration → lane selection → eligibility review → taxonomy assignment → approval; each gets Research Proposal → RFP → Delphi cycle. Integration: ops/challenge/coordinator.json, challenge-entry lane manager/sub-coordinator, Research Silo Delphi stovepipes. Parent opportunity-coordination proposal with three dossiers and independently tracked cycles is next. Registration, proposals, RFPs, Delphi cycles and implementation pending. Related rows 135,137,145,155,207,209,232,237; issue #5716 via row 237. First turn Nov 20 02:42; date correction zero.",
       "joined_in": "per-session-join-batch-21"
     },
@@ -11961,7 +11957,6 @@
       "actual_session_title": "Reconcile Brain Integration",
       "classification": "RENDER-BLOCKED",
       "census_row": 240,
-      "session_uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
       "evidence": "Three checks plus one reload left only Loading ChatGPT conversation and blank body. Preserve render history and later-reopen opportunity. Brain workstream rows 170,171,185,187,189,228. Census Nov 20; first-turn date unverified; PR association none observed.",
       "joined_in": "per-session-join-batch-21"
     },
@@ -11970,7 +11965,6 @@
       "actual_session_title": "Assess Paper Benefits",
       "classification": "COMPLETE-UNLANDED",
       "census_row": 241,
-      "session_uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
       "evidence": "Two user turns and two complete replies; repository writes zero. DOI 10.1145/3845965.3845969 could not be matched to a verified publication title or abstract in the available searches. First assessment framework: agent orchestration across Gemini/Jules/OpenRouter; measurement across ATES/WTCV/TCV/3L0; OpenTelemetry/provenance/reproducibility; RECON → ACT → WAIT → WATCH → VALIDATE → REPEAT; operational ROI. DoE-pool clarification shifted assessment to marginal gain across pool generation, capability intelligence, selection quality, experiment design, runtime efficiency and learning loop. Provisional priorities: pool intelligence, selection quality, evidence-driven feedback. Paper-specific assessment awaits PDF/title/abstract. Related rows 157,167,179,182,236 and 195,198,199,211. First turn Nov 20 02:01; date correction zero.",
       "joined_in": "per-session-join-batch-21"
     }
@@ -12880,8 +12874,8 @@
         "merged": false,
         "draft": false,
         "mergeable": true,
-        "head_sha": "pending-final-head",
-        "merge_commit_sha": "4a5153086364b9d4ba3556b86014bbc23cc4be8a"
+        "head_sha": "e55536c67b715afb374af0fd6b97e01ed493e8ef",
+        "merge_commit_sha": "e4038f6da73b9f76089648541e50bef2393f47ac"
       }
     ],
     "row_verification": [
@@ -13016,7 +13010,10 @@
           211
         ]
       }
-    ]
+    ],
+    "final_pr6080_head": "e55536c67b715afb374af0fd6b97e01ed493e8ef",
+    "final_pr6080_mergeable": true,
+    "final_pr6080_merged": false
   },
   "latest_request_accounting": {
     "fleet_send": 65,
@@ -15364,139 +15361,6 @@
           "mergeable": true,
           "head_sha": "pending-final-head",
           "merge_commit_sha": "4a5153086364b9d4ba3556b86014bbc23cc4be8a"
-        }
-      ],
-      "row_verification": [
-        {
-          "row": 236,
-          "uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
-          "classification": "COMPLETE-UNLANDED",
-          "artifact": null,
-          "date": "2026-11-20",
-          "first_turn_date": "2026-11-20",
-          "first_turn_time": "04:21",
-          "related_rows": [
-            157,
-            167,
-            179,
-            182,
-            80,
-            82,
-            195,
-            198,
-            199,
-            211
-          ],
-          "related_artifacts": [
-            "pr:5459",
-            "issue:5468"
-          ]
-        },
-        {
-          "row": 237,
-          "uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
-          "classification": "COMPLETE-UNLANDED",
-          "artifact": "issue:5716",
-          "date": "2026-11-20",
-          "first_turn_date": "2026-11-20",
-          "first_turn_time": "04:18",
-          "related_rows": [
-            135,
-            137,
-            145,
-            155,
-            207,
-            209,
-            232,
-            239
-          ],
-          "related_artifacts": [
-            "issue:5716",
-            "issue:5671",
-            "issue:5565"
-          ]
-        },
-        {
-          "row": 238,
-          "uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
-          "classification": "RENDER-BLOCKED",
-          "artifact": null,
-          "date": "2026-11-20",
-          "first_turn_date": null,
-          "first_turn_time": null,
-          "related_rows": [
-            182,
-            236
-          ],
-          "render_history": {
-            "checks": 3,
-            "reloads": 1,
-            "body": "blank"
-          }
-        },
-        {
-          "row": 239,
-          "uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
-          "classification": "COMPLETE-UNLANDED",
-          "artifact": null,
-          "date": "2026-11-20",
-          "first_turn_date": "2026-11-20",
-          "first_turn_time": "02:42",
-          "related_rows": [
-            135,
-            137,
-            145,
-            155,
-            207,
-            209,
-            232,
-            237
-          ],
-          "related_artifacts": [
-            "issue:5716"
-          ]
-        },
-        {
-          "row": 240,
-          "uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
-          "classification": "RENDER-BLOCKED",
-          "artifact": null,
-          "date": "2026-11-20",
-          "first_turn_date": null,
-          "first_turn_time": null,
-          "related_rows": [
-            170,
-            171,
-            185,
-            187,
-            189,
-            228
-          ],
-          "render_history": {
-            "checks": 3,
-            "reloads": 1,
-            "body": "blank"
-          }
-        },
-        {
-          "row": 241,
-          "uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
-          "classification": "COMPLETE-UNLANDED",
-          "artifact": null,
-          "date": "2026-11-20",
-          "first_turn_date": "2026-11-20",
-          "first_turn_time": "02:01",
-          "related_rows": [
-            157,
-            167,
-            179,
-            182,
-            236,
-            195,
-            198,
-            199,
-            211
-          ]
         }
       ]
     }

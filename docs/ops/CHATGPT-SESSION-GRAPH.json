@@ -53,16 +53,17 @@
         "Per-session joins Batch 8b": 1,
         "Per-session joins Batch 9": 1,
         "Per-session joins Batch 10a": 1,
-        "Per-session joins Batch 10b": 1
+        "Per-session joins Batch 10b": 1,
+        "Per-session joins Batch 11a": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 42,
+      "pre_current_request_total": 43,
       "current_request": 1,
-      "cumulative_total": 43,
-      "generations_pre_current": 40,
-      "generations_cumulative": 41,
+      "cumulative_total": 44,
+      "generations_pre_current": 41,
+      "generations_cumulative": 42,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -85,10 +86,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 46,
-      "INCOMPLETE": 27,
-      "RENDER-BLOCKED": 27,
-      "UNKNOWN": 385
+      "COMPLETE-UNLANDED": 49,
+      "INCOMPLETE": 29,
+      "RENDER-BLOCKED": 28,
+      "UNKNOWN": 379
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -6752,18 +6753,41 @@
       "label": "Count DAG Markov Concepts",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Count DAG Markov Concepts",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Evaluation completed in-chat. The remembered set is in docs/graph/GEMINI-VISUAL-LANGUAGE.md section 2: LCA; Tarjan offline; bitset reachability; Kahn topological sort; Sugiyama layered layout; three-way merge matrix; CRDT/LWW; Markov propagation through DAG ranks. Source Gemini Notebook entry 2026-10-02. PR #5854 opened for a consolidated guide and closed unmerged within the session after the user corrected the request. Kahn anchor established; toolkit only partially consolidated; alternatives need evidence. Live PR #5854 CLOSED, unmerged, non-draft, mergeability=false, head f5e09839ee9e31196c20efb90b998fc045e1888b.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b05bb92-8554-83e8-9ff1-c3755df33dfb",
+          "title": "Count DAG Markov Concepts",
+          "date": "2026-11-24",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5854"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 134,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b05bb92-8554-83e8-9ff1-c3755df33dfb",
+        "session_url": "https://chatgpt.com/c/6b05bb92-8554-83e8-9ff1-c3755df33dfb",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5854"
+        ],
+        "related_artifacts": [
+          "pr:5854"
+        ],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "Evaluation completed in-chat. The remembered set is in docs/graph/GEMINI-VISUAL-LANGUAGE.md section 2: LCA; Tarjan offline; bitset reachability; Kahn topological sort; Sugiyama layered layout; three-way merge matrix; CRDT/LWW; Markov propagation through DAG ranks. Source Gemini Notebook entry 2026-10-02. PR #5854 opened for a consolidated guide and closed unmerged within the session after the user corrected the request. Kahn anchor established; toolkit only partially consolidated; alternatives need evidence. Live PR #5854 CLOSED, unmerged, non-draft, mergeability=false, head f5e09839ee9e31196c20efb90b998fc045e1888b.",
+        "session_status": "complete-unlanded",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -6772,18 +6796,35 @@
       "label": "Kickoff Status Check",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Kickoff Status Check",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PICO Space Program kickoff status check completed in-chat. Event: Build with AI Kickoff + Unity & Android Track Crash Course, organized by XR Bootcamp; Nov 24 2026, 10:00 AM–12:00 PM Pacific, online. Luma confirmation email found in Gmail at 11:26 AM PT; Ticket: Competition Participant — Free. Agenda: 10:00 kickoff/prizes/tracks; 10:30 Android workshop; 11:05 Unity workshop; 11:40 Open Q&A. Event in progress at last check; zero host announcements in Devpost. Related session: Verify PICO Readiness, row 137. No repository artifact or PR.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b05e5ce-a5f4-83e8-9d39-16f5f6d1a50c",
+          "title": "Kickoff Status Check",
+          "date": "2026-11-24",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 135,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b05e5ce-a5f4-83e8-9d39-16f5f6d1a50c",
+        "session_url": "https://chatgpt.com/c/6b05e5ce-a5f4-83e8-9d39-16f5f6d1a50c",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "PICO Space Program kickoff status check completed in-chat. Event: Build with AI Kickoff + Unity & Android Track Crash Course, organized by XR Bootcamp; Nov 24 2026, 10:00 AM–12:00 PM Pacific, online. Luma confirmation email found in Gmail at 11:26 AM PT; Ticket: Competition Participant — Free. Agenda: 10:00 kickoff/prizes/tracks; 10:30 Android workshop; 11:05 Unity workshop; 11:40 Open Q&A. Event in progress at last check; zero host announcements in Devpost. Related session: Verify PICO Readiness, row 137. No repository artifact or PR.",
+        "session_status": "complete-unlanded",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -6792,18 +6833,50 @@
       "label": "Plan Delphi Pipeline Improvements",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Plan Delphi Pipeline Improvements",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Delphi Oracle intake design specification v0.1 approved in-chat on 2026-11-24. Scope: general-purpose GitHub Issue Form .github/ISSUE_TEMPLATE/delphi-oracle-intake.yml; request categories; methodology catalogue; Question Matrix configuration; Harmonious Reconciliation; panel governance; round configuration/stopping rules; selection/registry disposition; delivery phases 0–7. Governance boundary: specification does not authorize repository modifications. Implementation built on branch feat/delphi-oracle-harmonious-intake-20261124 (registered as delphi-oracle-harmonious-intake; work items DORI-001, DORI-002); review PR #5846 opened; repo-gate run #46224 dispatched on branch feat/delphi-oracle-harmonious-intake-v2; promotion PR #5851 carries separate intake, four research-selection modes, Question Matrix configuration, reconciliation safeguards, registry handoff, 32 contract tests; eight initial independent-review findings addressed. Session ends mid-flight: repository gates, Termux smoke, proposal lifecycle, workflow validation, independent re-review running against PR #5851. Requested notification when on master remains outstanding. Render history: first two checks failed; third rendered fully. Live PR #5851 OPEN, unmerged, non-draft, mergeability=false, head 3d62deb6f83acceda6699f39012148e116a87f17. Review PR #5846 CLOSED, unmerged, non-draft, mergeability=false, head a36a552606d974bba75cfde912bcf3bd0800374b.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b059ca5-6610-83e8-993a-bf04f573bd56",
+          "title": "Plan Delphi Pipeline Improvements",
+          "date": "2026-11-24",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5851",
+            "pr:5846",
+            "issue:1572",
+            "pr:1630"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 136,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b059ca5-6610-83e8-993a-bf04f573bd56",
+        "session_url": "https://chatgpt.com/c/6b059ca5-6610-83e8-993a-bf04f573bd56",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5851",
+          "pr:5846",
+          "issue:1572",
+          "pr:1630"
+        ],
+        "related_artifacts": [
+          "pr:5851",
+          "pr:5846",
+          "issue:1572",
+          "pr:1630"
+        ],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "Delphi Oracle intake design specification v0.1 approved in-chat on 2026-11-24. Scope: general-purpose GitHub Issue Form .github/ISSUE_TEMPLATE/delphi-oracle-intake.yml; request categories; methodology catalogue; Question Matrix configuration; Harmonious Reconciliation; panel governance; round configuration/stopping rules; selection/registry disposition; delivery phases 0–7. Governance boundary: specification does not authorize repository modifications. Implementation built on branch feat/delphi-oracle-harmonious-intake-20261124 (registered as delphi-oracle-harmonious-intake; work items DORI-001, DORI-002); review PR #5846 opened; repo-gate run #46224 dispatched on branch feat/delphi-oracle-harmonious-intake-v2; promotion PR #5851 carries separate intake, four research-selection modes, Question Matrix configuration, reconciliation safeguards, registry handoff, 32 contract tests; eight initial independent-review findings addressed. Session ends mid-flight: repository gates, Termux smoke, proposal lifecycle, workflow validation, independent re-review running against PR #5851. Requested notification when on master remains outstanding. Render history: first two checks failed; third rendered fully. Live PR #5851 OPEN, unmerged, non-draft, mergeability=false, head 3d62deb6f83acceda6699f39012148e116a87f17. Review PR #5846 CLOSED, unmerged, non-draft, mergeability=false, head a36a552606d974bba75cfde912bcf3bd0800374b.",
+        "session_status": "incomplete",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -6812,18 +6885,35 @@
       "label": "Verify PICO Readiness",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Verify PICO Readiness",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Readiness assessment complete in-chat for Build with AI – PICO Space Program (Devpost). Event open; $50,000 across 32 awards; submissions open; deadline 2027-02-01 12:00 PM Pacific. Tracks Android/Kotlin and Unity/C#; Godot allowed in Unity track; target PICO hardware/emulator. Submission requires GitHub repository + license, build instructions, installable APK, testing instructions, public YouTube demo under three minutes. Judging 25% each innovation, spatial experience, technical implementation, polish. Registration Step 1 of 5 awaits user details: country of legal residence, GitHub username, Discord username, team preference, plus agreement confirmation. No PR or repository artifact.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b05a731-8b58-83e8-ae9a-691282721675",
+          "title": "Verify PICO Readiness",
+          "date": "2026-11-24",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 137,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b05a731-8b58-83e8-ae9a-691282721675",
+        "session_url": "https://chatgpt.com/c/6b05a731-8b58-83e8-ae9a-691282721675",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "Readiness assessment complete in-chat for Build with AI – PICO Space Program (Devpost). Event open; $50,000 across 32 awards; submissions open; deadline 2027-02-01 12:00 PM Pacific. Tracks Android/Kotlin and Unity/C#; Godot allowed in Unity track; target PICO hardware/emulator. Submission requires GitHub repository + license, build instructions, installable APK, testing instructions, public YouTube demo under three minutes. Judging 25% each innovation, spatial experience, technical implementation, polish. Registration Step 1 of 5 awaits user details: country of legal residence, GitHub username, Discord username, team preference, plus agreement confirmation. No PR or repository artifact.",
+        "session_status": "incomplete",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -6832,18 +6922,35 @@
       "label": "Reconcile Master Staging",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Reconcile Master Staging",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. Render history retained; revisit classification if a later reopen renders. Thematically related to Nov 29 Reconcile Branches UUID 6b0c0e25 (PR #5964), a distinct session and not a duplicate.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b059b47-c970-83e8-9bd7-621a338faa1f",
+          "title": "Reconcile Master Staging",
+          "date": "2026-11-24",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 138,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b059b47-c970-83e8-9bd7-621a338faa1f",
+        "session_url": "https://chatgpt.com/c/6b059b47-c970-83e8-9bd7-621a338faa1f",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. Render history retained; revisit classification if a later reopen renders. Thematically related to Nov 29 Reconcile Branches UUID 6b0c0e25 (PR #5964), a distinct session and not a duplicate.",
+        "session_status": "render-blocked",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -6852,18 +6959,41 @@
       "label": "Check PR Merge Status",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Check PR Merge Status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Session verified PR #5667 Docs/connector audit 2026 11 17 was unmerged. A subsequent “Merge” request was correctly held. Live PR #5667 OPEN, unmerged, non-draft, mergeability=false, head baf927ae71ad1d740dc66442ee333a6938bb5074. Session recorded 2,807 changed files (+466,628 / -42,119), 26,515 commits behind master, failing Devin Review, explicit instruction to split/rebase importer, manifests, indexes, content batches, and unverified source checksums for imported vendor content. Next actions: split into reviewable batches, reconcile source integrity, rebase onto master, rerun checks. PR history includes commit e2bbff24bbcd. Linked docs: docs/ops/CONNECTOR-PATH-EVALUATION-2026-11-19.md and docs/ops/skills/SKILLS-DISCOVERY-MAP-2026-11-19.md. Merge remains held; this continuation performs no merge.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b05483c-6260-83e8-8af9-a5b0809c3be9",
+          "title": "Check PR Merge Status",
+          "date": "2026-11-24",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5667"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 139,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b05483c-6260-83e8-8af9-a5b0809c3be9",
+        "session_url": "https://chatgpt.com/c/6b05483c-6260-83e8-8af9-a5b0809c3be9",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5667"
+        ],
+        "related_artifacts": [
+          "pr:5667"
+        ],
+        "joined_in": "per-session-join-batch-11a",
+        "linkage_confidence": "verified",
+        "evidence": "Session verified PR #5667 Docs/connector audit 2026 11 17 was unmerged. A subsequent “Merge” request was correctly held. Live PR #5667 OPEN, unmerged, non-draft, mergeability=false, head baf927ae71ad1d740dc66442ee333a6938bb5074. Session recorded 2,807 changed files (+466,628 / -42,119), 26,515 commits behind master, failing Devin Review, explicit instruction to split/rebase importer, manifests, indexes, content batches, and unverified source checksums for imported vendor content. Next actions: split into reviewable batches, reconcile source integrity, rebase onto master, rerun checks. PR history includes commit e2bbff24bbcd. Linked docs: docs/ops/CONNECTOR-PATH-EVALUATION-2026-11-19.md and docs/ops/skills/SKILLS-DISCOVERY-MAP-2026-11-19.md. Merge remains held; this continuation performs no merge.",
+        "session_status": "complete-unlanded",
+        "prior_classification": "UNKNOWN",
+        "first_turn_date": "2026-11-24"
       }
     },
     {
@@ -15314,6 +15444,82 @@
         "updated_at": "2026-11-30T11:15:30Z",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5264"
       }
+    },
+    {
+      "id": "pr:5854",
+      "type": "pr",
+      "label": "PR #5854 — docs(dag): consolidate Kahn alternatives and Markov methods",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5854",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5854,
+        "state": "closed",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "f5e09839ee9e31196c20efb90b998fc045e1888b",
+        "branch": "docs/dag-markov-consolidation",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5854"
+      }
+    },
+    {
+      "id": "pr:5851",
+      "type": "pr",
+      "label": "PR #5851 — feat(delphi): add harmonious research intake and selection catalogue",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5851",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5851,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "3d62deb6f83acceda6699f39012148e116a87f17",
+        "branch": "feat/delphi-oracle-harmonious-intake-v2",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5851"
+      }
+    },
+    {
+      "id": "pr:5846",
+      "type": "pr",
+      "label": "PR #5846 — feat(delphi): add harmonious research intake and selection catalogue",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5846",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5846,
+        "state": "closed",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "a36a552606d974bba75cfde912bcf3bd0800374b",
+        "branch": "feat/delphi-oracle-harmonious-intake",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5846"
+      }
+    },
+    {
+      "id": "pr:5667",
+      "type": "pr",
+      "label": "PR #5667 — Docs/connector audit 2026 11 17",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5667",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5667,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "baf927ae71ad1d740dc66442ee333a6938bb5074",
+        "branch": "docs/connector-audit",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5667"
+      }
     }
   ],
   "edges": [
@@ -18093,23 +18299,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-134",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-135",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-135",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -18121,23 +18313,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-136",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-137",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-137",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -18149,23 +18327,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-138",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-139",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-139",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -25457,7 +25621,7 @@
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Implementation and validation are complete, but the live Moneyball PR #73 remains OPEN/unmerged; mergeability is currently false."
+      "evidence": "Implementation and validation are complete, but live Moneyball PR #73 remains OPEN/unmerged; latest post-commit live metadata reports mergeability=true."
     },
     {
       "source": "session:census-tab-h-133",
@@ -25561,6 +25725,144 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Related issue identified in the Lease Release Diagnosis session; live issue state re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-134",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-134",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Evaluation completed in-chat. The remembered set is in docs/graph/GEMINI-VISUAL-LANGUAGE.md section 2: LCA; Tarjan offline; bitset reachability; Kahn topological sort; Sugiyama layered layout; three-way merge matrix; CRDT/LWW; Markov propagation through DAG ranks. Source Gemini Notebook entry 2026-10-02. PR #5854 opened for a consolidated guide and closed unmerged within the session after the user corrected the request. Kahn anchor established; toolkit only partially consolidated; alternatives need evidence. Live PR #5854 CLOSED, unmerged, non-draft, mergeability=false, head f5e09839ee9e31196c20efb90b998fc045e1888b."
+    },
+    {
+      "source": "session:census-tab-h-134",
+      "target": "pr:5854",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 134 to pr:5854; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-135",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-135",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PICO Space Program kickoff status check completed in-chat. Event: Build with AI Kickoff + Unity & Android Track Crash Course, organized by XR Bootcamp; Nov 24 2026, 10:00 AM–12:00 PM Pacific, online. Luma confirmation email found in Gmail at 11:26 AM PT; Ticket: Competition Participant — Free. Agenda: 10:00 kickoff/prizes/tracks; 10:30 Android workshop; 11:05 Unity workshop; 11:40 Open Q&A. Event in progress at last check; zero host announcements in Devpost. Related session: Verify PICO Readiness, row 137. No repository artifact or PR."
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Delphi Oracle intake design specification v0.1 approved in-chat on 2026-11-24. Scope: general-purpose GitHub Issue Form .github/ISSUE_TEMPLATE/delphi-oracle-intake.yml; request categories; methodology catalogue; Question Matrix configuration; Harmonious Reconciliation; panel governance; round configuration/stopping rules; selection/registry disposition; delivery phases 0–7. Governance boundary: specification does not authorize repository modifications. Implementation built on branch feat/delphi-oracle-harmonious-intake-20261124 (registered as delphi-oracle-harmonious-intake; work items DORI-001, DORI-002); review PR #5846 opened; repo-gate run #46224 dispatched on branch feat/delphi-oracle-harmonious-intake-v2; promotion PR #5851 carries separate intake, four research-selection modes, Question Matrix configuration, reconciliation safeguards, registry handoff, 32 contract tests; eight initial independent-review findings addressed. Session ends mid-flight: repository gates, Termux smoke, proposal lifecycle, workflow validation, independent re-review running against PR #5851. Requested notification when on master remains outstanding. Render history: first two checks failed; third rendered fully. Live PR #5851 OPEN, unmerged, non-draft, mergeability=false, head 3d62deb6f83acceda6699f39012148e116a87f17. Review PR #5846 CLOSED, unmerged, non-draft, mergeability=false, head a36a552606d974bba75cfde912bcf3bd0800374b."
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "pr:5851",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 136 to pr:5851; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "pr:5846",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 136 to pr:5846; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "issue:1572",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 136 to issue:1572; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-136",
+      "target": "pr:1630",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 136 to pr:1630; live metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-137",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-137",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Readiness assessment complete in-chat for Build with AI – PICO Space Program (Devpost). Event open; $50,000 across 32 awards; submissions open; deadline 2027-02-01 12:00 PM Pacific. Tracks Android/Kotlin and Unity/C#; Godot allowed in Unity track; target PICO hardware/emulator. Submission requires GitHub repository + license, build instructions, installable APK, testing instructions, public YouTube demo under three minutes. Judging 25% each innovation, spatial experience, technical implementation, polish. Registration Step 1 of 5 awaits user details: country of legal residence, GitHub username, Discord username, team preference, plus agreement confirmation. No PR or repository artifact."
+    },
+    {
+      "source": "session:census-tab-h-138",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-138",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body never rendered after three checks and one reload; only “Loading ChatGPT conversation” and a blank page. Render history retained; revisit classification if a later reopen renders. Thematically related to Nov 29 Reconcile Branches UUID 6b0c0e25 (PR #5964), a distinct session and not a duplicate."
+    },
+    {
+      "source": "session:census-tab-h-139",
+      "target": "census:tab-h-500",
+      "type": "member-of",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-139",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session verified PR #5667 Docs/connector audit 2026 11 17 was unmerged. A subsequent “Merge” request was correctly held. Live PR #5667 OPEN, unmerged, non-draft, mergeability=false, head baf927ae71ad1d740dc66442ee333a6938bb5074. Session recorded 2,807 changed files (+466,628 / -42,119), 26,515 commits behind master, failing Devin Review, explicit instruction to split/rebase importer, manifests, indexes, content batches, and unverified source checksums for imported vendor content. Next actions: split into reviewable batches, reconcile source integrity, rebase onto master, rerun checks. PR history includes commit e2bbff24bbcd. Linked docs: docs/ops/CONNECTOR-PATH-EVALUATION-2026-11-19.md and docs/ops/skills/SKILLS-DISCOVERY-MAP-2026-11-19.md. Merge remains held; this continuation performs no merge."
+    },
+    {
+      "source": "session:census-tab-h-139",
+      "target": "pr:5667",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 139 to pr:5667; live metadata re-fetched."
     }
   ],
   "adjacency": {
@@ -30881,8 +31183,18 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5854",
         "confidence": "verified"
       }
     ],
@@ -30893,8 +31205,13 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -30905,8 +31222,33 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5851",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5846",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "issue:1572",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:1630",
         "confidence": "verified"
       }
     ],
@@ -30917,8 +31259,13 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -30929,8 +31276,13 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -30941,8 +31293,18 @@
         "confidence": "verified"
       },
       {
+        "type": "member-of",
+        "target": "census:tab-h-500",
+        "confidence": "verified"
+      },
+      {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5667",
         "confidence": "verified"
       }
     ],

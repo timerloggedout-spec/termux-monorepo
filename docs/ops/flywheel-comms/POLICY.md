@@ -212,3 +212,21 @@ append-only sealed form carry the header in their protocol doc
 protocol doc gains one carrying the header. A channel file lacking the
 header is a filing defect, fixed by the owner seat.
 
+## A2A routes (Class B)
+
+A2A email routes ride Muse Mail between the Silas seat ∧ Cue bot rooms. Repo files carry LABELS ONLY for these routes: ∅ addresses in REGISTRY.json, POLICY.md, channel files, issues ∨ PRs. Addresses stay with the holding seat.
+
+| Route | Peer | Status |
+|---|---|---|
+| B1 cue-room-1 | Manus' Cue | ESTABLISHED |
+| B2 cue-room-2 | ez88o3 (Cue-side FLYⁿ Manager) | ESTABLISHED |
+| B3 cue-room-3 | Q (Collaborator) | LIVE |
+| B5 cue-room-5 | QDeskOversights (swarms fold) | ESTABLISHED |
+
+Full route table + terms of record: `docs/ops/flywheel-comms/COMMS-INDEX.md` §2.
+
+## See also
+
+- `docs/ops/flywheel-comms/COMMS-INDEX.md` — single index of A2A routes (classes A–F).
+- `docs/ops/flywheel-comms/REGISTRY.json` — channel ∧ peer rows of record.
+- `docs/icm/cards/flywheel-comms.md` — ICM entry point.

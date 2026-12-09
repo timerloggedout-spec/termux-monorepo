@@ -2,16 +2,16 @@
   "schema_version": "chatgpt-session-correlation-graph/v1",
   "repository": "timerloggedout-spec/termux-monorepo",
   "snapshot": {
-    "observed_at": "2026-12-08T21:52:00Z",
+    "observed_at": "2026-12-09T01:02:00Z",
     "base_ref": "master",
     "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e"
   },
   "coverage": {
     "status": "partial",
-    "workstream_rows": 24,
+    "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 1,
-    "session_uuid_unobserved": 18,
+    "session_uuid_observed": 20,
+    "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
       "FLY-009 channel stores names-only; session material excluded",
@@ -36,23 +36,26 @@
       "basis": "Full Project conversation list unavailable through connected repository interfaces; oldest named entry supplied by user but not opened/rendered."
     },
     "request_counts": {
-      "status": "recorded",
-      "provenance": "user-verified in this request",
+      "status": "corrected-operator-log",
+      "provenance": "user-verified",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
         "C": 2,
         "D": 2,
         "E": 2,
-        "F": 3
+        "F": 3,
+        "G": 1
       },
-      "total": 13,
-      "unit": "ChatGPT requests",
-      "phase4": {
-        "tab": "F",
-        "requests": 3,
-        "basis": "2 driven sessions + this ledger request"
-      }
+      "phase3_A_E": 10,
+      "through_phase4": 18,
+      "phase5_expansion": 6,
+      "pre_current_request_total": 24,
+      "current_request": 1,
+      "cumulative_total": 25,
+      "generations_pre_current": 23,
+      "generations_cumulative": 24,
+      "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -73,12 +76,168 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 5,
-      "COMPLETE-UNLANDED": 1,
-      "INCOMPLETE": 1,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 2,
+      "INCOMPLETE": 3,
+      "RENDER-BLOCKED": 3,
       "SUPERSEDED": 0,
       "DUPLICATE": 0,
-      "UNKNOWN": 17
+      "UNKNOWN": 0
+    },
+    "phase5_expansion": {
+      "fleet_sends": 6,
+      "generations": 5,
+      "drives": [
+        "KrakenD #6022",
+        "Wager #6026 + Moneyball #74",
+        "PR #5008 monitor report",
+        "BRR #6076",
+        "Tab H QDesk P0 #6079",
+        "stewardship owner continuation (not fleet send)"
+      ],
+      "report_path": "docs/ops/PR-5008-MONITOR-2026-12-08.md"
+    },
+    "platform_census": {
+      "tier1_opened_bodies": [
+        "KrakenD CE 3.0.6",
+        "GVS5H",
+        "G4F",
+        "Moneyball",
+        "Tribute dashboard",
+        "Docker",
+        "Gin",
+        "TinyFish",
+        "OpenRouter",
+        "OpenAI",
+        "Anthropic",
+        "QDesk",
+        "Sprite",
+        "Replit",
+        "Codespaces",
+        "Hark",
+        "Termux MCP",
+        "Gemini",
+        "CellCog",
+        "ArchWiz",
+        "Muse VM",
+        "OverTheWire Bandit",
+        "PicoCTF",
+        "pwn.college",
+        "PortSwigger Academy",
+        "OffSec PEN-200"
+      ],
+      "tier2_unconfirmed": [
+        "Manus Cue",
+        "GitLab",
+        "DeepSeek",
+        "CoreWeave Forge",
+        "Opik",
+        "LangGraph",
+        "Turborepo",
+        "Grasshopper",
+        "Rhino",
+        "Blender",
+        "Hy-MT3",
+        "AlphaGenome 2",
+        "Vultr",
+        "Qoder",
+        "Perplexity",
+        "ASD STE100",
+        "cloudgoat"
+      ],
+      "excluded": [
+        "Temporal",
+        "Bifrost",
+        "Gravitee",
+        "n8n",
+        "Platform201",
+        "Witness",
+        "HindSight",
+        "Provenance"
+      ],
+      "evaluation": "census only"
+    },
+    "remaining_actionable_queue": [
+      "GitHub Repo Evaluation",
+      "Restore Deepseek Integration",
+      "Create Docs Config",
+      "Evaluate PII Sanitization Fix",
+      "Repository Security Hardening",
+      "Siglary Architecture Upgrade",
+      "Turborepo Fit Alternatives",
+      "Parallel Version Upgrades",
+      "Diagnose Pages Publish Failure",
+      "QDesk Queue Workflow Proposal",
+      "DoE Oversight Framework",
+      "WagerBook Upgrade Plan",
+      "Compounding Production Prioritization",
+      "Implement Brain Rust Port",
+      "Harden SHE Operations",
+      "Flywheel Usage Measurement",
+      "Notation Registry Proposal",
+      "Implementation Leverage Comparison",
+      "Found MiroFish Repository",
+      "Website Audit Upgrade",
+      "Markov visualization implementation",
+      "Continue PR review",
+      "QDesk Operational Overview",
+      "HyperForge Status Update",
+      "Validate Jules Usage",
+      "Add DoE Rust Repository",
+      "Map Claude Skills Inventories",
+      "Compare Queue Scoring Models",
+      "Research Engineering Tools",
+      "Reconcile Branches",
+      "Credential Containment Plan",
+      "Enroll Bra Ket Notation",
+      "Investigate GitHub Authorization Triggers",
+      "GitHub API Diagnostics",
+      "Improve Inference Catalogue",
+      "Find QUE priority ranking",
+      "BRR Integration Upgrade",
+      "Count DAG Markov Concepts",
+      "Plan Delphi Pipeline Improvements",
+      "Hackathon Teammate Portal",
+      "Free Provider Pool Integration",
+      "Assess Repository Learnings",
+      "Optimize Skill Discovery",
+      "Brain Implementation Status",
+      "Evaluate Code Claims",
+      "Reconstruct Device Sessions",
+      "Implement Pinecone DoE Integration",
+      "Optimize GitHub Actions",
+      "Evaluate Opik FOSS fit",
+      "Research CoreWeave Forge Benefits",
+      "Research Perplexity Metrics",
+      "Wire Gemini Decision Integration",
+      "Temporal Integration Findings",
+      "Install Qoder Termux",
+      "Integrate ASD STE100 Dictionary",
+      "Populate Linguist Matrice",
+      "Add Math Notation Dictionary"
+    ],
+    "walls": {
+      "temporary_chat_load_limit": [
+        "Thinking Styles",
+        "Tab A",
+        "Tab B",
+        "Build Or Publish Project",
+        "stewardship"
+      ],
+      "long_conversation_render": [
+        "Tab A",
+        "Tab E",
+        "BRR"
+      ],
+      "global_search_fuzzy": [
+        "Create Docs Config",
+        "ArchW1z",
+        "que-6010"
+      ],
+      "wager_dns": "github.com resolution failed",
+      "pr5008_push": "approved worktree required",
+      "spacefast_reconnect": "dismissed; no reconnect",
+      "chatgpt_quota_notice": "none observed; ~650 requests/24h remains unverified"
     }
   },
   "node_types": [
@@ -128,15 +287,15 @@
     {
       "id": "session:seed-6019",
       "type": "session",
-      "label": "GVS5H tournament adaptation (session title unavailable)",
-      "source_url": null,
+      "label": "Write adaptation spec",
+      "source_url": "https://chatgpt.com/c/6b11c5df-a818-83e8-880f-a131790285e2",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c5df-a818-83e8-880f-a131790285e2",
         "session_uuid_confidence": "unavailable",
         "task": "GVS5H tournament spec",
         "branch": "chatgpt/gvs5h-tournament-spec",
@@ -146,25 +305,27 @@
         ],
         "delta": "Still open; worked example is explicitly synthetic and outcome is HOLD — NO PROMOTION.",
         "confidence": "candidate",
-        "title": "GVS5H tournament adaptation (session title unavailable)",
+        "title": "Write adaptation spec",
         "last_updated": null,
-        "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Supplied session anchor joined to PR #6019 branch/head; hold/no-promotion retained.",
+        "source_url": "https://chatgpt.com/c/6b11c5df-a818-83e8-880f-a131790285e2",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6020",
       "type": "session",
-      "label": "FLY-017 status synchronization (session title unavailable)",
-      "source_url": null,
+      "label": "Protocol status alignment edits",
+      "source_url": "https://chatgpt.com/c/6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "complete",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
         "session_uuid_confidence": "unavailable",
         "task": "FLY-017 status/policy synchronization",
         "branch": "chatgpt/fly017-status-sync",
@@ -175,25 +336,27 @@
         ],
         "delta": "#6020 closed unmerged 3 Dec; #6016 merged 4 Dec and carries the integrated Rule 14/status-sync work. Superseded relationship verified from #6020 body.",
         "confidence": "candidate",
-        "title": "FLY-017 status synchronization (session title unavailable)",
+        "title": "Protocol status alignment edits",
         "last_updated": null,
-        "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "#6020 closed unmerged; integrated content merged through #6016 on 4 Dec.",
+        "source_url": "https://chatgpt.com/c/6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6021",
       "type": "session",
-      "label": "Delphi openness-to-revision scoring (session title unavailable)",
-      "source_url": null,
+      "label": "DEBATE Scoring Amendment",
+      "source_url": "https://chatgpt.com/c/6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
         "session_uuid_confidence": "unavailable",
         "task": "DEBATE revision-round scoring",
         "branch": "chatgpt/debate-openness",
@@ -203,53 +366,57 @@
         ],
         "delta": "Still open at the same verified head.",
         "confidence": "candidate",
-        "title": "Delphi openness-to-revision scoring (session title unavailable)",
+        "title": "DEBATE Scoring Amendment",
         "last_updated": null,
-        "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "session_kind": "original",
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Fixtures committed to PR #6021 at the supplied head; PR open/mergeable.",
+        "source_url": "https://chatgpt.com/c/6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6022",
       "type": "session",
-      "label": "KrakenD CE POC (session title unavailable)",
-      "source_url": null,
+      "label": "KrakenD POC Build Plan",
+      "source_url": "https://chatgpt.com/c/6b11c54c-42cc-83e8-a901-505ad306b14b",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c54c-42cc-83e8-a901-505ad306b14b",
         "session_uuid_confidence": "unavailable",
         "task": "KrakenD CE 3.0.6 API gateway evaluation",
         "branch": "chatgpt/krakend-ce-poc",
-        "head_sha": "90614936b90abf8db91fe45d0cfe90166a1fe740",
+        "head_sha": "8e251df87c8be563948b27d547833785aa3613a3",
         "artifacts": [
           "pr:6022"
         ],
         "delta": "Still open; head advanced from seed 66f3b9d0. CI runtime/measurement gates remain the acceptance path.",
         "confidence": "candidate",
-        "title": "KrakenD CE POC (session title unavailable)",
+        "title": "KrakenD POC Build Plan",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Phase 5 drive advanced PR #6022; final CI acceptance remains queued.",
+        "source_url": "https://chatgpt.com/c/6b11c54c-42cc-83e8-a901-505ad306b14b",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6023",
       "type": "session",
-      "label": "G4F endpoint pool and endpoints-db join (session title unavailable)",
-      "source_url": null,
+      "label": "Fix Pool Generator Join",
+      "source_url": "https://chatgpt.com/c/6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
         "session_uuid_confidence": "unavailable",
         "task": "Refresh endpoint pool and reconcile endpoints-db",
         "branch": "chatgpt/endpoints-db-live-join",
@@ -259,25 +426,27 @@
         ],
         "delta": "Still open. VM-side scheduler installation and live probes remain pending per PR body.",
         "confidence": "candidate",
-        "title": "G4F endpoint pool and endpoints-db join (session title unavailable)",
+        "title": "Fix Pool Generator Join",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6023 contains the joined-candidate growth regression; live-pool CI and VM probes remain pending.",
+        "source_url": "https://chatgpt.com/c/6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:wager-tab8",
       "type": "session",
-      "label": "Wager feeds (Tab 8; session title unavailable)",
-      "source_url": null,
+      "label": "Wager Feeds Repair Plan",
+      "source_url": "https://chatgpt.com/c/6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "max-length",
         "session_liveness": "max-length",
-        "session_uuid": null,
+        "session_uuid": "6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
         "session_uuid_confidence": "unavailable",
         "task": "QUE #5987 Wager feed freshness and mirror repair",
         "branch": "chatgpt/wager-feeds-5987",
@@ -289,25 +458,27 @@
         ],
         "delta": "Session marked max-length by supplied seed; successor chat is implied, successor session ID unavailable. #6026 and Moneyball #74 remain open.",
         "confidence": "candidate",
-        "title": "Wager feeds (Tab 8; session title unavailable)",
+        "title": "Wager Feeds Repair Plan",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "INCOMPLETE",
+        "classification_reason": "Phase 5 follow-up hit max-length; successor session exists and DNS prevented rebase/push.",
+        "source_url": "https://chatgpt.com/c/6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6027",
       "type": "session",
-      "label": "Workflow completion receipt poster (session title unavailable)",
-      "source_url": null,
+      "label": "Build workflow receipt poster",
+      "source_url": "https://chatgpt.com/c/6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
         "session_uuid_confidence": "unavailable",
         "task": "QUE #6014 workflow_run receipt poster",
         "branch": "chatgpt/que-6014-receipt-poster",
@@ -318,11 +489,13 @@
         ],
         "delta": "Still open. Seed hash 759d8c91 matches current PR head. The separate #6011 issue is Pages UX availability, not the receipt-poster task.",
         "confidence": "candidate",
-        "title": "Workflow completion receipt poster (session title unavailable)",
+        "title": "Build workflow receipt poster",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Receipt-poster implementation is committed on PR #6027; downstream repair/re-render gates remain.",
+        "source_url": "https://chatgpt.com/c/6b11c5b4-5c1c-83e8-9c82-77285b75e3b0",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
@@ -359,15 +532,15 @@
     {
       "id": "session:seed-6029",
       "type": "session",
-      "label": "Environment Stats replacement (session title unavailable)",
-      "source_url": null,
+      "label": "Complete Build Output",
+      "source_url": "https://chatgpt.com/c/6b11c5a1-fa6c-83e8-afc8-85655646e2de",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b11c5a1-fa6c-83e8-afc8-85655646e2de",
         "session_uuid_confidence": "unavailable",
         "task": "QUE #6012 Environment Stats and dispatch provenance",
         "branch": "chatgpt/que-6012-telemetry",
@@ -378,17 +551,19 @@
         ],
         "delta": "Still open; seed f2e56e3e matches current head.",
         "confidence": "candidate",
-        "title": "Environment Stats replacement (session title unavailable)",
+        "title": "Complete Build Output",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Environment Stats generator is included in the #6012 build output; replacement PR #6029 exists.",
+        "source_url": "https://chatgpt.com/c/6b11c5a1-fa6c-83e8-afc8-85655646e2de",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:seed-6032",
       "type": "session",
-      "label": "QUE execution-route schema (session title unavailable)",
+      "label": "QUE execution-route schema (session title unconfirmed)",
       "source_url": null,
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
@@ -397,7 +572,7 @@
         "session_status": "open",
         "session_liveness": "unobserved",
         "session_uuid": null,
-        "session_uuid_confidence": "unavailable",
+        "session_uuid_confidence": "unavailable; search wall",
         "task": "QUE #6010 execution-route completion evidence",
         "branch": "feat/que-6010-execution-route-schema",
         "head_sha": "e48e8b86cc98af5e7e75d3afa195360734f6b8eb",
@@ -406,11 +581,12 @@
         ],
         "delta": "Still open; seed e48e8b86 matches current head. Live dispatch wiring remains a separate acceptance task.",
         "confidence": "candidate",
-        "title": "QUE execution-route schema (session title unavailable)",
+        "title": "QUE execution-route schema (session title unconfirmed)",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6032 schema work is committed; title/session join remains an unconfirmed lead only.",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
@@ -445,13 +621,13 @@
       "id": "session:thinking-styles-6b11e6ce",
       "type": "session",
       "label": "Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11e6ce-92fc-83e8-8392-00e72c8b8211",
       "confidence": "verified",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "complete",
-        "session_liveness": "unobserved",
+        "session_liveness": "render-blocked: temporary limit on three attempts",
         "session_uuid": "6b11e6ce-92fc-83e8-8392-00e72c8b8211",
         "session_uuid_confidence": "user-supplied",
         "task": "Adaptive thinking-style orchestration contract (TSO-001)",
@@ -459,29 +635,32 @@
         "head_sha": "5bb2b28cee29d129417107aced8e6e90a98bd2f8",
         "artifacts": [
           "pr:6031",
-          "pr:6033"
+          "pr:6033",
+          "pr:6034"
         ],
         "delta": "Session ID supplied: 6b11e6ce-92fc-83e8-8392-00e72c8b8211. #6031 closed unmerged; #6033 superseded it and merged 3 Dec.",
         "confidence": "verified",
         "title": "Thinking Styles for Termux Repo",
         "last_updated": null,
         "session_kind": "original",
-        "classification": "COMPLETE-LANDED",
-        "classification_reason": "User-supplied title/artifact anchor; linked commit/merge evidence supports this class."
+        "classification": "RENDER-BLOCKED",
+        "classification_reason": "Source conversation failed to render on three attempts; PR #6033 is merged and #6034 exists independently.",
+        "source_url": "https://chatgpt.com/c/6b11e6ce-92fc-83e8-8392-00e72c8b8211",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:tab-A-scoring",
       "type": "session",
-      "label": "Fleet Tab A — scoring / QUE #5646 (session title unavailable)",
-      "source_url": null,
+      "label": "Tab A — scoring-5646 session body",
+      "source_url": "https://chatgpt.com/c/6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
       "confidence": "candidate",
       "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": null,
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "render-blocked: Loading ChatGPT conversation after 5+ attempts",
+        "session_uuid": "6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
         "session_uuid_confidence": "unavailable",
         "task": "QUE #5646 conversion-leg repair; scoring amendment context",
         "branch": "chatgpt/scoring-5646",
@@ -489,7 +668,8 @@
         "artifacts": [
           "issue:5646",
           "pr:5927",
-          "pr:5986"
+          "pr:5986",
+          "pr:6067"
         ],
         "delta": "One LAND attempt timed out; Tab A reports an active rerun. Rerun branch/head awaits its LAND receipt. #5927 is merged; #5986 remains open.",
         "confidence": "candidate",
@@ -500,56 +680,60 @@
           "rerun_status": "in-progress",
           "rerun_head_sha": null
         },
-        "title": "Fleet Tab A — scoring / QUE #5646 (session title unavailable)",
+        "title": "Tab A — scoring-5646 session body",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "RENDER-BLOCKED",
+        "classification_reason": "Conversation body is unavailable; the associated work artifact is independently committed on PR #6067.",
+        "source_url": "https://chatgpt.com/c/6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:tab-B-continuity",
       "type": "session",
-      "label": "Fleet Tab B — Termux continuity (session title unavailable)",
-      "source_url": null,
+      "label": "Write Continuity Spec",
+      "source_url": "https://chatgpt.com/c/6b186bf3-2590-83e8-a512-56787362730b",
       "confidence": "candidate",
       "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "rendered-after-retry",
+        "session_uuid": "6b186bf3-2590-83e8-a512-56787362730b",
         "session_uuid_confidence": "unavailable",
         "task": "Termux continuity lead and device release gates",
         "branch": "chatgpt/termux-continuity-6030",
-        "head_sha": "97e73b058944d4983406d185261aa7be652bf3be",
+        "head_sha": "b75f65a63045d01501350c2afaafe969c6031e03",
         "artifacts": [
           "issue:6030",
-          "pr:6015"
+          "pr:6064"
         ],
         "delta": "Issue #6030 remains open and was updated 8 Dec 20:24Z. Branch exists; no linked PR found in the inspected evidence. PR #6015 is the related THUB-018 device-evidence gate, branch feat/device-release-evidence-gates-r2-20261203.",
         "confidence": "candidate",
         "request_count": 2,
         "request_count_provenance": "user-verified: initial + verification pass",
-        "title": "Fleet Tab B — Termux continuity (session title unavailable)",
+        "title": "Write Continuity Spec",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6064 merged 9 Dec; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c.",
+        "source_url": "https://chatgpt.com/c/6b186bf3-2590-83e8-a512-56787362730b",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:tab-C-pages",
       "type": "session",
-      "label": "Fleet Tab C — Pages UX repair (session title unavailable)",
-      "source_url": null,
+      "label": "GitHub Pages Repair Plan",
+      "source_url": "https://chatgpt.com/c/6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
       "confidence": "candidate",
       "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-03",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
         "session_uuid_confidence": "unavailable",
         "task": "Pages UX availability and provider×Actions repair",
         "branch": "chatgpt/pages-6011-repair",
@@ -571,25 +755,27 @@
           "both_pr_states": "open",
           "merged": false
         },
-        "title": "Fleet Tab C — Pages UX repair (session title unavailable)",
+        "title": "GitHub Pages Repair Plan",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6065 and Pages PR #56 contain the repair work; quality/rate-limit gates remain.",
+        "source_url": "https://chatgpt.com/c/6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:tab-D-thub017",
       "type": "session",
-      "label": "Fleet Tab D — THUB-017 / MSM-005 (session title unavailable)",
-      "source_url": null,
+      "label": "Generate fix packet",
+      "source_url": "https://chatgpt.com/c/6b186c21-3dd0-83e8-88a8-f180bee984f4",
       "confidence": "candidate",
       "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-10-22",
         "session_status": "open",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b186c21-3dd0-83e8-88a8-f180bee984f4",
         "session_uuid_confidence": "unavailable",
         "task": "Research admission and MSM-005 paper accounting",
         "branch": "cue/implement-thub017-msm005",
@@ -601,29 +787,31 @@
         "confidence": "candidate",
         "request_count": 2,
         "request_count_provenance": "user-verified: initial + PR-status check",
-        "title": "Fleet Tab D — THUB-017 / MSM-005 (session title unavailable)",
+        "title": "Generate fix packet",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-UNLANDED",
+        "classification_reason": "Complete advisory 25-finding packet exists in-chat; owning seat applies it; PR #1541 merge gate closed.",
+        "source_url": "https://chatgpt.com/c/6b186c21-3dd0-83e8-88a8-f180bee984f4",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:tab-E-correlation",
       "type": "session",
-      "label": "FLEET TAB E — session-correlation — Phase 3",
-      "source_url": null,
+      "label": "Session correlation reconciliation",
+      "source_url": "https://chatgpt.com/c/6b186c32-ad0c-83e8-b531-ab59524fa262",
       "confidence": "candidate",
       "observed_at": "2026-12-08T21:04:33Z",
       "attributes": {
         "date": "2026-12-08",
         "session_status": "open",
-        "session_liveness": "active-current-turn",
-        "session_uuid": null,
+        "session_liveness": "session-anchor-supplied",
+        "session_uuid": "6b186c32-ad0c-83e8-b531-ab59524fa262",
         "session_uuid_confidence": "unavailable",
         "task": "Cross-session correlation and live status reconciliation",
         "branch": "chatgpt/session-correlation",
-        "head_sha": null,
+        "head_sha": "a1d667cea0d96fb3d81a05e6bf6e9e70f775f069",
         "artifacts": [
           "file:CHATGPT-SESSION-CORRELATIONS.md",
           "file:CHATGPT-SESSION-GRAPH.json",
@@ -634,25 +822,27 @@
         "head_ref_source": "PR #6066 live head; resolved dynamically",
         "request_count": 2,
         "request_count_provenance": "user-verified: initial + this update",
-        "title": "FLEET TAB E — session-correlation — Phase 3",
+        "title": "Session correlation reconciliation",
         "last_updated": null,
         "session_kind": "unknown",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "COMPLETE-LANDED",
+        "classification_reason": "Phase 3/4 correlation files committed on PR #6066; Phase 5 ledger continues on the same branch.",
+        "source_url": "https://chatgpt.com/c/6b186c32-ad0c-83e8-b531-ab59524fa262",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
       "id": "session:recent-build-publish",
       "type": "session",
       "label": "Build Or Publish Project",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
       "confidence": "candidate",
       "observed_at": "2026-12-08T20:48:43Z",
       "attributes": {
         "date": null,
         "session_status": "idle",
-        "session_liveness": "unobserved",
-        "session_uuid": null,
+        "session_liveness": "awaiting-user-reply",
+        "session_uuid": "6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
         "session_uuid_confidence": "unavailable",
         "task": "Recent project conversation; task linkage unestablished",
         "branch": null,
@@ -663,8 +853,10 @@
         "title": "Build Or Publish Project",
         "last_updated": null,
         "session_kind": "original",
-        "classification": "UNKNOWN",
-        "classification_reason": "Phase 3 workstream proxy; direct ChatGPT session title/render evidence unavailable. GitHub artifact lifecycle is not substituted for session completion."
+        "classification": "INCOMPLETE",
+        "classification_reason": "First handoff valid/unexpired; second lookup cache-missed; fresh handoff requested; task linkage unestablished.",
+        "source_url": "https://chatgpt.com/c/6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
@@ -1633,13 +1825,14 @@
         "title": "ArchW1z Repo Evaluation",
         "last_updated": "2026-08-03 (user-verified oldest entry)",
         "session_kind": "original",
-        "classification": "UNKNOWN",
-        "classification_reason": "Oldest visible entry supplied by user; session cannot be opened/rendered through available interfaces.",
+        "classification": "RENDER-BLOCKED",
+        "classification_reason": "Oldest entry from 3 Aug 2026; global search did not surface it and project-list scroll was untested.",
         "artifact_last_updated": null,
         "artifacts": [],
-        "session_liveness": "unobserved",
+        "session_liveness": "render-blocked-or-unavailable",
         "session_uuid": null,
-        "session_uuid_confidence": "unavailable"
+        "session_uuid_confidence": "unavailable",
+        "classification_observed_at": "2026-12-09T01:02:00Z"
       }
     },
     {
@@ -1915,6 +2108,195 @@
       "attributes": {
         "value": "COMPLETE-UNLANDED",
         "snapshot": "2026-12-08"
+      }
+    },
+    {
+      "id": "session:wager-rebase-validation",
+      "type": "session",
+      "label": "Rebase Validation Results",
+      "source_url": "https://chatgpt.com/c/6b189cc2-88f8-83e8-9940-a94097328051",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "session_uuid": "6b189cc2-88f8-83e8-9940-a94097328051",
+        "session_liveness": "rendered-in-successor",
+        "classification": "INCOMPLETE",
+        "task": "Wager rebase validation continuation",
+        "observed_at": "2026-12-09T01:02:00Z"
+      }
+    },
+    {
+      "id": "task:wager-rebase-validation",
+      "type": "task",
+      "label": "Wager rebase validation continuation",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {}
+    },
+    {
+      "id": "session:pr-5008-monitor",
+      "type": "session",
+      "label": "Monitor PR #5008 daily",
+      "source_url": "https://chatgpt.com/c/6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "session_uuid": "6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
+        "classification": "COMPLETE-LANDED",
+        "session_liveness": "body-not-independently-reopened",
+        "task": "PR #5008 monitor report",
+        "observed_at": "2026-12-09T01:02:00Z"
+      }
+    },
+    {
+      "id": "task:pr-5008-monitor",
+      "type": "task",
+      "label": "PR #5008 monitoring report",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {}
+    },
+    {
+      "id": "doc:pr-5008-monitor-2026-12-08",
+      "type": "document",
+      "label": "PR #5008 monitor snapshot 2026-12-08",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/PR-5008-MONITOR-2026-12-08.md",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "path": "docs/ops/PR-5008-MONITOR-2026-12-08.md",
+        "evidence_basis": "supplied in-chat Dec 8 report figures; source session body not independently reopened"
+      }
+    },
+    {
+      "id": "session:brr-ctf-learnings",
+      "type": "session",
+      "label": "Fix BRR Recovery / adaptive dynamic awareness CTF learnings",
+      "source_url": "https://chatgpt.com/c/6b0446e0-b234-83e8-b9e4-69b16f553194",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "session_uuid": "6b0446e0-b234-83e8-b9e4-69b16f553194",
+        "classification": "COMPLETE-LANDED",
+        "session_liveness": "session-anchor-supplied",
+        "observed_at": "2026-12-09T01:02:00Z"
+      }
+    },
+    {
+      "id": "task:brr-ctf-learnings",
+      "type": "task",
+      "label": "BRR / CTF learnings",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {}
+    },
+    {
+      "id": "pr:6076",
+      "type": "pull_request",
+      "label": "PR #6076",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6076",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "branch": "docs/adaptive-dynamic-awareness-ctf-learnings",
+        "head_sha": "0381a7d26691b60dec8839284d4b40c12b696739",
+        "state": "open",
+        "commits": 5,
+        "additions": 116,
+        "behind_by": 24236,
+        "mergeable": false,
+        "vm_readback": "pending"
+      }
+    },
+    {
+      "id": "session:tab-H-qdesk-p0",
+      "type": "session",
+      "label": "Tab H — QDesk self-merge P0 packet",
+      "source_url": "https://chatgpt.com/c/6b18a775-b4a0-83e8-858c-55f3859384d1",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "session_uuid": "6b18a775-b4a0-83e8-858c-55f3859384d1",
+        "classification": "COMPLETE-LANDED",
+        "session_liveness": "session-anchor-supplied",
+        "observed_at": "2026-12-09T01:02:00Z"
+      }
+    },
+    {
+      "id": "task:qdesk-selfmerge-p0",
+      "type": "task",
+      "label": "QDesk self-merge P0 remediation",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {}
+    },
+    {
+      "id": "pr:6079",
+      "type": "pull_request",
+      "label": "PR #6079",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6079",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "branch": "chatgpt/qdesk-selfmerge-p0-fix",
+        "head_sha": "e9e54f5b3d4878422483875ce731ad52ec2b5418",
+        "state": "open",
+        "mergeable": true,
+        "additions": 518,
+        "path": "docs/ops/QDESK-SELF-MERGE-P0-REMEDIATION.md"
+      }
+    },
+    {
+      "id": "session:stewardship-dec9",
+      "type": "session",
+      "label": "Termux monorepo daily stewardship — owner continuation",
+      "source_url": "https://chatgpt.com/c/6afe0832-d7b4-83e8-a3d4-1195b2497a09",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "session_uuid": "6afe0832-d7b4-83e8-a3d4-1195b2497a09",
+        "classification": "INCOMPLETE",
+        "session_liveness": "owner-continued",
+        "observed_at": "2026-12-09T01:02:00Z",
+        "governance_state": "P0 defect reconfirmed; executor_unverified; no fleet send"
+      }
+    },
+    {
+      "id": "task:stewardship-dec9",
+      "type": "task",
+      "label": "Stewardship continuation",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {}
+    },
+    {
+      "id": "pr:6066",
+      "type": "pull_request",
+      "label": "PR #6066",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "branch": "chatgpt/session-correlation",
+        "head_sha": "a1d667cea0d96fb3d81a05e6bf6e9e70f775f069",
+        "state": "open",
+        "snapshot": "pre-Phase-5; branch advances in this update"
+      }
+    },
+    {
+      "id": "status:render-blocked@2026-12-09",
+      "type": "status",
+      "label": "RENDER-BLOCKED",
+      "source_url": null,
+      "confidence": "verified",
+      "observed_at": "2026-12-09T01:02:00Z",
+      "attributes": {
+        "observed_at": "2026-12-09T01:02:00Z"
       }
     }
   ],
@@ -2814,6 +3196,118 @@
       "confidence": "candidate",
       "evidence_url": null,
       "observed_at": "2026-12-08T21:52:00Z"
+    },
+    {
+      "source": "session:wager-rebase-validation",
+      "target": "task:wager-rebase-validation",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b189cc2-88f8-83e8-9940-a94097328051",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:wager-rebase-validation",
+      "target": "pr:6026",
+      "type": "continues",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:pr-5008-monitor",
+      "target": "task:pr-5008-monitor",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:pr-5008-monitor",
+      "target": "doc:pr-5008-monitor-2026-12-08",
+      "type": "documented-by",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/PR-5008-MONITOR-2026-12-08.md",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:brr-ctf-learnings",
+      "target": "task:brr-ctf-learnings",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0446e0-b234-83e8-b9e4-69b16f553194",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:brr-ctf-learnings",
+      "target": "pr:6076",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6076",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:tab-H-qdesk-p0",
+      "target": "task:qdesk-selfmerge-p0",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b18a775-b4a0-83e8-858c-55f3859384d1",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:qdesk-selfmerge-p0",
+      "target": "pr:6079",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6079",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:stewardship-dec9",
+      "target": "task:stewardship-dec9",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6afe0832-d7b4-83e8-a3d4-1195b2497a09",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:stewardship-dec9",
+      "target": "pr:6064",
+      "type": "references-merged-pr",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:recent-build-publish",
+      "target": "task:build-or-publish-project",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6afe0114-1f8c-83e8-bfc0-b43c14ecb4d1",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "session:archw1z-repo-evaluation",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:termux-continuity",
+      "target": "pr:6064",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
+      "observed_at": "2026-12-09T01:02:00Z"
+    },
+    {
+      "source": "task:session-correlation",
+      "target": "pr:6066",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
+      "observed_at": "2026-12-09T01:02:00Z"
     }
   ],
   "adjacency": {

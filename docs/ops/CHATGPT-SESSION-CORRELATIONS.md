@@ -2777,3 +2777,99 @@ Fleet send **#58 / generation #56**; cumulative **58 sends / 56 generations**. Q
 ### Next batch
 
 **Nov 21 continued, rows 212–217:** Branch · Reconstruct Device Sessions; Weekly integration-readiness sweep; Implement Pinecone DoE Integration; Linguist Mapping Testing; Compression intelligence architecture; Reconstruct Device Sessions.
+
+
+## Batch 17 — Nov 21 rows 212–217
+
+**Snapshot:** 2026-12-09  
+**Branch:** `chatgpt/session-correlation`  
+**Verified starting PR #6080 head:** `854cb31af0278277ee2c0cc5557abc1e19597c12` (branch compare identical; zero ahead/behind)  
+**Fleet accounting:** send #60 / generation #58; cumulative 60 sends / 58 generations.  
+**Census:** 500 sessions; six firsthand joins; zero census additions; one first-turn date correction.
+
+### Correlation table
+
+| Row | Session / UUID | Census date | First-turn evidence | Classification | Artifact / landing |
+|---:|---|---|---|---|---|
+| 212 | Branch · Reconstruct Device Sessions — `6b01d57c-71dc-83e8-af65-766243e2a280` | Nov 21 | First turn unverified; MAX-LENGTH; later dated turn Nov 21 9:31 AM | **COMPLETE-LANDED** | #5746 merged. Child session initialized controller-2-export; README, ingestion contract, receipt schema and PAT-provenance instrumentation committed to main; initial device export and live watcher pending. |
+| 213 | Weekly integration-readiness sweep — `6aee10b0-e044-83e8-931c-43c8a31b5fc6` | **Nov 6** | First sweep run Nov 6, 2026 | **COMPLETE-UNLANDED** | Two complete in-chat reports; related #5027 merged Nov 7; issue #5032 open. Saved automation disabled after daily recurrence observed; no replacement created. |
+| 214 | Implement Pinecone DoE Integration — `6b01c540-6218-83e8-a5bf-f07e3934364c` | Nov 21 | Nov 21 08:23 | **COMPLETE-UNLANDED** | #5753 OPEN/draft; zero experiment runs; design-only admission. |
+| 215 | Linguist Mapping Testing — `6b0165c9-3b24-83e8-8dbd-38fc8192fbb2` | Nov 21 | First turn unverified; later dated turn Nov 21 07:30 | **COMPLETE-UNLANDED** | #5752 OPEN/ready; predecessor drafts #5738/#5751 OPEN; NSE-024 pending operator review. |
+| 216 | Compression intelligence architecture — `6afeb8f7-27fc-83e8-8a47-41203d6e8d26` | Nov 21 | First-turn date unverified; third reply still generating | **INCOMPLETE** | #5659 OPEN; DerpWiki PR #5743 OPEN/draft; mandatory correction reply unfinished. |
+| 217 | Reconstruct Device Sessions — `6b018943-51f0-83e8-99d4-4d52535050ba` | Nov 21 | First-turn date unverified; three complete replies | **COMPLETE-LANDED** | Parent session; #5746 merged. Row 212 is the branch child and owns the fourth turn/reply. |
+
+### Classification and reconciliation
+
+| Classification | Batch 17 | Census after Batch 17 |
+|---|---:|---:|
+| COMPLETE-LANDED | 2 | 26 |
+| COMPLETE-UNLANDED | 3 | 89 |
+| INCOMPLETE | 1 | 43 |
+| RENDER-BLOCKED | 0 | 41 |
+| UNKNOWN | 0 | 301 |
+| **Total** | **6** | **500** |
+
+Classified **199/500 (39.8%)**; UNKNOWN **301**. The separate Jules harvest remains **417**. Census additions: **0**.
+
+**Date correction:** row 213 Nov 21 → Nov 6, based on the first sweep run dated Friday, Nov 6, 2026. Rows 212, 215, 216 and 217 retain Nov 21 census placement because their first-turn dates remain unverified; later dated turns remain later-turn evidence. Cumulative date corrections: **13** (12 before Batch 17 + row 213).
+
+**Parent/child separation:** row 217 is the parent and ends after its third complete reply. Row 212 is the branch child and contains the fourth turn/reply, including controller-2-export initialization. Keep UUIDs and turn boundaries distinct. The child’s pending device data transfer and incremental watcher are follow-on execution work.
+
+**Row 213 boundary:** #5027 is related portfolio work, not a session-owned landing. The two sweep reports completed in-chat. Credential revocation/audit and PR rebase/reruns remain owner follow-on actions. The saved task was disabled because its actual cadence was daily despite its weekly title.
+
+**Row 214 boundary:** #5753 contains the Pinecone DoE implementation slice. CI was queued/pending; custom fork and immutable smod pin remain gates; experiment runs remain zero; production routing remains unchanged.
+
+**Row 215 boundary:** 523 enumerated entries yield 522 distinct mapping identities; one Grimoire crosswalk record is duplicated verbatim. #5752 is the current review surface; #5738/#5751 remain predecessor drafts pending explicit closure approval. NSE-024 remains posted and pending operator review.
+
+**Row 216 boundary:** preserve the firsthand unfinished-generation observation. DerpWiki is a mandatory first-class layer with zero visitor opt-in across public user interfaces and published knowledge surfaces. The corrective reply did not complete; classification remains INCOMPLETE.
+
+### Live GitHub state
+
+| PR | State | Merged | Draft |
+|---:|---|---:|---:|
+| #5746 | CLOSED | true | false |
+| #5027 | CLOSED | true | false |
+| #5026 | CLOSED | false | true |
+| #5031 | OPEN | false | true |
+| #5753 | OPEN | false | true |
+| #5752 | OPEN | false | false |
+| #5738 | OPEN | false | true |
+| #5751 | OPEN | false | true |
+| #5659 | OPEN | false | false |
+| #5743 | OPEN | false | true |
+| #6080 | OPEN | false | false |
+
+#5746 merge timestamp: **2026-11-21 14:19:05 UTC**. #5027 merge timestamp: **2026-11-07 10:57:47 UTC**. The connected PR search exposes lifecycle and draft state, but no current mergeability field; mergeability is recorded as unverified. PR #6080’s branch head was compared against the exact supplied baseline before writes.
+
+### Auditable Thinking — expanded Batch 17 decision record
+
+**⌖ Scope and identity.** Join exactly six firsthand UUIDs to rows 212–217. Preserve census cardinality 500 and the separate 417-session Jules corpus. Distinguish the parent/child pair, retain first-turn uncertainty, apply one verified date correction, and modify only the three authorized artifacts. PR #6080 remains OPEN/unmerged.
+
+**⊢ Evidence hierarchy.** (1) Firsthand rendered turns and completion/liveness observations establish session content and state. (2) Live GitHub PR/issue lifecycle search establishes state, merged timestamps and draft flags. (3) Exact branch comparison establishes the starting SHA and ancestry. (4) Census row IDs establish stable placement. (5) Existing graph/tensor records establish schema and lineage. (6) Operator-supplied session receipts establish conversation details beyond connector visibility. A populated merge-commit field alone does not establish a merge; live `merged` status governs.
+
+**⊩ Classification rules.**
+- **COMPLETE-LANDED:** completed session work with verified landing. Rows 212 and 217 both reference #5746, live-verified CLOSED/MERGED; distinct session identities and turn boundaries remain intact.
+- **COMPLETE-UNLANDED:** completed in-chat work or implementation proposal without a verified session-owned landing. Row 213’s sweep reports are complete; merged #5027 is related portfolio work. Row 214’s DoE implementation remains in open draft #5753 with zero experiment runs. Row 215’s complete mapping/testing work remains on open #5752; predecessor drafts remain open.
+- **INCOMPLETE:** observed assistant generation remains active/in-flight. Row 216 retains this state because the third reply was still generating and its DerpWiki correction was unfinished.
+- **RENDER-BLOCKED:** zero Batch 17 joins meet the three-check plus one-reload body-never-rendered rule.
+- **UNKNOWN:** zero Batch 17 rows remain unknown after the six UUID joins.
+
+**Δ Date reconciliation.** Row 213 first sweep run is Nov 6, 2026; correct census placement Nov 21 → Nov 6. Rows 212, 215, 216 and 217 have older-turn visibility gaps or missing first-turn separators; preserve Nov 21 census dates and record later dated turns without promoting them to first-turn evidence. Cumulative date corrections: **13**.
+
+**⋈ Parent/child identity.** Row 217 is the parent session; row 212 is its branch child. Row 217’s three turns terminate after provisioner workflow and vault hardening. Row 212 carries the fourth turn and controller-2-export initialization. Keep UUIDs separate and treat pending device ingestion as follow-on execution.
+
+**⊗ Confidence and security.** Row 212 first turn remains unverified due MAX-LENGTH. Record secret names only (OPERATOR_GITHUB_TOKEN, ARCHWIZ_GITHUB_TOKEN, REPOSITORY_PROVISIONER_TOKEN, OPERATOR_TOKEN); credential values remain excluded. Row 213 records a PAT-shaped public-repository exposure without reproducing or validating credential material. Row 214 records zero experiment runs and design-only admission. Row 215 records 523 entries versus 522 identities and pending CI. Row 216 preserves the unfinished generation and mandatory zero-opt-in DerpWiki requirement.
+
+**§ Graph contract.** Add membership and 2026-12-09 classification edges for all six rows. Add row 212 → row 217 `parent-of` and row 217 → row 212 `has-child-session`. Add requested session edges: 212 → 206, 226; 213 → 214, 169, 173, 190; 214 → 195, 198, 199, 211, 213, 158, 162, 203, 210, 190; 215 → 119–126, 82, 80; 216 → 152, 162, 215, 119–126, 190, 193, 206; 217 → 206, 226. Add artifact/issue links for the PRs and issues enumerated in the row records and graph.
+
+**§ Write controls.** Verify exact starting head `854cb31af0278277ee2c0cc5557abc1e19597c12`. Commit correlations Markdown → graph JSON → tensor JSON sequentially, one authorized file per commit, with each update checked against the previous branch head. Fast-forward-only. Re-fetch each commit and confirm its sole changed path and parent. Re-fetch all three files; verify 18 UUID placements, JSON parsing, census arithmetic, row 213 date and requested graph edges. Preserve the inherited fourth PR path unchanged.
+
+**⤵ Census result.** COMPLETE-LANDED 26; COMPLETE-UNLANDED 89; INCOMPLETE 43; RENDER-BLOCKED 41; UNKNOWN 301. Classified 199/500 (39.8%). Six joins; zero duplicates; zero census additions; one date correction; zero classification corrections.
+
+### Request accounting and quota gate
+
+Fleet send **#60 / generation #58**; cumulative **60 sends / 58 generations**. Quota gate: **CLEAR** — operator reports no ChatGPT quota/limit notice through this send. GitHub reviewer/check limits remain separate controls.
+
+### Next batch
+
+**Nov 21 continued, rows 218–223:** Follow Up AlphaEvolve Implementation; Branch · Map Data Flow; Check PR Status Activity; Add Argonaut Taxonomy; Operational Intelligence Update; Version Comments Without Duplication.

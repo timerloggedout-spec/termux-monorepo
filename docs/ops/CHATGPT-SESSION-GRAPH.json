@@ -15176,11 +15176,24 @@
         "state": "open",
         "merged": false,
         "draft": false,
-        "mergeable": false,
+        "mergeable": true,
         "branch": "automation/full-feed-sync",
         "base": "main",
         "head_sha": "ff7ccac3fcb0b77dc7fd03d39d7b46dbcaf49b80",
-        "url": "https://github.com/timerloggedout-spec/moneyball/pull/73"
+        "url": "https://github.com/timerloggedout-spec/moneyball/pull/73",
+        "mergeability_observations": [
+          {
+            "sequence": "pre-write live read",
+            "mergeable": false,
+            "source": "GitHub PR metadata"
+          },
+          {
+            "sequence": "post-commit live re-fetch",
+            "mergeable": true,
+            "source": "GitHub PR metadata",
+            "current": true
+          }
+        ]
       }
     },
     {

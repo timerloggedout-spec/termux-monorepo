@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T03:27:49Z",
+  "updated": "2026-12-09T03:30:28Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -283,6 +283,7 @@
       "established_evidence": "Genre opened by owner order 2026-11-26 (new task genres land as new FLY-NNN); promotion to established on first round-trip receipt per POLICY. ExperimentsLab bounded-scope ACK ∧ JOIN at store line 2, commit 485c22d24f22f6ee3fc4d6b825a624f442597c21; peer-specific channel receipt remains pending and its independent reader cadence is ∅, so status remains proposed.",
       "scope": "Endpoint diagnostics + stress tests: fireable set {secrets-census ⋈ endpoints-db ⋈ quota}, per-endpoint verdicts, failure-class ledger, participation fraction vs the 100% requirement. Vehicle: QUE #5587 (required upgrade, 2026-11-26).",
       "post_classes": [
+        "onboarding",
         "verdict",
         "failure_class",
         "participation_state",

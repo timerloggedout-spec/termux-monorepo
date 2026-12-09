@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e",
-    "join_batch": "per-session-join-batch-1"
+    "join_batch": "per-session-join-batches-5b-6"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 40,
+    "session_uuid_observed": 52,
     "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -51,11 +51,11 @@
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 24,
+      "pre_current_request_total": 34,
       "current_request": 1,
-      "cumulative_total": 25,
-      "generations_pre_current": 23,
-      "generations_cumulative": 24,
+      "cumulative_total": 35,
+      "generations_pre_current": 33,
+      "generations_cumulative": 34,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -77,11 +77,11 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 8,
-      "INCOMPLETE": 4,
-      "RENDER-BLOCKED": 5,
-      "UNKNOWN": 466
+      "COMPLETE-LANDED": 12,
+      "COMPLETE-UNLANDED": 26,
+      "INCOMPLETE": 11,
+      "RENDER-BLOCKED": 16,
+      "UNKNOWN": 435
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -248,21 +248,21 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 54,
+      "known_classifications": 65,
       "classification_counts": {
-        "COMPLETE-LANDED": 15,
-        "COMPLETE-UNLANDED": 18,
-        "INCOMPLETE": 8,
-        "RENDER-BLOCKED": 13,
-        "UNKNOWN": 446
+        "COMPLETE-LANDED": 12,
+        "COMPLETE-UNLANDED": 26,
+        "INCOMPLETE": 11,
+        "RENDER-BLOCKED": 16,
+        "UNKNOWN": 435
       },
       "unknown_reason": "Title/date inventory establishes session existence; 475 rows lack a preserved prior classification or joined session/artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 446,
-      "latest_join_batch": "per-session-join-batches-4-5a",
-      "newly_joined": 10,
-      "duplicate_joins": 7,
+      "unknown_count": 435,
+      "latest_join_batch": "per-session-join-batches-5b-6",
+      "newly_joined": 11,
+      "duplicate_joins": 6,
       "corrections": 5
     },
     "tab_h_request_count": {
@@ -393,12 +393,13 @@
       }
     ],
     "latest_request_accounting": {
-      "fleet_send": 32,
-      "generation": 31,
-      "cumulative_sends": 32,
-      "cumulative_generations": 31,
+      "fleet_send": 35,
+      "generation": 34,
+      "cumulative_sends": 35,
+      "cumulative_generations": 34,
       "quota_notice": "none observed"
-    }
+    },
+    "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6."
   },
   "node_types": [
     "session",
@@ -1243,7 +1244,10 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6019",
         "state": "open",
         "branch": "chatgpt/gvs5h-tournament-spec",
-        "head_sha": "b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1"
+        "head_sha": "b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1",
+        "merged": false,
+        "mergeable": false,
+        "draft": false
       }
     },
     {
@@ -1257,7 +1261,10 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6020",
         "state": "closed-unmerged",
         "branch": "chatgpt/fly017-status-sync",
-        "head_sha": "b2d2e39be8a784f9a906a51c04fb186e0ee2ab7b"
+        "head_sha": "b2d2e39be8a784f9a906a51c04fb186e0ee2ab7b",
+        "merged": false,
+        "mergeable": true,
+        "draft": false
       }
     },
     {
@@ -1271,7 +1278,11 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6016",
         "state": "merged",
         "branch": "policy/response-status-header-20261203",
-        "head_sha": "81584f666fa0c7b140429e15718fb8eace55b633"
+        "head_sha": "81584f666fa0c7b140429e15718fb8eace55b633",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "merge_commit_sha": "3a9c78a61bbce5fcbe73f87ebd703c7c2a22276e"
       }
     },
     {
@@ -1285,7 +1296,10 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6021",
         "state": "open",
         "branch": "chatgpt/debate-openness",
-        "head_sha": "f55adb933557804cd1a81aaadff6a23961616db4"
+        "head_sha": "f55adb933557804cd1a81aaadff6a23961616db4",
+        "merged": false,
+        "mergeable": false,
+        "draft": false
       }
     },
     {
@@ -1319,7 +1333,10 @@
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6023",
         "state": "open",
         "branch": "chatgpt/endpoints-db-live-join",
-        "head_sha": "bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4"
+        "head_sha": "bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4",
+        "merged": false,
+        "mergeable": false,
+        "draft": false
       }
     },
     {
@@ -1337,7 +1354,8 @@
         "mergeable": false,
         "head": "chatgpt/wager-feeds-5987",
         "head_sha": "0beac00f7e7ee75e30d2e4f86397996fbcfa199a",
-        "merge_commit_sha": "3bec81294c8ed2ff6bda663d221bd137b5245874"
+        "merge_commit_sha": "3bec81294c8ed2ff6bda663d221bd137b5245874",
+        "draft": false
       }
     },
     {
@@ -1538,7 +1556,9 @@
         "merged": false,
         "head": "chatgpt/wager-feeds-5987",
         "head_sha": "61798534ec933289867e25b394c359faa49708ff",
-        "merge_commit_sha": "74e9fc3013f9584e246dc6ff11f00f535fac54ad"
+        "merge_commit_sha": "74e9fc3013f9584e246dc6ff11f00f535fac54ad",
+        "mergeable": true,
+        "draft": false
       }
     },
     {
@@ -4148,340 +4168,524 @@
       "id": "session:census-tab-h-049",
       "type": "session",
       "label": "Thinking Styles for Termux Repo",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11e342-b0a8-83e8-9b42-1c08e9da0514",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Thinking Styles for Termux Repo",
         "occurrence": 2,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Second of two same-named sessions; TSO origin analysis (Thursday 1:47 PM). The proposed docs/ops/THINKING-STYLE-ORCHESTRATION.md was not created in-session; video content/transcript inaccessible; ten styles remain a proposed taxonomy. Prior row-49 artifact alias pointed at the separate first-session UUID 6b11e6ce; exact UUID distinguishes this second session. Correct COMPLETE-LANDED → COMPLETE-UNLANDED.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:thinking-styles-6b11e6ce-artifact",
         "census_id": "census:tab-h-500",
         "census_ordinal": 49,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11e342-b0a8-83e8-9b42-1c08e9da0514",
+        "session_url": "https://chatgpt.com/c/6b11e342-b0a8-83e8-9b42-1c08e9da0514",
+        "prior_classification": "COMPLETE-LANDED",
+        "classification_reason": "Second of two same-named sessions; TSO origin analysis (Thursday 1:47 PM). The proposed docs/ops/THINKING-STYLE-ORCHESTRATION.md was not created in-session; video content/transcript inaccessible; ten styles remain a proposed taxonomy. Prior row-49 artifact alias pointed at the separate first-session UUID 6b11e6ce; exact UUID distinguishes this second session. Correct COMPLETE-LANDED → COMPLETE-UNLANDED.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE-CORRECTION",
+        "linkage_confidence": "verified",
+        "evidence": "Second of two same-named sessions; TSO origin analysis (Thursday 1:47 PM). The proposed docs/ops/THINKING-STYLE-ORCHESTRATION.md was not created in-session; video content/transcript inaccessible; ten styles remain a proposed taxonomy. Prior row-49 artifact alias pointed at the separate first-session UUID 6b11e6ce; exact UUID distinguishes this second session. Correct COMPLETE-LANDED → COMPLETE-UNLANDED."
       }
     },
     {
       "id": "session:census-tab-h-050",
       "type": "session",
       "label": "DEBATE Scoring Amendment",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "DEBATE Scoring Amendment",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #6021 live OPEN, merged=false, mergeable=false, branch chatgpt/debate-openness, head f55adb933557804cd1a81aaadff6a23961616db4. Openness-to-revision is the sixth scoring dimension; fixtures commit f55adb933557804cd1a81aaadff6a23961616db4. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6021",
         "census_id": "census:tab-h-500",
         "census_ordinal": 50,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
+        "session_url": "https://chatgpt.com/c/6b11c60e-ab8c-83e8-9a6d-102357efcbf6",
+        "prior_classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6021 live OPEN, merged=false, mergeable=false, branch chatgpt/debate-openness, head f55adb933557804cd1a81aaadff6a23961616db4. Openness-to-revision is the sixth scoring dimension; fixtures commit f55adb933557804cd1a81aaadff6a23961616db4. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
+        "linked_artifacts": [
+          "pr:6021"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE-CORRECTION",
+        "linkage_confidence": "verified",
+        "evidence": "PR #6021 live OPEN, merged=false, mergeable=false, branch chatgpt/debate-openness, head f55adb933557804cd1a81aaadff6a23961616db4. Openness-to-revision is the sixth scoring dimension; fixtures commit f55adb933557804cd1a81aaadff6a23961616db4. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state."
       }
     },
     {
       "id": "session:census-tab-h-051",
       "type": "session",
       "label": "Fix Pool Generator Join",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Fix Pool Generator Join",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #6023 live OPEN, merged=false, mergeable=false, head bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4. Issue #5587 is a separate open issue. G4F live-pool regression remains queued/pending. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6023",
         "census_id": "census:tab-h-500",
         "census_ordinal": 51,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
+        "session_url": "https://chatgpt.com/c/6b11c5fe-fffc-83e8-a9a7-523aaee1bfc1",
+        "prior_classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6023 live OPEN, merged=false, mergeable=false, head bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4. Issue #5587 is a separate open issue. G4F live-pool regression remains queued/pending. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
+        "linked_artifacts": [
+          "pr:6023",
+          "issue:5587"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE-CORRECTION",
+        "linkage_confidence": "verified",
+        "evidence": "PR #6023 live OPEN, merged=false, mergeable=false, head bba7abda6df6b4c3f81850c3f1b0ed06a606a0f4. Issue #5587 is a separate open issue. G4F live-pool regression remains queued/pending. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state."
       }
     },
     {
       "id": "session:census-tab-h-052",
       "type": "session",
       "label": "Write adaptation spec",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5df-a818-83e8-880f-a131790285e2",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Write adaptation spec",
         "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #6019 live OPEN, merged=false, mergeable=false, head b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1. GVS5H Tournament Adaptation spec and worked example are committed to the PR branch; QUE #5584, FLY-021 and FLY-019 remain linked workstream references. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6019",
         "census_id": "census:tab-h-500",
         "census_ordinal": 52,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5df-a818-83e8-880f-a131790285e2",
+        "session_url": "https://chatgpt.com/c/6b11c5df-a818-83e8-880f-a131790285e2",
+        "prior_classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6019 live OPEN, merged=false, mergeable=false, head b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1. GVS5H Tournament Adaptation spec and worked example are committed to the PR branch; QUE #5584, FLY-021 and FLY-019 remain linked workstream references. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state.",
+        "linked_artifacts": [
+          "pr:6019"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE-CORRECTION",
+        "linkage_confidence": "verified",
+        "evidence": "PR #6019 live OPEN, merged=false, mergeable=false, head b9208cd0e4e9e747ac04df002a97b9dc0e1ae1c1. GVS5H Tournament Adaptation spec and worked example are committed to the PR branch; QUE #5584, FLY-021 and FLY-019 remain linked workstream references. Correct prior COMPLETE-LANDED → COMPLETE-UNLANDED from live PR state."
       }
     },
     {
       "id": "session:census-tab-h-053",
       "type": "session",
       "label": "Protocol status alignment edits",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Protocol status alignment edits",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification_basis": "PR #6020 is CLOSED, merged=false; related PR #6016 is MERGED at 3a9c78a61bbce5fcbe73f87ebd703c7c2a22276 and its body confirms the FLY-017 Registry/protocol status transition was integrated. PR #5759 remains OPEN at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Preserve COMPLETE-LANDED through the merged #6016 integration; #6020 itself closed unmerged.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:seed-6020",
         "census_id": "census:tab-h-500",
         "census_ordinal": 53,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
+        "session_url": "https://chatgpt.com/c/6b11c5ca-4e8c-83e8-bebf-2fa136c00274",
+        "prior_classification": "COMPLETE-LANDED",
+        "classification_reason": "PR #6020 is CLOSED, merged=false; related PR #6016 is MERGED at 3a9c78a61bbce5fcbe73f87ebd703c7c2a22276 and its body confirms the FLY-017 Registry/protocol status transition was integrated. PR #5759 remains OPEN at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Preserve COMPLETE-LANDED through the merged #6016 integration; #6020 itself closed unmerged.",
+        "linked_artifacts": [
+          "pr:6020",
+          "pr:6016",
+          "pr:5759"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE",
+        "linkage_confidence": "verified",
+        "evidence": "PR #6020 is CLOSED, merged=false; related PR #6016 is MERGED at 3a9c78a61bbce5fcbe73f87ebd703c7c2a22276 and its body confirms the FLY-017 Registry/protocol status transition was integrated. PR #5759 remains OPEN at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Preserve COMPLETE-LANDED through the merged #6016 integration; #6020 itself closed unmerged."
       }
     },
     {
       "id": "session:census-tab-h-054",
       "type": "session",
       "label": "Patch blocked by checkout",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c53b-bed0-83e8-838c-ba0888195c1a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Patch blocked by checkout",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Patch execution blocked by missing repository checkout at head 9713856f and offline boundary. F1 snapshot consistency (provider_pool_runtime_gate cached population) and F2 recursive secret scanning were diagnosed; no patch branch or implementation PR was produced. PR #5759 is contextual FLY-017/MSM-025 work and remains OPEN/unmerged at current head 6d4561244acd5209ecf9a4968a27d3f72c07ad44.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 54,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c53b-bed0-83e8-838c-ba0888195c1a",
+        "session_url": "https://chatgpt.com/c/6b11c53b-bed0-83e8-838c-ba0888195c1a",
+        "prior_classification": null,
+        "classification_reason": "Patch execution blocked by missing repository checkout at head 9713856f and offline boundary. F1 snapshot consistency (provider_pool_runtime_gate cached population) and F2 recursive secret scanning were diagnosed; no patch branch or implementation PR was produced. PR #5759 is contextual FLY-017/MSM-025 work and remains OPEN/unmerged at current head 6d4561244acd5209ecf9a4968a27d3f72c07ad44.",
+        "linked_artifacts": [
+          "pr:5759"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Patch execution blocked by missing repository checkout at head 9713856f and offline boundary. F1 snapshot consistency (provider_pool_runtime_gate cached population) and F2 recursive secret scanning were diagnosed; no patch branch or implementation PR was produced. PR #5759 is contextual FLY-017/MSM-025 work and remains OPEN/unmerged at current head 6d4561244acd5209ecf9a4968a27d3f72c07ad44."
       }
     },
     {
       "id": "session:census-tab-h-055",
       "type": "session",
       "label": "Wager Feeds Repair Plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Wager Feeds Repair Plan",
         "occurrence": 1,
-        "classification": "INCOMPLETE",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body never rendered; QUE #5987 / monorepo #6026 / Moneyball #74 linkage comes from sibling sessions and remains candidate, not direct session observation. Live #6026 OPEN/unmerged (head 0beac00f7e7ee75e30d2e4f86397996fbcfa199a); Moneyball #74 OPEN/unmerged (head 61798534ec933289867e25b394c359faa49708ff); issue #5987 OPEN. Parent of Dec 8 Rebase Validation Results (UUID prefix 6b189cc2) and Dec 3 Sync validation plan (UUID 6b11e7d7). Correct prior INCOMPLETE → RENDER-BLOCKED on explicit render-failure evidence.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:wager-tab8",
         "census_id": "census:tab-h-500",
         "census_ordinal": 55,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
+        "session_url": "https://chatgpt.com/c/6b11c5ef-45b8-83e8-8cbf-ee565bc5d456",
+        "prior_classification": "INCOMPLETE",
+        "classification_reason": "Body never rendered; QUE #5987 / monorepo #6026 / Moneyball #74 linkage comes from sibling sessions and remains candidate, not direct session observation. Live #6026 OPEN/unmerged (head 0beac00f7e7ee75e30d2e4f86397996fbcfa199a); Moneyball #74 OPEN/unmerged (head 61798534ec933289867e25b394c359faa49708ff); issue #5987 OPEN. Parent of Dec 8 Rebase Validation Results (UUID prefix 6b189cc2) and Dec 3 Sync validation plan (UUID 6b11e7d7). Correct prior INCOMPLETE → RENDER-BLOCKED on explicit render-failure evidence.",
+        "linked_artifacts": [
+          "pr:6026",
+          "pr:moneyball-74",
+          "issue:5987"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "DUPLICATE-CORRECTION",
+        "linkage_confidence": "candidate",
+        "evidence": "Body never rendered; QUE #5987 / monorepo #6026 / Moneyball #74 linkage comes from sibling sessions and remains candidate, not direct session observation. Live #6026 OPEN/unmerged (head 0beac00f7e7ee75e30d2e4f86397996fbcfa199a); Moneyball #74 OPEN/unmerged (head 61798534ec933289867e25b394c359faa49708ff); issue #5987 OPEN. Parent of Dec 8 Rebase Validation Results (UUID prefix 6b189cc2) and Dec 3 Sync validation plan (UUID 6b11e7d7). Correct prior INCOMPLETE → RENDER-BLOCKED on explicit render-failure evidence."
       }
     },
     {
       "id": "session:census-tab-h-056",
       "type": "session",
       "label": "Requalification Evidence Plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Requalification Evidence Plan",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 56,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+        "session_url": "https://chatgpt.com/c/6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+        "prior_classification": null,
+        "classification_reason": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan."
       }
     },
     {
       "id": "session:census-tab-h-057",
       "type": "session",
       "label": "Continue Project FLY020",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f39a0-e164-83e8-8ec4-70283639018a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Continue Project FLY020",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "QUE issue #1729 is OPEN as a tracking target. Kiroween 2026 registration #3500275 is confirmed; six supplied registry/channel commits are present in master (last commit 1c11643d49993e3c60b3b24ed95955b86e273355; master comparison status ahead, behind_by=0). already_registered=true. Devpost credit decision remains pending externally; follow-up draft is SUPERSEDED / DO NOT SEND.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 57,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f39a0-e164-83e8-8ec4-70283639018a",
+        "session_url": "https://chatgpt.com/c/6b0f39a0-e164-83e8-8ec4-70283639018a",
+        "prior_classification": null,
+        "classification_reason": "QUE issue #1729 is OPEN as a tracking target. Kiroween 2026 registration #3500275 is confirmed; six supplied registry/channel commits are present in master (last commit 1c11643d49993e3c60b3b24ed95955b86e273355; master comparison status ahead, behind_by=0). already_registered=true. Devpost credit decision remains pending externally; follow-up draft is SUPERSEDED / DO NOT SEND.",
+        "linked_artifacts": [
+          "issue:1729"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "QUE issue #1729 is OPEN as a tracking target. Kiroween 2026 registration #3500275 is confirmed; six supplied registry/channel commits are present in master (last commit 1c11643d49993e3c60b3b24ed95955b86e273355; master comparison status ahead, behind_by=0). already_registered=true. Devpost credit decision remains pending externally; follow-up draft is SUPERSEDED / DO NOT SEND."
       }
     },
     {
       "id": "session:census-tab-h-058",
       "type": "session",
       "label": "Recon Access Blocked",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b11941d-aa5c-83e8-b953-1124a7ea2a86",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-03",
         "title": "Recon Access Blocked",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload; no PR is known.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 58,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b11941d-aa5c-83e8-b953-1124a7ea2a86",
+        "session_url": "https://chatgpt.com/c/6b11941d-aa5c-83e8-b953-1124a7ea2a86",
+        "prior_classification": null,
+        "classification_reason": "Session body failed to render after three checks and one reload; no PR is known.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Session body failed to render after three checks and one reload; no PR is known."
       }
     },
     {
       "id": "session:census-tab-h-059",
       "type": "session",
       "label": "Flywheel Stewardship Update",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f09bd-b388-83e8-813c-433367dc3956",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Flywheel Stewardship Update",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload; no PR is known.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 59,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f09bd-b388-83e8-813c-433367dc3956",
+        "session_url": "https://chatgpt.com/c/6b0f09bd-b388-83e8-813c-433367dc3956",
+        "prior_classification": null,
+        "classification_reason": "Session body failed to render after three checks and one reload; no PR is known.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Session body failed to render after three checks and one reload; no PR is known."
       }
     },
     {
       "id": "session:census-tab-h-060",
       "type": "session",
       "label": "Branch · Adapt GVS5H Tournaments",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f4337-5300-83e8-80c5-e5e5b9faa66c",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Branch · Adapt GVS5H Tournaments",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #5988 is the active candidate: OPEN, draft=true, merged=false, mergeable=false, head e513f0f5041be16321652eb32c3f19870f2bb694; 26 commits and base reconciliation required. PR #5980 is the superseded historical draft, also OPEN/draft/unmerged. FLY-021 / G5DPT-004 adapter scripts/doe/pool_tournament_adapter.py (816 lines; 32 test functions; 36 focused cases passing); ROUTING-MIX-MATRIX.md. Watcher deployment, two 60-second reader ticks, independent Manus Cue review, exact-head CI and fresh pool admission remain pending.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 60,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f4337-5300-83e8-80c5-e5e5b9faa66c",
+        "session_url": "https://chatgpt.com/c/6b0f4337-5300-83e8-80c5-e5e5b9faa66c",
+        "prior_classification": null,
+        "classification_reason": "PR #5988 is the active candidate: OPEN, draft=true, merged=false, mergeable=false, head e513f0f5041be16321652eb32c3f19870f2bb694; 26 commits and base reconciliation required. PR #5980 is the superseded historical draft, also OPEN/draft/unmerged. FLY-021 / G5DPT-004 adapter scripts/doe/pool_tournament_adapter.py (816 lines; 32 test functions; 36 focused cases passing); ROUTING-MIX-MATRIX.md. Watcher deployment, two 60-second reader ticks, independent Manus Cue review, exact-head CI and fresh pool admission remain pending.",
+        "linked_artifacts": [
+          "pr:5988",
+          "pr:5980"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5988 is the active candidate: OPEN, draft=true, merged=false, mergeable=false, head e513f0f5041be16321652eb32c3f19870f2bb694; 26 commits and base reconciliation required. PR #5980 is the superseded historical draft, also OPEN/draft/unmerged. FLY-021 / G5DPT-004 adapter scripts/doe/pool_tournament_adapter.py (816 lines; 32 test functions; 36 focused cases passing); ROUTING-MIX-MATRIX.md. Watcher deployment, two 60-second reader ticks, independent Manus Cue review, exact-head CI and fresh pool admission remain pending."
       }
     },
     {
       "id": "session:census-tab-h-061",
       "type": "session",
       "label": "Adapt GVS5H Tournaments",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d998d-880c-83e8-a3c5-3774153b9171",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Adapt GVS5H Tournaments",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #5980 is OPEN, draft=true, merged=false, mergeable=false; current live head a6089d0e41fe603e99240e7636586cfd9678918c. The historical receipt head 0089d53e / c51d208fe00a0f46108b3f53bce61fe86da4fb77 is stale. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e as a related source-scoped identity integration. Nine files, +490/-4; GVS5H pinned 40ec3d29; dispatch held because the pool feed had zero eligible participants; G5DPT-004 queued and G5DPT-005 awaits fresh pool admission. Parent of row 60.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 61,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d998d-880c-83e8-a3c5-3774153b9171",
+        "session_url": "https://chatgpt.com/c/6b0d998d-880c-83e8-a3c5-3774153b9171",
+        "prior_classification": null,
+        "classification_reason": "PR #5980 is OPEN, draft=true, merged=false, mergeable=false; current live head a6089d0e41fe603e99240e7636586cfd9678918c. The historical receipt head 0089d53e / c51d208fe00a0f46108b3f53bce61fe86da4fb77 is stale. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e as a related source-scoped identity integration. Nine files, +490/-4; GVS5H pinned 40ec3d29; dispatch held because the pool feed had zero eligible participants; G5DPT-004 queued and G5DPT-005 awaits fresh pool admission. Parent of row 60.",
+        "linked_artifacts": [
+          "pr:5980",
+          "pr:5982"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5980 is OPEN, draft=true, merged=false, mergeable=false; current live head a6089d0e41fe603e99240e7636586cfd9678918c. The historical receipt head 0089d53e / c51d208fe00a0f46108b3f53bce61fe86da4fb77 is stale. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e as a related source-scoped identity integration. Nine files, +490/-4; GVS5H pinned 40ec3d29; dispatch held because the pool feed had zero eligible participants; G5DPT-004 queued and G5DPT-005 awaits fresh pool admission. Parent of row 60."
       }
     },
     {
       "id": "session:census-tab-h-062",
       "type": "session",
       "label": "Branch · List GitHub Collaborators",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f3672-5f80-83e8-9bb3-bd0f77f4fb84",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Branch · List GitHub Collaborators",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Roster covers human contributors, agent collaborators and provider integrations; least-to-most contribution ranking remains undelivered pending a complete attribution census. Source-of-truth mismatch recorded: Gemini CLI retired Nov 12, 2026 while AGENT-TEAM-ROSTER.md still lists it active; Jules is an active bounded implementation specialist; DeepSeek CI is active; OX Alpha is a FELO model, not an independent agent; agent-roster.yaml timestamp is Oct 20. Historical contribution census and defensible scores remain pending.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 62,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f3672-5f80-83e8-9bb3-bd0f77f4fb84",
+        "session_url": "https://chatgpt.com/c/6b0f3672-5f80-83e8-9bb3-bd0f77f4fb84",
+        "prior_classification": null,
+        "classification_reason": "Roster covers human contributors, agent collaborators and provider integrations; least-to-most contribution ranking remains undelivered pending a complete attribution census. Source-of-truth mismatch recorded: Gemini CLI retired Nov 12, 2026 while AGENT-TEAM-ROSTER.md still lists it active; Jules is an active bounded implementation specialist; DeepSeek CI is active; OX Alpha is a FELO model, not an independent agent; agent-roster.yaml timestamp is Oct 20. Historical contribution census and defensible scores remain pending.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Roster covers human contributors, agent collaborators and provider integrations; least-to-most contribution ranking remains undelivered pending a complete attribution census. Source-of-truth mismatch recorded: Gemini CLI retired Nov 12, 2026 while AGENT-TEAM-ROSTER.md still lists it active; Jules is an active bounded implementation specialist; DeepSeek CI is active; OX Alpha is a FELO model, not an independent agent; agent-roster.yaml timestamp is Oct 20. Historical contribution census and defensible scores remain pending."
       }
     },
     {
       "id": "session:census-tab-h-063",
       "type": "session",
       "label": "List GitHub Collaborators",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f29df-a650-83e8-ad1d-459969c3dfc8",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "List GitHub Collaborators",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Same request as row 62. Roster produced; contribution counts and least-to-most ranking remain undelivered. GitHub connector exposes individual permission checks but not the list-collaborators endpoint; full list awaits user-supplied Settings → Collaborators export. Parent of row 62.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 63,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f29df-a650-83e8-ad1d-459969c3dfc8",
+        "session_url": "https://chatgpt.com/c/6b0f29df-a650-83e8-ad1d-459969c3dfc8",
+        "prior_classification": null,
+        "classification_reason": "Same request as row 62. Roster produced; contribution counts and least-to-most ranking remain undelivered. GitHub connector exposes individual permission checks but not the list-collaborators endpoint; full list awaits user-supplied Settings → Collaborators export. Parent of row 62.",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Same request as row 62. Roster produced; contribution counts and least-to-most ranking remain undelivered. GitHub connector exposes individual permission checks but not the list-collaborators endpoint; full list awaits user-supplied Settings → Collaborators export. Parent of row 62."
       }
     },
     {
       "id": "session:census-tab-h-064",
       "type": "session",
       "label": "Branch · Branch · Vultr Inference Status Audit",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0f0861-8f94-83e8-94b0-2be043a3dc44",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Branch · Branch · Vultr Inference Status Audit",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #5759 remains OPEN, merged=false, draft=false (Ready for Review), live head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. FLY-017 / MSM-025; FLY-017 remains proposed until second-participant ACK and reader cadence. Latest implementation head 8d28438d8b80ccadcdeca18631c85b09649d683e; focused regression rerun, exact-head repo gate/Siglary, Termux smoke/RefTemplates, reviewer ACK and fresh formal review disposition remain pending. Four CodeRabbit threads resolved; historical CHANGES_REQUESTED review remains recorded.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 64,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0f0861-8f94-83e8-94b0-2be043a3dc44",
+        "session_url": "https://chatgpt.com/c/6b0f0861-8f94-83e8-94b0-2be043a3dc44",
+        "prior_classification": null,
+        "classification_reason": "PR #5759 remains OPEN, merged=false, draft=false (Ready for Review), live head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. FLY-017 / MSM-025; FLY-017 remains proposed until second-participant ACK and reader cadence. Latest implementation head 8d28438d8b80ccadcdeca18631c85b09649d683e; focused regression rerun, exact-head repo gate/Siglary, Termux smoke/RefTemplates, reviewer ACK and fresh formal review disposition remain pending. Four CodeRabbit threads resolved; historical CHANGES_REQUESTED review remains recorded.",
+        "linked_artifacts": [
+          "pr:5759",
+          "pr:5982"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5759 remains OPEN, merged=false, draft=false (Ready for Review), live head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 is MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. FLY-017 / MSM-025; FLY-017 remains proposed until second-participant ACK and reader cadence. Latest implementation head 8d28438d8b80ccadcdeca18631c85b09649d683e; focused regression rerun, exact-head repo gate/Siglary, Termux smoke/RefTemplates, reviewer ACK and fresh formal review disposition remain pending. Four CodeRabbit threads resolved; historical CHANGES_REQUESTED review remains recorded."
       }
     },
     {
       "id": "session:census-tab-h-065",
       "type": "session",
       "label": "Branch · Vultr Inference Status Audit",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0e7964-65a0-83e8-adf7-01c27d4c82b2",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-01",
         "title": "Branch · Vultr Inference Status Audit",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #5759 remains OPEN, merged=false, draft=false (live status supersedes the session receipt's draft flag), head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. Five integration defects were fixed; .github/workflows/provider-catalogue-contracts.yml added; four CodeRabbit threads resolved; CI queued; local Android validation deferred. Repository gate, PR scope guard retry, Devin Review, core workflow, smoke, style, accountability and ledger gates passed per session evidence; focused tests/artifact receipts remain the next checkpoint.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 65,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0e7964-65a0-83e8-adf7-01c27d4c82b2",
+        "session_url": "https://chatgpt.com/c/6b0e7964-65a0-83e8-adf7-01c27d4c82b2",
+        "prior_classification": null,
+        "classification_reason": "PR #5759 remains OPEN, merged=false, draft=false (live status supersedes the session receipt's draft flag), head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. Five integration defects were fixed; .github/workflows/provider-catalogue-contracts.yml added; four CodeRabbit threads resolved; CI queued; local Android validation deferred. Repository gate, PR scope guard retry, Devin Review, core workflow, smoke, style, accountability and ledger gates passed per session evidence; focused tests/artifact receipts remain the next checkpoint.",
+        "linked_artifacts": [
+          "pr:5759",
+          "pr:5982"
+        ],
+        "join_batch": "per-session-join-batches-5b-6",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5759 remains OPEN, merged=false, draft=false (live status supersedes the session receipt's draft flag), head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. PR #5982 MERGED at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e. Five integration defects were fixed; .github/workflows/provider-catalogue-contracts.yml added; four CodeRabbit threads resolved; CI queued; local Android validation deferred. Repository gate, PR scope guard retry, Devin Review, core workflow, smoke, style, accountability and ledger gates passed per session evidence; focused tests/artifact receipts remain the next checkpoint."
       }
     },
     {
@@ -13513,6 +13717,99 @@
         "head": "chatgpt/pages-6011-repair",
         "head_sha": "0c25558cab05f6d7c8d0bf88e79a64a10ef006a8",
         "mergeable": false
+      }
+    },
+    {
+      "id": "pr:5759",
+      "type": "pr",
+      "label": "Vultr provider/model catalogue candidate",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5759",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": false,
+        "branch": "feat/catalogue-competition-master-20261122",
+        "head_sha": "6d4561244acd5209ecf9a4968a27d3f72c07ad44"
+      }
+    },
+    {
+      "id": "pr:5988",
+      "type": "pr",
+      "label": "GVS5H tournament active candidate",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5988",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": true,
+        "branch": "feat/gvs5h-doe-pool-tournaments-clean-r2-20261201",
+        "head_sha": "e513f0f5041be16321652eb32c3f19870f2bb694"
+      }
+    },
+    {
+      "id": "pr:5980",
+      "type": "pr",
+      "label": "GVS5H tournament historical draft",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5980",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": true,
+        "branch": "feat/gvs5h-doe-pool-tournaments-20261130",
+        "head_sha": "a6089d0e41fe603e99240e7636586cfd9678918c"
+      }
+    },
+    {
+      "id": "pr:5982",
+      "type": "pr",
+      "label": "Source-scoped provider identity integration",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5982",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "merged",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "branch": "fix/catalogue-source-scoped-identity-20261130",
+        "head_sha": "41ee1cf1375a1dcd1f5df6b674517d021e84cac3",
+        "merge_commit_sha": "a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e"
+      }
+    },
+    {
+      "id": "issue:1729",
+      "type": "issue",
+      "label": "Kiroween Devpost registration target",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1729",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open"
+      }
+    },
+    {
+      "id": "issue:5587",
+      "type": "issue",
+      "label": "Endpoint transacting stress test",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5587",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open"
       }
     }
   ],
@@ -22574,6 +22871,318 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Preceding monorepo PR merged at 21d79e0890fc474c46a35639fbfa2cec4f56ab75."
+    },
+    {
+      "source": "session:census-tab-h-049",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-050",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-050",
+      "target": "pr:6021",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-051",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-051",
+      "target": "pr:6023",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-051",
+      "target": "issue:5587",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-052",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-052",
+      "target": "pr:6019",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-053",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE; COMPLETE-LANDED"
+    },
+    {
+      "source": "session:census-tab-h-053",
+      "target": "pr:6020",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-053",
+      "target": "pr:6016",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-053",
+      "target": "pr:5759",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-054",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; INCOMPLETE"
+    },
+    {
+      "source": "session:census-tab-h-054",
+      "target": "pr:5759",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-055",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DUPLICATE-CORRECTION; RENDER-BLOCKED"
+    },
+    {
+      "source": "session:census-tab-h-055",
+      "target": "pr:6026",
+      "type": "related-to",
+      "confidence": "candidate",
+      "observed_at": "2026-12-09",
+      "evidence": "Sibling-session linkage; session body not rendered."
+    },
+    {
+      "source": "session:census-tab-h-055",
+      "target": "pr:moneyball-74",
+      "type": "related-to",
+      "confidence": "candidate",
+      "observed_at": "2026-12-09",
+      "evidence": "Sibling-session linkage; session body not rendered."
+    },
+    {
+      "source": "session:census-tab-h-055",
+      "target": "issue:5987",
+      "type": "related-to",
+      "confidence": "candidate",
+      "observed_at": "2026-12-09",
+      "evidence": "Sibling-session linkage; session body not rendered."
+    },
+    {
+      "source": "session:census-tab-h-056",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; INCOMPLETE"
+    },
+    {
+      "source": "session:census-tab-h-057",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; COMPLETE-LANDED"
+    },
+    {
+      "source": "session:census-tab-h-057",
+      "target": "issue:1729",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-058",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; RENDER-BLOCKED"
+    },
+    {
+      "source": "session:census-tab-h-059",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; RENDER-BLOCKED"
+    },
+    {
+      "source": "session:census-tab-h-060",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-060",
+      "target": "pr:5988",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-060",
+      "target": "pr:5980",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-061",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-061",
+      "target": "pr:5980",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-061",
+      "target": "pr:5982",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-062",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; INCOMPLETE"
+    },
+    {
+      "source": "session:census-tab-h-063",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; INCOMPLETE"
+    },
+    {
+      "source": "session:census-tab-h-064",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-064",
+      "target": "pr:5759",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-064",
+      "target": "pr:5982",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-065",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "NEW; COMPLETE-UNLANDED"
+    },
+    {
+      "source": "session:census-tab-h-065",
+      "target": "pr:5759",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "session:census-tab-h-065",
+      "target": "pr:5982",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session-linked artifact."
+    },
+    {
+      "source": "pr:5988",
+      "target": "pr:5980",
+      "type": "supersedes",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Active candidate #5988 supersedes historical draft #5980."
+    },
+    {
+      "source": "pr:5982",
+      "target": "pr:5759",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Merged source-scoped identity integration landed on the #5759 catalogue branch; #5759 remains open."
     }
   ],
   "adjacency": {
@@ -26410,6 +27019,12 @@
         "type": "classified-as",
         "target": "status:complete-landed@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
       }
     ],
     "session:census-tab-h-050": [
@@ -26422,6 +27037,18 @@
         "type": "classified-as",
         "target": "status:complete-landed@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:6021",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-051": [
@@ -26434,6 +27061,24 @@
         "type": "classified-as",
         "target": "status:complete-landed@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:6023",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5587",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-052": [
@@ -26446,6 +27091,18 @@
         "type": "classified-as",
         "target": "status:complete-landed@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE-CORRECTION; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:6019",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-053": [
@@ -26458,6 +27115,30 @@
         "type": "classified-as",
         "target": "status:complete-landed@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-landed@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE; COMPLETE-LANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:6020",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:6016",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5759",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-054": [
@@ -26470,6 +27151,18 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; INCOMPLETE"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5759",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-055": [
@@ -26482,6 +27175,30 @@
         "type": "classified-as",
         "target": "status:incomplete@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified",
+        "evidence": "DUPLICATE-CORRECTION; RENDER-BLOCKED"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:6026",
+        "confidence": "candidate",
+        "evidence": "Sibling-session linkage; session body not rendered."
+      },
+      {
+        "type": "related-to",
+        "target": "pr:moneyball-74",
+        "confidence": "candidate",
+        "evidence": "Sibling-session linkage; session body not rendered."
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5987",
+        "confidence": "candidate",
+        "evidence": "Sibling-session linkage; session body not rendered."
       }
     ],
     "session:census-tab-h-056": [
@@ -26494,6 +27211,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; INCOMPLETE"
       }
     ],
     "session:census-tab-h-057": [
@@ -26506,6 +27229,18 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-landed@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; COMPLETE-LANDED"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:1729",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-058": [
@@ -26518,6 +27253,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; RENDER-BLOCKED"
       }
     ],
     "session:census-tab-h-059": [
@@ -26530,6 +27271,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; RENDER-BLOCKED"
       }
     ],
     "session:census-tab-h-060": [
@@ -26542,6 +27289,24 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5988",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5980",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-061": [
@@ -26554,6 +27319,24 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5980",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5982",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-062": [
@@ -26566,6 +27349,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; INCOMPLETE"
       }
     ],
     "session:census-tab-h-063": [
@@ -26578,6 +27367,12 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; INCOMPLETE"
       }
     ],
     "session:census-tab-h-064": [
@@ -26590,6 +27385,24 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5759",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5982",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-065": [
@@ -26602,6 +27415,24 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified",
+        "evidence": "NEW; COMPLETE-UNLANDED"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5759",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5982",
+        "confidence": "verified",
+        "evidence": "Session-linked artifact."
       }
     ],
     "session:census-tab-h-066": [
@@ -31822,6 +32653,30 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      }
+    ],
+    "status:complete-landed@2026-12-09": [],
+    "status:complete-unlanded@2026-12-09": [],
+    "status:incomplete@2026-12-09": [],
+    "status:render-blocked@2026-12-09": [],
+    "issue:5587": [],
+    "pr:5759": [],
+    "issue:1729": [],
+    "pr:5988": [
+      {
+        "type": "supersedes",
+        "target": "pr:5980",
+        "confidence": "verified",
+        "evidence": "Active candidate #5988 supersedes historical draft #5980."
+      }
+    ],
+    "pr:5980": [],
+    "pr:5982": [
+      {
+        "type": "landed-as",
+        "target": "pr:5759",
+        "confidence": "verified",
+        "evidence": "Merged source-scoped identity integration landed on the #5759 catalogue branch; #5759 remains open."
       }
     ]
   }

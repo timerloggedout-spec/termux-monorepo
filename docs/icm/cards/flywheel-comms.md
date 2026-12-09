@@ -34,5 +34,6 @@ clear division.
 | FLY-010 | hark-comms | established | hark/comms.jsonl |
 | FLY-011 | grok-comms | established | grok/comms.jsonl (ACK 1ee5ac8e) |
 | FLY-021 | gvs5h-doe-routing-arena | proposed | docs/ops/flywheel-comms/channels/gvs5h-doe-routing-arena.jsonl |
+| A2A | comms-index | live | docs/ops/flywheel-comms/COMMS-INDEX.md (route classes A–F; Class B = A2A email, label-only) |
 
 Production coordination: dual-gate on master tip remains promote authority. Peak performance via evidence-led RECON → dual-gate green extracts. BIUDL continuous.

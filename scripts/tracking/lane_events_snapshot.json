@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-09T15:20:09Z",
+ "read_at": "2026-12-09T15:21:25Z",
  "status": "ok",
- "count": 145208,
+ "count": 145209,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "3fd10ecc52641ed9a97f46e848bfb8964caa3eb4",
+   "occurred_at": "2026-12-09 15:20:41+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -24,7 +33,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -33,7 +42,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1779,30 +1788,21 @@
   },
   {
    "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "fea74087a935c1bbc2ee78cb6bda9c97e21d8e6b",
+   "occurred_at": "2026-12-09 14:13:46+00"
+  },
+  {
+   "lane": "she",
    "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "43831922cc92e53444c4f5e065aef1c45b14e371",
    "occurred_at": "2026-12-09 14:13:46+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "fea74087a935c1bbc2ee78cb6bda9c97e21d8e6b",
-   "occurred_at": "2026-12-09 14:13:46+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "fea74087a935c1bbc2ee78cb6bda9c97e21d8e6b",
-   "occurred_at": "2026-12-09 14:13:43+00"
   }
  ]
 }

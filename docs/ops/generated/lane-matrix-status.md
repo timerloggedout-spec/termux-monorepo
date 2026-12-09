@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T11:00:47Z)
+# Lane matrix status (2026-12-09T11:01:36Z)
 
-- Master: `5acce13cadd29d492466e58e3d6d83e98658b125`
+- Master: `7ce3b2b534fc6216451bf200f21a442bd198dbde`
 - Open PRs: **641**
 - Oldest: #47 (125.8d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -51,7 +51,7 @@
 | #1531 | 48.1 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 48.08 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 47.97 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
-| #1557 | 47.41 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
+| #1557 | 47.42 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 46.33 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 46.33 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 46.32 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |

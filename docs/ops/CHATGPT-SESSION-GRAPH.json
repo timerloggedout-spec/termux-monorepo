@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-12b"
+    "join_batch": "per-session-join-batch-12c"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 142,
+    "session_uuid_observed": 148,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -38,7 +38,7 @@
     },
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "User-verified fleet send #47 / generation #45.",
+      "provenance": "User-verified fleet send #48 / generation #46.",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
@@ -57,20 +57,21 @@
         "Per-session joins Batch 11a": 1,
         "Per-session joins Batch 11b": 1,
         "Per-session joins Batch 12a": 1,
-        "Per-session joins Batch 12b": 1
+        "Per-session joins Batch 12b": 1,
+        "Per-session joins Batch 12c": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 46,
+      "pre_current_request_total": 47,
       "current_request": 1,
-      "cumulative_total": 47,
-      "generations_pre_current": 44,
-      "generations_cumulative": 45,
+      "cumulative_total": 48,
+      "generations_pre_current": 45,
+      "generations_cumulative": 46,
       "unit": "ChatGPT sends / generations",
       "current_generation": 1,
-      "current_fleet_send": 47,
-      "current_generation_number": 45
+      "current_fleet_send": 48,
+      "current_generation_number": 46
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -91,11 +92,11 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 16,
-      "COMPLETE-UNLANDED": 54,
-      "INCOMPLETE": 36,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 58,
+      "INCOMPLETE": 37,
       "RENDER-BLOCKED": 33,
-      "UNKNOWN": 361
+      "UNKNOWN": 355
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -438,7 +439,7 @@
     },
     "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6.",
     "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged.",
-    "correlation_records": 6,
+    "correlation_records": 12,
     "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #47 / generation #45."
   },
   "node_types": [
@@ -7846,120 +7847,304 @@
       "id": "session:census-tab-h-158",
       "type": "session",
       "label": "Add Bixberry Reverse Engineering",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b04256f-66cc-83e8-9f1e-854cff4ff80f",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Add Bixberry Reverse Engineering",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+          "title": "Add Bixberry Reverse Engineering",
+          "actual_session_title": "Add Bixberry Reverse Engineering",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [
+            "issue:5810",
+            "issue:5825",
+            "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+            "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+          ],
+          "related_artifacts": [
+            "issue:5825",
+            "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+            "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 158,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+        "session_url": "https://chatgpt.com/c/6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 03:37",
+        "actual_session_title": "Add Bixberry Reverse Engineering",
+        "title_variant": null,
+        "artifacts": [
+          "issue:5810",
+          "issue:5825",
+          "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+          "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+        ],
+        "related_artifacts": [
+          "issue:5825",
+          "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+          "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+        ],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_landed"
       }
     },
     {
       "id": "session:census-tab-h-159",
       "type": "session",
       "label": "Build Change Watcher",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b050362-b4e4-83e8-91c9-d83882b9908d",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Build Change Watcher",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Product Intelligence Watcher and shared upstream event pipeline design complete; PR #5830 OPEN/unmerged. Eleven intelligence categories, deterministic-first classifier with selective bounded LLM escalation, source-to-surface impact routing, seven operating stages, initial source cohort, cost controls and CCEL-007 registration. Five classifier strategies; cascaded hybrid E is working hypothesis; DoE compares on one historical changelog corpus using cost per correctly identified actionable change. Executable gates and runtime collection/classification remain pending; next deterministic adapters/classifier then T0–T4.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b050362-b4e4-83e8-91c9-d83882b9908d",
+          "title": "Build Change Watcher",
+          "actual_session_title": "Build Change Watcher",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5830"
+          ],
+          "related_artifacts": [
+            "pr:5830"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 159,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b050362-b4e4-83e8-91c9-d83882b9908d",
+        "session_url": "https://chatgpt.com/c/6b050362-b4e4-83e8-91c9-d83882b9908d",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 19:25",
+        "actual_session_title": "Build Change Watcher",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5830"
+        ],
+        "related_artifacts": [
+          "pr:5830"
+        ],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "Product Intelligence Watcher and shared upstream event pipeline design complete; PR #5830 OPEN/unmerged. Eleven intelligence categories, deterministic-first classifier with selective bounded LLM escalation, source-to-surface impact routing, seven operating stages, initial source cohort, cost controls and CCEL-007 registration. Five classifier strategies; cascaded hybrid E is working hypothesis; DoE compares on one historical changelog corpus using cost per correctly identified actionable change. Executable gates and runtime collection/classification remain pending; next deterministic adapters/classifier then T0–T4.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-160",
       "type": "session",
       "label": "Assess Repository Learnings",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b046c9c-cbec-83e8-bfc4-9db1edef0e3a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Assess Repository Learnings",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Riemann Hypothesis fork architecture assessment complete in-chat; no repo changes or PR. Adopt verification/research methodology as external reference; decline whole-project or mathematical import. Seven lessons: independent specs, proof checking, immutable provenance, dependency pinning, adversarial isolation, large-scale compilation, scientific claim discipline. Develop Proof Assurance Engine with six adapters plus claim ledger, reproducible runner, formal verification skill and independent reviewer tournament. Original mathematical submission has no stated license; Formal Conjectures declarations Apache 2.0; source import requires license care.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b046c9c-cbec-83e8-bfc4-9db1edef0e3a",
+          "title": "Assess Repository Learnings",
+          "actual_session_title": "Assess Repository Learnings",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 160,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b046c9c-cbec-83e8-bfc4-9db1edef0e3a",
+        "session_url": "https://chatgpt.com/c/6b046c9c-cbec-83e8-bfc4-9db1edef0e3a",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 08:42",
+        "actual_session_title": "Assess Repository Learnings",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "Riemann Hypothesis fork architecture assessment complete in-chat; no repo changes or PR. Adopt verification/research methodology as external reference; decline whole-project or mathematical import. Seven lessons: independent specs, proof checking, immutable provenance, dependency pinning, adversarial isolation, large-scale compilation, scientific claim discipline. Develop Proof Assurance Engine with six adapters plus claim ledger, reproducible runner, formal verification skill and independent reviewer tournament. Original mathematical submission has no stated license; Formal Conjectures declarations Apache 2.0; source import requires license care.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-161",
       "type": "session",
       "label": "Diagnose registration status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b045dd4-474c-83e8-96e2-07f96b1aba3b",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Diagnose registration status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Lablab Agent Stack 48 registration diagnosis complete in-chat; no file changes, workflow dispatch or enrollment. Related PR #5725 OPEN/unmerged, mergeable=false; C13 candidate not_started, submission none. OSINT watcher is monitoring only; registration-monikers is identity bookkeeping. QUE rule sits in template accept_mode=shadow; runtime does not load it. C13 conflicts with Digital Promise RFP C13. Corrected path: repo-native QUE-to-LabLab executor, dedicated adapter, checkpoints/idempotency, quota admission, authoritative confirmation. No registration submitted or confirmed.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b045dd4-474c-83e8-96e2-07f96b1aba3b",
+          "title": "Diagnose registration status",
+          "actual_session_title": "Diagnose registration status",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5725"
+          ],
+          "related_artifacts": [
+            "pr:5725"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 161,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b045dd4-474c-83e8-96e2-07f96b1aba3b",
+        "session_url": "https://chatgpt.com/c/6b045dd4-474c-83e8-96e2-07f96b1aba3b",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 07:37",
+        "actual_session_title": "Diagnose registration status",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5725"
+        ],
+        "related_artifacts": [
+          "pr:5725"
+        ],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "Lablab Agent Stack 48 registration diagnosis complete in-chat; no file changes, workflow dispatch or enrollment. Related PR #5725 OPEN/unmerged, mergeable=false; C13 candidate not_started, submission none. OSINT watcher is monitoring only; registration-monikers is identity bookkeeping. QUE rule sits in template accept_mode=shadow; runtime does not load it. C13 conflicts with Digital Promise RFP C13. Corrected path: repo-native QUE-to-LabLab executor, dedicated adapter, checkpoints/idempotency, quota admission, authoritative confirmation. No registration submitted or confirmed.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-162",
       "type": "session",
       "label": "Inspect Invisible Characters",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b045054-a61c-83e8-93a2-7cbba64caa50",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Inspect Invisible Characters",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "DERP competing v0.1 specs and discovery entrance delivered in draft PR #5823 OPEN/unmerged/draft. Published llms.txt and llms-full.txt inspected; conventional Markdown, no active zero-width marker scheme. Surface/Obfuscation/d3pi-p layers; SPEC-A invisible clue envelopes, SPEC-B visible-first leetspeak/rePointer grammar, decision matrix, registry, entrance architecture, wiki and README gateway. Visible links remain independently usable; markers resolve deterministically; marker removal preserves visible reference. Parser, fixtures, resolver, public entrance and accessibility work pending. Related to row 152 DerpWiki.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b045054-a61c-83e8-93a2-7cbba64caa50",
+          "title": "Inspect Invisible Characters",
+          "actual_session_title": "Inspect Invisible Characters",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5823"
+          ],
+          "related_artifacts": [
+            "pr:5823",
+            "session:census-tab-h-152"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 162,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b045054-a61c-83e8-93a2-7cbba64caa50",
+        "session_url": "https://chatgpt.com/c/6b045054-a61c-83e8-93a2-7cbba64caa50",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 06:40",
+        "actual_session_title": "Inspect Invisible Characters",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5823"
+        ],
+        "related_artifacts": [
+          "pr:5823",
+          "session:census-tab-h-152"
+        ],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "DERP competing v0.1 specs and discovery entrance delivered in draft PR #5823 OPEN/unmerged/draft. Published llms.txt and llms-full.txt inspected; conventional Markdown, no active zero-width marker scheme. Surface/Obfuscation/d3pi-p layers; SPEC-A invisible clue envelopes, SPEC-B visible-first leetspeak/rePointer grammar, decision matrix, registry, entrance architecture, wiki and README gateway. Visible links remain independently usable; markers resolve deterministically; marker removal preserves visible reference. Parser, fixtures, resolver, public entrance and accessibility work pending. Related to row 152 DerpWiki.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-163",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b045744-f858-83e8-8d80-5fb34da95d4a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "New chat",
         "occurrence": 3,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "New chat occurrence 3; actual title is the full Devpost PICO kickoff/Unity+Android workshop post. PICO Space Program event verified; Android/Kotlin and Unity/C# tracks, emulator support, $50k pool/$10k top prize. Registration open but account unregistered. Google Calendar kickoff entry created for Nov 24 10 AM–12 PM PT with 24h/1h reminders. TinyFish automation panel open; registration started but incomplete. Participation unconfirmed. wagerBook.html is read-only projection; no canonical wagerbook update. Pipeline diagnostics/upgrades incomplete. Related rows 135, 137, 155.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b045744-f858-83e8-8d80-5fb34da95d4a",
+          "title": "New chat",
+          "actual_session_title": "Another @Devpost Hackathons Discord post: <@&1285657850156159046> | Build with AI Kickoff + Unity & Android Track Crash Course Tomorrow is the PICO Space Program kickoff, and you can leave with your first spatial app running in the emulator. No headset needed!! Here's the plan: a live kickoff, then a workshop for each track, then open Q&A. Never built for PICO? Start here, the workshops show you how to build with an AI coding agent. When: Tue, Nov 24, 10 AM to 12 PM PT (1 to 3 PM ET) Agenda: 10:00 AM PT: kickoff on the tracks, prizes, judging, resources and team formation 10:30 AM PT: Android workshop, Your First Spatial App with an AI Coworker 11:05 AM PT: Unity workshop, Bring Your Unity Skills to PICO 11:40 AM PT: open Q&A Format: virtual, hosted by SensAI Hackademy with Devpost Register: https://luma.com/g2wipwwq Add it && ensure we're participating. There are existing lanes that are designed to do this; diagnostics && upgrades please [check observation pipelines etc] Our wagerBook.html has several events requiring update.",
+          "date": "2026-11-23",
+          "classification": "INCOMPLETE",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-135",
+            "session:census-tab-h-137",
+            "session:census-tab-h-155"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 163,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b045744-f858-83e8-8d80-5fb34da95d4a",
+        "session_url": "https://chatgpt.com/c/6b045744-f858-83e8-8d80-5fb34da95d4a",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 07:10",
+        "actual_session_title": "Another @Devpost Hackathons Discord post: <@&1285657850156159046> | Build with AI Kickoff + Unity & Android Track Crash Course Tomorrow is the PICO Space Program kickoff, and you can leave with your first spatial app running in the emulator. No headset needed!! Here's the plan: a live kickoff, then a workshop for each track, then open Q&A. Never built for PICO? Start here, the workshops show you how to build with an AI coding agent. When: Tue, Nov 24, 10 AM to 12 PM PT (1 to 3 PM ET) Agenda: 10:00 AM PT: kickoff on the tracks, prizes, judging, resources and team formation 10:30 AM PT: Android workshop, Your First Spatial App with an AI Coworker 11:05 AM PT: Unity workshop, Bring Your Unity Skills to PICO 11:40 AM PT: open Q&A Format: virtual, hosted by SensAI Hackademy with Devpost Register: https://luma.com/g2wipwwq Add it && ensure we're participating. There are existing lanes that are designed to do this; diagnostics && upgrades please [check observation pipelines etc] Our wagerBook.html has several events requiring update.",
+        "title_variant": "List title \"New chat\" is un-generated; actual first-user-turn title: Another @Devpost Hackathons Discord post: <@&1285657850156159046> | Build with AI Kickoff + Unity & Android Track Crash Course Tomorrow is the PICO Space Program kickoff, and you can leave with your first spatial app running in the emulator. No headset needed!! Here's the plan: a live kickoff, then a workshop for each track, then open Q&A. Never built for PICO? Start here, the workshops show you how to build with an AI coding agent. When: Tue, Nov 24, 10 AM to 12 PM PT (1 to 3 PM ET) Agenda: 10:00 AM PT: kickoff on the tracks, prizes, judging, resources and team formation 10:30 AM PT: Android workshop, Your First Spatial App with an AI Coworker 11:05 AM PT: Unity workshop, Bring Your Unity Skills to PICO 11:40 AM PT: open Q&A Format: virtual, hosted by SensAI Hackademy with Devpost Register: https://luma.com/g2wipwwq Add it && ensure we're participating. There are existing lanes that are designed to do this; diagnostics && upgrades please [check observation pipelines etc] Our wagerBook.html has several events requiring update.",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-135",
+          "session:census-tab-h-137",
+          "session:census-tab-h-155"
+        ],
+        "joined_in": "per-session-join-batch-12c",
+        "linkage_confidence": "verified",
+        "evidence": "New chat occurrence 3; actual title is the full Devpost PICO kickoff/Unity+Android workshop post. PICO Space Program event verified; Android/Kotlin and Unity/C# tracks, emulator support, $50k pool/$10k top prize. Registration open but account unregistered. Google Calendar kickoff entry created for Nov 24 10 AM–12 PM PT with 24h/1h reminders. TinyFish automation panel open; registration started but incomplete. Participation unconfirmed. wagerBook.html is read-only projection; no canonical wagerbook update. Pipeline diagnostics/upgrades incomplete. Related rows 135, 137, 155.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
@@ -16263,6 +16448,132 @@
         "repository": "timerloggedout-spec/termux-monorepo",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1622",
         "number": 1622
+      }
+    },
+    {
+      "id": "issue:5810",
+      "type": "issue",
+      "label": "Issue #5810 — Bixberry Android target brief",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5810",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5810,
+        "title": "[target] bixberry-android: public-surface reverse engineering",
+        "state": "open",
+        "labels": [
+          "target-brief"
+        ]
+      }
+    },
+    {
+      "id": "issue:5825",
+      "type": "issue",
+      "label": "Issue #5825 — Bixberry APK-XREF acquisition",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5825",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5825,
+        "title": "[apk-xref] bixberry-android: ordered alternative-store acquisition",
+        "state": "open",
+        "labels": [
+          "apk-xref"
+        ]
+      }
+    },
+    {
+      "id": "pr:5830",
+      "type": "pr",
+      "label": "PR #5830 — docs(ceel): establish upstream intelligence pipeline taxonomy",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5830",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5830,
+        "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
+        "branch": "feat/upstream-intelligence-pipeline",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5830"
+      }
+    },
+    {
+      "id": "pr:5725",
+      "type": "pr",
+      "label": "PR #5725 — feat(challenge): ingest Agent Stack 48 as candidate C13",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5725",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5725,
+        "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
+        "branch": "feat/agent-stack-48-intake-20261120",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5725"
+      }
+    },
+    {
+      "id": "pr:5823",
+      "type": "pr",
+      "label": "PR #5823 — DERP language: competing v0.1 specs and discovery entrance",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5823",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5823,
+        "title": "DERP language: competing v0.1 specs and discovery entrance",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": true,
+        "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
+        "branch": "feat/derp-language-spec-v0.1",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5823"
+      }
+    },
+    {
+      "id": "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+      "type": "commit",
+      "label": "Bixberry external target register",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+        "branch": "master",
+        "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
+        "message": "docs(refTemplates): register Bixberry reverse-engineering target",
+        "master_ancestor": true
+      }
+    },
+    {
+      "id": "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+      "type": "commit",
+      "label": "Index external reverse-engineering target register",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+        "branch": "master",
+        "path": "refTemplates/00_Index/README.md",
+        "message": "docs(refTemplates): index external RE target register",
+        "master_ancestor": true
       }
     }
   ],
@@ -26939,6 +27250,150 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Session explicitly identifies Free Provider Pool Integration as its parent continuation; parent census row 167 remains unjoined."
+    },
+    {
+      "source": "session:census-tab-h-158",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution."
+    },
+    {
+      "source": "session:census-tab-h-159",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Product Intelligence Watcher and shared upstream event pipeline design complete; PR #5830 OPEN/unmerged. Eleven intelligence categories, deterministic-first classifier with selective bounded LLM escalation, source-to-surface impact routing, seven operating stages, initial source cohort, cost controls and CCEL-007 registration. Five classifier strategies; cascaded hybrid E is working hypothesis; DoE compares on one historical changelog corpus using cost per correctly identified actionable change. Executable gates and runtime collection/classification remain pending; next deterministic adapters/classifier then T0–T4."
+    },
+    {
+      "source": "session:census-tab-h-160",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Riemann Hypothesis fork architecture assessment complete in-chat; no repo changes or PR. Adopt verification/research methodology as external reference; decline whole-project or mathematical import. Seven lessons: independent specs, proof checking, immutable provenance, dependency pinning, adversarial isolation, large-scale compilation, scientific claim discipline. Develop Proof Assurance Engine with six adapters plus claim ledger, reproducible runner, formal verification skill and independent reviewer tournament. Original mathematical submission has no stated license; Formal Conjectures declarations Apache 2.0; source import requires license care."
+    },
+    {
+      "source": "session:census-tab-h-161",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Lablab Agent Stack 48 registration diagnosis complete in-chat; no file changes, workflow dispatch or enrollment. Related PR #5725 OPEN/unmerged, mergeable=false; C13 candidate not_started, submission none. OSINT watcher is monitoring only; registration-monikers is identity bookkeeping. QUE rule sits in template accept_mode=shadow; runtime does not load it. C13 conflicts with Digital Promise RFP C13. Corrected path: repo-native QUE-to-LabLab executor, dedicated adapter, checkpoints/idempotency, quota admission, authoritative confirmation. No registration submitted or confirmed."
+    },
+    {
+      "source": "session:census-tab-h-162",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DERP competing v0.1 specs and discovery entrance delivered in draft PR #5823 OPEN/unmerged/draft. Published llms.txt and llms-full.txt inspected; conventional Markdown, no active zero-width marker scheme. Surface/Obfuscation/d3pi-p layers; SPEC-A invisible clue envelopes, SPEC-B visible-first leetspeak/rePointer grammar, decision matrix, registry, entrance architecture, wiki and README gateway. Visible links remain independently usable; markers resolve deterministically; marker removal preserves visible reference. Parser, fixtures, resolver, public entrance and accessibility work pending. Related to row 152 DerpWiki."
+    },
+    {
+      "source": "session:census-tab-h-163",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "New chat occurrence 3; actual title is the full Devpost PICO kickoff/Unity+Android workshop post. PICO Space Program event verified; Android/Kotlin and Unity/C# tracks, emulator support, $50k pool/$10k top prize. Registration open but account unregistered. Google Calendar kickoff entry created for Nov 24 10 AM–12 PM PT with 24h/1h reminders. TinyFish automation panel open; registration started but incomplete. Participation unconfirmed. wagerBook.html is read-only projection; no canonical wagerbook update. Pipeline diagnostics/upgrades incomplete. Related rows 135, 137, 155."
+    },
+    {
+      "source": "session:census-tab-h-158",
+      "target": "issue:5810",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Bixberry metadata/intake evidence; master commits and issue records independently re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-158",
+      "target": "issue:5825",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Bixberry metadata/intake evidence; master commits and issue records independently re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-158",
+      "target": "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Bixberry metadata/intake evidence; master commits and issue records independently re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-158",
+      "target": "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Bixberry metadata/intake evidence; master commits and issue records independently re-fetched."
+    },
+    {
+      "source": "issue:5810",
+      "target": "issue:5825",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "APK-XREF acquisition request belongs to the Bixberry target intake."
+    },
+    {
+      "source": "session:census-tab-h-159",
+      "target": "pr:5830",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Upstream Intelligence Pipeline documentation and CCEL-007 recorded on PR #5830."
+    },
+    {
+      "source": "session:census-tab-h-161",
+      "target": "pr:5725",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5725 is the Agent Stack 48 intake candidate diagnosed by this session; it is not a session-authored PR."
+    },
+    {
+      "source": "session:census-tab-h-162",
+      "target": "pr:5823",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DERP v0.1 specification set delivered on draft PR #5823."
+    },
+    {
+      "source": "session:census-tab-h-162",
+      "target": "session:census-tab-h-158",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "DERP/d3rpWiki language workstream related to the Bixberry/DerpWiki discovery context."
+    },
+    {
+      "source": "session:census-tab-h-163",
+      "target": "session:census-tab-h-135",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PICO kickoff, readiness and wagerbook workstream relationship explicitly identified in the session."
+    },
+    {
+      "source": "session:census-tab-h-163",
+      "target": "session:census-tab-h-137",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PICO kickoff, readiness and wagerbook workstream relationship explicitly identified in the session."
+    },
+    {
+      "source": "session:census-tab-h-163",
+      "target": "session:census-tab-h-155",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PICO kickoff, readiness and wagerbook workstream relationship explicitly identified in the session."
     }
   ],
   "adjacency": {
@@ -32760,6 +33215,31 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-landed@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "issue:5810",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5825",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+        "confidence": "verified"
+      },
+      {
+        "type": "landed-as",
+        "target": "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-159": [
@@ -32771,6 +33251,16 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5830",
         "confidence": "verified"
       }
     ],
@@ -32784,6 +33274,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-161": [
@@ -32795,6 +33290,16 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5725",
         "confidence": "verified"
       }
     ],
@@ -32808,6 +33313,21 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5823",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-158",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-163": [
@@ -32819,6 +33339,26 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-135",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-137",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "session:census-tab-h-155",
         "confidence": "verified"
       }
     ],
@@ -36904,6 +37444,112 @@
     "issue:1488": [],
     "issue:5305": [],
     "pr:5840": [],
-    "issue:lgudip-01/-BuildHybridAI#30": []
+    "issue:lgudip-01/-BuildHybridAI#30": [],
+    "issue:5810": [
+      {
+        "type": "related-to",
+        "target": "issue:5825",
+        "confidence": "verified"
+      }
+    ],
+    "session:wager-rebase-validation": [],
+    "task:wager-rebase-validation": [],
+    "session:pr-5008-monitor": [],
+    "task:pr-5008-monitor": [],
+    "doc:pr-5008-monitor-2026-12-08": [],
+    "session:brr-ctf-learnings": [],
+    "task:brr-ctf-learnings": [],
+    "pr:6076": [],
+    "session:tab-H-qdesk-p0": [],
+    "task:qdesk-selfmerge-p0": [],
+    "pr:6079": [],
+    "session:stewardship-dec9": [],
+    "task:stewardship-dec9": [],
+    "pr:6066": [],
+    "pr:5008": [],
+    "status:render-blocked@2026-12-08": [],
+    "pr:5029": [],
+    "pr:5876": [],
+    "pr:6080": [],
+    "issue:1588": [],
+    "issue:5546": [],
+    "branch:docs/architecture-category-catalogue-20261206": [],
+    "branch:feat/linguist-math-notation-matrice-20261206": [],
+    "task:coreweave-forge-master-commit": [],
+    "pr:6009": [],
+    "pr:6047": [],
+    "pr:6051": [],
+    "pr:6035": [],
+    "pr:6037": [],
+    "pr:6039": [],
+    "pr:6045": [],
+    "pr:6046": [],
+    "pr:6082": [],
+    "pr:pages-56": [],
+    "pr:5984": [],
+    "pr:5981": [],
+    "pr:3890": [],
+    "pr:5790": [],
+    "pr:5970": [],
+    "pr:5971": [],
+    "pr:5859": [],
+    "pr:5860": [],
+    "issue:184": [],
+    "issue:5548": [],
+    "issue:5614": [],
+    "commit:35f84e1c7468a1e12a68b52b2641521dc4c66250": [],
+    "commit:e67f9a8703a5362421e47fae15f270a44242a3f1": [],
+    "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b": [],
+    "branch:docs/ncm-doe-ates-evaluation": [],
+    "branch:feat/sglang-ring-trees": [],
+    "pr:5964": [],
+    "pr:5961": [],
+    "pr:5844": [],
+    "pr:5957": [],
+    "pr:5472": [],
+    "pr:5474": [],
+    "pr:5523": [],
+    "issue:5605": [],
+    "issue:5640": [],
+    "issue:5880": [],
+    "commit:a4bb5070e82b0823635828643331065bd13f3eb2": [],
+    "task:parent-session-hackathon-teammate-portal-2026-11-27": [],
+    "pr:5938": [],
+    "pr:5879": [],
+    "pr:5878": [],
+    "pr:5887": [],
+    "pr:5893": [],
+    "issue:4164": [],
+    "issue:5219": [],
+    "pr:5635": [],
+    "pr:moneyball-73": [],
+    "branch:governance/positive-form-siglary-v1": [],
+    "branch:moneyball/automation/full-feed-sync": [],
+    "task:technical-debt-role-architecture": [],
+    "task:moneyball-feed-automation": [],
+    "task:dispatch-lease-release-idempotency": [],
+    "issue:5239": [],
+    "issue:5264": [],
+    "pr:5854": [],
+    "pr:5851": [],
+    "pr:5846": [],
+    "pr:5667": [],
+    "pr:5838": [],
+    "pr:5793": [],
+    "task:osx-adaptations": [],
+    "pr:5743": [],
+    "pr:5816": [],
+    "pr:5831": [],
+    "issue:5740": [],
+    "issue:3346": [],
+    "pr:5659": [],
+    "pr:5336": [],
+    "issue:1622": [],
+    "issue:5825": [],
+    "pr:5830": [],
+    "pr:5725": [],
+    "pr:5823": [],
+    "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583": [],
+    "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7": []
   }
 }

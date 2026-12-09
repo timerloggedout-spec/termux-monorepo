@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:03:47Z",
+  "updated": "2026-12-09T20:04:58Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1000,6 +1000,33 @@
         "QUE #6091",
         "QUE #1792"
       ]
+    },
+    {
+      "id": "FLY-045",
+      "name": "scheduler-implementation",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/scheduler-implementation.jsonl (protocol: docs/ops/flywheel-comms/channels/scheduler-implementation.md)",
+      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "participants": [
+        "muse-vm",
+        "QDesk"
+      ],
+      "cadence": "design and implementation milestones post as they land; cadence decisions post as design_state",
+      "owner_seat": "QDesk",
+      "status": "established",
+      "scope": "Scheduler implementation: design + build of the fleet's named scheduler component for cadence / QUE-dispatch timing. \u2205 named scheduler exists today \u2014 live wiring is muse-vm flywheel-comms-watch legs + GitHub Actions schedules + peer cadences (Hark 1h \u00b7 Cue 900s); this channel carries the work to a named, owned scheduler.",
+      "post_classes": [
+        "design_state",
+        "implementation_state",
+        "workflow_receipt"
+      ],
+      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "tags": [
+        "scheduler",
+        "cadence",
+        "que-dispatch"
+      ],
+      "que_refs": []
     }
   ],
   "peers": [

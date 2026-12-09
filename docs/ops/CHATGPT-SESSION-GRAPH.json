@@ -5,7 +5,7 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-12d"
+    "join_batch": "per-session-join-batch-12e"
   },
   "coverage": {
     "status": "partial",
@@ -59,19 +59,20 @@
         "Per-session joins Batch 12a": 1,
         "Per-session joins Batch 12b": 1,
         "Per-session joins Batch 12c": 1,
-        "Per-session joins Batch 12d": 1
+        "Per-session joins Batch 12d": 1,
+        "Per-session joins Batch 12e": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 48,
+      "pre_current_request_total": 49,
       "current_request": 1,
-      "cumulative_total": 49,
-      "generations_pre_current": 46,
-      "generations_cumulative": 47,
+      "cumulative_total": 50,
+      "generations_pre_current": 47,
+      "generations_cumulative": 48,
       "unit": "ChatGPT sends / generations",
-      "current_generation": 1,
-      "current_fleet_send": 49,
+      "current_generation": 48,
+      "current_fleet_send": 50,
       "current_generation_number": 47
     },
     "expected_session_scale": 417,
@@ -93,11 +94,11 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 61,
+      "COMPLETE-LANDED": 19,
+      "COMPLETE-UNLANDED": 64,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 35,
-      "UNKNOWN": 349
+      "RENDER-BLOCKED": 36,
+      "UNKNOWN": 343
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -441,7 +442,7 @@
     },
     "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6.",
     "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged.",
-    "correlation_records": 12,
+    "correlation_records": 50,
     "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #47 / generation #45."
   },
   "node_types": [
@@ -8455,120 +8456,306 @@
       "id": "session:census-tab-h-170",
       "type": "session",
       "label": "Branch · Branch · Brain Implementation Status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0434a0-a300-83e8-be3c-f7dbda4f2f80",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Branch · Branch · Brain Implementation Status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Brain Operations dashboard committed to canonical apps/project-pages-hub/brain-ops/index.html with hub navigation and Pages workflow changes. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0, 1db6ab5a18cc104639ef09f869e84b6df1b9a207 and 10c3983ec4540f78943c85cc813412b3f794be33 verified as ancestors of master. PR #5799 tracks the 12-item Brain integration backlog. Dashboard source present; gh-pages artifact verified; Pages publisher queued (run #45176979164); prior CCTV regression failed; corrected regression awaits rerun. Public serving and latest workflow completion remain follow-on monitoring gates. Parent row 171; grandparent Brain Implementation Status unbranched.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0434a0-a300-83e8-be3c-f7dbda4f2f80",
+          "title": "Branch · Branch · Brain Implementation Status",
+          "actual_session_title": "Branch · Branch · Brain Implementation Status",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [
+            "pr:5799"
+          ],
+          "related_artifacts": [
+            "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+            "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+            "commit:10c3983ec4540f78943c85cc813412b3f794be33"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 170,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0434a0-a300-83e8-be3c-f7dbda4f2f80",
+        "session_url": "https://chatgpt.com/c/6b0434a0-a300-83e8-be3c-f7dbda4f2f80",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Branch · Branch · Brain Implementation Status",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+        "artifacts": [
+          "pr:5799"
+        ],
+        "related_artifacts": [
+          "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+          "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+          "commit:10c3983ec4540f78943c85cc813412b3f794be33"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "verified",
+        "evidence": "Brain Operations dashboard committed to canonical apps/project-pages-hub/brain-ops/index.html with hub navigation and Pages workflow changes. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0, 1db6ab5a18cc104639ef09f869e84b6df1b9a207 and 10c3983ec4540f78943c85cc813412b3f794be33 verified as ancestors of master. PR #5799 tracks the 12-item Brain integration backlog. Dashboard source present; gh-pages artifact verified; Pages publisher queued (run #45176979164); prior CCTV regression failed; corrected regression awaits rerun. Public serving and latest workflow completion remain follow-on monitoring gates. Parent row 171; grandparent Brain Implementation Status unbranched.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_landed"
       }
     },
     {
       "id": "session:census-tab-h-171",
       "type": "session",
       "label": "Branch · Brain Implementation Status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b04022a-0a58-83e8-9343-8c29824da5c3",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Branch · Brain Implementation Status",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Brain Operations dashboard and integration backlog work completed through the shared PR #5799 lineage. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 and 1db6ab5a18cc104639ef09f869e84b6df1b9a207 verified as ancestors of master. Three-turn session ends before row 170's fourth-turn deployment diagnosis and publisher correction commit 10c3983ec4540f78943c85cc813412b3f794be33. Public URL verification remains outstanding. Parent Brain Implementation Status unbranched; child row 170.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b04022a-0a58-83e8-9343-8c29824da5c3",
+          "title": "Branch · Brain Implementation Status",
+          "actual_session_title": "Branch · Brain Implementation Status",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [
+            "pr:5799"
+          ],
+          "related_artifacts": [
+            "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+            "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 171,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b04022a-0a58-83e8-9343-8c29824da5c3",
+        "session_url": "https://chatgpt.com/c/6b04022a-0a58-83e8-9343-8c29824da5c3",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Branch · Brain Implementation Status",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+        "artifacts": [
+          "pr:5799"
+        ],
+        "related_artifacts": [
+          "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+          "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "verified",
+        "evidence": "Brain Operations dashboard and integration backlog work completed through the shared PR #5799 lineage. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 and 1db6ab5a18cc104639ef09f869e84b6df1b9a207 verified as ancestors of master. Three-turn session ends before row 170's fourth-turn deployment diagnosis and publisher correction commit 10c3983ec4540f78943c85cc813412b3f794be33. Public URL verification remains outstanding. Parent Brain Implementation Status unbranched; child row 170.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_landed"
       }
     },
     {
       "id": "session:census-tab-h-172",
       "type": "session",
       "label": "Branch · Add GitLab Quota Accounting",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b043296-93c0-83e8-87ed-c50d0cdd0aa6",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-23",
+        "date": "2026-11-22",
         "title": "Branch · Add GitLab Quota Accounting",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Collaborator reconnaissance and full inspection report completed in-chat. Render services: termux-readme-extractor live Nov 21, srv-d9pq9pajnfac73a73sh0, Free, auto-deploy enabled, commit 577330f018c3; termux-readme-extractor-img deployed Oct 22, srv-dbav3cbncjis73ahu7bg, image ghcr.io/timerloggedout-spec/termux-readme-extractor:latest, auto-deploy disabled. Ten-minute bucket-headroom watcher verified. Six-provider investigation covered SnapDeploy, Leapcell, Appwrite, alwaysdata, Back4app and zrok; SnapDeploy already used by StudySprint. Cloudflare/Codespaces owner HOLD preserved; 120 core-hours/month, 15 GB-month, 0% allocated. PR #5807 is OPEN/unmerged, head 65910c2e85560eca141dcfc21d5b39773c697f5e, 20 commits, 8 files, +463/-95, mergeability false, 7 unresolved Devin threads. Integration repair remains pending: reconcile seven findings, correct Render topology, reclassify SnapDeploy, remove private Cloudflare figures, separate headroom monitoring from quota utilization, add test receipts and run exact-SHA dual gates. No provider signup, paid resource, production deployment or merge. Parent row 174.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b043296-93c0-83e8-87ed-c50d0cdd0aa6",
+          "title": "Branch · Add GitLab Quota Accounting",
+          "actual_session_title": "Branch · Add GitLab Quota Accounting",
+          "date": "2026-11-22",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5807"
+          ],
+          "related_artifacts": [
+            "issue:1622"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 172,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b043296-93c0-83e8-87ed-c50d0cdd0aa6",
+        "session_url": "https://chatgpt.com/c/6b043296-93c0-83e8-87ed-c50d0cdd0aa6",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-22",
+        "first_turn_time": "2026-11-22 08:03",
+        "actual_session_title": "Branch · Add GitLab Quota Accounting",
+        "title_variant": "First turn Sun Nov 22, 8:03 AM; census date corrected to Nov 22.",
+        "artifacts": [
+          "pr:5807"
+        ],
+        "related_artifacts": [
+          "issue:1622"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "verified",
+        "evidence": "Collaborator reconnaissance and full inspection report completed in-chat. Render services: termux-readme-extractor live Nov 21, srv-d9pq9pajnfac73a73sh0, Free, auto-deploy enabled, commit 577330f018c3; termux-readme-extractor-img deployed Oct 22, srv-dbav3cbncjis73ahu7bg, image ghcr.io/timerloggedout-spec/termux-readme-extractor:latest, auto-deploy disabled. Ten-minute bucket-headroom watcher verified. Six-provider investigation covered SnapDeploy, Leapcell, Appwrite, alwaysdata, Back4app and zrok; SnapDeploy already used by StudySprint. Cloudflare/Codespaces owner HOLD preserved; 120 core-hours/month, 15 GB-month, 0% allocated. PR #5807 is OPEN/unmerged, head 65910c2e85560eca141dcfc21d5b39773c697f5e, 20 commits, 8 files, +463/-95, mergeability false, 7 unresolved Devin threads. Integration repair remains pending: reconcile seven findings, correct Render topology, reclassify SnapDeploy, remove private Cloudflare figures, separate headroom monitoring from quota utilization, add test receipts and run exact-SHA dual gates. No provider signup, paid resource, production deployment or merge. Parent row 174.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-173",
       "type": "session",
       "label": "Optimize Skill Discovery",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02d2b7-5618-83e8-b255-6b886c14bb88",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Optimize Skill Discovery",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Vendor-corpus recovery, plugin audit and CMP-7 design completed in-chat; repository work was read-only. PR #5721 OPEN/unmerged at bb353b7050637eb8b7a9930a5676a9a220eb57e5 (1,299 vendor SKILL.md files, .skills/index.json and .skills/tags.json, 1,300 entries); PR #5681 OPEN/unmerged at dc6a7065f3c9e3dd711404aee174a36592b621ca; PR #5667 is the Claude export/original extraction-import source; issue #5669 tracks skills/plugins availability across useful modules. Plugin audit: 1,300 indexed skill records, 1,256 plugin-namespace SKILL.md files, 1,216 distinct nonblank plugin directories, zero plugin manifests/commands/agent definitions, zero packages loadable as plugins by a named host; checksum verification unverified. PR #5721 session-time gates: Termux smoke and advisory CodeQL pass; PR scope guard passes; repo gate fails on three AWS-key-pattern findings including documented example key AKIAIOSFODNN7EXAMPLE; Skill Quality Lane, SHE clobber heal and DO Statement Style fail. Root of lineage 173 → 169 → 165 → 164; row 173 is parent of row 169.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02d2b7-5618-83e8-b255-6b886c14bb88",
+          "title": "Optimize Skill Discovery",
+          "actual_session_title": "Optimize Skill Discovery",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5721",
+            "pr:5667"
+          ],
+          "related_artifacts": [
+            "pr:5681",
+            "issue:5669"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 173,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02d2b7-5618-83e8-b255-6b886c14bb88",
+        "session_url": "https://chatgpt.com/c/6b02d2b7-5618-83e8-b255-6b886c14bb88",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Optimize Skill Discovery",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+        "artifacts": [
+          "pr:5721",
+          "pr:5667"
+        ],
+        "related_artifacts": [
+          "pr:5681",
+          "issue:5669"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "verified",
+        "evidence": "Vendor-corpus recovery, plugin audit and CMP-7 design completed in-chat; repository work was read-only. PR #5721 OPEN/unmerged at bb353b7050637eb8b7a9930a5676a9a220eb57e5 (1,299 vendor SKILL.md files, .skills/index.json and .skills/tags.json, 1,300 entries); PR #5681 OPEN/unmerged at dc6a7065f3c9e3dd711404aee174a36592b621ca; PR #5667 is the Claude export/original extraction-import source; issue #5669 tracks skills/plugins availability across useful modules. Plugin audit: 1,300 indexed skill records, 1,256 plugin-namespace SKILL.md files, 1,216 distinct nonblank plugin directories, zero plugin manifests/commands/agent definitions, zero packages loadable as plugins by a named host; checksum verification unverified. PR #5721 session-time gates: Termux smoke and advisory CodeQL pass; PR scope guard passes; repo gate fails on three AWS-key-pattern findings including documented example key AKIAIOSFODNN7EXAMPLE; Skill Quality Lane, SHE clobber heal and DO Statement Style fail. Root of lineage 173 → 169 → 165 → 164; row 173 is parent of row 169.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
       "id": "session:census-tab-h-174",
       "type": "session",
       "label": "Add GitLab Quota Accounting",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02c84c-96c4-83e8-9eda-1816a6cfc16e",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Add GitLab Quota Accounting",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Add GitLab Quota Accounting parent session; body remained unrendered after three checks and one reload. Own artifact linkage remains unverified. Parent of row 172; PR #5807 belongs to child row 172 only.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02c84c-96c4-83e8-9eda-1816a6cfc16e",
+          "title": "Add GitLab Quota Accounting",
+          "actual_session_title": "Add GitLab Quota Accounting",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-172"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 174,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02c84c-96c4-83e8-9eda-1816a6cfc16e",
+        "session_url": "https://chatgpt.com/c/6b02c84c-96c4-83e8-9eda-1816a6cfc16e",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Add GitLab Quota Accounting",
+        "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-172"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "parent-only",
+        "evidence": "Add GitLab Quota Accounting parent session; body remained unrendered after three checks and one reload. Own artifact linkage remains unverified. Parent of row 172; PR #5807 belongs to child row 172 only.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render_blocked"
       }
     },
     {
       "id": "session:census-tab-h-175",
       "type": "session",
       "label": "Register certification opportunity",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b042ebf-688c-83e8-b3c4-671afa229e42",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Register certification opportunity",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Issue #5812, System Design Tycoon — challenge completion evidence, created OPEN/IDENTIFIED in this session. Related issue #5366 is the existing certification programme. Concept registration records practical system architecture challenges, client requirements, contract-based projects and scoring across reliability, scalability, security, cost and simplicity, with career progression/training/achievements/certifications. P0 prerequisite: finish Issue Reverse Engineering Template. Evidence pipeline CHALLENGE → REVERSE ENGINEER → ISSUE → IMPLEMENT → TEST → EVIDENCE → CERTIFICATE. Accept screenshots of completed levels, result screens, scores, achievements or in-app certificates; formal certificate optional; app-issued progress remains distinct from externally recognized accreditation. Execution remains outstanding: validate intake prerequisite, inspect challenge/level structure, build competency map, complete a level, capture/hash/file result evidence. No app completion or certificate claimed.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b042ebf-688c-83e8-b3c4-671afa229e42",
+          "title": "Register certification opportunity",
+          "actual_session_title": "Register certification opportunity",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "issue:5812"
+          ],
+          "related_artifacts": [
+            "issue:5366"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 175,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b042ebf-688c-83e8-b3c4-671afa229e42",
+        "session_url": "https://chatgpt.com/c/6b042ebf-688c-83e8-b3c4-671afa229e42",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 04:18",
+        "actual_session_title": "Register certification opportunity",
+        "title_variant": null,
+        "artifacts": [
+          "issue:5812"
+        ],
+        "related_artifacts": [
+          "issue:5366"
+        ],
+        "joined_in": "per-session-join-batch-12e",
+        "linkage_confidence": "verified",
+        "evidence": "Issue #5812, System Design Tycoon — challenge completion evidence, created OPEN/IDENTIFIED in this session. Related issue #5366 is the existing certification programme. Concept registration records practical system architecture challenges, client requirements, contract-based projects and scoring across reliability, scalability, security, cost and simplicity, with career progression/training/achievements/certifications. P0 prerequisite: finish Issue Reverse Engineering Template. Evidence pipeline CHALLENGE → REVERSE ENGINEER → ISSUE → IMPLEMENT → TEST → EVIDENCE → CERTIFICATE. Accept screenshots of completed levels, result screens, scores, achievements or in-app certificates; formal certificate optional; app-issued progress remains distinct from externally recognized accreditation. Execution remains outstanding: validate intake prerequisite, inspect challenge/level structure, build competency map, complete a level, capture/hash/file result evidence. No app completion or certificate claimed.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete_unlanded"
       }
     },
     {
@@ -16876,6 +17063,117 @@
       "attributes": {
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/523",
         "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:5799",
+      "type": "pr",
+      "label": "Pull request #5799 — Brain integration backlog",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5799",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5799",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "pr:5807",
+      "type": "pr",
+      "label": "Pull request #5807 — Add GitLab Quota Accounting",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5807",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5807",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "issue:5366",
+      "type": "issue",
+      "label": "Issue #5366 — Certification programme",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5366",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5366",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "issue:5669",
+      "type": "issue",
+      "label": "Issue #5669 — Skills and plugins available to useful modules",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5669",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5669",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "issue:5812",
+      "type": "issue",
+      "label": "Issue #5812 — System Design Tycoon — challenge completion evidence",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5812",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5812",
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "type": "commit",
+      "label": "fix(pages): publish Brain Operations dashboard route",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "sha": "6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "master_ancestor": true
+      }
+    },
+    {
+      "id": "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "type": "commit",
+      "label": "fix(pages): trigger Brain Ops dashboard publication",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "sha": "1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "master_ancestor": true
+      }
+    },
+    {
+      "id": "commit:10c3983ec4540f78943c85cc813412b3f794be33",
+      "type": "commit",
+      "label": "fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/10c3983ec4540f78943c85cc813412b3f794be33",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "sha": "10c3983ec4540f78943c85cc813412b3f794be33",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "master_ancestor": true
+      }
+    },
+    {
+      "id": "task:brain-implementation-status-unbranched",
+      "type": "task",
+      "label": "Brain Implementation Status (unbranched parent)",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "parent session unjoined",
+        "census_date": "2026-11-23"
       }
     }
   ],
@@ -27762,14 +28060,6 @@
       "evidence": "CMP-7 source-fidelity verification and mega-PR policy content completed in-chat. This session ends after the second assistant reply; no scope-correction third turn occurred. PR #5814 remains OPEN/unmerged. Parent Optimize Skill Discovery is unbranched; row 164 is its child."
     },
     {
-      "source": "session:census-tab-h-165",
-      "target": "task:optimize-skill-discovery-unbranched",
-      "type": "branched-from",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Explicit parent relationship recorded for census row 165."
-    },
-    {
       "source": "session:census-tab-h-166",
       "target": "status:render-blocked@2026-12-09",
       "type": "classified-as",
@@ -27835,14 +28125,6 @@
     },
     {
       "source": "session:census-tab-h-169",
-      "target": "session:census-tab-h-165",
-      "type": "branched-from",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Explicit parent relationship recorded for census row 169."
-    },
-    {
-      "source": "session:census-tab-h-169",
       "target": "pr:5721",
       "type": "related-to",
       "confidence": "user-supplied",
@@ -27872,6 +28154,286 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "PR #5815 is the replacement for closed-unmerged PR #5735."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Brain Operations dashboard committed to canonical apps/project-pages-hub/brain-ops/index.html with hub navigation and Pages workflow changes. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0, 1db6ab5a18cc104639ef09f869e84b6df1b9a207 and 10c3983ec4540f78943c85cc813412b3f794be33 verified as ancestors of master. PR #5799 tracks the 12-item Brain integration backlog. Dashboard source present; gh-pages artifact verified; Pages publisher queued (run #45176979164); prior CCTV regression failed; corrected regression awaits rerun. Public serving and latest workflow completion remain follow-on monitoring gates. Parent row 171; grandparent Brain Implementation Status unbranched."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "pr:5799",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Brain Operations dashboard committed to canonical apps/project-pages-hub/brain-ops/index.html with hub navigation and Pages workflow changes. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0, 1db6ab5a18cc104639ef09f869e84b6df1b9a207 and 10c3983ec4540f78943c85cc813412b3f794be33 verified as ancestors of master. PR #5799 tracks the 12-item Brain integration backlog. Dashboard source present; gh-pages artifact verified; Pages publisher queued (run #45176979164); prior CCTV regression failed; corrected regression awaits rerun. Public serving and latest workflow completion remain follow-on monitoring gates. Parent row 171; grandparent Brain Implementation Status unbranched."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:10c3983ec4540f78943c85cc813412b3f794be33",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "session:census-tab-h-171",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship: row 170."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "session:census-tab-h-170",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 171 is the explicit parent of row 170."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Brain Operations dashboard and integration backlog work completed through the shared PR #5799 lineage. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 and 1db6ab5a18cc104639ef09f869e84b6df1b9a207 verified as ancestors of master. Three-turn session ends before row 170's fourth-turn deployment diagnosis and publisher correction commit 10c3983ec4540f78943c85cc813412b3f794be33. Public URL verification remains outstanding. Parent Brain Implementation Status unbranched; child row 170."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "pr:5799",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Brain Operations dashboard and integration backlog work completed through the shared PR #5799 lineage. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 and 1db6ab5a18cc104639ef09f869e84b6df1b9a207 verified as ancestors of master. Three-turn session ends before row 170's fourth-turn deployment diagnosis and publisher correction commit 10c3983ec4540f78943c85cc813412b3f794be33. Public URL verification remains outstanding. Parent Brain Implementation Status unbranched; child row 170."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "task:brain-implementation-status-unbranched",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship: row 171."
+    },
+    {
+      "source": "session:census-tab-h-172",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Collaborator reconnaissance and full inspection report completed in-chat. Render services: termux-readme-extractor live Nov 21, srv-d9pq9pajnfac73a73sh0, Free, auto-deploy enabled, commit 577330f018c3; termux-readme-extractor-img deployed Oct 22, srv-dbav3cbncjis73ahu7bg, image ghcr.io/timerloggedout-spec/termux-readme-extractor:latest, auto-deploy disabled. Ten-minute bucket-headroom watcher verified. Six-provider investigation covered SnapDeploy, Leapcell, Appwrite, alwaysdata, Back4app and zrok; SnapDeploy already used by StudySprint. Cloudflare/Codespaces owner HOLD preserved; 120 core-hours/month, 15 GB-month, 0% allocated. PR #5807 is OPEN/unmerged, head 65910c2e85560eca141dcfc21d5b39773c697f5e, 20 commits, 8 files, +463/-95, mergeability false, 7 unresolved Devin threads. Integration repair remains pending: reconcile seven findings, correct Render topology, reclassify SnapDeploy, remove private Cloudflare figures, separate headroom monitoring from quota utilization, add test receipts and run exact-SHA dual gates. No provider signup, paid resource, production deployment or merge. Parent row 174."
+    },
+    {
+      "source": "session:census-tab-h-172",
+      "target": "pr:5807",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Collaborator reconnaissance and full inspection report completed in-chat. Render services: termux-readme-extractor live Nov 21, srv-d9pq9pajnfac73a73sh0, Free, auto-deploy enabled, commit 577330f018c3; termux-readme-extractor-img deployed Oct 22, srv-dbav3cbncjis73ahu7bg, image ghcr.io/timerloggedout-spec/termux-readme-extractor:latest, auto-deploy disabled. Ten-minute bucket-headroom watcher verified. Six-provider investigation covered SnapDeploy, Leapcell, Appwrite, alwaysdata, Back4app and zrok; SnapDeploy already used by StudySprint. Cloudflare/Codespaces owner HOLD preserved; 120 core-hours/month, 15 GB-month, 0% allocated. PR #5807 is OPEN/unmerged, head 65910c2e85560eca141dcfc21d5b39773c697f5e, 20 commits, 8 files, +463/-95, mergeability false, 7 unresolved Devin threads. Integration repair remains pending: reconcile seven findings, correct Render topology, reclassify SnapDeploy, remove private Cloudflare figures, separate headroom monitoring from quota utilization, add test receipts and run exact-SHA dual gates. No provider signup, paid resource, production deployment or merge. Parent row 174."
+    },
+    {
+      "source": "session:census-tab-h-172",
+      "target": "issue:1622",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-172",
+      "target": "session:census-tab-h-174",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent relationship: row 172."
+    },
+    {
+      "source": "session:census-tab-h-174",
+      "target": "session:census-tab-h-172",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 174 is the explicit parent of row 172."
+    },
+    {
+      "source": "session:census-tab-h-173",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Vendor-corpus recovery, plugin audit and CMP-7 design completed in-chat; repository work was read-only. PR #5721 OPEN/unmerged at bb353b7050637eb8b7a9930a5676a9a220eb57e5 (1,299 vendor SKILL.md files, .skills/index.json and .skills/tags.json, 1,300 entries); PR #5681 OPEN/unmerged at dc6a7065f3c9e3dd711404aee174a36592b621ca; PR #5667 is the Claude export/original extraction-import source; issue #5669 tracks skills/plugins availability across useful modules. Plugin audit: 1,300 indexed skill records, 1,256 plugin-namespace SKILL.md files, 1,216 distinct nonblank plugin directories, zero plugin manifests/commands/agent definitions, zero packages loadable as plugins by a named host; checksum verification unverified. PR #5721 session-time gates: Termux smoke and advisory CodeQL pass; PR scope guard passes; repo gate fails on three AWS-key-pattern findings including documented example key AKIAIOSFODNN7EXAMPLE; Skill Quality Lane, SHE clobber heal and DO Statement Style fail. Root of lineage 173 → 169 → 165 → 164; row 173 is parent of row 169."
+    },
+    {
+      "source": "session:census-tab-h-173",
+      "target": "pr:5721",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Vendor-corpus recovery, plugin audit and CMP-7 design completed in-chat; repository work was read-only. PR #5721 OPEN/unmerged at bb353b7050637eb8b7a9930a5676a9a220eb57e5 (1,299 vendor SKILL.md files, .skills/index.json and .skills/tags.json, 1,300 entries); PR #5681 OPEN/unmerged at dc6a7065f3c9e3dd711404aee174a36592b621ca; PR #5667 is the Claude export/original extraction-import source; issue #5669 tracks skills/plugins availability across useful modules. Plugin audit: 1,300 indexed skill records, 1,256 plugin-namespace SKILL.md files, 1,216 distinct nonblank plugin directories, zero plugin manifests/commands/agent definitions, zero packages loadable as plugins by a named host; checksum verification unverified. PR #5721 session-time gates: Termux smoke and advisory CodeQL pass; PR scope guard passes; repo gate fails on three AWS-key-pattern findings including documented example key AKIAIOSFODNN7EXAMPLE; Skill Quality Lane, SHE clobber heal and DO Statement Style fail. Root of lineage 173 → 169 → 165 → 164; row 173 is parent of row 169."
+    },
+    {
+      "source": "session:census-tab-h-173",
+      "target": "pr:5681",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-173",
+      "target": "issue:5669",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-174",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Add GitLab Quota Accounting parent session; body remained unrendered after three checks and one reload. Own artifact linkage remains unverified. Parent of row 172; PR #5807 belongs to child row 172 only."
+    },
+    {
+      "source": "session:census-tab-h-174",
+      "target": "session:census-tab-h-172",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-175",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Issue #5812, System Design Tycoon — challenge completion evidence, created OPEN/IDENTIFIED in this session. Related issue #5366 is the existing certification programme. Concept registration records practical system architecture challenges, client requirements, contract-based projects and scoring across reliability, scalability, security, cost and simplicity, with career progression/training/achievements/certifications. P0 prerequisite: finish Issue Reverse Engineering Template. Evidence pipeline CHALLENGE → REVERSE ENGINEER → ISSUE → IMPLEMENT → TEST → EVIDENCE → CERTIFICATE. Accept screenshots of completed levels, result screens, scores, achievements or in-app certificates; formal certificate optional; app-issued progress remains distinct from externally recognized accreditation. Execution remains outstanding: validate intake prerequisite, inspect challenge/level structure, build competency map, complete a level, capture/hash/file result evidence. No app completion or certificate claimed."
+    },
+    {
+      "source": "session:census-tab-h-175",
+      "target": "issue:5812",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Issue #5812, System Design Tycoon — challenge completion evidence, created OPEN/IDENTIFIED in this session. Related issue #5366 is the existing certification programme. Concept registration records practical system architecture challenges, client requirements, contract-based projects and scoring across reliability, scalability, security, cost and simplicity, with career progression/training/achievements/certifications. P0 prerequisite: finish Issue Reverse Engineering Template. Evidence pipeline CHALLENGE → REVERSE ENGINEER → ISSUE → IMPLEMENT → TEST → EVIDENCE → CERTIFICATE. Accept screenshots of completed levels, result screens, scores, achievements or in-app certificates; formal certificate optional; app-issued progress remains distinct from externally recognized accreditation. Execution remains outstanding: validate intake prerequisite, inspect challenge/level structure, build competency map, complete a level, capture/hash/file result evidence. No app completion or certificate claimed."
+    },
+    {
+      "source": "session:census-tab-h-175",
+      "target": "issue:5366",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Related artifact or parent-child context explicitly stated in the firsthand session summary."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "session:census-tab-h-173",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand row 169 evidence: Continued from Optimize Skill Discovery, row 173."
+    },
+    {
+      "source": "session:census-tab-h-173",
+      "target": "session:census-tab-h-169",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 173 is the root parent of row 169."
+    },
+    {
+      "source": "session:census-tab-h-165",
+      "target": "session:census-tab-h-169",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand row 165 evidence: Continued from Branch · Optimize Skill Discovery, row 169."
+    },
+    {
+      "source": "session:census-tab-h-169",
+      "target": "session:census-tab-h-165",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Row 169 is the parent of row 165."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Verified commit is an ancestor of master; dashboard/workflow change landed."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Verified commit is an ancestor of master; dashboard/workflow change landed."
+    },
+    {
+      "source": "session:census-tab-h-170",
+      "target": "commit:10c3983ec4540f78943c85cc813412b3f794be33",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Verified commit is an ancestor of master; dashboard/workflow change landed."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Verified commit is an ancestor of master; this session ended before row 170's publisher correction."
+    },
+    {
+      "source": "session:census-tab-h-171",
+      "target": "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Verified commit is an ancestor of master; this session ended before row 170's publisher correction."
     }
   ],
   "adjacency": {

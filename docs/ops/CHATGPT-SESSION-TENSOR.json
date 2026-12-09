@@ -2305,21 +2305,32 @@
       "occurrence": 1,
       "status_by_snapshot": {
         "2026-12-08": "UNKNOWN",
-        "2026-12-09": "INCOMPLETE"
+        "2026-12-09": "COMPLETE-UNLANDED",
+        "2026-12-09-pre-correction": "INCOMPLETE"
       },
       "classification_by_snapshot": {
         "2026-12-08": "UNKNOWN",
-        "2026-12-09": "INCOMPLETE"
+        "2026-12-09": "COMPLETE-UNLANDED",
+        "2026-12-09-pre-correction": "INCOMPLETE"
       },
-      "basis": "NEW; User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+      "basis": "CORRECTION; Resumed session delivered the complete dispatch-ready arm re-qualification plan in-chat: Baseten fresh proof; Cohere/SEA-LION builder-evidence reconciliation; gates G0–G4; Baseten metering rule BCB-001; 28-item per-arm checklists; receipt contract arm.requalification.v1; expanded Auditable Thinking section 9. Final disposition PLAN COMPLETE · EXECUTION UNSTARTED · QUALIFICATION UNPROVEN. All three arms HOLD pending missing inputs, especially the numerical Baseten USD budget. 0 live probes, $0 Baseten spend, 0 observations; no PR and no repository writes.",
       "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
       "linked_artifacts": [],
       "join_batch": "per-session-join-batches-5b-6",
       "join_type": "NEW",
-      "prior_classification": null,
-      "evidence": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+      "prior_classification": "INCOMPLETE",
+      "evidence": "Resumed session delivered the complete dispatch-ready arm re-qualification plan in-chat: Baseten fresh proof; Cohere/SEA-LION builder-evidence reconciliation; gates G0–G4; Baseten metering rule BCB-001; 28-item per-arm checklists; receipt contract arm.requalification.v1; expanded Auditable Thinking section 9. Final disposition PLAN COMPLETE · EXECUTION UNSTARTED · QUALIFICATION UNPROVEN. All three arms HOLD pending missing inputs, especially the numerical Baseten USD budget. 0 live probes, $0 Baseten spend, 0 observations; no PR and no repository writes.",
       "linkage_confidence": "verified",
-      "session_url": "https://chatgpt.com/c/6b11c55d-78a4-83e8-90e6-fcd5e5beaa75"
+      "session_url": "https://chatgpt.com/c/6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+      "correction_batch": "requalification-evidence-plan-first-commit",
+      "correction_history": [
+        {
+          "snapshot": "2026-12-09",
+          "from": "INCOMPLETE",
+          "to": "COMPLETE-UNLANDED",
+          "reason": "Plan delivered in-chat; execution/qualification unstarted; no repository landing."
+        }
+      ]
     },
     {
       "session": "session:census-tab-h-057",
@@ -8791,6 +8802,15 @@
       "corrections": 5,
       "additional_census_sessions": 0,
       "provenance": "User-supplied session UUIDs/evidence plus live GitHub state."
+    },
+    {
+      "tab": "Requalification correction",
+      "event": "row 56 classification corrected",
+      "count": 1,
+      "from": "INCOMPLETE",
+      "to": "COMPLETE-UNLANDED",
+      "additional_census_sessions": 0,
+      "provenance": "Resumed session delivery and user-supplied session evidence."
     }
   ],
   "request_count_summary": {
@@ -8837,8 +8857,8 @@
     "expected_session_scale": 417,
     "classification_counts": {
       "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 26,
-      "INCOMPLETE": 11,
+      "COMPLETE-UNLANDED": 27,
+      "INCOMPLETE": 10,
       "RENDER-BLOCKED": 16,
       "UNKNOWN": 435
     },
@@ -8884,8 +8904,8 @@
       "known_classifications": 65,
       "classification_counts": {
         "COMPLETE-LANDED": 12,
-        "COMPLETE-UNLANDED": 26,
-        "INCOMPLETE": 11,
+        "COMPLETE-UNLANDED": 27,
+        "INCOMPLETE": 10,
         "RENDER-BLOCKED": 16,
         "UNKNOWN": 435
       },
@@ -9245,7 +9265,8 @@
     "quota_note": "No ChatGPT quota/limit notice appeared during per-session join Batches 2–3. Operator-verified cumulative request count: 30 sends / 29 generations.",
     "per_session_join_batches_2_3": "11 UUID joins for Dec 6 and Dec 5: 10 newly joined, 1 duplicate join, 1 correction; live PR state and direct master ancestry adjudicated.",
     "per_session_join_batches_5b_6": "17 joins: 11 newly joined, 6 duplicate joins, 5 corrections, 0 additional census sessions. Live-state-adjusted final census 12/26/11/16/435; all 17 UUIDs stored in Markdown, graph and tensor.",
-    "latest_request_accounting": "Fleet send #35 / generation #34; cumulative 35 sends / 34 generations; no ChatGPT quota/limit notice observed."
+    "latest_request_accounting": "Fleet send #35 / generation #34; cumulative 35 sends / 34 generations; no ChatGPT quota/limit notice observed.",
+    "requalification_correction": "Row 56 / Requalification Evidence Plan UUID 6b11c55d-78a4-83e8-90e6-fcd5e5beaa75 corrected INCOMPLETE → COMPLETE-UNLANDED: full plan delivered in-chat; execution and qualification unstarted; 0 probes, $0 Baseten spend, 0 observations; no repository landing."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
@@ -9264,8 +9285,8 @@
     "known_classifications": 65,
     "classification_counts": {
       "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 26,
-      "INCOMPLETE": 11,
+      "COMPLETE-UNLANDED": 27,
+      "INCOMPLETE": 10,
       "RENDER-BLOCKED": 16,
       "UNKNOWN": 435
     },

@@ -5,7 +5,7 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e",
-    "join_batch": "per-session-join-batches-5b-6"
+    "join_batch": "requalification-evidence-plan-correction"
   },
   "coverage": {
     "status": "partial",
@@ -78,8 +78,8 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 26,
-      "INCOMPLETE": 11,
+      "COMPLETE-UNLANDED": 27,
+      "INCOMPLETE": 10,
       "RENDER-BLOCKED": 16,
       "UNKNOWN": 435
     },
@@ -251,8 +251,8 @@
       "known_classifications": 65,
       "classification_counts": {
         "COMPLETE-LANDED": 12,
-        "COMPLETE-UNLANDED": 26,
-        "INCOMPLETE": 11,
+        "COMPLETE-UNLANDED": 27,
+        "INCOMPLETE": 10,
         "RENDER-BLOCKED": 16,
         "UNKNOWN": 435
       },
@@ -4395,8 +4395,8 @@
         "date": "2026-12-03",
         "title": "Requalification Evidence Plan",
         "occurrence": 1,
-        "classification": "INCOMPLETE",
-        "classification_basis": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Resumed session delivered the complete dispatch-ready arm re-qualification plan in-chat: Baseten fresh proof; Cohere/SEA-LION builder-evidence reconciliation; gates G0–G4; Baseten metering rule BCB-001; 28-item per-arm checklists; receipt contract arm.requalification.v1; expanded Auditable Thinking section 9. Final disposition PLAN COMPLETE · EXECUTION UNSTARTED · QUALIFICATION UNPROVEN. All three arms HOLD pending missing inputs, especially the numerical Baseten USD budget. 0 live probes, $0 Baseten spend, 0 observations; no PR and no repository writes.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
@@ -4404,13 +4404,21 @@
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
         "session_url": "https://chatgpt.com/c/6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
-        "prior_classification": null,
-        "classification_reason": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan.",
+        "prior_classification": "INCOMPLETE",
+        "classification_reason": "Plan complete in-chat; execution and qualification remain unstarted; no repository artifact landed.",
         "linked_artifacts": [],
         "join_batch": "per-session-join-batches-5b-6",
-        "join_type": "NEW",
+        "join_type": "CORRECTION",
         "linkage_confidence": "verified",
-        "evidence": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan."
+        "evidence": "Resumed session delivered the complete dispatch-ready arm re-qualification plan in-chat: Baseten fresh proof; Cohere/SEA-LION builder-evidence reconciliation; gates G0–G4; Baseten metering rule BCB-001; 28-item per-arm checklists; receipt contract arm.requalification.v1; expanded Auditable Thinking section 9. Final disposition PLAN COMPLETE · EXECUTION UNSTARTED · QUALIFICATION UNPROVEN. All three arms HOLD pending missing inputs, especially the numerical Baseten USD budget. 0 live probes, $0 Baseten spend, 0 observations; no PR and no repository writes.",
+        "classification_history": [
+          {
+            "snapshot": "2026-12-09-pre-correction",
+            "classification": "INCOMPLETE",
+            "evidence": "User turn (Thursday 11:39 AM) rendered; assistant response was not delivered and remained absent after reload. Requested Baseten fresh proof plus Cohere/SEA-LION builder-evidence reconciliation, dispatch-ready plan and per-arm evidence checklist remain outstanding. Resume candidate: re-prompt to produce the plan."
+          }
+        ],
+        "correction_batch": "requalification-evidence-plan-first-commit"
       }
     },
     {

@@ -1357,3 +1357,21 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 **⤵ Request accounting and quota gate.** Fleet send #35 / generation #34; cumulative 35 sends / 34 generations. No ChatGPT quota/limit notice appeared during this operation.
 
 **✓ Verification contract.** Re-fetch all three paths from the PR branch; verify all 17 UUIDs in each; verify 500 census session nodes and 500 census tensor cells; parse both JSON documents; verify class totals sum to 500; compare the final branch head against the starting head and confirm exactly these three files changed; verify PR #6080 remains OPEN/unmerged.
+
+
+## Classification correction — Requalification Evidence Plan (2026-12-09)
+
+| Census row | Date | Session title | UUID | Prior class | Current class | Linked artifacts |
+|---:|---|---|---|---|---|---|
+| 56 | 2026-12-03 | Requalification Evidence Plan | `6b11c55d-78a4-83e8-90e6-fcd5e5beaa75` | INCOMPLETE | **COMPLETE-UNLANDED** | — |
+
+**Evidence:** The resumed session delivered the complete dispatch-ready arm re-qualification plan in-chat: Baseten fresh proof; Cohere / SEA-LION builder-evidence reconciliation; gates G0–G4; Baseten metering rule BCB-001; 28-item per-arm checklists; receipt contract `arm.requalification.v1`; expanded Auditable Thinking section 9. Final disposition: **PLAN COMPLETE · EXECUTION UNSTARTED · QUALIFICATION UNPROVEN**. All three arms remain HOLD pending required inputs, especially the numerical Baseten USD budget. Runtime evidence remains 0 live probes, $0 Baseten spend, 0 observations. Repository evidence: no PR and no repository writes.
+
+### Auditable Thinking — correction record
+
+- **⌖ Identity:** Exact UUID + title + 2026-12-03 date resolves census row 56; retain the existing census occurrence and session URL.
+- **⊢ Completion evidence:** The resumed assistant turn supplied the full plan, all G0–G4 gates, BCB-001 metering boundary, per-arm 28-item checklists, and `arm.requalification.v1` receipt contract. This establishes plan completion.
+- **⊗ Execution boundary:** PLAN COMPLETE is distinct from execution and qualification. Three arms remain HOLD; missing numerical Baseten USD budget blocks admission. Probe count 0; spend $0; observations 0.
+- **Δ Classification:** Correct **INCOMPLETE → COMPLETE-UNLANDED**. The requested planning deliverable is complete in-chat; repository landing evidence is absent.
+- **⊕ Census arithmetic:** Move one classified session from INCOMPLETE to COMPLETE-UNLANDED. Census cardinality remains 500; current totals become 12 LANDED / 27 UNLANDED / 10 INCOMPLETE / 16 RENDER-BLOCKED / 435 UNKNOWN; classified remains 65.
+- **§ Scope:** Apply this correction as the first commit of the current continuation. Preserve the separate 417-session Jules corpus and all prior snapshots. Keep the correction within the three central curated artifacts.

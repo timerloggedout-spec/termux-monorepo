@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T22:25:11Z",
+  "updated": "2026-12-09T22:30:05Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1630,7 +1630,7 @@
         "FLY-017"
       ],
       "status": "registered",
-      "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; peer-authored first ACK is posted at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a). Channel round-trip=verified; reader cadence=recorded; shared Registry watcher activation=pending. Peer cadence: task-driven/on-demand for this task; persistent watcher=∅; recurring interval=∅. FLY-017 first ACK and task-driven/on-demand cadence are recorded at store line 25; Muse receipt is at line 26. The owner-defined persistent_watcher=∅ marker is preserved literally with its null/default-all meaning. FLY-041 remains the primary provider-integration lane; FLY-017 participation is limited to onboarding coordination. The peer-specific FLY-017 protocol read-confirm/round-trip remains pending, as recorded in lines 25–26. Channel remains proposed.",
+      "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; peer-authored first ACK is posted at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a). Channel round-trip=verified; reader cadence=recorded; FLY-017 shared-lane watcher coverage=∞/live: Muse live 60s Registry-driven flywheel-comms-watch reader (FLY-017 leg, mode all, monorepo channels path) + hourly DISCOVERY2 coverage, as recorded in the FLY-017 cadence/evidence.. QDesk per-Agent cadence: task-driven/on-demand; per-Agent runner: none (owner-confirmed). FLY-017 first ACK and task-driven/on-demand cadence are recorded at store line 25; Muse receipt is at line 26. The owner-defined persistent_watcher=∅ marker is preserved literally with its null/default-all meaning. FLY-041 remains the primary provider-integration lane; FLY-017 participation is limited to onboarding coordination. The peer-specific FLY-017 protocol read-confirm/round-trip remains pending, as recorded in lines 25–26. Channel remains proposed.",
       "onboarding": {
         "channels": {
           "FLY-017": {
@@ -1646,10 +1646,16 @@
               "state": "pending",
               "reason": "The peer-specific FLY-017 protocol read-confirm/round-trip remains pending; lines 25–26 record the first ACK, cadence, and receipt, and both events retain this pending state."
             },
+            "shared_watcher": {
+              "state": "live",
+              "coverage": "∞",
+              "evidence": "Owner/Group clarification confirms shared FLY-017 coverage=∞/live. Existing legs: Muse live 60s Registry-driven flywheel-comms-watch reader (FLY-017 leg, mode all, monorepo channels path) plus hourly DISCOVERY2 coverage, documented at docs/ops/flywheel-comms/REGISTRY.json#FLY-017 cadence/established_evidence."
+            },
             "reader_cadence": {
               "state": "recorded",
               "cadence": "Task-driven/on-demand.",
-              "evidence": "QDesk actual reader cadence is recorded at FLY-017 store line 25; Muse receipt is at line 26. The owner-defined persistent_watcher=∅ marker is preserved literally; under owner semantics, ∅ is a null/default-all value, separate from any watcher-state conclusion."
+              "per_agent_runner": "none (owner-confirmed).",
+              "evidence": "QDesk reader cadence is task-driven/on-demand, as recorded at FLY-017 store line 25; Muse receipt is at line 26. Owner-defined persistent_watcher=∅ is preserved literally as a null/default-all marker; per-Agent runner status is separately confirmed as none (owner-confirmed). Shared-lane coverage is documented in the separate shared_watcher field."
             }
           },
           "FLY-041": {

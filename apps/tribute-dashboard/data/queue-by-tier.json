@@ -1,24 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-09T17:35:35Z",
+ "generated_at": "2026-12-09T17:50:30Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
+   "queued": 4,
+   "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
+    "dispatch-watchdog": 1,
+    "Orchestration Regression Guard": 1,
     "repo gate": 1,
     "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-09T17:34:47Z",
+   "oldest_queued_at": "2026-12-09T17:49:42Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,38 +34,37 @@
   },
   "4": {
    "tier": 4,
-   "queued": 26,
-   "in_progress": 16,
+   "queued": 24,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-allocation-planner": 1,
-    "quota-served-probe": 2,
     "Foresight Evidence Spine": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "que-cadence-kick": 1,
+    "Agent Readability Source Contract": 1,
+    "termux smoke": 2,
     "graph-matrix-probe": 1,
-    "DO Statement Style": 2,
-    "quota-analysis": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "CellCog review": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 2,
+    "quota-allocation-planner": 1,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Sweep Accountability": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
     "PR production ledger": 1,
-    "Repository development evaluation": 1,
-    "RECON INTEL discovery": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Action Effectiveness Ledger": 1,
     "Peer review orchestrator": 1,
-    "PR evidence evaluation": 1,
-    "Quota Dispatch Tree": 2,
-    "termux smoke": 1,
-    "Sweep Accountability": 1,
-    "hitl-control-plane-verify": 1,
+    "telemetry-ingest": 1,
+    "CellCog review": 1,
+    "Quota Dispatch Tree": 1,
+    "quota-served-probe": 1,
     "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 29,
-  "in_progress": 17
+  "queued": 30,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -130,13 +132,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 2,
+   "1": 5,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 42,
+  "explicit_total": 8,
+  "default_t4": 41,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

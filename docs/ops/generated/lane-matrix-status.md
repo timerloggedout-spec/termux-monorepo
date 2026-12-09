@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T11:59:08Z)
+# Lane matrix status (2026-12-09T11:59:43Z)
 
-- Master: `8eecceb3e75d1f21b847e3e933231d22d9c9599f`
+- Master: `0dfe780940ac0b10522bb97a05d106a8fbe30b25`
 - Open PRs: **641**
 - Oldest: #47 (125.84d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -45,7 +45,7 @@
 | #1441 | 49.17 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 48.95 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1495 | 48.4 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
-| #1513 | 48.15 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
+| #1513 | 48.16 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 48.15 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 48.15 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 48.14 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |

@@ -5,14 +5,14 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-10b"
+    "join_batch": "per-session-join-batch-11b"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 124,
-    "session_uuid_unobserved": 9,
+    "session_uuid_observed": 130,
+    "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
       "FLY-009 channel stores names-only; session material excluded",
@@ -54,17 +54,21 @@
         "Per-session joins Batch 9": 1,
         "Per-session joins Batch 10a": 1,
         "Per-session joins Batch 10b": 1,
-        "Per-session joins Batch 11a": 1
+        "Per-session joins Batch 11a": 1,
+        "Per-session joins Batch 11b": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 43,
+      "pre_current_request_total": 44,
       "current_request": 1,
-      "cumulative_total": 44,
-      "generations_pre_current": 41,
-      "generations_cumulative": 42,
-      "unit": "ChatGPT sends / generations"
+      "cumulative_total": 45,
+      "generations_pre_current": 42,
+      "generations_cumulative": 43,
+      "unit": "ChatGPT sends / generations",
+      "current_generation": 1,
+      "current_fleet_send": 45,
+      "current_generation_number": 43
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -86,10 +90,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 49,
-      "INCOMPLETE": 29,
-      "RENDER-BLOCKED": 28,
-      "UNKNOWN": 379
+      "COMPLETE-UNLANDED": 50,
+      "INCOMPLETE": 33,
+      "RENDER-BLOCKED": 29,
+      "UNKNOWN": 373
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -244,7 +248,7 @@
       "wager_dns": "github.com resolution failed",
       "pr5008_push": "approved worktree required",
       "spacefast_reconnect": "dismissed; no reconnect",
-      "chatgpt_quota_notice": "none observed through fleet send #43 / generation #41"
+      "chatgpt_quota_notice": "none observed through fleet send #45 / generation #43"
     },
     "tab_h_census": {
       "count": 500,
@@ -413,7 +417,8 @@
       "quota_notice": "none observed"
     },
     "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6.",
-    "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged."
+    "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged.",
+    "correlation_records": 6
   },
   "node_types": [
     "session",
@@ -7000,120 +7005,258 @@
       "id": "session:census-tab-h-140",
       "type": "session",
       "label": "Repo Audit Log Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0527f9-fe28-83e8-a778-e696bd58395d",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-24",
+        "date": "2026-11-23",
         "title": "Repo Audit Log Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Audit of repository evidence sources completed in-chat. The repository is a personal account (timerloggedout-spec), so organization-level audit log is unavailable; the GitHub connector lacks read:audit_log scope; zero audit-log implementation references exist in the repository. Recommended unified evidence spine and architecture (scripts/telemetry_ingest/github_audit_log.py and docs/ops/GITHUB-AUDIT-LOG-INTEGRATION.md) remain unimplemented. Session ended awaiting the user's decision: preserve the exact timerloggedout-spec name via a personal-account rename, or use an alternate organization slug. Multi-org estate: Research-Astute and search-astute-ly organizations exist; App installations 6 + 3; organization Actions secrets 0. First turn Mon Nov 23 10:00 PM; census date corrected from Nov 24 to Nov 23.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0527f9-fe28-83e8-a778-e696bd58395d",
+          "title": "Repo Audit Log Integration",
+          "date": "2026-11-23",
+          "classification": "INCOMPLETE",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 140,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0527f9-fe28-83e8-a778-e696bd58395d",
+        "session_url": "https://chatgpt.com/c/6b0527f9-fe28-83e8-a778-e696bd58395d",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "Audit of repository evidence sources completed in-chat. The repository is a personal account (timerloggedout-spec), so organization-level audit log is unavailable; the GitHub connector lacks read:audit_log scope; zero audit-log implementation references exist in the repository. Recommended unified evidence spine and architecture (scripts/telemetry_ingest/github_audit_log.py and docs/ops/GITHUB-AUDIT-LOG-INTEGRATION.md) remain unimplemented. Session ended awaiting the user's decision: preserve the exact timerloggedout-spec name via a personal-account rename, or use an alternate organization slug. Multi-org estate: Research-Astute and search-astute-ly organizations exist; App installations 6 + 3; organization Actions secrets 0. First turn Mon Nov 23 10:00 PM; census date corrected from Nov 24 to Nov 23.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-141",
       "type": "session",
       "label": "Mesh provider regression fix",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b053fc4-17d8-83e8-9130-c34d5937c348",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
-        "date": "2026-11-24",
+        "date": "2026-11-23",
         "title": "Mesh provider regression fix",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "PR #5839, 'Retire Fly/Koyeb execution and enforce provider lifecycle', branch fix/mesh-provider-lifecycle-master-20261124. MPL-001/002/003 implemented on branch; MPL-004 blocked on unavailable BRR registry data; tests pending execution. BRR branch-registry snapshot contains 4,103 branches (issue #5552). Architecture drift: duplicated Hindsight infrastructure; Fly free allowances ended Oct 2024; Koyeb dormant and /v1/user/info deprecated (HTTP 410). Related issues #1622/#1626, #5598, #5599, #5553/#5674-#5676, #5805, #5807, #5523, #5552, #5630, #5640; related PR #5807 is a stale branch. Live PR #5839 re-fetched OPEN, unmerged, draft, mergeable=false at head 11ab889bc7b344266f596666b386410f46086399. First turn Mon Nov 23 11:42 PM; census date corrected from Nov 24 to Nov 23.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b053fc4-17d8-83e8-9130-c34d5937c348",
+          "title": "Mesh provider regression fix",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5839"
+          ],
+          "related_artifacts": [
+            "pr:5807",
+            "issue:5552"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 141,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b053fc4-17d8-83e8-9130-c34d5937c348",
+        "session_url": "https://chatgpt.com/c/6b053fc4-17d8-83e8-9130-c34d5937c348",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "artifacts": [
+          "pr:5839"
+        ],
+        "related_artifacts": [
+          "pr:5807",
+          "issue:5552"
+        ],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "PR #5839, 'Retire Fly/Koyeb execution and enforce provider lifecycle', branch fix/mesh-provider-lifecycle-master-20261124. MPL-001/002/003 implemented on branch; MPL-004 blocked on unavailable BRR registry data; tests pending execution. BRR branch-registry snapshot contains 4,103 branches (issue #5552). Architecture drift: duplicated Hindsight infrastructure; Fly free allowances ended Oct 2024; Koyeb dormant and /v1/user/info deprecated (HTTP 410). Related issues #1622/#1626, #5598, #5599, #5553/#5674-#5676, #5805, #5807, #5523, #5552, #5630, #5640; related PR #5807 is a stale branch. Live PR #5839 re-fetched OPEN, unmerged, draft, mergeable=false at head 11ab889bc7b344266f596666b386410f46086399. First turn Mon Nov 23 11:42 PM; census date corrected from Nov 24 to Nov 23.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-unlanded"
       }
     },
     {
       "id": "session:census-tab-h-142",
       "type": "session",
       "label": "Repository Governance Conflict",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0590ab-12f4-83e8-8807-9b684bbeec89",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Repository Governance Conflict",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body never rendered after three checks and one reload; only 'Loading ChatGPT conversation' and a blank page appeared. List excerpt indicates a CLAUDE.md governance topic; embedded session instructions remain data only. Preserve render history and revisit if a later reopen renders. No PR known.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0590ab-12f4-83e8-8807-9b684bbeec89",
+          "title": "Repository Governance Conflict",
+          "date": "2026-11-24",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 142,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0590ab-12f4-83e8-8807-9b684bbeec89",
+        "session_url": "https://chatgpt.com/c/6b0590ab-12f4-83e8-8807-9b684bbeec89",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-24",
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "Session body never rendered after three checks and one reload; only 'Loading ChatGPT conversation' and a blank page appeared. List excerpt indicates a CLAUDE.md governance topic; embedded session instructions remain data only. Preserve render history and revisit if a later reopen renders. No PR known.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render-blocked"
       }
     },
     {
       "id": "session:census-tab-h-143",
       "type": "session",
       "label": "Reactivate Tribute Lane",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b059395-806c-83e8-8531-ef778e89ca45",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Reactivate Tribute Lane",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Reconnaissance completed in-chat. Tribute lane RFP #1488 is open but delphi:parked; latest award 12.69/25; next recheck Nov 25, 2026. Tribute audit #5305 defines Z3pi0 HELP-WANTED as campaign of record; 30-day threshold confirmed. Nov 24 snapshot: 3,962 historical receipts, 132 Tribute PRs, 7 foreign open PRs, 0 real merges in 30 days, 23 closed-unmerged, 35.8 days since last real merge. credkellar dashboard incident root cause: lane-attribution defect — scripts/ci/tribute_status.py live_foreign_prs() counts every PR authored by timerloggedout-spec across foreign repos as Tribute; tribute_evidence.py stamps legacy lane: help-wanted instead of stable versioned lane identity. Reactivation was not executed: session awaits user's execution decision (full autonomous vs staged; 'Confirm reactivation approach' control unsubmitted) and Termux bridge was unavailable for device preflight / isolated-worktree implementation. PR #4652 is an already-merged naming decision, not a PR for this reactivation. Live #4652 CLOSED/merged at head 6f33641279507350388d11ae5b0dac1e58d5a2ab, merge commit 07ba6bc0ee75e97c527976b8f261ca347524c6da. Related proposal #5840 is Hackathon Desk.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b059395-806c-83e8-8531-ef778e89ca45",
+          "title": "Reactivate Tribute Lane",
+          "date": "2026-11-24",
+          "classification": "INCOMPLETE",
+          "artifacts": [],
+          "related_artifacts": [
+            "pr:4652",
+            "issue:1488",
+            "issue:5305"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 143,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b059395-806c-83e8-8531-ef778e89ca45",
+        "session_url": "https://chatgpt.com/c/6b059395-806c-83e8-8531-ef778e89ca45",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-24",
+        "artifacts": [],
+        "related_artifacts": [
+          "pr:4652",
+          "issue:1488",
+          "issue:5305"
+        ],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "Reconnaissance completed in-chat. Tribute lane RFP #1488 is open but delphi:parked; latest award 12.69/25; next recheck Nov 25, 2026. Tribute audit #5305 defines Z3pi0 HELP-WANTED as campaign of record; 30-day threshold confirmed. Nov 24 snapshot: 3,962 historical receipts, 132 Tribute PRs, 7 foreign open PRs, 0 real merges in 30 days, 23 closed-unmerged, 35.8 days since last real merge. credkellar dashboard incident root cause: lane-attribution defect — scripts/ci/tribute_status.py live_foreign_prs() counts every PR authored by timerloggedout-spec across foreign repos as Tribute; tribute_evidence.py stamps legacy lane: help-wanted instead of stable versioned lane identity. Reactivation was not executed: session awaits user's execution decision (full autonomous vs staged; 'Confirm reactivation approach' control unsubmitted) and Termux bridge was unavailable for device preflight / isolated-worktree implementation. PR #4652 is an already-merged naming decision, not a PR for this reactivation. Live #4652 CLOSED/merged at head 6f33641279507350388d11ae5b0dac1e58d5a2ab, merge commit 07ba6bc0ee75e97c527976b8f261ca347524c6da. Related proposal #5840 is Hackathon Desk.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-144",
       "type": "session",
       "label": "Hackathon Teammate Portal",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0581be-db18-83e8-b093-b841046bd115",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Hackathon Teammate Portal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Parent of the Nov 28 branch sessions: row 90 / UUID 6b0a6273-6010-83e8-9590-d32703cb3b52 (INCOMPLETE, PR #5840) and row 93 / UUID 6b0a8b5a-e240-83e8-94a2-e59cc4564b7c (INCOMPLETE). Reconnaissance: live CLAUDE.md blob 7d01d04ff31e1bd905f9d4b05b66c85e3accb2fc; ICM graph manifest stale (latest observation 2026-10-26 13:04:26 UTC; 35,221 nodes; 57,358 edges; 52,416 verified; 4,942 candidate; PARTIAL_CONTINUATION_REQUIRED); PR #5840 open draft at session time (static Tribute projection design to revise); PR #5297 merged (venue machinery); C11 = AMD AI League, individual participation only. Portal was never built: session corrected a C11 scope error, defined teammate-page event model (existing-event selector, pending registration tracked independently, add-new-event flow), then hit Termux MCP execution gate (no branch created, no repo files changed) and user terminated session. Earliest loaded turn Tue Nov 24 5:29 AM; earlier turns remained unloaded after two scroll-up attempts, so census date Nov 24 retained. Current PR #5840 is OPEN, unmerged, non-draft, mergeable=false at head 1aa858a9766c126835e946c3af6b198ee743b924; it belongs to the Nov 28 child branch session, not this parent session.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0581be-db18-83e8-b093-b841046bd115",
+          "title": "Hackathon Teammate Portal",
+          "date": "2026-11-24",
+          "classification": "INCOMPLETE",
+          "artifacts": [],
+          "related_artifacts": [
+            "session:census-tab-h-090",
+            "session:census-tab-h-093",
+            "pr:5840"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 144,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0581be-db18-83e8-b093-b841046bd115",
+        "session_url": "https://chatgpt.com/c/6b0581be-db18-83e8-b093-b841046bd115",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-24",
+        "artifacts": [],
+        "related_artifacts": [
+          "session:census-tab-h-090",
+          "session:census-tab-h-093",
+          "pr:5840"
+        ],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "Parent of the Nov 28 branch sessions: row 90 / UUID 6b0a6273-6010-83e8-9590-d32703cb3b52 (INCOMPLETE, PR #5840) and row 93 / UUID 6b0a8b5a-e240-83e8-94a2-e59cc4564b7c (INCOMPLETE). Reconnaissance: live CLAUDE.md blob 7d01d04ff31e1bd905f9d4b05b66c85e3accb2fc; ICM graph manifest stale (latest observation 2026-10-26 13:04:26 UTC; 35,221 nodes; 57,358 edges; 52,416 verified; 4,942 candidate; PARTIAL_CONTINUATION_REQUIRED); PR #5840 open draft at session time (static Tribute projection design to revise); PR #5297 merged (venue machinery); C11 = AMD AI League, individual participation only. Portal was never built: session corrected a C11 scope error, defined teammate-page event model (existing-event selector, pending registration tracked independently, add-new-event flow), then hit Termux MCP execution gate (no branch created, no repo files changed) and user terminated session. Earliest loaded turn Tue Nov 24 5:29 AM; earlier turns remained unloaded after two scroll-up attempts, so census date Nov 24 retained. Current PR #5840 is OPEN, unmerged, non-draft, mergeable=false at head 1aa858a9766c126835e946c3af6b198ee743b924; it belongs to the Nov 28 child branch session, not this parent session.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-145",
       "type": "session",
       "label": "Hackathon Status Check",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0554d3-dadc-83e8-aa5c-d0f7df4a8f7a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-24",
         "title": "Hackathon Status Check",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Firebase Hybrid AI Hackathon (#BuildHybridAI, 'Clause Guard'), external repository lgudip-01/-BuildHybridAI, coordination issue #30 updated Nov 24. Status check and diagnosis completed in-chat; project substantially built (web flow + hosted demo live; cloud-analysis branch verified 60/60 on PR #31 branch; PR #50 draft adoption candidate with 402 web tests + 179 engine tests; PRs #40/#48 preserve native work). Seven priority actions remain outstanding: submit Google quota request before Nov 25 10:00 AM PT cutoff; owner review and merge approval for PR #50; six-sample acceptance suite against exact main SHA; close native SDK/device gates; record/publish demo video; complete Devpost registration/submission; reconcile event into Termux challenge ledger (docs/ops/CHALLENGE-ENTRIES-LOG.md and ops/challenge/coordinator.json contain no Clause Guard / BuildHybridAI / Firebase / lgudip-01 reference). Google quota request receipt remains unverified. No monorepo PR.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0554d3-dadc-83e8-aa5c-d0f7df4a8f7a",
+          "title": "Hackathon Status Check",
+          "date": "2026-11-24",
+          "classification": "INCOMPLETE",
+          "artifacts": [],
+          "related_artifacts": [
+            "issue:lgudip-01/-BuildHybridAI#30"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 145,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0554d3-dadc-83e8-aa5c-d0f7df4a8f7a",
+        "session_url": "https://chatgpt.com/c/6b0554d3-dadc-83e8-aa5c-d0f7df4a8f7a",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-24",
+        "artifacts": [],
+        "related_artifacts": [
+          "issue:lgudip-01/-BuildHybridAI#30"
+        ],
+        "joined_in": "per-session-join-batch-11b",
+        "linkage_confidence": "verified",
+        "evidence": "Firebase Hybrid AI Hackathon (#BuildHybridAI, 'Clause Guard'), external repository lgudip-01/-BuildHybridAI, coordination issue #30 updated Nov 24. Status check and diagnosis completed in-chat; project substantially built (web flow + hosted demo live; cloud-analysis branch verified 60/60 on PR #31 branch; PR #50 draft adoption candidate with 402 web tests + 179 engine tests; PRs #40/#48 preserve native work). Seven priority actions remain outstanding: submit Google quota request before Nov 25 10:00 AM PT cutoff; owner review and merge approval for PR #50; six-sample acceptance suite against exact main SHA; close native SDK/device gates; record/publish demo video; complete Devpost registration/submission; reconcile event into Termux challenge ledger (docs/ops/CHALLENGE-ENTRIES-LOG.md and ops/challenge/coordinator.json contain no Clause Guard / BuildHybridAI / Firebase / lgudip-01 reference). Google quota request receipt remains unverified. No monorepo PR.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
@@ -15519,6 +15662,81 @@
         "head_sha": "baf927ae71ad1d740dc66442ee333a6938bb5074",
         "branch": "docs/connector-audit",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5667"
+      }
+    },
+    {
+      "id": "pr:5839",
+      "type": "pr",
+      "label": "Retire Fly/Koyeb execution and enforce provider lifecycle",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5839",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "branch": "fix/mesh-provider-lifecycle-master-20261124",
+        "head_sha": "11ab889bc7b344266f596666b386410f46086399",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5839"
+      }
+    },
+    {
+      "id": "pr:4652",
+      "type": "pr",
+      "label": "Tribute scope rule + desk rename debt",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/4652",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "mergeable": false,
+        "branch": "registration-monikers/tribute-scope-desk-debt",
+        "head_sha": "6f33641279507350388d11ae5b0dac1e58d5a2ab",
+        "merge_commit_sha": "07ba6bc0ee75e97c527976b8f261ca347524c6da",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/4652"
+      }
+    },
+    {
+      "id": "issue:1488",
+      "type": "issue",
+      "label": "Tribute lane RFP #1488",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1488",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "delphi_status": "parked"
+      }
+    },
+    {
+      "id": "issue:5305",
+      "type": "issue",
+      "label": "Tribute audit #5305",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5305",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo"
+      }
+    },
+    {
+      "id": "issue:lgudip-01/-BuildHybridAI#30",
+      "type": "issue",
+      "label": "BuildHybridAI coordination issue #30",
+      "source_url": "https://github.com/lgudip-01/-BuildHybridAI/issues/30",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "lgudip-01/-BuildHybridAI",
+        "number": 30,
+        "updated_date": "2026-11-24",
+        "project": "Clause Guard"
       }
     }
   ],
@@ -25837,6 +26055,134 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "The user identifies Nov 29 Reconcile Branches (row 83, PR #5964) as thematically related; the two session UUIDs and census rows remain distinct."
+    },
+    {
+      "source": "session:census-tab-h-140",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Audit of repository evidence sources completed in-chat. The repository is a personal account (timerloggedout-spec), so organization-level audit log is unavailable; the GitHub connector lacks read:audit_log scope; zero audit-log implementation references exist in the repository. Recommended unified evidence spine and architecture (scripts/telemetry_ingest/github_audit_log.py and docs/ops/GITHUB-AUDIT-LOG-INTEGRATION.md) remain unimplemented. Session ended awaiting the user's decision: preserve the exact timerloggedout-spec name via a personal-account rename, or use an alternate organization slug. Multi-org estate: Research-Astute and search-astute-ly organizations exist; App installations 6 + 3; organization Actions secrets 0. First turn Mon Nov 23 10:00 PM; census date corrected from Nov 24 to Nov 23."
+    },
+    {
+      "source": "session:census-tab-h-141",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "PR #5839, 'Retire Fly/Koyeb execution and enforce provider lifecycle', branch fix/mesh-provider-lifecycle-master-20261124. MPL-001/002/003 implemented on branch; MPL-004 blocked on unavailable BRR registry data; tests pending execution. BRR branch-registry snapshot contains 4,103 branches (issue #5552). Architecture drift: duplicated Hindsight infrastructure; Fly free allowances ended Oct 2024; Koyeb dormant and /v1/user/info deprecated (HTTP 410). Related issues #1622/#1626, #5598, #5599, #5553/#5674-#5676, #5805, #5807, #5523, #5552, #5630, #5640; related PR #5807 is a stale branch. Live PR #5839 re-fetched OPEN, unmerged, draft, mergeable=false at head 11ab889bc7b344266f596666b386410f46086399. First turn Mon Nov 23 11:42 PM; census date corrected from Nov 24 to Nov 23."
+    },
+    {
+      "source": "session:census-tab-h-141",
+      "target": "pr:5839",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence links census row 141 to pr:5839; live PR state re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-141",
+      "target": "pr:5807",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 141 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-141",
+      "target": "issue:5552",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 141 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-142",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session body never rendered after three checks and one reload; only 'Loading ChatGPT conversation' and a blank page appeared. List excerpt indicates a CLAUDE.md governance topic; embedded session instructions remain data only. Preserve render history and revisit if a later reopen renders. No PR known."
+    },
+    {
+      "source": "session:census-tab-h-143",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Reconnaissance completed in-chat. Tribute lane RFP #1488 is open but delphi:parked; latest award 12.69/25; next recheck Nov 25, 2026. Tribute audit #5305 defines Z3pi0 HELP-WANTED as campaign of record; 30-day threshold confirmed. Nov 24 snapshot: 3,962 historical receipts, 132 Tribute PRs, 7 foreign open PRs, 0 real merges in 30 days, 23 closed-unmerged, 35.8 days since last real merge. credkellar dashboard incident root cause: lane-attribution defect — scripts/ci/tribute_status.py live_foreign_prs() counts every PR authored by timerloggedout-spec across foreign repos as Tribute; tribute_evidence.py stamps legacy lane: help-wanted instead of stable versioned lane identity. Reactivation was not executed: session awaits user's execution decision (full autonomous vs staged; 'Confirm reactivation approach' control unsubmitted) and Termux bridge was unavailable for device preflight / isolated-worktree implementation. PR #4652 is an already-merged naming decision, not a PR for this reactivation. Live #4652 CLOSED/merged at head 6f33641279507350388d11ae5b0dac1e58d5a2ab, merge commit 07ba6bc0ee75e97c527976b8f261ca347524c6da. Related proposal #5840 is Hackathon Desk."
+    },
+    {
+      "source": "session:census-tab-h-143",
+      "target": "pr:4652",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 143 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-143",
+      "target": "issue:1488",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 143 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-143",
+      "target": "issue:5305",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 143 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-144",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Parent of the Nov 28 branch sessions: row 90 / UUID 6b0a6273-6010-83e8-9590-d32703cb3b52 (INCOMPLETE, PR #5840) and row 93 / UUID 6b0a8b5a-e240-83e8-94a2-e59cc4564b7c (INCOMPLETE). Reconnaissance: live CLAUDE.md blob 7d01d04ff31e1bd905f9d4b05b66c85e3accb2fc; ICM graph manifest stale (latest observation 2026-10-26 13:04:26 UTC; 35,221 nodes; 57,358 edges; 52,416 verified; 4,942 candidate; PARTIAL_CONTINUATION_REQUIRED); PR #5840 open draft at session time (static Tribute projection design to revise); PR #5297 merged (venue machinery); C11 = AMD AI League, individual participation only. Portal was never built: session corrected a C11 scope error, defined teammate-page event model (existing-event selector, pending registration tracked independently, add-new-event flow), then hit Termux MCP execution gate (no branch created, no repo files changed) and user terminated session. Earliest loaded turn Tue Nov 24 5:29 AM; earlier turns remained unloaded after two scroll-up attempts, so census date Nov 24 retained. Current PR #5840 is OPEN, unmerged, non-draft, mergeable=false at head 1aa858a9766c126835e946c3af6b198ee743b924; it belongs to the Nov 28 child branch session, not this parent session."
+    },
+    {
+      "source": "session:census-tab-h-144",
+      "target": "session:census-tab-h-090",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Hackathon Teammate Portal parent row 144 identifies the Nov 28 branch session as a child."
+    },
+    {
+      "source": "session:census-tab-h-144",
+      "target": "session:census-tab-h-093",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Hackathon Teammate Portal parent row 144 identifies the Nov 28 branch session as a child."
+    },
+    {
+      "source": "session:census-tab-h-144",
+      "target": "pr:5840",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 144 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-145",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firebase Hybrid AI Hackathon (#BuildHybridAI, 'Clause Guard'), external repository lgudip-01/-BuildHybridAI, coordination issue #30 updated Nov 24. Status check and diagnosis completed in-chat; project substantially built (web flow + hosted demo live; cloud-analysis branch verified 60/60 on PR #31 branch; PR #50 draft adoption candidate with 402 web tests + 179 engine tests; PRs #40/#48 preserve native work). Seven priority actions remain outstanding: submit Google quota request before Nov 25 10:00 AM PT cutoff; owner review and merge approval for PR #50; six-sample acceptance suite against exact main SHA; close native SDK/device gates; record/publish demo video; complete Devpost registration/submission; reconcile event into Termux challenge ledger (docs/ops/CHALLENGE-ENTRIES-LOG.md and ops/challenge/coordinator.json contain no Clause Guard / BuildHybridAI / Firebase / lgudip-01 reference). Google quota request receipt remains unverified. No monorepo PR."
+    },
+    {
+      "source": "session:census-tab-h-145",
+      "target": "issue:lgudip-01/-BuildHybridAI#30",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Session row 145 identifies this related artifact; see Batch 11b evidence."
     }
   ],
   "adjacency": {
@@ -31292,6 +31638,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-141": [
@@ -31303,6 +31654,26 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5839",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5807",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5552",
         "confidence": "verified"
       }
     ],
@@ -31316,6 +31687,11 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:render-blocked@2026-12-09",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-143": [
@@ -31327,6 +31703,26 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:4652",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:1488",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5305",
         "confidence": "verified"
       }
     ],
@@ -31340,6 +31736,26 @@
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
         "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "has-child-session",
+        "target": "session:census-tab-h-090",
+        "confidence": "verified"
+      },
+      {
+        "type": "has-child-session",
+        "target": "session:census-tab-h-093",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5840",
+        "confidence": "verified"
       }
     ],
     "session:census-tab-h-145": [
@@ -31351,6 +31767,16 @@
       {
         "type": "classified-as",
         "target": "status:unknown@2026-12-08",
+        "confidence": "verified"
+      },
+      {
+        "type": "classified-as",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:lgudip-01/-BuildHybridAI#30",
         "confidence": "verified"
       }
     ],
@@ -35644,6 +36070,14 @@
         "target": "commit:a4bb5070e82b0823635828643331065bd13f3eb2",
         "confidence": "verified"
       }
-    ]
+    ],
+    "pr:5839": [],
+    "pr:5807": [],
+    "issue:5552": [],
+    "pr:4652": [],
+    "issue:1488": [],
+    "issue:5305": [],
+    "pr:5840": [],
+    "issue:lgudip-01/-BuildHybridAI#30": []
   }
 }

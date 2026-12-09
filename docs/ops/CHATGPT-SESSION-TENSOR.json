@@ -5378,17 +5378,30 @@
     },
     {
       "session": "session:census-tab-h-194",
-      "artifact": null,
+      "artifact": "pr:5784",
       "title": "Use LookyLoo Fork",
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First turn Sun Nov 22 05:41 AM: requested use of timerlogged-spec/lookyloo_fork for web-presence reconnaissance. The session first explored Lookyloo as a canonical web-presence engine, then corrected positioning: one competitive candidate in a suite, registered in the FOSS Procurement Matrix on recon/lookyloo-competitive-candidate-v2 with INVESTIGATE status. Draft PR #5784 created (commit 436b2fe; one procurement-matrix entry; 40 additions; one commit ahead, zero behind at session time). Fork is public; latest commit metadata points to 2021, leaving maintenance and compatibility for verification. PR #5783 is closed superseded by #5784. Next research cycle compares adjacent web-recon tools; procurement decision remains INVESTIGATE pending test evidence.",
+      "session_uuid": "6b02f0fd-4c84-83e8-aca1-fd07bd632a5a",
+      "actual_session_title": "Use LookyLoo Fork",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "05:41",
+      "related_artifacts": [
+        "pr:5783",
+        "session:census-tab-h-190",
+        "session:census-tab-h-193",
+        "workstream:foss-procurement-matrix",
+        "workstream:observatory-web-presence"
+      ]
     },
     {
       "session": "session:census-tab-h-195",
@@ -5397,68 +5410,128 @@
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First-turn date unverified; generated workbook/JSON report dated 2026-11-22 corroborates census date Nov 22, retained. Three-turn analysis measured 1,555 Actions minutes, initially reported as 78% free-tier utilization, 326 workflow definition files and 2,500 matching runs; trigger/status distributions and an Excel workbook plus JSON report were produced. User corrected the quota model: termux-monorepo is public, so standard public-repository runner minutes are free; 1,555 minutes require reconciliation against private-repository usage. Existing telemetry owners include github-telemetry-snapshot.yml, actions_observe.py, telemetry_feed.py, DoE feed and Tribute GitHub Pages deployment; checked-in telemetry snapshot dates Oct 30. Implementation direction: extend existing owners to refresh Actions API samples, generate nested workflow-discovery feed from the 326-file catalog and publish a dedicated workflow map via Tribute Pages. Implementation steps described in-chat; no PR, branch or commit linked to this session. Related to CI throughput architecture row 188 and completed Map GitHub Quotas row 177 / PRs #5795 and #5797.",
+      "session_uuid": "6b02f73d-3ea8-83e8-b139-eb0b97367694",
+      "actual_session_title": "Map GitHub Optimization Plan",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-188",
+        "session:census-tab-h-177",
+        "pr:5795",
+        "pr:5797"
+      ]
     },
     {
       "session": "session:census-tab-h-196",
-      "artifact": null,
+      "artifact": "pr:5775",
       "title": "Evaluate Self Improvement Skill",
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First-turn date unverified; census date Nov 22 retained. The session corrected ZipFS (filesystem) versus Zipf (frequency distribution) and found ZipFS fit unproven, with the Linguist ecosystem as incumbent. RECON covered Siglary skills, siglary-a2a, required repo-authoring-compliance skill, proposed adaptive-capability-evolution (ACE) in PR #5775, inventory of 25 SKILL.md plus two mirrors (27 paths), and two-file proposals for ACE and authoring compliance. A later user turn explicitly challenged any ZipFS implementation search and requested continuation; no assistant reply followed (composer empty, page loaded, no Stop button). Planned inventory refresh, PR #5775 state check, implementation inspection, ZipFS source search and skill-pair registration were never delivered. Session ends mid-flight; INCOMPLETE.",
+      "session_uuid": "6b02d2de-5508-83e8-9ab1-bc8036275363",
+      "actual_session_title": "Evaluate Self Improvement Skill",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-164",
+        "session:census-tab-h-165",
+        "session:census-tab-h-169",
+        "session:census-tab-h-173",
+        "pr:5775"
+      ]
     },
     {
       "session": "session:census-tab-h-197",
-      "artifact": null,
+      "artifact": "pr:5781",
       "title": "New chat",
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Actual session title is the long first-user-turn text about a GitHub profile marketing surface; list title “New chat” is ungenerated. Single user turn Sun Nov 22 05:32 AM and one very long assistant reply remained actively generating at firsthand observation (Stop button present), still at browser-context setup after a wait. The reply covered GitHub Profile OS architecture, referral rotation, YouTube Shorts and hackathon highlights, profile repository setup gap (timerloggedout-spec/timerloggedout-spec returned 404), proposed marketing/github-profile structure, reuse of referral and video assets, and review findings. PR #5781 workflow/configuration/rendering/validation updates were reviewed in-session. Final publishing requires the user's GitHub sign-in through TinyFish browser-context setup; sign-in had not occurred in-session. Preserve the in-flight state; public profile repository creation remains pending. Ends mid-flight: INCOMPLETE.",
+      "session_uuid": "6b02ee93-0a38-83e8-86a5-0922ef25fd9e",
+      "actual_session_title": "Let's set up a routine via Termux MonoRepo for managing my gitHub profile. We want to rotate the referral URL's && potentially more later. Include our YouTube shorts & Hackathon videos etc highlights. Let's upgrade the profile. It's a marketing opportunity surface|plane. Custom profile displays. Continue",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "05:32",
+      "related_artifacts": [
+        "session:census-tab-h-186",
+        "pr:5781"
+      ]
     },
     {
       "session": "session:census-tab-h-198",
-      "artifact": null,
+      "artifact": "pr:5776",
       "title": "Actions Workflows Governance Review",
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First-turn date unverified; census date Nov 22 retained. Three user turns: A+B+C coordinated architecture programme (A actions-architecture-evolution, B versioned evidence, C Repo-Story reserved as future extension); style-led display feed MVP and design baseline v0.1.0; PR #5776 opened as draft. Follow-up elevated programmatic automated updates and GitHub Pages publishing to P0: source change → collector → deterministic feed → refresh PR → validation → master merge → Pages publish → live URL/source-SHA verification. P1 includes typed automation registry, lineage/DoE/AppID evidence and Tribute display-feed interface. PR remained draft and mergeable at session time; live PR is OPEN/unmerged. Collector deployment and live publication verification were specified, not deployed. Third “Continue” received no assistant reply; continuation remained undelivered. INCOMPLETE.",
+      "session_uuid": "6b02c8db-d25c-83e8-bfe7-5f05e2124667",
+      "actual_session_title": "Actions Workflows Governance Review",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-188",
+        "session:census-tab-h-195",
+        "session:census-tab-h-019",
+        "pr:5776"
+      ]
     },
     {
       "session": "session:census-tab-h-199",
-      "artifact": null,
+      "artifact": "pr:5769",
       "title": "Integrate GitHub Repositories",
       "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First turn Sun Nov 22 03:22 AM. Ksarith public portfolio (eight repositories) was mapped into Observatory/Planning/DoE lanes and six reusable treatment families. Existing integration points included PR #5761 and related Observatory/DoE components. PR #5769 opened as a documentation-only draft portfolio intake; the follow-on created PR #5777 for CMP-7 DoE placement comparison. Three strategies were recorded: extend existing versioned tournaments, create a dedicated tournament lane, or use a shared typed portfolio. Canonical DoE admission requires committed design record plus run evidence. MIT license evidence exists for idea-generator-2 and Parlay; six other repository licenses remained unresolved. No source copied, adapters implemented, DoE runs executed or promotions claimed. Both #5769 and #5777 remain open and unmerged; #5769 needs base refresh. Complete planning, implementation remains follow-on.",
+      "session_uuid": "6b02d012-0790-83e8-a349-531b59503535",
+      "actual_session_title": "Integrate GitHub Repositories",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "03:22",
+      "related_artifacts": [
+        "session:census-tab-h-190",
+        "session:census-tab-h-193",
+        "pr:5761",
+        "pr:5777",
+        "workstream:doe-cmp7-register"
+      ]
     },
     {
       "session": "session:census-tab-h-200",
@@ -10251,7 +10324,7 @@
       "basis": "Fleet send #54 / generation #52; six firsthand UUID joins; row 187 rendered on re-open, PR #5525 merged, PR #5799 open, PR #5779 closed unmerged."
     }
   ],
-  "quota_note": "Fleet send #54 / generation #52. No ChatGPT quota/limit notice observed during Batch 13.",
+  "quota_note": "Fleet send #55 / generation #53. No ChatGPT quota/limit notice observed during Batch 14.",
   "execution_events": [
     {
       "tab": "A",
@@ -10416,27 +10489,28 @@
       "Per-session joins Batch 12e": 1,
       "Per-session joins Batch 12f": 1,
       "Per-session joins Batch 12g": 1,
-      "Per-session joins Batch 13": 1
+      "Per-session joins Batch 13": 1,
+      "Per-session joins Batch 14": 1
     },
-    "total": 54,
+    "total": 55,
     "unit": "ChatGPT sends",
-    "generations_total": 52,
-    "provenance": "Operator-supplied fleet send #54 / generation #52; row 187 correction and six Nov 22 UUID joins; no ChatGPT quota/limit notice observed.",
+    "generations_total": 53,
+    "provenance": "Operator-supplied fleet send #55 / generation #53; six firsthand Nov 22 UUID joins; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 53,
-    "pre_current_generations": 51,
+    "pre_current_total_sends": 54,
+    "pre_current_generations": 52,
     "estimates": null,
-    "prior_cumulative_sends": 53,
-    "prior_cumulative_generations": 51,
-    "cumulative_after_current_sends": 54,
-    "cumulative_after_current_generations": 52,
-    "current_request_send_number": 54,
-    "current_request_generation_number": 52
+    "prior_cumulative_sends": 54,
+    "prior_cumulative_generations": 52,
+    "cumulative_after_current_sends": 55,
+    "cumulative_after_current_generations": 53,
+    "current_request_send_number": 55,
+    "current_request_generation_number": 53
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -10447,10 +10521,10 @@
     "expected_session_scale": 417,
     "classification_counts": {
       "COMPLETE-LANDED": 21,
-      "COMPLETE-UNLANDED": 75,
-      "INCOMPLETE": 39,
+      "COMPLETE-UNLANDED": 78,
+      "INCOMPLETE": 42,
       "RENDER-BLOCKED": 40,
-      "UNKNOWN": 325
+      "UNKNOWN": 319
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -10459,7 +10533,7 @@
       "max_length": 1
     },
     "phase5_expansion": "6 fleet sends / 5 generations; Wager max-length send produced no generation",
-    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #48 / generation #46.",
+    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #55 / generation #53.",
     "walls": {
       "temporary_chat_load_limit": [
         "Thinking Styles",
@@ -10481,7 +10555,7 @@
       "wager_dns": "github.com DNS failure",
       "pr5008_push": "execution-plane policy requires approved worktree",
       "spacefast_reconnect": "dismissed with Not now; no reconnect",
-      "chatgpt_quota_notice": "none observed through fleet send #49 / generation #47"
+      "chatgpt_quota_notice": "none observed through fleet send #55 / generation #53"
     },
     "tab_h_census": {
       "census_id": "census:tab-h-500",
@@ -10497,16 +10571,16 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 175,
+      "known_classifications": 181,
       "classification_counts": {
         "COMPLETE-LANDED": 21,
-        "COMPLETE-UNLANDED": 75,
-        "INCOMPLETE": 39,
+        "COMPLETE-UNLANDED": 78,
+        "INCOMPLETE": 42,
         "RENDER-BLOCKED": 40,
-        "UNKNOWN": 325
+        "UNKNOWN": 319
       },
-      "unknown_count": 325,
-      "unknown_basis": "Title/date census establishes existence; 325 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+      "unknown_count": 319,
+      "unknown_basis": "Title/date census establishes existence; 319 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "jules_harvest": {
         "count": 417,
         "scope": "separate corpus"
@@ -10514,7 +10588,7 @@
       "source": "Owner-verified project-home-page count; per-month queries; reference count",
       "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
       "excluded_august_count": 0,
-      "latest_join_batch": "per-session-join-batch-13",
+      "latest_join_batch": "per-session-join-batch-14",
       "newly_joined": 6,
       "duplicate_joins": 0,
       "corrections": 8,
@@ -10660,7 +10734,7 @@
       "current_generation_number": 47,
       "unit": "ChatGPT sends / generations"
     },
-    "latest_join_batch": "per-session-join-batch-13"
+    "latest_join_batch": "per-session-join-batch-14"
   },
   "session_resolutions": [
     {
@@ -10994,16 +11068,16 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 175,
+    "known_classifications": 181,
     "classification_counts": {
       "COMPLETE-LANDED": 21,
-      "COMPLETE-UNLANDED": 75,
-      "INCOMPLETE": 39,
+      "COMPLETE-UNLANDED": 78,
+      "INCOMPLETE": 42,
       "RENDER-BLOCKED": 40,
-      "UNKNOWN": 325
+      "UNKNOWN": 319
     },
-    "unknown_count": 325,
-    "unknown_basis": "Title/date census establishes existence; 325 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+    "unknown_count": 319,
+    "unknown_basis": "Title/date census establishes existence; 319 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
       "scope": "separate corpus"
@@ -11011,7 +11085,7 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-13",
+    "latest_join_batch": "per-session-join-batch-14",
     "newly_joined": 6,
     "duplicate_joins": 0,
     "corrections": 8,
@@ -11477,90 +11551,137 @@
         "generations": 52
       },
       "provenance": "Operator-supplied fleet send #54 / generation #52."
+    },
+    {
+      "after_tab": "Per-session joins Batch 14",
+      "total": 55,
+      "unit": "ChatGPT sends",
+      "generations_total": 53,
+      "prior_cumulative": {
+        "sends": 54,
+        "generations": 52
+      },
+      "current_request": {
+        "send_number": 55,
+        "generation_number": 53,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 55,
+        "generations": 53
+      },
+      "provenance": "Operator-supplied fleet send #55 / generation #53."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-22_batch-13",
+    "date": "2026-11-22_batch-14",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
-    "date_corrections": 1,
-    "classification_corrections": 1,
+    "corrections": 0,
+    "date_corrections": 0,
+    "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
       "COMPLETE-LANDED": 0,
-      "COMPLETE-UNLANDED": 4,
-      "INCOMPLETE": 0,
-      "RENDER-BLOCKED": 2,
+      "COMPLETE-UNLANDED": 3,
+      "INCOMPLETE": 3,
+      "RENDER-BLOCKED": 0,
       "UNKNOWN": 0
-    },
-    "correction": {
-      "row": 187,
-      "uuid": "6afc2ef0-3454-83e8-a12b-fa152bc21acd",
-      "from": "RENDER-BLOCKED",
-      "to": "COMPLETE-LANDED",
-      "date_from": "2026-11-23",
-      "date_to": "2026-11-18"
-    },
-    "batch13": {
-      "date": "2026-11-22_first_six_rows_188_193",
-      "joins": 6,
-      "newly_joined": 6,
-      "duplicate_joins": 0,
-      "corrections": 0,
-      "date_corrections": 0,
-      "classification_corrections": 0,
-      "additional_census_sessions": 0,
-      "classification_counts": {
-        "COMPLETE-LANDED": 0,
-        "COMPLETE-UNLANDED": 4,
-        "INCOMPLETE": 0,
-        "RENDER-BLOCKED": 2,
-        "UNKNOWN": 0
-      }
     },
     "live_prs": [
       {
-        "artifact": "pr:5525",
-        "number": 5525,
-        "state": "closed",
-        "merged": true,
-        "head_sha": "873da4b9da6a21bf6802094ef4a16b4ab50ee780",
-        "merge_commit_sha": "1e784aa0f2717c646de66808b88e0dc26ff54ef6"
-      },
-      {
-        "artifact": "pr:5799",
-        "number": 5799,
+        "artifact": "pr:5784",
+        "number": 5784,
+        "title": "docs: register Lookyloo as web reconnaissance candidate",
         "state": "open",
         "merged": false,
         "mergeable": false,
-        "head_sha": "42cddef4075daa0b9bbdbebe5e9c35a722209727"
+        "head_sha": "436b2fe78f21329d00423f61406c46e70871c293"
       },
       {
-        "artifact": "pr:5779",
-        "number": 5779,
+        "artifact": "pr:5783",
+        "number": 5783,
+        "title": "docs: register Lookyloo as web reconnaissance candidate",
         "state": "closed",
         "merged": false,
-        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c",
-        "merge_commit_sha": "ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6"
+        "mergeable": true,
+        "head_sha": "ea586bb028793c6dbc1cecf40bc588fd19cbcb91"
+      },
+      {
+        "artifact": "pr:5775",
+        "number": 5775,
+        "title": "feat(skills): add adaptive capability evolution",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head_sha": "85b467dcda1baaed41501258ceecc69e04c6ea97"
+      },
+      {
+        "artifact": "pr:5781",
+        "number": 5781,
+        "title": "feat(marketing): add GitHub profile marketing surface",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head_sha": "f544a155d1645943e9a3f64a65c7c9b4f399c1a7"
+      },
+      {
+        "artifact": "pr:5776",
+        "number": 5776,
+        "title": "docs(ops): automate Actions architecture updates and prioritize GitHub Pages publishing",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head_sha": "a524f6b21e76a2562674df2ede1d2b3a02734b5d"
+      },
+      {
+        "artifact": "pr:5769",
+        "number": 5769,
+        "title": "docs(observatory): intake Ksarith portfolio into DoE tournament planning",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head_sha": "bf8fc094b792a33b559e06ab682d6d1d13279cdb"
+      },
+      {
+        "artifact": "pr:5777",
+        "number": 5777,
+        "title": "doe(cmp-register): add Ksarith tournament placement comparison",
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "head_sha": "03a2df5aaa3554a70241a13da1f04778e3a89e76"
+      },
+      {
+        "artifact": "pr:5761",
+        "number": 5761,
+        "title": "Build classifier graph tournament and SIE operating system",
+        "state": "closed",
+        "merged": false,
+        "mergeable": true,
+        "head_sha": "27591e14421c782882af826d8386041813ab7550"
       },
       {
         "artifact": "pr:6080",
         "number": 6080,
+        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
-        "mergeable": false,
-        "head_sha": "a7ec7a2b5c52eea68de1a7a7340785e66534723d"
+        "mergeable": true,
+        "head_sha": "b8039d7a8dbeb4265fc7d32263241177974e594c"
       }
-    ]
+    ],
+    "starting_pr6080_head": "b8039d7a8dbeb4265fc7d32263241177974e594c",
+    "quota_gate": "none observed"
   },
   "latest_request_accounting": {
-    "fleet_send": 54,
-    "generation": 52,
-    "cumulative_sends": 54,
-    "cumulative_generations": 52,
+    "fleet_send": 55,
+    "generation": 53,
+    "cumulative_sends": 55,
+    "cumulative_generations": 53,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -12699,6 +12820,109 @@
         "RENDER-BLOCKED": 40,
         "UNKNOWN": 325
       }
+    },
+    {
+      "date": "2026-11-22_batch-14",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "date_corrections": 0,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 0,
+        "COMPLETE-UNLANDED": 3,
+        "INCOMPLETE": 3,
+        "RENDER-BLOCKED": 0,
+        "UNKNOWN": 0
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5784",
+          "number": 5784,
+          "title": "docs: register Lookyloo as web reconnaissance candidate",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "436b2fe78f21329d00423f61406c46e70871c293"
+        },
+        {
+          "artifact": "pr:5783",
+          "number": 5783,
+          "title": "docs: register Lookyloo as web reconnaissance candidate",
+          "state": "closed",
+          "merged": false,
+          "mergeable": true,
+          "head_sha": "ea586bb028793c6dbc1cecf40bc588fd19cbcb91"
+        },
+        {
+          "artifact": "pr:5775",
+          "number": 5775,
+          "title": "feat(skills): add adaptive capability evolution",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "85b467dcda1baaed41501258ceecc69e04c6ea97"
+        },
+        {
+          "artifact": "pr:5781",
+          "number": 5781,
+          "title": "feat(marketing): add GitHub profile marketing surface",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "f544a155d1645943e9a3f64a65c7c9b4f399c1a7"
+        },
+        {
+          "artifact": "pr:5776",
+          "number": 5776,
+          "title": "docs(ops): automate Actions architecture updates and prioritize GitHub Pages publishing",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "a524f6b21e76a2562674df2ede1d2b3a02734b5d"
+        },
+        {
+          "artifact": "pr:5769",
+          "number": 5769,
+          "title": "docs(observatory): intake Ksarith portfolio into DoE tournament planning",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "bf8fc094b792a33b559e06ab682d6d1d13279cdb"
+        },
+        {
+          "artifact": "pr:5777",
+          "number": 5777,
+          "title": "doe(cmp-register): add Ksarith tournament placement comparison",
+          "state": "open",
+          "merged": false,
+          "mergeable": false,
+          "head_sha": "03a2df5aaa3554a70241a13da1f04778e3a89e76"
+        },
+        {
+          "artifact": "pr:5761",
+          "number": 5761,
+          "title": "Build classifier graph tournament and SIE operating system",
+          "state": "closed",
+          "merged": false,
+          "mergeable": true,
+          "head_sha": "27591e14421c782882af826d8386041813ab7550"
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
+          "state": "open",
+          "merged": false,
+          "mergeable": true,
+          "head_sha": "b8039d7a8dbeb4265fc7d32263241177974e594c"
+        }
+      ],
+      "starting_pr6080_head": "b8039d7a8dbeb4265fc7d32263241177974e594c",
+      "quota_gate": "none observed"
     }
   ]
 }

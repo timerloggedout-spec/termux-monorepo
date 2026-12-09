@@ -248,21 +248,21 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 34,
+      "known_classifications": 44,
       "classification_counts": {
-        "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 8,
-        "INCOMPLETE": 4,
-        "RENDER-BLOCKED": 5,
-        "UNKNOWN": 466
+        "COMPLETE-LANDED": 18,
+        "COMPLETE-UNLANDED": 10,
+        "INCOMPLETE": 6,
+        "RENDER-BLOCKED": 10,
+        "UNKNOWN": 456
       },
       "unknown_reason": "Title/date inventory establishes session existence; 475 rows lack a preserved prior classification or joined session/artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 466,
-      "latest_join_batch": "per-session-join-batch-1",
-      "newly_joined": 9,
-      "duplicate_joins": 11
+      "unknown_count": 456,
+      "latest_join_batch": "per-session-join-batches-2-3",
+      "newly_joined": 10,
+      "duplicate_joins": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -281,18 +281,81 @@
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-12-08",
+      "date": "2026-12-06_to_2026-12-05",
       "observed_snapshot": "2026-12-09",
-      "joins": 20,
-      "newly_joined": 9,
-      "duplicate_joins": 11,
+      "joins": 11,
+      "newly_joined": 10,
+      "duplicate_joins": 1,
+      "corrections": 1,
       "classification_counts": {
-        "COMPLETE-LANDED": 17,
-        "COMPLETE-UNLANDED": 8,
-        "INCOMPLETE": 4,
-        "RENDER-BLOCKED": 5,
-        "UNKNOWN": 466
+        "COMPLETE-LANDED": 18,
+        "COMPLETE-UNLANDED": 10,
+        "INCOMPLETE": 6,
+        "RENDER-BLOCKED": 10,
+        "UNKNOWN": 456
+      },
+      "batch2": {
+        "date": "2026-12-06",
+        "joins": 5,
+        "newly_joined": 4,
+        "duplicate_joins": 1
+      },
+      "batch3": {
+        "date": "2026-12-05",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0
       }
+    },
+    "per_session_join_batch_history": [
+      {
+        "date": "2026-12-08",
+        "observed_snapshot": "2026-12-09",
+        "joins": 20,
+        "newly_joined": 9,
+        "duplicate_joins": 11,
+        "classification_counts": {
+          "COMPLETE-LANDED": 17,
+          "COMPLETE-UNLANDED": 8,
+          "INCOMPLETE": 4,
+          "RENDER-BLOCKED": 5,
+          "UNKNOWN": 466
+        }
+      },
+      {
+        "date": "2026-12-06_to_2026-12-05",
+        "observed_snapshot": "2026-12-09",
+        "joins": 11,
+        "newly_joined": 10,
+        "duplicate_joins": 1,
+        "corrections": 1,
+        "classification_counts": {
+          "COMPLETE-LANDED": 18,
+          "COMPLETE-UNLANDED": 10,
+          "INCOMPLETE": 6,
+          "RENDER-BLOCKED": 10,
+          "UNKNOWN": 456
+        },
+        "batch2": {
+          "date": "2026-12-06",
+          "joins": 5,
+          "newly_joined": 4,
+          "duplicate_joins": 1
+        },
+        "batch3": {
+          "date": "2026-12-05",
+          "joins": 6,
+          "newly_joined": 6,
+          "duplicate_joins": 0
+        }
+      }
+    ],
+    "latest_request_accounting": {
+      "fleet_send": 30,
+      "generation": 29,
+      "cumulative_sends": 30,
+      "cumulative_generations": 29,
+      "quota_notice": "none observed"
     }
   },
   "node_types": [
@@ -311,7 +374,11 @@
     "claimed-by",
     "member-of",
     "classified-as",
-    "contains-session"
+    "contains-session",
+    "implemented-on",
+    "branched-from",
+    "has-child-session",
+    "related-to"
   ],
   "nodes": [
     {
@@ -1178,7 +1245,7 @@
     {
       "id": "pr:6022",
       "type": "pr",
-      "label": "KrakenD CE POC",
+      "label": "POC: evaluate KrakenD CE 3.0.6 as an API gateway",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
       "confidence": "verified",
       "observed_at": "2026-12-09",
@@ -1188,10 +1255,11 @@
         "branch": "chatgpt/krakend-ce-poc",
         "head_sha": "8e251df87c8be563948b27d547833785aa3613a3",
         "merged": false,
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/krakend-ce-poc",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "merge_commit_sha": null
+        "merge_commit_sha": "b1d4d34173a653e3c67dd01593e9e056b45f2078",
+        "title": "POC: evaluate KrakenD CE 3.0.6 as an API gateway"
       }
     },
     {
@@ -2140,14 +2208,18 @@
       "label": "feat(research-astute): establish domain controller and collection bootstrap",
       "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
       "confidence": "verified",
-      "observed_at": "2026-12-08T21:52:00Z",
+      "observed_at": "2026-12-09",
       "attributes": {
         "state": "closed",
         "merged": false,
         "closed_at": "2026-11-25T14:51:10Z",
         "user_reported_close_date": "2026-12-06",
         "branch": "feat/research-astute-observatory-domain-control-20261122",
-        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c"
+        "head_sha": "e477f5caaf1593c1a8a6e1fe7449e19718185e3c",
+        "title": "feat(research-astute): establish domain controller and collection bootstrap",
+        "mergeable": false,
+        "head": "feat/research-astute-observatory-domain-control-20261122",
+        "merge_commit_sha": "ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6"
       }
     },
     {
@@ -3123,220 +3195,361 @@
       "id": "session:census-tab-h-021",
       "type": "session",
       "label": "PR 5779 Status",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13e11f-1dec-83e8-8274-23544d853964",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-06",
         "title": "PR 5779 Status",
         "occurrence": 1,
-        "classification": "COMPLETE-UNLANDED",
-        "classification_basis": "preserved prior ledger classification",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": "session:pr-5779-status",
         "census_id": "census:tab-h-500",
         "census_ordinal": 21,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13e11f-1dec-83e8-8274-23544d853964",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "pr:5779"
+        ],
+        "primary_artifact": "pr:5779",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "DUPLICATE-CORRECTION",
+        "prior_classification": "COMPLETE-UNLANDED",
+        "join_evidence": "Session body failed to render after 3 checks and 1 reload; title/subtitle only. Live PR #5779 is closed, merged=false; populated merge_commit_sha ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6 is non-authoritative. RENDER-BLOCKED follows session render evidence.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-022",
       "type": "session",
       "label": "Compare Integration Systems",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13e0cb-5040-83e8-a238-0ca744938a30",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-06",
         "title": "Compare Integration Systems",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 22,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13e0cb-5040-83e8-a238-0ca744938a30",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "branch:docs/architecture-category-catalogue-20261206"
+        ],
+        "primary_artifact": "branch:docs/architecture-category-catalogue-20261206",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Architecture-category catalogue complete: 15 categories, 39 integration records; branch docs/architecture-category-catalogue-20261206 at 5f04cb9, 12 files, 16 commits. PR creation/promotion pending; Vercel rate-limit, repo gate and Termux smoke pending.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-023",
       "type": "session",
       "label": "Integrate ASD STE100 Dictionary",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b159eb6-c04c-83e8-9834-0748fc88122a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-06",
         "title": "Integrate ASD STE100 Dictionary",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 23,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b159eb6-c04c-83e8-9834-0748fc88122a",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: ASD-STE100 dictionary, Linguist, dictionary.json, Matrice. Related to Populate Linguist Matrice.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-024",
       "type": "session",
       "label": "Populate Linguist Matrice",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b159f94-b1c0-83e8-a94a-3032a48cbb56",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-06",
         "title": "Populate Linguist Matrice",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 24,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b159f94-b1c0-83e8-a94a-3032a48cbb56",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: Linguist, Matrice, populate, dictionary.json, ASD-STE100. Related to Integrate ASD STE100 Dictionary.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-025",
       "type": "session",
       "label": "Add Math Notation Dictionary",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b159f50-bf44-83e8-836c-1556072d5eb3",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-06",
         "title": "Add Math Notation Dictionary",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 25,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b159f50-bf44-83e8-836c-1556072d5eb3",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "branch:feat/linguist-math-notation-matrice-20261206"
+        ],
+        "primary_artifact": "branch:feat/linguist-math-notation-matrice-20261206",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Implementation complete at repository-write level on feat/linguist-math-notation-matrice-20261206, head c9301ade681b8e6ff94033943bdfd721b03486ac; 13 commits, 9 files; 110 concepts, 268 labels, 15 math domains; Matrice totals 238 concepts, 444 labels, 28 source records. PR creation and merge are separate approval steps. Workflow run 47682215959 was QUEUED at session time.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-026",
       "type": "session",
       "label": "Evaluate Opik FOSS fit",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13bc6b-9a90-83e8-b7fa-b4a6720af493",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "Evaluate Opik FOSS fit",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 26,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13bc6b-9a90-83e8-b7fa-b4a6720af493",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "pr:6009"
+        ],
+        "primary_artifact": "pr:6009",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6009 is open, merged=false, head fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-027",
       "type": "session",
       "label": "Branch · Install Qoder Termux",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13e37d-5f30-83e8-839c-7b7c5d007bc4",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "Branch · Install Qoder Termux",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 27,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13e37d-5f30-83e8-839c-7b7c5d007bc4",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "pr:6051",
+          "pr:6047",
+          "pr:6022"
+        ],
+        "primary_artifact": "pr:6051",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": "6b13e309-2c10-83e8-9901-9088f882f04d",
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-028",
       "type": "session",
       "label": "Install Qoder Termux",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13e309-2c10-83e8-9901-9088f882f04d",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "Install Qoder Termux",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "INCOMPLETE",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 28,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13e309-2c10-83e8-9901-9088f882f04d",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "pr:6051",
+          "pr:6047",
+          "pr:6022"
+        ],
+        "primary_artifact": "pr:6051",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open).",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": "6b13e37d-5f30-83e8-839c-7b7c5d007bc4"
       }
     },
     {
       "id": "session:census-tab-h-029",
       "type": "session",
       "label": "SIE Architecture Evaluation",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13df75-d4b0-83e8-94b7-add35322ceb2",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "SIE Architecture Evaluation",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 29,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13df75-d4b0-83e8-94b7-add35322ceb2",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [],
+        "primary_artifact": null,
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Full SIE architecture evaluation complete in-chat, including maturity scores and SIE-01..SIE-04 sequence. Repository-grounded SIE-ARCHITECTURE-INTEGRATION.md and four PR scopes remain pending.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-030",
       "type": "session",
       "label": "Temporal Integration Findings",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13bcbb-10dc-83e8-a4ab-a58454926e05",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "Temporal Integration Findings",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 30,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13bcbb-10dc-83e8-a4ab-a58454926e05",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "pr:6047"
+        ],
+        "primary_artifact": "pr:6047",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6047 is open, merged=false, head 4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
       "id": "session:census-tab-h-031",
       "type": "session",
       "label": "Research CoreWeave Forge Benefits",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b13bd59-af00-83e8-a13e-9497cfa62b09",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-05",
         "title": "Research CoreWeave Forge Benefits",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Per-session join Batches 2–3; exact date/title/occurrence join; live PR state, session render evidence, or verified commit ancestry.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 31,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b13bd59-af00-83e8-a13e-9497cfa62b09",
+        "session_uuid_confidence": "user-supplied-session-uuid",
+        "linked_artifacts": [
+          "commit:f6a51eef5dbddba29d415e83119245987c3ec1ea"
+        ],
+        "primary_artifact": "commit:f6a51eef5dbddba29d415e83119245987c3ec1ea",
+        "join_batch": "per-session-join-batches-2-3",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending.",
+        "classification_observed_at": "2026-12-09",
+        "parent_session_uuid": null,
+        "child_session_uuid": null
       }
     },
     {
@@ -12834,6 +13047,96 @@
         "state": "open",
         "repository": "timerloggedout-spec/termux-monorepo"
       }
+    },
+    {
+      "id": "branch:docs/architecture-category-catalogue-20261206",
+      "type": "branch",
+      "label": "docs/architecture-category-catalogue-20261206",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "head_sha": "5f04cb9",
+        "files": 12,
+        "commits": 16
+      }
+    },
+    {
+      "id": "branch:feat/linguist-math-notation-matrice-20261206",
+      "type": "branch",
+      "label": "feat/linguist-math-notation-matrice-20261206",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "head_sha": "c9301ade681b8e6ff94033943bdfd721b03486ac",
+        "files": 9,
+        "commits": 13
+      }
+    },
+    {
+      "id": "task:coreweave-forge-master-commit",
+      "type": "task",
+      "label": "CoreWeave Forge FLY-034 and CCEL-008 master commit",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/f6a51eef5dbddba29d415e83119245987c3ec1ea",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "commit_sha": "f6a51eef5dbddba29d415e83119245987c3ec1ea",
+        "reachable_from": "master",
+        "verification": "compare master...commit returned ahead_by=0,total_commits=0"
+      }
+    },
+    {
+      "id": "pr:6009",
+      "type": "pr",
+      "label": "flywheel(FLY-017): swarm-oversight coordination posture for swarms/RECON",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6009",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "title": "flywheel(FLY-017): swarm-oversight coordination posture for swarms/RECON",
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "head": "flywheel/fly017-coordination-posture",
+        "head_sha": "fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:6047",
+      "type": "pr",
+      "label": "feat(temporal): bridge provider observations to execution evidence",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6047",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "title": "feat(temporal): bridge provider observations to execution evidence",
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "head": "feat/temporal-provider-observation-bridge-20261204",
+        "head_sha": "4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4",
+        "merge_commit_sha": null
+      }
+    },
+    {
+      "id": "pr:6051",
+      "type": "pr",
+      "label": "[NA] [DOCS] docs: add Opik FOSS evaluation and observability reference",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6051",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "title": "[NA] [DOCS] docs: add Opik FOSS evaluation and observability reference",
+        "state": "closed",
+        "merged": false,
+        "mergeable": true,
+        "head": "docs/opik-foss-evaluation-observability-20261205",
+        "head_sha": "3a0410ba1c6f5329d655c13a0262b13e75c78c45",
+        "merge_commit_sha": "66dd43309ad28c98e4fb3b51f74940fa4f396b36"
+      }
     }
   ],
   "edges": [
@@ -21300,6 +21603,232 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066"
+    },
+    {
+      "source": "session:census-tab-h-021",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-021",
+      "target": "pr:5779",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5779",
+      "evidence": "Session body failed to render after 3 checks and 1 reload; title/subtitle only. Live PR #5779 is closed, merged=false; populated merge_commit_sha ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6 is non-authoritative. RENDER-BLOCKED follows session render evidence."
+    },
+    {
+      "source": "session:census-tab-h-022",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-022",
+      "target": "branch:docs/architecture-category-catalogue-20261206",
+      "type": "implemented-on",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Architecture-category catalogue complete: 15 categories, 39 integration records; branch docs/architecture-category-catalogue-20261206 at 5f04cb9, 12 files, 16 commits. PR creation/promotion pending; Vercel rate-limit, repo gate and Termux smoke pending."
+    },
+    {
+      "source": "session:census-tab-h-023",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-023",
+      "target": "session:census-tab-h-024",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "ASD STE100 dictionary integration is related to Linguist Matrice population."
+    },
+    {
+      "source": "session:census-tab-h-024",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-024",
+      "target": "session:census-tab-h-023",
+      "type": "related-to",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Linguist Matrice population is related to ASD STE100 dictionary integration."
+    },
+    {
+      "source": "session:census-tab-h-025",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-025",
+      "target": "branch:feat/linguist-math-notation-matrice-20261206",
+      "type": "implemented-on",
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "evidence": "Implementation complete at repository-write level on feat/linguist-math-notation-matrice-20261206, head c9301ade681b8e6ff94033943bdfd721b03486ac; 13 commits, 9 files; 110 concepts, 268 labels, 15 math domains; Matrice totals 238 concepts, 444 labels, 28 source records. PR creation and merge are separate approval steps. Workflow run 47682215959 was QUEUED at session time."
+    },
+    {
+      "source": "session:census-tab-h-026",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-026",
+      "target": "pr:6009",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6009",
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6009 is open, merged=false, head fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87."
+    },
+    {
+      "source": "session:census-tab-h-027",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-027",
+      "target": "pr:6051",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6051",
+      "evidence": "Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-027",
+      "target": "pr:6047",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6047",
+      "evidence": "Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-027",
+      "target": "pr:6022",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
+      "evidence": "Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-027",
+      "target": "session:census-tab-h-028",
+      "type": "branched-from",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Distinct child execution-attempt session of Install Qoder Termux parent."
+    },
+    {
+      "source": "session:census-tab-h-028",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-028",
+      "target": "pr:6051",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6051",
+      "evidence": "Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-028",
+      "target": "pr:6047",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6047",
+      "evidence": "Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-028",
+      "target": "pr:6022",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
+      "evidence": "Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open)."
+    },
+    {
+      "source": "session:census-tab-h-028",
+      "target": "session:census-tab-h-027",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Parent session has a distinct child execution-attempt session."
+    },
+    {
+      "source": "session:census-tab-h-029",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-030",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-030",
+      "target": "pr:6047",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6047",
+      "evidence": "Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6047 is open, merged=false, head 4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4."
+    },
+    {
+      "source": "session:census-tab-h-031",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Batches 2–3 exact title/date/occurrence join; latest classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-031",
+      "target": "task:coreweave-forge-master-commit",
+      "type": "landed-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/f6a51eef5dbddba29d415e83119245987c3ec1ea",
+      "evidence": "Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending."
     }
   ],
   "adjacency": {

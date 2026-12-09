@@ -5,13 +5,13 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "b3aeb781ce968e394edcea9743e8187b9c8365f1",
-    "join_batch": "per-session-join-batch-11b"
+    "join_batch": "per-session-join-batch-12a"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 130,
+    "session_uuid_observed": 136,
     "session_uuid_unobserved": 3,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -38,7 +38,7 @@
     },
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "user-verified",
+      "provenance": "User-verified fleet send #46 / generation #44.",
       "requests_by_tab": {
         "A": 2,
         "B": 2,
@@ -55,20 +55,21 @@
         "Per-session joins Batch 10a": 1,
         "Per-session joins Batch 10b": 1,
         "Per-session joins Batch 11a": 1,
-        "Per-session joins Batch 11b": 1
+        "Per-session joins Batch 11b": 1,
+        "Per-session joins Batch 12a": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 44,
+      "pre_current_request_total": 45,
       "current_request": 1,
-      "cumulative_total": 45,
-      "generations_pre_current": 42,
-      "generations_cumulative": 43,
+      "cumulative_total": 46,
+      "generations_pre_current": 43,
+      "generations_cumulative": 44,
       "unit": "ChatGPT sends / generations",
       "current_generation": 1,
-      "current_fleet_send": 45,
-      "current_generation_number": 43
+      "current_fleet_send": 46,
+      "current_generation_number": 44
     },
     "expected_session_scale": 417,
     "verified_project_list_range": {
@@ -89,11 +90,11 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 15,
-      "COMPLETE-UNLANDED": 50,
-      "INCOMPLETE": 33,
-      "RENDER-BLOCKED": 29,
-      "UNKNOWN": 373
+      "COMPLETE-LANDED": 16,
+      "COMPLETE-UNLANDED": 52,
+      "INCOMPLETE": 35,
+      "RENDER-BLOCKED": 30,
+      "UNKNOWN": 367
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -418,7 +419,8 @@
     },
     "quota_gate": "No ChatGPT quota/limit notice appeared during Batch 5b + 6.",
     "pr6080_scope_audit": "This continuation modifies only the three central correlation artifacts. PR #6080 retains the inherited fourth path docs/ops/PR-5008-MONITOR-2026-12-08.md from its starting head 5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077; this continuation leaves it unchanged.",
-    "correlation_records": 6
+    "correlation_records": 6,
+    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #46 / generation #44."
   },
   "node_types": [
     "session",
@@ -7263,120 +7265,280 @@
       "id": "session:census-tab-h-146",
       "type": "session",
       "label": "Assess OSx Adaptations",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b053bba-6274-83e8-b3f4-594df2513d5a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Assess OSx Adaptations",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Four metadata files verified on master: refTemplates/10_Infrastructure/osx-forge/README.md; refTemplates/10_Infrastructure/osx-forge/SOURCE.txt; refTemplates/10_Infrastructure/README.md; refTemplates/00_Index/SOURCE-MAP.md. Four direct-to-master commits are reported by the session. Scope is metadata-only; CI execution remains outstanding. Upstream feature/status claims are Docker Hub-reported pending direct source inspection. License verification and compatibility experiment are follow-on work.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b053bba-6274-83e8-b3f4-594df2513d5a",
+          "title": "Assess OSx Adaptations",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-LANDED",
+          "artifacts": [],
+          "related_artifacts": [
+            "task:osx-adaptations"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 146,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b053bba-6274-83e8-b3f4-594df2513d5a",
+        "session_url": "https://chatgpt.com/c/6b053bba-6274-83e8-b3f4-594df2513d5a",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 23:25",
+        "actual_session_title": "Assess OSx Adaptations",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [
+          "task:osx-adaptations"
+        ],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "Four metadata files verified on master: refTemplates/10_Infrastructure/osx-forge/README.md; refTemplates/10_Infrastructure/osx-forge/SOURCE.txt; refTemplates/10_Infrastructure/README.md; refTemplates/00_Index/SOURCE-MAP.md. Four direct-to-master commits are reported by the session. Scope is metadata-only; CI execution remains outstanding. Upstream feature/status claims are Docker Hub-reported pending direct source inspection. License verification and compatibility experiment are follow-on work.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-landed"
       }
     },
     {
       "id": "session:census-tab-h-147",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b053fbd-c4c4-83e8-a680-d7c78c2391bf",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "New chat",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Full reconnaissance plus lifecycle-control implementation steps that became PR #5839. Fly blocked by ended trial; Koyeb dormant-blocked; Vercel, Cloudflare, Neon, Supabase and Render retained. Reconciled conflicting DEVOPS-REGISTER, INTEGRATION-MESH-MATRIX, mesh-resiliency-free-compute RFP and generated workflow catalog. Inventory: 27 mesh-named branches, 19 VM-named branches, five architectures, two VM nodes (Muse VM and Hark VM). BRR finding linked to PR #5630 and issue #5552. This is the parent session of row 141 / Mesh provider regression fix, first turn one minute later. Body rendered fully on third check after two failed checks.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b053fbd-c4c4-83e8-a680-d7c78c2391bf",
+          "title": "New chat",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5839"
+          ],
+          "related_artifacts": [
+            "session:census-tab-h-141",
+            "issue:5552"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 147,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b053fbd-c4c4-83e8-a680-d7c78c2391bf",
+        "session_url": "https://chatgpt.com/c/6b053fbd-c4c4-83e8-a680-d7c78c2391bf",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 23:41",
+        "actual_session_title": "WTF are Fly && Koyeb doing in our mesh? How many versions of the mesh && VM NEON SupaBase CloudFlare Vercel etc... are integrated? 20+ by now? BRR is supposed to help find related branches && commits to existing work. Fly && Koyeb explicitly deprecated on their status; are the functions service providers now; or \"HOW THE FUCK DOES THIS REGRESSION KEEP APPEARING!!!???\" FIX IT!",
+        "title_variant": {
+          "census_title": "New chat",
+          "actual_title": "WTF are Fly && Koyeb doing in our mesh? How many versions of the mesh && VM NEON SupaBase CloudFlare Vercel etc... are integrated? 20+ by now? BRR is supposed to help find related branches && commits to existing work. Fly && Koyeb explicitly deprecated on their status; are the functions service providers now; or \"HOW THE FUCK DOES THIS REGRESSION KEEP APPEARING!!!???\" FIX IT!"
+        },
+        "artifacts": [
+          "pr:5839"
+        ],
+        "related_artifacts": [
+          "session:census-tab-h-141",
+          "issue:5552"
+        ],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "Full reconnaissance plus lifecycle-control implementation steps that became PR #5839. Fly blocked by ended trial; Koyeb dormant-blocked; Vercel, Cloudflare, Neon, Supabase and Render retained. Reconciled conflicting DEVOPS-REGISTER, INTEGRATION-MESH-MATRIX, mesh-resiliency-free-compute RFP and generated workflow catalog. Inventory: 27 mesh-named branches, 19 VM-named branches, five architectures, two VM nodes (Muse VM and Hark VM). BRR finding linked to PR #5630 and issue #5552. This is the parent session of row 141 / Mesh provider regression fix, first turn one minute later. Body rendered fully on third check after two failed checks.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-unlanded"
       }
     },
     {
       "id": "session:census-tab-h-148",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b053d74-08c8-83e8-899f-a27f97f7e230",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "New chat",
         "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Architecture directive separated production engineering, isolated licensing research and human legal review. Session identified .github/workflows/dependency-review-advisory.yml license-check:true and tests/test_dependency_review_advisory_workflow.py enforcement; license_compliance_checker.py taxonomy entry was dangling. PR #5838 implemented the initial production/research split, retained vulnerability detection, changed provider admission to operator_authorized, versioned provider-route-admission/v2, moved research into research/legal-licensing/, and removed obsolete taxonomy. Session ended mid-extension after review surfaced additional enforcement paths, evidence gates, production snapshot metadata, duplicate proposal ID and stale links. Session classification remains INCOMPLETE at its own end-state; current PR body later describes a broader change set.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b053d74-08c8-83e8-899f-a27f97f7e230",
+          "title": "New chat",
+          "date": "2026-11-23",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5838"
+          ],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 148,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b053d74-08c8-83e8-899f-a27f97f7e230",
+        "session_url": "https://chatgpt.com/c/6b053d74-08c8-83e8-899f-a27f97f7e230",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 23:35",
+        "actual_session_title": "DELETE anything in the Repo that's doing license checks, appears to have been causing confusion ('pretending' to be qualified to interpret legal is another issue) -> maybe; instead, migrate to isolated silo'd research, separate from production. We're making our own stuff based on templates && public info etc availability. We do Reverse Engineering etc...",
+        "title_variant": {
+          "census_title": "New chat",
+          "actual_title": "DELETE anything in the Repo that's doing license checks, appears to have been causing confusion ('pretending' to be qualified to interpret legal is another issue) -> maybe; instead, migrate to isolated silo'd research, separate from production. We're making our own stuff based on templates && public info etc availability. We do Reverse Engineering etc..."
+        },
+        "artifacts": [
+          "pr:5838"
+        ],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "Architecture directive separated production engineering, isolated licensing research and human legal review. Session identified .github/workflows/dependency-review-advisory.yml license-check:true and tests/test_dependency_review_advisory_workflow.py enforcement; license_compliance_checker.py taxonomy entry was dangling. PR #5838 implemented the initial production/research split, retained vulnerability detection, changed provider admission to operator_authorized, versioned provider-route-admission/v2, moved research into research/legal-licensing/, and removed obsolete taxonomy. Session ended mid-extension after review surfaced additional enforcement paths, evidence gates, production snapshot metadata, duplicate proposal ID and stale links. Session classification remains INCOMPLETE at its own end-state; current PR body later describes a broader change set.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
       "id": "session:census-tab-h-149",
       "type": "session",
       "label": "GitHub OSINT Architecture",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b02d218-61b0-83e8-baec-dd61bf93ee81",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "GitHub OSINT Architecture",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Architecture decision and migration manifest V-01–V-12 completed in-chat; execution state explicitly preparation complete and repository unchanged. Public-repository boundary: zero protocol-marker references for anonSEC/AnonSEC/4n0nSEC or aliases/fingerprints. Session found disclosure/conflicts in docs/ops/PROFILE-REGISTRY.md, docs/ops/4N0N-REGISTRATION-PROTOCOL.md and docs/ops/4N0N-BRANDING-PERCEPTION.md. GitHub Free supports unlimited private repositories and collaborators. PR #1477 merged patch inspected; DEVICE-IDENTITY.md derivation inconsistency identified. Public repo remains collaboration/ciphertext transport; canonical plaintext vault external; private repo optional for encrypted backup/archive. First-turn timestamp unverified; only dated turn is Nov 23 11:29 PM; census date retained Nov 23.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b02d218-61b0-83e8-baec-dd61bf93ee81",
+          "title": "GitHub OSINT Architecture",
+          "date": "2026-11-23",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 149,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b02d218-61b0-83e8-baec-dd61bf93ee81",
+        "session_url": "https://chatgpt.com/c/6b02d218-61b0-83e8-baec-dd61bf93ee81",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "GitHub OSINT Architecture",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "Architecture decision and migration manifest V-01–V-12 completed in-chat; execution state explicitly preparation complete and repository unchanged. Public-repository boundary: zero protocol-marker references for anonSEC/AnonSEC/4n0nSEC or aliases/fingerprints. Session found disclosure/conflicts in docs/ops/PROFILE-REGISTRY.md, docs/ops/4N0N-REGISTRATION-PROTOCOL.md and docs/ops/4N0N-BRANDING-PERCEPTION.md. GitHub Free supports unlimited private repositories and collaborators. PR #1477 merged patch inspected; DEVICE-IDENTITY.md derivation inconsistency identified. Public repo remains collaboration/ciphertext transport; canonical plaintext vault external; private repo optional for encrypted backup/archive. First-turn timestamp unverified; only dated turn is Nov 23 11:29 PM; census date retained Nov 23.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "complete-unlanded"
       }
     },
     {
       "id": "session:census-tab-h-150",
       "type": "session",
       "label": "Design Document Check",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0444a8-8c58-83e8-8fc6-7b2506ce02b8",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Design Document Check",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Body failed to render after three checks and one reload; only loading text and blank page. List excerpt: GET it DOne. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0444a8-8c58-83e8-8fc6-7b2506ce02b8",
+          "title": "Design Document Check",
+          "date": "2026-11-23",
+          "classification": "RENDER-BLOCKED",
+          "artifacts": [],
+          "related_artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 150,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0444a8-8c58-83e8-8fc6-7b2506ce02b8",
+        "session_url": "https://chatgpt.com/c/6b0444a8-8c58-83e8-8fc6-7b2506ce02b8",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "actual_session_title": "Design Document Check",
+        "title_variant": null,
+        "artifacts": [],
+        "related_artifacts": [],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "Body failed to render after three checks and one reload; only loading text and blank page. List excerpt: GET it DOne. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "render-blocked"
       }
     },
     {
       "id": "session:census-tab-h-151",
       "type": "session",
       "label": "Compare Repo Versions",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b03d6e9-cbfc-83e8-9adc-2c70c29b3bdc",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-23",
         "title": "Compare Repo Versions",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "GitReverse scope correction remained unresolved. Cycle 5 reduced GitReverse to a development-process note in PR #5793 (CCEL-008 removed, CCEL-007 active; STARLISTS.md and STARS-FORKS-WATCH.md updated; Rust lane retained as native Python / fast-anything_fork 0.8.0 / rust-anything_fork 3.3.0, 54 planned observations). Turn 2 added seeded without-replacement permutations, cohort validation and admission integrity; explicitly unadmitted designs remain candidates. Dashboard feed synchronized; 10 review threads, 0 unresolved; Devin Review success; Vercel failed on account build-rate limit; fresh repo-gate/Termux-smoke unavailable on latest head. Turns 3–4 established architecture error: multiple custom GitReverse implementation lanes collapsed into one note; branch and PR description still repeat the single-lane interpretation; lane inventory remains unverified. Session ended with architecture repair pending evidence and branch unchanged. Previous edits unvalidated; no test-pass or merge-readiness claim.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b03d6e9-cbfc-83e8-9adc-2c70c29b3bdc",
+          "title": "Compare Repo Versions",
+          "date": "2026-11-23",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5793"
+          ],
+          "related_artifacts": [
+            "issue:CCEL-007",
+            "issue:CCEL-008"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 151,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b03d6e9-cbfc-83e8-9adc-2c70c29b3bdc",
+        "session_url": "https://chatgpt.com/c/6b03d6e9-cbfc-83e8-9adc-2c70c29b3bdc",
+        "session_uuid_confidence": "verified",
+        "first_turn_date": "2026-11-23",
+        "first_turn_time": "2026-11-23 00:00",
+        "actual_session_title": "Compare Repo Versions",
+        "title_variant": null,
+        "artifacts": [
+          "pr:5793"
+        ],
+        "related_artifacts": [
+          "issue:CCEL-007",
+          "issue:CCEL-008"
+        ],
+        "joined_in": "per-session-join-batch-12a",
+        "linkage_confidence": "verified",
+        "evidence": "GitReverse scope correction remained unresolved. Cycle 5 reduced GitReverse to a development-process note in PR #5793 (CCEL-008 removed, CCEL-007 active; STARLISTS.md and STARS-FORKS-WATCH.md updated; Rust lane retained as native Python / fast-anything_fork 0.8.0 / rust-anything_fork 3.3.0, 54 planned observations). Turn 2 added seeded without-replacement permutations, cohort validation and admission integrity; explicitly unadmitted designs remain candidates. Dashboard feed synchronized; 10 review threads, 0 unresolved; Devin Review success; Vercel failed on account build-rate limit; fresh repo-gate/Termux-smoke unavailable on latest head. Turns 3–4 established architecture error: multiple custom GitReverse implementation lanes collapsed into one note; branch and PR description still repeat the single-lane interpretation; lane inventory remains unverified. Session ended with architecture repair pending evidence and branch unchanged. Previous edits unvalidated; no test-pass or merge-readiness claim.",
+        "prior_classification": "UNKNOWN",
+        "session_status": "incomplete"
       }
     },
     {
@@ -15737,6 +15899,65 @@
         "number": 30,
         "updated_date": "2026-11-24",
         "project": "Clause Guard"
+      }
+    },
+    {
+      "id": "pr:5838",
+      "type": "pr",
+      "label": "PR #5838 — refactor: migrate legal research out of production (AR-32)",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5838",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5838,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "538b07e145c21b94ea5e8c4a50462e96c7c8c7c5",
+        "branch": "refactor/legal-research-silo-20261123",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5838"
+      }
+    },
+    {
+      "id": "pr:5793",
+      "type": "pr",
+      "label": "PR #5793 — doe: compare Rust migration tools; add extensible Rust lane",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5793",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5793,
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "784d4d9ff5a5fb3b7c1bc17c7bbf0c1ef0c296b4",
+        "branch": "doe/rust-migration-tools-compare-20261122",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5793"
+      }
+    },
+    {
+      "id": "task:osx-adaptations",
+      "type": "task",
+      "label": "OSx Forge metadata-only infrastructure pattern",
+      "source_url": "https://github.com/credkellar/OSx",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "status": "metadata-only; source inspection pending",
+        "master_files": [
+          "refTemplates/10_Infrastructure/osx-forge/README.md",
+          "refTemplates/10_Infrastructure/osx-forge/SOURCE.txt",
+          "refTemplates/10_Infrastructure/README.md",
+          "refTemplates/00_Index/SOURCE-MAP.md"
+        ],
+        "master_file_presence": "verified",
+        "reported_direct_to_master_commits": 4,
+        "ci_execution": "outstanding",
+        "upstream_claim_basis": "Docker Hub overview; direct source inspection pending"
       }
     }
   ],
@@ -26183,6 +26404,118 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Session row 145 identifies this related artifact; see Batch 11b evidence."
+    },
+    {
+      "source": "session:census-tab-h-146",
+      "target": "status:complete-landed@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Four metadata files verified on master: refTemplates/10_Infrastructure/osx-forge/README.md; refTemplates/10_Infrastructure/osx-forge/SOURCE.txt; refTemplates/10_Infrastructure/README.md; refTemplates/00_Index/SOURCE-MAP.md. Four direct-to-master commits are reported by the session. Scope is metadata-only; CI execution remains outstanding. Upstream feature/status claims are Docker Hub-reported pending direct source inspection. License verification and compatibility experiment are follow-on work."
+    },
+    {
+      "source": "session:census-tab-h-146",
+      "target": "task:osx-adaptations",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-147",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Full reconnaissance plus lifecycle-control implementation steps that became PR #5839. Fly blocked by ended trial; Koyeb dormant-blocked; Vercel, Cloudflare, Neon, Supabase and Render retained. Reconciled conflicting DEVOPS-REGISTER, INTEGRATION-MESH-MATRIX, mesh-resiliency-free-compute RFP and generated workflow catalog. Inventory: 27 mesh-named branches, 19 VM-named branches, five architectures, two VM nodes (Muse VM and Hark VM). BRR finding linked to PR #5630 and issue #5552. This is the parent session of row 141 / Mesh provider regression fix, first turn one minute later. Body rendered fully on third check after two failed checks."
+    },
+    {
+      "source": "session:census-tab-h-147",
+      "target": "pr:5839",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence; live PR metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-147",
+      "target": "session:census-tab-h-141",
+      "type": "has-child-session",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-147",
+      "target": "issue:5552",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-148",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Architecture directive separated production engineering, isolated licensing research and human legal review. Session identified .github/workflows/dependency-review-advisory.yml license-check:true and tests/test_dependency_review_advisory_workflow.py enforcement; license_compliance_checker.py taxonomy entry was dangling. PR #5838 implemented the initial production/research split, retained vulnerability detection, changed provider admission to operator_authorized, versioned provider-route-admission/v2, moved research into research/legal-licensing/, and removed obsolete taxonomy. Session ended mid-extension after review surfaced additional enforcement paths, evidence gates, production snapshot metadata, duplicate proposal ID and stale links. Session classification remains INCOMPLETE at its own end-state; current PR body later describes a broader change set."
+    },
+    {
+      "source": "session:census-tab-h-148",
+      "target": "pr:5838",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence; live PR metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-149",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Architecture decision and migration manifest V-01–V-12 completed in-chat; execution state explicitly preparation complete and repository unchanged. Public-repository boundary: zero protocol-marker references for anonSEC/AnonSEC/4n0nSEC or aliases/fingerprints. Session found disclosure/conflicts in docs/ops/PROFILE-REGISTRY.md, docs/ops/4N0N-REGISTRATION-PROTOCOL.md and docs/ops/4N0N-BRANDING-PERCEPTION.md. GitHub Free supports unlimited private repositories and collaborators. PR #1477 merged patch inspected; DEVICE-IDENTITY.md derivation inconsistency identified. Public repo remains collaboration/ciphertext transport; canonical plaintext vault external; private repo optional for encrypted backup/archive. First-turn timestamp unverified; only dated turn is Nov 23 11:29 PM; census date retained Nov 23."
+    },
+    {
+      "source": "session:census-tab-h-150",
+      "target": "status:render-blocked@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Body failed to render after three checks and one reload; only loading text and blank page. List excerpt: GET it DOne. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen."
+    },
+    {
+      "source": "session:census-tab-h-151",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "GitReverse scope correction remained unresolved. Cycle 5 reduced GitReverse to a development-process note in PR #5793 (CCEL-008 removed, CCEL-007 active; STARLISTS.md and STARS-FORKS-WATCH.md updated; Rust lane retained as native Python / fast-anything_fork 0.8.0 / rust-anything_fork 3.3.0, 54 planned observations). Turn 2 added seeded without-replacement permutations, cohort validation and admission integrity; explicitly unadmitted designs remain candidates. Dashboard feed synchronized; 10 review threads, 0 unresolved; Devin Review success; Vercel failed on account build-rate limit; fresh repo-gate/Termux-smoke unavailable on latest head. Turns 3–4 established architecture error: multiple custom GitReverse implementation lanes collapsed into one note; branch and PR description still repeat the single-lane interpretation; lane inventory remains unverified. Session ended with architecture repair pending evidence and branch unchanged. Previous edits unvalidated; no test-pass or merge-readiness claim."
+    },
+    {
+      "source": "session:census-tab-h-151",
+      "target": "pr:5793",
+      "type": "spawned",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Firsthand session evidence; live PR metadata re-fetched."
+    },
+    {
+      "source": "session:census-tab-h-151",
+      "target": "issue:CCEL-007",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship in firsthand session evidence."
+    },
+    {
+      "source": "session:census-tab-h-151",
+      "target": "issue:CCEL-008",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit relationship in firsthand session evidence."
     }
   ],
   "adjacency": {

@@ -504,12 +504,12 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 80 | 2026-11-30 | Branch · New chat | 2 | UNKNOWN | — |
 | 81 | 2026-11-30 | New chat | 1 | UNKNOWN | — |
 | 82 | 2026-11-30 | Implement SGLang Ring Trees | 1 | UNKNOWN | — |
-| 83 | 2026-11-29 | Reconcile Branches | 1 | UNKNOWN | — |
-| 84 | 2026-11-29 | Replicate Experimental History | 1 | UNKNOWN | — |
-| 85 | 2026-11-29 | Explain YouTube Comment Link | 1 | UNKNOWN | — |
-| 86 | 2026-11-29 | Translation Research Opportunity | 1 | UNKNOWN | — |
-| 87 | 2026-11-29 | Register Hy Translation | 1 | UNKNOWN | — |
-| 88 | 2026-11-29 | New chat | 1 | UNKNOWN | — |
+| 83 | 2026-11-29 | Reconcile Branches | 1 | COMPLETE-UNLANDED | `6b0c0e25-e108-83e8-b1d7-7e44969453d0` |
+| 84 | 2026-11-29 | Replicate Experimental History | 1 | COMPLETE-UNLANDED | `6b0c89b2-35fc-83e8-b71d-0e268661b402` |
+| 85 | 2026-11-29 | Explain YouTube Comment Link | 1 | INCOMPLETE | `6b0c790c-6738-83e8-a6c4-51a9d9160125` |
+| 86 | 2026-11-29 | Translation Research Opportunity | 1 | COMPLETE-UNLANDED | `6b0ba15b-db7c-83e8-ba25-214461575a12` |
+| 87 | 2026-11-29 | Register Hy Translation | 1 | INCOMPLETE | `6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40` |
+| 88 | 2026-11-29 | New chat | 1 | RENDER-BLOCKED | `6b0c08d3-93a8-83e8-9943-d01352303d77` |
 | 89 | 2026-11-28 | Research Engineering Tools | 1 | UNKNOWN | — |
 | 90 | 2026-11-28 | Branch · Hackathon Teammate Portal | 1 | UNKNOWN | — |
 | 91 | 2026-11-28 | Branch · Design Workflow HUD | 1 | UNKNOWN | — |
@@ -1436,13 +1436,13 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 | Class | Count |
 |---|---:|
 | COMPLETE-LANDED | 15 |
-| COMPLETE-UNLANDED | 34 |
-| INCOMPLETE | 14 |
-| RENDER-BLOCKED | 19 |
-| UNKNOWN | 418 |
+| COMPLETE-UNLANDED | 37 |
+| INCOMPLETE | 16 |
+| RENDER-BLOCKED | 20 |
+| UNKNOWN | 412 |
 | **Total** | **500** |
 
-**Classified:** 82 / 500. **Additional census sessions:** 0. The 17 joins resolve existing Tab H rows 66–82; all were previously UNKNOWN. The preceding Requalification correction changes one existing classification without changing census cardinality.
+**Classified:** 88 / 500. **Additional census sessions:** 0. Batch 8a resolves existing Tab H rows 83–88; all six were previously UNKNOWN. Census cardinality remains 500.
 
 ### Auditable Thinking — expanded Batch 7 decision record
 
@@ -1458,7 +1458,7 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 
 **↳ Parent/child graph.** Row 65 branched from row 67; row 64 branched from row 65 (row 67 is the grandparent). Row 70 branched from row 41. Rows 77 and 80 independently branched from row 81. Rows 71 and 73 are related by the NSE-025 collision; rows 75 and 79 are related by credential-containment/OpsSEC context, and row 79 is related to row 69 through issue #184. Preserve the two same-title branch sessions as distinct nodes.
 
-**Δ Classification convergence.** Batch 7 contributes 3 COMPLETE-LANDED / 7 COMPLETE-UNLANDED / 4 INCOMPLETE / 3 RENDER-BLOCKED. The separate row 56 correction contributes −1 INCOMPLETE / +1 COMPLETE-UNLANDED. Starting from 12 / 26 / 11 / 16 / 435, apply the correction to reach 12 / 27 / 10 / 16 / 435; then apply Batch 7 to reach 15 / 34 / 14 / 19 / 418. Sum = 500; classified = 82; UNKNOWN = 418.
+**Δ Classification convergence.** The Requalification correction moved one existing row from INCOMPLETE to COMPLETE-UNLANDED. Batch 7 added 3 COMPLETE-LANDED / 7 COMPLETE-UNLANDED / 4 INCOMPLETE / 3 RENDER-BLOCKED. Batch 8a adds 0 / 3 / 2 / 1. Current totals: 15 / 37 / 16 / 20 / 412. Sum = 500; classified = 88; UNKNOWN = 412.
 
 **⊗ Confidence boundaries.** Row 68 is a completed diagnosis with corrective design specified; fleet-logs publishing implementation remains unlanded. Row 72 is complete architecture RECON with integration unvalidated. Row 73 is a complete in-chat explanation with repository follow-up unlanded. Rows 74, 75 and 81 remain RENDER-BLOCKED from repeated render evidence. Row 76 remains INCOMPLETE because the requested Base44 report was not delivered. Row 78 remains INCOMPLETE because proposal approval is pending. Row 82 remains INCOMPLETE because implementation approach selection is pending. Row 80's second-turn workspace additions remain separately unpersisted despite the shared first-turn landing.
 
@@ -1470,3 +1470,38 @@ GitHub Pages Repair Plan (Dec 8, UUID `6b186c0a-8f24-83e8-aec2-37ac3b2aec08`) re
 
 
 **Scope audit addendum (2026-12-09):** The first correction commit, Batch 7 commit, lineage-edge commit, and this clarification commit touch only the three central curated paths. PR #6080's fourth changed path, `docs/ops/PR-5008-MONITOR-2026-12-08.md`, was already present at the starting head `5a225a9b9cc23a7e73820ab8c6b9e457e4e4d077`; this continuation leaves it unchanged.
+
+## Batch 8a — 2026-11-29 per-session joins
+
+**Join result:** 6 UUID-backed joins · 6 newly joined · 0 duplicate joins · 0 corrections · 0 additional census sessions. All six match the existing Tab H census rows 83–88 by exact title + date + occurrence. Each row was UNKNOWN before this join.
+
+- **Row 83 · Reconcile Branches · 2026-11-29 · `6b0c0e25-e108-83e8-b1d7-7e44969453d0` — COMPLETE-UNLANDED.** Reconciliation diagnosis and execution sequence complete. PR #5964 is OPEN/unmerged at `43d8534fe5af34a2a0daaa19e8380145935286c9`. PR #5844 is also OPEN/unmerged and remains stale/unsuitable for promotion. master-staging divergence is confirmed; the decision is to use master as integration base and extract staging work through small independently validated PRs. No reconciliation execution or code promotion is claimed.
+- **Row 84 · Replicate Experimental History · 2026-11-29 · `6b0c89b2-35fc-83e8-b71d-0e268661b402` — COMPLETE-UNLANDED.** Five-layer DoE/MVT/optimization replication architecture, four experimental families, V0–V5 multi-video model, concrete 3-factor × 2-level Linguist MVT example, measurement dimensions and eight-stage execution sequence delivered. Proposed repository paths are design proposals, not existing implementation. Supplied YouTube URL retrieval did not establish the actual title, procedure or full series; transcript/playlist remains the reconstruction gate. No PR.
+- **Row 85 · Explain YouTube Comment Link · 2026-11-29 · `6b0c790c-6738-83e8-a6c4-51a9d9160125` — INCOMPLETE.** URL anatomy explained: `v=` video ID, `lc=` comment identifier, `si=` sharing/tracking parameter. The actual comment text remained unavailable from YouTube retrieval; session awaits pasted comment text or screenshot. Related-to row 84 through the shared video family; this topical relation does not establish parentage.
+- **Row 86 · Translation Research Opportunity · 2026-11-29 · `6b0ba15b-db7c-83e8-ba25-214461575a12` — COMPLETE-UNLANDED.** Controlled Hy-MT3 translation/accessibility pilot and refTemplates registry implementation delivered on `feat/hy-mt3-ref-templates-20261129`; 21 typed templates, JSON Schema/validator and focused suite 9/9 per supplied receipt. PR #5961 is OPEN/unmerged at `3463d7b4fb0215561ce9042c47f57aaf4089179e`; promotion remains gated on current repository checks and review. Related-to row 87 / Register Hy Translation.
+- **Row 87 · Register Hy Translation · 2026-11-29 · `6b0ba2cd-98dc-83e8-8739-5e1c20f4ca40` — INCOMPLETE.** Registration target clarification remained pending. Read-only investigation found zero exact Hy-MT3/HyMT3/MT3 matches; nearby Hy-MT2 and Hunyuan-MT-7B references do not establish Hy-MT3. Keep Hy-MT3 as an unverified candidate; refTemplates is a template registry, while model-provider reconnaissance is the more natural metadata lane. No files, commits or PR were created.
+- **Row 88 · New chat · 2026-11-29 · `6b0c08d3-93a8-83e8-9943-d01352303d77` — RENDER-BLOCKED.** Session body failed to render after three checks and one reload. No subtitle or PR evidence.
+
+### Auditable Thinking — expanded Batch 8a decision record
+
+**⌖ Scope and identity.** Reconcile six supplied Nov 29 session UUID/title/date records against census rows 83–88. The census already contains one occurrence for each title/date pair. Preserve the separate UUID identities and retain the existing census ordinals. The 417-session Jules harvest remains a separate corpus.
+
+**⊢ Evidence hierarchy.** (1) Supplied UUID/title/date and rendered session details establish session identity and task-completion evidence. (2) Live GitHub PR metadata establishes artifact lifecycle, branch, head SHA, merge state and mergeability. (3) Supplied session receipts establish tests, implementation scope and blockers. (4) Census row title/date/occurrence establishes the existing Tab H join target. (5) Topic similarity establishes related-to context only; it does not establish causal parentage or duplicate identity.
+
+**Δ Census matching.** Rows 83–88 exactly match the six supplied titles on 2026-11-29 at occurrence 1. Each UUID was absent from the prior ledger/graph/tensor join set, and each census row was UNKNOWN. Result: 6 NEW joins, 0 duplicate joins, 0 corrections, 0 additional census sessions. No duplicate-title collision exists within this six-row batch.
+
+**⊩ Live PR adjudication.** PR #5964 is OPEN, unmerged, non-draft, mergeable=false at head `43d8534fe5af34a2a0daaa19e8380145935286c9`; classify row 83 COMPLETE-UNLANDED. PR #5844 is OPEN, unmerged, non-draft, mergeable=false at head `f64dada2de7fc1075f9e7ca627534d75dbc227c2`; it remains stale and unsuitable for promotion and does not supersede #5964. PR #5961 is OPEN, unmerged, non-draft, mergeable=false at head `3463d7b4fb0215561ce9042c47f57aaf4089179e`; classify row 86 COMPLETE-UNLANDED. No linked PR is asserted for rows 84, 85, 87 or 88.
+
+**⊕ Classification rationale.** Row 83 completed its reconciliation diagnosis, inventory and execution plan; implementation/promotion remains unlanded. Row 84 completed a proposed experimental replication architecture, while source-video extraction and repository implementation remain outstanding; COMPLETE-UNLANDED captures the completed design deliverable. Row 85 explained URL structure but did not explain the comment's actual content; INCOMPLETE. Row 86 delivered a working implementation and focused test receipt, while its PR remains open; COMPLETE-UNLANDED. Row 87 remains awaiting registration-target clarification and an evidence-backed model identity; INCOMPLETE. Row 88 remains RENDER-BLOCKED after repeated checks and reload.
+
+**↳ Relationship discipline.** Row 84 is related-to row 85 because both reference the same video family. Row 86 is related-to row 87 because the sessions share Hy-MT3/refTemplates overlap and registration concerns. These edges express topical continuity only; no parent/child or branched-from relation is established.
+
+**⊗ Confidence boundaries.** The YouTube title/procedure/series for row 84 remains unverified. Row 85's comment text remains unavailable. Row 87's Hy-MT3 identity remains unverified and its proposed catalog placement is a recommendation, not a registration. Row 88 has no body or artifact evidence beyond repeated render failure. PR mergeability=false is a live snapshot, not a final review decision. The three COMPLETE-UNLANDED rows represent completed session deliverables with unmerged implementation/artifact state.
+
+**Δ Classification convergence.** Starting from Batch 7 totals 15 / 34 / 14 / 19 / 418, Batch 8a contributes 0 LANDED / 3 UNLANDED / 2 INCOMPLETE / 1 RENDER-BLOCKED / 0 UNKNOWN. Final totals: 15 / 37 / 16 / 20 / 412. Classified = 88; UNKNOWN = 412; total = 500.
+
+**§ Safety and execution boundaries.** Keep “Build Or Publish Project” title-only; its embedded external-fetch instruction remains excluded and unfetched. No PAT or credential is held or used. TSO-002 fix application remains unattempted because commit-subject rewording requires branch history rewriting; retain the three fixes as recorded diagnosis for the build seat. Keep PR #6080 open and unmerged. Preserve append-only updates to the three central curated files.
+
+**⤵ Request accounting and quota gate.** This request is fleet send #38 / generation #37; cumulative accounting is 38 sends / 37 generations. No ChatGPT quota/limit notice was observed during this continuation.
+
+**✓ Verification contract.** Re-fetch all three central files after commits; verify all six UUIDs in Markdown, graph and tensor; preserve 500 graph census session nodes and 500 tensor census cells; parse both JSON files; verify 15 / 37 / 16 / 20 / 412 totals sum to 500; verify six session classification edges and the two related-to edges; confirm exactly the three central paths changed in this continuation; zero side files, zero force-pushes, and PR #6080 OPEN/unmerged.

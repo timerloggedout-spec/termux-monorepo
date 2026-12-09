@@ -1,0 +1,556 @@
+{
+  "schema_version": "chatgpt-session-correlation-tensor/v1",
+  "repository": "timerloggedout-spec/termux-monorepo",
+  "snapshot_at": "2026-12-08T21:52:00Z",
+  "axes": {
+    "session": [
+      "session:seed-6018",
+      "session:seed-6019",
+      "session:seed-6020",
+      "session:seed-6021",
+      "session:seed-6022",
+      "session:seed-6023",
+      "session:wager-tab8",
+      "session:seed-6027",
+      "session:seed-6028",
+      "session:seed-6029",
+      "session:seed-6032",
+      "session:seed-6034",
+      "session:thinking-styles-6b11e6ce",
+      "session:tab-A-scoring",
+      "session:tab-B-continuity",
+      "session:tab-C-pages",
+      "session:tab-D-thub017",
+      "session:tab-E-correlation",
+      "session:recent-build-publish",
+      "session:pr-5779-status",
+      "session:research-krakend-foss-benefits",
+      "session:monitor-ridp-delivery-efficiency",
+      "session:tab-F-corpus-completion",
+      "session:archw1z-repo-evaluation"
+    ],
+    "artifact": [
+      "pr:6018",
+      "pr:6019",
+      "pr:6020",
+      "pr:6016",
+      "pr:6021",
+      "pr:6022",
+      "pr:6023",
+      "pr:6026",
+      "pr:moneyball-74",
+      "pr:6027",
+      "pr:6028",
+      "pr:6029",
+      "pr:6032",
+      "pr:6034",
+      "pr:6031",
+      "pr:6033",
+      "issue:5646",
+      "pr:5927",
+      "pr:5986",
+      "issue:6030",
+      "pr:6015",
+      "issue:6011",
+      "pr:1541",
+      "file:CHATGPT-SESSION-CORRELATIONS.md",
+      "file:CHATGPT-SESSION-GRAPH.json",
+      "file:CHATGPT-SESSION-TENSOR.json",
+      "pr:6065",
+      "pr:org-pages-56",
+      "pr:6064",
+      "pr:6067",
+      "pr:6068",
+      "pr:6069",
+      "pr:6070",
+      "pr:6071",
+      "pr:6072",
+      "pr:5779",
+      "pr:5872",
+      "status:unknown@2026-12-08",
+      "status:incomplete@2026-12-08",
+      "status:complete-landed@2026-12-08",
+      "status:complete-unlanded@2026-12-08"
+    ],
+    "status": [
+      "open",
+      "complete",
+      "idle",
+      "max-length",
+      "COMPLETE-LANDED",
+      "COMPLETE-UNLANDED",
+      "INCOMPLETE",
+      "SUPERSEDED",
+      "DUPLICATE",
+      "UNKNOWN"
+    ],
+    "time_snapshot": [
+      "2026-12-03T23:59:59Z",
+      "2026-12-08T20:48:43Z",
+      "2026-12-08T21:52:00Z"
+    ]
+  },
+  "cells": [
+    {
+      "session": "session:seed-6018",
+      "artifact": "pr:6018",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "session": "session:seed-6019",
+      "artifact": "pr:6019",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6020",
+      "artifact": "pr:6020",
+      "status_by_snapshot": {
+        "2026-12-03": "complete",
+        "2026-12-08": "complete"
+      },
+      "basis": "closed unmerged; superseded by #6016"
+    },
+    {
+      "session": "session:seed-6020",
+      "artifact": "pr:6016",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "complete"
+      },
+      "basis": "merged 4 Dec"
+    },
+    {
+      "session": "session:seed-6021",
+      "artifact": "pr:6021",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6022",
+      "artifact": "pr:6022",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "head advanced"
+    },
+    {
+      "session": "session:seed-6023",
+      "artifact": "pr:6023",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:wager-tab8",
+      "artifact": "pr:6026",
+      "status_by_snapshot": {
+        "2026-12-03": "max-length",
+        "2026-12-08": "max-length"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:wager-tab8",
+      "artifact": "pr:moneyball-74",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6027",
+      "artifact": "pr:6027",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6028",
+      "artifact": "pr:6028",
+      "status_by_snapshot": {
+        "2026-12-03": "complete",
+        "2026-12-08": "complete"
+      },
+      "basis": "closed unmerged",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "session": "session:seed-6029",
+      "artifact": "pr:6029",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6032",
+      "artifact": "pr:6032",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:seed-6034",
+      "artifact": "pr:6034",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "head advanced"
+    },
+    {
+      "session": "session:thinking-styles-6b11e6ce",
+      "artifact": "pr:6031",
+      "status_by_snapshot": {
+        "2026-12-03": "complete",
+        "2026-12-08": "complete"
+      },
+      "basis": "superseded by #6033",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "session": "session:thinking-styles-6b11e6ce",
+      "artifact": "pr:6033",
+      "status_by_snapshot": {
+        "2026-12-03": "complete",
+        "2026-12-08": "complete"
+      },
+      "basis": "merged",
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      }
+    },
+    {
+      "session": "session:tab-A-scoring",
+      "artifact": "issue:5646",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "task is QUE conversion-leg repair"
+    },
+    {
+      "session": "session:tab-A-scoring",
+      "artifact": "pr:5927",
+      "status_by_snapshot": {
+        "2026-12-03": "complete",
+        "2026-12-08": "complete"
+      },
+      "basis": "scoring amendment merged"
+    },
+    {
+      "session": "session:tab-A-scoring",
+      "artifact": "pr:5986",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:tab-B-continuity",
+      "artifact": "issue:6030",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:tab-B-continuity",
+      "artifact": "pr:6015",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "related THUB-018 gate; relationship candidate"
+    },
+    {
+      "session": "session:tab-C-pages",
+      "artifact": "issue:6011",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:tab-D-thub017",
+      "artifact": "pr:1541",
+      "status_by_snapshot": {
+        "2026-12-03": "open",
+        "2026-12-08": "open"
+      },
+      "basis": "head advanced"
+    },
+    {
+      "session": "session:tab-E-correlation",
+      "artifact": "file:CHATGPT-SESSION-CORRELATIONS.md",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:tab-E-correlation",
+      "artifact": "file:CHATGPT-SESSION-GRAPH.json",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:tab-E-correlation",
+      "artifact": "file:CHATGPT-SESSION-TENSOR.json",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "GitHub artifact lifecycle; session liveness remains unobserved"
+    },
+    {
+      "session": "session:recent-build-publish",
+      "artifact": "status:idle",
+      "status_by_snapshot": {
+        "2026-12-03": "idle",
+        "2026-12-08": "idle"
+      },
+      "basis": "project conversation title visible; task linkage unestablished"
+    },
+    {
+      "session": "session:tab-C-pages",
+      "artifact": "pr:6065",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "Live GitHub API; monorepo evidence PR head 723ff0deba782abdc05fba096a50c0fc222de277; merged=false."
+    },
+    {
+      "session": "session:tab-C-pages",
+      "artifact": "pr:org-pages-56",
+      "status_by_snapshot": {
+        "2026-12-03": null,
+        "2026-12-08": "open"
+      },
+      "basis": "Live GitHub API; Pages source PR head 0c25558cab05f6d7c8d0bf88e79a64a10ef006a8; merged=false."
+    },
+    {
+      "session": "session:pr-5779-status",
+      "artifact": "pr:5779",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-UNLANDED"
+      },
+      "classification": "COMPLETE-UNLANDED",
+      "basis": "User-verified session disposition; PR #5779 closed unmerged. Live PR metadata reports close/update on 2026-11-25 and explicitly names #5872 as successor; discrepancy retained."
+    },
+    {
+      "session": "session:research-krakend-foss-benefits",
+      "artifact": "pr:6071",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      },
+      "classification": "COMPLETE-LANDED",
+      "basis": "PR #6071 branch commit verified; PR remains open/unmerged."
+    },
+    {
+      "session": "session:monitor-ridp-delivery-efficiency",
+      "artifact": "pr:6072",
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED"
+      },
+      "classification": "COMPLETE-LANDED",
+      "basis": "PR #6072 branch commit verified; PR remains open/unmerged."
+    },
+    {
+      "session": "session:tab-F-corpus-completion",
+      "artifact": "pr:6066",
+      "status_by_snapshot": {
+        "2026-12-08": "INCOMPLETE"
+      },
+      "classification": "INCOMPLETE",
+      "basis": "Ledger request active; full Project conversation-list export and approximately 417-session enumeration remain pending."
+    },
+    {
+      "session": "session:archw1z-repo-evaluation",
+      "artifact": "status:unknown@2026-12-08",
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN"
+      },
+      "classification": "UNKNOWN",
+      "basis": "Oldest visible entry supplied by user; session cannot be opened/rendered through available interfaces."
+    }
+  ],
+  "scoring_cube": {
+    "axes": {
+      "method": [
+        "QUE_TASK_RANK_v1",
+        "rubric_amendment_5646",
+        "conversion_repair_cycle2"
+      ],
+      "channel": [
+        "GitHub issue #5646",
+        "PR #5927",
+        "PR #5986",
+        "FLY-001 QUE dispatch"
+      ],
+      "metric": [
+        "weighted_score",
+        "blocker_bonus",
+        "dependency_bonus",
+        "benefit_bonus",
+        "rubric_miss_count",
+        "lease_release_count",
+        "conversion_count",
+        "escalation_count"
+      ]
+    },
+    "cells": [],
+    "status": "stub — awaiting Tab A scoring and runtime receipts",
+    "null_semantics": "null means unobserved; Tab A fills values from canonical scoring/dispatch receipts"
+  },
+  "quota_axis": [
+    {
+      "tab": "A",
+      "task": "#5646 scoring / conversion",
+      "requests_estimate": null,
+      "requests_observed": 2,
+      "artifacts_landed": 1,
+      "artifact_scope": "master: PR #5927 merged; PR #5986 open feature branch; one LAND timeout; rerun in progress, rerun SHA pending",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + continue/LAND; one timeout and active LAND rerun.",
+      "artifacts_open": 1
+    },
+    {
+      "tab": "B",
+      "task": "#6030 Termux continuity",
+      "requests_estimate": null,
+      "requests_observed": 2,
+      "artifacts_landed": 0,
+      "artifact_scope": "feature branch exists; no merged PR established",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + verification pass."
+    },
+    {
+      "tab": "C",
+      "task": "#6011 Pages UX",
+      "requests_estimate": null,
+      "requests_observed": 2,
+      "artifacts_landed": 0,
+      "artifact_scope": "issue #6011 open; monorepo evidence PR #6065 open @ 723ff0de; Pages source PR #56 open @ 0c25558c",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + verification pass.",
+      "artifacts_open": 2
+    },
+    {
+      "tab": "D",
+      "task": "#1541 THUB-017 / MSM-005",
+      "requests_estimate": null,
+      "requests_observed": 2,
+      "artifacts_landed": 0,
+      "artifact_scope": "one open PR; current branch head 42fa18f0",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + PR-status check.",
+      "artifacts_open": 1
+    },
+    {
+      "tab": "E",
+      "task": "Phase 3 session correlation",
+      "requests_estimate": null,
+      "requests_observed": 2,
+      "artifacts_landed": 3,
+      "artifact_scope": "three correlation files committed on chatgpt/session-correlation; PR #6066 state verified separately",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified per-tab request count; initial + this update."
+    },
+    {
+      "tab": "F",
+      "task": "Phase 4 corpus-completion ledger",
+      "requests_estimate": null,
+      "requests_observed": 3,
+      "artifacts_landed": 3,
+      "artifact_scope": "Two driven sessions (#6071, #6072) plus this ledger request; three correlation artifacts updated on chatgpt/session-correlation; PR #6066 remains open/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "User-verified Phase 4 request count: 2 driven sessions + this ledger request.",
+      "artifacts_open": 1
+    }
+  ],
+  "quota_note": "Phase 3 Tabs A–E: 2 requests each, total 10. Phase 4 Tab F: 3 requests (2 driven sessions + this ledger request). Cumulative A–F observed requests=13. requests_estimate remains null; artifact counts are separate. PR #6066 remains open/unmerged.",
+  "execution_events": [
+    {
+      "tab": "A",
+      "event": "LAND timeout",
+      "count": 1,
+      "subsequent_state": "rerun in progress",
+      "rerun_head_sha": null,
+      "provenance": "user-verified in this update"
+    }
+  ],
+  "request_count_summary": {
+    "requests_by_tab": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2,
+      "E": 2,
+      "F": 3
+    },
+    "total": 13,
+    "unit": "ChatGPT requests",
+    "provenance": "user-verified in this request",
+    "tab_F_breakdown": "2 driven sessions + this ledger request = 3",
+    "phase3_tabs_A_E_total": 10,
+    "estimates": null
+  },
+  "coverage": {
+    "pre_nov21_tail": "blocked: Project conversation-list export required; oldest named entry supplied as ArchW1z Repo Evaluation (2026-08-03), not opened/rendered",
+    "tab_request_counts": "A2 B2 C2 D2 E2 F3; cumulative 13",
+    "tab_A_land_rerun": "in-progress; timeout_count=1; branch/head receipt pending",
+    "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open",
+    "project_list_enumeration": "0 direct Project-list entries enumerated; 24 correlation records maintained (19 Phase 3 proxies + 5 Phase 4 records)",
+    "expected_session_scale": 417,
+    "classification_counts": {
+      "COMPLETE-LANDED": 5,
+      "COMPLETE-UNLANDED": 1,
+      "INCOMPLETE": 1,
+      "SUPERSEDED": 0,
+      "DUPLICATE": 0,
+      "UNKNOWN": 17
+    },
+    "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
+    "wall_hits": {
+      "list_loading": 0,
+      "render_failures": "unobserved",
+      "max_length": 1
+    }
+  }
+}

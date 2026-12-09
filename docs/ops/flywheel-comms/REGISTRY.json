@@ -489,7 +489,8 @@
       "format": "JSONL append-only {ts, actor, to, event, body} ∧ one recipient/event ∧ Siglary Gen-2",
       "participants": [
         "muse-vm",
-        "manus-cue"
+        "manus-cue",
+        "techdebt"
       ],
       "pending_participants": [
         "techdebt (onboarding migrated from FLY-006 ∧ first ACK received line 5, 2026-12-03T15:27:48Z — promotion to participant pending parent call)"
@@ -883,8 +884,8 @@
       "channels": [
         "FLY-023"
       ],
-      "status": "FIRST ACK RECEIVED ∧ owner-order=2026-11-26T10:37:39Z ∧ first ACK FLY-023 received (line 5, 2026-12-03T15:27:48Z) ∧ promotion=registered after ACK (pending parent call) ∧ watcher=shared Registry-driven (leg reads actor-form) ∧ per-Agent runner=empty ∧ FLY-023 reader proof=landed (total=9).",
-      "note": "Display 'techDebt'. Profile NOT_ESTABLISHED firsthand."
+      "status": "registered",
+      "note": "Display 'techDebt'. Profile NOT_ESTABLISHED firsthand. First ACK FLY-023 (line 5, 2026-12-03T15:27:48Z) verified in channel store; promoted to registered 2026-12-08 by ›02 on parent disposition (owner-order 2026-11-26T10:37:39Z). Watcher = shared Registry-driven (leg reads actor-form); per-Agent runner = empty; FLY-023 reader proof landed (total=9)."
     },
     {
       "name": "experimentslab",

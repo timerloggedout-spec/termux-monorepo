@@ -12,6 +12,7 @@ This directory contains a **repository-native lifecycle system** for dependency-
 | Canonical plan | [`dependency-phases.json`](dependency-phases.json) |
 | Generated status (do not edit) | [`DEPENDENCY_PHASES.md`](DEPENDENCY_PHASES.md) · [`dependency-phases.mmd`](dependency-phases.mmd) |
 | Proposal + ITEMS | [`../proposals/active/gantt-dependency-phases/`](../proposals/active/gantt-dependency-phases/) |
+| Provider-catalogue Gantt (separate proposal plan) | [`provider-catalogue-gap-gantt/dependency-phases.json`](provider-catalogue-gap-gantt/dependency-phases.json) · [`../proposals/active/provider-catalogue-agentic-gantt/`](../proposals/active/provider-catalogue-agentic-gantt/) |
 | Historical design | [`../GANTT_DEPENDENCY_PHASES_ACTIONS_DESIGN.md`](../GANTT_DEPENDENCY_PHASES_ACTIONS_DESIGN.md) |
 | Template / PM catalog (inspiration) | [`PROJECT-MANAGEMENT-TEMPLATE-CATALOG.md`](PROJECT-MANAGEMENT-TEMPLATE-CATALOG.md) |
 | Primary repo entry | [`../../CLAUDE.md`](../../CLAUDE.md) — **not** root `AGENTS.md` (deprecated) |
@@ -26,6 +27,7 @@ This directory contains a **repository-native lifecycle system** for dependency-
 | `scripts/agentic/github_phase_adapter.py` | Live GitHub CLI adapter for Project evidence, reconciliation, and claim records. |
 | `scripts/agentic/dependency_phases.py` | Command-line interface for all lifecycle operations. |
 | `DEPENDENCY_PHASES.md` / `dependency-phases.mmd` | Generated inspection views. Never edit as canonical state. |
+| `provider-catalogue-gap-gantt/dependency-phases.json` | Separate proposal-scoped plan; pass it explicitly with `--plan`. Preserve this directory's canonical plan as the default and its live state as authoritative. |
 | `.github/workflows/dependency-phase-*.yml` | Validation, read-only evaluation, manual Project sync, and controlled dispatch workflows. |
 
 ## Automations (live)

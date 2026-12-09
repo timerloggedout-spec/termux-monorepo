@@ -1,6 +1,6 @@
 version: 1
-updated_at: '2026-12-08T20:52:00Z'
-updated_by: ChatGPT
+updated_at: '2026-12-09T23:38:00Z'
+updated_by: Cue
 proposals:
   - id: cell-the-living-machine
     title: "CELL: THE LIVING MACHINE — science, engineering and real-world creation platform"
@@ -1524,6 +1524,33 @@ proposals:
     related_prs: []
     related_branches:
       - master
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke
+
+  - id: provider-catalogue-agentic-gantt
+    title: "Provider catalogue gaps and evidence-gated DoE Agentic Gantt"
+    author: Cue
+    status: posted
+    priority: P1
+    path: active/provider-catalogue-agentic-gantt/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: requested
+      - id: Cue
+        role: author+executor
+        status: posted
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - cue/provider-catalogue-agentic-gantt-20261209
+    related_proposals:
+      - gantt-dependency-phases
+      - provider-family-doe-observatory
+      - free-llm-provider-prioritization
+      - doe-live-method-competition
     gates_required:
       - proposal-lifecycle
       - repo-gate

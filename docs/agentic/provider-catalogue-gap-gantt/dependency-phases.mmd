@@ -1,0 +1,29 @@
+%% Dependency-only view; dates, durations, readiness, and execution state remain unrepresented.
+flowchart LR
+  PCG_000["01 · PCG-000<br/>Adaptive endpoint harness + live-run gate"]
+  PCG_010["02 · PCG-010<br/>Vultr catalogue freshness"]
+  PCG_020["03 · PCG-020<br/>Provider-catalogue fold-in parity"]
+  PCG_030["04 · PCG-030<br/>Account-specific quota, limits, RPD + model evidence"]
+  PCG_040["05 · PCG-040<br/>Dynamic DoE pool participation validation"]
+  PCG_050["06 · PCG-050<br/>Conditional human-approved DoE live firing"]
+  PCG_060["07 · PCG-060<br/>Comparative routing adaptation"]
+
+  PCG_000 --> PCG_010
+  PCG_000 --> PCG_020
+  PCG_010 --> PCG_020
+  PCG_000 --> PCG_030
+  PCG_010 --> PCG_030
+  PCG_000 --> PCG_040
+  PCG_010 --> PCG_040
+  PCG_020 --> PCG_040
+  PCG_030 --> PCG_040
+  PCG_000 --> PCG_050
+  PCG_010 --> PCG_050
+  PCG_020 --> PCG_050
+  PCG_030 --> PCG_050
+  PCG_040 --> PCG_050
+  PCG_000 --> PCG_060
+  PCG_020 --> PCG_060
+  PCG_030 --> PCG_060
+  PCG_040 --> PCG_060
+  PCG_050 --> PCG_060

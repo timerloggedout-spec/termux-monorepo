@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "plan_id": "provider-catalogue-gap-gantt",
+  "title": "Provider Catalogue Gaps and Evidence-Gated DoE",
+  "base_branch": "master",
+  "project": {
+    "owner": "timerloggedout-spec",
+    "number": 1,
+    "id": "PVT_kwHODennMc4BfLt5",
+    "url": "https://github.com/users/timerloggedout-spec/projects/1",
+    "status_field_id": "PVTSSF_lAHODennMc4BfLt5zhZgZIU",
+    "status_options": {
+      "Todo": "f75ad846",
+      "In progress": "47fc9ee4",
+      "Done": "98236657"
+    }
+  },
+  "policy": {
+    "canonical_state": "repository_json",
+    "derived_views": ["markdown", "mermaid", "github_project"],
+    "dispatch_agents": ["jules", "tembo", "mistral_vibe"],
+    "prohibited_actions": [
+      "automatic_merge",
+      "automatic_proposal_closure",
+      "automatic_submodule_update",
+      "approval_inference"
+    ]
+  },
+  "phases": [
+    {
+      "phase_id": "PCG-000",
+      "title": "Build adaptive endpoint harness and live-run gate",
+      "description": "Build an offline-testable harness that resolves reviewed endpoint, extension, protocol, and catalog sources dynamically; bind verdicts to exact provider×model×account evidence and fail closed before endpoint invocation. Tests prove zero network, credential, and inference side effects.",
+      "depends_on": [],
+      "project": {"title_marker": "PCG-000"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-010",
+      "title": "Assess Vultr catalogue freshness",
+      "description": "Inventory Vultr catalogue sources, timestamps, provenance, cache/refresh behavior, and reconciliation gaps; define a bounded offline-first freshness contract. Keep catalog presence, pricing, access, entitlement, quota, readiness, health, and inference outcomes separate.",
+      "depends_on": ["PCG-000"],
+      "project": {"title_marker": "PCG-010"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-020",
+      "title": "Verify provider-catalogue fold-in parity",
+      "description": "Compare incumbent and folded-in catalogue representations by stable source-scoped identity, provider/model pair, provenance, evidence class, aliases, duplicates, and dynamic population changes. Use offline artifacts/fixtures; keep runtime routing unchanged.",
+      "depends_on": ["PCG-000", "PCG-010"],
+      "project": {"title_marker": "PCG-020"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-030",
+      "title": "Define account-specific quota and model evidence",
+      "description": "Specify and validate exact provider×model×account evidence for $0 entitlement, remaining quota, request/token limits, RPD, supported models, provenance, freshness, and reset semantics. Establish account-specific quota and entitlement from exact evidence; use public limits and catalogue presence as context.",
+      "depends_on": ["PCG-000", "PCG-010"],
+      "project": {"title_marker": "PCG-030"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-040",
+      "title": "Validate dynamic DoE pool participation offline",
+      "description": "Reconcile current DoE source-pool membership, identity keys, inclusion/exclusion rules, and unavailable/stale states; add offline dry-run checks for membership drift and fail-closed behavior. Derive the dynamic count from current sources; preserve 89 as an owner-reported observation.",
+      "depends_on": ["PCG-000", "PCG-010", "PCG-020", "PCG-030"],
+      "project": {"title_marker": "PCG-040"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-050",
+      "title": "Conditionally fire DoE only after live preflight passes",
+      "description": "Map and verify the actual live DoE sequence and immutable run receipt. Execute only after harness admission, pool validation, explicit owner approval, and current exact provider×model×account evidence proves both $0 entitlement and positive remaining quota immediately before dispatch. Keep planning and tests offline; reserve provider invocation for this approved live-run gate.",
+      "depends_on": ["PCG-000", "PCG-010", "PCG-020", "PCG-030", "PCG-040"],
+      "project": {"title_marker": "PCG-050"},
+      "approval_required": true,
+      "execution": {"mode": "human", "preferred_agent": "owner"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    },
+    {
+      "phase_id": "PCG-060",
+      "title": "Adapt routing from analyzed comparative evidence",
+      "description": "Translate analyzed DoE comparison results into evidence-bounded routing recommendations while preserving incumbent authority and separating catalogue presence, access/entitlement, quota, readiness, health, and inference success. Keep provider activation and production-routing changes behind separate review.",
+      "depends_on": ["PCG-000", "PCG-020", "PCG-030", "PCG-040", "PCG-050"],
+      "project": {"title_marker": "PCG-060"},
+      "approval_required": false,
+      "execution": {"mode": "agent_or_human", "preferred_agent": "jules"},
+      "completion": {"required_checks": ["repo-gate", "termux-smoke"], "merged_pr": true}
+    }
+  ]
+}

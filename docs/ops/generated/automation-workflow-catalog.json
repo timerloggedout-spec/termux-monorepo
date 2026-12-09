@@ -28,7 +28,7 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "bb401a026c81d0f60f529ac3e6843393b8a67d98b9475f9c88b81b91810a7b53",
+  "source_fingerprint": "c413923013aaf8c251ce5263154f43d218d5cfea2fcf7d3a3b7439de477bd9b6",
   "workflow_count": 339,
   "workflows": [
     {
@@ -2501,6 +2501,7 @@
         "*/15 * * * *"
       ],
       "triggers": [
+        "push",
         "schedule",
         "workflow_dispatch"
       ]

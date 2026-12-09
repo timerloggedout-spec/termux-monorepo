@@ -100,6 +100,32 @@ DOCUMENTED_TRIAL_MODELS = {
         "cadence": "trial",
     }
 }
+DOCUMENTED_ACCESS_MAX_AGE_DAYS = 30
+
+
+def documented_access_freshness(source_observed: str | None, observed_at: str | None = None) -> str:
+    """Classify time-sensitive documented access claims; invalid dates fail closed."""
+    try:
+        source_day = dt.date.fromisoformat(source_observed)
+    except (TypeError, ValueError):
+        return "unknown"
+    try:
+        observation = (
+            dt.datetime.now(dt.timezone.utc)
+            if observed_at is None
+            else dt.datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+        )
+        if observation.tzinfo is None:
+            observation = observation.replace(tzinfo=dt.timezone.utc)
+        observed_day = observation.astimezone(dt.timezone.utc).date()
+    except (AttributeError, TypeError, ValueError):
+        return "unknown"
+    age_days = (observed_day - source_day).days
+    if age_days < 0:
+        return "future"
+    return "fresh" if age_days <= DOCUMENTED_ACCESS_MAX_AGE_DAYS else "stale"
+
+
 # Public plan/page claims. Remaining balance is NEVER copied from these rows.
 DOCUMENTED_ENTITLEMENTS = {
     "felo": [
@@ -251,7 +277,7 @@ def price_classification(data: dict) -> str:
 def _positive_int(value):
     return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
 
-def poll(provider: str, token: str) -> tuple[list[dict], dict]:
+def poll(provider: str, token: str, observed_at: str | None = None) -> tuple[list[dict], dict]:
     if provider in provider_extension_catalogs.ENDPOINTS:
         return provider_extension_catalogs.poll(provider, token, get_json)
     if provider in provider_catalog_protocols.PROVIDERS:
@@ -276,15 +302,17 @@ def poll(provider: str, token: str) -> tuple[list[dict], dict]:
             continue
         seen.add(model_id)
         trial = DOCUMENTED_TRIAL_MODELS.get((provider, model_id))
+        trial_freshness = (
+            documented_access_freshness(trial.get("source_observed"), observed_at) if trial else None
+        )
+        trial_is_fresh = trial_freshness == "fresh"
         if trial:
-            access_class = trial.get("access_classification", "catalog_pricing_only")
             access_src = trial.get("source")
             access_observed = trial.get("source_observed")
-            cadence = trial.get("cadence", "catalog")
-            ctx_len = item.get("context_length") or trial.get("context_length")
-            max_out = item.get("max_output_tokens") or trial.get("max_output_tokens")
+            cadence = trial.get("cadence", "catalog") if trial_is_fresh else "unknown"
+            ctx_len = item.get("context_length") or (trial.get("context_length") if trial_is_fresh else None)
+            max_out = item.get("max_output_tokens") or (trial.get("max_output_tokens") if trial_is_fresh else None)
         else:
-            access_class = "catalog_pricing_only"
             access_src = None
             access_observed = None
             cadence = "catalog"
@@ -308,17 +336,26 @@ def poll(provider: str, token: str) -> tuple[list[dict], dict]:
             pricing = item.get("pricing") if isinstance(item.get("pricing"), dict) else {}
         else:
             pricing = item.get("pricing") if isinstance(item.get("pricing"), dict) else {}
-        ctx_len = _positive_int(ctx_len) or (trial.get("context_length") if trial else None)
-        max_out = _positive_int(max_out) or (trial.get("max_output_tokens") if trial else None)
+        price_class = price_classification({"pricing": pricing})
+        if trial and price_class == "paid":
+            trial_freshness = "contradicted"
+        access_class = (
+            trial.get("access_classification", "catalog_pricing_only")
+            if trial_is_fresh and price_class != "paid"
+            else "catalog_pricing_only"
+        )
+        ctx_len = _positive_int(ctx_len) or (trial.get("context_length") if trial_is_fresh else None)
+        max_out = _positive_int(max_out) or (trial.get("max_output_tokens") if trial_is_fresh else None)
         rows.append({
             "provider": provider,
             "id": model_id,
             "name": item.get("displayName") if provider == "gemini" else item.get("name"),
             "pricing": pricing,
-            "pricing_classification": price_classification({"pricing": pricing}),
+            "pricing_classification": price_class,
             "access_classification": access_class,
             "access_source": access_src,
             "access_source_observed": access_observed,
+            "access_evidence_freshness": trial_freshness,
             "entitlement_verification": trial.get("entitlement_verification", "unknown") if trial else ("unknown" if provider == "felo" else None),
             "cadence": cadence,
             "free_suffix": provider == "openrouter" and model_id.endswith(":free"),
@@ -332,20 +369,23 @@ def poll(provider: str, token: str) -> tuple[list[dict], dict]:
     for (trial_provider, model_id), trial in DOCUMENTED_TRIAL_MODELS.items():
         if trial_provider != provider or model_id in seen:
             continue
+        trial_freshness = documented_access_freshness(trial.get("source_observed"), observed_at)
+        trial_is_fresh = trial_freshness == "fresh"
         rows.append({
             "provider": provider,
             "id": model_id,
             "name": "OX Alpha",
             "pricing": {},
             "pricing_classification": "unknown",
-            "access_classification": trial["access_classification"],
+            "access_classification": trial["access_classification"] if trial_is_fresh else "catalog_pricing_only",
             "access_source": trial["source"],
             "access_source_observed": trial["source_observed"],
+            "access_evidence_freshness": trial_freshness,
             "entitlement_verification": trial.get("entitlement_verification", "unknown"),
-            "cadence": trial.get("cadence", "trial"),
+            "cadence": trial.get("cadence", "trial") if trial_is_fresh else "unknown",
             "free_suffix": False,
-            "context_length": trial["context_length"],
-            "max_output_tokens": trial["max_output_tokens"],
+            "context_length": trial["context_length"] if trial_is_fresh else None,
+            "max_output_tokens": trial["max_output_tokens"] if trial_is_fresh else None,
             "raw_source": f"{provider}:/v1/models + documented-model-page",
         })
     return rows, response_headers
@@ -372,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
             errors.append({"provider": provider, "error": "missing_secret", "secret_env": env_name, "aliases": list(SECRET_ALIASES.get(provider, ()))})
             continue
         try:
-            provider_rows, headers = poll(provider, token)
+            provider_rows, headers = poll(provider, token, observed_at=observed_at)
             rows.extend(provider_rows)
             provider_observations[provider] = {
                 "catalog_observed_at": observed_at,

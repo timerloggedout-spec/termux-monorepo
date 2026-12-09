@@ -82,16 +82,17 @@ def test_poll():
         ]
     }
     with patch("scripts.provider_model_catalog.get_json", return_value=(mock_payload, {"x-ratelimit-limit": "1000"})):
-        rows, headers = provider_model_catalog.poll("felo", "dummy_token")
+        rows, headers = provider_model_catalog.poll("felo", "dummy_token", observed_at="2026-12-09T03:00:00Z")
         assert len(rows) == 2
         assert rows[0]["id"] == "test/free-model"
         assert rows[0]["pricing_classification"] == "free_zero_price"
         assert rows[0]["access_classification"] == "catalog_pricing_only"
 
-        # Test trial model overrides and hoisting
+        # Stale trial metadata cannot override the current catalog evidence.
         assert rows[1]["id"] == "ox-alpha"
-        assert rows[1]["access_classification"] == "free_trial"
-        assert rows[1]["cadence"] == "trial"
+        assert rows[1]["access_classification"] == "catalog_pricing_only"
+        assert rows[1]["access_evidence_freshness"] == "stale"
+        assert rows[1]["cadence"] == "unknown"
         assert headers == {"x-ratelimit-limit": "1000"}
 
 
@@ -161,13 +162,38 @@ def test_secret_alias_and_legacy_default_providers():
 
 def test_legacy_felo_trial_and_documentation_when_missing_from_catalog():
     with patch.object(provider_model_catalog, "get_json", return_value=({"data": []}, {})):
-        rows, _ = provider_model_catalog.poll("felo", "token")
+        rows, _ = provider_model_catalog.poll("felo", "token", observed_at="2026-12-09T03:00:00Z")
     trial = next(row for row in rows if row["id"] == "ox-alpha")
     assert trial["raw_source"] == "felo:/v1/models + documented-model-page"
-    assert trial["access_classification"] == "free_trial"
+    assert trial["access_classification"] == "catalog_pricing_only"
+    assert trial["access_evidence_freshness"] == "stale"
     assert trial["entitlement_verification"] == "unknown"
+    assert trial["context_length"] is None and trial["max_output_tokens"] is None
     assert trial["access_source"] == provider_model_catalog.DOCUMENTED_TRIAL_MODELS[("felo", "ox-alpha")]["source"]
     assert any(row["id"] == "ox-alpha" for row in provider_model_catalog.DOCUMENTED_ENTITLEMENTS["felo"])
+
+
+def test_documented_access_freshness_and_live_price_contradiction():
+    freshness = provider_model_catalog.documented_access_freshness
+    assert freshness("2026-08-24", "2026-09-23T23:59:59Z") == "fresh"
+    assert freshness("2026-08-24", "2026-09-24T00:00:00Z") == "stale"
+    assert freshness("2026-09-24", "2026-09-23T23:59:59Z") == "future"
+    assert freshness("bad-date", "2026-09-01T00:00:00Z") == "unknown"
+
+    with patch.object(provider_model_catalog, "get_json", return_value=({"data": []}, {})):
+        fresh_rows, _ = provider_model_catalog.poll("felo", "token", observed_at="2026-09-01T00:00:00Z")
+    fresh_trial = next(row for row in fresh_rows if row["id"] == "ox-alpha")
+    assert fresh_trial["access_classification"] == "free_trial"
+    assert fresh_trial["access_evidence_freshness"] == "fresh"
+    assert fresh_trial["cadence"] == "trial" and fresh_trial["context_length"] == 1_000_000
+
+    payload = {"data": [{"id": "ox-alpha", "pricing": {"prompt": "0.001", "completion": "0.002"}}]}
+    with patch.object(provider_model_catalog, "get_json", return_value=(payload, {})):
+        rows, _ = provider_model_catalog.poll("felo", "token", observed_at="2026-08-28T00:00:00Z")
+    trial = next(row for row in rows if row["id"] == "ox-alpha")
+    assert trial["pricing_classification"] == "paid"
+    assert trial["access_classification"] == "catalog_pricing_only"
+    assert trial["access_evidence_freshness"] == "contradicted"
 
 
 def test_gemini_wire_contract_uses_query_page_token_but_header_api_key():

@@ -16,6 +16,8 @@ Public plan pages describe *entitlements*; they do **not** prove remaining accou
 
 FELO is one provider among peers. Every cadence class above is a first-class free route **when** live evidence classifies it as free/zero/trial.
 
+Documented trial access is time-sensitive: `free_trial` requires source observation within the prior 30 days and no contradictory paid price in the current catalog response. Stale, invalid, or future-dated claims remain visible with unknown/catalog-only access and cannot supply trial eligibility or stale context limits. This freshness check is not proof of account entitlement or remaining quota.
+
 ## Documented public entitlements (revalidate before spend)
 
 | Provider | Route / plan | Cadence | Public claim | Remaining-balance source |

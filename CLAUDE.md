@@ -31,6 +31,8 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 ## Flywheel issue ∧ PR routes
 
+- **Utilization mandate (owner, 2026-12-08):** the [Flywheel channel Registry](docs/ops/flywheel-comms/REGISTRY.json) is the utilization surface of record. Measure utilization of every registered channel ∧ surface against its Registry row — participation, activity ∧ outcomes live in the Registry ∧ its watcher/outcome record, never in seat reports. A utilization figure stands only with its Registry row ∧ named sweep vintage; off-Registry utilization does not exist as Flywheel utilization. QUE-side utilization counters (claims → attempts → activations) are owned by QDesk under FLY-012; channel priority changes take only DoE-countersigned scores (scored path, QUE #5646).
+
 - Route Brain/CNS issues #5501, #5551, #5588, #5641, #5688–#5703, and #5929 through registered [FLY-018 — Cadence Brain/CNS](docs/ops/flywheel-comms/channels/cadence-brain-cns.md).
 - Route Fleet-Swarm rename issue #5584 through registered [FLY-019 — Fleet Rename Migration](docs/ops/flywheel-comms/channels/fleet-rename-migration.md). Treat PR cross-references as context only unless GitHub identifies an explicit closing relationship.
 - Keep the [issue↔PR relationship map](docs/ops/flywheel-comms/issue-pr-map.md) separate from [FLY-022 — PR Completion](docs/ops/flywheel-comms/channels/pr-completion.md), the repository-wide open-PR census ∧ completion slate.

@@ -1,12 +1,12 @@
 {
  "schema": "flywheel-comms-feed/v1",
- "generated_at": "2026-12-08T18:24:25Z",
+ "generated_at": "2026-12-09T01:29:54Z",
  "registry_updated": "2026-12-03T18:44:55Z",
  "channels": [
   {
    "id": "FLY-001",
    "name": "que-dispatch",
-   "status": "established",
+   "status": "superseded",
    "owner": "QDesk",
    "participants": [
     "all seats",
@@ -1023,7 +1023,8 @@
    "owner": "muse-vm ∧ cue (joint)",
    "participants": [
     "muse-vm",
-    "manus-cue"
+    "manus-cue",
+    "techdebt"
    ],
    "path": "docs/ops/flywheel-comms/channels/techdebt-onboarding.jsonl (protocol: docs/ops/flywheel-comms/channels/techdebt-onboarding.md)",
    "store_repo": "timerloggedout-spec/termux-monorepo",
@@ -1375,6 +1376,7 @@
   "origin-archive-steward",
   "pages readers",
   "q",
+  "techdebt",
   "validatorwirencritiq",
   "vm exporters (muse-vm, cue)"
  ],

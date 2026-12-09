@@ -597,7 +597,19 @@
       "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
       "pr:5830",
       "pr:5725",
-      "pr:5823"
+      "pr:5823",
+      "pr:5667",
+      "pr:5681",
+      "pr:5721",
+      "pr:5799",
+      "pr:5807",
+      "issue:1622",
+      "issue:5366",
+      "issue:5669",
+      "issue:5812",
+      "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0,fix(pages): publish Brain Operations dashboard route",
+      "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207,fix(pages): trigger Brain Ops dashboard publication",
+      "commit:10c3983ec4540f78943c85cc813412b3f794be33,fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract"
     ],
     "status": [
       "open",
@@ -4737,59 +4749,103 @@
     },
     {
       "session": "session:census-tab-h-170",
-      "artifact": null,
+      "artifact": "pr:5799",
       "title": "Branch · Branch · Brain Implementation Status",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Brain Operations dashboard committed to canonical apps/project-pages-hub/brain-ops/index.html with hub navigation and Pages workflow changes. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0, 1db6ab5a18cc104639ef09f869e84b6df1b9a207 and 10c3983ec4540f78943c85cc813412b3f794be33 verified as ancestors of master. PR #5799 tracks the 12-item Brain integration backlog. Dashboard source present; gh-pages artifact verified; Pages publisher queued (run #45176979164); prior CCTV regression failed; corrected regression awaits rerun. Public serving and latest workflow completion remain follow-on monitoring gates. Parent row 171; grandparent Brain Implementation Status unbranched.",
+      "session_uuid": "6b0434a0-a300-83e8-be3c-f7dbda4f2f80",
+      "actual_session_title": "Branch · Branch · Brain Implementation Status",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+        "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+        "commit:10c3983ec4540f78943c85cc813412b3f794be33"
+      ]
     },
     {
       "session": "session:census-tab-h-171",
-      "artifact": null,
+      "artifact": "pr:5799",
       "title": "Branch · Brain Implementation Status",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Brain Operations dashboard and integration backlog work completed through the shared PR #5799 lineage. Master commits 6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0 and 1db6ab5a18cc104639ef09f869e84b6df1b9a207 verified as ancestors of master. Three-turn session ends before row 170's fourth-turn deployment diagnosis and publisher correction commit 10c3983ec4540f78943c85cc813412b3f794be33. Public URL verification remains outstanding. Parent Brain Implementation Status unbranched; child row 170.",
+      "session_uuid": "6b04022a-0a58-83e8-9343-8c29824da5c3",
+      "actual_session_title": "Branch · Brain Implementation Status",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "commit:6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+        "commit:1db6ab5a18cc104639ef09f869e84b6df1b9a207"
+      ]
     },
     {
       "session": "session:census-tab-h-172",
-      "artifact": null,
+      "artifact": "pr:5807",
       "title": "Branch · Add GitLab Quota Accounting",
-      "date": "2026-11-23",
+      "date": "2026-11-22",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Collaborator reconnaissance and full inspection report completed in-chat. Render services: termux-readme-extractor live Nov 21, srv-d9pq9pajnfac73a73sh0, Free, auto-deploy enabled, commit 577330f018c3; termux-readme-extractor-img deployed Oct 22, srv-dbav3cbncjis73ahu7bg, image ghcr.io/timerloggedout-spec/termux-readme-extractor:latest, auto-deploy disabled. Ten-minute bucket-headroom watcher verified. Six-provider investigation covered SnapDeploy, Leapcell, Appwrite, alwaysdata, Back4app and zrok; SnapDeploy already used by StudySprint. Cloudflare/Codespaces owner HOLD preserved; 120 core-hours/month, 15 GB-month, 0% allocated. PR #5807 is OPEN/unmerged, head 65910c2e85560eca141dcfc21d5b39773c697f5e, 20 commits, 8 files, +463/-95, mergeability false, 7 unresolved Devin threads. Integration repair remains pending: reconcile seven findings, correct Render topology, reclassify SnapDeploy, remove private Cloudflare figures, separate headroom monitoring from quota utilization, add test receipts and run exact-SHA dual gates. No provider signup, paid resource, production deployment or merge. Parent row 174.",
+      "session_uuid": "6b043296-93c0-83e8-87ed-c50d0cdd0aa6",
+      "actual_session_title": "Branch · Add GitLab Quota Accounting",
+      "title_variant": "First turn Sun Nov 22, 8:03 AM; census date corrected to Nov 22.",
+      "first_turn_date": "2026-11-22",
+      "first_turn_time": "2026-11-22 08:03",
+      "related_artifacts": [
+        "issue:1622"
+      ]
     },
     {
       "session": "session:census-tab-h-173",
-      "artifact": null,
+      "artifact": "pr:5721",
       "title": "Optimize Skill Discovery",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Vendor-corpus recovery, plugin audit and CMP-7 design completed in-chat; repository work was read-only. PR #5721 OPEN/unmerged at bb353b7050637eb8b7a9930a5676a9a220eb57e5 (1,299 vendor SKILL.md files, .skills/index.json and .skills/tags.json, 1,300 entries); PR #5681 OPEN/unmerged at dc6a7065f3c9e3dd711404aee174a36592b621ca; PR #5667 is the Claude export/original extraction-import source; issue #5669 tracks skills/plugins availability across useful modules. Plugin audit: 1,300 indexed skill records, 1,256 plugin-namespace SKILL.md files, 1,216 distinct nonblank plugin directories, zero plugin manifests/commands/agent definitions, zero packages loadable as plugins by a named host; checksum verification unverified. PR #5721 session-time gates: Termux smoke and advisory CodeQL pass; PR scope guard passes; repo gate fails on three AWS-key-pattern findings including documented example key AKIAIOSFODNN7EXAMPLE; Skill Quality Lane, SHE clobber heal and DO Statement Style fail. Root of lineage 173 → 169 → 165 → 164; row 173 is parent of row 169.",
+      "session_uuid": "6b02d2b7-5618-83e8-b255-6b886c14bb88",
+      "actual_session_title": "Optimize Skill Discovery",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "pr:5681",
+        "issue:5669"
+      ]
     },
     {
       "session": "session:census-tab-h-174",
@@ -4798,26 +4854,46 @@
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Add GitLab Quota Accounting parent session; body remained unrendered after three checks and one reload. Own artifact linkage remains unverified. Parent of row 172; PR #5807 belongs to child row 172 only.",
+      "session_uuid": "6b02c84c-96c4-83e8-9eda-1816a6cfc16e",
+      "actual_session_title": "Add GitLab Quota Accounting",
+      "title_variant": "First-turn date unverified; census date retained as Nov 23.",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "related_artifacts": [
+        "session:census-tab-h-172"
+      ]
     },
     {
       "session": "session:census-tab-h-175",
-      "artifact": null,
+      "artifact": "issue:5812",
       "title": "Register certification opportunity",
       "date": "2026-11-23",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Issue #5812, System Design Tycoon — challenge completion evidence, created OPEN/IDENTIFIED in this session. Related issue #5366 is the existing certification programme. Concept registration records practical system architecture challenges, client requirements, contract-based projects and scoring across reliability, scalability, security, cost and simplicity, with career progression/training/achievements/certifications. P0 prerequisite: finish Issue Reverse Engineering Template. Evidence pipeline CHALLENGE → REVERSE ENGINEER → ISSUE → IMPLEMENT → TEST → EVIDENCE → CERTIFICATE. Accept screenshots of completed levels, result screens, scores, achievements or in-app certificates; formal certificate optional; app-issued progress remains distinct from externally recognized accreditation. Execution remains outstanding: validate intake prerequisite, inspect challenge/level structure, build competency map, complete a level, capture/hash/file result evidence. No app completion or certificate claimed.",
+      "session_uuid": "6b042ebf-688c-83e8-b3c4-671afa229e42",
+      "actual_session_title": "Register certification opportunity",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 04:18",
+      "related_artifacts": [
+        "issue:5366"
+      ]
     },
     {
       "session": "session:census-tab-h-176",
@@ -9904,9 +9980,19 @@
       "artifact_scope": "Append-only update to the three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #49 / generation #47; six UUID joins; one first-turn date correction; four related PR states and PR #6080 re-fetched."
+    },
+    {
+      "tab": "Per-session joins Batch 12e",
+      "task": "Nov 22–23 per-session joins; census rows 170–175; row 172 first-turn date correction; Skill Discovery lineage correction",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Append-only update to the three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #50 / generation #48; six UUID joins; one date correction; corrected lineage 173 → 169 → 165 → 164; seven PR/issue states and three master commit ancestors re-fetched."
     }
   ],
-  "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #48 / generation #46. GitHub-side PR mergeability/reviewer constraints are separate.",
+  "quota_note": "Fleet send #50 / generation #48. No ChatGPT quota/limit notice observed during Batch 12e.",
   "execution_events": [
     {
       "tab": "A",
@@ -10000,6 +10086,19 @@
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "provenance": "Firsthand UUID/session evidence; live PR and issue metadata; full-SHA master commit ancestry and refTemplates file verification."
+    },
+    {
+      "tab": "Batch 12e",
+      "event": "6 Nov 22–23 per-session joins reconciled; row 172 first-turn date and Skill Discovery lineage corrected",
+      "count": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "graph_corrections": 1,
+      "additional_census_sessions": 0,
+      "provenance": "Firsthand session UUIDs/evidence; live GitHub PR/issue metadata; full-SHA commit ancestry to master."
     }
   ],
   "request_count_summary": {
@@ -10028,27 +10127,28 @@
       "Per-session joins Batch 12a": 1,
       "Per-session joins Batch 12b": 1,
       "Per-session joins Batch 12c": 1,
-      "Per-session joins Batch 12d": 1
+      "Per-session joins Batch 12d": 1,
+      "Per-session joins Batch 12e": 1
     },
-    "total": 49,
+    "total": 50,
     "unit": "ChatGPT sends",
-    "generations_total": 47,
-    "provenance": "Operator-verified fleet send #49 / generation #47; Batch 12d adds six UUID joins and one date correction; no ChatGPT quota/limit notice observed.",
+    "generations_total": 48,
+    "provenance": "Operator-verified fleet send #50 / generation #48; Batch 12e adds six UUID joins, one first-turn date correction and one graph-lineage correction; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 48,
-    "pre_current_generations": 46,
+    "pre_current_total_sends": 49,
+    "pre_current_generations": 47,
     "estimates": null,
-    "prior_cumulative_sends": 48,
-    "prior_cumulative_generations": 46,
-    "cumulative_after_current_sends": 49,
-    "cumulative_after_current_generations": 47,
-    "current_request_send_number": 49,
-    "current_request_generation_number": 47
+    "prior_cumulative_sends": 49,
+    "prior_cumulative_generations": 47,
+    "cumulative_after_current_sends": 50,
+    "cumulative_after_current_generations": 48,
+    "current_request_send_number": 50,
+    "current_request_generation_number": 48
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -10058,11 +10158,11 @@
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 61,
+      "COMPLETE-LANDED": 19,
+      "COMPLETE-UNLANDED": 64,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 35,
-      "UNKNOWN": 349
+      "RENDER-BLOCKED": 36,
+      "UNKNOWN": 343
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -10604,15 +10704,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 151,
+    "known_classifications": 157,
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 61,
+      "COMPLETE-LANDED": 19,
+      "COMPLETE-UNLANDED": 64,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 35,
-      "UNKNOWN": 349
+      "RENDER-BLOCKED": 36,
+      "UNKNOWN": 343
     },
-    "unknown_count": 349,
+    "unknown_count": 343,
     "unknown_basis": "Title/date census establishes existence; 349 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -10621,11 +10721,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-12d",
+    "latest_join_batch": "per-session-join-batch-12e",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
-    "date_corrections": 1
+    "corrections": 2,
+    "date_corrections": 2
   },
   "request_count_updates": [
     {
@@ -11002,10 +11102,31 @@
         "generations": 47
       },
       "provenance": "User-supplied fleet send #49 / generation #47."
+    },
+    {
+      "after_tab": "Per-session joins Batch 12e",
+      "total": 50,
+      "unit": "ChatGPT sends",
+      "generations_total": 48,
+      "prior_cumulative": {
+        "sends": 49,
+        "generations": 47
+      },
+      "current_request": {
+        "send_number": 50,
+        "generation_number": 48,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 50,
+        "generations": 48
+      },
+      "provenance": "User-supplied fleet send #50 / generation #48."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-23_batch-12d",
+    "date": "2026-11-22_to_2026-11-23_batch-12e",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
@@ -11015,13 +11136,13 @@
     "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
-      "COMPLETE-LANDED": 17,
-      "COMPLETE-UNLANDED": 61,
+      "COMPLETE-LANDED": 19,
+      "COMPLETE-UNLANDED": 64,
       "INCOMPLETE": 38,
-      "RENDER-BLOCKED": 35,
-      "UNKNOWN": 349
+      "RENDER-BLOCKED": 36,
+      "UNKNOWN": 343
     },
-    "batch12d": {
+    "batch12e": {
       "date": "2026-11-23_next_6_of_42",
       "joins": 6,
       "newly_joined": 6,
@@ -11031,52 +11152,75 @@
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 0,
+        "COMPLETE-LANDED": 2,
         "COMPLETE-UNLANDED": 3,
-        "INCOMPLETE": 1,
-        "RENDER-BLOCKED": 2,
+        "INCOMPLETE": 0,
+        "RENDER-BLOCKED": 1,
         "UNKNOWN": 0
       }
     },
     "date_correction": {
-      "row": 168,
+      "row": 172,
       "from": "2026-11-23",
-      "to": "2026-11-20",
-      "first_turn": "2026-11-20 22:52"
+      "to": "2026-11-22",
+      "first_turn": "2026-11-22 08:03"
+    },
+    "graph_correction": {
+      "chain": [
+        173,
+        169,
+        165,
+        164
+      ],
+      "removed_edges": [
+        "session:census-tab-h-169 -> session:census-tab-h-165",
+        "session:census-tab-h-165 -> task:optimize-skill-discovery-unbranched"
+      ],
+      "added_edges": [
+        "session:census-tab-h-169 -> session:census-tab-h-173",
+        "session:census-tab-h-165 -> session:census-tab-h-169"
+      ]
     },
     "live_prs": [
       {
-        "artifact": "pr:5814",
-        "number": 5814,
-        "title": "feat(doe): preserve original skills as immutable CMP-7 controls",
+        "artifact": "pr:5799",
+        "number": 5799,
+        "title": "Brain integration backlog",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "45994570a3aba99e6a05f30fc05c03355ac409de",
-        "branch": "feat/doe-skill-source-fidelity-cmp7-20261123"
+        "head_sha": "42cddef4075daa0b9bbdbebe5e9c35a722209727"
       },
       {
-        "artifact": "pr:5815",
-        "number": 5815,
-        "title": "feat(mesh): integrate CockroachDB continuity projection",
+        "artifact": "pr:5807",
+        "number": 5807,
+        "title": "Add GitLab Quota Accounting",
         "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "947da0761cb51f85d7c215b061b58b65b9ea107f",
-        "branch": "feat/cockroachdb-mesh-resiliency-rebased"
+        "head_sha": "65910c2e85560eca141dcfc21d5b39773c697f5e"
       },
       {
-        "artifact": "pr:5735",
-        "number": 5735,
-        "title": "feat(mesh): add CockroachDB continuity projection",
-        "state": "closed",
+        "artifact": "pr:5721",
+        "number": 5721,
+        "title": "Skills selective-promote",
+        "state": "open",
         "merged": false,
         "draft": false,
         "mergeable": false,
-        "head_sha": "337e2e8a8e3c3f18ced5c7be7a0f4a5760477344",
-        "branch": "feat/cockroachdb-backend-mesh-resiliency"
+        "head_sha": "bb353b7050637eb8b7a9930a5676a9a220eb57e5"
+      },
+      {
+        "artifact": "pr:5681",
+        "number": 5681,
+        "title": "Nested skill/plugin/tool discovery",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "dc6a7065f3c9e3dd711404aee174a36592b621ca"
       },
       {
         "artifact": "pr:6080",
@@ -11085,17 +11229,47 @@
         "state": "open",
         "merged": false,
         "draft": false,
-        "mergeable": false,
-        "head_sha": "0cce862e76b992af690ee420ae316117e266a968",
-        "branch": "chatgpt/session-correlation"
+        "mergeable": true,
+        "head_sha": "82d69b008336c82cbed8ee1329705ef629efb076"
+      }
+    ],
+    "live_issues": [
+      {
+        "artifact": "issue:5812",
+        "number": 5812,
+        "title": "System Design Tycoon — challenge completion evidence",
+        "state": "open"
+      },
+      {
+        "artifact": "issue:5366",
+        "number": 5366,
+        "title": "Certification programme",
+        "state": "open"
+      }
+    ],
+    "verified_master_commits": [
+      {
+        "sha": "6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+        "path": "fix(pages): publish Brain Operations dashboard route",
+        "master_ancestor": true
+      },
+      {
+        "sha": "1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+        "path": "fix(pages): trigger Brain Ops dashboard publication",
+        "master_ancestor": true
+      },
+      {
+        "sha": "10c3983ec4540f78943c85cc813412b3f794be33",
+        "path": "fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+        "master_ancestor": true
       }
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 49,
-    "generation": 47,
-    "cumulative_sends": 49,
-    "cumulative_generations": 47,
+    "fleet_send": 50,
+    "generation": 48,
+    "cumulative_sends": 50,
+    "cumulative_generations": 48,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -11804,6 +11978,146 @@
           "mergeable": false,
           "head_sha": "0cce862e76b992af690ee420ae316117e266a968",
           "branch": "chatgpt/session-correlation"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22_to_2026-11-23_batch-12e",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 19,
+        "COMPLETE-UNLANDED": 64,
+        "INCOMPLETE": 38,
+        "RENDER-BLOCKED": 36,
+        "UNKNOWN": 343
+      },
+      "batch12e": {
+        "date": "2026-11-23_next_6_of_42",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0,
+        "corrections": 1,
+        "date_corrections": 1,
+        "classification_corrections": 0,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 2,
+          "COMPLETE-UNLANDED": 3,
+          "INCOMPLETE": 0,
+          "RENDER-BLOCKED": 1,
+          "UNKNOWN": 0
+        }
+      },
+      "date_correction": {
+        "row": 172,
+        "from": "2026-11-23",
+        "to": "2026-11-22",
+        "first_turn": "2026-11-22 08:03"
+      },
+      "graph_correction": {
+        "chain": [
+          173,
+          169,
+          165,
+          164
+        ],
+        "removed_edges": [
+          "session:census-tab-h-169 -> session:census-tab-h-165",
+          "session:census-tab-h-165 -> task:optimize-skill-discovery-unbranched"
+        ],
+        "added_edges": [
+          "session:census-tab-h-169 -> session:census-tab-h-173",
+          "session:census-tab-h-165 -> session:census-tab-h-169"
+        ]
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5799",
+          "number": 5799,
+          "title": "Brain integration backlog",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "42cddef4075daa0b9bbdbebe5e9c35a722209727"
+        },
+        {
+          "artifact": "pr:5807",
+          "number": 5807,
+          "title": "Add GitLab Quota Accounting",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "65910c2e85560eca141dcfc21d5b39773c697f5e"
+        },
+        {
+          "artifact": "pr:5721",
+          "number": 5721,
+          "title": "Skills selective-promote",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "bb353b7050637eb8b7a9930a5676a9a220eb57e5"
+        },
+        {
+          "artifact": "pr:5681",
+          "number": 5681,
+          "title": "Nested skill/plugin/tool discovery",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "dc6a7065f3c9e3dd711404aee174a36592b621ca"
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": true,
+          "head_sha": "82d69b008336c82cbed8ee1329705ef629efb076"
+        }
+      ],
+      "live_issues": [
+        {
+          "artifact": "issue:5812",
+          "number": 5812,
+          "title": "System Design Tycoon — challenge completion evidence",
+          "state": "open"
+        },
+        {
+          "artifact": "issue:5366",
+          "number": 5366,
+          "title": "Certification programme",
+          "state": "open"
+        }
+      ],
+      "verified_master_commits": [
+        {
+          "sha": "6b0e80e23b8ac5aa105c853a8cfbc7af4eeb58a0",
+          "path": "fix(pages): publish Brain Operations dashboard route",
+          "master_ancestor": true
+        },
+        {
+          "sha": "1db6ab5a18cc104639ef09f869e84b6df1b9a207",
+          "path": "fix(pages): trigger Brain Ops dashboard publication",
+          "master_ancestor": true
+        },
+        {
+          "sha": "10c3983ec4540f78943c85cc813412b3f794be33",
+          "path": "fix(pages): preserve Brain Ops directory without breaking CCTV publisher contract",
+          "master_ancestor": true
         }
       ]
     }

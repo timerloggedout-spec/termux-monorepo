@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T04:14:14Z)
+# Lane matrix status (2026-12-09T04:15:34Z)
 
-- Master: `f6886fcda69dc854147b79938dfc983ce5c760fd`
+- Master: `7cd8997525fe1577db936fa569f2d8ea2645533b`
 - Open PRs: **641**
 - Oldest: #47 (125.52d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -38,7 +38,7 @@
 | #605 | 81.43 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 79.41 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 76.86 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
-| #969 | 68.76 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
+| #969 | 68.77 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 67.9 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 66.64 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 50.79 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
@@ -57,8 +57,8 @@
 | #1617 | 46.04 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 45.92 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 45.16 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
-| #1650 | 45.08 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
-| #1694 | 43.11 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
+| #1650 | 45.09 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
+| #1694 | 43.12 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 42.71 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 42.7 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 41.97 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |

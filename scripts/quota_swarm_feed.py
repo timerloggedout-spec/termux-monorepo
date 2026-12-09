@@ -18,9 +18,12 @@ stdlib only.
 Usage: python3 scripts/quota_swarm_feed.py [--root .] [--out PATH]
 """
 import argparse
+import csv
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+
+OWNER_REFERENCE_SERVICE_FLOOR = 172
 
 
 def load(root, rel):
@@ -30,6 +33,55 @@ def load(root, rel):
 
 def fam_of(rec_id):
     return str(rec_id).split(".")[0]
+
+
+def endpoint_mapping_index(root, model_ids):
+    """Index exact endpoint-to-model-quota links, not account quota."""
+    path = Path(root) / "ops/quota/endpoints-db.csv"
+    by_record = {}
+    registered = set()
+    mapped = set()
+    provider_labels = set()
+    mapped_sources = set()
+    source_rows = 0
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                source_rows += 1
+                provider = (row.get("provider") or "").strip()
+                model = (row.get("model") or "").strip()
+                if not provider or not model:
+                    continue
+                pair = (provider, model)
+                registered.add(pair)
+                provider_labels.add(provider)
+                record_id = (row.get("quota_record") or "").strip()
+                if record_id not in model_ids:
+                    continue
+                mapped.add(pair)
+                source = (row.get("source") or "").strip()
+                entry = by_record.setdefault(
+                    record_id, {"endpoint_models": set(), "source_kinds": set()})
+                entry["endpoint_models"].add(pair)
+                if source:
+                    entry["source_kinds"].add(source)
+                    mapped_sources.add(source)
+    summary = {
+        "source_rows": source_rows,
+        "registered_endpoint_models": len(registered),
+        "registered_provider_labels": len(provider_labels),
+        "mapped_endpoint_models": len(mapped),
+        "mapped_quota_records": len(by_record),
+        "mapped_source_kinds": sorted(mapped_sources),
+    }
+    index = {
+        record_id: {
+            "endpoint_models": sorted(entry["endpoint_models"]),
+            "source_kinds": sorted(entry["source_kinds"]),
+        }
+        for record_id, entry in by_record.items()
+    }
+    return index, summary
 
 
 def build(root):
@@ -53,8 +105,21 @@ def build(root):
             if s.get("points"):
                 pts_by_key.setdefault(s.get("key"), s)
 
-    model_recs = [s for s in reg.get("services", [])
+    registry_services = reg.get("services", [])
+    registry_service_ids = {
+        str(s.get("id")).strip() for s in registry_services
+        if isinstance(s, dict) and s.get("id")
+    }
+    model_recs = [s for s in registry_services
                   if s.get("lane") == "model"]
+    model_ids = {s.get("id") for s in model_recs if s.get("id")}
+    endpoint_by_record, endpoint_summary = endpoint_mapping_index(root, model_ids)
+    mapping_doc = load(root, "ops/quota/static-service-mappings.json") or {}
+    static_by_family = {
+        row.get("provider_family"): row
+        for row in mapping_doc.get("provider_families", [])
+        if isinstance(row, dict) and isinstance(row.get("provider_family"), str)
+    }
     fams = {}
     for rec in model_recs:
         fams.setdefault(fam_of(rec["id"]), []).append(rec)
@@ -67,11 +132,13 @@ def build(root):
         if fam == "gemini":
             cen = cen_by_fam.get("gemini") or cen_by_fam.get("google")
         verified = bool(cen and cen.get("evidence") == "api-verified")
+        static_mapping = static_by_family.get(fam)
         if verified:
             live_verified += 1
         records = []
         for rec in recs:
             rd = read_by_id.get(rec["id"]) or {}
+            endpoint_mapping = endpoint_by_record.get(rec["id"], {})
             records.append({
                 "id": rec["id"],
                 "provider": rec.get("provider"),
@@ -81,6 +148,13 @@ def build(root):
                 "window": rec.get("window"),
                 "reset": rec.get("reset"),
                 "live": rec.get("live"),
+                "catalogue_mapping": {
+                    "endpoint_model_count": len(
+                        endpoint_mapping.get("endpoint_models", [])),
+                    "source_kinds": endpoint_mapping.get("source_kinds", []),
+                    "basis": "exact quota_record match in "
+                             "ops/quota/endpoints-db.csv",
+                },
                 "readings": {
                     "status": rd.get("status"),
                     "used": rd.get("used"),
@@ -92,10 +166,11 @@ def build(root):
                 "usage_series": pts_by_key.get(rec["id"])
                 or pts_by_key.get(fam),
                 "populated": bool(
-                    pts_by_key.get(rec["id"]) or pts_by_key.get(fam))
-                or (bool(rd) and (rd.get("status") not in (None, "unknown")
-                                  or rd.get("used") is not None
-                                  or rd.get("observed_at"))),
+                    pts_by_key.get(rec["id"]) or pts_by_key.get(fam)
+                    or (bool(rd)
+                        and (rd.get("status") not in (None, "unknown")
+                             or rd.get("used") is not None
+                             or rd.get("observed_at")))),
             })
         fam_bases = set()
         for r in records:
@@ -113,6 +188,19 @@ def build(root):
             "record_count": len(records),
             "providers_distinct": len({r.get("provider") for r in recs}),
             "live_verified": verified,
+            "historical_api_verified": verified,
+            "verification_state": "historical_api_verified" if verified
+            else "not_verified",
+            "service_mapping": {
+                "status": static_mapping.get("status") if static_mapping else None,
+                "mapping_id": static_mapping.get("mapping_id")
+                if static_mapping else None,
+                "evidence": static_mapping.get("evidence", [])
+                if static_mapping else [],
+                "live_account_state": static_mapping.get(
+                    "live_account_state", "unknown") if static_mapping
+                    else "unknown",
+            },
             "population": {
                 "state": "populated" if fam_bases else "gap",
                 "bases": sorted(fam_bases),
@@ -141,6 +229,10 @@ def build(root):
             "envelope": "aligned with Tracking nested-family/v1 "
                         "{schema, generated_at, generated_by, spec, "
                         "sources, summary, providers, gaps}",
+            "verification_semantics": "API-verified census is historical; "
+            "legacy live_verified fields are compatibility aliases, not "
+            "current entitlement, invocation, remaining quota, or "
+            "dispatchability.",
             "swarm_definition": "owner 2026-11-01: ALL providers' "
                                 "inference model endpoints participating "
                                 "in 3L0 DoE",
@@ -154,11 +246,47 @@ def build(root):
              "generated_at": status.get("generated_at")},
             {"id": "usage-series", "path": "ops/quota/usage-series.json",
              "generated_at": series.get("generated_at")},
+            {"id": "endpoints-db",
+             "path": "ops/quota/endpoints-db.csv",
+             "generated_at": None},
+            {"id": "static-service-mappings",
+             "path": "ops/quota/static-service-mappings.json",
+             "generated_at": None},
             {"id": "rate-limit-events",
              "path": "ops/quota/rate-limit-events.json",
              "generated_at": events_doc.get("generated_at")},
         ],
         "summary": {
+            "service_denominators": {
+                "authoritative_registry": {
+                    "source": "ops/quota/registry.json",
+                    "service_rows": len(registry_services),
+                    "unique_service_ids": len(registry_service_ids),
+                    "owner_reference_floor": OWNER_REFERENCE_SERVICE_FLOOR,
+                    "row_delta_vs_floor": (
+                        len(registry_services) - OWNER_REFERENCE_SERVICE_FLOOR),
+                    "unique_id_delta_vs_floor": (
+                        len(registry_service_ids)
+                        - OWNER_REFERENCE_SERVICE_FLOOR),
+                    "reconciliation_note": (
+                        f"Source has {len(registry_services)} service rows and "
+                        f"{len(registry_service_ids)} unique IDs; delta "
+                        f"{len(registry_services) - OWNER_REFERENCE_SERVICE_FLOOR:+d} "
+                        f"rows / "
+                        f"{len(registry_service_ids) - OWNER_REFERENCE_SERVICE_FLOOR:+d} "
+                        f"IDs versus the owner-stated "
+                        f"{OWNER_REFERENCE_SERVICE_FLOOR}-service floor."),
+                },
+                "quota_feed_model_records": len(model_recs),
+                "endpoint_database": {
+                    "source": "ops/quota/endpoints-db.csv",
+                    "rows": endpoint_summary["source_rows"],
+                    "unique_endpoint_model_pairs": endpoint_summary[
+                        "registered_endpoint_models"],
+                    "provider_labels": endpoint_summary[
+                        "registered_provider_labels"],
+                },
+            },
             "registry_model_records": len(model_recs),
             "distinct_providers": len({r.get("provider")
                                        for r in model_recs}),
@@ -166,6 +294,7 @@ def build(root):
             "families_direct": len(providers) - (1 if "g4f" in fams else 0),
             "g4f_children": len(fams.get("g4f", [])),
             "live_verified_families": live_verified,
+            "historical_api_verified_families": live_verified,
             "rate_limit_events": len(events),
             "families_populated": len([p for p in providers
                                        if p["population"]["state"]
@@ -194,6 +323,47 @@ def build(root):
                                      if p["population"]["state"]
                                      == "gap"]),
             },
+            "catalogue_growth": {
+                "registered": {
+                    "model_quota_records": len(model_recs),
+                    "quota_record_providers": len({
+                        r.get("provider") for r in model_recs}),
+                    "endpoint_models": endpoint_summary[
+                        "registered_endpoint_models"],
+                    "endpoint_provider_labels": endpoint_summary[
+                        "registered_provider_labels"],
+                },
+                "mapped": {
+                    "endpoint_models": endpoint_summary[
+                        "mapped_endpoint_models"],
+                    "model_quota_records": endpoint_summary[
+                        "mapped_quota_records"],
+                    "service_families": len(set(fams) & set(static_by_family)),
+                    "endpoint_mapping_source_kinds": endpoint_summary[
+                        "mapped_source_kinds"],
+                },
+                "dispatchable": {
+                    "qualified_routes": 0,
+                    "evidence_state": "not_proven_by_public_projection",
+                    "required": "fresh provider-origin evidence for exact "
+                    "provider×model×account alias, current $0 entitlement, "
+                    "remaining>0, unit, window/reset, and observed_at",
+                    "meaning": "zero routes proved by this public feed; "
+                    "does not claim account quota is zero",
+                },
+                "transacting": {
+                    "current_success_receipts": None,
+                    "evidence_state": "not_measured",
+                    "reason": "no current timestamped inference-receipt "
+                    "source is included in this public feed",
+                },
+                "historical": {
+                    "api_verified_families": live_verified,
+                    "meaning": "historical census qualification only; not "
+                    "current entitlement, remaining quota, dispatchability, "
+                    "or current transactions",
+                },
+            },
         },
         "providers": providers,
         "events": {
@@ -208,6 +378,11 @@ def build(root):
             "series establishes them.",
             "families with no census row carry census=null - their "
             "allocation state is not-established, not zero.",
+            "endpoint mappings establish catalogue linkage only; they do "
+            "not establish current account entitlement, remaining quota, "
+            "dispatchability, or inference success.",
+            "historical API-verified families are prior qualification "
+            "evidence, not current quota or current transaction evidence.",
         ],
     }
     return feed

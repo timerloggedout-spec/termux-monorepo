@@ -1,26 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-09T02:02:04Z",
+ "generated_at": "2026-12-09T02:15:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 7,
    "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 2,
-    "PR scope guard": 1
+    "PR scope guard": 4,
+    "repo gate": 2,
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-09T02:00:39Z",
+   "oldest_queued_at": "2026-12-09T02:14:12Z",
    "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1,
-    "pages build and deployment": 1
+    "tribute-dashboard-deploy": 1
    }
   },
   "3": {
@@ -32,35 +32,43 @@
   },
   "4": {
    "tier": 4,
-   "queued": 36,
+   "queued": 53,
    "in_progress": 16,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "lane events recorder": 5,
-    "Agent Throughput Evidence": 6,
-    "repo-tracking-collect": 2,
-    "Quota Dispatch Tree": 2,
-    "n8n SHE bridge": 4,
-    "Agent Readability Source Contract": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-usage-series-refresh": 1,
-    "graph-matrix-probe": 1,
-    "quota-served-probe": 2,
-    "Gemini review after peers": 1,
-    "delphi-rfp-feed-collect": 1,
-    "termux smoke": 2,
-    "hark enqueue on failure": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "RECON INTEL discovery": 1,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
-    "CellCog review": 1,
-    "hitl-control-plane-verify": 1
+    "termux smoke": 3,
+    "PR Change Effectiveness Ledger": 1,
+    "RECON INTEL discovery": 2,
+    "Context Relationship + Lead/Lag Audit": 3,
+    "Sweep Accountability": 4,
+    "Agent PR Jules Handoff": 1,
+    "PR production ledger": 3,
+    "Lane matrix event-driven inventory": 1,
+    "Agent Readability Source Contract": 2,
+    "Action Effectiveness Ledger": 3,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "CellCog review": 3,
+    "Repository development evaluation": 1,
+    "Peer review orchestrator": 1,
+    "PR evidence evaluation": 2,
+    "Quota Dispatch Tree": 2,
+    "DO Statement Style": 2,
+    "n8n SHE bridge": 2,
+    "lane events recorder": 4,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-served-probe": 2,
+    "hitl-control-plane-verify": 2,
+    "quota-analysis": 1,
+    "quota-allocation-planner": 1,
+    "que-cadence-kick": 1,
+    "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 41,
+  "queued": 61,
   "in_progress": 18
  },
  "wedged_ancient": [
@@ -129,13 +137,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 3,
+   "1": 8,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 52,
+  "explicit_total": 10,
+  "default_t4": 69,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

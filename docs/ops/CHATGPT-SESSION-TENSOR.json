@@ -5897,87 +5897,217 @@
     },
     {
       "session": "session:census-tab-h-212",
-      "artifact": null,
+      "artifact": "pr:5746",
       "title": "Branch · Reconstruct Device Sessions",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "MAX-LENGTH; four visible user turns and four complete replies (3m 19s, 4m 50s, 8m 31s, 4m 18s). Older messages were still loading, so first turn is unverified. PR #5746 is live-verified merged. Child branch session initialized controller-2-export; README, ingestion contract, receipt schema and PAT-provenance instrumentation committed to main (latest documentation commit 6f60b9a1). Initial device export and live incremental watcher remain follow-on execution.",
+      "session_uuid": "6b01d57c-71dc-83e8-af65-766243e2a280",
+      "actual_session_title": "Branch · Reconstruct Device Sessions",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "earliest_dated_turn": "Sat Nov 21 9:31 AM (later turn; first turn unverified)",
+      "related_artifacts": [
+        "pr:5746",
+        "issue:184"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-217",
+        "session:census-tab-h-206",
+        "session:census-tab-h-226"
+      ]
     },
     {
       "session": "session:census-tab-h-213",
       "artifact": null,
       "title": "Weekly integration-readiness sweep",
-      "date": "2026-11-21",
+      "date": "2026-11-06",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "DATE CORRECTION: census Nov 21 → first-turn Nov 6, 2026. Two complete sweep reports visible in-chat. Run 1 catalogued 32 integrations and identified PAT-shaped credential material in public-master .config/gh/hosts.yml lines 4–5; session did not print, copy, use, transmit or validate it and recommended revocation/audit review. Run 2 reports 36 registry entries, PR #5027 merged Nov 7, issue #5032 open, and finding persistent. Saved automation was disabled because its actual recurrence was daily despite weekly title; no replacement created. Sweep reports completed in-chat; owner security action and PR rebase/reruns remain follow-on.",
+      "session_uuid": "6aee10b0-e044-83e8-931c-43c8a31b5fc6",
+      "actual_session_title": "Weekly integration-readiness sweep",
+      "first_turn_date": "2026-11-06",
+      "first_turn_time": null,
+      "earliest_dated_turn": "Nov 6, 2026 (first sweep run)",
+      "related_artifacts": [
+        "pr:5027",
+        "pr:5026",
+        "pr:5031",
+        "pr:5753",
+        "pr:5681",
+        "issue:5032",
+        "issue:3346",
+        "issue:2028",
+        "issue:184"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-214",
+        "session:census-tab-h-169",
+        "session:census-tab-h-173",
+        "session:census-tab-h-190"
+      ]
     },
     {
       "session": "session:census-tab-h-214",
-      "artifact": null,
+      "artifact": "pr:5753",
       "title": "Implement Pinecone DoE Integration",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "One user turn and one complete 27m 16s reply. PR #5753 OPEN/draft. Adds Pinecone refTemplates, source map, smods target registration, Integration Intelligence and CEEL records, design-only dashboard projection, offline CI contract test and DoE metrics harness. Design: 30 independent queries, five strata, three latency repetitions, identical precomputed vectors, Recall@5 primary. Actions queued/pending; executed runs 0; production routing unchanged. Gates: custom pg_pinecone fork and immutable smod pin, database identity contract, pinned PG17 environment, quota/namespace/spend ceiling, frozen embedding/query corpus.",
+      "session_uuid": "6b01c540-6218-83e8-a5bf-f07e3934364c",
+      "actual_session_title": "Implement Pinecone DoE Integration",
+      "first_turn_date": "2026-11-21",
+      "first_turn_time": "08:23",
+      "earliest_dated_turn": "Sat Nov 21 8:23 AM",
+      "related_artifacts": [
+        "pr:5753"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-195",
+        "session:census-tab-h-198",
+        "session:census-tab-h-199",
+        "session:census-tab-h-211",
+        "session:census-tab-h-213",
+        "session:census-tab-h-158",
+        "session:census-tab-h-162",
+        "session:census-tab-h-203",
+        "session:census-tab-h-210",
+        "session:census-tab-h-190"
+      ]
     },
     {
       "session": "session:census-tab-h-215",
-      "artifact": null,
+      "artifact": "pr:5752",
       "title": "Linguist Mapping Testing",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Three complete turns/replies (1m 44s, 17m 32s, 23m 48s). PR #5752 OPEN/ready; predecessor drafts #5738 and #5751 OPEN. Corpus 523 entries, 522 distinct mapping identities, one verbatim duplicate; 30 curated mappings, semantic-grade and codec round-trip evidence, hard negatives and 15 focused regression tests. Loopy validation BLOCKED on queued CI; full pytest unverified. NSE-024 posted, pending operator review. PR #5893 is a related notation-registry reference.",
+      "session_uuid": "6b0165c9-3b24-83e8-8dbd-38fc8192fbb2",
+      "actual_session_title": "Linguist Mapping Testing",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "earliest_dated_turn": "Sat Nov 21 7:30 AM (Turn 2; first turn date unverified)",
+      "related_artifacts": [
+        "pr:5752",
+        "pr:5738",
+        "pr:5751",
+        "pr:5893"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-119",
+        "session:census-tab-h-120",
+        "session:census-tab-h-121",
+        "session:census-tab-h-122",
+        "session:census-tab-h-123",
+        "session:census-tab-h-124",
+        "session:census-tab-h-125",
+        "session:census-tab-h-126",
+        "session:census-tab-h-082",
+        "session:census-tab-h-080"
+      ]
     },
     {
       "session": "session:census-tab-h-216",
-      "artifact": null,
+      "artifact": "pr:5659",
       "title": "Compression intelligence architecture",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Three visible user turns. Federation slice committed to OPEN PR #5659. Third assistant reply remained GENERATING at firsthand observation: stop control visible and tool sequence had not advanced past Fetching Workflow Run Jobs and Steps after 60 seconds. Mandatory DerpWiki correction was accepted but reply unfinished. Preserve INCOMPLETE and the in-flight generation. PR #5743 is the DerpWiki public-lane drift source and remains OPEN/draft.",
+      "session_uuid": "6afeb8f7-27fc-83e8-8a47-41203d6e8d26",
+      "actual_session_title": "Compression intelligence architecture",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "earliest_dated_turn": "First-turn date unverified; three visible user turns",
+      "related_artifacts": [
+        "pr:5659",
+        "pr:5743"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-152",
+        "session:census-tab-h-162",
+        "session:census-tab-h-215",
+        "session:census-tab-h-119",
+        "session:census-tab-h-120",
+        "session:census-tab-h-121",
+        "session:census-tab-h-122",
+        "session:census-tab-h-123",
+        "session:census-tab-h-124",
+        "session:census-tab-h-125",
+        "session:census-tab-h-126",
+        "session:census-tab-h-190",
+        "session:census-tab-h-193",
+        "session:census-tab-h-206"
+      ]
     },
     {
       "session": "session:census-tab-h-217",
-      "artifact": null,
+      "artifact": "pr:5746",
       "title": "Reconstruct Device Sessions",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Parent session of row 212. Three user turns and three complete replies (3m 19s, 4m 50s, 8m 31s). Provisioner workflow and vault hardening committed to master; PR #5746 live-verified CLOSED/MERGED. Child row 212 owns the fourth turn/reply and controller-2-export initialization.",
+      "session_uuid": "6b018943-51f0-83e8-99d4-4d52535050ba",
+      "actual_session_title": "Reconstruct Device Sessions",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "earliest_dated_turn": "First-turn date unverified; three complete turns visible",
+      "related_artifacts": [
+        "pr:5746",
+        "issue:184"
+      ],
+      "related_sessions": [
+        "session:census-tab-h-212",
+        "session:census-tab-h-206",
+        "session:census-tab-h-226"
+      ]
     },
     {
       "session": "session:census-tab-h-218",
@@ -10516,9 +10646,20 @@
       "artifact_scope": "Sequential update to the three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #54 / generation #52; six firsthand UUID joins; row 187 rendered on re-open, PR #5525 merged, PR #5799 open, PR #5779 closed unmerged."
+    },
+    {
+      "tab": "Per-session joins Batch 17",
+      "task": "Nov 21 rows 212–217",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Sequential updates to the three authorized correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "operator-supplied-verified",
+      "basis": "Fleet send #60 / generation #58; six firsthand UUID joins; live PR states; exact branch-head compare.",
+      "artifacts_open": 7
     }
   ],
-  "quota_note": "Fleet send #58 / generation #56. No ChatGPT quota/limit notice observed through Batch 16.",
+  "quota_note": "Fleet send #60 / generation #58. Operator reports no ChatGPT quota/limit notice through Batch 17; GitHub reviewer/check limits remain separate.",
   "execution_events": [
     {
       "tab": "A",
@@ -10677,6 +10818,19 @@
       "graph_corrections": 1,
       "additional_census_sessions": 0,
       "provenance": "Firsthand UUID joins; live PR metadata; #5762/#5873 patch comparison; four master file fetches; exact PR #6080 head comparison."
+    },
+    {
+      "tab": "Batch 17",
+      "event": "Six firsthand session joins reconciled; row 213 date corrected Nov 21 → Nov 6; rows 212 and 217 independently joined as landed parent/child sessions; row 216 preserved as an observed in-flight incomplete generation.",
+      "count": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "graph_corrections": 1,
+      "additional_census_sessions": 0,
+      "provenance": "Firsthand UUID joins; live GitHub PR/issue lifecycle search; exact PR #6080 branch comparison."
     }
   ],
   "request_count_summary": {
@@ -10714,25 +10868,25 @@
       "Per-session joins Batch 15": 1,
       "Per-session joins Batch 16": 1
     },
-    "total": 58,
+    "total": 60,
     "unit": "ChatGPT sends",
-    "generations_total": 56,
-    "provenance": "Operator-supplied fleet send #58 / generation #56; six firsthand UUID joins; live GitHub PR metadata; successor patch path comparison; master file verification; exact branch-head compare.",
+    "generations_total": 58,
+    "provenance": "Operator-supplied fleet send #60 / generation #58; six firsthand UUID joins; live GitHub PR/issue lifecycle search; exact branch-head compare.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 57,
-    "pre_current_generations": 55,
+    "pre_current_total_sends": 59,
+    "pre_current_generations": 57,
     "estimates": null,
-    "prior_cumulative_sends": 57,
-    "prior_cumulative_generations": 55,
-    "cumulative_after_current_sends": 58,
-    "cumulative_after_current_generations": 56,
-    "current_request_send_number": 58,
-    "current_request_generation_number": 56
+    "prior_cumulative_sends": 59,
+    "prior_cumulative_generations": 57,
+    "cumulative_after_current_sends": 60,
+    "cumulative_after_current_generations": 58,
+    "current_request_send_number": 60,
+    "current_request_generation_number": 58
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -10742,11 +10896,11 @@
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 24,
-      "COMPLETE-UNLANDED": 86,
-      "INCOMPLETE": 42,
+      "COMPLETE-LANDED": 26,
+      "COMPLETE-UNLANDED": 89,
+      "INCOMPLETE": 43,
       "RENDER-BLOCKED": 41,
-      "UNKNOWN": 307
+      "UNKNOWN": 301
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -10793,15 +10947,15 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 193,
+      "known_classifications": 199,
       "classification_counts": {
-        "COMPLETE-LANDED": 24,
-        "COMPLETE-UNLANDED": 86,
-        "INCOMPLETE": 42,
+        "COMPLETE-LANDED": 26,
+        "COMPLETE-UNLANDED": 89,
+        "INCOMPLETE": 43,
         "RENDER-BLOCKED": 41,
-        "UNKNOWN": 307
+        "UNKNOWN": 301
       },
-      "unknown_count": 307,
+      "unknown_count": 301,
       "unknown_basis": "Title/date census establishes existence; 307 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "jules_harvest": {
         "count": 417,
@@ -10810,11 +10964,11 @@
       "source": "Owner-verified project-home-page count; per-month queries; reference count",
       "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
       "excluded_august_count": 0,
-      "latest_join_batch": "per-session-join-batch-16",
+      "latest_join_batch": "per-session-join-batch-17",
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 12,
-      "date_corrections": 11,
+      "corrections": 13,
+      "date_corrections": 13,
       "classification_corrections": 2
     },
     "tab_h_request_count": {
@@ -10939,21 +11093,21 @@
     "unknown_count": 307,
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "User-verified fleet send #49 / generation #47.",
+      "provenance": "Operator-supplied fleet send #60 / generation #58; six firsthand UUID joins; live GitHub PR/issue lifecycle search; exact branch-head compare.",
       "requests_by_tab": {
         "Per-session joins Batch 12a": 1,
         "Per-session joins Batch 12b": 1,
         "Per-session joins Batch 12c": 1,
         "Per-session joins Batch 12d": 1
       },
-      "pre_current_request_total": 48,
+      "pre_current_request_total": 59,
       "current_request": 1,
-      "cumulative_total": 49,
-      "generations_pre_current": 46,
-      "generations_cumulative": 47,
-      "current_generation": 1,
+      "cumulative_total": 60,
+      "generations_pre_current": 57,
+      "generations_cumulative": 58,
+      "current_generation": 60,
       "current_fleet_send": 49,
-      "current_generation_number": 47,
+      "current_generation_number": 58,
       "unit": "ChatGPT sends / generations"
     },
     "latest_join_batch": "per-session-join-batch-16"
@@ -11138,6 +11292,42 @@
       "classification": "COMPLETE-UNLANDED",
       "session_url": "https://chatgpt.com/c/6af52eaf-61a8-83e8-9ce0-8ed6041c484b",
       "evidence": "Date corrected Nov 21 → Nov 11. Work committed to PR #5198, now CLOSED/unmerged; PR #5045 remains OPEN/unmerged. Issues #5160, #5183 and #5189 remain related DoE/QDesk work. Deterministic offline planning/control prototype remains the next milestone."
+    },
+    {
+      "proxy": "Tab H row 212 — Branch · Reconstruct Device Sessions",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b01d57c-71dc-83e8-af65-766243e2a280",
+      "evidence": "MAX-LENGTH; four visible user turns and four complete replies (3m 19s, 4m 50s, 8m 31s, 4m 18s). Older messages were still loading, so first turn is unverified. PR #5746 is live-verified merged. Child branch session initialized controller-2-export; README, ingestion contract, receipt schema and PAT-provenance instrumentation committed to main (latest documentation commit 6f60b9a1). Initial device export and live incremental watcher remain follow-on execution."
+    },
+    {
+      "proxy": "Tab H row 213 — Weekly integration-readiness sweep",
+      "classification": "COMPLETE-UNLANDED",
+      "session_url": "https://chatgpt.com/c/6aee10b0-e044-83e8-931c-43c8a31b5fc6",
+      "evidence": "DATE CORRECTION: census Nov 21 → first-turn Nov 6, 2026. Two complete sweep reports visible in-chat. Run 1 catalogued 32 integrations and identified PAT-shaped credential material in public-master .config/gh/hosts.yml lines 4–5; session did not print, copy, use, transmit or validate it and recommended revocation/audit review. Run 2 reports 36 registry entries, PR #5027 merged Nov 7, issue #5032 open, and finding persistent. Saved automation was disabled because its actual recurrence was daily despite weekly title; no replacement created. Sweep reports completed in-chat; owner security action and PR rebase/reruns remain follow-on."
+    },
+    {
+      "proxy": "Tab H row 214 — Implement Pinecone DoE Integration",
+      "classification": "COMPLETE-UNLANDED",
+      "session_url": "https://chatgpt.com/c/6b01c540-6218-83e8-a5bf-f07e3934364c",
+      "evidence": "One user turn and one complete 27m 16s reply. PR #5753 OPEN/draft. Adds Pinecone refTemplates, source map, smods target registration, Integration Intelligence and CEEL records, design-only dashboard projection, offline CI contract test and DoE metrics harness. Design: 30 independent queries, five strata, three latency repetitions, identical precomputed vectors, Recall@5 primary. Actions queued/pending; executed runs 0; production routing unchanged. Gates: custom pg_pinecone fork and immutable smod pin, database identity contract, pinned PG17 environment, quota/namespace/spend ceiling, frozen embedding/query corpus."
+    },
+    {
+      "proxy": "Tab H row 215 — Linguist Mapping Testing",
+      "classification": "COMPLETE-UNLANDED",
+      "session_url": "https://chatgpt.com/c/6b0165c9-3b24-83e8-8dbd-38fc8192fbb2",
+      "evidence": "Three complete turns/replies (1m 44s, 17m 32s, 23m 48s). PR #5752 OPEN/ready; predecessor drafts #5738 and #5751 OPEN. Corpus 523 entries, 522 distinct mapping identities, one verbatim duplicate; 30 curated mappings, semantic-grade and codec round-trip evidence, hard negatives and 15 focused regression tests. Loopy validation BLOCKED on queued CI; full pytest unverified. NSE-024 posted, pending operator review. PR #5893 is a related notation-registry reference."
+    },
+    {
+      "proxy": "Tab H row 216 — Compression intelligence architecture",
+      "classification": "INCOMPLETE",
+      "session_url": "https://chatgpt.com/c/6afeb8f7-27fc-83e8-8a47-41203d6e8d26",
+      "evidence": "Three visible user turns. Federation slice committed to OPEN PR #5659. Third assistant reply remained GENERATING at firsthand observation: stop control visible and tool sequence had not advanced past Fetching Workflow Run Jobs and Steps after 60 seconds. Mandatory DerpWiki correction was accepted but reply unfinished. Preserve INCOMPLETE and the in-flight generation. PR #5743 is the DerpWiki public-lane drift source and remains OPEN/draft."
+    },
+    {
+      "proxy": "Tab H row 217 — Reconstruct Device Sessions",
+      "classification": "COMPLETE-LANDED",
+      "session_url": "https://chatgpt.com/c/6b018943-51f0-83e8-99d4-4d52535050ba",
+      "evidence": "Parent session of row 212. Three user turns and three complete replies (3m 19s, 4m 50s, 8m 31s). Provisioner workflow and vault hardening committed to master; PR #5746 live-verified CLOSED/MERGED. Child row 212 owns the fourth turn/reply and controller-2-export initialization."
     }
   ],
   "phase5_expansion": {
@@ -11364,15 +11554,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 193,
+    "known_classifications": 199,
     "classification_counts": {
-      "COMPLETE-LANDED": 24,
-      "COMPLETE-UNLANDED": 86,
-      "INCOMPLETE": 42,
+      "COMPLETE-LANDED": 26,
+      "COMPLETE-UNLANDED": 89,
+      "INCOMPLETE": 43,
       "RENDER-BLOCKED": 41,
-      "UNKNOWN": 307
+      "UNKNOWN": 301
     },
-    "unknown_count": 307,
+    "unknown_count": 301,
     "unknown_basis": "Title/date census establishes existence; 307 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -11381,11 +11571,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-16",
+    "latest_join_batch": "per-session-join-batch-17",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 12,
-    "date_corrections": 11,
+    "corrections": 13,
+    "date_corrections": 13,
     "classification_corrections": 2
   },
   "request_count_updates": [
@@ -11910,148 +12100,248 @@
         "generations": 56
       },
       "provenance": "Operator-supplied fleet send #58 / generation #56."
+    },
+    {
+      "after_tab": "Per-session joins Batch 17",
+      "total": 60,
+      "unit": "ChatGPT sends",
+      "generations_total": 58,
+      "prior_cumulative": {
+        "sends": 59,
+        "generations": 57
+      },
+      "current_request": {
+        "send_number": 60,
+        "generation_number": 58,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 60,
+        "generations": 58
+      },
+      "provenance": "Operator-supplied fleet send #60 / generation #58."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-22_tail_to_2026-11-11_batch-16",
+    "date": "2026-11-21_batch-17_rows-212-217",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 3,
-    "date_corrections": 2,
-    "classification_corrections": 1,
+    "corrections": 1,
+    "date_corrections": 1,
+    "classification_corrections": 0,
+    "graph_corrections": 1,
     "additional_census_sessions": 0,
-    "date_correction": [
-      {
-        "row": 208,
-        "from": "2026-11-22",
-        "to": "2026-11-21",
-        "first_turn": "2026-11-21 05:59"
-      },
-      {
-        "row": 211,
-        "from": "2026-11-21",
-        "to": "2026-11-11",
-        "first_turn": "2026-11-11 19:14"
-      }
-    ],
-    "classification_correction": {
-      "row": 206,
-      "from": "COMPLETE-UNLANDED",
-      "to": "COMPLETE-LANDED",
-      "basis": "PR #5762 superseded by merged PR #5873; 17/17 changed paths overlap."
+    "date_correction": {
+      "row": 213,
+      "from": "2026-11-21",
+      "to": "2026-11-06",
+      "first_turn": "2026-11-06"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 24,
-      "COMPLETE-UNLANDED": 86,
-      "INCOMPLETE": 42,
+      "COMPLETE-LANDED": 26,
+      "COMPLETE-UNLANDED": 89,
+      "INCOMPLETE": 43,
       "RENDER-BLOCKED": 41,
-      "UNKNOWN": 307
+      "UNKNOWN": 301
     },
     "batch_tally": {
       "COMPLETE-LANDED": 2,
-      "COMPLETE-UNLANDED": 4,
-      "INCOMPLETE": 0,
+      "COMPLETE-UNLANDED": 3,
+      "INCOMPLETE": 1,
       "RENDER-BLOCKED": 0,
       "UNKNOWN": 0
     },
-    "starting_pr6080_head": "8070a66a6273154ed4d6d7838a72a9a49ead6812",
-    "quota_gate": "clear; no ChatGPT quota/limit notice observed through fleet send #58 / generation #56",
+    "starting_pr6080_head": "854cb31af0278277ee2c0cc5557abc1e19597c12",
+    "quota_gate": "clear; operator reports no ChatGPT quota/limit notice through fleet send #60 / generation #58",
     "live_prs": [
       {
-        "artifact": "pr:5762",
+        "artifact": "pr:5746",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5762,
-        "state": "closed",
-        "merged": false,
-        "mergeable": false,
-        "superseded_by": "pr:5873"
-      },
-      {
-        "artifact": "pr:5873",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5873,
+        "number": 5746,
+        "title": "feat(workflows): add manual GitHub repository provisioner",
         "state": "closed",
         "merged": true,
-        "mergeable": false,
-        "role": "landing successor"
+        "draft": false,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
       },
       {
-        "artifact": "pr:5758",
+        "artifact": "pr:5027",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5758,
-        "state": "open",
-        "merged": false,
-        "mergeable": true,
-        "draft": true
-      },
-      {
-        "artifact": "pr:5745",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5745,
+        "number": 5027,
+        "title": "docs(integrations): expand integration portfolio readiness",
         "state": "closed",
         "merged": true,
-        "mergeable": false,
-        "merge_commit_sha": "577330f018c39dbed4efda1f3646c4a022c9039e"
+        "draft": false,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
       },
       {
-        "artifact": "pr:5760",
+        "artifact": "pr:5026",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5760,
-        "state": "open",
-        "merged": false,
-        "mergeable": false
-      },
-      {
-        "artifact": "pr:53",
-        "repository": "timerloggedout-spec/timerloggedout-spec.github.io",
-        "number": 53,
-        "state": "open",
-        "merged": false,
-        "mergeable": false
-      },
-      {
-        "artifact": "pr:54",
-        "repository": "timerloggedout-spec/timerloggedout-spec.github.io",
-        "number": 54,
-        "state": "open",
-        "merged": false,
-        "mergeable": false
-      },
-      {
-        "artifact": "pr:5198",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5198,
+        "number": 5026,
+        "title": "fix(proposals): quote registry title containing colon",
         "state": "closed",
         "merged": false,
-        "mergeable": false
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
       },
       {
-        "artifact": "pr:5045",
+        "artifact": "pr:5031",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5045,
+        "number": 5031,
+        "title": "fix(proposals): complete AppID control-plane registry contract",
         "state": "open",
         "merged": false,
-        "mergeable": false
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5753",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5753,
+        "title": "feat(pinecone): register vector-store DoE and refTemplates source",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5752",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5752,
+        "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5738",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5738,
+        "title": "test(linguist): add cross-custom mapping benchmark suite",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5751",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5751,
+        "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5659",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5659,
+        "title": "PolyGlot–Linguist capability federation and Matrice transport lane",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      },
+      {
+        "artifact": "pr:5743",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "number": 5743,
+        "title": "feat(linguist): register playful language lanes and profile switch",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
       },
       {
         "artifact": "pr:6080",
         "repository": "timerloggedout-spec/termux-monorepo",
         "number": 6080,
+        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
-        "mergeable": true,
-        "head_before_batch": "8070a66a6273154ed4d6d7838a72a9a49ead6812"
+        "draft": false,
+        "mergeable": null,
+        "mergeability": "unavailable from live PR search"
+      }
+    ],
+    "row_verification": [
+      {
+        "row": 212,
+        "uuid": "6b01d57c-71dc-83e8-af65-766243e2a280",
+        "classification": "COMPLETE-LANDED",
+        "artifact": "pr:5746",
+        "date": "2026-11-21",
+        "first_turn_date": null,
+        "first_turn_time": null
+      },
+      {
+        "row": 213,
+        "uuid": "6aee10b0-e044-83e8-931c-43c8a31b5fc6",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": null,
+        "date": "2026-11-06",
+        "first_turn_date": "2026-11-06",
+        "first_turn_time": null
+      },
+      {
+        "row": 214,
+        "uuid": "6b01c540-6218-83e8-a5bf-f07e3934364c",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": "pr:5753",
+        "date": "2026-11-21",
+        "first_turn_date": "2026-11-21",
+        "first_turn_time": "08:23"
+      },
+      {
+        "row": 215,
+        "uuid": "6b0165c9-3b24-83e8-8dbd-38fc8192fbb2",
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": "pr:5752",
+        "date": "2026-11-21",
+        "first_turn_date": null,
+        "first_turn_time": null
+      },
+      {
+        "row": 216,
+        "uuid": "6afeb8f7-27fc-83e8-8a47-41203d6e8d26",
+        "classification": "INCOMPLETE",
+        "artifact": "pr:5659",
+        "date": "2026-11-21",
+        "first_turn_date": null,
+        "first_turn_time": null
+      },
+      {
+        "row": 217,
+        "uuid": "6b018943-51f0-83e8-99d4-4d52535050ba",
+        "classification": "COMPLETE-LANDED",
+        "artifact": "pr:5746",
+        "date": "2026-11-21",
+        "first_turn_date": null,
+        "first_turn_time": null
       }
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 58,
-    "generation": 56,
-    "cumulative_sends": 58,
-    "cumulative_generations": 56,
-    "quota_notice": "none observed"
+    "fleet_send": 60,
+    "generation": 58,
+    "cumulative_sends": 60,
+    "cumulative_generations": 58,
+    "quota_notice": "none reported through fleet send #60 / generation #58"
   },
   "per_session_join_batch_history": [
     {
@@ -13548,6 +13838,219 @@
           "merged": false,
           "mergeable": true,
           "head_before_batch": "8070a66a6273154ed4d6d7838a72a9a49ead6812"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21_batch-17_rows-212-217",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "graph_corrections": 1,
+      "additional_census_sessions": 0,
+      "date_correction": {
+        "row": 213,
+        "from": "2026-11-21",
+        "to": "2026-11-06",
+        "first_turn": "2026-11-06"
+      },
+      "classification_counts": {
+        "COMPLETE-LANDED": 26,
+        "COMPLETE-UNLANDED": 89,
+        "INCOMPLETE": 43,
+        "RENDER-BLOCKED": 41,
+        "UNKNOWN": 301
+      },
+      "batch_tally": {
+        "COMPLETE-LANDED": 2,
+        "COMPLETE-UNLANDED": 3,
+        "INCOMPLETE": 1,
+        "RENDER-BLOCKED": 0,
+        "UNKNOWN": 0
+      },
+      "starting_pr6080_head": "854cb31af0278277ee2c0cc5557abc1e19597c12",
+      "quota_gate": "clear; operator reports no ChatGPT quota/limit notice through fleet send #60 / generation #58",
+      "live_prs": [
+        {
+          "artifact": "pr:5746",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5746,
+          "title": "feat(workflows): add manual GitHub repository provisioner",
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5027",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5027,
+          "title": "docs(integrations): expand integration portfolio readiness",
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5026",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5026,
+          "title": "fix(proposals): quote registry title containing colon",
+          "state": "closed",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5031",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5031,
+          "title": "fix(proposals): complete AppID control-plane registry contract",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5753",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5753,
+          "title": "feat(pinecone): register vector-store DoE and refTemplates source",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5752",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5752,
+          "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5738",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5738,
+          "title": "test(linguist): add cross-custom mapping benchmark suite",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5751",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5751,
+          "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5659",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5659,
+          "title": "PolyGlot–Linguist capability federation and Matrice transport lane",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:5743",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 5743,
+          "title": "feat(linguist): register playful language lanes and profile switch",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        },
+        {
+          "artifact": "pr:6080",
+          "repository": "timerloggedout-spec/termux-monorepo",
+          "number": 6080,
+          "title": "docs(ops): land post-merge session correlation follow-up",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": null,
+          "mergeability": "unavailable from live PR search"
+        }
+      ],
+      "row_verification": [
+        {
+          "row": 212,
+          "uuid": "6b01d57c-71dc-83e8-af65-766243e2a280",
+          "classification": "COMPLETE-LANDED",
+          "artifact": "pr:5746",
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
+        },
+        {
+          "row": 213,
+          "uuid": "6aee10b0-e044-83e8-931c-43c8a31b5fc6",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null,
+          "date": "2026-11-06",
+          "first_turn_date": "2026-11-06",
+          "first_turn_time": null
+        },
+        {
+          "row": 214,
+          "uuid": "6b01c540-6218-83e8-a5bf-f07e3934364c",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5753",
+          "date": "2026-11-21",
+          "first_turn_date": "2026-11-21",
+          "first_turn_time": "08:23"
+        },
+        {
+          "row": 215,
+          "uuid": "6b0165c9-3b24-83e8-8dbd-38fc8192fbb2",
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5752",
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
+        },
+        {
+          "row": 216,
+          "uuid": "6afeb8f7-27fc-83e8-8a47-41203d6e8d26",
+          "classification": "INCOMPLETE",
+          "artifact": "pr:5659",
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
+        },
+        {
+          "row": 217,
+          "uuid": "6b018943-51f0-83e8-99d4-4d52535050ba",
+          "classification": "COMPLETE-LANDED",
+          "artifact": "pr:5746",
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
         }
       ]
     }

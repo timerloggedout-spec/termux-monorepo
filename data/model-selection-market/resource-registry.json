@@ -596,6 +596,153 @@
       ],
       "title": "g4f-working fork: harvested working no-auth provider/model lists (60 providers, 4242 models)",
       "url": "https://github.com/timerloggedout-spec/g4f-working_fork"
+    },
+    {
+      "id": "openreview-inference-aware-anonymization",
+      "title": "Inference-aware text anonymization research paper",
+      "url": "https://openreview.net/forum?id=92ml2LrPGj",
+      "kind": "research-paper",
+      "tags": [
+        "privacy",
+        "anonymization",
+        "inference",
+        "research-only"
+      ],
+      "mesh_roles": [
+        "privacy",
+        "research"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Keep as research-only; review inference-aware text anonymization for future study; installable-implementation status remains UNCONFIRMED from the supplied reference.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
+    },
+    {
+      "id": "nemo-anonymizer",
+      "title": "NVIDIA NeMo Anonymizer",
+      "url": "https://nvidia-nemo.github.io/Anonymizer/latest/",
+      "kind": "library",
+      "tags": [
+        "privacy",
+        "pii",
+        "anonymization",
+        "rewriting",
+        "preprocessing"
+      ],
+      "mesh_roles": [
+        "privacy",
+        "preprocessing"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Assess as a possible privacy-preprocessing component; verify Termux/platform support and local-versus-remote inference policy before any pilot, since the documented default LLM anonymization path uses OpenRouter.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
+    },
+    {
+      "id": "nemo-safe-synthesizer",
+      "title": "NVIDIA NeMo Safe Synthesizer",
+      "url": "https://nvidia-nemo.github.io/Safe-Synthesizer/latest/",
+      "kind": "library",
+      "tags": [
+        "synthetic-data",
+        "tabular-data",
+        "privacy",
+        "quality-evaluation"
+      ],
+      "mesh_roles": [
+        "synthetic-data",
+        "privacy"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Evaluate only as an off-device synthetic-tabular-data candidate: training and generation require Linux, an NVIDIA GPU, and CUDA 12.9+; CPU-only use covers development and configuration validation.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
+    },
+    {
+      "id": "nemo-data-designer",
+      "title": "NVIDIA NeMo Data Designer",
+      "url": "https://docs.nvidia.com/nemo/datadesigner/getting-started/welcome",
+      "kind": "library",
+      "tags": [
+        "synthetic-data",
+        "llm-endpoints",
+        "validation",
+        "workflow"
+      ],
+      "mesh_roles": [
+        "synthetic-data",
+        "inference"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Review Python and platform dependencies plus configured LLM endpoint policy; Termux compatibility remains UNKNOWN; runtime integration and endpoint use remain OUT OF SCOPE.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
+    },
+    {
+      "id": "proseco-masked-diffusion-research",
+      "title": "Learn from Your Mistakes: Self-Correcting Masked Diffusion Models (ProSeCo)",
+      "url": "https://arxiv.org/abs/2602.11590",
+      "kind": "research-paper",
+      "tags": [
+        "diffusion",
+        "masked-diffusion",
+        "self-correction",
+        "language-models",
+        "research-only"
+      ],
+      "mesh_roles": [
+        "research",
+        "diffusion"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Keep as research-only; use as literature context for masked-diffusion self-correction; runtime implementation and model admission remain OUT OF SCOPE.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
+    },
+    {
+      "id": "clock-diffusion-research",
+      "title": "Clock Diffusion: Efficient Semi-Autoregressive Continuous Diffusion Language Models",
+      "url": "https://arxiv.org/abs/2610.00894",
+      "kind": "research-paper",
+      "tags": [
+        "diffusion",
+        "continuous-diffusion",
+        "semi-autoregressive",
+        "language-models",
+        "research-only"
+      ],
+      "mesh_roles": [
+        "research",
+        "diffusion"
+      ],
+      "implementation_paths": [
+        "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md",
+        "scripts/model_selection_market/resource_index.py"
+      ],
+      "next_action": "Keep as research-only; use as literature context for semi-autoregressive continuous diffusion language models; runtime implementation and model admission remain OUT OF SCOPE.",
+      "status": "discovery-only",
+      "evidence_class": "REFERENCE_ONLY",
+      "runtime_eligible": false
     }
   ],
   "schema_version": "msm-resource-registry-v1",
@@ -779,6 +926,66 @@
       ],
       "source_line": 24,
       "url": "https://fireworks.ai/models/fireworks/gpt-oss-120b"
+    },
+    {
+      "id": "followup-2026-12-09-01",
+      "input_sha256": "2b0aed590021fe6a279bd4d8df089bb6dc358a37de2c313265e5b5096f7750c7",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "openreview-inference-aware-anonymization"
+      ],
+      "url": "https://openreview.net/forum?id=92ml2LrPGj"
+    },
+    {
+      "id": "followup-2026-12-09-02",
+      "input_sha256": "e12bb94787fb62390c54ddda50c757e23b32538d50d7f02ff6b495ae7bcc27a2",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "nemo-anonymizer"
+      ],
+      "url": "https://nvidia-nemo.github.io/Anonymizer/latest/"
+    },
+    {
+      "id": "followup-2026-12-09-03",
+      "input_sha256": "165fffbf90ddef48748cd2b07a82f617c4849644415357c2ccccb3514a67ae69",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "nemo-safe-synthesizer"
+      ],
+      "url": "https://nvidia-nemo.github.io/Safe-Synthesizer/latest/"
+    },
+    {
+      "id": "followup-2026-12-09-04",
+      "input_sha256": "d9fad9f23132cef541248ced41da60c5a42dbddf7c8ec4af7a1824634691ed3e",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "nemo-data-designer"
+      ],
+      "url": "https://docs.nvidia.com/nemo/datadesigner/getting-started/welcome"
+    },
+    {
+      "id": "followup-2026-12-09-05",
+      "input_sha256": "83c7bc43c93d664573b02cac9b7925753434917ce44d80f7befac5cb6087d549",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "proseco-masked-diffusion-research"
+      ],
+      "url": "https://arxiv.org/abs/2602.11590"
+    },
+    {
+      "id": "followup-2026-12-09-06",
+      "input_sha256": "6aaeeaacec7e357a62f977cd0ee3a88c886d119072c4bd8cb110ee606f9bfbca",
+      "source_hash_basis": "SHA-256 of exact canonical URL text encoded as UTF-8",
+      "source_origin": "user-supplied follow-up reference set, 2026-12-09",
+      "resource_ids": [
+        "clock-diffusion-research"
+      ],
+      "url": "https://arxiv.org/abs/2610.00894"
     }
   ],
   "source_policy": "Canonical references only; tracking parameters removed. Supplied links are not verified entitlements. New source collectors require reviewed code; registry additions never authorize fetching or execution."

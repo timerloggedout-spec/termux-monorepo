@@ -1,4 +1,5 @@
-"""MSM-008: supplied-link coverage and native workflow integration contracts."""
+"""MSM-008/MSM-027: supplied-reference coverage and workflow contracts."""
+import hashlib
 import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -15,9 +16,13 @@ def test_every_supplied_link_has_a_canonical_resource_and_input_fingerprint():
     document = registry()
     assert document["schema_version"] == "msm-resource-registry-v1"
     inputs = document["source_inputs"]
-    assert len(inputs) == 20
-    assert [row["source_line"] for row in inputs] == [1, 3, *range(7, 25)]
-    assert len({row["id"] for row in inputs}) == 20
+    assert len(inputs) == 26
+    note_inputs = [row for row in inputs if "source_line" in row]
+    followup_inputs = [row for row in inputs if "source_origin" in row]
+    assert len(note_inputs) == 20
+    assert [row["source_line"] for row in note_inputs] == [1, 3, *range(7, 25)]
+    assert len(followup_inputs) == 6
+    assert len({row["id"] for row in inputs}) == 26
     resources = {row["id"]: row for row in document["resources"]}
     covered = set()
     for row in inputs:
@@ -30,10 +35,18 @@ def test_every_supplied_link_has_a_canonical_resource_and_input_fingerprint():
         if parsed.netloc == "www.google.com":
             assert parsed.path == "/search"
             assert set(parse_qs(parsed.query)) == {"q"}
+        elif parsed.netloc == "openreview.net":
+            assert parsed.path == "/forum"
+            assert parse_qs(parsed.query) == {"id": ["92ml2LrPGj"]}
         else:
             assert not parsed.query
-    assert len(covered) == 19  # FreeLLMAPI is supplied twice, not two projects.
-    assert len(resources) == 27
+        if "source_origin" in row:
+            assert row["source_origin"] == "user-supplied follow-up reference set, 2026-12-09"
+            assert row["source_hash_basis"] == "SHA-256 of exact canonical URL text encoded as UTF-8"
+            assert row["input_sha256"] == hashlib.sha256(row["url"].encode("utf-8")).hexdigest()
+            assert "source_line" not in row
+    assert len(covered) == 25  # FreeLLMAPI is supplied twice, not two projects.
+    assert len(resources) == 33
     assert set(resources) - covered == {"hex", "neon", "supabase", "codespaces", "digitalocean", "gpt4free", "omnirouter-fork", "g4f-working-fork"}
 
 
@@ -53,8 +66,40 @@ def test_human_matrix_documents_all_canonical_references():
     matrix = (ROOT / "docs/ops/RESOURCE-IMPLEMENTATION-MATRIX.md").read_text()
     for row in registry()["resources"]:
         assert row["url"] in matrix, row["id"]
-    assert "20 supplied links" in matrix
-    assert "27 resources" in matrix
+    assert "26 supplied references" in matrix
+    assert "33 resources" in matrix
+    assert "six follow-up references" in matrix
+
+
+def test_followup_references_preserve_research_and_platform_limits():
+    resources = {row["id"]: row for row in registry()["resources"]}
+    expected_urls = {
+        "openreview-inference-aware-anonymization": "https://openreview.net/forum?id=92ml2LrPGj",
+        "nemo-anonymizer": "https://nvidia-nemo.github.io/Anonymizer/latest/",
+        "nemo-safe-synthesizer": "https://nvidia-nemo.github.io/Safe-Synthesizer/latest/",
+        "nemo-data-designer": "https://docs.nvidia.com/nemo/datadesigner/getting-started/welcome",
+        "proseco-masked-diffusion-research": "https://arxiv.org/abs/2602.11590",
+        "clock-diffusion-research": "https://arxiv.org/abs/2610.00894",
+    }
+    for resource_id, url in expected_urls.items():
+        row = resources[resource_id]
+        assert row["url"] == url
+        assert row["evidence_class"] == "REFERENCE_ONLY"
+        assert row["runtime_eligible"] is False
+        assert row["status"] == "discovery-only"
+    for resource_id in (
+        "openreview-inference-aware-anonymization",
+        "proseco-masked-diffusion-research",
+        "clock-diffusion-research",
+    ):
+        assert resources[resource_id]["kind"] == "research-paper"
+        assert "research-only" in resources[resource_id]["tags"]
+    safe = resources["nemo-safe-synthesizer"]["next_action"]
+    assert all(value in safe for value in ("Linux", "NVIDIA GPU", "CUDA 12.9+", "CPU-only"))
+    designer = resources["nemo-data-designer"]["next_action"]
+    assert "Termux compatibility remains UNKNOWN" in designer
+    anonymizer = resources["nemo-anonymizer"]["next_action"]
+    assert "OpenRouter" in anonymizer
 
 
 def test_existing_cadence_generates_search_index_without_expanding_publication():
@@ -78,4 +123,4 @@ def test_real_aggregate_preserves_provider_integration_and_blocking_evidence():
     assert index["provider_integration_references"] == providers["integration_references"]
     assert index["provider_blocked_reasons"] == providers["blocked_reasons"]
     assert index["sources"] == sorted(providers["sources"], key=lambda row: row["repo"])
-    assert len(index["source_inputs"]) == 20
+    assert len(index["source_inputs"]) == 26

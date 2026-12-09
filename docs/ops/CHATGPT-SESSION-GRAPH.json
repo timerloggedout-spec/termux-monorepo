@@ -5,7 +5,7 @@
     "observed_at": "2026-12-09",
     "base_ref": "master",
     "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
-    "join_batch": "per-session-join-batch-8a"
+    "join_batch": "per-session-join-batch-8b"
   },
   "coverage": {
     "status": "partial",
@@ -5352,20 +5352,20 @@
     {
       "id": "session:census-tab-h-088",
       "type": "session",
-      "label": "New chat",
+      "label": "We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont",
       "source_url": null,
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00",
       "attributes": {
         "date": "2026-11-29",
-        "title": "New chat",
+        "title": "We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont",
         "occurrence": 1,
         "classification": "RENDER-BLOCKED",
         "classification_basis": "Body failed to render after three checks and one reload; no subtitle or artifact evidence.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": {
           "session_uuid": "6b0c08d3-93a8-83e8-9943-d01352303d77",
-          "title": "New chat",
+          "title": "We want to compete in the Wikipedia compression challenge mentioned. GET https://youtube.com/shorts/7yritO_3isY?is=zoAaOwBlbRHFYSZZ into production: — Linguist && Matrices lanes — refTemplates (smods) — DoE MVT — Research Astute org lanes. — Reverse Engineering && Learnings … Use: @Superpowers MAXIMUM EFFORT /plan /think --cont",
           "date": "2026-11-29",
           "classification": "RENDER-BLOCKED",
           "artifact": null
@@ -5376,7 +5376,9 @@
         "session_uuid": "6b0c08d3-93a8-83e8-9943-d01352303d77",
         "session_uuid_confidence": "verified",
         "artifacts": [],
-        "joined_in": "per-session-join-batch-8a"
+        "joined_in": "per-session-join-batch-8a",
+        "title_variant_corrected_at": "2026-12-09",
+        "title_correction_basis": "User-supplied first-user-turn title; embedded GET/fetch URL treated as inert title data."
       }
     },
     {
@@ -5390,13 +5392,27 @@
         "date": "2026-11-28",
         "title": "Research Engineering Tools",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Engineering taxonomy and toolchain implementation delivered in PR #5957; live PR OPEN/unmerged, non-draft, mergeable=false at 39dca36d43038f658a7716b46b2d60cc2a397115; eight gates remain queued.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a846b-d6d0-83e8-b6fa-0e3c8d30bfb0",
+          "title": "Research Engineering Tools",
+          "date": "2026-11-28",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "pr:5957"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 89,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a846b-d6d0-83e8-b6fa-0e3c8d30bfb0",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5957"
+        ],
+        "joined_in": "per-session-join-batch-8b"
       }
     },
     {
@@ -5410,13 +5426,27 @@
         "date": "2026-11-28",
         "title": "Branch · Hackathon Teammate Portal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Implementation and published preview exist; PR #5840 live OPEN/unmerged, non-draft, mergeable=false at 1aa858a9766c126835e946c3af6b198ee743b924; user review/approval of plan and UX remains pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a6273-6010-83e8-9590-d32703cb3b52",
+          "title": "Branch · Hackathon Teammate Portal",
+          "date": "2026-11-28",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "pr:5840"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 90,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a6273-6010-83e8-9590-d32703cb3b52",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "pr:5840"
+        ],
+        "joined_in": "per-session-join-batch-8b"
       }
     },
     {
@@ -5430,13 +5460,29 @@
         "date": "2026-11-28",
         "title": "Branch · Design Workflow HUD",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Workflow registry generator/reconciliation committed on verified branch feat/trigger-workflow-registry-generator at a4bb5070e82b0823635828643331065bd13f3eb2; no PR; current master comparison 75 ahead / 19076 behind.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b098936-bae0-83e8-8bf0-b7381d5826f7",
+          "title": "Branch · Design Workflow HUD",
+          "date": "2026-11-28",
+          "classification": "COMPLETE-UNLANDED",
+          "artifacts": [
+            "branch:feat/trigger-workflow-registry-generator",
+            "commit:a4bb5070e82b0823635828643331065bd13f3eb2"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 91,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b098936-bae0-83e8-8bf0-b7381d5826f7",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "branch:feat/trigger-workflow-registry-generator",
+          "commit:a4bb5070e82b0823635828643331065bd13f3eb2"
+        ],
+        "joined_in": "per-session-join-batch-8b"
       }
     },
     {
@@ -5450,13 +5496,23 @@
         "date": "2026-11-28",
         "title": "Repository review and enrollment",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Read-only review and documentation proposal complete; no repository writes or PR; explicit authorization and writable refTemplates destination remain pending.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a7bc4-4310-83e8-9331-12f05b86fc93",
+          "title": "Repository review and enrollment",
+          "date": "2026-11-28",
+          "classification": "INCOMPLETE",
+          "artifacts": []
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 92,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7bc4-4310-83e8-9331-12f05b86fc93",
+        "session_uuid_confidence": "verified",
+        "artifacts": [],
+        "joined_in": "per-session-join-batch-8b"
       }
     },
     {
@@ -5470,13 +5526,39 @@
         "date": "2026-11-28",
         "title": "Branch · Branch · Branch · Hackathon Teammate Portal",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "BRR semantic reuse investigation complete; semantic contract equivalence unverified, architecture choice pending, implementation unstarted; session reached MAX-LENGTH.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": {
+          "session_uuid": "6b0a8b5a-e240-83e8-94a2-e59cc4564b7c",
+          "title": "Branch · Branch · Branch · Hackathon Teammate Portal",
+          "date": "2026-11-28",
+          "classification": "INCOMPLETE",
+          "artifacts": [
+            "issue:5552",
+            "issue:5605",
+            "issue:5640",
+            "issue:5880",
+            "pr:5472",
+            "pr:5474",
+            "pr:5523"
+          ]
+        },
         "census_id": "census:tab-h-500",
         "census_ordinal": 93,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a8b5a-e240-83e8-94a2-e59cc4564b7c",
+        "session_uuid_confidence": "verified",
+        "artifacts": [
+          "issue:5552",
+          "issue:5605",
+          "issue:5640",
+          "issue:5880",
+          "pr:5472",
+          "pr:5474",
+          "pr:5523"
+        ],
+        "joined_in": "per-session-join-batch-8b"
       }
     },
     {
@@ -14359,6 +14441,197 @@
         "branch": "reconcile/master-staging-scope-20261124-final",
         "head_sha": "f64dada2de7fc1075f9e7ca627534d75dbc227c2",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5844"
+      }
+    },
+    {
+      "id": "pr:5957",
+      "type": "pr",
+      "label": "Engineering toolchain activation",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5957",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "feat/engineering-toolchain-activation",
+        "head_sha": "39dca36d43038f658a7716b46b2d60cc2a397115",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5957"
+      }
+    },
+    {
+      "id": "pr:5840",
+      "type": "pr",
+      "label": "Hackathon Teammate Portal",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5840",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "feat/hackathon-desk-full-20261124",
+        "head_sha": "1aa858a9766c126835e946c3af6b198ee743b924",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5840"
+      }
+    },
+    {
+      "id": "pr:5472",
+      "type": "pr",
+      "label": "Programmatic branch reconciliation registry",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "branch": "feat/branch-reconciliation-registry-2026-11-15",
+        "head_sha": "ddaa9f11b5251978be7858e37f6562263bdeb641",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472"
+      }
+    },
+    {
+      "id": "pr:5474",
+      "type": "pr",
+      "label": "BRR QDesk integration draft",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": false,
+        "draft": true,
+        "mergeable": null,
+        "branch": "feat/que-branch-reconciliation-integration-2026-11-15",
+        "head_sha": "28ea6b58dec9f91a1f182ff8fa6030e11c749901",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474"
+      }
+    },
+    {
+      "id": "pr:5523",
+      "type": "pr",
+      "label": "BRR QDesk integration",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "mergeable": null,
+        "branch": "feat/que-brr-clean-integration-2026-11-16",
+        "head_sha": "57522dd0e672b58e7d6ef1fb3ff0ee00650785cb",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523"
+      }
+    },
+    {
+      "id": "issue:5552",
+      "type": "issue",
+      "label": "BRR companion: Regression Check Suite + feature-progress mapping",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5552",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5552"
+      }
+    },
+    {
+      "id": "issue:5605",
+      "type": "issue",
+      "label": "Classifier stack BRR / Regression / Temporal / HindSight data layers",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5605",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5605"
+      }
+    },
+    {
+      "id": "issue:5640",
+      "type": "issue",
+      "label": "Wire BRR + commits + Regressions + comment/context graph",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5640",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5640"
+      }
+    },
+    {
+      "id": "issue:5880",
+      "type": "issue",
+      "label": "QUE repo search/findability upgrade",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5880",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5880"
+      }
+    },
+    {
+      "id": "branch:feat/trigger-workflow-registry-generator",
+      "type": "branch",
+      "label": "feat/trigger-workflow-registry-generator",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/feat/trigger-workflow-registry-generator",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "head_sha": "a4bb5070e82b0823635828643331065bd13f3eb2",
+        "ahead_of_master": 75,
+        "behind_master": 19076,
+        "comparison_base": "master",
+        "comparison_observed_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "commit:a4bb5070e82b0823635828643331065bd13f3eb2",
+      "type": "commit",
+      "label": "merge: sync workflow registry branch with latest master",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/a4bb5070e82b0823635828643331065bd13f3eb2",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "a4bb5070e82b0823635828643331065bd13f3eb2",
+        "message": "merge: sync workflow registry branch with latest master",
+        "ancestor_of_master": false,
+        "master_comparison": {
+          "ahead": 75,
+          "behind": 19076
+        }
+      }
+    },
+    {
+      "id": "task:parent-session-hackathon-teammate-portal-2026-11-27",
+      "type": "task",
+      "label": "Parent session reference — Hackathon Teammate Portal (2026-11-27)",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "reference_kind": "parent-session",
+        "session_title": "Hackathon Teammate Portal",
+        "date": "2026-11-27",
+        "session_uuid": null,
+        "census_node_unresolved": true,
+        "reason": "Supplied parent title/date; exact census row and UUID remain unresolved."
       }
     }
   ],
@@ -24084,6 +24357,190 @@
       "confidence": "verified",
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5844",
       "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-089",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Engineering taxonomy and toolchain implementation delivered in PR #5957; live PR OPEN/unmerged, non-draft, mergeable=false at 39dca36d43038f658a7716b46b2d60cc2a397115; eight gates remain queued."
+    },
+    {
+      "source": "session:census-tab-h-089",
+      "target": "pr:5957",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5957",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-090",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Implementation and published preview exist; PR #5840 live OPEN/unmerged, non-draft, mergeable=false at 1aa858a9766c126835e946c3af6b198ee743b924; user review/approval of plan and UX remains pending."
+    },
+    {
+      "source": "session:census-tab-h-090",
+      "target": "pr:5840",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5840",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-091",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Workflow registry generator/reconciliation committed on verified branch feat/trigger-workflow-registry-generator at a4bb5070e82b0823635828643331065bd13f3eb2; no PR; current master comparison 75 ahead / 19076 behind."
+    },
+    {
+      "source": "session:census-tab-h-091",
+      "target": "branch:feat/trigger-workflow-registry-generator",
+      "type": "implemented-on",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/feat/trigger-workflow-registry-generator",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-092",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Read-only review and documentation proposal complete; no repository writes or PR; explicit authorization and writable refTemplates destination remain pending."
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "status:incomplete@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "BRR semantic reuse investigation complete; semantic contract equivalence unverified, architecture choice pending, implementation unstarted; session reached MAX-LENGTH."
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5472",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5474",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5523",
+      "type": "spawned",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "issue:5552",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5552",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "issue:5605",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5605",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "issue:5640",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5640",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "issue:5880",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5880",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5472",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5474",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "pr:5523",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "branch:feat/trigger-workflow-registry-generator",
+      "target": "commit:a4bb5070e82b0823635828643331065bd13f3eb2",
+      "type": "implemented-on",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/a4bb5070e82b0823635828643331065bd13f3eb2",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-091",
+      "target": "session:census-tab-h-114",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/chatgpt/session-correlation/docs/ops/CHATGPT-SESSION-CORRELATIONS.md",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent: Design Workflow HUD, Nov 27."
+    },
+    {
+      "source": "session:census-tab-h-093",
+      "target": "session:census-tab-h-090",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0a6273-6010-83e8-9590-d32703cb3b52",
+      "observed_at": "2026-12-09",
+      "evidence": "Explicit parent session supplied for this child branch."
+    },
+    {
+      "source": "session:census-tab-h-090",
+      "target": "task:parent-session-hackathon-teammate-portal-2026-11-27",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": null,
+      "observed_at": "2026-12-09",
+      "evidence": "Parent title/date supplied; exact census identity unresolved."
     }
   ],
   "adjacency": {
@@ -28645,7 +29102,12 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5957",
         "confidence": "verified"
       }
     ],
@@ -28657,7 +29119,17 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5840",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "task:parent-session-hackathon-teammate-portal-2026-11-27",
         "confidence": "verified"
       }
     ],
@@ -28669,7 +29141,17 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "implemented-on",
+        "target": "branch:feat/trigger-workflow-registry-generator",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-114",
         "confidence": "verified"
       }
     ],
@@ -28681,7 +29163,7 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
         "confidence": "verified"
       }
     ],
@@ -28693,7 +29175,62 @@
       },
       {
         "type": "classified-as",
-        "target": "status:unknown@2026-12-08",
+        "target": "status:incomplete@2026-12-09",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5472",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5474",
+        "confidence": "verified"
+      },
+      {
+        "type": "spawned",
+        "target": "pr:5523",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5552",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5605",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5640",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "issue:5880",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5472",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5474",
+        "confidence": "verified"
+      },
+      {
+        "type": "related-to",
+        "target": "pr:5523",
+        "confidence": "verified"
+      },
+      {
+        "type": "branched-from",
+        "target": "session:census-tab-h-090",
         "confidence": "verified"
       }
     ],
@@ -33603,6 +34140,13 @@
         "target": "pr:5759",
         "confidence": "verified",
         "evidence": "Merged source-scoped identity integration landed on the #5759 catalogue branch; #5759 remains open."
+      }
+    ],
+    "branch:feat/trigger-workflow-registry-generator": [
+      {
+        "type": "implemented-on",
+        "target": "commit:a4bb5070e82b0823635828643331065bd13f3eb2",
+        "confidence": "verified"
       }
     ]
   }

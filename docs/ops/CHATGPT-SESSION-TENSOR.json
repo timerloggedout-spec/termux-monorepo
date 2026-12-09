@@ -590,7 +590,14 @@
       "issue:5880",
       "pr:5472",
       "pr:5474",
-      "pr:5523"
+      "pr:5523",
+      "issue:5810",
+      "issue:5825",
+      "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+      "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+      "pr:5830",
+      "pr:5725",
+      "pr:5823"
     ],
     "status": [
       "open",
@@ -4578,90 +4585,6 @@
         "session:census-tab-h-167",
         "session:census-tab-h-141"
       ]
-    },
-    {
-      "session": "session:census-tab-h-158",
-      "artifact": null,
-      "title": "Add Bixberry Reverse Engineering",
-      "date": "2026-11-23",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
-    },
-    {
-      "session": "session:census-tab-h-159",
-      "artifact": null,
-      "title": "Build Change Watcher",
-      "date": "2026-11-23",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
-    },
-    {
-      "session": "session:census-tab-h-160",
-      "artifact": null,
-      "title": "Assess Repository Learnings",
-      "date": "2026-11-23",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
-    },
-    {
-      "session": "session:census-tab-h-161",
-      "artifact": null,
-      "title": "Diagnose registration status",
-      "date": "2026-11-23",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
-    },
-    {
-      "session": "session:census-tab-h-162",
-      "artifact": null,
-      "title": "Inspect Invisible Characters",
-      "date": "2026-11-23",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
-    },
-    {
-      "session": "session:census-tab-h-163",
-      "artifact": null,
-      "title": "New chat",
-      "date": "2026-11-23",
-      "occurrence": 3,
-      "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
-      },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
     },
     {
       "session": "session:census-tab-h-164",
@@ -9491,6 +9414,223 @@
         "pr:5831",
         "session:census-tab-h-141"
       ]
+    },
+    {
+      "session": "session:census-tab-h-158",
+      "artifact": "issue:5810",
+      "title": "Add Bixberry Reverse Engineering",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+      "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+      "actual_session_title": "Add Bixberry Reverse Engineering",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 03:37",
+      "related_artifacts": [
+        "issue:5825",
+        "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+        "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+      ]
+    },
+    {
+      "session": "session:census-tab-h-158",
+      "artifact": "issue:5825",
+      "title": "Add Bixberry Reverse Engineering",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+      "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+      "actual_session_title": "Add Bixberry Reverse Engineering",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 03:37",
+      "related_artifacts": [
+        "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+        "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+      ]
+    },
+    {
+      "session": "session:census-tab-h-158",
+      "artifact": "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+      "title": "Add Bixberry Reverse Engineering",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+      "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+      "actual_session_title": "Add Bixberry Reverse Engineering",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 03:37",
+      "related_artifacts": [
+        "issue:5825",
+        "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7"
+      ]
+    },
+    {
+      "session": "session:census-tab-h-158",
+      "artifact": "commit:413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+      "title": "Add Bixberry Reverse Engineering",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Read-only Reverse Engineering intake for Bixberry ai.bixberry.app (CLOUDSQUAD, UAB). Issue #5810 OPEN target-brief; APK-XREF issue #5825 OPEN apk-xref, intake queued. Master commit 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 adds refTemplates/00_Index/EXTERNAL-RE-TARGETS.md; commit 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 updates refTemplates/00_Index/README.md. Both exact commits fetched, changed paths verified, ancestors of master, and both files re-fetched with Bixberry references. Ordered source-list repair flows from request form through intake parser to repeated --source runner arguments; lizzyondroid added to forms/registry; docs/tests updated. Source repository unidentified; workflow queued; passing regression-test execution unverified; no APK/reverse-engineering execution.",
+      "session_uuid": "6b04256f-66cc-83e8-9f1e-854cff4ff80f",
+      "actual_session_title": "Add Bixberry Reverse Engineering",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 03:37",
+      "related_artifacts": [
+        "issue:5825",
+        "commit:0e0ea7491269516dfcc2c5b0b5e1ef61f996b583"
+      ]
+    },
+    {
+      "session": "session:census-tab-h-159",
+      "artifact": "pr:5830",
+      "title": "Build Change Watcher",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "basis": "Product Intelligence Watcher and shared upstream event pipeline design complete; PR #5830 OPEN/unmerged. Eleven intelligence categories, deterministic-first classifier with selective bounded LLM escalation, source-to-surface impact routing, seven operating stages, initial source cohort, cost controls and CCEL-007 registration. Five classifier strategies; cascaded hybrid E is working hypothesis; DoE compares on one historical changelog corpus using cost per correctly identified actionable change. Executable gates and runtime collection/classification remain pending; next deterministic adapters/classifier then T0–T4.",
+      "session_uuid": "6b050362-b4e4-83e8-91c9-d83882b9908d",
+      "actual_session_title": "Build Change Watcher",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 19:25",
+      "related_artifacts": []
+    },
+    {
+      "session": "session:census-tab-h-160",
+      "artifact": null,
+      "title": "Assess Repository Learnings",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "basis": "Riemann Hypothesis fork architecture assessment complete in-chat; no repo changes or PR. Adopt verification/research methodology as external reference; decline whole-project or mathematical import. Seven lessons: independent specs, proof checking, immutable provenance, dependency pinning, adversarial isolation, large-scale compilation, scientific claim discipline. Develop Proof Assurance Engine with six adapters plus claim ledger, reproducible runner, formal verification skill and independent reviewer tournament. Original mathematical submission has no stated license; Formal Conjectures declarations Apache 2.0; source import requires license care.",
+      "session_uuid": "6b046c9c-cbec-83e8-bfc4-9db1edef0e3a",
+      "actual_session_title": "Assess Repository Learnings",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 08:42",
+      "related_artifacts": []
+    },
+    {
+      "session": "session:census-tab-h-161",
+      "artifact": "pr:5725",
+      "title": "Diagnose registration status",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "basis": "Lablab Agent Stack 48 registration diagnosis complete in-chat; no file changes, workflow dispatch or enrollment. Related PR #5725 OPEN/unmerged, mergeable=false; C13 candidate not_started, submission none. OSINT watcher is monitoring only; registration-monikers is identity bookkeeping. QUE rule sits in template accept_mode=shadow; runtime does not load it. C13 conflicts with Digital Promise RFP C13. Corrected path: repo-native QUE-to-LabLab executor, dedicated adapter, checkpoints/idempotency, quota admission, authoritative confirmation. No registration submitted or confirmed.",
+      "session_uuid": "6b045dd4-474c-83e8-96e2-07f96b1aba3b",
+      "actual_session_title": "Diagnose registration status",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 07:37",
+      "related_artifacts": []
+    },
+    {
+      "session": "session:census-tab-h-162",
+      "artifact": "pr:5823",
+      "title": "Inspect Invisible Characters",
+      "date": "2026-11-23",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "basis": "DERP competing v0.1 specs and discovery entrance delivered in draft PR #5823 OPEN/unmerged/draft. Published llms.txt and llms-full.txt inspected; conventional Markdown, no active zero-width marker scheme. Surface/Obfuscation/d3pi-p layers; SPEC-A invisible clue envelopes, SPEC-B visible-first leetspeak/rePointer grammar, decision matrix, registry, entrance architecture, wiki and README gateway. Visible links remain independently usable; markers resolve deterministically; marker removal preserves visible reference. Parser, fixtures, resolver, public entrance and accessibility work pending. Related to row 152 DerpWiki.",
+      "session_uuid": "6b045054-a61c-83e8-93a2-7cbba64caa50",
+      "actual_session_title": "Inspect Invisible Characters",
+      "title_variant": null,
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 06:40",
+      "related_artifacts": [
+        "session:census-tab-h-152"
+      ]
+    },
+    {
+      "session": "session:census-tab-h-163",
+      "artifact": null,
+      "title": "New chat",
+      "date": "2026-11-23",
+      "occurrence": 3,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
+      },
+      "basis": "New chat occurrence 3; actual title is the full Devpost PICO kickoff/Unity+Android workshop post. PICO Space Program event verified; Android/Kotlin and Unity/C# tracks, emulator support, $50k pool/$10k top prize. Registration open but account unregistered. Google Calendar kickoff entry created for Nov 24 10 AM–12 PM PT with 24h/1h reminders. TinyFish automation panel open; registration started but incomplete. Participation unconfirmed. wagerBook.html is read-only projection; no canonical wagerbook update. Pipeline diagnostics/upgrades incomplete. Related rows 135, 137, 155.",
+      "session_uuid": "6b045744-f858-83e8-8d80-5fb34da95d4a",
+      "actual_session_title": "Another @Devpost Hackathons Discord post: <@&1285657850156159046> | Build with AI Kickoff + Unity & Android Track Crash Course Tomorrow is the PICO Space Program kickoff, and you can leave with your first spatial app running in the emulator. No headset needed!! Here's the plan: a live kickoff, then a workshop for each track, then open Q&A. Never built for PICO? Start here, the workshops show you how to build with an AI coding agent. When: Tue, Nov 24, 10 AM to 12 PM PT (1 to 3 PM ET) Agenda: 10:00 AM PT: kickoff on the tracks, prizes, judging, resources and team formation 10:30 AM PT: Android workshop, Your First Spatial App with an AI Coworker 11:05 AM PT: Unity workshop, Bring Your Unity Skills to PICO 11:40 AM PT: open Q&A Format: virtual, hosted by SensAI Hackademy with Devpost Register: https://luma.com/g2wipwwq Add it && ensure we're participating. There are existing lanes that are designed to do this; diagnostics && upgrades please [check observation pipelines etc] Our wagerBook.html has several events requiring update.",
+      "title_variant": "List title \"New chat\" is un-generated; actual first-user-turn title: Another @Devpost Hackathons Discord post: <@&1285657850156159046> | Build with AI Kickoff + Unity & Android Track Crash Course Tomorrow is the PICO Space Program kickoff, and you can leave with your first spatial app running in the emulator. No headset needed!! Here's the plan: a live kickoff, then a workshop for each track, then open Q&A. Never built for PICO? Start here, the workshops show you how to build with an AI coding agent. When: Tue, Nov 24, 10 AM to 12 PM PT (1 to 3 PM ET) Agenda: 10:00 AM PT: kickoff on the tracks, prizes, judging, resources and team formation 10:30 AM PT: Android workshop, Your First Spatial App with an AI Coworker 11:05 AM PT: Unity workshop, Bring Your Unity Skills to PICO 11:40 AM PT: open Q&A Format: virtual, hosted by SensAI Hackademy with Devpost Register: https://luma.com/g2wipwwq Add it && ensure we're participating. There are existing lanes that are designed to do this; diagnostics && upgrades please [check observation pipelines etc] Our wagerBook.html has several events requiring update.",
+      "first_turn_date": "2026-11-23",
+      "first_turn_time": "2026-11-23 07:10",
+      "related_artifacts": [
+        "session:census-tab-h-135",
+        "session:census-tab-h-137",
+        "session:census-tab-h-155"
+      ]
     }
   ],
   "scoring_cube": {
@@ -9679,9 +9819,19 @@
       "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains open/unmerged.",
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #47 / generation #45; six UUID joins; PR #5743/#5816/#5831 live states re-fetched."
+    },
+    {
+      "tab": "Per-session joins Batch 12c",
+      "task": "Nov 23 per-session joins; census rows 158–163",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 3,
+      "artifact_scope": "Append-only update to three central correlation artifacts; PR #6080 remains OPEN/unmerged.",
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #48 / generation #46; six UUID joins; Bixberry master commits and refTemplates files verified; live PR #5830/#5725/#5823 re-fetched."
     }
   ],
-  "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #45 / generation #43. GitHub-side reviewer limits are separate.",
+  "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #48 / generation #46. GitHub-side PR mergeability/reviewer constraints are separate.",
   "execution_events": [
     {
       "tab": "A",
@@ -9763,6 +9913,18 @@
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "provenance": "Firsthand session UUIDs/details and live GitHub PR metadata."
+    },
+    {
+      "tab": "Batch 12c",
+      "event": "6 Nov 23 session joins reconciled",
+      "count": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "date_corrections": 0,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "provenance": "Firsthand UUID/session evidence; live PR and issue metadata; full-SHA master commit ancestry and refTemplates file verification."
     }
   ],
   "request_count_summary": {
@@ -9789,27 +9951,28 @@
       "Per-session joins Batch 11a": 1,
       "Per-session joins Batch 11b": 1,
       "Per-session joins Batch 12a": 1,
-      "Per-session joins Batch 12b": 1
+      "Per-session joins Batch 12b": 1,
+      "Per-session joins Batch 12c": 1
     },
-    "total": 47,
+    "total": 48,
     "unit": "ChatGPT sends",
-    "generations_total": 45,
-    "provenance": "Operator-verified fleet send #47 / generation #45; Batch 12b adds six joins and one first-turn date correction across the three central ledger artifacts; no ChatGPT quota/limit notice observed.",
+    "generations_total": 46,
+    "provenance": "Operator-verified fleet send #48 / generation #46; Batch 12c adds six joins across the three central ledger artifacts; no ChatGPT quota/limit notice observed.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 46,
-    "pre_current_generations": 44,
+    "pre_current_total_sends": 47,
+    "pre_current_generations": 45,
     "estimates": null,
-    "prior_cumulative_sends": 46,
-    "prior_cumulative_generations": 44,
-    "cumulative_after_current_sends": 47,
-    "cumulative_after_current_generations": 45,
-    "current_request_send_number": 47,
-    "current_request_generation_number": 45
+    "prior_cumulative_sends": 47,
+    "prior_cumulative_generations": 45,
+    "cumulative_after_current_sends": 48,
+    "cumulative_after_current_generations": 46,
+    "current_request_send_number": 48,
+    "current_request_generation_number": 46
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -9819,11 +9982,11 @@
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 16,
-      "COMPLETE-UNLANDED": 54,
-      "INCOMPLETE": 36,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 58,
+      "INCOMPLETE": 37,
       "RENDER-BLOCKED": 33,
-      "UNKNOWN": 361
+      "UNKNOWN": 355
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -9832,7 +9995,7 @@
       "max_length": 1
     },
     "phase5_expansion": "6 fleet sends / 5 generations; Wager max-length send produced no generation",
-    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #47 / generation #45.",
+    "quota_notice": "No ChatGPT quota/limit notice observed through fleet send #48 / generation #46.",
     "walls": {
       "temporary_chat_load_limit": [
         "Thinking Styles",
@@ -9858,7 +10021,7 @@
     },
     "tab_h_census": {
       "census_id": "census:tab-h-500",
-      "snapshot_at": "2026-12-09T07:24:00Z",
+      "snapshot_at": "2026-12-09T08:30:00Z",
       "count": 500,
       "date_range": {
         "start": "2026-09-22",
@@ -9870,16 +10033,16 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 139,
+      "known_classifications": 145,
       "classification_counts": {
-        "COMPLETE-LANDED": 16,
-        "COMPLETE-UNLANDED": 54,
-        "INCOMPLETE": 36,
+        "COMPLETE-LANDED": 17,
+        "COMPLETE-UNLANDED": 58,
+        "INCOMPLETE": 37,
         "RENDER-BLOCKED": 33,
-        "UNKNOWN": 361
+        "UNKNOWN": 355
       },
-      "unknown_count": 361,
-      "unknown_basis": "Title/date census establishes existence; 373 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+      "unknown_count": 355,
+      "unknown_basis": "Title/date census establishes existence; 355 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "jules_harvest": {
         "count": 417,
         "scope": "separate corpus"
@@ -9887,11 +10050,11 @@
       "source": "Owner-verified project-home-page count; per-month queries; reference count",
       "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
       "excluded_august_count": 0,
-      "latest_join_batch": "per-session-join-batch-12b",
+      "latest_join_batch": "per-session-join-batch-12c",
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 1,
-      "date_corrections": 1
+      "corrections": 0,
+      "date_corrections": 0
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -9918,105 +10081,112 @@
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-11-20_to_2026-11-23_batch-12b",
+      "date": "2026-11-23_batch-12c",
       "observed_snapshot": "2026-12-09",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 1,
-      "date_corrections": 1,
+      "corrections": 0,
+      "date_corrections": 0,
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 16,
-        "COMPLETE-UNLANDED": 54,
-        "INCOMPLETE": 36,
+        "COMPLETE-LANDED": 17,
+        "COMPLETE-UNLANDED": 58,
+        "INCOMPLETE": 37,
         "RENDER-BLOCKED": 33,
-        "UNKNOWN": 361
+        "UNKNOWN": 355
       },
-      "batch12b": {
+      "batch12c": {
         "date": "2026-11-23_next_6_of_42",
         "joins": 6,
         "newly_joined": 6,
         "duplicate_joins": 0,
-        "corrections": 1,
-        "date_corrections": 1,
+        "corrections": 0,
+        "date_corrections": 0,
         "classification_corrections": 0,
         "additional_census_sessions": 0,
         "classification_counts": {
-          "COMPLETE-LANDED": 0,
-          "COMPLETE-UNLANDED": 2,
+          "COMPLETE-LANDED": 1,
+          "COMPLETE-UNLANDED": 4,
           "INCOMPLETE": 1,
-          "RENDER-BLOCKED": 3,
+          "RENDER-BLOCKED": 0,
           "UNKNOWN": 0
         }
       },
       "live_prs": [
         {
-          "artifact": "pr:5743",
-          "number": 5743,
-          "title": "feat(linguist): register playful language lanes and profile switch",
+          "artifact": "pr:5830",
+          "number": 5830,
+          "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
+          "branch": "feat/upstream-intelligence-pipeline"
+        },
+        {
+          "artifact": "pr:5725",
+          "number": 5725,
+          "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
+          "branch": "feat/agent-stack-48-intake"
+        },
+        {
+          "artifact": "pr:5823",
+          "number": 5823,
+          "title": "DERP language: competing v0.1 specs and discovery entrance",
           "state": "open",
           "merged": false,
           "draft": true,
-          "mergeable": false,
-          "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0",
-          "branch": "feat/linguist-derpwiki-public-obfuscation"
-        },
-        {
-          "artifact": "pr:5816",
-          "number": 5816,
-          "title": "fix(providers): reconcile AgentRouter and UnoRouter observation",
-          "state": "open",
-          "merged": false,
-          "draft": false,
-          "mergeable": false,
-          "head_sha": "f8a48ae79289b824b7c8c2148fa1a37a7e8b1950",
-          "branch": "fix/agentrouter-unorouter-observability-20261123"
-        },
-        {
-          "artifact": "pr:5831",
-          "number": 5831,
-          "title": "feat(mesh): meter Docker Hub pull quota for self-hosted workers",
-          "state": "open",
-          "merged": false,
-          "draft": false,
-          "mergeable": false,
-          "head_sha": "a72a817b11b69774ff55edb268686c2667ac5950",
-          "branch": "mesh/docker-hub-quota-checks"
+          "mergeable": true,
+          "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
+          "branch": "feat/derp-language-spec-v0.1"
         }
       ],
-      "date_correction": {
-        "row": 152,
-        "from": "2026-11-23",
-        "to": "2026-11-20",
-        "first_turn": "2026-11-20 14:55"
-      }
+      "verified_master_commits": [
+        {
+          "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+          "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
+          "master_ancestor": true
+        },
+        {
+          "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+          "path": "refTemplates/00_Index/README.md",
+          "master_ancestor": true
+        }
+      ]
     },
     "latest_request_accounting": {
-      "fleet_send": 47,
-      "generation": 45,
-      "cumulative_sends": 47,
-      "cumulative_generations": 45,
+      "fleet_send": 48,
+      "generation": 46,
+      "cumulative_sends": 48,
+      "cumulative_generations": 46,
       "quota_notice": "none observed"
     },
-    "known_classifications": 139,
-    "unknown_count": 361,
+    "known_classifications": 145,
+    "unknown_count": 355,
     "request_counts": {
       "status": "corrected-operator-log",
-      "provenance": "user-verified",
+      "provenance": "User-verified fleet send #48 / generation #46.",
       "requests_by_tab": {
         "Per-session joins Batch 12a": 1,
-        "Per-session joins Batch 12b": 1
+        "Per-session joins Batch 12b": 1,
+        "Per-session joins Batch 12c": 1
       },
-      "pre_current_request_total": 46,
+      "pre_current_request_total": 47,
       "current_request": 1,
-      "cumulative_total": 47,
-      "generations_pre_current": 44,
-      "generations_cumulative": 45,
+      "cumulative_total": 48,
+      "generations_pre_current": 45,
+      "generations_cumulative": 46,
       "current_generation": 1,
-      "current_fleet_send": 47,
-      "current_generation_number": 45,
+      "current_fleet_send": 48,
+      "current_generation_number": 46,
       "unit": "ChatGPT sends / generations"
     }
   },
@@ -10314,10 +10484,10 @@
     "tab_h_census": "Tab H verified 500-session MonoRepo project census appended; 25 existing classifications preserved; 475 UNKNOWN; Jules 417 is a separate corpus.",
     "tab_h_request_count": "Phase 5 end: 26 sends / 25 generations. Tab H: send #27 / generation #26. Cumulative after Tab H: 27 sends / 26 generations.",
     "per_session_join_batch_1": "20 UUID joins for Dec 8, 2026: 9 newly joined, 11 duplicate joins; final class totals 17/8/4/5/466; 466 UNKNOWN.",
-    "quota_note": "No ChatGPT quota/limit notice appeared during per-session join Batches 2–3. Operator-verified cumulative request count: 30 sends / 29 generations.",
+    "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #48 / generation #46. GitHub-side PR mergeability/reviewer constraints are separate.",
     "per_session_join_batches_2_3": "11 UUID joins for Dec 6 and Dec 5: 10 newly joined, 1 duplicate join, 1 correction; live PR state and direct master ancestry adjudicated.",
     "per_session_join_batches_5b_6": "17 joins: 11 newly joined, 6 duplicate joins, 5 corrections, 0 additional census sessions. Live-state-adjusted final census 12/26/11/16/435; all 17 UUIDs stored in Markdown, graph and tensor.",
-    "latest_request_accounting": "Fleet send #47 / generation #45; cumulative 47 sends / 45 generations; no ChatGPT quota/limit notice observed.",
+    "latest_request_accounting": "Fleet send #48 / generation #46; cumulative 48 sends / 46 generations; no ChatGPT quota/limit notice observed.",
     "requalification_correction": "Row 56 / Requalification Evidence Plan UUID 6b11c55d-78a4-83e8-90e6-fcd5e5beaa75 corrected INCOMPLETE → COMPLETE-UNLANDED: full plan delivered in-chat; execution and qualification unstarted; 0 probes, $0 Baseten spend, 0 observations; no repository landing.",
     "per_session_join_batch_7": "Nov 30 Batch 7: 17 newly joined, 0 duplicate joins, 0 additional census sessions; live-state-adjusted batch 3/7/4/3. Requalification row 56 was corrected in the preceding first commit. Final census 15/34/14/19/418.",
     "pr6080_scope_audit": "This continuation's commits touch only CHATGPT-SESSION-CORRELATIONS.md, CHATGPT-SESSION-GRAPH.json, and CHATGPT-SESSION-TENSOR.json. PR #6080's fourth changed file, docs/ops/PR-5008-MONITOR-2026-12-08.md, predates this continuation and remains unchanged.",
@@ -10334,11 +10504,13 @@
     "batch10b_graph_correction": "Row 132 classified-as edge evidence corrected to match tensor and latest post-commit live Moneyball PR #73 metadata: OPEN/unmerged/mergeability=true.",
     "per_session_join_batch_12a": "Nov 23 Batch 12a: rows 146–151; 6 new UUID joins, 0 duplicates, 0 date/classification corrections, 0 additional census sessions. Batch tally 1/2/2/1; final census 16/52/35/30/367. OSx four metadata files verified on master; PR #5839/#5838/#5793 re-fetched open/unmerged.",
     "per_session_join_batch_12b": "Nov 23 Batch 12b: rows 152–157; six new UUID joins, zero duplicates, one date correction (row 152 Nov 23→Nov 20), zero classification corrections, zero additional census sessions. Batch tally 0/2/1/3; final census 16/54/36/33/361. Live PR #5743/#5816/#5831 re-fetched OPEN/unmerged.",
-    "batch12b_date_correction": "Row 152 DerpWiki Repository Status first turn Fri Nov 20 2026 2:55 PM; census date corrected from Nov 23 last-updated block to Nov 20."
+    "batch12b_date_correction": "Row 152 DerpWiki Repository Status first turn Fri Nov 20 2026 2:55 PM; census date corrected from Nov 23 last-updated block to Nov 20.",
+    "per_session_join_batch_12c": "Nov 23 Batch 12c: rows 158–163; six new UUID joins, zero duplicates, zero date/classification corrections, zero additional census sessions. Batch tally 1/4/1/0. Final census 17/58/37/33/355. Bixberry commits 0e0ea749 and 413ea87c plus both refTemplates paths verified on master; live PR #5830/#5725/#5823 re-fetched.",
+    "batch12c_master_verification": "Bixberry commits 0e0ea7491269516dfcc2c5b0b5e1ef61f996b583 and 413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7 are ancestors of master; refTemplates/00_Index/EXTERNAL-RE-TARGETS.md and refTemplates/00_Index/README.md re-fetched with Bixberry references."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
-    "snapshot_at": "2026-12-09T07:24:00Z",
+    "snapshot_at": "2026-12-09T08:30:00Z",
     "count": 500,
     "date_range": {
       "start": "2026-09-22",
@@ -10350,16 +10522,16 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 139,
+    "known_classifications": 145,
     "classification_counts": {
-      "COMPLETE-LANDED": 16,
-      "COMPLETE-UNLANDED": 54,
-      "INCOMPLETE": 36,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 58,
+      "INCOMPLETE": 37,
       "RENDER-BLOCKED": 33,
-      "UNKNOWN": 361
+      "UNKNOWN": 355
     },
-    "unknown_count": 361,
-    "unknown_basis": "Title/date census establishes existence; 373 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
+    "unknown_count": 355,
+    "unknown_basis": "Title/date census establishes existence; 355 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
       "scope": "separate corpus"
@@ -10367,11 +10539,11 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-12b",
+    "latest_join_batch": "per-session-join-batch-12c",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
-    "date_corrections": 1
+    "corrections": 0,
+    "date_corrections": 0
   },
   "request_count_updates": [
     {
@@ -10706,89 +10878,116 @@
         "generations": 45
       },
       "provenance": "User-supplied fleet send #47 / generation #45."
+    },
+    {
+      "after_tab": "Per-session joins Batch 12c",
+      "total": 48,
+      "unit": "ChatGPT sends",
+      "generations_total": 46,
+      "prior_cumulative": {
+        "sends": 47,
+        "generations": 45
+      },
+      "current_request": {
+        "send_number": 48,
+        "generation_number": 46,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 48,
+        "generations": 46
+      },
+      "provenance": "User-supplied fleet send #48 / generation #46."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-20_to_2026-11-23_batch-12b",
+    "date": "2026-11-23_batch-12c",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 1,
-    "date_corrections": 1,
+    "corrections": 0,
+    "date_corrections": 0,
     "classification_corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
-      "COMPLETE-LANDED": 16,
-      "COMPLETE-UNLANDED": 54,
-      "INCOMPLETE": 36,
+      "COMPLETE-LANDED": 17,
+      "COMPLETE-UNLANDED": 58,
+      "INCOMPLETE": 37,
       "RENDER-BLOCKED": 33,
-      "UNKNOWN": 361
+      "UNKNOWN": 355
     },
-    "batch12b": {
+    "batch12c": {
       "date": "2026-11-23_next_6_of_42",
       "joins": 6,
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 1,
-      "date_corrections": 1,
+      "corrections": 0,
+      "date_corrections": 0,
       "classification_corrections": 0,
       "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 0,
-        "COMPLETE-UNLANDED": 2,
+        "COMPLETE-LANDED": 1,
+        "COMPLETE-UNLANDED": 4,
         "INCOMPLETE": 1,
-        "RENDER-BLOCKED": 3,
+        "RENDER-BLOCKED": 0,
         "UNKNOWN": 0
       }
     },
     "live_prs": [
       {
-        "artifact": "pr:5743",
-        "number": 5743,
-        "title": "feat(linguist): register playful language lanes and profile switch",
+        "artifact": "pr:5830",
+        "number": 5830,
+        "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
+        "branch": "feat/upstream-intelligence-pipeline"
+      },
+      {
+        "artifact": "pr:5725",
+        "number": 5725,
+        "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
+        "branch": "feat/agent-stack-48-intake"
+      },
+      {
+        "artifact": "pr:5823",
+        "number": 5823,
+        "title": "DERP language: competing v0.1 specs and discovery entrance",
         "state": "open",
         "merged": false,
         "draft": true,
-        "mergeable": false,
-        "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0",
-        "branch": "feat/linguist-derpwiki-public-obfuscation"
-      },
-      {
-        "artifact": "pr:5816",
-        "number": 5816,
-        "title": "fix(providers): reconcile AgentRouter and UnoRouter observation",
-        "state": "open",
-        "merged": false,
-        "draft": false,
-        "mergeable": false,
-        "head_sha": "f8a48ae79289b824b7c8c2148fa1a37a7e8b1950",
-        "branch": "fix/agentrouter-unorouter-observability-20261123"
-      },
-      {
-        "artifact": "pr:5831",
-        "number": 5831,
-        "title": "feat(mesh): meter Docker Hub pull quota for self-hosted workers",
-        "state": "open",
-        "merged": false,
-        "draft": false,
-        "mergeable": false,
-        "head_sha": "a72a817b11b69774ff55edb268686c2667ac5950",
-        "branch": "mesh/docker-hub-quota-checks"
+        "mergeable": true,
+        "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
+        "branch": "feat/derp-language-spec-v0.1"
       }
     ],
-    "date_correction": {
-      "row": 152,
-      "from": "2026-11-23",
-      "to": "2026-11-20",
-      "first_turn": "2026-11-20 14:55"
-    }
+    "verified_master_commits": [
+      {
+        "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+        "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
+        "master_ancestor": true
+      },
+      {
+        "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+        "path": "refTemplates/00_Index/README.md",
+        "master_ancestor": true
+      }
+    ]
   },
   "latest_request_accounting": {
-    "fleet_send": 47,
-    "generation": 45,
-    "cumulative_sends": 47,
-    "cumulative_generations": 45,
+    "fleet_send": 48,
+    "generation": 46,
+    "cumulative_sends": 48,
+    "cumulative_generations": 46,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -11330,6 +11529,88 @@
         "to": "2026-11-20",
         "first_turn": "2026-11-20 14:55"
       }
+    },
+    {
+      "date": "2026-11-23_batch-12c",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "date_corrections": 0,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 17,
+        "COMPLETE-UNLANDED": 58,
+        "INCOMPLETE": 37,
+        "RENDER-BLOCKED": 33,
+        "UNKNOWN": 355
+      },
+      "batch12c": {
+        "date": "2026-11-23_next_6_of_42",
+        "joins": 6,
+        "newly_joined": 6,
+        "duplicate_joins": 0,
+        "corrections": 0,
+        "date_corrections": 0,
+        "classification_corrections": 0,
+        "additional_census_sessions": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 1,
+          "COMPLETE-UNLANDED": 4,
+          "INCOMPLETE": 1,
+          "RENDER-BLOCKED": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "live_prs": [
+        {
+          "artifact": "pr:5830",
+          "number": 5830,
+          "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "85d784c435535fecf8925ccaf7fdbf5e8ea1b4d0",
+          "branch": "feat/upstream-intelligence-pipeline"
+        },
+        {
+          "artifact": "pr:5725",
+          "number": 5725,
+          "title": "feat(challenge): ingest Agent Stack 48 as candidate C13",
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": false,
+          "head_sha": "e91a77657900cdc5fbd63c1ee633b3626889de31",
+          "branch": "feat/agent-stack-48-intake"
+        },
+        {
+          "artifact": "pr:5823",
+          "number": 5823,
+          "title": "DERP language: competing v0.1 specs and discovery entrance",
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": true,
+          "head_sha": "4e75174750253e4e950d1fed0c7487f4b0ad03a3",
+          "branch": "feat/derp-language-spec-v0.1"
+        }
+      ],
+      "verified_master_commits": [
+        {
+          "sha": "0e0ea7491269516dfcc2c5b0b5e1ef61f996b583",
+          "path": "refTemplates/00_Index/EXTERNAL-RE-TARGETS.md",
+          "master_ancestor": true
+        },
+        {
+          "sha": "413ea87c0f4ed0b979f2a11cb60ff8ca5550ded7",
+          "path": "refTemplates/00_Index/README.md",
+          "master_ancestor": true
+        }
+      ]
     }
   ]
 }

@@ -3168,3 +3168,88 @@ Fleet send **#64** / generation **#62**; cumulative **64 sends / 62 generations*
 ### Next batch
 
 **Nov 20 census continuation:** rows 236 onward, pending firsthand session joins.
+
+## Batch 21 — Nov 20 rows 236–241
+
+### Correlation table
+
+| Row | Session UUID | Census date | First-turn evidence | Classification | Primary artifact |
+|---:|---|---|---|---|---|
+| 236 | 6b003ab0-bce0-83e8-b568-c4a41f9a4130 | 11-20 | Nov 20 04:21 | **COMPLETE-UNLANDED** | — |
+| 237 | 6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d | 11-20 | Nov 20 04:18 | **COMPLETE-UNLANDED** | issue #5716 |
+| 238 | 6afffa71-0d68-83e8-95f3-6330ab104df4 | 11-20 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 239 | 6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c | 11-20 | Nov 20 02:42 | **COMPLETE-UNLANDED** | — |
+| 240 | 6afe106b-7200-83e8-a694-b77d70609fbb | 11-20 | First-turn date unverified | **RENDER-BLOCKED** | — |
+| 241 | 6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7 | 11-20 | Nov 20 02:01 | **COMPLETE-UNLANDED** | — |
+
+### Session joins and dispositions
+
+**236 — Integrate Gemini Quotas.** One user turn and one complete reply, Fri Nov 20 04:21. Architecture and requirements recorded; runtime integration remains pending. Gemini free-tier model quota constraints require a per-model, per-family daily quota tracker for QDesk/QUE. `build-arms.json` is intended to track remaining quota in real time because capacity is the active runtime constraint. The session cited Google daily quotas of 1,000–1,500 requests/day for Gemini Flash, Pro and Nano-Banana; exact per-model values remain unverified in this session. Existing `pool-cadence/v1` uses static rotation and lacks dynamic quota tracking. Build arms are single-job capacity units; the session cited 35 arms. Remaining architecture path: dynamic Gemini API model projection → `build-arms.json` → arm census → `pool-cadence/v1` → dispatch executor → QDesk receipts. Related rows 157, 167, 179, 182, 80, 82, 195, 198, 199 and 211; PR #5459 as draft dependency; issue #5468 for QUE multi-protocol build-arm integration. First turn Nov 20 04:21; date correction count: zero.
+
+**237 — Hackathon discovery update.** One user turn and one complete reply, Fri Nov 20 04:18. Assessment reported Agent Stack 48 (C13) registered in `coordinator.json`; its intake proposal directory was missing from the proposal registry wiring. The OSINT matrix was current through Oct 28, with stale snapshots; issue #5565 post-finalization OSINT coverage remained unimplemented. D2 harvest on Nov 3 surfaced one relevant event. Agent Stack 48 was the only surfaced hackathon with a Dec 15, 2026 deadline. Issue #5716 was created: “Agent Stack 48 intake needs explicit proposal registration + OSINT refresh (C13).” HackAI (Dec 7) and AI & Robotics Hackathon (Dec 19, 2025) also surfaced, outside the current coordination lanes. QUE/Delphi/MoneyBall full queue-lifecycle integration remains pending. Related rows 135, 137, 145, 155, 207, 209, 232 and 239; issues #5716, #5671 and #5565. First turn Nov 20 04:18; date correction count: zero.
+
+**238 — Quota failure analysis.** Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. Preserve RENDER-BLOCKED with a later-reopen opportunity. Quota/pool thematic relationship to rows 182 and 236; provider-pool family. Census Nov 20; first-turn date unverified; PR association: none observed.
+
+**239 — Hackathon Build Plan.** Two user turns and two complete replies; repository writes: zero. Turn 1, Fri Nov 20 02:42, supplied the Cloud9 × JetBrains hackathon URL and requested all categories. The C9 ATLAS plan defined three entries: ATLAS Tactical VALORANT, ATLAS Draft LoL and ATLAS Arena mini game; $25,000 prizes; Jan 12, 2027 deadline; $1,000 AI workflow bonus; execution sequence RECON → SPEC → BUILD → DATA → VALIDATE → DEPLOY → SUBMIT. Turn 2 requested registration, opportunity-lane entry and taxonomy for all three projects. The governance design defined C9-01 Tactical, C9-02 Draft and C9-03 Arena as independently governed event projects, with entry gate registration → lane selection → eligibility review → taxonomy assignment → approval. Each project receives its own Research Proposal → RFP → Delphi cycle. Integration points: `ops/challenge/coordinator.json`, challenge-entry lane manager/sub-coordinator, and Research Silo Delphi stovepipes. Next implementation unit: parent opportunity-coordination proposal with three separately registered project dossiers and three independently tracked Delphi/RFP cycles. Plan and governance architecture are complete in-chat; registration, proposals, RFPs, Delphi cycles and implementation remain pending. Related rows 135, 137, 145, 155, 207, 209, 232 and 237; Cloud9 × JetBrains also appears in row 207's Devpost intelligence; issue #5716 via row 237. First turn Nov 20 02:42; date correction count: zero.
+
+**240 — Reconcile Brain Integration.** Three checks plus one reload left only “Loading ChatGPT conversation” and a blank body. Preserve RENDER-BLOCKED with a later-reopen opportunity. Brain workstream relationship to rows 170, 171, 185, 187, 189 and 228. Census Nov 20; first-turn date unverified; PR association: none observed.
+
+**241 — Assess Paper Benefits.** Two user turns and two complete replies; repository writes: zero. Turn 1 supplied DOI `10.1145/3845965.3845969` and requested project-benefit assessment. The response identified five evaluation criteria: agent orchestration across Gemini, Jules, OpenRouter and other agents; measurement across ATES, WTCV, TCV and 3L0; evidence and observability across OpenTelemetry, provenance and reproducibility; automation across RECON → ACT → WAIT → WATCH → VALIDATE → REPEAT; and operational ROI through integrated outcomes, reduced wasted execution, retries and human intervention. Turn 2 clarified that the paper belongs to the DoE pool. The revised assessment focuses on marginal capability gain across an already-populated provider ecosystem: pool generation, capability intelligence, selection quality, experiment design, runtime efficiency and learning loop. Provisional priority areas: pool intelligence, selection quality and evidence-driven feedback. The DOI still lacks a verified title or abstract in the available publication searches; paper-specific assessment awaits the PDF, title or abstract. The evaluation framework is complete in-chat; paper assessment remains evidence-pending. Related DoE pool rows 157, 167, 179, 182 and 236; ATES/WTCV/3L0 rows 195, 198, 199 and 211. First turn Nov 20 02:01; date correction count: zero.
+
+### Batch tally and census reconciliation
+
+- Six new joins; zero duplicate joins; zero date corrections.
+- New-join tally: **0 COMPLETE-LANDED / 4 COMPLETE-UNLANDED / 0 INCOMPLETE / 2 RENDER-BLOCKED / 0 UNKNOWN**.
+- Census additions: **0**; census remains **500**. Jules harvest remains a separate **417**.
+- Cumulative date corrections: **17**; cumulative classification corrections: **3**.
+
+| Classification | Before | Batch 21 Δ | After |
+|---|---:|---:|---:|
+| COMPLETE-LANDED | 31 | 0 | **31** |
+| COMPLETE-UNLANDED | 96 | +4 | **100** |
+| INCOMPLETE | 45 | 0 | **45** |
+| RENDER-BLOCKED | 45 | +2 | **47** |
+| UNKNOWN | 283 | −6 | **277** |
+| **Total** | **500** | **0** | **500** |
+
+Classified: **223/500 (44.6%)**.
+
+### Live GitHub lifecycle
+
+| Artifact | State | Merged | Draft | Mergeable | Head |
+|---|---|---:|---:|---:|---|
+| PR #5459 | OPEN | false | true | false | `4a34a22cab4a550646b4283b76031d7dc8ade9e7` |
+| PR #6080 | OPEN | false | false | true | live branch head recorded in final verification |
+
+`merged=false` governs over any populated merge-commit metadata. PR #5459 remains a draft dependency; issue #5468 is the QUE integration tracker. Batch merge actions: zero.
+
+### Auditable Thinking — expanded Batch 21 decision record
+
+**⌖ Scope and identity.** Join census rows 236–241 by exact UUID. Census date remains Nov 20 for all six sessions. Preserve first-turn uncertainty for rows 238 and 240. Keep the 500-session Tab H census distinct from the 417-session Jules harvest. Restrict writes to the three authorized correlation artifacts.
+
+**⊢ Evidence hierarchy.** Firsthand rendered conversation evidence governs turn counts and task summaries. Three checks plus one reload with a blank body govern RENDER-BLOCKED classification for rows 238 and 240. PR and issue metadata govern artifact identity and lifecycle. The quota figures 1,000–1,500/day and 35 build arms are session-reported figures, with exact quota values explicitly unverified. The DOI title and abstract remain unverified; paper-specific conclusions remain provisional.
+
+**⊩ Classification decisions.**
+- Rows 236 and 237 → COMPLETE-UNLANDED: one complete reply each; architecture/assessment recorded, runtime and lane implementation pending.
+- Row 238 → RENDER-BLOCKED: three checks plus one reload; blank body; preserve later-reopen opportunity.
+- Row 239 → COMPLETE-UNLANDED: two complete replies; plan and governance architecture complete in-chat; repository implementation pending.
+- Row 240 → RENDER-BLOCKED: three checks plus one reload; blank body; preserve later-reopen opportunity.
+- Row 241 → COMPLETE-UNLANDED: two complete replies; evaluation framework complete, paper identity evidence pending.
+
+**Δ Arithmetic.** Starting counts 31 / 96 / 45 / 45 / 283. Six joins move four UNKNOWN records to COMPLETE-UNLANDED and two UNKNOWN records to RENDER-BLOCKED. Final counts: 31 / 100 / 45 / 47 / 277; sum = 500; classified = 223; 223 ÷ 500 = 44.6%. Date corrections remain 17; classification corrections remain 3.
+
+**⋈ Relationship reconciliation.** Row 236 connects provider-pool rows 157, 167, 179 and 182; Gemini Decision Integration rows 80 and 82; QUE/QDesk rows 195, 198, 199 and 211; PR #5459 and issue #5468. Row 237 connects hackathon rows 135, 137, 145, 155, 207, 209, 232 and 239; issues #5716, #5671 and #5565. Row 238 connects quota/pool rows 182 and 236. Row 239 connects hackathon rows 135, 137, 145, 155, 207, 209, 232 and 237; issue #5716. Row 240 connects Brain rows 170, 171, 185, 187, 189 and 228. Row 241 connects DoE pool rows 157, 167, 179, 182 and 236; ATES/WTCV/3L0 rows 195, 198, 199 and 211.
+
+**⊗ Confidence and boundary controls.** Keep architectural completion distinct from runtime integration and repository landing. Row 236 records requirements while runtime wiring remains pending. Row 237 records issue #5716 while proposal registry and OSINT refresh work remain pending. Row 239 records governance design while registration and three project cycles remain pending. Row 241 records a reusable evaluation framework while the paper's identity evidence remains pending. Rows 238 and 240 retain render history and a later-reopen path. Session-reported quota ranges remain explicitly unverified.
+
+**§ Write and verification controls.** Commit Markdown → graph JSON → tensor JSON sequentially, one file per commit, on `chatgpt/session-correlation`. Preserve fast-forward ancestry. Verify each UUID exactly once per artifact; validate JSON parsing, all supplied row/PR/issue edges, census arithmetic, commit parent order, sole-file commit scope, and final PR #6080 head/mergeability. Preserve the inherited fourth PR artifact unchanged.
+
+**⤵ Result.** Six joins; four COMPLETE-UNLANDED and two RENDER-BLOCKED; 31 / 100 / 45 / 47 / 277; 223/500 (44.6%); 17 cumulative date corrections; three cumulative classification corrections; census additions zero.
+
+### Request accounting and quota gate
+
+Fleet send **#65** / generation **#63**; cumulative **65 sends / 63 generations**. Quota gate: **CLEAR** — quota/limit notice count: zero through send #64 and send #65 / generation #63. GitHub mergeability, reviewer capacity and runtime provider quotas remain separate operational gates.
+
+### Next batch
+
+**Nov 20 census continuation:** rows 242 onward, pending firsthand session joins.

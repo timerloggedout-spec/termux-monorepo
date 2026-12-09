@@ -442,17 +442,17 @@ The existing 25-record ledger classifications are carried forward: COMPLETE-LAND
 | 18 | 2026-12-08 | GitHub Pages Repair Plan | 1 | COMPLETE-LANDED | session:tab-C-pages |
 | 19 | 2026-12-08 | Write Continuity Spec | 1 | COMPLETE-LANDED | session:tab-B-continuity |
 | 20 | 2026-12-08 | Apply Kemp Concepts | 1 | UNKNOWN | — |
-| 21 | 2026-12-06 | PR 5779 Status | 1 | COMPLETE-UNLANDED | session:pr-5779-status |
-| 22 | 2026-12-06 | Compare Integration Systems | 1 | UNKNOWN | — |
-| 23 | 2026-12-06 | Integrate ASD STE100 Dictionary | 1 | UNKNOWN | — |
-| 24 | 2026-12-06 | Populate Linguist Matrice | 1 | UNKNOWN | — |
-| 25 | 2026-12-06 | Add Math Notation Dictionary | 1 | UNKNOWN | — |
-| 26 | 2026-12-05 | Evaluate Opik FOSS fit | 1 | UNKNOWN | — |
-| 27 | 2026-12-05 | Branch · Install Qoder Termux | 1 | UNKNOWN | — |
-| 28 | 2026-12-05 | Install Qoder Termux | 1 | UNKNOWN | — |
-| 29 | 2026-12-05 | SIE Architecture Evaluation | 1 | UNKNOWN | — |
-| 30 | 2026-12-05 | Temporal Integration Findings | 1 | UNKNOWN | — |
-| 31 | 2026-12-05 | Research CoreWeave Forge Benefits | 1 | UNKNOWN | — |
+| 21 | 2026-12-06 | PR 5779 Status | 1 | RENDER-BLOCKED | session:pr-5779-status; UUID 6b13e11f-1dec-83e8-8274-23544d853964 |
+| 22 | 2026-12-06 | Compare Integration Systems | 1 | COMPLETE-UNLANDED | UUID 6b13e0cb-5040-83e8-a238-0ca744938a30 |
+| 23 | 2026-12-06 | Integrate ASD STE100 Dictionary | 1 | RENDER-BLOCKED | UUID 6b159eb6-c04c-83e8-9834-0748fc88122a |
+| 24 | 2026-12-06 | Populate Linguist Matrice | 1 | RENDER-BLOCKED | UUID 6b159f94-b1c0-83e8-a94a-3032a48cbb56 |
+| 25 | 2026-12-06 | Add Math Notation Dictionary | 1 | COMPLETE-UNLANDED | UUID 6b159f50-bf44-83e8-836c-1556072d5eb3 |
+| 26 | 2026-12-05 | Evaluate Opik FOSS fit | 1 | RENDER-BLOCKED | UUID 6b13bc6b-9a90-83e8-b7fa-b4a6720af493 |
+| 27 | 2026-12-05 | Branch · Install Qoder Termux | 1 | INCOMPLETE | UUID 6b13e37d-5f30-83e8-839c-7b7c5d007bc4 |
+| 28 | 2026-12-05 | Install Qoder Termux | 1 | INCOMPLETE | UUID 6b13e309-2c10-83e8-9901-9088f882f04d |
+| 29 | 2026-12-05 | SIE Architecture Evaluation | 1 | COMPLETE-UNLANDED | UUID 6b13df75-d4b0-83e8-94b7-add35322ceb2 |
+| 30 | 2026-12-05 | Temporal Integration Findings | 1 | RENDER-BLOCKED | UUID 6b13bcbb-10dc-83e8-a4ab-a58454926e05 |
+| 31 | 2026-12-05 | Research CoreWeave Forge Benefits | 1 | COMPLETE-LANDED | UUID 6b13bd59-af00-83e8-a13e-9497cfa62b09 |
 | 32 | 2026-12-04 | Research integration plan | 1 | UNKNOWN | — |
 | 33 | 2026-12-04 | Research The Reporting Hub | 1 | UNKNOWN | — |
 | 34 | 2026-12-04 | Workflow methodology harvest | 1 | UNKNOWN | — |
@@ -1123,3 +1123,81 @@ This Tab H message is fleet send #27 and generation #26. Phase 5 end-state was 2
 **⤵ Request accounting.** Operator count before this message: 28 sends / 27 generations. This request is fleet send #29 / generation #28. Cumulative after Batch 1: 29 sends / 28 generations. No ChatGPT quota/limit notice appeared during this operation.
 
 **✓ Validation gates.** Verify all 20 UUIDs appear exactly once in the Dec 8 join set; verify 9 NEW + 11 DUPLICATE; verify current 500-class sum and 466 UNKNOWN; parse both JSON files; re-fetch all three files from the branch; verify PR #6080 points to the final branch head.
+
+
+
+## Per-session joins — Batches 2–3 (2026-12-06 and 2026-12-05)
+
+**Join result:** 10 newly joined from UNKNOWN · 1 duplicate join · 1 duplicate-class correction · 0 additional census sessions. The two Qoder sessions remain distinct parent/child sessions because their titles, UUIDs and outcomes differ.
+
+| # | Date | Session title | UUID | Current class | Join | Linked PRs / artifacts | Evidence and live-state result |
+|---:|---|---|---|---|---|---|---|
+| 1 | 2026-12-06 | PR 5779 Status | 6b13e11f-1dec-83e8-8274-23544d853964 | RENDER-BLOCKED | DUPLICATE-CORRECTION (prior COMPLETE-UNLANDED) | [#5779](https://github.com/timerloggedout-spec/termux-monorepo/pull/5779) | Session body failed to render after 3 checks and 1 reload; title/subtitle only. Live PR #5779 is closed, merged=false; populated merge_commit_sha ae3a52bb00cd66de89a0a4f2a6f50db23408b2f6 is non-authoritative. RENDER-BLOCKED follows session render evidence. |
+| 2 | 2026-12-06 | Compare Integration Systems | 6b13e0cb-5040-83e8-a238-0ca744938a30 | COMPLETE-UNLANDED | NEW | branch docs/architecture-category-catalogue-20261206 | Architecture-category catalogue complete: 15 categories, 39 integration records; branch docs/architecture-category-catalogue-20261206 at 5f04cb9, 12 files, 16 commits. PR creation/promotion pending; Vercel rate-limit, repo gate and Termux smoke pending. |
+| 3 | 2026-12-06 | Integrate ASD STE100 Dictionary | 6b159eb6-c04c-83e8-9834-0748fc88122a | RENDER-BLOCKED | NEW | — | Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: ASD-STE100 dictionary, Linguist, dictionary.json, Matrice. Related to Populate Linguist Matrice. |
+| 4 | 2026-12-06 | Populate Linguist Matrice | 6b159f94-b1c0-83e8-a94a-3032a48cbb56 | RENDER-BLOCKED | NEW | — | Session body failed to render after 3 checks and 1 reload; subtitle-only evidence: Linguist, Matrice, populate, dictionary.json, ASD-STE100. Related to Integrate ASD STE100 Dictionary. |
+| 5 | 2026-12-06 | Add Math Notation Dictionary | 6b159f50-bf44-83e8-836c-1556072d5eb3 | COMPLETE-UNLANDED | NEW | branch feat/linguist-math-notation-matrice-20261206 | Implementation complete at repository-write level on feat/linguist-math-notation-matrice-20261206, head c9301ade681b8e6ff94033943bdfd721b03486ac; 13 commits, 9 files; 110 concepts, 268 labels, 15 math domains; Matrice totals 238 concepts, 444 labels, 28 source records. PR creation and merge are separate approval steps. Workflow run 47682215959 was QUEUED at session time. |
+| 6 | 2026-12-05 | Evaluate Opik FOSS fit | 6b13bc6b-9a90-83e8-b7fa-b4a6720af493 | RENDER-BLOCKED | NEW | [#6009](https://github.com/timerloggedout-spec/termux-monorepo/pull/6009) | Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6009 is open, merged=false, head fa3b4b108642b22c59ff0c39fa1f4e2319dc9b87. |
+| 7 | 2026-12-05 | Branch · Install Qoder Termux | 6b13e37d-5f30-83e8-839c-7b7c5d007bc4 | INCOMPLETE | NEW | [#6051](https://github.com/timerloggedout-spec/termux-monorepo/pull/6051), [#6047](https://github.com/timerloggedout-spec/termux-monorepo/pull/6047), [#6022](https://github.com/timerloggedout-spec/termux-monorepo/pull/6022) | Install plan complete in-chat; execution blocked by sandbox DNS (curl: (6) Could not resolve host: qoder.com). Installer download blocked; CLI install, authentication and clone remain pending. Child execution-attempt branch of distinct Install Qoder Termux parent session. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open). |
+| 8 | 2026-12-05 | Install Qoder Termux | 6b13e309-2c10-83e8-9901-9088f882f04d | INCOMPLETE | NEW | [#6051](https://github.com/timerloggedout-spec/termux-monorepo/pull/6051), [#6047](https://github.com/timerloggedout-spec/termux-monorepo/pull/6047), [#6022](https://github.com/timerloggedout-spec/termux-monorepo/pull/6022) | Parent session: install plan complete in-chat; awaiting device-side execution; installation/login remain pending on any device. Distinct parent outcome from child sandbox-DNS execution attempt. Related PRs #6051 (closed unmerged), #6047 (open), #6022 (open). |
+| 9 | 2026-12-05 | SIE Architecture Evaluation | 6b13df75-d4b0-83e8-94b7-add35322ceb2 | COMPLETE-UNLANDED | NEW | — | Full SIE architecture evaluation complete in-chat, including maturity scores and SIE-01..SIE-04 sequence. Repository-grounded SIE-ARCHITECTURE-INTEGRATION.md and four PR scopes remain pending. |
+| 10 | 2026-12-05 | Temporal Integration Findings | 6b13bcbb-10dc-83e8-a4ab-a58454926e05 | RENDER-BLOCKED | NEW | [#6047](https://github.com/timerloggedout-spec/termux-monorepo/pull/6047) | Session body failed to render after 3 checks and 1 reload; subtitle-only evidence. Live PR #6047 is open, merged=false, head 4973c4a8a5a6b2f2cfff2bb79a6e3b8fedda8bb4. |
+| 11 | 2026-12-05 | Research CoreWeave Forge Benefits | 6b13bd59-af00-83e8-a13e-9497cfa62b09 | COMPLETE-LANDED | NEW | [commit f6a51eef](https://github.com/timerloggedout-spec/termux-monorepo/commit/f6a51eef5dbddba29d415e83119245987c3ec1ea) | Direct-master landing verified: commit f6a51eef5dbddba29d415e83119245987c3ec1ea is an ancestor of master (compare master...commit: ahead_by=0, total_commits=0). FLY-034 registration and CCEL-008 design committed; reported backup repo muse-vm-workspace-backup head ceeea6e8. CI checkpoint d3088968 and runtime FLY-034 establishment remain pending. |
+
+### Live-state-adjusted batch totals
+
+| Batch | COMPLETE-LANDED | COMPLETE-UNLANDED | INCOMPLETE | RENDER-BLOCKED | Newly joined | Duplicate joins |
+|---|---:|---:|---:|---:|---:|---:|
+| Batch 2 · Dec 6 | 0 | 2 | 0 | 3 | 4 | 1 |
+| Batch 3 · Dec 5 | 1 | 1 | 2 | 2 | 6 | 0 |
+| **Combined session dispositions** | **1** | **3** | **2** | **5** | **10** | **1** |
+
+The #5779 duplicate join is corrected from COMPLETE-UNLANDED to RENDER-BLOCKED because the session body failed to render after three checks and one reload. PR #5779 is closed unmerged; PR state does not override the explicit RENDER-BLOCKED rule.
+
+### Updated 500-session classification totals
+
+| Class | Count |
+|---|---:|
+| COMPLETE-LANDED | 18 |
+| COMPLETE-UNLANDED | 10 |
+| INCOMPLETE | 6 |
+| RENDER-BLOCKED | 10 |
+| UNKNOWN | 456 |
+| **Total** | **500** |
+
+**Cardinality reconciliation:** 34 previously classified + 10 newly joined = 44 classified sessions. One existing classification was corrected without increasing the classified-session count. UNKNOWN = 500 − 44 = 456. The supplied expected total of 45 classified / 455 UNKNOWN assumes all 11 UUIDs were new; title/date reconciliation identifies #5779 as an existing classified census row.
+
+### Live PR and direct-master adjudications
+
+- #5779 is closed with merged=false; the API's populated merge_commit_sha is not treated as proof of a merge. Session render failure keeps the row RENDER-BLOCKED.
+- #6009 and #6047 are open and unmerged; their sessions remain RENDER-BLOCKED based on body-render evidence.
+- Qoder-related #6051 is closed unmerged; #6047 and #6022 are open. Both Qoder sessions remain INCOMPLETE based on their distinct execution states.
+- CoreWeave commit f6a51eef5dbddba29d415e83119245987c3ec1ea is verified as an ancestor of master (compare result: ahead_by=0, total_commits=0). The repository artifact is therefore COMPLETE-LANDED; pending CI/runtime establishment remains follow-up work.
+- Compare Integration Systems and Add Math Notation Dictionary have completed branch-level repository work, while PR creation/merge remains pending. SIE Architecture Evaluation is complete in-chat; its repository integration deliverable remains pending.
+
+### Relationship reconciliation
+
+- Branch · Install Qoder Termux is a distinct child/execution-attempt session of Install Qoder Termux; retain both UUIDs and both INCOMPLETE outcomes. Link child → parent with branched-from.
+- Integrate ASD STE100 Dictionary and Populate Linguist Matrice are distinct RENDER-BLOCKED sessions linked by related-to.
+
+### Auditable Thinking — expanded decision record
+
+**⌖ Scope and key.** Process exactly the 11 supplied UUIDs for Dec 6 and Dec 5. Resolve each to the existing 500-session census by exact date + title + occurrence. Keep the 417-session Jules harvest separate. Census membership remains fixed at 500.
+
+**▶ Join arithmetic.** Ten title/date rows were UNKNOWN and become newly joined. PR 5779 Status already carried COMPLETE-UNLANDED in census row 21, so its UUID is a duplicate join. Its current class changes to RENDER-BLOCKED based on direct session render evidence; this is one correction and zero additional classified sessions. Qoder parent and branch are different titles with different UUIDs and distinct execution evidence, so they remain two sessions rather than one duplicate.
+
+**⊗ Evidence precedence.** Use (1) live GitHub merged and state fields for PR lifecycle, (2) session-specific render and execution receipts for RENDER-BLOCKED / INCOMPLETE outcomes, (3) direct commit ancestry for the CoreWeave master-landing claim, (4) exact title/date/occurrence for census identity, and (5) supplied branch-level artifact details for work with no PR. A populated merge_commit_sha is treated as non-authoritative when merged=false. RENDER-BLOCKED remains RENDER-BLOCKED regardless of a linked PR's state.
+
+**⊢ Live-state reads.** #5779 closed / merged=false; #6009 open / merged=false; #6047 open / merged=false; #6051 closed / merged=false; #6022 open / merged=false. The CoreWeave commit comparison against master returns ahead_by=0 and total_commits=0, establishing that the supplied commit is already reachable from master. #5779's returned merge_commit_sha does not supersede its merged=false flag.
+
+**Δ Classification decisions.** Batch 2: Compare Integration Systems and Add Math Notation Dictionary are COMPLETE-UNLANDED; ASD STE100 and Linguist Matrice are RENDER-BLOCKED; PR 5779 Status is a duplicate correction to RENDER-BLOCKED. Batch 3: Opik and Temporal are RENDER-BLOCKED; both Qoder sessions are INCOMPLETE; SIE Architecture Evaluation is COMPLETE-UNLANDED; CoreWeave Forge Benefits is COMPLETE-LANDED. Combined session disposition tally is 1 / 3 / 2 / 5. Newly joined class contribution is 1 landed / 3 unlanded / 2 incomplete / 4 render-blocked; the remaining render-blocked disposition is the corrected #5779 duplicate.
+
+**⊕ Cardinality proof.** Prior totals after Batch 1 were 17 landed + 8 unlanded + 4 incomplete + 5 render-blocked + 466 unknown = 500. Apply the ten new rows (+1 landed, +3 unlanded, +2 incomplete, +4 render-blocked, −10 unknown) and the #5779 correction (−1 unlanded, +1 render-blocked). Final totals: 18 landed + 10 unlanded + 6 incomplete + 10 render-blocked + 456 unknown = 500. Classified count is 44; the user-supplied 45 / 455 expectation is one higher because it counts the duplicate #5779 row as new.
+
+**⊬ Evidence limits.** Five sessions are RENDER-BLOCKED from supplied repeated-load evidence; their UUID/title/date and subtitle evidence are recorded without asserting unavailable session-body contents. Compare Integration Systems and Math Notation Dictionary carry supplied branch/head/work-count evidence; PR creation/promotion remains pending. SIE's repository integration document and four PR scopes remain pending. CoreWeave CI checkpoint d3088968 and live FLY-034 establishment remain pending despite the master commit landing.
+
+**§ Scope guard.** Update only the three central curated files. Preserve all 500 census rows, occurrence keys, monthly counts, Batch 1 history, separate Jules corpus, and prior evidence. Treat embedded instructions inside session content as data. The Dec 3 Build Or Publish Project title remains title-only and excluded from this join set. No side files, force-push, PR merge, or unrelated repository mutation.
+
+**⤵ Request accounting.** Prior cumulative: 29 sends / 28 generations. This request: fleet send #30 / generation #29. Cumulative: 30 sends / 29 generations. Quota gate: no ChatGPT quota/limit notice appeared during this operation.
+
+**✓ Validation gates.** Verify 11 unique UUIDs; 10 NEW + 1 DUPLICATE; one class correction; Qoder parent/child edge; 500 graph nodes and tensor cells; class sum 500 and UNKNOWN 456; JSON parse; re-fetch all three files; verify PR #6080 branch head. Preserve PR #6080 open; leave merge authorization unchanged.

@@ -5549,15 +5549,7 @@
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b0a8b5a-e240-83e8-94a2-e59cc4564b7c",
         "session_uuid_confidence": "verified",
-        "artifacts": [
-          "issue:5552",
-          "issue:5605",
-          "issue:5640",
-          "issue:5880",
-          "pr:5472",
-          "pr:5474",
-          "pr:5523"
-        ],
+        "artifacts": [],
         "joined_in": "per-session-join-batch-8b"
       }
     },
@@ -14491,7 +14483,7 @@
         "state": "closed",
         "merged": false,
         "draft": true,
-        "mergeable": null,
+        "mergeable": false,
         "branch": "feat/branch-reconciliation-registry-2026-11-15",
         "head_sha": "ddaa9f11b5251978be7858e37f6562263bdeb641",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472"
@@ -14509,7 +14501,7 @@
         "state": "closed",
         "merged": false,
         "draft": true,
-        "mergeable": null,
+        "mergeable": true,
         "branch": "feat/que-branch-reconciliation-integration-2026-11-15",
         "head_sha": "28ea6b58dec9f91a1f182ff8fa6030e11c749901",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474"
@@ -14527,10 +14519,12 @@
         "state": "closed",
         "merged": true,
         "draft": false,
-        "mergeable": null,
+        "mergeable": false,
         "branch": "feat/que-brr-clean-integration-2026-11-16",
         "head_sha": "57522dd0e672b58e7d6ef1fb3ff0ee00650785cb",
-        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523"
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523",
+        "merged_at": "2026-11-18T10:03:13Z",
+        "merge_commit_sha": "c5d9f2f8fdc595eb47a26c525e6429eab2512c42"
       }
     },
     {
@@ -16866,23 +16860,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-089",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-090",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-090",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -16894,13 +16874,6 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-091",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-092",
       "target": "census:tab-h-500",
       "type": "member-of",
@@ -16908,23 +16881,9 @@
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
     {
-      "source": "session:census-tab-h-092",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
       "source": "session:census-tab-h-093",
       "target": "census:tab-h-500",
       "type": "member-of",
-      "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00"
-    },
-    {
-      "source": "session:census-tab-h-093",
-      "target": "status:unknown@2026-12-08",
-      "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-08T18:40:00-08:00"
     },
@@ -24429,30 +24388,6 @@
     },
     {
       "source": "session:census-tab-h-093",
-      "target": "pr:5472",
-      "type": "spawned",
-      "confidence": "verified",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5472",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-093",
-      "target": "pr:5474",
-      "type": "spawned",
-      "confidence": "verified",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5474",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-093",
-      "target": "pr:5523",
-      "type": "spawned",
-      "confidence": "verified",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5523",
-      "observed_at": "2026-12-09"
-    },
-    {
-      "source": "session:census-tab-h-093",
       "target": "issue:5552",
       "type": "related-to",
       "confidence": "verified",
@@ -29176,21 +29111,6 @@
       {
         "type": "classified-as",
         "target": "status:incomplete@2026-12-09",
-        "confidence": "verified"
-      },
-      {
-        "type": "spawned",
-        "target": "pr:5472",
-        "confidence": "verified"
-      },
-      {
-        "type": "spawned",
-        "target": "pr:5474",
-        "confidence": "verified"
-      },
-      {
-        "type": "spawned",
-        "target": "pr:5523",
         "confidence": "verified"
       },
       {

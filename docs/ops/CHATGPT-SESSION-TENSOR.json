@@ -2569,12 +2569,25 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "ALCP escalation policy: HOTL default with HITL escalation E0–E4; terminology corrected to HOTL = Human-Out-of-the-Loop. Proposal-lifecycle and Termux smoke passed on #5981; repo gate and DO Statement Style failed. Clean proposal branch opened as draft PR #5984; repo gate, DO-style and Lane Matrix queued; Vercel blocked. Live #5984 OPEN/draft/unmerged, head db66e551d9f0b726774f519d54fd5fa14ec66484; #5981 CLOSED/unmerged, superseded. Next gate: collect queued workflow results, resolve findings, refresh branch, request review.",
+      "session_uuid": "6b0dac80-c9d4-83e8-b44c-8112564d906e",
+      "linked_artifacts": [
+        "pr:5984",
+        "pr:5981"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "ALCP escalation policy: HOTL default with HITL escalation E0–E4; terminology corrected to HOTL = Human-Out-of-the-Loop. Proposal-lifecycle and Termux smoke passed on #5981; repo gate and DO Statement Style failed. Clean proposal branch opened as draft PR #5984; repo gate, DO-style and Lane Matrix queued; Vercel blocked. Live #5984 OPEN/draft/unmerged, head db66e551d9f0b726774f519d54fd5fa14ec66484; #5981 CLOSED/unmerged, superseded. Next gate: collect queued workflow results, resolve findings, refresh branch, request review.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0dac80-c9d4-83e8-b44c-8112564d906e"
     },
     {
       "session": "session:census-tab-h-067",
@@ -2583,12 +2596,26 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Project-list title variant: “Vultr Inference Status Audit Continue”; session title: “Vultr Inference Status Audit”. PR #5982 merged at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e into the catalogue branch, while the continuing full-pool workstream PR #5759 remains OPEN/unmerged at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Core gates and integration checkpoints passed; targeted catalogue pytest and reproducible population/competition commands remain. Parent of row 65 and grandparent of row 64. Class remains COMPLETE-UNLANDED because the active #5759 workstream remains open.",
+      "session_uuid": "6b0d9095-2134-83e8-b5e4-c6b0b9c1f4e1",
+      "linked_artifacts": [
+        "pr:5759",
+        "pr:5982"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Project-list title variant: “Vultr Inference Status Audit Continue”; session title: “Vultr Inference Status Audit”. PR #5982 merged at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e into the catalogue branch, while the continuing full-pool workstream PR #5759 remains OPEN/unmerged at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Core gates and integration checkpoints passed; targeted catalogue pytest and reproducible population/competition commands remain. Parent of row 65 and grandparent of row 64. Class remains COMPLETE-UNLANDED because the active #5759 workstream remains open.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d9095-2134-83e8-b5e4-c6b0b9c1f4e1",
+      "title_variant": "Vultr Inference Status Audit Continue"
     },
     {
       "session": "session:census-tab-h-068",
@@ -2597,12 +2624,24 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Fleet-logs mirror stale 28 days; latest cited mirror commit e802b32 (Nov 2), certification batch 15, progress 50/64, 16 merged PRs and 0 open. Writer definitions remain in termux-monorepo; challenge-osint-watch and telemetry-ingest lack fleet-logs publishing steps; telemetry manifest remains pending-landing and fleet-logs reports zero Actions runs. Root cause: destination-publishing stage is absent from writer workflows. Corrective publishing stage was specified with hash validation, branch/refresh PR and failure receipt/alert, but implementation was not performed. Related PR #3890 is live OPEN/unmerged, head 2b36ec2cf4086eb3b966fab739f3287c41f8bc3d.",
+      "session_uuid": "6b0dfc82-ac88-83e8-b0f5-e926dcfec344",
+      "linked_artifacts": [
+        "pr:3890"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Fleet-logs mirror stale 28 days; latest cited mirror commit e802b32 (Nov 2), certification batch 15, progress 50/64, 16 merged PRs and 0 open. Writer definitions remain in termux-monorepo; challenge-osint-watch and telemetry-ingest lack fleet-logs publishing steps; telemetry manifest remains pending-landing and fleet-logs reports zero Actions runs. Root cause: destination-publishing stage is absent from writer workflows. Corrective publishing stage was specified with hash validation, branch/refresh PR and failure receipt/alert, but implementation was not performed. Related PR #3890 is live OPEN/unmerged, head 2b36ec2cf4086eb3b966fab739f3287c41f8bc3d.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0dfc82-ac88-83e8-b0f5-e926dcfec344"
     },
     {
       "session": "session:census-tab-h-069",
@@ -2611,12 +2650,24 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "GitHub Actions policy warning was evaluation-mode activity, not failed authorization: both evaluations allowed=true, is_evaluate_mode=true, ruleset_ids=[]. Exactly ten pull_request_target workflows were identified. A scoped repository Actions event policy, “termux-monorepo: audited pull_request_target allowlist”, was created (policy ID 18889), enforcement active, API operation successful and workflow run successful. December 2 default restriction was addressed for those ten workflows; other triggers were preserved. Issue #184 remains OPEN as a stale secrets-index tracking issue. Credential values remain masked; no PAT was used.",
+      "session_uuid": "6b0de5d7-06e0-83e8-980e-ff09be852910",
+      "linked_artifacts": [
+        "issue:184"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "GitHub Actions policy warning was evaluation-mode activity, not failed authorization: both evaluations allowed=true, is_evaluate_mode=true, ruleset_ids=[]. Exactly ten pull_request_target workflows were identified. A scoped repository Actions event policy, “termux-monorepo: audited pull_request_target allowlist”, was created (policy ID 18889), enforcement active, API operation successful and workflow run successful. December 2 default restriction was addressed for those ten workflows; other triggers were preserved. Issue #184 remains OPEN as a stale secrets-index tracking issue. Credential values remain masked; no PAT was used.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0de5d7-06e0-83e8-980e-ff09be852910"
     },
     {
       "session": "session:census-tab-h-070",
@@ -2625,12 +2676,25 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "S4-17 Gemini structured-output adapter (Choice/Score/Noul), --decide-provider dispatch, manual Actions input, free-tier allowlist, 32k input / 512-token output ceilings and telemetry recording were implemented on PR #5790. Mocked adapter harness passed 7/7; regression tests await GitHub CI. Gemini runtime remains DORMANT pending entitlement: API probes returned HTTP 404 and free-tier entitlement remains unverified. PR #5790 is live OPEN/draft/unmerged, head 50e9a8a01c2cb2b99f519f7b437d442601b12d42. Parent: Dec 3 “Wire Gemini Decision Integration”, census row 41.",
+      "session_uuid": "6b0de8a0-dc44-83e8-8149-4eb0e420c088",
+      "linked_artifacts": [
+        "pr:5790"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "S4-17 Gemini structured-output adapter (Choice/Score/Noul), --decide-provider dispatch, manual Actions input, free-tier allowlist, 32k input / 512-token output ceilings and telemetry recording were implemented on PR #5790. Mocked adapter harness passed 7/7; regression tests await GitHub CI. Gemini runtime remains DORMANT pending entitlement: API probes returned HTTP 404 and free-tier entitlement remains unverified. PR #5790 is live OPEN/draft/unmerged, head 50e9a8a01c2cb2b99f519f7b437d442601b12d42. Parent: Dec 3 “Wire Gemini Decision Integration”, census row 41.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0de8a0-dc44-83e8-8149-4eb0e420c088",
+      "parent_session": "session:census-tab-h-041"
     },
     {
       "session": "session:census-tab-h-071",
@@ -2639,12 +2703,24 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Bra–Ket notation family BRA_KET proposed with ket/bra/inner/outer/operator/expectation/tensor/normalization/adjoint/commutator; five FOSS candidates evaluated at metadata level. Branch research/bra-ket-notation-matrix-20261130, head 869f0360c11ea313d5a5dd604f0dced206710aff, 8 files, NSE-025, 8 concepts and 8 labels; supplied validation passed (26 sources, 130 concepts, 178 labels, 14 mappings). PR #5970 remains OPEN/draft/unmerged. Section 5 “Next research evolution” implementation path choice remains pending; implementation was not performed. Related to Explain Linguist Matrix (row 73), including the NSE-025 collision.",
+      "session_uuid": "6b0d6229-7980-83e8-9004-3b31df91384a",
+      "linked_artifacts": [
+        "pr:5970"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Bra–Ket notation family BRA_KET proposed with ket/bra/inner/outer/operator/expectation/tensor/normalization/adjoint/commutator; five FOSS candidates evaluated at metadata level. Branch research/bra-ket-notation-matrix-20261130, head 869f0360c11ea313d5a5dd604f0dced206710aff, 8 files, NSE-025, 8 concepts and 8 labels; supplied validation passed (26 sources, 130 concepts, 178 labels, 14 mappings). PR #5970 remains OPEN/draft/unmerged. Section 5 “Next research evolution” implementation path choice remains pending; implementation was not performed. Related to Explain Linguist Matrix (row 73), including the NSE-025 collision.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d6229-7980-83e8-9004-3b31df91384a"
     },
     {
       "session": "session:census-tab-h-072",
@@ -2653,12 +2729,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "AlphaGenome 2 integration RECON complete: three planes, seven-tool MCP interface, prediction/receipt contracts, ETS2/IBD first experiment (49 variant-condition pairs), six work packages and CELL runtime proposal. Second and third passes expanded provenance, control/data-plane separation, execution loops, backend services and implementation-ready CLM-17–CLM-21 backlog. CELL proposal remains draft; Termux MCP device preflight unavailable; no repository writes, commits or pushes. Integration design is complete in-chat and remains unlanded pending CELL acceptance and device preflight.",
+      "session_uuid": "6b0d8419-ae74-83e8-b02a-69e9747c9bb8",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "AlphaGenome 2 integration RECON complete: three planes, seven-tool MCP interface, prediction/receipt contracts, ETS2/IBD first experiment (49 variant-condition pairs), six work packages and CELL runtime proposal. Second and third passes expanded provenance, control/data-plane separation, execution loops, backend services and implementation-ready CLM-17–CLM-21 backlog. CELL proposal remains draft; Termux MCP device preflight unavailable; no repository writes, commits or pushes. Integration design is complete in-chat and remains unlanded pending CELL acceptance and device preflight.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d8419-ae74-83e8-b02a-69e9747c9bb8"
     },
     {
       "session": "session:census-tab-h-073",
@@ -2667,12 +2753,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Three-pass notation/registry explanation complete in-chat: 19 domains, 122 concepts, 170 labels and 14 mappings; Siglary shorthand domains; Bra–Ket NSE-025 and Rhythmic/Temporal NSE-025 collision; recommended NSE-025 for Rhythmic/Temporal and NSE-026 for Bra–Ket; CDSM umbrella and three-registry catalogue. No repository artifact was created. Reconciliation, seed sync, Bra–Ket validation and branch census remain recommendations. Related to row 71 / PR #5970.",
+      "session_uuid": "6b0d79cc-2a48-83e8-bb23-eda75b429bc4",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Three-pass notation/registry explanation complete in-chat: 19 domains, 122 concepts, 170 labels and 14 mappings; Siglary shorthand domains; Bra–Ket NSE-025 and Rhythmic/Temporal NSE-025 collision; recommended NSE-025 for Rhythmic/Temporal and NSE-026 for Bra–Ket; CDSM umbrella and three-registry catalogue. No repository artifact was created. Reconciliation, seed sync, Bra–Ket validation and branch census remain recommendations. Related to row 71 / PR #5970.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d79cc-2a48-83e8-bb23-eda75b429bc4"
     },
     {
       "session": "session:census-tab-h-074",
@@ -2681,12 +2777,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Session body failed to render after three checks and one reload. Subtitle only: “WOW --cont”. No PR or direct artifact observed.",
+      "session_uuid": "6b0d7c7a-9083-83e8-97ed-525cd92c8cbc",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after three checks and one reload. Subtitle only: “WOW --cont”. No PR or direct artifact observed.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d7c7a-9083-83e8-97ed-525cd92c8cbc"
     },
     {
       "session": "session:census-tab-h-075",
@@ -2695,12 +2801,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Session body failed to render after three checks and one reload. Subtitle only references the same era as the .zshrc/rm incident. Topic relationship to OpsSEC status review (row 79) and Investigate GitHub Authorization Triggers (row 69) is retained; no session-body or PR evidence is asserted.",
+      "session_uuid": "6b0d6d74-6938-83e8-9ab7-25b57b0f05f6",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Session body failed to render after three checks and one reload. Subtitle only references the same era as the .zshrc/rm incident. Topic relationship to OpsSEC status review (row 79) and Investigate GitHub Authorization Triggers (row 69) is retained; no session-body or PR evidence is asserted.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d6d74-6938-83e8-9ab7-25b57b0f05f6"
     },
     {
       "session": "session:census-tab-h-076",
@@ -2709,12 +2825,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Base44 DoE + User Feedback app created and built successfully; preview rendered; app ID 6b0d5ec70193f7ef81a60361. High Detail Report requested for Base44 was not produced or submitted after file-generation failure. Ingestion design analysis completed in-chat; Builder-plan restrictions and disconnected GitHub OAuth connector blocked direct backend editing/ingestion. Resume candidate: produce the report as in-chat text.",
+      "session_uuid": "6b0d5d3b-e7e0-83e8-998b-42b1da50ceda",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Base44 DoE + User Feedback app created and built successfully; preview rendered; app ID 6b0d5ec70193f7ef81a60361. High Detail Report requested for Base44 was not produced or submitted after file-generation failure. Ingestion design analysis completed in-chat; Builder-plan restrictions and disconnected GitHub OAuth connector blocked direct backend editing/ingestion. Resume candidate: produce the report as in-chat text.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d5d3b-e7e0-83e8-998b-42b1da50ceda"
     },
     {
       "session": "session:census-tab-h-077",
@@ -2723,12 +2849,28 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "First of two distinct same-title Nov 30 branch sessions; parent is row 81. Shared first turn diagnosed the Gmail flood and landed QUE/dispatch-watchdog recovery changes on master. Current master source at db2a5a161a9b1d9aae3281d101abf78d00862543 contains the three-cycle lease-reclaim circuit breaker, release-aware claim ordering, and three-attempt IncompleteRead GET handling; VM-backup export also retries transient IncompleteRead. Regression commit e67f9a8703a5362421e47fae15f270a44242a3f1 is an ancestor of master. Commit 35f84e1 itself is specifically the Delphi 15-minute freshness gate, so it is not used as sole proof for the QUE fixes. PR #5971 remains OPEN/unmerged, head 377936f9cb6b62f3b9bf5895e4597ec25f2b865a; issues #5548 and #5614 are OPEN. Shared master landing supports COMPLETE-LANDED.",
+      "session_uuid": "6b0d6c65-7838-83e8-ac9f-2e82af979086",
+      "linked_artifacts": [
+        "pr:5971",
+        "issue:5548",
+        "issue:5614",
+        "pr:3890"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "First of two distinct same-title Nov 30 branch sessions; parent is row 81. Shared first turn diagnosed the Gmail flood and landed QUE/dispatch-watchdog recovery changes on master. Current master source at db2a5a161a9b1d9aae3281d101abf78d00862543 contains the three-cycle lease-reclaim circuit breaker, release-aware claim ordering, and three-attempt IncompleteRead GET handling; VM-backup export also retries transient IncompleteRead. Regression commit e67f9a8703a5362421e47fae15f270a44242a3f1 is an ancestor of master. Commit 35f84e1 itself is specifically the Delphi 15-minute freshness gate, so it is not used as sole proof for the QUE fixes. PR #5971 remains OPEN/unmerged, head 377936f9cb6b62f3b9bf5895e4597ec25f2b865a; issues #5548 and #5614 are OPEN. Shared master landing supports COMPLETE-LANDED.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d6c65-7838-83e8-ac9f-2e82af979086",
+      "parent_session": "session:census-tab-h-081"
     },
     {
       "session": "session:census-tab-h-078",
@@ -2737,12 +2879,23 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Research objective unified agent-orchestration improvement and working integration; approach C (research + experimental adapter) recommended. Draft contains four commits on docs/ncm-doe-ates-evaluation, four documentation files, six work items and seven implementation tasks; branch is four commits ahead / zero behind. Proposal remains draft, unregistered and unaccepted; implementation tests and repo gates pending. Final confirmation of experiment/control boundaries remains outstanding.",
+      "session_uuid": "6b0c799c-45e4-83e8-8b0e-69e6c7c59562",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Research objective unified agent-orchestration improvement and working integration; approach C (research + experimental adapter) recommended. Draft contains four commits on docs/ncm-doe-ates-evaluation, four documentation files, six work items and seven implementation tasks; branch is four commits ahead / zero behind. Proposal remains draft, unregistered and unaccepted; implementation tests and repo gates pending. Final confirmation of experiment/control boundaries remains outstanding.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0c799c-45e4-83e8-8b0e-69e6c7c59562",
+      "branch": "docs/ncm-doe-ates-evaluation"
     },
     {
       "session": "session:census-tab-h-079",
@@ -2751,12 +2904,24 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "P0 phantom audit wake can reach the write path; marker-only wake, issue-comment default mode, workflow-scope write permissions and operator credential checkout chain identified. Patch design covers event admission binding, audit-only issue-comment route, separate remediation job, pinned actions and GitHub App token. Follow-up clarified issue #184 as secret-inventory documentation/authorization-state tracking, not a demonstrated leak. HOTL authority model and execution priorities documented. Reconnaissance complete; patch, permission changes and credential operations remain unexecuted. Issue #184 OPEN.",
+      "session_uuid": "6b0a7f4e-b91c-83e8-ba76-caecb97ec37c",
+      "linked_artifacts": [
+        "issue:184"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "P0 phantom audit wake can reach the write path; marker-only wake, issue-comment default mode, workflow-scope write permissions and operator credential checkout chain identified. Patch design covers event admission binding, audit-only issue-comment route, separate remediation job, pinned actions and GitHub App token. Follow-up clarified issue #184 as secret-inventory documentation/authorization-state tracking, not a demonstrated leak. HOTL authority model and execution priorities documented. Reconnaissance complete; patch, permission changes and credential operations remain unexecuted. Issue #184 OPEN.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0a7f4e-b91c-83e8-ba76-caecb97ec37c"
     },
     {
       "session": "session:census-tab-h-080",
@@ -2765,12 +2930,29 @@
       "date": "2026-11-30",
       "occurrence": 2,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Second of two distinct same-title Nov 30 branch sessions; same first turn and parent row 81 as row 77, then a distinct second turn. Shared first-turn QUE recovery changes are present on master (see row 77 evidence). The second-turn recovery workspace added lease-release receipts, delayed-release protection, re-fetch checks, rate-limit deferral, serialized watchdog execution and Actions-summary diagnostics; 85 tests, Termux smoke, DO-style and whitespace checks passed. The visible second-turn receipt names no distinct commit SHA or PR for those additional edits. Related PRs #5859 OPEN/draft, #5860 OPEN, #5876 OPEN; issues #5548 and #5614 OPEN. Class COMPLETE-LANDED is based on the shared first-turn master landing; second-turn additions remain separately unpersisted.",
+      "session_uuid": "6b0d6b9e-38b4-83e8-96a1-a5ac1f99658c",
+      "linked_artifacts": [
+        "pr:5859",
+        "pr:5860",
+        "pr:5876",
+        "issue:5548",
+        "issue:5614"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Second of two distinct same-title Nov 30 branch sessions; same first turn and parent row 81 as row 77, then a distinct second turn. Shared first-turn QUE recovery changes are present on master (see row 77 evidence). The second-turn recovery workspace added lease-release receipts, delayed-release protection, re-fetch checks, rate-limit deferral, serialized watchdog execution and Actions-summary diagnostics; 85 tests, Termux smoke, DO-style and whitespace checks passed. The visible second-turn receipt names no distinct commit SHA or PR for those additional edits. Related PRs #5859 OPEN/draft, #5860 OPEN, #5876 OPEN; issues #5548 and #5614 OPEN. Class COMPLETE-LANDED is based on the shared first-turn master landing; second-turn additions remain separately unpersisted.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d6b9e-38b4-83e8-96a1-a5ac1f99658c",
+      "parent_session": "session:census-tab-h-081"
     },
     {
       "session": "session:census-tab-h-081",
@@ -2779,12 +2961,22 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Parent session for rows 77 and 80 (“Continued from New chat”). Body failed to render after three checks and one reload. No direct PR/artifact is observed for this parent; child-session PRs and commits remain child evidence only.",
+      "session_uuid": "6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+      "linked_artifacts": [],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Parent session for rows 77 and 80 (“Continued from New chat”). Body failed to render after three checks and one reload. No direct PR/artifact is observed for this parent; child-session PRs and commits remain child evidence only.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e"
     },
     {
       "session": "session:census-tab-h-082",
@@ -2793,12 +2985,26 @@
       "date": "2026-11-30",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "SGLang Ring Trees RECON and dual-lane design proposal complete; shared feed sglang-ring-trees-feed/v1, synchronized Radix Tree and Ring Topology lanes, fixture and JSON-export ingestion seam. User approved both lanes. Five-task implementation plan was committed as 032a3b634c6e3907fed5d669f0bc91219eac2c8b on feat/sglang-ring-trees; branch exists. Implementation remains pending the user's native versus subagent-driven execution choice.",
+      "session_uuid": "6b0ca821-e1c0-83e8-b193-6d3198fa688d",
+      "linked_artifacts": [
+        "branch:feat/sglang-ring-trees",
+        "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b"
+      ],
+      "join_batch": "per-session-join-batch-7",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "SGLang Ring Trees RECON and dual-lane design proposal complete; shared feed sglang-ring-trees-feed/v1, synchronized Radix Tree and Ring Topology lanes, fixture and JSON-export ingestion seam. User approved both lanes. Five-task implementation plan was committed as 032a3b634c6e3907fed5d669f0bc91219eac2c8b on feat/sglang-ring-trees; branch exists. Implementation remains pending the user's native versus subagent-driven execution choice.",
+      "linkage_confidence": "verified",
+      "session_url": "https://chatgpt.com/c/6b0ca821-e1c0-83e8-b193-6d3198fa688d",
+      "branch": "feat/sglang-ring-trees"
     },
     {
       "session": "session:census-tab-h-083",
@@ -8781,9 +8987,27 @@
       "artifacts_landed": 3,
       "confidence": "user-supplied-verified",
       "basis": "Fleet send #27 / generation #26; Tab H census append across the three central correlation artifacts."
+    },
+    {
+      "tab": "Requalification correction",
+      "task": "Requalification Evidence Plan",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 0,
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #36 / generation #35; plan complete in-chat, execution unstarted."
+    },
+    {
+      "tab": "Batch 7",
+      "task": "Nov 30 per-session joins",
+      "requests_estimate": null,
+      "requests_observed": 1,
+      "artifacts_landed": 2,
+      "confidence": "user-supplied-verified",
+      "basis": "Fleet send #37 / generation #36; append-only updates to three central correlation artifacts."
     }
   ],
-  "quota_note": "Corrected operator log: 18 sends through Phase 4 = fleet 5 + follow-ups 5 + queue 5 + Phase 4 3. Phase 5 + expansion adds 6 sends across 5 generations; Wager max-length send produced no generation. Pre-current total=24 sends/23 generations. Tab G adds this request=1 send/1 generation. Cumulative=25 sends/24 generations. Prior Tab F tensor total 13 counted A–E=10 plus F=3 and omitted the five max-leverage queue requests.",
+  "quota_note": "No ChatGPT quota/limit notice appeared during the Batch 7 continuation. Cumulative operator accounting: 37 sends / 36 generations.",
   "execution_events": [
     {
       "tab": "A",
@@ -8811,6 +9035,16 @@
       "to": "COMPLETE-UNLANDED",
       "additional_census_sessions": 0,
       "provenance": "Resumed session delivery and user-supplied session evidence."
+    },
+    {
+      "tab": "Batch 7",
+      "event": "17 Nov 30 session joins reconciled",
+      "count": 17,
+      "newly_joined": 17,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "additional_census_sessions": 0,
+      "provenance": "User-supplied session UUIDs/evidence plus live GitHub PR, issue, branch and master-source verification."
     }
   ],
   "request_count_summary": {
@@ -8826,41 +9060,43 @@
       "G": 1,
       "Per-session joins Batches 2–3": 1,
       "Per-session joins Batch 4 + 5a + Pages linkage": 1,
-      "Per-session joins Batch 5b + 6": 1
+      "Per-session joins Batch 5b + 6": 1,
+      "Requalification Evidence Plan": 1,
+      "Per-session joins Batch 7": 1
     },
-    "total": 35,
+    "total": 37,
     "unit": "ChatGPT sends",
-    "generations_total": 34,
-    "provenance": "Operator-verified cumulative accounting through Batch 5b + 6; prior 34 sends / 33 generations; current fleet send #35 / generation #34.",
+    "generations_total": 36,
+    "provenance": "Operator-verified cumulative accounting: prior 36 sends / 35 generations; Requalification Evidence Plan was send #36 / generation #35; Batch 7 is send #37 / generation #36.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 24,
-    "pre_current_generations": 23,
+    "pre_current_total_sends": 36,
+    "pre_current_generations": 35,
     "estimates": null,
-    "prior_cumulative_sends": 34,
-    "prior_cumulative_generations": 33,
-    "cumulative_after_current_sends": 35,
-    "cumulative_after_current_generations": 34,
-    "current_request_send_number": 35,
-    "current_request_generation_number": 34
+    "prior_cumulative_sends": 36,
+    "prior_cumulative_generations": 35,
+    "cumulative_after_current_sends": 37,
+    "cumulative_after_current_generations": 36,
+    "current_request_send_number": 37,
+    "current_request_generation_number": 36
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
-    "tab_request_counts": "Cumulative 35 sends / 34 generations after Batch 5b + 6; user-verified operator accounting.",
+    "tab_request_counts": "Cumulative 37 sends / 36 generations after Requalification Evidence Plan and Batch 7; user-supplied operator accounting.",
     "tab_A_land_rerun": "in-progress; timeout_count=1; branch/head receipt pending",
     "tab_C_prs": "PR #6065 and timerloggedout-spec.github.io PR #56 both open",
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 27,
-      "INCOMPLETE": 10,
-      "RENDER-BLOCKED": 16,
-      "UNKNOWN": 435
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 34,
+      "INCOMPLETE": 14,
+      "RENDER-BLOCKED": 19,
+      "UNKNOWN": 418
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -8869,7 +9105,7 @@
       "max_length": 1
     },
     "phase5_expansion": "6 fleet sends / 5 generations; Wager max-length send produced no generation",
-    "quota_notice": "No ChatGPT request quota/limit notice observed; approximately 650 requests/24h remains unverified.",
+    "quota_notice": "No ChatGPT quota/limit notice observed during Batch 7.",
     "walls": {
       "temporary_chat_load_limit": [
         "Thinking Styles",
@@ -8901,21 +9137,21 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 65,
+      "known_classifications": 82,
       "classification_counts": {
-        "COMPLETE-LANDED": 12,
-        "COMPLETE-UNLANDED": 27,
-        "INCOMPLETE": 10,
-        "RENDER-BLOCKED": 16,
-        "UNKNOWN": 435
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 34,
+        "INCOMPLETE": 14,
+        "RENDER-BLOCKED": 19,
+        "UNKNOWN": 418
       },
-      "unknown_count": 435,
+      "unknown_count": 418,
       "jules_harvest_separate": 417,
       "august_count": 0,
-      "latest_join_batch": "per-session-join-batches-5b-6",
-      "newly_joined": 11,
-      "duplicate_joins": 6,
-      "corrections": 5
+      "latest_join_batch": "per-session-join-batch-7",
+      "newly_joined": 17,
+      "duplicate_joins": 0,
+      "corrections": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -8934,37 +9170,46 @@
       }
     },
     "latest_per_session_join_batch": {
-      "date": "2026-12-06_to_2026-12-05",
+      "date": "2026-11-30_batch-7",
       "observed_snapshot": "2026-12-09",
-      "joins": 11,
-      "newly_joined": 10,
-      "duplicate_joins": 1,
-      "corrections": 1,
+      "joins": 17,
+      "newly_joined": 17,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "additional_census_sessions": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 18,
-        "COMPLETE-UNLANDED": 10,
-        "INCOMPLETE": 6,
-        "RENDER-BLOCKED": 10,
-        "UNKNOWN": 456
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 34,
+        "INCOMPLETE": 14,
+        "RENDER-BLOCKED": 19,
+        "UNKNOWN": 418
       },
-      "batch2": {
-        "date": "2026-12-06",
-        "joins": 5,
-        "newly_joined": 4,
-        "duplicate_joins": 1
+      "batch7": {
+        "date": "2026-11-30",
+        "joins": 17,
+        "newly_joined": 17,
+        "duplicate_joins": 0,
+        "corrections": 0,
+        "classification_counts": {
+          "COMPLETE-LANDED": 15,
+          "COMPLETE-UNLANDED": 34,
+          "INCOMPLETE": 14,
+          "RENDER-BLOCKED": 19,
+          "UNKNOWN": 418
+        }
       },
-      "batch3": {
-        "date": "2026-12-05",
-        "joins": 6,
-        "newly_joined": 6,
-        "duplicate_joins": 0
+      "preceding_correction": {
+        "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+        "from": "INCOMPLETE",
+        "to": "COMPLETE-UNLANDED",
+        "commit": "672e81f3062ae016e1bf5c1820085c1a4710b4c2"
       }
     },
     "latest_request_accounting": {
-      "fleet_send": 30,
-      "generation": 29,
-      "cumulative_sends": 30,
-      "cumulative_generations": 29,
+      "fleet_send": 37,
+      "generation": 36,
+      "cumulative_sends": 37,
+      "cumulative_generations": 36,
       "quota_notice": "none observed"
     }
   },
@@ -9257,7 +9502,7 @@
   "snapshot_notes": {
     "snapshot": "Dec 9 2026 time-snapshot slice",
     "quota_correction": "Prior tensor total 13 omitted 5 max-leverage queue requests; corrected operator log is 25 sends / 24 generations after this request.",
-    "chatgpt_quota": "No request quota/limit notice observed; approximately 650 requests/24h unverified.",
+    "chatgpt_quota": "No ChatGPT request quota/limit notice observed through Batch 7; approximately 650 requests/24h remains unverified.",
     "project_inventory": "17/17 UNKNOWN proxy rows resolved; 417-session Jules harvest remains a separate classification task tracked by issue #6073.",
     "tab_h_census": "Tab H verified 500-session MonoRepo project census appended; 25 existing classifications preserved; 475 UNKNOWN; Jules 417 is a separate corpus.",
     "tab_h_request_count": "Phase 5 end: 26 sends / 25 generations. Tab H: send #27 / generation #26. Cumulative after Tab H: 27 sends / 26 generations.",
@@ -9265,8 +9510,9 @@
     "quota_note": "No ChatGPT quota/limit notice appeared during per-session join Batches 2–3. Operator-verified cumulative request count: 30 sends / 29 generations.",
     "per_session_join_batches_2_3": "11 UUID joins for Dec 6 and Dec 5: 10 newly joined, 1 duplicate join, 1 correction; live PR state and direct master ancestry adjudicated.",
     "per_session_join_batches_5b_6": "17 joins: 11 newly joined, 6 duplicate joins, 5 corrections, 0 additional census sessions. Live-state-adjusted final census 12/26/11/16/435; all 17 UUIDs stored in Markdown, graph and tensor.",
-    "latest_request_accounting": "Fleet send #35 / generation #34; cumulative 35 sends / 34 generations; no ChatGPT quota/limit notice observed.",
-    "requalification_correction": "Row 56 / Requalification Evidence Plan UUID 6b11c55d-78a4-83e8-90e6-fcd5e5beaa75 corrected INCOMPLETE → COMPLETE-UNLANDED: full plan delivered in-chat; execution and qualification unstarted; 0 probes, $0 Baseten spend, 0 observations; no repository landing."
+    "latest_request_accounting": "Fleet send #37 / generation #36; cumulative 37 sends / 36 generations; no ChatGPT quota/limit notice observed.",
+    "requalification_correction": "Row 56 / Requalification Evidence Plan UUID 6b11c55d-78a4-83e8-90e6-fcd5e5beaa75 corrected INCOMPLETE → COMPLETE-UNLANDED: full plan delivered in-chat; execution and qualification unstarted; 0 probes, $0 Baseten spend, 0 observations; no repository landing.",
+    "per_session_join_batch_7": "Nov 30 Batch 7: 17 newly joined, 0 duplicate joins, 0 additional census sessions; live-state-adjusted batch 3/7/4/3. Requalification row 56 was corrected in the preceding first commit. Final census 15/34/14/19/418."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
@@ -9282,16 +9528,16 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 65,
+    "known_classifications": 82,
     "classification_counts": {
-      "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 27,
-      "INCOMPLETE": 10,
-      "RENDER-BLOCKED": 16,
-      "UNKNOWN": 435
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 34,
+      "INCOMPLETE": 14,
+      "RENDER-BLOCKED": 19,
+      "UNKNOWN": 418
     },
-    "unknown_count": 435,
-    "unknown_basis": "Title/date census establishes existence; 475 sessions lack joined session-body and artifact evidence.",
+    "unknown_count": 418,
+    "unknown_basis": "Title/date census establishes existence; 418 sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
       "scope": "separate corpus"
@@ -9299,10 +9545,10 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batches-5b-6",
-    "newly_joined": 11,
-    "duplicate_joins": 6,
-    "corrections": 5
+    "latest_join_batch": "per-session-join-batch-7",
+    "newly_joined": 17,
+    "duplicate_joins": 0,
+    "corrections": 1
   },
   "request_count_updates": [
     {
@@ -9427,61 +9673,91 @@
         "generations": 34
       },
       "provenance": "User-supplied operator accounting in this request."
+    },
+    {
+      "after_tab": "Requalification Evidence Plan",
+      "total": 36,
+      "unit": "ChatGPT sends",
+      "generations_total": 35,
+      "prior_cumulative": {
+        "sends": 35,
+        "generations": 34
+      },
+      "current_request": {
+        "send_number": 36,
+        "generation_number": 35,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 36,
+        "generations": 35
+      },
+      "provenance": "User-supplied continuation accounting; full Requalification Evidence Plan delivered in the preceding session."
+    },
+    {
+      "after_tab": "Per-session joins Batch 7 + Requalification correction",
+      "total": 37,
+      "unit": "ChatGPT sends",
+      "generations_total": 36,
+      "prior_cumulative": {
+        "sends": 36,
+        "generations": 35
+      },
+      "current_request": {
+        "send_number": 37,
+        "generation_number": 36,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 37,
+        "generations": 36
+      },
+      "provenance": "User-supplied fleet send #37 / generation #36."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-12-03_to_2026-12-01_batches-5b-6",
+    "date": "2026-11-30_batch-7",
     "observed_snapshot": "2026-12-09",
     "joins": 17,
-    "newly_joined": 11,
-    "duplicate_joins": 6,
-    "corrections": 5,
+    "newly_joined": 17,
+    "duplicate_joins": 0,
+    "corrections": 0,
     "additional_census_sessions": 0,
     "classification_counts": {
-      "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 26,
-      "INCOMPLETE": 11,
-      "RENDER-BLOCKED": 16,
-      "UNKNOWN": 435
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 34,
+      "INCOMPLETE": 14,
+      "RENDER-BLOCKED": 19,
+      "UNKNOWN": 418
     },
-    "batch5b": {
-      "date": "2026-12-03_remaining_10_of_20",
-      "joins": 10,
-      "newly_joined": 4,
-      "duplicate_joins": 6,
-      "corrections": 5,
-      "classification_counts": {
-        "COMPLETE-LANDED": 2,
-        "COMPLETE-UNLANDED": 4,
-        "INCOMPLETE": 2,
-        "RENDER-BLOCKED": 2
-      },
-      "new_join_classification_counts": {
-        "COMPLETE-LANDED": 1,
-        "COMPLETE-UNLANDED": 4,
-        "INCOMPLETE": 4,
-        "RENDER-BLOCKED": 2
-      }
-    },
-    "batch6": {
-      "date": "2026-12-01",
-      "joins": 7,
-      "newly_joined": 7,
+    "batch7": {
+      "date": "2026-11-30",
+      "joins": 17,
+      "newly_joined": 17,
       "duplicate_joins": 0,
       "corrections": 0,
       "classification_counts": {
-        "COMPLETE-LANDED": 0,
-        "COMPLETE-UNLANDED": 4,
-        "INCOMPLETE": 2,
-        "RENDER-BLOCKED": 1
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 34,
+        "INCOMPLETE": 14,
+        "RENDER-BLOCKED": 19,
+        "UNKNOWN": 418
       }
+    },
+    "preceding_correction": {
+      "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+      "from": "INCOMPLETE",
+      "to": "COMPLETE-UNLANDED",
+      "commit": "672e81f3062ae016e1bf5c1820085c1a4710b4c2"
     }
   },
   "latest_request_accounting": {
-    "fleet_send": 35,
-    "generation": 34,
-    "cumulative_sends": 35,
-    "cumulative_generations": 34,
+    "fleet_send": 37,
+    "generation": 36,
+    "cumulative_sends": 37,
+    "cumulative_generations": 36,
     "quota_notice": "none observed"
   },
   "per_session_join_batch_history": [
@@ -9531,6 +9807,35 @@
           "INCOMPLETE": 2,
           "RENDER-BLOCKED": 1
         }
+      }
+    },
+    {
+      "date": "2026-11-30_batch-7",
+      "observed_snapshot": "2026-12-09",
+      "joins": 17,
+      "newly_joined": 17,
+      "duplicate_joins": 0,
+      "corrections": 0,
+      "additional_census_sessions": 0,
+      "classification_counts": {
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 34,
+        "INCOMPLETE": 14,
+        "RENDER-BLOCKED": 19,
+        "UNKNOWN": 418
+      },
+      "batch7": {
+        "date": "2026-11-30",
+        "joins": 17,
+        "newly_joined": 17,
+        "duplicate_joins": 0,
+        "corrections": 0
+      },
+      "preceding_correction": {
+        "session_uuid": "6b11c55d-78a4-83e8-90e6-fcd5e5beaa75",
+        "from": "INCOMPLETE",
+        "to": "COMPLETE-UNLANDED",
+        "commit": "672e81f3062ae016e1bf5c1820085c1a4710b4c2"
       }
     }
   ]

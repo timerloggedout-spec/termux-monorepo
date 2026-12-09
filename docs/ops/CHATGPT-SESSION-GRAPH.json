@@ -4,14 +4,14 @@
   "snapshot": {
     "observed_at": "2026-12-09",
     "base_ref": "master",
-    "base_sha": "0779372b0cb6ba59c2b5c9370489faee4c3c568e",
-    "join_batch": "requalification-evidence-plan-correction"
+    "base_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543",
+    "join_batch": "per-session-join-batch-7"
   },
   "coverage": {
     "status": "partial",
     "workstream_rows": 25,
     "session_inventory_complete": false,
-    "session_uuid_observed": 52,
+    "session_uuid_observed": 102,
     "session_uuid_unobserved": 9,
     "source_limits": [
       "Complete ChatGPT conversation/session enumeration, including the pre-21-November project-list tail, is unavailable through connected interfaces",
@@ -46,16 +46,18 @@
         "D": 2,
         "E": 2,
         "F": 3,
-        "G": 1
+        "G": 1,
+        "Requalification Evidence Plan": 1,
+        "Per-session joins Batch 7": 1
       },
       "phase3_A_E": 10,
       "through_phase4": 18,
       "phase5_expansion": 6,
-      "pre_current_request_total": 34,
+      "pre_current_request_total": 36,
       "current_request": 1,
-      "cumulative_total": 35,
-      "generations_pre_current": 33,
-      "generations_cumulative": 34,
+      "cumulative_total": 37,
+      "generations_pre_current": 35,
+      "generations_cumulative": 36,
       "unit": "ChatGPT sends / generations"
     },
     "expected_session_scale": 417,
@@ -68,7 +70,7 @@
     "enumeration": {
       "project_list_scrolled_to_bottom": false,
       "conversation_list_entries_enumerated": 0,
-      "correlation_records": 24,
+      "correlation_records": 41,
       "expected_scale": 417,
       "list_loading_wall_hits": 0,
       "render_failures": "unobserved; Project list UI unavailable",
@@ -77,11 +79,11 @@
       "new_chat_entries": "unobserved; Project list UI unavailable"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 12,
-      "COMPLETE-UNLANDED": 27,
-      "INCOMPLETE": 10,
-      "RENDER-BLOCKED": 16,
-      "UNKNOWN": 435
+      "COMPLETE-LANDED": 15,
+      "COMPLETE-UNLANDED": 34,
+      "INCOMPLETE": 14,
+      "RENDER-BLOCKED": 19,
+      "UNKNOWN": 418
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -248,22 +250,22 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 65,
+      "known_classifications": 82,
       "classification_counts": {
-        "COMPLETE-LANDED": 12,
-        "COMPLETE-UNLANDED": 27,
-        "INCOMPLETE": 10,
-        "RENDER-BLOCKED": 16,
-        "UNKNOWN": 435
+        "COMPLETE-LANDED": 15,
+        "COMPLETE-UNLANDED": 34,
+        "INCOMPLETE": 14,
+        "RENDER-BLOCKED": 19,
+        "UNKNOWN": 418
       },
       "unknown_reason": "Title/date inventory establishes session existence; 475 rows lack a preserved prior classification or joined session/artifact evidence.",
       "separate_jules_harvest": 417,
       "august_count": 0,
-      "unknown_count": 435,
-      "latest_join_batch": "per-session-join-batches-5b-6",
-      "newly_joined": 11,
-      "duplicate_joins": 6,
-      "corrections": 5
+      "unknown_count": 418,
+      "latest_join_batch": "per-session-join-batch-7",
+      "newly_joined": 17,
+      "duplicate_joins": 0,
+      "corrections": 1
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -408,7 +410,8 @@
     "issue",
     "status",
     "branch",
-    "census"
+    "census",
+    "commit"
   ],
   "edge_types": [
     "spawned",
@@ -4700,340 +4703,495 @@
       "id": "session:census-tab-h-066",
       "type": "session",
       "label": "Integrate lifecycle controls",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0dac80-c9d4-83e8-b44c-8112564d906e",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Integrate lifecycle controls",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "ALCP escalation policy: HOTL default with HITL escalation E0–E4; terminology corrected to HOTL = Human-Out-of-the-Loop. Proposal-lifecycle and Termux smoke passed on #5981; repo gate and DO Statement Style failed. Clean proposal branch opened as draft PR #5984; repo gate, DO-style and Lane Matrix queued; Vercel blocked. Live #5984 OPEN/draft/unmerged, head db66e551d9f0b726774f519d54fd5fa14ec66484; #5981 CLOSED/unmerged, superseded. Next gate: collect queued workflow results, resolve findings, refresh branch, request review.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 66,
         "census_id": "census:tab-h-500",
         "census_ordinal": 66,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0dac80-c9d4-83e8-b44c-8112564d906e",
+        "session_url": "https://chatgpt.com/c/6b0dac80-c9d4-83e8-b44c-8112564d906e",
+        "linked_artifacts": [
+          "pr:5984",
+          "pr:5981"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "ALCP escalation policy: HOTL default with HITL escalation E0–E4; terminology corrected to HOTL = Human-Out-of-the-Loop. Proposal-lifecycle and Termux smoke passed on #5981; repo gate and DO Statement Style failed. Clean proposal branch opened as draft PR #5984; repo gate, DO-style and Lane Matrix queued; Vercel blocked. Live #5984 OPEN/draft/unmerged, head db66e551d9f0b726774f519d54fd5fa14ec66484; #5981 CLOSED/unmerged, superseded. Next gate: collect queued workflow results, resolve findings, refresh branch, request review."
       }
     },
     {
       "id": "session:census-tab-h-067",
       "type": "session",
       "label": "Vultr Inference Status Audit",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d9095-2134-83e8-b5e4-c6b0b9c1f4e1",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Vultr Inference Status Audit",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Project-list title variant: “Vultr Inference Status Audit Continue”; session title: “Vultr Inference Status Audit”. PR #5982 merged at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e into the catalogue branch, while the continuing full-pool workstream PR #5759 remains OPEN/unmerged at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Core gates and integration checkpoints passed; targeted catalogue pytest and reproducible population/competition commands remain. Parent of row 65 and grandparent of row 64. Class remains COMPLETE-UNLANDED because the active #5759 workstream remains open.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 67,
         "census_id": "census:tab-h-500",
         "census_ordinal": 67,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d9095-2134-83e8-b5e4-c6b0b9c1f4e1",
+        "session_url": "https://chatgpt.com/c/6b0d9095-2134-83e8-b5e4-c6b0b9c1f4e1",
+        "linked_artifacts": [
+          "pr:5759",
+          "pr:5982"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Project-list title variant: “Vultr Inference Status Audit Continue”; session title: “Vultr Inference Status Audit”. PR #5982 merged at a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e into the catalogue branch, while the continuing full-pool workstream PR #5759 remains OPEN/unmerged at head 6d4561244acd5209ecf9a4968a27d3f72c07ad44. Core gates and integration checkpoints passed; targeted catalogue pytest and reproducible population/competition commands remain. Parent of row 65 and grandparent of row 64. Class remains COMPLETE-UNLANDED because the active #5759 workstream remains open.",
+        "title_variant": "Vultr Inference Status Audit Continue"
       }
     },
     {
       "id": "session:census-tab-h-068",
       "type": "session",
       "label": "Repository change report",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0dfc82-ac88-83e8-b0f5-e926dcfec344",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Repository change report",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Fleet-logs mirror stale 28 days; latest cited mirror commit e802b32 (Nov 2), certification batch 15, progress 50/64, 16 merged PRs and 0 open. Writer definitions remain in termux-monorepo; challenge-osint-watch and telemetry-ingest lack fleet-logs publishing steps; telemetry manifest remains pending-landing and fleet-logs reports zero Actions runs. Root cause: destination-publishing stage is absent from writer workflows. Corrective publishing stage was specified with hash validation, branch/refresh PR and failure receipt/alert, but implementation was not performed. Related PR #3890 is live OPEN/unmerged, head 2b36ec2cf4086eb3b966fab739f3287c41f8bc3d.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 68,
         "census_id": "census:tab-h-500",
         "census_ordinal": 68,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0dfc82-ac88-83e8-b0f5-e926dcfec344",
+        "session_url": "https://chatgpt.com/c/6b0dfc82-ac88-83e8-b0f5-e926dcfec344",
+        "linked_artifacts": [
+          "pr:3890"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Fleet-logs mirror stale 28 days; latest cited mirror commit e802b32 (Nov 2), certification batch 15, progress 50/64, 16 merged PRs and 0 open. Writer definitions remain in termux-monorepo; challenge-osint-watch and telemetry-ingest lack fleet-logs publishing steps; telemetry manifest remains pending-landing and fleet-logs reports zero Actions runs. Root cause: destination-publishing stage is absent from writer workflows. Corrective publishing stage was specified with hash validation, branch/refresh PR and failure receipt/alert, but implementation was not performed. Related PR #3890 is live OPEN/unmerged, head 2b36ec2cf4086eb3b966fab739f3287c41f8bc3d."
       }
     },
     {
       "id": "session:census-tab-h-069",
       "type": "session",
       "label": "Investigate GitHub Authorization Triggers",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0de5d7-06e0-83e8-980e-ff09be852910",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Investigate GitHub Authorization Triggers",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "GitHub Actions policy warning was evaluation-mode activity, not failed authorization: both evaluations allowed=true, is_evaluate_mode=true, ruleset_ids=[]. Exactly ten pull_request_target workflows were identified. A scoped repository Actions event policy, “termux-monorepo: audited pull_request_target allowlist”, was created (policy ID 18889), enforcement active, API operation successful and workflow run successful. December 2 default restriction was addressed for those ten workflows; other triggers were preserved. Issue #184 remains OPEN as a stale secrets-index tracking issue. Credential values remain masked; no PAT was used.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 69,
         "census_id": "census:tab-h-500",
         "census_ordinal": 69,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0de5d7-06e0-83e8-980e-ff09be852910",
+        "session_url": "https://chatgpt.com/c/6b0de5d7-06e0-83e8-980e-ff09be852910",
+        "linked_artifacts": [
+          "issue:184"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "GitHub Actions policy warning was evaluation-mode activity, not failed authorization: both evaluations allowed=true, is_evaluate_mode=true, ruleset_ids=[]. Exactly ten pull_request_target workflows were identified. A scoped repository Actions event policy, “termux-monorepo: audited pull_request_target allowlist”, was created (policy ID 18889), enforcement active, API operation successful and workflow run successful. December 2 default restriction was addressed for those ten workflows; other triggers were preserved. Issue #184 remains OPEN as a stale secrets-index tracking issue. Credential values remain masked; no PAT was used."
       }
     },
     {
       "id": "session:census-tab-h-070",
       "type": "session",
       "label": "Branch · Wire Gemini Decision Integration",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0de8a0-dc44-83e8-8149-4eb0e420c088",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Branch · Wire Gemini Decision Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "S4-17 Gemini structured-output adapter (Choice/Score/Noul), --decide-provider dispatch, manual Actions input, free-tier allowlist, 32k input / 512-token output ceilings and telemetry recording were implemented on PR #5790. Mocked adapter harness passed 7/7; regression tests await GitHub CI. Gemini runtime remains DORMANT pending entitlement: API probes returned HTTP 404 and free-tier entitlement remains unverified. PR #5790 is live OPEN/draft/unmerged, head 50e9a8a01c2cb2b99f519f7b437d442601b12d42. Parent: Dec 3 “Wire Gemini Decision Integration”, census row 41.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 70,
         "census_id": "census:tab-h-500",
         "census_ordinal": 70,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0de8a0-dc44-83e8-8149-4eb0e420c088",
+        "session_url": "https://chatgpt.com/c/6b0de8a0-dc44-83e8-8149-4eb0e420c088",
+        "linked_artifacts": [
+          "pr:5790"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "S4-17 Gemini structured-output adapter (Choice/Score/Noul), --decide-provider dispatch, manual Actions input, free-tier allowlist, 32k input / 512-token output ceilings and telemetry recording were implemented on PR #5790. Mocked adapter harness passed 7/7; regression tests await GitHub CI. Gemini runtime remains DORMANT pending entitlement: API probes returned HTTP 404 and free-tier entitlement remains unverified. PR #5790 is live OPEN/draft/unmerged, head 50e9a8a01c2cb2b99f519f7b437d442601b12d42. Parent: Dec 3 “Wire Gemini Decision Integration”, census row 41.",
+        "parent_census_ordinal": 41
       }
     },
     {
       "id": "session:census-tab-h-071",
       "type": "session",
       "label": "Enroll Bra Ket Notation",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d6229-7980-83e8-9004-3b31df91384a",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Enroll Bra Ket Notation",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Bra–Ket notation family BRA_KET proposed with ket/bra/inner/outer/operator/expectation/tensor/normalization/adjoint/commutator; five FOSS candidates evaluated at metadata level. Branch research/bra-ket-notation-matrix-20261130, head 869f0360c11ea313d5a5dd604f0dced206710aff, 8 files, NSE-025, 8 concepts and 8 labels; supplied validation passed (26 sources, 130 concepts, 178 labels, 14 mappings). PR #5970 remains OPEN/draft/unmerged. Section 5 “Next research evolution” implementation path choice remains pending; implementation was not performed. Related to Explain Linguist Matrix (row 73), including the NSE-025 collision.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 71,
         "census_id": "census:tab-h-500",
         "census_ordinal": 71,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d6229-7980-83e8-9004-3b31df91384a",
+        "session_url": "https://chatgpt.com/c/6b0d6229-7980-83e8-9004-3b31df91384a",
+        "linked_artifacts": [
+          "pr:5970"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Bra–Ket notation family BRA_KET proposed with ket/bra/inner/outer/operator/expectation/tensor/normalization/adjoint/commutator; five FOSS candidates evaluated at metadata level. Branch research/bra-ket-notation-matrix-20261130, head 869f0360c11ea313d5a5dd604f0dced206710aff, 8 files, NSE-025, 8 concepts and 8 labels; supplied validation passed (26 sources, 130 concepts, 178 labels, 14 mappings). PR #5970 remains OPEN/draft/unmerged. Section 5 “Next research evolution” implementation path choice remains pending; implementation was not performed. Related to Explain Linguist Matrix (row 73), including the NSE-025 collision."
       }
     },
     {
       "id": "session:census-tab-h-072",
       "type": "session",
       "label": "Map AlphaGenome Wiring",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d8419-ae74-83e8-b02a-69e9747c9bb8",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Map AlphaGenome Wiring",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "AlphaGenome 2 integration RECON complete: three planes, seven-tool MCP interface, prediction/receipt contracts, ETS2/IBD first experiment (49 variant-condition pairs), six work packages and CELL runtime proposal. Second and third passes expanded provenance, control/data-plane separation, execution loops, backend services and implementation-ready CLM-17–CLM-21 backlog. CELL proposal remains draft; Termux MCP device preflight unavailable; no repository writes, commits or pushes. Integration design is complete in-chat and remains unlanded pending CELL acceptance and device preflight.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 72,
         "census_id": "census:tab-h-500",
         "census_ordinal": 72,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d8419-ae74-83e8-b02a-69e9747c9bb8",
+        "session_url": "https://chatgpt.com/c/6b0d8419-ae74-83e8-b02a-69e9747c9bb8",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "AlphaGenome 2 integration RECON complete: three planes, seven-tool MCP interface, prediction/receipt contracts, ETS2/IBD first experiment (49 variant-condition pairs), six work packages and CELL runtime proposal. Second and third passes expanded provenance, control/data-plane separation, execution loops, backend services and implementation-ready CLM-17–CLM-21 backlog. CELL proposal remains draft; Termux MCP device preflight unavailable; no repository writes, commits or pushes. Integration design is complete in-chat and remains unlanded pending CELL acceptance and device preflight."
       }
     },
     {
       "id": "session:census-tab-h-073",
       "type": "session",
       "label": "Explain Linguist Matrix",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d79cc-2a48-83e8-bb23-eda75b429bc4",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Explain Linguist Matrix",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Three-pass notation/registry explanation complete in-chat: 19 domains, 122 concepts, 170 labels and 14 mappings; Siglary shorthand domains; Bra–Ket NSE-025 and Rhythmic/Temporal NSE-025 collision; recommended NSE-025 for Rhythmic/Temporal and NSE-026 for Bra–Ket; CDSM umbrella and three-registry catalogue. No repository artifact was created. Reconciliation, seed sync, Bra–Ket validation and branch census remain recommendations. Related to row 71 / PR #5970.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 73,
         "census_id": "census:tab-h-500",
         "census_ordinal": 73,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d79cc-2a48-83e8-bb23-eda75b429bc4",
+        "session_url": "https://chatgpt.com/c/6b0d79cc-2a48-83e8-bb23-eda75b429bc4",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Three-pass notation/registry explanation complete in-chat: 19 domains, 122 concepts, 170 labels and 14 mappings; Siglary shorthand domains; Bra–Ket NSE-025 and Rhythmic/Temporal NSE-025 collision; recommended NSE-025 for Rhythmic/Temporal and NSE-026 for Bra–Ket; CDSM umbrella and three-registry catalogue. No repository artifact was created. Reconciliation, seed sync, Bra–Ket validation and branch census remain recommendations. Related to row 71 / PR #5970."
       }
     },
     {
       "id": "session:census-tab-h-074",
       "type": "session",
       "label": "Pokee Integration Assessment",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d7c7a-9083-83e8-97ed-525cd92c8cbc",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Pokee Integration Assessment",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload. Subtitle only: “WOW --cont”. No PR or direct artifact observed.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 74,
         "census_id": "census:tab-h-500",
         "census_ordinal": 74,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d7c7a-9083-83e8-97ed-525cd92c8cbc",
+        "session_url": "https://chatgpt.com/c/6b0d7c7a-9083-83e8-97ed-525cd92c8cbc",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Session body failed to render after three checks and one reload. Subtitle only: “WOW --cont”. No PR or direct artifact observed."
       }
     },
     {
       "id": "session:census-tab-h-075",
       "type": "session",
       "label": "Credential Containment Plan",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d6d74-6938-83e8-9ab7-25b57b0f05f6",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Credential Containment Plan",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Session body failed to render after three checks and one reload. Subtitle only references the same era as the .zshrc/rm incident. Topic relationship to OpsSEC status review (row 79) and Investigate GitHub Authorization Triggers (row 69) is retained; no session-body or PR evidence is asserted.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 75,
         "census_id": "census:tab-h-500",
         "census_ordinal": 75,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d6d74-6938-83e8-9ab7-25b57b0f05f6",
+        "session_url": "https://chatgpt.com/c/6b0d6d74-6938-83e8-9ab7-25b57b0f05f6",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Session body failed to render after three checks and one reload. Subtitle only references the same era as the .zshrc/rm incident. Topic relationship to OpsSEC status review (row 79) and Investigate GitHub Authorization Triggers (row 69) is retained; no session-body or PR evidence is asserted."
       }
     },
     {
       "id": "session:census-tab-h-076",
       "type": "session",
       "label": "Compare Base44 GitHub Pages",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d5d3b-e7e0-83e8-998b-42b1da50ceda",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Compare Base44 GitHub Pages",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Base44 DoE + User Feedback app created and built successfully; preview rendered; app ID 6b0d5ec70193f7ef81a60361. High Detail Report requested for Base44 was not produced or submitted after file-generation failure. Ingestion design analysis completed in-chat; Builder-plan restrictions and disconnected GitHub OAuth connector blocked direct backend editing/ingestion. Resume candidate: produce the report as in-chat text.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 76,
         "census_id": "census:tab-h-500",
         "census_ordinal": 76,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d5d3b-e7e0-83e8-998b-42b1da50ceda",
+        "session_url": "https://chatgpt.com/c/6b0d5d3b-e7e0-83e8-998b-42b1da50ceda",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Base44 DoE + User Feedback app created and built successfully; preview rendered; app ID 6b0d5ec70193f7ef81a60361. High Detail Report requested for Base44 was not produced or submitted after file-generation failure. Ingestion design analysis completed in-chat; Builder-plan restrictions and disconnected GitHub OAuth connector blocked direct backend editing/ingestion. Resume candidate: produce the report as in-chat text."
       }
     },
     {
       "id": "session:census-tab-h-077",
       "type": "session",
       "label": "Branch · New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d6c65-7838-83e8-ac9f-2e82af979086",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Branch · New chat",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "First of two distinct same-title Nov 30 branch sessions; parent is row 81. Shared first turn diagnosed the Gmail flood and landed QUE/dispatch-watchdog recovery changes on master. Current master source at db2a5a161a9b1d9aae3281d101abf78d00862543 contains the three-cycle lease-reclaim circuit breaker, release-aware claim ordering, and three-attempt IncompleteRead GET handling; VM-backup export also retries transient IncompleteRead. Regression commit e67f9a8703a5362421e47fae15f270a44242a3f1 is an ancestor of master. Commit 35f84e1 itself is specifically the Delphi 15-minute freshness gate, so it is not used as sole proof for the QUE fixes. PR #5971 remains OPEN/unmerged, head 377936f9cb6b62f3b9bf5895e4597ec25f2b865a; issues #5548 and #5614 are OPEN. Shared master landing supports COMPLETE-LANDED.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 77,
         "census_id": "census:tab-h-500",
         "census_ordinal": 77,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d6c65-7838-83e8-ac9f-2e82af979086",
+        "session_url": "https://chatgpt.com/c/6b0d6c65-7838-83e8-ac9f-2e82af979086",
+        "linked_artifacts": [
+          "pr:5971",
+          "issue:5548",
+          "issue:5614",
+          "pr:3890"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "First of two distinct same-title Nov 30 branch sessions; parent is row 81. Shared first turn diagnosed the Gmail flood and landed QUE/dispatch-watchdog recovery changes on master. Current master source at db2a5a161a9b1d9aae3281d101abf78d00862543 contains the three-cycle lease-reclaim circuit breaker, release-aware claim ordering, and three-attempt IncompleteRead GET handling; VM-backup export also retries transient IncompleteRead. Regression commit e67f9a8703a5362421e47fae15f270a44242a3f1 is an ancestor of master. Commit 35f84e1 itself is specifically the Delphi 15-minute freshness gate, so it is not used as sole proof for the QUE fixes. PR #5971 remains OPEN/unmerged, head 377936f9cb6b62f3b9bf5895e4597ec25f2b865a; issues #5548 and #5614 are OPEN. Shared master landing supports COMPLETE-LANDED.",
+        "parent_census_ordinal": 81
       }
     },
     {
       "id": "session:census-tab-h-078",
       "type": "session",
       "label": "Stanford NCM Research",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0c799c-45e4-83e8-8b0e-69e6c7c59562",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Stanford NCM Research",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "Research objective unified agent-orchestration improvement and working integration; approach C (research + experimental adapter) recommended. Draft contains four commits on docs/ncm-doe-ates-evaluation, four documentation files, six work items and seven implementation tasks; branch is four commits ahead / zero behind. Proposal remains draft, unregistered and unaccepted; implementation tests and repo gates pending. Final confirmation of experiment/control boundaries remains outstanding.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 78,
         "census_id": "census:tab-h-500",
         "census_ordinal": 78,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0c799c-45e4-83e8-8b0e-69e6c7c59562",
+        "session_url": "https://chatgpt.com/c/6b0c799c-45e4-83e8-8b0e-69e6c7c59562",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Research objective unified agent-orchestration improvement and working integration; approach C (research + experimental adapter) recommended. Draft contains four commits on docs/ncm-doe-ates-evaluation, four documentation files, six work items and seven implementation tasks; branch is four commits ahead / zero behind. Proposal remains draft, unregistered and unaccepted; implementation tests and repo gates pending. Final confirmation of experiment/control boundaries remains outstanding.",
+        "branch": "docs/ncm-doe-ates-evaluation"
       }
     },
     {
       "id": "session:census-tab-h-079",
       "type": "session",
       "label": "OpsSEC status review",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0a7f4e-b91c-83e8-ba76-caecb97ec37c",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "OpsSEC status review",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "P0 phantom audit wake can reach the write path; marker-only wake, issue-comment default mode, workflow-scope write permissions and operator credential checkout chain identified. Patch design covers event admission binding, audit-only issue-comment route, separate remediation job, pinned actions and GitHub App token. Follow-up clarified issue #184 as secret-inventory documentation/authorization-state tracking, not a demonstrated leak. HOTL authority model and execution priorities documented. Reconnaissance complete; patch, permission changes and credential operations remain unexecuted. Issue #184 OPEN.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 79,
         "census_id": "census:tab-h-500",
         "census_ordinal": 79,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0a7f4e-b91c-83e8-ba76-caecb97ec37c",
+        "session_url": "https://chatgpt.com/c/6b0a7f4e-b91c-83e8-ba76-caecb97ec37c",
+        "linked_artifacts": [
+          "issue:184"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "P0 phantom audit wake can reach the write path; marker-only wake, issue-comment default mode, workflow-scope write permissions and operator credential checkout chain identified. Patch design covers event admission binding, audit-only issue-comment route, separate remediation job, pinned actions and GitHub App token. Follow-up clarified issue #184 as secret-inventory documentation/authorization-state tracking, not a demonstrated leak. HOTL authority model and execution priorities documented. Reconnaissance complete; patch, permission changes and credential operations remain unexecuted. Issue #184 OPEN."
       }
     },
     {
       "id": "session:census-tab-h-080",
       "type": "session",
       "label": "Branch · New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d6b9e-38b4-83e8-96a1-a5ac1f99658c",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Branch · New chat",
         "occurrence": 2,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Second of two distinct same-title Nov 30 branch sessions; same first turn and parent row 81 as row 77, then a distinct second turn. Shared first-turn QUE recovery changes are present on master (see row 77 evidence). The second-turn recovery workspace added lease-release receipts, delayed-release protection, re-fetch checks, rate-limit deferral, serialized watchdog execution and Actions-summary diagnostics; 85 tests, Termux smoke, DO-style and whitespace checks passed. The visible second-turn receipt names no distinct commit SHA or PR for those additional edits. Related PRs #5859 OPEN/draft, #5860 OPEN, #5876 OPEN; issues #5548 and #5614 OPEN. Class COMPLETE-LANDED is based on the shared first-turn master landing; second-turn additions remain separately unpersisted.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 80,
         "census_id": "census:tab-h-500",
         "census_ordinal": 80,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d6b9e-38b4-83e8-96a1-a5ac1f99658c",
+        "session_url": "https://chatgpt.com/c/6b0d6b9e-38b4-83e8-96a1-a5ac1f99658c",
+        "linked_artifacts": [
+          "pr:5859",
+          "pr:5860",
+          "pr:5876",
+          "issue:5548",
+          "issue:5614"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Second of two distinct same-title Nov 30 branch sessions; same first turn and parent row 81 as row 77, then a distinct second turn. Shared first-turn QUE recovery changes are present on master (see row 77 evidence). The second-turn recovery workspace added lease-release receipts, delayed-release protection, re-fetch checks, rate-limit deferral, serialized watchdog execution and Actions-summary diagnostics; 85 tests, Termux smoke, DO-style and whitespace checks passed. The visible second-turn receipt names no distinct commit SHA or PR for those additional edits. Related PRs #5859 OPEN/draft, #5860 OPEN, #5876 OPEN; issues #5548 and #5614 OPEN. Class COMPLETE-LANDED is based on the shared first-turn master landing; second-turn additions remain separately unpersisted.",
+        "parent_census_ordinal": 81
       }
     },
     {
       "id": "session:census-tab-h-081",
       "type": "session",
       "label": "New chat",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "New chat",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Parent session for rows 77 and 80 (“Continued from New chat”). Body failed to render after three checks and one reload. No direct PR/artifact is observed for this parent; child-session PRs and commits remain child evidence only.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 81,
         "census_id": "census:tab-h-500",
         "census_ordinal": 81,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+        "session_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+        "linked_artifacts": [],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "Parent session for rows 77 and 80 (“Continued from New chat”). Body failed to render after three checks and one reload. No direct PR/artifact is observed for this parent; child-session PRs and commits remain child evidence only."
       }
     },
     {
       "id": "session:census-tab-h-082",
       "type": "session",
       "label": "Implement SGLang Ring Trees",
-      "source_url": null,
+      "source_url": "https://chatgpt.com/c/6b0ca821-e1c0-83e8-b193-6d3198fa688d",
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-30",
         "title": "Implement SGLang Ring Trees",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
-        "preserved_ledger_record": null,
+        "classification": "INCOMPLETE",
+        "classification_basis": "SGLang Ring Trees RECON and dual-lane design proposal complete; shared feed sglang-ring-trees-feed/v1, synchronized Radix Tree and Ring Topology lanes, fixture and JSON-export ingestion seam. User approved both lanes. Five-task implementation plan was committed as 032a3b634c6e3907fed5d669f0bc91219eac2c8b on feat/sglang-ring-trees; branch exists. Implementation remains pending the user's native versus subagent-driven execution choice.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": 82,
         "census_id": "census:tab-h-500",
         "census_ordinal": 82,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0ca821-e1c0-83e8-b193-6d3198fa688d",
+        "session_url": "https://chatgpt.com/c/6b0ca821-e1c0-83e8-b193-6d3198fa688d",
+        "linked_artifacts": [
+          "branch:feat/sglang-ring-trees",
+          "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b"
+        ],
+        "join_batch": "per-session-join-batch-7",
+        "join_type": "NEW",
+        "linkage_confidence": "verified",
+        "evidence": "SGLang Ring Trees RECON and dual-lane design proposal complete; shared feed sglang-ring-trees-feed/v1, synchronized Radix Tree and Ring Topology lanes, fixture and JSON-export ingestion seam. User approved both lanes. Five-task implementation plan was committed as 032a3b634c6e3907fed5d669f0bc91219eac2c8b on feat/sglang-ring-trees; branch exists. Implementation remains pending the user's native versus subagent-driven execution choice.",
+        "branch": "feat/sglang-ring-trees"
       }
     },
     {
@@ -13465,7 +13623,9 @@
         "head": "fix/que-v1-master-port-20261125-v3",
         "head_sha": "b342cff9996135d0d04c9a8b73268cbc70e86769",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "merge_commit_sha": null
+        "merge_commit_sha": null,
+        "draft": false,
+        "branch": "fix/que-v1-master-port-20261125-v3"
       }
     },
     {
@@ -13741,7 +13901,8 @@
         "mergeable": false,
         "draft": false,
         "branch": "feat/catalogue-competition-master-20261122",
-        "head_sha": "6d4561244acd5209ecf9a4968a27d3f72c07ad44"
+        "head_sha": "6d4561244acd5209ecf9a4968a27d3f72c07ad44",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5759"
       }
     },
     {
@@ -13787,13 +13948,14 @@
       "observed_at": "2026-12-09",
       "attributes": {
         "repository": "timerloggedout-spec/termux-monorepo",
-        "state": "merged",
+        "state": "closed",
         "merged": true,
         "mergeable": false,
         "draft": false,
         "branch": "fix/catalogue-source-scoped-identity-20261130",
         "head_sha": "41ee1cf1375a1dcd1f5df6b674517d021e84cac3",
-        "merge_commit_sha": "a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e"
+        "merge_commit_sha": "a2ad7a7043b967fc874a2b94b8e8efc6f26fc78e",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5982"
       }
     },
     {
@@ -13818,6 +13980,266 @@
       "attributes": {
         "repository": "timerloggedout-spec/termux-monorepo",
         "state": "open"
+      }
+    },
+    {
+      "id": "pr:5984",
+      "type": "pr",
+      "label": "Pull request #5984",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "branch": "proposal/agent-lifecycle-control-plane-v2",
+        "head_sha": "db66e551d9f0b726774f519d54fd5fa14ec66484",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984"
+      }
+    },
+    {
+      "id": "pr:5981",
+      "type": "pr",
+      "label": "Pull request #5981",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5981",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "closed",
+        "merged": false,
+        "draft": true,
+        "mergeable": true,
+        "branch": "proposal/agent-lifecycle-control-plane",
+        "head_sha": "9e85a13b6549fc64dc17180ea3ffdcfb71da6e61",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5981"
+      }
+    },
+    {
+      "id": "pr:3890",
+      "type": "pr",
+      "label": "Pull request #3890",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "branch": "telemetry-ingest/refresh",
+        "head_sha": "2b36ec2cf4086eb3b966fab739f3287c41f8bc3d",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890"
+      }
+    },
+    {
+      "id": "pr:5790",
+      "type": "pr",
+      "label": "Pull request #5790",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5790",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "branch": "feat/doe-tournament-final-validation",
+        "head_sha": "50e9a8a01c2cb2b99f519f7b437d442601b12d42",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5790"
+      }
+    },
+    {
+      "id": "pr:5970",
+      "type": "pr",
+      "label": "Pull request #5970",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5970",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "branch": "research/bra-ket-notation-matrix-20261130",
+        "head_sha": "869f0360c11ea313d5a5dd604f0dced206710aff",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5970"
+      }
+    },
+    {
+      "id": "pr:5971",
+      "type": "pr",
+      "label": "Pull request #5971",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5971",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "fix/telemetry-ingest-3890-reconciliation",
+        "head_sha": "377936f9cb6b62f3b9bf5895e4597ec25f2b865a",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5971"
+      }
+    },
+    {
+      "id": "pr:5859",
+      "type": "pr",
+      "label": "Pull request #5859",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "branch": "fix/dispatch-lease-release-idempotency",
+        "head_sha": "cb37f7578ad8f515b905eeb260976d05a706b029",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859"
+      }
+    },
+    {
+      "id": "pr:5860",
+      "type": "pr",
+      "label": "Pull request #5860",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5860",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": false,
+        "branch": "fix/dispatch-watchdog-rate-limit-deferral-20261125-v2",
+        "head_sha": "bd17ccfeaed04d04579a04744b8581bb83dbc376",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5860"
+      }
+    },
+    {
+      "id": "issue:184",
+      "type": "issue",
+      "label": "Credential Authorizations & Last-Used Evidence",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "title": "Credential Authorizations & Last-Used Evidence",
+        "state": "open",
+        "updated_at": "2026-12-03T07:54:55Z",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184"
+      }
+    },
+    {
+      "id": "issue:5548",
+      "type": "issue",
+      "label": "[task] Sync VM-backup fingerprint-exclusion fix into ops/vm-backup/export_vm_workspace.py (backup loop fix ①)",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "title": "[task] Sync VM-backup fingerprint-exclusion fix into ops/vm-backup/export_vm_workspace.py (backup loop fix ①)",
+        "state": "open",
+        "updated_at": "2026-11-30T11:15:17Z",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548"
+      }
+    },
+    {
+      "id": "issue:5614",
+      "type": "issue",
+      "label": "QUE: DEFECT dispatch-watchdog failing every run — claims at zero",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "title": "QUE: DEFECT dispatch-watchdog failing every run — claims at zero",
+        "state": "open",
+        "updated_at": "2026-11-30T11:15:06Z",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614"
+      }
+    },
+    {
+      "id": "commit:35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "type": "commit",
+      "label": "fix(delphi): throttle event-driven ledger refreshes",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "35f84e1c7468a1e12a68b52b2641521dc4c66250",
+        "message": "fix(delphi): throttle event-driven ledger refreshes",
+        "ancestor_of_master": true,
+        "master_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543"
+      }
+    },
+    {
+      "id": "commit:e67f9a8703a5362421e47fae15f270a44242a3f1",
+      "type": "commit",
+      "label": "test(que): cover stale lease and reclaim circuit breaker",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/e67f9a8703a5362421e47fae15f270a44242a3f1",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "e67f9a8703a5362421e47fae15f270a44242a3f1",
+        "message": "test(que): cover stale lease and reclaim circuit breaker",
+        "ancestor_of_master": true,
+        "master_sha": "db2a5a161a9b1d9aae3281d101abf78d00862543"
+      }
+    },
+    {
+      "id": "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "type": "commit",
+      "label": "SGLang Ring Trees implementation plan",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "sha": "032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+        "message": "SGLang Ring Trees implementation plan",
+        "ancestor_of_master": false,
+        "master_sha": null
+      }
+    },
+    {
+      "id": "branch:docs/ncm-doe-ates-evaluation",
+      "type": "branch",
+      "label": "Branch for Stanford NCM DoE/ATES documentation plan",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/docs%2Fncm-doe-ates-evaluation",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "branch": "docs/ncm-doe-ates-evaluation",
+        "state": "exists"
+      }
+    },
+    {
+      "id": "branch:feat/sglang-ring-trees",
+      "type": "branch",
+      "label": "Branch for SGLang Ring Trees plan",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/feat%2Fsglang-ring-trees",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "branch": "feat/sglang-ring-trees",
+        "state": "exists"
       }
     }
   ],
@@ -23191,6 +23613,294 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Merged source-scoped identity integration landed on the #5759 catalogue branch; #5759 remains open."
+    },
+    {
+      "source": "session:census-tab-h-066",
+      "target": "pr:5984",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984"
+    },
+    {
+      "source": "session:census-tab-h-066",
+      "target": "pr:5981",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5981",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5981"
+    },
+    {
+      "source": "session:census-tab-h-067",
+      "target": "pr:5759",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5759",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5759"
+    },
+    {
+      "source": "session:census-tab-h-067",
+      "target": "pr:5982",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5982",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5982"
+    },
+    {
+      "source": "session:census-tab-h-068",
+      "target": "pr:3890",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890"
+    },
+    {
+      "source": "session:census-tab-h-069",
+      "target": "issue:184",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184"
+    },
+    {
+      "source": "session:census-tab-h-070",
+      "target": "pr:5790",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5790",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5790"
+    },
+    {
+      "source": "session:census-tab-h-070",
+      "target": "session:census-tab-h-041",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e"
+    },
+    {
+      "source": "session:census-tab-h-071",
+      "target": "pr:5970",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5970",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5970"
+    },
+    {
+      "source": "session:census-tab-h-071",
+      "target": "session:census-tab-h-073",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0d79cc-2a48-83e8-bb23-eda75b429bc4",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0d79cc-2a48-83e8-bb23-eda75b429bc4"
+    },
+    {
+      "source": "session:census-tab-h-073",
+      "target": "session:census-tab-h-071",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0d6229-7980-83e8-9004-3b31df91384a",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0d6229-7980-83e8-9004-3b31df91384a"
+    },
+    {
+      "source": "session:census-tab-h-075",
+      "target": "session:census-tab-h-069",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0de5d7-06e0-83e8-980e-ff09be852910",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0de5d7-06e0-83e8-980e-ff09be852910"
+    },
+    {
+      "source": "session:census-tab-h-075",
+      "target": "session:census-tab-h-079",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0a7f4e-b91c-83e8-ba76-caecb97ec37c",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0a7f4e-b91c-83e8-ba76-caecb97ec37c"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "pr:5971",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5971",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5971"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "issue:5548",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "issue:5614",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "pr:3890",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "commit:35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/commit/35f84e1c7468a1e12a68b52b2641521dc4c66250"
+    },
+    {
+      "source": "session:census-tab-h-077",
+      "target": "session:census-tab-h-081",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e"
+    },
+    {
+      "source": "session:census-tab-h-078",
+      "target": "branch:docs/ncm-doe-ates-evaluation",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/tree/docs%2Fncm-doe-ates-evaluation",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/tree/docs%2Fncm-doe-ates-evaluation"
+    },
+    {
+      "source": "session:census-tab-h-079",
+      "target": "issue:184",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/184"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "pr:5859",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5859"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "pr:5860",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5860",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5860"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "pr:5876",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5876",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5876"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "issue:5548",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5548"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "issue:5614",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5614"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "commit:35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "type": "landed-as",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/35f84e1c7468a1e12a68b52b2641521dc4c66250",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/commit/35f84e1c7468a1e12a68b52b2641521dc4c66250"
+    },
+    {
+      "source": "session:census-tab-h-080",
+      "target": "session:census-tab-h-081",
+      "type": "branched-from",
+      "confidence": "verified",
+      "evidence_url": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e",
+      "observed_at": "2026-12-09",
+      "evidence": "https://chatgpt.com/c/6b0d5cde-20e4-83e8-8e6e-6b27279cb08e"
+    },
+    {
+      "source": "session:census-tab-h-082",
+      "target": "branch:feat/sglang-ring-trees",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/feat/sglang-ring-trees",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/commit/feat/sglang-ring-trees"
+    },
+    {
+      "source": "session:census-tab-h-082",
+      "target": "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "type": "related-to",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/commit/032a3b634c6e3907fed5d669f0bc91219eac2c8b"
+    },
+    {
+      "source": "pr:5984",
+      "target": "pr:5981",
+      "type": "supersedes",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5984"
+    },
+    {
+      "source": "branch:feat/sglang-ring-trees",
+      "target": "commit:032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "type": "implemented-on",
+      "confidence": "verified",
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/commit/032a3b634c6e3907fed5d669f0bc91219eac2c8b",
+      "observed_at": "2026-12-09",
+      "evidence": "https://github.com/timerloggedout-spec/termux-monorepo/commit/032a3b634c6e3907fed5d669f0bc91219eac2c8b"
     }
   ],
   "adjacency": {

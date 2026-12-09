@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T08:49:16Z)
+# Lane matrix status (2026-12-09T08:49:59Z)
 
-- Master: `60857c5e65f494c04e78f96cca2f253f6239efa8`
+- Master: `fab8005aaea48d6dd6227bbb503883ba3db2ad48`
 - Open PRs: **641**
 - Oldest: #47 (125.71d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -33,7 +33,7 @@
 | #5724 | 18.65 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 125.71 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
 | #81 | 123.46 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
-| #103 | 122.32 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
+| #103 | 122.33 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 85.04 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 81.62 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 79.6 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |

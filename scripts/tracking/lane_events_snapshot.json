@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-09T06:16:50Z",
+ "read_at": "2026-12-09T06:17:33Z",
  "status": "ok",
- "count": 143014,
+ "count": 143015,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "5face668813af205258519bbbc912f1e4c3a1758",
+   "occurred_at": "2026-12-09 06:16:48+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -226,7 +235,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "86d7f31d7d48fda5cfddceb8f1509821bb151026",
+   "head_sha": "5face668813af205258519bbbc912f1e4c3a1758",
    "occurred_at": "2026-12-09 06:10:53+00"
   },
   {
@@ -235,7 +244,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "5face668813af205258519bbbc912f1e4c3a1758",
+   "head_sha": "86d7f31d7d48fda5cfddceb8f1509821bb151026",
    "occurred_at": "2026-12-09 06:10:53+00"
   },
   {
@@ -1720,7 +1729,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "7f0656ca116b4af579a53537a7ae44bdad353583",
+   "head_sha": "b255c95103905c7d3933b98336ed90296b709417",
    "occurred_at": "2026-12-09 05:41:07+00"
   },
   {
@@ -1729,7 +1738,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "b255c95103905c7d3933b98336ed90296b709417",
+   "head_sha": "7f0656ca116b4af579a53537a7ae44bdad353583",
    "occurred_at": "2026-12-09 05:41:07+00"
   },
   {
@@ -1793,15 +1802,6 @@
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "76f2763f95f6d14d4b24db1ab60af7cb032809a9",
-   "occurred_at": "2026-12-09 05:40:44+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "5298e2011183b5ccff13190df5bb8ecfa2a1c382",
    "occurred_at": "2026-12-09 05:40:44+00"
   }
  ]

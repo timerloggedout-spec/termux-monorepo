@@ -6290,7 +6290,7 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Three user turns. First two replies completed the Siglary tournament design and CLAUDE.md/CLAUDE.hum.md mapping audit. NSE-021 acceptance recorded and PR #5749 opened. Third reply remained GENERATING after 60 seconds; PR #5638 thread corrections and NSE-021 dependency alignment to ICM-08 remained unfinished. PR #5737/#5736 CLOSED; #5638 OPEN. Preserve INCOMPLETE.",
+      "basis": "Three user turns. First two replies completed the Siglary tournament design and CLAUDE.md/CLAUDE.hum.md mapping audit. NSE-021 acceptance recorded and PR #5749 opened. Third reply remained GENERATING after 60 seconds; PR #5638 thread corrections and NSE-021 dependency alignment to ICM-08 remained unfinished. PR #5737/#5736 CLOSED; #5638 OPEN. Preserve INCOMPLETE. Third assistant reply subsequently failed with Message delivery timed out at 2026-12-09 12:03 UTC; preserve INCOMPLETE and do not retry.",
       "session_uuid": "6b00cad6-be54-83e8-a697-450ef6733ed9",
       "actual_session_title": "Version Comments Without Duplication",
       "first_turn_date": "2026-11-20",
@@ -6328,71 +6328,175 @@
       "session": "session:census-tab-h-224",
       "artifact": null,
       "title": "Reconcile Leetspeak Mappings",
-      "date": "2026-11-21",
+      "date": "2026-11-20",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Four turns/four complete replies. 0.07% (0.0007) is the per-commit documentation-delta threshold, separate from the existing CedrLang per-eligible-character codec probability 0.70 (70%); the latter is a likely 1,000× decimal drift if 0.07% was intended. Both values require one canonical, easily changed config entry; codec converts percentage to 0–1 and commit pipeline reads the same config. phase_codec.py implemented; LEET_MAP 6 substitutions; 31 canonical phase tokens; 61 reversible variants; 30 noncanonical variants; Grimoire 26 entries; Linguist feed 15 families / 7,810 entries / 523 enumerated. README.normy.md and README.hum.md absent; Linguist.html and linguist-panel-feed.json present, refresh overdue. BRR v1 merged via #5523; BRR v2 store reported landed Nov 17; branch census 4,103 branches / 37,841 stranded commits. QDesk runs #44813790192, #44733497614, #44661900706 failed in Observe-promote-learn. BRR defects A/B; #5630 adds is_branch_reconciliation_issue(); #5640 completion evidence outstanding; #5552 related. PRs #1642/#1862 open, unmerged, unmergeable. Zero repo writes; no primary PR. Related rows 119–126, 215, 216, 223; BRR/QDesk rows 195, 198, 199, 211, 218, 220; PRs #5523/#5597/#5630/#1642/#1862; issues #5640/#5552; PR #6039 family thematic.",
+      "session_uuid": "6b00ce73-893c-83e8-9de6-2d0c36a8278c",
+      "actual_session_title": "Reconcile Leetspeak Mappings",
+      "first_turn_date": "2026-11-20",
+      "first_turn_time": "14:52",
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        215,
+        216,
+        223,
+        195,
+        198,
+        199,
+        211,
+        218,
+        220
+      ],
+      "related_artifacts": [
+        "pr:5523",
+        "pr:5597",
+        "pr:5630",
+        "pr:1642",
+        "pr:1862",
+        "issue:5640",
+        "issue:5552",
+        "pr:6039"
+      ]
     },
     {
       "session": "session:census-tab-h-225",
-      "artifact": null,
+      "artifact": "pr:5744",
       "title": "Map Data Flow",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Four turns/four complete replies. Added root architecture.md with ToC, seven system planes, nested data-flow taxonomy, directory structure and canonical source index; registered in root CLAUDE.md, README.md, docs/icm/CLAUDE.md and docs/architecture/README.md. Added docs/ops/diagrams/repository-data-flow.mmd (118-line Mermaid; Sources, Producers and collectors, Transformations, Evidence stores and projections, Consumers). PR #5744 merged into master at f8e90b7f06a979f57ad4b52e668fadd76871271a; branch commit 58f114444f814f096169b61ce0a6e0ef632593a0; nine files landed. Hygiene/portability, agentic Termux smoke, proposal registry, 36 architecture links and Mermaid rendering passed. Vercel build-rate limit and one Action Effectiveness Ledger job failed without blocking promotion. SVG companion/layer remains a follow-on design question. Parent of row 219; related rows 184, 190, 200, 201, 213.",
+      "session_uuid": "6b019b65-9634-83e8-93b1-0dfcf88a9d0e",
+      "actual_session_title": "Map Data Flow",
+      "first_turn_date": "2026-11-21",
+      "first_turn_time": "05:23",
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [
+        184,
+        190,
+        200,
+        201,
+        213
+      ],
+      "related_artifacts": [
+        "pr:5744"
+      ]
     },
     {
       "session": "session:census-tab-h-226",
-      "artifact": null,
+      "artifact": "pr:5746",
       "title": "Repository Provisioning Workflow",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Four turns/three complete replies; turns 2 and 3 were answered together. appid-registrar was registered by an application, not a PAT; GitHub POST /user/repos requires Repository creation: write and the fine-grained token on repository_provisioner. Created reusable manual workflow .github/workflows/repository-provisioner.yml and scripts/setup/create_repository.py with -h help, validation and registry docs. PR #5746 merged Nov 21 14:19:05 UTC; merge commit / master head at session time 205da4562047b8f29100821d87d39a783330217f. Hygiene/portability, Termux smoke, Repository Development Evaluation, Proposal Registry, Scope Guard, DO Statement Style, Repository gate and Jules Handoff passed. First creation run pending; first use requires PAT with Repository creation: write; QDesk/Issue-dispatch integration unwired. Related rows 206, 212, 217; issue #184.",
+      "session_uuid": "6b019ec7-c68c-83e8-895e-21cde3e9936d",
+      "actual_session_title": "Repository Provisioning Workflow",
+      "first_turn_date": "2026-11-21",
+      "first_turn_time": "05:38",
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [
+        206,
+        212,
+        217
+      ],
+      "related_artifacts": [
+        "pr:5746",
+        "issue:184"
+      ]
     },
     {
       "session": "session:census-tab-h-227",
-      "artifact": null,
+      "artifact": "pr:5743",
       "title": "Branch · DerpWiki Repository Status",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "MAX-LENGTH; older messages loading, so first-turn date unverified and census Nov 21 retained. Four visible turns/three complete replies. PR #5743 open/draft/unmerged at session time; DWP-01 staged on feat/derpwiki-dwp-01-repo-federation-20261121-r2, commit 5d82baa2; canonical refTemplates/00_Index/README.md updated, DerpWiki lane README and docs/derpwiki/README.md created. Mapping runtime updated with DerpWiki mapping v2 plus alias/collision resolution. PR remains 6 ahead / 6 behind; version-aware resolver, Linguist feed integration and live rendering remain. Branch child of row 152; related rows 162, 216, 224. Live #5743 remains OPEN/draft/unmerged.",
+      "session_uuid": "6b0177dc-5084-83e8-97c8-3d8e69ddc607",
+      "actual_session_title": "Branch · DerpWiki Repository Status",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [
+        152,
+        162,
+        216,
+        224
+      ],
+      "related_artifacts": [
+        "pr:5743"
+      ]
     },
     {
       "session": "session:census-tab-h-228",
-      "artifact": null,
+      "artifact": "pr:5741",
       "title": "New chat",
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "One turn/one complete reply. BioFeedback trace added at src/biofeedback/activity_trace.py and docs/ops/biofeedback-activity-trace.md; rendered in docs/ops/brain-cns-graph.html and wired as a chart feed carrying time, source and value; registered as an app feature. PR #5741 created open/unmerged. Repo gate, Termux smoke, PR scope guard and local JS renderer test passed; Vercel build-rate limit; DO Statement Style found two nonconforming commit subjects and clean successor-branch history correction was in progress. ArchWiz dangling-reference census reported 81 repo-wide findings, none in feature files. Live #5741 OPEN, merged=false, draft=true, mergeable=false; PR body marks it superseded by #5742. Preserve COMPLETE-UNLANDED. Related rows 170, 171, 185, 187, 189; PRs #5709/#5713.",
+      "session_uuid": "6b018fb7-dd84-83e8-87aa-9c5ffcc1a7ea",
+      "actual_session_title": "BioFeedBack *brain.* && CNS graph [charted] feeds like EEG activity. Implement --continue",
+      "first_turn_date": "2026-11-21",
+      "first_turn_time": "04:34",
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [
+        170,
+        171,
+        185,
+        187,
+        189
+      ],
+      "related_artifacts": [
+        "pr:5741",
+        "pr:5709",
+        "pr:5713"
+      ]
     },
     {
       "session": "session:census-tab-h-229",
@@ -6401,12 +6505,21 @@
       "date": "2026-11-21",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN"
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Tab H verified title/date census only; session-body, UUID, and artifact status remain unjoined."
+      "basis": "Three checks plus one reload left conversation body unrendered; page displayed only Loading ChatGPT conversation and blank body. A later reopen may render it; preserve render history. Census Nov 21 retained; first-turn timestamp unverified. No PR known; no related edges supplied.",
+      "session_uuid": "6b01409f-5733-83e8-b940-1ee6e5387bab",
+      "actual_session_title": "List Ranking Versions",
+      "first_turn_date": null,
+      "first_turn_time": null,
+      "join_batch": "per-session-join-batch-19",
+      "related_sessions": [],
+      "related_artifacts": []
     },
     {
       "session": "session:census-tab-h-230",
@@ -10999,27 +11112,28 @@
       "Per-session joins Batch 15": 1,
       "Per-session joins Batch 16": 1,
       "Per-session joins Batch 17": 1,
-      "Per-session joins Batch 18": 1
+      "Per-session joins Batch 18": 1,
+      "Per-session joins Batch 19": 1
     },
-    "total": 61,
+    "total": 62,
     "unit": "ChatGPT sends",
-    "generations_total": 59,
-    "provenance": "Operator-supplied fleet send #61 / generation #59; Batch 18 six-session join; live PR lifecycle and branch-head checks.",
+    "generations_total": 60,
+    "provenance": "Operator-supplied fleet send #62 / generation #60; Batch 19 six-session join; live PR lifecycle and branch-head checks.",
     "phase3_tabs_A_E_total": 10,
     "through_phase4_total": 18,
     "phase5_expansion_sends": 6,
     "phase5_expansion_generations": 5,
     "current_request_sends": 1,
     "current_request_generations": 1,
-    "pre_current_total_sends": 60,
-    "pre_current_generations": 58,
+    "pre_current_total_sends": 61,
+    "pre_current_generations": 59,
     "estimates": null,
-    "prior_cumulative_sends": 60,
-    "prior_cumulative_generations": 58,
-    "cumulative_after_current_sends": 61,
-    "cumulative_after_current_generations": 59,
-    "current_request_send_number": 61,
-    "current_request_generation_number": 59
+    "prior_cumulative_sends": 61,
+    "prior_cumulative_generations": 59,
+    "cumulative_after_current_sends": 62,
+    "cumulative_after_current_generations": 60,
+    "current_request_send_number": 62,
+    "current_request_generation_number": 60
   },
   "coverage": {
     "pre_nov21_tail": "blocked: Project conversation-list export required; ArchW1z Repo Evaluation (2026-08-03) remains render-blocked/unconfirmed",
@@ -11029,11 +11143,11 @@
     "project_list_enumeration": "17/17 prior UNKNOWN proxy rows resolved; Tab A split into session-body and work-artifact records; 25 ledger records total; separate 417-session Jules harvest classification remains issue #6073",
     "expected_session_scale": 417,
     "classification_counts": {
-      "COMPLETE-LANDED": 28,
-      "COMPLETE-UNLANDED": 91,
+      "COMPLETE-LANDED": 30,
+      "COMPLETE-UNLANDED": 94,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 41,
-      "UNKNOWN": 295
+      "RENDER-BLOCKED": 42,
+      "UNKNOWN": 289
     },
     "phase4_tab_F": "3 requests = 2 driven sessions + this ledger request",
     "wall_hits": {
@@ -11080,15 +11194,15 @@
         "2026-11": 362,
         "2026-12": 65
       },
-      "known_classifications": 205,
+      "known_classifications": 211,
       "classification_counts": {
-        "COMPLETE-LANDED": 28,
-        "COMPLETE-UNLANDED": 91,
+        "COMPLETE-LANDED": 30,
+        "COMPLETE-UNLANDED": 94,
         "INCOMPLETE": 45,
-        "RENDER-BLOCKED": 41,
-        "UNKNOWN": 295
+        "RENDER-BLOCKED": 42,
+        "UNKNOWN": 289
       },
-      "unknown_count": 295,
+      "unknown_count": 289,
       "unknown_basis": "295 census sessions remain UNKNOWN pending joined session-body and artifact evidence.",
       "jules_harvest": {
         "count": 417,
@@ -11097,13 +11211,13 @@
       "source": "Owner-verified project-home-page count; per-month queries; reference count",
       "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
       "excluded_august_count": 0,
-      "latest_join_batch": "per-session-join-batch-18",
+      "latest_join_batch": "per-session-join-batch-19",
       "newly_joined": 6,
       "duplicate_joins": 0,
-      "corrections": 16,
-      "date_corrections": 16,
+      "corrections": 17,
+      "date_corrections": 17,
       "classification_corrections": 2,
-      "unknown_reason": "295 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
+      "unknown_reason": "289 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
     },
     "tab_h_request_count": {
       "phase5_end": {
@@ -11441,8 +11555,8 @@
       "cumulative_generations": 59,
       "quota_notice": "none reported through fleet send #61 / generation #59"
     },
-    "known_classifications": 205,
-    "unknown_count": 295,
+    "known_classifications": 211,
+    "unknown_count": 289,
     "request_counts": {
       "status": "corrected-operator-log",
       "provenance": "Operator-supplied fleet send #61 / generation #59; six firsthand UUID joins; live PR metadata and exact PR #6080 head comparison.",
@@ -11462,7 +11576,7 @@
       "current_generation_number": 59,
       "unit": "ChatGPT sends / generations"
     },
-    "latest_join_batch": "per-session-join-batch-18"
+    "latest_join_batch": "per-session-join-batch-19"
   },
   "session_resolutions": [
     {
@@ -11734,6 +11848,54 @@
       "session_uuid": "6b00cad6-be54-83e8-a697-450ef6733ed9",
       "census_row": 223,
       "joined_in": "per-session-join-batch-18"
+    },
+    {
+      "proxy": "Reconcile Leetspeak Mappings",
+      "actual_session_title": "Reconcile Leetspeak Mappings",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 224,
+      "evidence": "Four turns/four complete replies. 0.07% (0.0007) is the per-commit documentation-delta threshold, separate from the existing CedrLang per-eligible-character codec probability 0.70 (70%); the latter is a likely 1,000× decimal drift if 0.07% was intended. Both values require one canonical, easily changed config entry; codec converts percentage to 0–1 and commit pipeline reads the same config. phase_codec.py implemented; LEET_MAP 6 substitutions; 31 canonical phase tokens; 61 reversible variants; 30 noncanonical variants; Grimoire 26 entries; Linguist feed 15 families / 7,810 entries / 523 enumerated. README.normy.md and README.hum.md absent; Linguist.html and linguist-panel-feed.json present, refresh overdue. BRR v1 merged via #5523; BRR v2 store reported landed Nov 17; branch census 4,103 branches / 37,841 stranded commits. QDesk runs #44813790192, #44733497614, #44661900706 failed in Observe-promote-learn. BRR defects A/B; #5630 adds is_branch_reconciliation_issue(); #5640 completion evidence outstanding; #5552 related. PRs #1642/#1862 open, unmerged, unmergeable. Zero repo writes; no primary PR. Related rows 119–126, 215, 216, 223; BRR/QDesk rows 195, 198, 199, 211, 218, 220; PRs #5523/#5597/#5630/#1642/#1862; issues #5640/#5552; PR #6039 family thematic.",
+      "joined_in": "per-session-join-batch-19"
+    },
+    {
+      "proxy": "Map Data Flow",
+      "actual_session_title": "Map Data Flow",
+      "classification": "COMPLETE-LANDED",
+      "census_row": 225,
+      "evidence": "Four turns/four complete replies. Added root architecture.md with ToC, seven system planes, nested data-flow taxonomy, directory structure and canonical source index; registered in root CLAUDE.md, README.md, docs/icm/CLAUDE.md and docs/architecture/README.md. Added docs/ops/diagrams/repository-data-flow.mmd (118-line Mermaid; Sources, Producers and collectors, Transformations, Evidence stores and projections, Consumers). PR #5744 merged into master at f8e90b7f06a979f57ad4b52e668fadd76871271a; branch commit 58f114444f814f096169b61ce0a6e0ef632593a0; nine files landed. Hygiene/portability, agentic Termux smoke, proposal registry, 36 architecture links and Mermaid rendering passed. Vercel build-rate limit and one Action Effectiveness Ledger job failed without blocking promotion. SVG companion/layer remains a follow-on design question. Parent of row 219; related rows 184, 190, 200, 201, 213.",
+      "joined_in": "per-session-join-batch-19"
+    },
+    {
+      "proxy": "Repository Provisioning Workflow",
+      "actual_session_title": "Repository Provisioning Workflow",
+      "classification": "COMPLETE-LANDED",
+      "census_row": 226,
+      "evidence": "Four turns/three complete replies; turns 2 and 3 were answered together. appid-registrar was registered by an application, not a PAT; GitHub POST /user/repos requires Repository creation: write and the fine-grained token on repository_provisioner. Created reusable manual workflow .github/workflows/repository-provisioner.yml and scripts/setup/create_repository.py with -h help, validation and registry docs. PR #5746 merged Nov 21 14:19:05 UTC; merge commit / master head at session time 205da4562047b8f29100821d87d39a783330217f. Hygiene/portability, Termux smoke, Repository Development Evaluation, Proposal Registry, Scope Guard, DO Statement Style, Repository gate and Jules Handoff passed. First creation run pending; first use requires PAT with Repository creation: write; QDesk/Issue-dispatch integration unwired. Related rows 206, 212, 217; issue #184.",
+      "joined_in": "per-session-join-batch-19"
+    },
+    {
+      "proxy": "Branch · DerpWiki Repository Status",
+      "actual_session_title": "Branch · DerpWiki Repository Status",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 227,
+      "evidence": "MAX-LENGTH; older messages loading, so first-turn date unverified and census Nov 21 retained. Four visible turns/three complete replies. PR #5743 open/draft/unmerged at session time; DWP-01 staged on feat/derpwiki-dwp-01-repo-federation-20261121-r2, commit 5d82baa2; canonical refTemplates/00_Index/README.md updated, DerpWiki lane README and docs/derpwiki/README.md created. Mapping runtime updated with DerpWiki mapping v2 plus alias/collision resolution. PR remains 6 ahead / 6 behind; version-aware resolver, Linguist feed integration and live rendering remain. Branch child of row 152; related rows 162, 216, 224. Live #5743 remains OPEN/draft/unmerged.",
+      "joined_in": "per-session-join-batch-19"
+    },
+    {
+      "proxy": "New chat",
+      "actual_session_title": "BioFeedBack *brain.* && CNS graph [charted] feeds like EEG activity. Implement --continue",
+      "classification": "COMPLETE-UNLANDED",
+      "census_row": 228,
+      "evidence": "One turn/one complete reply. BioFeedback trace added at src/biofeedback/activity_trace.py and docs/ops/biofeedback-activity-trace.md; rendered in docs/ops/brain-cns-graph.html and wired as a chart feed carrying time, source and value; registered as an app feature. PR #5741 created open/unmerged. Repo gate, Termux smoke, PR scope guard and local JS renderer test passed; Vercel build-rate limit; DO Statement Style found two nonconforming commit subjects and clean successor-branch history correction was in progress. ArchWiz dangling-reference census reported 81 repo-wide findings, none in feature files. Live #5741 OPEN, merged=false, draft=true, mergeable=false; PR body marks it superseded by #5742. Preserve COMPLETE-UNLANDED. Related rows 170, 171, 185, 187, 189; PRs #5709/#5713.",
+      "joined_in": "per-session-join-batch-19"
+    },
+    {
+      "proxy": "List Ranking Versions",
+      "actual_session_title": "List Ranking Versions",
+      "classification": "RENDER-BLOCKED",
+      "census_row": 229,
+      "evidence": "Three checks plus one reload left conversation body unrendered; page displayed only Loading ChatGPT conversation and blank body. A later reopen may render it; preserve render history. Census Nov 21 retained; first-turn timestamp unverified. No PR known; no related edges supplied.",
+      "joined_in": "per-session-join-batch-19"
     }
   ],
   "phase5_expansion": {
@@ -11923,7 +12085,7 @@
     "quota_note": "No ChatGPT quota/limit notice appeared during fleet send #48 / generation #46. GitHub-side PR mergeability/reviewer constraints are separate.",
     "per_session_join_batches_2_3": "11 UUID joins for Dec 6 and Dec 5: 10 newly joined, 1 duplicate join, 1 correction; live PR state and direct master ancestry adjudicated.",
     "per_session_join_batches_5b_6": "17 joins: 11 newly joined, 6 duplicate joins, 5 corrections, 0 additional census sessions. Live-state-adjusted final census 12/26/11/16/435; all 17 UUIDs stored in Markdown, graph and tensor.",
-    "latest_request_accounting": "Fleet send #61 / generation #59; cumulative 61 sends / 59 generations; quota gate CLEAR by operator report.",
+    "latest_request_accounting": "Fleet send #62 / generation #60; cumulative 62 sends / 60 generations; quota notice none reported.",
     "requalification_correction": "Row 56 / Requalification Evidence Plan UUID 6b11c55d-78a4-83e8-90e6-fcd5e5beaa75 corrected INCOMPLETE → COMPLETE-UNLANDED: full plan delivered in-chat; execution and qualification unstarted; 0 probes, $0 Baseten spend, 0 observations; no repository landing.",
     "per_session_join_batch_7": "Nov 30 Batch 7: 17 newly joined, 0 duplicate joins, 0 additional census sessions; live-state-adjusted batch 3/7/4/3. Requalification row 56 was corrected in the preceding first commit. Final census 15/34/14/19/418.",
     "pr6080_scope_audit": "This continuation's commits touch only CHATGPT-SESSION-CORRELATIONS.md, CHATGPT-SESSION-GRAPH.json, and CHATGPT-SESSION-TENSOR.json. PR #6080's fourth changed file, docs/ops/PR-5008-MONITOR-2026-12-08.md, predates this continuation and remains unchanged.",
@@ -11946,7 +12108,8 @@
     "per_session_join_batch_15": "Batch 15 joins rows 200–205; six UUIDs; one date correction (row 203 Nov 22 → Nov 16); one landed, four unlanded, one render-blocked; PR #6080 pre-write head verified at 969f5996867f14899477c28af1a7d788979c9acd and mergeable=false.",
     "per_session_join_batch_16": "Rows 206–211 joined. Two COMPLETE-LANDED (206 via merged successor #5873; 210 via four direct-to-master files), four COMPLETE-UNLANDED. Two first-turn date corrections (208, 211); one classification upgrade (206). PR #5760 and website PRs #53/#54 remain open.",
     "per_session_join_batch_17": "Rows 212–217 joined: two COMPLETE-LANDED, three COMPLETE-UNLANDED, one INCOMPLETE; row 213 corrected to Nov 6; census 26/89/43/41/301; send 60 / generation 58.",
-    "per_session_join_batch_18": "Rows 218–223 joined: two COMPLETE-LANDED, two COMPLETE-UNLANDED, two INCOMPLETE; date corrections rows 221–223 to Nov 20; census 28/91/45/41/295; send 61 / generation 59; PR #6080 preflight head 1c993cb3."
+    "per_session_join_batch_18": "Rows 218–223 joined: two COMPLETE-LANDED, two COMPLETE-UNLANDED, two INCOMPLETE; date corrections rows 221–223 to Nov 20; census 28/91/45/41/295; send 61 / generation 59; PR #6080 preflight head 1c993cb3.",
+    "per_session_join_batch_19": "Nov 21 Batch 19 rows 224–229: six new joins, zero duplicates, one date correction; tally two landed / three unlanded / one render-blocked; census 30/94/45/42/289; send #62 / generation #60. Row 223 delivery timeout at 12:03 UTC recorded; INCOMPLETE retained, Retry held."
   },
   "tab_h_census": {
     "census_id": "census:tab-h-500",
@@ -11962,15 +12125,15 @@
       "2026-11": 362,
       "2026-12": 65
     },
-    "known_classifications": 205,
+    "known_classifications": 211,
     "classification_counts": {
-      "COMPLETE-LANDED": 28,
-      "COMPLETE-UNLANDED": 91,
+      "COMPLETE-LANDED": 30,
+      "COMPLETE-UNLANDED": 94,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 41,
-      "UNKNOWN": 295
+      "RENDER-BLOCKED": 42,
+      "UNKNOWN": 289
     },
-    "unknown_count": 295,
+    "unknown_count": 289,
     "unknown_basis": "295 census sessions remain UNKNOWN pending joined session-body and artifact evidence.",
     "jules_harvest": {
       "count": 417,
@@ -11979,13 +12142,13 @@
     "source": "Owner-verified project-home-page count; per-month queries; reference count",
     "duplicate_policy": "Each repeated title remains a separate session; occurrence index disambiguates identical date/title pairs.",
     "excluded_august_count": 0,
-    "latest_join_batch": "per-session-join-batch-18",
+    "latest_join_batch": "per-session-join-batch-19",
     "newly_joined": 6,
     "duplicate_joins": 0,
-    "corrections": 16,
-    "date_corrections": 16,
+    "corrections": 17,
+    "date_corrections": 17,
     "classification_corrections": 2,
-    "unknown_reason": "295 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
+    "unknown_reason": "289 census sessions remain UNKNOWN pending joined session-body and artifact evidence."
   },
   "request_count_updates": [
     {
@@ -12530,10 +12693,31 @@
         "generations": 58
       },
       "provenance": "Operator-supplied fleet send #60 / generation #58."
+    },
+    {
+      "after_tab": "Per-session joins Batch 19",
+      "total": 62,
+      "unit": "ChatGPT sends",
+      "generations_total": 60,
+      "prior_cumulative": {
+        "sends": 61,
+        "generations": 59
+      },
+      "current_request": {
+        "send_number": 62,
+        "generation_number": 60,
+        "sends": 1,
+        "generations": 1
+      },
+      "cumulative_after_current": {
+        "sends": 62,
+        "generations": 60
+      },
+      "provenance": "User-supplied fleet send #62 / generation #60."
     }
   ],
   "latest_per_session_join_batch": {
-    "date": "2026-11-21_batch-17_rows-212-217",
+    "date": "2026-11-21_batch-19_rows-224-229",
     "observed_snapshot": "2026-12-09",
     "joins": 6,
     "newly_joined": 6,
@@ -12541,204 +12725,123 @@
     "corrections": 1,
     "date_corrections": 1,
     "classification_corrections": 0,
-    "graph_corrections": 1,
     "additional_census_sessions": 0,
     "date_correction": {
-      "row": 213,
+      "row": 224,
       "from": "2026-11-21",
-      "to": "2026-11-06",
-      "first_turn": "2026-11-06"
+      "to": "2026-11-20",
+      "first_turn": "2026-11-20 14:52"
     },
     "classification_counts": {
-      "COMPLETE-LANDED": 26,
-      "COMPLETE-UNLANDED": 89,
-      "INCOMPLETE": 43,
-      "RENDER-BLOCKED": 41,
-      "UNKNOWN": 301
+      "COMPLETE-LANDED": 30,
+      "COMPLETE-UNLANDED": 94,
+      "INCOMPLETE": 45,
+      "RENDER-BLOCKED": 42,
+      "UNKNOWN": 289
     },
     "batch_tally": {
       "COMPLETE-LANDED": 2,
       "COMPLETE-UNLANDED": 3,
-      "INCOMPLETE": 1,
-      "RENDER-BLOCKED": 0,
+      "INCOMPLETE": 0,
+      "RENDER-BLOCKED": 1,
       "UNKNOWN": 0
     },
-    "starting_pr6080_head": "854cb31af0278277ee2c0cc5557abc1e19597c12",
-    "quota_gate": "clear; operator reports no ChatGPT quota/limit notice through fleet send #60 / generation #58",
+    "starting_pr6080_head": "c2117ba07bb0ad0a3bed6623321935179bc4151e",
+    "quota_gate": "CLEAR; no notice through send #61; none reported for send #62 / generation #60",
     "live_prs": [
       {
+        "artifact": "pr:5744",
+        "number": 5744,
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "mergeable": false,
+        "merge_commit_sha": "f8e90b7f06a979f57ad4b52e668fadd76871271a"
+      },
+      {
         "artifact": "pr:5746",
-        "repository": "timerloggedout-spec/termux-monorepo",
         "number": 5746,
-        "title": "feat(workflows): add manual GitHub repository provisioner",
         "state": "closed",
         "merged": true,
         "draft": false,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5027",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5027,
-        "title": "docs(integrations): expand integration portfolio readiness",
-        "state": "closed",
-        "merged": true,
-        "draft": false,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5026",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5026,
-        "title": "fix(proposals): quote registry title containing colon",
-        "state": "closed",
-        "merged": false,
-        "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5031",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5031,
-        "title": "fix(proposals): complete AppID control-plane registry contract",
-        "state": "open",
-        "merged": false,
-        "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5753",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5753,
-        "title": "feat(pinecone): register vector-store DoE and refTemplates source",
-        "state": "open",
-        "merged": false,
-        "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5752",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5752,
-        "title": "feat(linguist): Build cross-custom mapping benchmark suite",
-        "state": "open",
-        "merged": false,
-        "draft": false,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5738",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5738,
-        "title": "test(linguist): add cross-custom mapping benchmark suite",
-        "state": "open",
-        "merged": false,
-        "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5751",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5751,
-        "title": "feat(linguist): Build cross-custom mapping benchmark suite",
-        "state": "open",
-        "merged": false,
-        "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
-      },
-      {
-        "artifact": "pr:5659",
-        "repository": "timerloggedout-spec/termux-monorepo",
-        "number": 5659,
-        "title": "PolyGlot–Linguist capability federation and Matrice transport lane",
-        "state": "open",
-        "merged": false,
-        "draft": false,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
+        "mergeable": false,
+        "merge_commit_sha": "205da4562047b8f29100821d87d39a783330217f"
       },
       {
         "artifact": "pr:5743",
-        "repository": "timerloggedout-spec/termux-monorepo",
         "number": 5743,
-        "title": "feat(linguist): register playful language lanes and profile switch",
         "state": "open",
         "merged": false,
         "draft": true,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
+        "mergeable": false,
+        "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0"
+      },
+      {
+        "artifact": "pr:5741",
+        "number": 5741,
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "head_sha": "759c006850a6c18658ed2b0fd0a3f324131b16e0",
+        "merge_commit_sha": "a14c6a06c7a4f174f0fb200bd1dd9580c838dbd2",
+        "superseded_by": 5742
       },
       {
         "artifact": "pr:6080",
-        "repository": "timerloggedout-spec/termux-monorepo",
         "number": 6080,
-        "title": "docs(ops): land post-merge session correlation follow-up",
         "state": "open",
         "merged": false,
         "draft": false,
-        "mergeable": null,
-        "mergeability": "unavailable from live PR search"
+        "mergeable": true,
+        "head_sha": "c2117ba07bb0ad0a3bed6623321935179bc4151e"
       }
     ],
     "row_verification": [
       {
-        "row": 212,
-        "uuid": "6b01d57c-71dc-83e8-af65-766243e2a280",
-        "classification": "COMPLETE-LANDED",
-        "artifact": "pr:5746",
-        "date": "2026-11-21",
-        "first_turn_date": null,
-        "first_turn_time": null
-      },
-      {
-        "row": 213,
-        "uuid": "6aee10b0-e044-83e8-931c-43c8a31b5fc6",
+        "row": 224,
         "classification": "COMPLETE-UNLANDED",
         "artifact": null,
-        "date": "2026-11-06",
-        "first_turn_date": "2026-11-06",
-        "first_turn_time": null
+        "date": "2026-11-20",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "14:52"
       },
       {
-        "row": 214,
-        "uuid": "6b01c540-6218-83e8-a5bf-f07e3934364c",
-        "classification": "COMPLETE-UNLANDED",
-        "artifact": "pr:5753",
+        "row": 225,
+        "classification": "COMPLETE-LANDED",
+        "artifact": "pr:5744",
         "date": "2026-11-21",
         "first_turn_date": "2026-11-21",
-        "first_turn_time": "08:23"
+        "first_turn_time": "05:23"
       },
       {
-        "row": 215,
-        "uuid": "6b0165c9-3b24-83e8-8dbd-38fc8192fbb2",
-        "classification": "COMPLETE-UNLANDED",
-        "artifact": "pr:5752",
-        "date": "2026-11-21",
-        "first_turn_date": null,
-        "first_turn_time": null
-      },
-      {
-        "row": 216,
-        "uuid": "6afeb8f7-27fc-83e8-8a47-41203d6e8d26",
-        "classification": "INCOMPLETE",
-        "artifact": "pr:5659",
-        "date": "2026-11-21",
-        "first_turn_date": null,
-        "first_turn_time": null
-      },
-      {
-        "row": 217,
-        "uuid": "6b018943-51f0-83e8-99d4-4d52535050ba",
+        "row": 226,
         "classification": "COMPLETE-LANDED",
         "artifact": "pr:5746",
+        "date": "2026-11-21",
+        "first_turn_date": "2026-11-21",
+        "first_turn_time": "05:38"
+      },
+      {
+        "row": 227,
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": "pr:5743",
+        "date": "2026-11-21",
+        "first_turn_date": null,
+        "first_turn_time": null
+      },
+      {
+        "row": 228,
+        "classification": "COMPLETE-UNLANDED",
+        "artifact": "pr:5741",
+        "date": "2026-11-21",
+        "first_turn_date": "2026-11-21",
+        "first_turn_time": "04:34"
+      },
+      {
+        "row": 229,
+        "classification": "RENDER-BLOCKED",
+        "artifact": null,
         "date": "2026-11-21",
         "first_turn_date": null,
         "first_turn_time": null
@@ -12746,11 +12849,11 @@
     ]
   },
   "latest_request_accounting": {
-    "fleet_send": 60,
-    "generation": 58,
-    "cumulative_sends": 60,
-    "cumulative_generations": 58,
-    "quota_notice": "none reported through fleet send #60 / generation #58"
+    "fleet_send": 62,
+    "generation": 60,
+    "cumulative_sends": 62,
+    "cumulative_generations": 60,
+    "quota_notice": "none reported through send #61; none reported for send #62 / generation #60"
   },
   "per_session_join_batch_history": [
     {
@@ -14767,6 +14870,139 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-11-21_batch-19_rows-224-229",
+      "observed_snapshot": "2026-12-09",
+      "joins": 6,
+      "newly_joined": 6,
+      "duplicate_joins": 0,
+      "corrections": 1,
+      "date_corrections": 1,
+      "classification_corrections": 0,
+      "additional_census_sessions": 0,
+      "date_correction": {
+        "row": 224,
+        "from": "2026-11-21",
+        "to": "2026-11-20",
+        "first_turn": "2026-11-20 14:52"
+      },
+      "classification_counts": {
+        "COMPLETE-LANDED": 30,
+        "COMPLETE-UNLANDED": 94,
+        "INCOMPLETE": 45,
+        "RENDER-BLOCKED": 42,
+        "UNKNOWN": 289
+      },
+      "batch_tally": {
+        "COMPLETE-LANDED": 2,
+        "COMPLETE-UNLANDED": 3,
+        "INCOMPLETE": 0,
+        "RENDER-BLOCKED": 1,
+        "UNKNOWN": 0
+      },
+      "starting_pr6080_head": "c2117ba07bb0ad0a3bed6623321935179bc4151e",
+      "quota_gate": "CLEAR; no notice through send #61; none reported for send #62 / generation #60",
+      "live_prs": [
+        {
+          "artifact": "pr:5744",
+          "number": 5744,
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": false,
+          "merge_commit_sha": "f8e90b7f06a979f57ad4b52e668fadd76871271a"
+        },
+        {
+          "artifact": "pr:5746",
+          "number": 5746,
+          "state": "closed",
+          "merged": true,
+          "draft": false,
+          "mergeable": false,
+          "merge_commit_sha": "205da4562047b8f29100821d87d39a783330217f"
+        },
+        {
+          "artifact": "pr:5743",
+          "number": 5743,
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": false,
+          "head_sha": "6947a728695c8fd9c058009704b2b8c68afe4df0"
+        },
+        {
+          "artifact": "pr:5741",
+          "number": 5741,
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "mergeable": false,
+          "head_sha": "759c006850a6c18658ed2b0fd0a3f324131b16e0",
+          "merge_commit_sha": "a14c6a06c7a4f174f0fb200bd1dd9580c838dbd2",
+          "superseded_by": 5742
+        },
+        {
+          "artifact": "pr:6080",
+          "number": 6080,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "mergeable": true,
+          "head_sha": "c2117ba07bb0ad0a3bed6623321935179bc4151e"
+        }
+      ],
+      "row_verification": [
+        {
+          "row": 224,
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": null,
+          "date": "2026-11-20",
+          "first_turn_date": "2026-11-20",
+          "first_turn_time": "14:52"
+        },
+        {
+          "row": 225,
+          "classification": "COMPLETE-LANDED",
+          "artifact": "pr:5744",
+          "date": "2026-11-21",
+          "first_turn_date": "2026-11-21",
+          "first_turn_time": "05:23"
+        },
+        {
+          "row": 226,
+          "classification": "COMPLETE-LANDED",
+          "artifact": "pr:5746",
+          "date": "2026-11-21",
+          "first_turn_date": "2026-11-21",
+          "first_turn_time": "05:38"
+        },
+        {
+          "row": 227,
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5743",
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
+        },
+        {
+          "row": 228,
+          "classification": "COMPLETE-UNLANDED",
+          "artifact": "pr:5741",
+          "date": "2026-11-21",
+          "first_turn_date": "2026-11-21",
+          "first_turn_time": "04:34"
+        },
+        {
+          "row": 229,
+          "classification": "RENDER-BLOCKED",
+          "artifact": null,
+          "date": "2026-11-21",
+          "first_turn_date": null,
+          "first_turn_time": null
+        }
+      ]
     }
-  ]
+  ],
+  "latest_join_batch": "per-session-join-batch-19"
 }

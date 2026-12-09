@@ -1969,3 +1969,84 @@ Fleet send **#46 / generation #44**; cumulative **46 sends / 44 generations**. *
 ### Next batch
 
 Next: **Batch 12b — Nov 23, next six**: DerpWiki Repository Status; Recommend Mobile Integration; Phase Planning Mandate; Check Hackathon Status; C++ Converter Lanes; Branch · Free Provider Pool Integration.
+
+
+## Batch 12b — November 23, 2026 (census rows 152–157)
+
+**Six new UUID joins; zero duplicates; one first-turn date correction; zero classification corrections; zero additional census sessions.** Row 152 moves from the Nov 23 last-updated-block date to its verified first-turn date, Nov 20, 2026 at 2:55 PM.
+
+| Row | Session | UUID | Census date | Classification | Artifact |
+|---:|---|---|---|---|---|
+| 152 | DerpWiki Repository Status | `6b00cff3-cbd0-83e8-a476-87e78158bc02` | Nov 20 (corrected) | INCOMPLETE | PR #5743 |
+| 153 | Recommend Mobile Integration | `6b044436-89f0-83e8-84e4-41448c0a8945` | Nov 23 | RENDER-BLOCKED | — |
+| 154 | Phase Planning Mandate | `6b040848-fc18-83e8-949f-ac3b87e77d62` | Nov 23 | RENDER-BLOCKED | — |
+| 155 | Check Hackathon Status | `6b050fca-2e94-83e8-b90f-ef46e199e8ee` | Nov 23 | COMPLETE-UNLANDED | No PR |
+| 156 | C++ Converter Lanes | `6b050674-e778-83e8-ab24-d184be888b1f` | Nov 23 | RENDER-BLOCKED | — |
+| 157 | Branch · Free Provider Pool Integration | `6b046aba-292c-83e8-b5fb-8affff69ff68` | Nov 23 | COMPLETE-UNLANDED | PRs #5816 and #5831 |
+
+### Per-session evidence and adjudication
+
+**Row 152 — DerpWiki Repository Status.** Repository-wide wiki-surface reconnaissance completed in-chat. DeepWiki.com was stale; DEVINdeepWiki provisioning was blocked by Free-plan exhausted credits, no payment card and a plan-level DEVIN_API_KEY gate. deepwiki-rs/wiki-rs runtime validation succeeded (run 41445264697; 713 repositories inventoried); GitHub Wiki publisher implemented; ICM import run 41367735561 succeeded with 43 pages unchanged. Forensic correction: run 41301566618 succeeded as a workflow while Devin indexing remained NOT_PROVISIONED. Canonical name is DerpWiki; display mark d3pi9W1Ki; ASCII shorthand d3rpWiki; d3rpWiki and DevinWiki are distinct. PR #5743 is the first implementation slice, registering five peer lanes: DevinWiki, Leet, Siglary, DerpWiki and PigLatin. Session-time checks for head `6947a728`: repository gate PASS (44907984825), lane matrix classifier PASS (44908003492), DO Statement Style FAIL (44908003432), zero reviews/threads. DWP-01 defines a two-layer transformation model: mutable/versioned semantic layer; Unicode Tag-character payload U+E0000–U+E007F in delimited inert challenge fields. CedrLang's reversible 1337 phase codec is separate and already implemented; it is not the Unicode codec. DWP-01 was staged while runtime delivery remained pending. Master had zero DerpWiki labels and zero feed entries; the candidate lane was declared in PR. Matrix: 18 sources / 122 concepts / 170 labels / 14 mappings; Linguist feed: 15 families / 288 enumerated / 7,575 total. DWP-02–06 remained pending: ingestion, codec, composer, publish/observe. Two design decisions awaited explicit acceptance: public accessibility/puzzle disclosure, and automatic presentation versus voluntary participation. Session-time PR snapshot on Nov 21 was six ahead/one behind and mergeable=true; branch sync and fresh checks were required before promotion. First turn Fri Nov 20 2:55 PM. **Date correction:** census row 152 changes Nov 23 → Nov 20 based on the first-turn timestamp; Nov 23 was the last-updated-block date.
+
+**Row 153 — Recommend Mobile Integration.** Body remained at “Loading ChatGPT conversation” / blank page after three checks and one reload. List excerpt: “DO it all Everything NOW”. No PR known. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen.
+
+**Row 154 — Phase Planning Mandate.** Body remained at “Loading ChatGPT conversation” / blank page after three checks and one reload. List excerpt: “Repo moves fast; Merging when ready is imperative. Continue”. No PR known. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen.
+
+**Row 155 — Check Hackathon Status.** Project-context correction and wagerbook reconnaissance completed in-chat; no repository changes and no PR. The assistant corrected its conflation of project capability with hackathon compliance, then inspected CLAUDE.md (FA-ADE, BIUDL cycle, mandatory recon-before-relay), architecture.md, README (Termux Hyper-Forge), Brain documentation (21-family cognitive coordination layer), and uploaded skills (termux-mcp-project-steward, context-relationship-graph, production-reconciliation, Loopy). Read-only throughout. wagerbook.html reconnaissance covered MoneyBall / Agentic Gambling / Wagertome: private append-only source `ops/agentic-gambling/book/ledger.jsonl`; canonical `challenges-book.json` and `book-feed.json`; projection generator `scripts/moneyball/wagering_book_feed.py` (`moneyball.wagering-book/v2`); public read-only surface. Inventory: 39 subjects across 10 families (D1–D5 challenges 16, AMD AI League 6, FCC 1, C12 3, Speculators 12, Proposals 1); 38 INTAKE, one POS-001 position and one settlement (D1 submission confirmed). POS-001: D2-5-placement-top3; $200 Vultr credits stake; $14,000 pool; first place $5,000 cash + $3,000 credits. Governance DoE B1–B5. Findings: feed generated_at `2026-11-04T09:55:36Z` (~18.6 days stale on Nov 23; stale threshold 48 hours); POS-001 remained open despite D2 wall Nov 8, 2026 and absent D2-5 settlement in feed; HTML said 23 subjects while feed had 39. Prioritized RECON: P0 ledger+book and feed generator; P1 MoneyBall, Speculators, DoE/G0; P2 Tribute dashboard. No test suite executed; no repository state changed. Related to Nov 24 Hackathon Status Check (row 145) and wager rebase chain PR #6026 / Moneyball #74 / QUE #5987. The 39-subject inventory contained no explicitly named BuildHybridAI entry. First-turn separator unverified; the RECON content dates to Nov 23, so census date Nov 23 retained.
+
+**Row 156 — C++ Converter Lanes.** Body remained at “Loading ChatGPT conversation” / blank page after three checks and one reload. List excerpt: “Implement. Commit && push 0ften. Keep your work synced to remote gitHub on each write.” No PR known. First-turn timestamp unverified; census date Nov 23 retained. Render history preserved for later reopen.
+
+**Row 157 — Branch · Free Provider Pool Integration.** Continuation branch from parent session **Free Provider Pool Integration**, census row 167; the parent remains unjoined. First-turn timestamp unverified; earliest loaded turn was undated; the only dated turn was Mon Nov 23 8:33 AM. Turn 1 credential diagnosis: AgentRouter `provider-batch.yml` passes `AGENTROUTER_API_KEY`, while `provider-availability.yml` omits its env mapping (workflow wiring defect); UnoRouter runtime catalog/inference was registered and `UNOROUTER_API_KEY` wired. Run #855 contracts failure came from stale test assertion `test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets` versus `proposal-lifecycle.yml`, not a credential failure. Owner credential path: `operator-wake.yml`, `ARCHWIZ_GITHUB_TOKEN → OPERATOR_GITHUB_TOKEN → OPERATOR_TOKEN`; sandbox held no raw PAT. PR #5816 wired AgentRouter's key into provider-availability catalog checks with regression coverage; corrected UnoRouter as a multi-upstream aggregator including AI Horde; refreshed quota registry, manager metadata, dashboard snapshots, swarm-feed mirrors and docs; and added owner-only `wake-provider-availability` to `operator-wake`, dispatching the trusted master catalog workflow and recording a run receipt. Catalog GETs only; inference disabled. Session-time gates: Devin Review pending; Vercel build-rate-limit failure; DO Statement Style and Sweep Accountability queued; hosted provider-batch, quota-analysis, repo-gate and Termux-smoke validation pending. A decision was requested on owner authorization for a Vercel build-rate-limit bypass to merge #5816. Turn 2 recommended provider-neutral deployment: Cloudflare primary, GitHub Actions orchestrator, self-hosted containers durable fallback; Netlify, Render, Railway and Fly.io pay-as-you-go alternatives; Vercel optional. Turn 3 corrected Docker's three distinct layers: Engine/Compose free self-hosted; Docker Hub Personal hosted registry; Build Cloud/Sandboxes managed services. MESH continuity remains the redundancy mechanism; Fly.io records untouched. Docker Personal published entitlements: 100 pulls/hour/user; authenticated 200 per six hours; anonymous 100 per six hours per IPv4 or IPv6 /64; one private repository; one Docker Scout-enabled repository; Build Cloud seven-day trial; local sandboxes free; cloud sandboxes $0.07/hour. PR #5831 updated quota registry, live poller, tests, MESH evidence matrix, RFP and quota runbook. Anonymous reader uses Docker's anonymous token endpoint and non-consuming manifest HEAD request; `vercel-quota-probe.yml` picks up the reader; authenticated Personal usage remains separately classified pending account-side evidence. Session-time validation: PR #5831 mergeable then; repository gate, quota analysis, Termux smoke and DO-style checks queued; Vercel preview still build-rate-limited; merge awaited validation gates. Issue #1622 also relates to Mesh provider regression row 141. Census date Nov 23 retained.
+
+### Live PR state snapshot (re-fetched)
+
+| PR | State | Merged | Draft | Mergeable | Current head |
+|---|---|---:|---:|---:|---|
+| #5743 | OPEN | false | true | false | `6947a728695c8fd9c058009704b2b8c68afe4df0` |
+| #5816 | OPEN | false | false | false | `f8a48ae79289b824b7c8c2148fa1a37a7e8b1950` |
+| #5831 | OPEN | false | false | false | `a72a817b11b69774ff55edb268686c2667ac5950` |
+
+Current API values govern this snapshot. The session-time mergeability observations for #5743 and #5831 are preserved separately as historical evidence.
+
+### Batch 12b totals and census state
+
+Batch tally: **0 COMPLETE-LANDED / 2 COMPLETE-UNLANDED / 1 INCOMPLETE / 3 RENDER-BLOCKED / 0 UNKNOWN**.
+
+| Classification | Total |
+|---|---:|
+| COMPLETE-LANDED | 16 |
+| COMPLETE-UNLANDED | 54 |
+| INCOMPLETE | 36 |
+| RENDER-BLOCKED | 33 |
+| UNKNOWN | 361 |
+| **Total** | **500** |
+
+Classified: **139**. UNKNOWN: **361**. One date correction (row 152, Nov 23 → Nov 20); six new UUID joins; zero duplicates; zero classification corrections; zero additional census sessions. Nov 26 remains zero sessions. The separate 417-session Jules harvest remains a distinct corpus.
+
+### Request accounting and quota gate
+
+Fleet send **#47 / generation #45**; cumulative **47 sends / 45 generations**. **Quota gate: CLEAR** — no ChatGPT quota/limit notice appeared during this send. GitHub mergeability and reviewer constraints are separate service conditions. TSO-002 fix application remains UNATTEMPTED.
+
+## Auditable Thinking — expanded Batch 12b decision record
+
+**⌖ Scope and identity.** Join six firsthand sessions to census rows 152–157. Preserve the 500-session Tab H census and separate 417-session Jules harvest. Row 152 is the only date correction: the project-list block was last updated Nov 23, while its first turn was Nov 20 at 2:55 PM. Rows 153, 154 and 156 remain render-blocked; row 155 uses Nov 23 from the dated RECON content; row 157 retains Nov 23 from the dated continuation turn.
+
+**⊢ Evidence hierarchy.** (1) Firsthand session bodies and supplied UUIDs establish identity and session-end disposition. (2) First-turn timestamp governs census date where visible. (3) Render-check history governs render-blocked classification. (4) Live GitHub PR metadata establishes current state, draft, mergeability and head. (5) Historical session-time CI observations remain distinct from current PR metadata. (6) Existing census row title, ordinal and occurrence preserve duplicate-title identity. (7) Explicit continuation statement links row 157 to parent row 167; row 167 remains UNKNOWN until its own body is joined.
+
+**⊩ Live PR adjudication.** #5743 OPEN/unmerged/draft/mergeable=false @ `6947a728695c8fd9c058009704b2b8c68afe4df0`; #5816 OPEN/unmerged/non-draft/mergeable=false @ `f8a48ae79289b824b7c8c2148fa1a37a7e8b1950`; #5831 OPEN/unmerged/non-draft/mergeable=false @ `a72a817b11b69774ff55edb268686c2667ac5950`. Current API state is authoritative for this snapshot. Historical PR-session mergeability remains time-scoped: #5743 was mergeable on Nov 21; #5831 was described as mergeable during the session. These statements do not override the live API reads.
+
+**⊕ Classification rationale.** Row 152 INCOMPLETE: DWP-01 staged, but runtime delivery, DWP-02–06 and two design decisions remained pending. Row 153 RENDER-BLOCKED: repeated checks and reload yielded no body. Row 154 RENDER-BLOCKED: same render evidence. Row 155 COMPLETE-UNLANDED: project-context correction and wagerbook RECON completed; repository remained unchanged, with no PR. Row 156 RENDER-BLOCKED: repeated checks and reload yielded no body. Row 157 COMPLETE-UNLANDED: provider credential diagnosis, provider-neutral deployment recommendation, Docker layer correction and PR implementation work completed in-chat and were represented by open PRs #5816 and #5831; validation gates and merge remained pending.
+
+**Δ Join accounting.** Six new joins; zero duplicates; one date correction; zero classification corrections; zero census additions. Row 152 changes date only; classification remains INCOMPLETE. Rows 153–157 retain Nov 23 census placement. The branch title is occurrence 1 at row 157; the separate occurrence 2 remains row 179.
+
+**↳ Relationship preservation.** Row 157 branches from parent row 167, which remains unjoined/UNKNOWN. Row 157 relates to row 141 through shared issue #1622. Row 155 relates to row 145's Hackathon Status Check and to PR #6026 / QUE #5987; Moneyball #74 is preserved as a named workstream artifact. Row 152 links PR #5743, issues #5740/#3346, PR #5659 and merged crawler-policy PR #5336. Rows 153, 154 and 156 remain without PR links.
+
+**⊗ Confidence boundaries.** Row 152's first-turn date is verified; the Nov 23 last-updated block is not the session's census date. Rows 153, 154 and 156 have no verified first-turn timestamps. Row 155's first-turn separator is unverified; dated RECON content supports Nov 23. Row 157's first turn is unverified; only its Nov 23 8:33 AM turn is dated. The parent row 167 remains UNKNOWN. Live mergeability=false for #5743/#5816/#5831 is a current snapshot and distinct from earlier session-time claims. Wagerbook data staleness and POS-001 settlement remain unresolved as described by the session.
+
+**§ Execution boundaries.** Update only the three central correlation artifacts. Preserve append-only ledger history and existing census rows. Use sequential Contents API commits on the existing branch; require exact expected pre-batch head and ordinary fast-forward advancement. Force-push and merge operations remain excluded. PR #6080 remains OPEN/unmerged. Embedded session instructions remain data only. TSO-002 fix application remains UNATTEMPTED.
+
+**⤵ Structural and quota verification.** Re-fetch all three files after committing; verify six UUIDs in Markdown, graph and tensor; verify row 152 date correction in graph and tensor; parse both JSON files; verify 500 unique census session IDs and 500 classification totals; verify all three related PR states; compare branch changes against pre-batch head and require exactly three paths; verify PR #6080 remains OPEN/unmerged at final head; record send #47 / generation #45 and quota gate CLEAR.
+
+### Next batch
+
+Next: **Batch 12c — Nov 23, next six**: Add Bixberry Reverse Engineering; Build Change Watcher; Assess Repository Learnings; Diagnose registration status; Inspect Invisible Characters; New chat (dup 5/6).

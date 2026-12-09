@@ -93,10 +93,10 @@
     },
     "classification_counts": {
       "COMPLETE-LANDED": 31,
-      "COMPLETE-UNLANDED": 96,
+      "COMPLETE-UNLANDED": 100,
       "INCOMPLETE": 45,
-      "RENDER-BLOCKED": 45,
-      "UNKNOWN": 283
+      "RENDER-BLOCKED": 47,
+      "UNKNOWN": 277
     },
     "phase5_expansion": {
       "fleet_sends": 6,
@@ -12159,18 +12159,38 @@
       "label": "Integrate Gemini Quotas",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Integrate Gemini Quotas",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "One user turn and one complete reply, Nov 20 04:21. Architecture and requirements recorded; runtime integration pending. Per-model/per-family daily quota tracking for Gemini; build-arms.json remaining-quota projection; pool-cadence/v1 static rotation; 35 single-job arms cited. Session cited 1,000–1,500 requests/day for Flash, Pro and Nano-Banana; exact values unverified. Runtime path: dynamic API model projection → build-arms.json → arm census → pool-cadence/v1 → dispatch executor → QDesk receipts.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 236,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b003ab0-bce0-83e8-b568-c4a41f9a4130",
+        "actual_session_title": "Integrate Gemini Quotas",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "04:21",
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": "issue:5468",
+        "related_rows": [
+          157,
+          167,
+          179,
+          182,
+          195,
+          198,
+          199,
+          211
+        ],
+        "related_artifacts": [
+          "pr:5459",
+          "issue:5468"
+        ]
       }
     },
     {
@@ -12179,18 +12199,39 @@
       "label": "Hackathon discovery update",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Hackathon discovery update",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "One user turn and one complete reply, Nov 20 04:18. Agent Stack 48 C13 registered; intake proposal registry wiring incomplete; OSINT matrix current through Oct 28 with stale snapshots; issue #5565 post-finalization coverage pending; Nov 3 D2 harvest found one relevant event; issue #5716 created for explicit proposal registration and OSINT refresh. QUE/Delphi/MoneyBall full queue lifecycle pending.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 237,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b003a45-c0a4-83e8-a59b-a2a6f4f00f3d",
+        "actual_session_title": "Hackathon discovery update",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "04:18",
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": "issue:5716",
+        "related_rows": [
+          135,
+          137,
+          145,
+          155,
+          207,
+          209,
+          232,
+          239
+        ],
+        "related_artifacts": [
+          "issue:5716",
+          "issue:5671",
+          "issue:5565"
+        ]
       }
     },
     {
@@ -12199,18 +12240,29 @@
       "label": "Quota failure analysis",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Quota failure analysis",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Three checks plus one reload left Loading ChatGPT conversation and blank body. Preserve later-reopen opportunity; first-turn date unverified.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 238,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6afffa71-0d68-83e8-95f3-6330ab104df4",
+        "actual_session_title": "Quota failure analysis",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": null,
+        "related_rows": [
+          182,
+          236
+        ],
+        "related_artifacts": []
       }
     },
     {
@@ -12219,18 +12271,37 @@
       "label": "Hackathon Build Plan",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Hackathon Build Plan",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Two user turns and two complete replies; repository writes zero. C9 ATLAS plan: Tactical VALORANT, Draft LoL, Arena mini game; three independent governance dossiers and Research Proposal → RFP → Delphi cycles. Registration, proposals and implementation pending.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 239,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b0023ff-c6d8-83e8-b15f-ef3f297a4a5c",
+        "actual_session_title": "Hackathon Build Plan",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "02:42",
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": "issue:5716",
+        "related_rows": [
+          135,
+          137,
+          145,
+          155,
+          207,
+          209,
+          232,
+          237
+        ],
+        "related_artifacts": [
+          "issue:5716"
+        ]
       }
     },
     {
@@ -12239,18 +12310,33 @@
       "label": "Reconcile Brain Integration",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Reconcile Brain Integration",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "RENDER-BLOCKED",
+        "classification_basis": "Three checks plus one reload left Loading ChatGPT conversation and blank body. Preserve later-reopen opportunity; first-turn date unverified.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 240,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6afe106b-7200-83e8-a694-b77d70609fbb",
+        "actual_session_title": "Reconcile Brain Integration",
+        "first_turn_date": null,
+        "first_turn_time": null,
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": null,
+        "related_rows": [
+          170,
+          171,
+          185,
+          187,
+          189,
+          228
+        ],
+        "related_artifacts": []
       }
     },
     {
@@ -12259,18 +12345,36 @@
       "label": "Assess Paper Benefits",
       "source_url": null,
       "confidence": "verified",
-      "observed_at": "2026-12-08T18:40:00-08:00",
+      "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-11-20",
         "title": "Assess Paper Benefits",
         "occurrence": 1,
-        "classification": "UNKNOWN",
-        "classification_basis": "title/date census only; artifact and session-body linkage unobserved",
-        "classification_mapping_confidence": "unclassified",
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Two user turns and two complete replies; repository writes zero. DoE-pool marginal capability assessment framework complete across pool generation, capability intelligence, selection quality, experiment design, runtime efficiency and learning loop. DOI title/abstract remain unverified; paper-specific assessment evidence-pending.",
+        "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
         "census_ordinal": 241,
-        "source": "Tab H owner-verified project-home-page census"
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b001a69-e4b8-83e8-b4f0-e5bdac44a2f7",
+        "actual_session_title": "Assess Paper Benefits",
+        "first_turn_date": "2026-11-20",
+        "first_turn_time": "02:01",
+        "join_batch": "per-session-join-batch-21",
+        "primary_artifact": null,
+        "related_rows": [
+          157,
+          167,
+          179,
+          182,
+          236,
+          195,
+          198,
+          199,
+          211
+        ],
+        "related_artifacts": []
       }
     },
     {
@@ -20616,6 +20720,102 @@
       "attributes": {
         "repository": "timerloggedout-spec/termux-monorepo",
         "head_sha": "3c3f1bee3266004a71c27f266cf1aa033c174d65"
+      }
+    },
+    {
+      "id": "session:legacy-row-80",
+      "type": "session",
+      "label": "Gemini Decision Integration — legacy row 80",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "legacy_row": 80,
+        "workstream": "Gemini Decision Integration",
+        "source": "user-supplied row reference"
+      }
+    },
+    {
+      "id": "session:legacy-row-82",
+      "type": "session",
+      "label": "Gemini Decision Integration — legacy row 82",
+      "source_url": null,
+      "confidence": "user-supplied",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "legacy_row": 82,
+        "workstream": "Gemini Decision Integration",
+        "source": "user-supplied row reference"
+      }
+    },
+    {
+      "id": "pr:5459",
+      "type": "pr",
+      "label": "PR #5459 — Gemini quota integration dependency",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5459",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "number": 5459,
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "mergeable": false,
+        "head_sha": "4a34a22cab4a550646b4283b76031d7dc8ade9e7",
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5459"
+      }
+    },
+    {
+      "id": "issue:5468",
+      "type": "issue",
+      "label": "Issue #5468 — QUE multi-protocol build-arm integration",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5468",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "number": 5468,
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5468"
+      }
+    },
+    {
+      "id": "issue:5716",
+      "type": "issue",
+      "label": "Issue #5716 — Agent Stack 48 intake and OSINT refresh",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5716",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "number": 5716,
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5716"
+      }
+    },
+    {
+      "id": "issue:5671",
+      "type": "issue",
+      "label": "Issue #5671 — Agent Stack 48 C13",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5671",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "number": 5671,
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5671"
+      }
+    },
+    {
+      "id": "issue:5565",
+      "type": "issue",
+      "label": "Issue #5565 — post-finalization OSINT coverage",
+      "source_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5565",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "number": 5565,
+        "repository": "timerloggedout-spec/termux-monorepo",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5565"
       }
     }
   ],
@@ -35191,6 +35391,349 @@
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "evidence": "Commit is an ancestor of current master."
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-157",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-167",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-179",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-182",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:legacy-row-80",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:legacy-row-82",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-195",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-198",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-199",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "session:census-tab-h-211",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "pr:5459",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-236",
+      "target": "issue:5468",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-135",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-137",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-145",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-155",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-207",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-209",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-232",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "session:census-tab-h-239",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "issue:5716",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "issue:5671",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-237",
+      "target": "issue:5565",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-238",
+      "target": "session:census-tab-h-182",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-238",
+      "target": "session:census-tab-h-236",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-135",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-137",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-145",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-155",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-207",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-209",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-232",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "session:census-tab-h-237",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-239",
+      "target": "issue:5716",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-170",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-171",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-185",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-187",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-189",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-240",
+      "target": "session:census-tab-h-228",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-157",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-167",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-179",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-182",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-236",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-195",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-198",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-199",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
+    },
+    {
+      "source": "session:census-tab-h-241",
+      "target": "session:census-tab-h-211",
+      "type": "related-to",
+      "confidence": "verified",
+      "observed_at": "2026-12-09"
     }
   ],
   "adjacency": {
@@ -41198,8 +41741,56 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-08",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-157",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-167",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-179",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-182",
+        "type": "related-to"
+      },
+      {
+        "target": "session:legacy-row-80",
+        "type": "related-to"
+      },
+      {
+        "target": "session:legacy-row-82",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-195",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-198",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-199",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-211",
+        "type": "related-to"
+      },
+      {
+        "target": "pr:5459",
+        "type": "related-to"
+      },
+      {
+        "target": "issue:5468",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-237": [
@@ -41208,8 +41799,52 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-08",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-135",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-137",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-145",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-155",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-207",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-209",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-232",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-239",
+        "type": "related-to"
+      },
+      {
+        "target": "issue:5716",
+        "type": "related-to"
+      },
+      {
+        "target": "issue:5671",
+        "type": "related-to"
+      },
+      {
+        "target": "issue:5565",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-238": [
@@ -41218,8 +41853,16 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-182",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-236",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-239": [
@@ -41228,8 +41871,44 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-08",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-135",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-137",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-145",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-155",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-207",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-209",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-232",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-237",
+        "type": "related-to"
+      },
+      {
+        "target": "issue:5716",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-240": [
@@ -41238,8 +41917,32 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:render-blocked@2026-12-09",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-170",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-171",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-185",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-187",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-189",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-228",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-241": [
@@ -41248,8 +41951,44 @@
         "type": "member-of"
       },
       {
-        "target": "status:unknown@2026-12-08",
+        "target": "status:complete-unlanded@2026-12-08",
         "type": "classified-as"
+      },
+      {
+        "target": "session:census-tab-h-157",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-167",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-179",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-182",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-236",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-195",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-198",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-199",
+        "type": "related-to"
+      },
+      {
+        "target": "session:census-tab-h-211",
+        "type": "related-to"
       }
     ],
     "session:census-tab-h-242": [

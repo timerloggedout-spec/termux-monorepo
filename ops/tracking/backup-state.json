@@ -1,6 +1,6 @@
 {
  "schema": "backup-state/v1",
- "generated_at": "2026-12-09T16:49:16Z",
+ "generated_at": "2026-12-09T16:52:50Z",
  "generated_by": "scripts/tracking/backup_state.py via repo-tracking-collect.yml (single-writer)",
  "spec": {
   "doc": "docs/ops/BACKUP-STATE.md",
@@ -10,13 +10,13 @@
   {
    "id": "relays",
    "path": "ops/tracking/backup-relays.jsonl",
-   "records": 1710
+   "records": 1711
   },
   {
    "id": "snapshot",
    "path": "scripts/tracking/backup_snapshot.json",
    "status": "error:HTTPError: HTTP Error 404: Not Found",
-   "read_at": "2026-12-09T16:49:16Z"
+   "read_at": "2026-12-09T16:52:50Z"
   }
  ],
  "marker": {
@@ -20144,6 +20144,12 @@
    "at": "2026-12-09T14:52:05Z",
    "state_hash": "22367f737de8b2371dea7d2d5ce3f88479d63f66067558987f09afc2d2c5a684",
    "reason": null
+  },
+  {
+   "export_id": "exp-20261209T164356Z-6a4c9c",
+   "at": "2026-12-09T16:51:43Z",
+   "state_hash": "ae2d83d4aa8bf02c5950be7699d47b360629b858f8e6975bb81f4c5646ab2ea0",
+   "reason": null
   }
  ],
  "drills": [
@@ -20168,12 +20174,12 @@
  "summary": {
   "exports": 1646,
   "drills": 1,
-  "failed_attempts": 61,
+  "failed_attempts": 62,
   "last_export_at": "2026-12-08T11:36:49Z",
   "last_export_id": "exp-20261208T112855Z-bc559b",
   "last_drill_verdict": "fail"
  },
  "gaps": [
-  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-09T16:49:16Z): data may be stale; relays remain live"
+  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-09T16:52:50Z): data may be stale; relays remain live"
  ]
 }

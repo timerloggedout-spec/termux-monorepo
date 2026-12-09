@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:17:37Z",
+  "updated": "2026-12-09T14:19:42Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -913,6 +913,29 @@
         "routing_evidence",
         "activation_state"
       ]
+    },
+    {
+      "id": "FLY-042",
+      "name": "enrollment-activation-growth",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl (protocol: docs/ops/flywheel-comms/channels/enrollment-activation-growth.md)",
+      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "participants": [
+        "muse-vm",
+        "QDesk",
+        "QUE machinery (executor/watchdog)"
+      ],
+      "cadence": "epoch = QUE watchdog cycle; QDesk posts the epoch growth figure; muse-vm: Registry-driven flywheel-comms-watch (watcher leg pending enrollment in flywheel-comms-watch.sh)",
+      "owner_seat": "QDesk",
+      "status": "proposed",
+      "scope": "Continuous enrollment + activation growth: the per-epoch growth figure {registered \u2192 mapped \u2192 dispatchable \u2192 transacting} for the provider/endpoint catalogue. The highest-priority QUE function (QUE #5587 enrollment \u00b7 QUE #6075 activation) rides here. FLY-013 diagnostics, FLY-014 compute census, and FLY-017 catalogue review keep their own scopes and orbit this channel; none of them owns the growth number.",
+      "post_classes": [
+        "growth_state",
+        "enrollment_receipt",
+        "activation_receipt",
+        "workflow_receipt"
+      ],
+      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch."
     }
   ],
   "peers": [

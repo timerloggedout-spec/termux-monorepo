@@ -4,6 +4,7 @@ from __future__ import annotations
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import uuid
 
 LLM_RESPONSE = json.dumps({
     "id": "ci-chat-completion", "object": "chat.completion",
@@ -63,8 +64,12 @@ class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body, content_type):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
-        request_id = self.headers.get("X-Request-ID")
-        if request_id:
+        raw_request_id = self.headers.get("X-Request-ID", "")
+        try:
+            request_id = str(uuid.UUID(raw_request_id))
+        except (ValueError, AttributeError):
+            request_id = ""
+        if request_id and request_id == raw_request_id.lower():
             self.send_header("X-Request-ID", request_id)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()

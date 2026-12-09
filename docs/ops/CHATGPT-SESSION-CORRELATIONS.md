@@ -1038,7 +1038,7 @@ The three-file update appends census membership and status edges while retaining
 
 ### Request accounting
 
-This Tab H message is fleet send #27 and generation #26. Phase 5 end-state was 26 sends / 25 generations. Tab H adds one send and one generation to the prior Tab G tensor snapshot: cumulative 26 sends / 25 generations.
+This Tab H message is fleet send #27 and generation #26. Phase 5 end-state was 26 sends / 25 generations. Tab H adds one send and one generation: cumulative 27 sends / 26 generations.
 
 ### Validation gates
 

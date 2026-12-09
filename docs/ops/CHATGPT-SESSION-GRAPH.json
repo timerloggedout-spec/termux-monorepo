@@ -1724,7 +1724,7 @@
         "head_sha": "723ff0deba782abdc05fba096a50c0fc222de277",
         "repository": "timerloggedout-spec/termux-monorepo",
         "merged": true,
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/pages-6011-repair",
         "merge_commit_sha": "21d79e0890fc474c46a35639fbfa2cec4f56ab75"
       }
@@ -1943,7 +1943,7 @@
         "branch": "chatgpt/termux-continuity-6030",
         "head_sha": "b75f65a63045d01501350c2afaafe969c6031e03",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/termux-continuity-6030",
         "merge_commit_sha": "c2015ead4be5afaa1b0908c247913e9ee758359c"
       }
@@ -1962,7 +1962,7 @@
         "branch": "chatgpt/scoring-5646",
         "head_sha": "bfe1bc6f53a4cb62ae552425a87fe4fdd77f2597",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/scoring-5646",
         "merge_commit_sha": "4179976bae574ebddde7e1c8750dd2dfd78949f0"
       }
@@ -1993,7 +1993,7 @@
         "branch": "chatgpt/krakend-runtime-validation",
         "head_sha": "16c5c3cd8e496329c59555d24231d04f0a4ab547",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/krakend-runtime-validation",
         "merge_commit_sha": "dc6091076d2d15e05b1fd5477459195a0ad2d9a0"
       }
@@ -2024,7 +2024,7 @@
         "branch": "chatgpt/provider-resolution-p1",
         "head_sha": "9a2b5910d130b35679350a95dab94692d0b44a35",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/provider-resolution-p1",
         "merge_commit_sha": "b8031ec2607aee24212b60b6f48f71feac1ca2b2"
       }
@@ -2055,7 +2055,7 @@
         "branch": "chatgpt/wager-rebase-validation",
         "head_sha": "f0744c28bcc6dbbc3ef89161eb28c63c9a40ad63",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/wager-rebase-validation",
         "merge_commit_sha": "2bb7d55892ea24f114395cf2b675c728c417ea0d"
       }
@@ -2086,7 +2086,7 @@
         "branch": "chatgpt/krakend-foss-assessment",
         "head_sha": "acebf26e415176c2be2411ebf5153d33f56be98b",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/krakend-foss-assessment",
         "merge_commit_sha": "4e128a8b5e55eef63a692d68192928a72b428c66"
       }
@@ -2117,7 +2117,7 @@
         "branch": "chatgpt/ridp-weekly-2026-12-08",
         "head_sha": "7f0991b19786cccc15f4623a8b927d9a6e58592a",
         "repository": "timerloggedout-spec/termux-monorepo",
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/ridp-weekly-2026-12-08",
         "merge_commit_sha": "8b4b47021a2af8f678c9f9025bbaab08f0e38bcd"
       }
@@ -2413,7 +2413,7 @@
         "snapshot": "pre-Phase-5; branch advances in this update",
         "url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
         "merged": true,
-        "mergeable": true,
+        "mergeable": false,
         "head": "chatgpt/session-correlation",
         "repository": "timerloggedout-spec/termux-monorepo",
         "merge_commit_sha": "3d3fe62dba764400f5b4e4cb24ceff374081a753"
@@ -2513,7 +2513,7 @@
         "primary_artifact": "pr:6067",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0; branch chatgpt/scoring-5646. QUE #5646 nine-method scoring; DoE countersign and freshness reconciliation remain follow-ups.",
         "classification_observed_at": "2026-12-09"
       }
@@ -2522,7 +2522,7 @@
       "id": "session:census-tab-h-002",
       "type": "session",
       "label": "Update session correlation PR",
-      "source_url": "https://chatgpt.com/c/6b18a775-b4a0-83e8-858c-55f3859384d1",
+      "source_url": "https://chatgpt.com/c/6b18a8aa-dbe8-83e8-998b-8d6346178076",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
@@ -2535,6 +2535,38 @@
         "preserved_ledger_record": "session:tab-E-correlation-followup",
         "census_id": "census:tab-h-500",
         "census_ordinal": 2,
+        "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b18a8aa-dbe8-83e8-998b-8d6346178076",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6080",
+          "pr:6066"
+        ],
+        "primary_artifact": "pr:6080",
+        "join_batch": "per-session-join-batch-1",
+        "join_type": "DUPLICATE",
+        "prior_classification": "COMPLETE-LANDED",
+        "join_evidence": "PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded.",
+        "classification_observed_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "session:census-tab-h-003",
+      "type": "session",
+      "label": "Selfmerge Remediation Build Packet",
+      "source_url": "https://chatgpt.com/c/6b18a775-b4a0-83e8-858c-55f3859384d1",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "date": "2026-12-08",
+        "title": "Selfmerge Remediation Build Packet",
+        "occurrence": 1,
+        "classification": "COMPLETE-UNLANDED",
+        "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": "session:tab-H-qdesk-p0",
+        "census_id": "census:tab-h-500",
+        "census_ordinal": 3,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b18a775-b4a0-83e8-858c-55f3859384d1",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2550,22 +2582,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-003",
+      "id": "session:census-tab-h-004",
       "type": "session",
-      "label": "Selfmerge Remediation Build Packet",
+      "label": "Termux monorepo daily stewardship",
       "source_url": "https://chatgpt.com/c/6afe0832-d7b4-83e8-a3d4-1195b2497a09",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Selfmerge Remediation Build Packet",
+        "title": "Termux monorepo daily stewardship",
         "occurrence": 1,
         "classification": "INCOMPLETE",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-H-qdesk-p0",
+        "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
-        "census_ordinal": 3,
+        "census_ordinal": 4,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6afe0832-d7b4-83e8-a3d4-1195b2497a09",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2576,28 +2608,28 @@
         "primary_artifact": "pr:5876",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "PR #5876 open, mergeable=false; issue #5546 open. Recurring daily audit; P0 QDesk defect reconfirmed on master 8f56c017; executor_unverified; zero repository writes by this session.",
         "classification_observed_at": "2026-12-09"
       }
     },
     {
-      "id": "session:census-tab-h-004",
+      "id": "session:census-tab-h-005",
       "type": "session",
-      "label": "Termux monorepo daily stewardship",
+      "label": "Fix BRR Recovery",
       "source_url": "https://chatgpt.com/c/6b0446e0-b234-83e8-b9e4-69b16f553194",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Termux monorepo daily stewardship",
+        "title": "Fix BRR Recovery",
         "occurrence": 1,
         "classification": "RENDER-BLOCKED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
         "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
-        "census_ordinal": 4,
+        "census_ordinal": 5,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b0446e0-b234-83e8-b9e4-69b16f553194",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2608,28 +2640,28 @@
         "primary_artifact": "pr:6076",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "PR #6076 open, mergeable=false; VM verification pending. Session body failed repeated loads and one reload; classification retained from project-page subtitle evidence.",
         "classification_observed_at": "2026-12-09"
       }
     },
     {
-      "id": "session:census-tab-h-005",
+      "id": "session:census-tab-h-006",
       "type": "session",
-      "label": "Fix BRR Recovery",
+      "label": "Monitor PR #5008 daily",
       "source_url": "https://chatgpt.com/c/6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Fix BRR Recovery",
+        "title": "Monitor PR #5008 daily",
         "occurrence": 1,
         "classification": "COMPLETE-UNLANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": null,
+        "preserved_ledger_record": "session:pr-5008-monitor",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 5,
+        "census_ordinal": 6,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2645,22 +2677,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-006",
+      "id": "session:census-tab-h-007",
       "type": "session",
-      "label": "Monitor PR #5008 daily",
+      "label": "Rebase Validation Results",
       "source_url": "https://chatgpt.com/c/6b189cc2-88f8-83e8-9940-a94097328051",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Monitor PR #5008 daily",
+        "title": "Rebase Validation Results",
         "occurrence": 1,
         "classification": "INCOMPLETE",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:pr-5008-monitor",
+        "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
-        "census_ordinal": 6,
+        "census_ordinal": 7,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b189cc2-88f8-83e8-9940-a94097328051",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2672,28 +2704,28 @@
         "primary_artifact": "pr:6026",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "Monorepo #6026 and Moneyball #74 open; QUE #5987 open. Rebase/validation/push blocked by github.com DNS failure; Moneyball validate_feeds.py run 47194256461 PASS.",
         "classification_observed_at": "2026-12-09"
       }
     },
     {
-      "id": "session:census-tab-h-007",
+      "id": "session:census-tab-h-008",
       "type": "session",
-      "label": "Rebase Validation Results",
+      "label": "KrakenD POC Build Plan",
       "source_url": "https://chatgpt.com/c/6b11c54c-42cc-83e8-a901-505ad306b14b",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Rebase Validation Results",
+        "title": "KrakenD POC Build Plan",
         "occurrence": 1,
         "classification": "COMPLETE-UNLANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": null,
+        "preserved_ledger_record": "session:seed-6022",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 7,
+        "census_ordinal": 8,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b11c54c-42cc-83e8-a901-505ad306b14b",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2709,22 +2741,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-008",
+      "id": "session:census-tab-h-009",
       "type": "session",
-      "label": "KrakenD POC Build Plan",
+      "label": "Compile Phase 4 Ledger",
       "source_url": "https://chatgpt.com/c/6b187c05-c8ec-83e8-a3c8-c0a526ed1420",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "KrakenD POC Build Plan",
+        "title": "Compile Phase 4 Ledger",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:seed-6022",
+        "preserved_ledger_record": "session:tab-F-corpus-completion",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 8,
+        "census_ordinal": 9,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b187c05-c8ec-83e8-a3c8-c0a526ed1420",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2740,22 +2772,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-009",
+      "id": "session:census-tab-h-010",
       "type": "session",
-      "label": "Compile Phase 4 Ledger",
+      "label": "Monitor RIDP delivery and efficiency",
       "source_url": "https://chatgpt.com/c/6af3525d-3ddc-83e8-907d-76ca4e58cd31",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Compile Phase 4 Ledger",
+        "title": "Monitor RIDP delivery and efficiency",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-F-corpus-completion",
+        "preserved_ledger_record": "session:monitor-ridp-delivery-efficiency",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 9,
+        "census_ordinal": 10,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6af3525d-3ddc-83e8-907d-76ca4e58cd31",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2772,22 +2804,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-010",
+      "id": "session:census-tab-h-011",
       "type": "session",
-      "label": "Monitor RIDP delivery and efficiency",
+      "label": "Research KrakenD FOSS Benefits",
       "source_url": "https://chatgpt.com/c/6b0f85b4-9e8c-83e8-8cba-568ff26087ba",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Monitor RIDP delivery and efficiency",
+        "title": "Research KrakenD FOSS Benefits",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:monitor-ridp-delivery-efficiency",
+        "preserved_ledger_record": "session:research-krakend-foss-benefits",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 10,
+        "census_ordinal": 11,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b0f85b4-9e8c-83e8-8cba-568ff26087ba",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2805,42 +2837,10 @@
       }
     },
     {
-      "id": "session:census-tab-h-011",
-      "type": "session",
-      "label": "Research KrakenD FOSS Benefits",
-      "source_url": "https://chatgpt.com/c/6b187447-e91c-83e8-8cd9-c436a0851880",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "attributes": {
-        "date": "2026-12-08",
-        "title": "Research KrakenD FOSS Benefits",
-        "occurrence": 1,
-        "classification": "COMPLETE-LANDED",
-        "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
-        "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:research-krakend-foss-benefits",
-        "census_id": "census:tab-h-500",
-        "census_ordinal": 11,
-        "source": "Tab H owner-verified project-home-page census",
-        "session_uuid": "6b187447-e91c-83e8-8cd9-c436a0851880",
-        "session_uuid_confidence": "owner-supplied-uuid",
-        "linked_artifacts": [
-          "pr:6070",
-          "pr:6026"
-        ],
-        "primary_artifact": "pr:6070",
-        "join_batch": "per-session-join-batch-1",
-        "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
-        "join_evidence": "PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed.",
-        "classification_observed_at": "2026-12-09"
-      }
-    },
-    {
       "id": "session:census-tab-h-012",
       "type": "session",
       "label": "Create Rebase Validation Packet",
-      "source_url": "https://chatgpt.com/c/6b187459-7f68-83e8-abc6-79fff03fbc2a",
+      "source_url": "https://chatgpt.com/c/6b187447-e91c-83e8-8cd9-c436a0851880",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
@@ -2854,17 +2854,17 @@
         "census_id": "census:tab-h-500",
         "census_ordinal": 12,
         "source": "Tab H owner-verified project-home-page census",
-        "session_uuid": "6b187459-7f68-83e8-abc6-79fff03fbc2a",
+        "session_uuid": "6b187447-e91c-83e8-8cd9-c436a0851880",
         "session_uuid_confidence": "owner-supplied-uuid",
         "linked_artifacts": [
-          "pr:6069",
-          "pr:6034"
+          "pr:6070",
+          "pr:6026"
         ],
-        "primary_artifact": "pr:6069",
+        "primary_artifact": "pr:6070",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
-        "join_evidence": "PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed.",
+        "prior_classification": null,
+        "join_evidence": "PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed.",
         "classification_observed_at": "2026-12-09"
       }
     },
@@ -2872,7 +2872,7 @@
       "id": "session:census-tab-h-013",
       "type": "session",
       "label": "Provider Resolution Spec",
-      "source_url": "https://chatgpt.com/c/6b18742c-9624-83e8-bfa3-00884280e732",
+      "source_url": "https://chatgpt.com/c/6b187459-7f68-83e8-abc6-79fff03fbc2a",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
@@ -2886,6 +2886,38 @@
         "census_id": "census:tab-h-500",
         "census_ordinal": 13,
         "source": "Tab H owner-verified project-home-page census",
+        "session_uuid": "6b187459-7f68-83e8-abc6-79fff03fbc2a",
+        "session_uuid_confidence": "owner-supplied-uuid",
+        "linked_artifacts": [
+          "pr:6069",
+          "pr:6034"
+        ],
+        "primary_artifact": "pr:6069",
+        "join_batch": "per-session-join-batch-1",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed.",
+        "classification_observed_at": "2026-12-09"
+      }
+    },
+    {
+      "id": "session:census-tab-h-014",
+      "type": "session",
+      "label": "Runtime validation packet",
+      "source_url": "https://chatgpt.com/c/6b18742c-9624-83e8-bfa3-00884280e732",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "attributes": {
+        "date": "2026-12-08",
+        "title": "Runtime validation packet",
+        "occurrence": 1,
+        "classification": "COMPLETE-LANDED",
+        "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
+        "classification_mapping_confidence": "verified",
+        "preserved_ledger_record": null,
+        "census_id": "census:tab-h-500",
+        "census_ordinal": 14,
+        "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b18742c-9624-83e8-bfa3-00884280e732",
         "session_uuid_confidence": "owner-supplied-uuid",
         "linked_artifacts": [
@@ -2895,28 +2927,28 @@
         "primary_artifact": "pr:6068",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "PR #6068 merged; merge commit dc6091076d2d15e05b1fd5477459195a0ad2d9a0. Related PR #6022 remains open; run 47507567421 mocker body fidelity FAIL, FIX-001 seeded.",
         "classification_observed_at": "2026-12-09"
       }
     },
     {
-      "id": "session:census-tab-h-014",
+      "id": "session:census-tab-h-015",
       "type": "session",
-      "label": "Runtime validation packet",
+      "label": "Generate fix packet",
       "source_url": "https://chatgpt.com/c/6b186c21-3dd0-83e8-88a8-f180bee984f4",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Runtime validation packet",
+        "title": "Generate fix packet",
         "occurrence": 1,
         "classification": "COMPLETE-UNLANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": null,
+        "preserved_ledger_record": "session:tab-D-thub017",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 14,
+        "census_ordinal": 15,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b186c21-3dd0-83e8-88a8-f180bee984f4",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2932,22 +2964,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-015",
+      "id": "session:census-tab-h-016",
       "type": "session",
-      "label": "Generate fix packet",
+      "label": "Flywheel Registry Comparison",
       "source_url": "https://chatgpt.com/c/6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Generate fix packet",
+        "title": "Flywheel Registry Comparison",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-D-thub017",
+        "preserved_ledger_record": null,
         "census_id": "census:tab-h-500",
-        "census_ordinal": 15,
+        "census_ordinal": 16,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2957,28 +2989,28 @@
         "primary_artifact": "pr:6067",
         "join_batch": "per-session-join-batch-1",
         "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
+        "prior_classification": null,
         "join_evidence": "PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0. Comparison commit 3e6b57e2, sensitivity appendix head bfe1bc6f; QUE #5646 M4 leads.",
         "classification_observed_at": "2026-12-09"
       }
     },
     {
-      "id": "session:census-tab-h-016",
+      "id": "session:census-tab-h-017",
       "type": "session",
-      "label": "Flywheel Registry Comparison",
+      "label": "Session correlation reconciliation",
       "source_url": "https://chatgpt.com/c/6b186c32-ad0c-83e8-b531-ab59524fa262",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Flywheel Registry Comparison",
+        "title": "Session correlation reconciliation",
         "occurrence": 1,
         "classification": "RENDER-BLOCKED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": null,
+        "preserved_ledger_record": "session:tab-E-correlation",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 16,
+        "census_ordinal": 17,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b186c32-ad0c-83e8-b531-ab59524fa262",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -2995,22 +3027,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-017",
+      "id": "session:census-tab-h-018",
       "type": "session",
-      "label": "Session correlation reconciliation",
+      "label": "GitHub Pages Repair Plan",
       "source_url": "https://chatgpt.com/c/6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "Session correlation reconciliation",
+        "title": "GitHub Pages Repair Plan",
         "occurrence": 1,
         "classification": "COMPLETE-UNLANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-E-correlation",
+        "preserved_ledger_record": "session:tab-C-pages",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 17,
+        "census_ordinal": 18,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -3028,22 +3060,22 @@
       }
     },
     {
-      "id": "session:census-tab-h-018",
+      "id": "session:census-tab-h-019",
       "type": "session",
-      "label": "GitHub Pages Repair Plan",
+      "label": "Write Continuity Spec",
       "source_url": "https://chatgpt.com/c/6b186bf3-2590-83e8-a512-56787362730b",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
         "date": "2026-12-08",
-        "title": "GitHub Pages Repair Plan",
+        "title": "Write Continuity Spec",
         "occurrence": 1,
         "classification": "COMPLETE-LANDED",
         "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
         "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-C-pages",
+        "preserved_ledger_record": "session:tab-B-continuity",
         "census_id": "census:tab-h-500",
-        "census_ordinal": 18,
+        "census_ordinal": 19,
         "source": "Tab H owner-verified project-home-page census",
         "session_uuid": "6b186bf3-2590-83e8-a512-56787362730b",
         "session_uuid_confidence": "owner-supplied-uuid",
@@ -3059,39 +3091,10 @@
       }
     },
     {
-      "id": "session:census-tab-h-019",
-      "type": "session",
-      "label": "Write Continuity Spec",
-      "source_url": "https://chatgpt.com/c/6b180045-9f18-83e8-a8c1-d115abc47199",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "attributes": {
-        "date": "2026-12-08",
-        "title": "Write Continuity Spec",
-        "occurrence": 1,
-        "classification": "COMPLETE-UNLANDED",
-        "classification_basis": "Per-session join Batch 1; UUID joined by exact title/date/occurrence; live linked-PR state and supplied session evidence.",
-        "classification_mapping_confidence": "verified",
-        "preserved_ledger_record": "session:tab-B-continuity",
-        "census_id": "census:tab-h-500",
-        "census_ordinal": 19,
-        "source": "Tab H owner-verified project-home-page census",
-        "session_uuid": "6b180045-9f18-83e8-a8c1-d115abc47199",
-        "session_uuid_confidence": "owner-supplied-uuid",
-        "linked_artifacts": [],
-        "primary_artifact": null,
-        "join_batch": "per-session-join-batch-1",
-        "join_type": "NEW",
-        "prior_classification": "UNKNOWN",
-        "join_evidence": "Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact.",
-        "classification_observed_at": "2026-12-09"
-      }
-    },
-    {
       "id": "session:census-tab-h-020",
       "type": "session",
       "label": "Apply Kemp Concepts",
-      "source_url": "https://chatgpt.com/c/6b18a8aa-dbe8-83e8-998b-8d6346178076",
+      "source_url": "https://chatgpt.com/c/6b180045-9f18-83e8-a8c1-d115abc47199",
       "confidence": "verified",
       "observed_at": "2026-12-09",
       "attributes": {
@@ -3105,17 +3108,14 @@
         "census_id": "census:tab-h-500",
         "census_ordinal": 20,
         "source": "Tab H owner-verified project-home-page census",
-        "session_uuid": "6b18a8aa-dbe8-83e8-998b-8d6346178076",
+        "session_uuid": "6b180045-9f18-83e8-a8c1-d115abc47199",
         "session_uuid_confidence": "owner-supplied-uuid",
-        "linked_artifacts": [
-          "pr:6080",
-          "pr:6066"
-        ],
-        "primary_artifact": "pr:6080",
+        "linked_artifacts": [],
+        "primary_artifact": null,
         "join_batch": "per-session-join-batch-1",
-        "join_type": "DUPLICATE",
-        "prior_classification": "COMPLETE-LANDED",
-        "join_evidence": "PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded.",
+        "join_type": "NEW",
+        "prior_classification": null,
+        "join_evidence": "Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact.",
         "classification_observed_at": "2026-12-09"
       }
     },
@@ -20875,7 +20875,7 @@
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
       "source": "session:census-tab-h-001",
@@ -20883,8 +20883,7 @@
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
-      "merge_commit_sha": "4179976bae574ebddde7e1c8750dd2dfd78949f0"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067"
     },
     {
       "source": "session:census-tab-h-001",
@@ -20895,41 +20894,39 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5646"
     },
     {
-      "source": "session:census-tab-h-002",
+      "source": "session:census-tab-h-003",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-002",
+      "source": "session:census-tab-h-003",
       "target": "pr:6079",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6079",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6079"
     },
     {
-      "source": "session:census-tab-h-003",
+      "source": "session:census-tab-h-004",
       "target": "status:incomplete@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-003",
+      "source": "session:census-tab-h-004",
       "target": "pr:5876",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5876",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5876"
     },
     {
-      "source": "session:census-tab-h-003",
+      "source": "session:census-tab-h-004",
       "target": "issue:5546",
       "type": "spawned",
       "confidence": "verified",
@@ -20937,24 +20934,23 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5546"
     },
     {
-      "source": "session:census-tab-h-004",
+      "source": "session:census-tab-h-005",
       "target": "status:render-blocked@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-004",
+      "source": "session:census-tab-h-005",
       "target": "pr:6076",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6076",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6076"
     },
     {
-      "source": "session:census-tab-h-004",
+      "source": "session:census-tab-h-005",
       "target": "issue:5546",
       "type": "spawned",
       "confidence": "verified",
@@ -20962,50 +20958,47 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5546"
     },
     {
-      "source": "session:census-tab-h-005",
+      "source": "session:census-tab-h-006",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-005",
+      "source": "session:census-tab-h-006",
       "target": "pr:5008",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5008",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5008"
     },
     {
-      "source": "session:census-tab-h-006",
+      "source": "session:census-tab-h-007",
       "target": "status:incomplete@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-006",
+      "source": "session:census-tab-h-007",
       "target": "pr:6026",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026"
     },
     {
-      "source": "session:census-tab-h-006",
+      "source": "session:census-tab-h-007",
       "target": "pr:moneyball-74",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/moneyball/pull/74",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/moneyball/pull/74"
     },
     {
-      "source": "session:census-tab-h-006",
+      "source": "session:census-tab-h-007",
       "target": "issue:5987",
       "type": "spawned",
       "confidence": "verified",
@@ -21013,266 +21006,247 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/5987"
     },
     {
-      "source": "session:census-tab-h-007",
+      "source": "session:census-tab-h-008",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-007",
+      "source": "session:census-tab-h-008",
       "target": "pr:6022",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022"
     },
     {
-      "source": "session:census-tab-h-008",
+      "source": "session:census-tab-h-009",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-008",
+      "source": "session:census-tab-h-009",
       "target": "pr:6066",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
-      "merge_commit_sha": "3d3fe62dba764400f5b4e4cb24ceff374081a753"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066"
     },
     {
-      "source": "session:census-tab-h-009",
+      "source": "session:census-tab-h-010",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-009",
+      "source": "session:census-tab-h-010",
       "target": "pr:6072",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6072",
-      "merge_commit_sha": "8b4b47021a2af8f678c9f9025bbaab08f0e38bcd"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6072"
     },
     {
-      "source": "session:census-tab-h-009",
+      "source": "session:census-tab-h-010",
       "target": "pr:5029",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5029",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5029"
     },
     {
-      "source": "session:census-tab-h-010",
+      "source": "session:census-tab-h-011",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-010",
+      "source": "session:census-tab-h-011",
       "target": "pr:6071",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6071",
-      "merge_commit_sha": "4e128a8b5e55eef63a692d68192928a72b428c66"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6071"
     },
     {
-      "source": "session:census-tab-h-010",
+      "source": "session:census-tab-h-011",
       "target": "pr:6022",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022"
     },
     {
-      "source": "session:census-tab-h-010",
+      "source": "session:census-tab-h-011",
       "target": "pr:6068",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
-      "merge_commit_sha": "dc6091076d2d15e05b1fd5477459195a0ad2d9a0"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068"
     },
     {
-      "source": "session:census-tab-h-011",
+      "source": "session:census-tab-h-012",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-011",
+      "source": "session:census-tab-h-012",
       "target": "pr:6070",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070",
-      "merge_commit_sha": "2bb7d55892ea24f114395cf2b675c728c417ea0d"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6070"
     },
     {
-      "source": "session:census-tab-h-011",
+      "source": "session:census-tab-h-012",
       "target": "pr:6026",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6026"
     },
     {
-      "source": "session:census-tab-h-012",
+      "source": "session:census-tab-h-013",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-012",
+      "source": "session:census-tab-h-013",
       "target": "pr:6069",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069",
-      "merge_commit_sha": "b8031ec2607aee24212b60b6f48f71feac1ca2b2"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6069"
     },
     {
-      "source": "session:census-tab-h-012",
+      "source": "session:census-tab-h-013",
       "target": "pr:6034",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6034",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6034"
     },
     {
-      "source": "session:census-tab-h-013",
+      "source": "session:census-tab-h-014",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-013",
+      "source": "session:census-tab-h-014",
       "target": "pr:6068",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068",
-      "merge_commit_sha": "dc6091076d2d15e05b1fd5477459195a0ad2d9a0"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6068"
     },
     {
-      "source": "session:census-tab-h-013",
+      "source": "session:census-tab-h-014",
       "target": "pr:6022",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6022"
     },
     {
-      "source": "session:census-tab-h-014",
+      "source": "session:census-tab-h-015",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-014",
+      "source": "session:census-tab-h-015",
       "target": "pr:1541",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/1541",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/1541"
     },
     {
-      "source": "session:census-tab-h-015",
+      "source": "session:census-tab-h-016",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-015",
+      "source": "session:census-tab-h-016",
       "target": "pr:6067",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067",
-      "merge_commit_sha": "4179976bae574ebddde7e1c8750dd2dfd78949f0"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6067"
     },
     {
-      "source": "session:census-tab-h-016",
+      "source": "session:census-tab-h-017",
       "target": "status:render-blocked@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-016",
+      "source": "session:census-tab-h-017",
       "target": "pr:6066",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
-      "merge_commit_sha": "3d3fe62dba764400f5b4e4cb24ceff374081a753"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066"
     },
     {
-      "source": "session:census-tab-h-016",
+      "source": "session:census-tab-h-017",
       "target": "pr:6080",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6080",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6080"
     },
     {
-      "source": "session:census-tab-h-017",
+      "source": "session:census-tab-h-018",
       "target": "status:complete-unlanded@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-017",
+      "source": "session:census-tab-h-018",
       "target": "pr:6065",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065",
-      "merge_commit_sha": "21d79e0890fc474c46a35639fbfa2cec4f56ab75"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6065"
     },
     {
-      "source": "session:census-tab-h-017",
+      "source": "session:census-tab-h-018",
       "target": "pr:org-pages-56",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/timerloggedout-spec.github.io/pull/56"
     },
     {
-      "source": "session:census-tab-h-017",
+      "source": "session:census-tab-h-018",
       "target": "issue:1588",
       "type": "spawned",
       "confidence": "verified",
@@ -21280,29 +21254,20 @@
       "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/issues/1588"
     },
     {
-      "source": "session:census-tab-h-018",
+      "source": "session:census-tab-h-019",
       "target": "status:complete-landed@2026-12-09",
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-018",
+      "source": "session:census-tab-h-019",
       "target": "pr:6064",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064",
-      "merge_commit_sha": "c2015ead4be5afaa1b0908c247913e9ee758359c"
-    },
-    {
-      "source": "session:census-tab-h-019",
-      "target": "status:complete-unlanded@2026-12-09",
-      "type": "classified-as",
-      "confidence": "verified",
-      "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6064"
     },
     {
       "source": "session:census-tab-h-020",
@@ -21310,25 +21275,31 @@
       "type": "classified-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence": "Per-session join Batch 1; current status snapshot."
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
     },
     {
-      "source": "session:census-tab-h-020",
+      "source": "session:census-tab-h-002",
+      "target": "status:complete-unlanded@2026-12-09",
+      "type": "classified-as",
+      "confidence": "verified",
+      "observed_at": "2026-12-09",
+      "evidence": "Title/date-keyed Batch 1 join; current classification snapshot."
+    },
+    {
+      "source": "session:census-tab-h-002",
       "target": "pr:6080",
       "type": "spawned",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6080",
-      "merge_commit_sha": null
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6080"
     },
     {
-      "source": "session:census-tab-h-020",
+      "source": "session:census-tab-h-002",
       "target": "pr:6066",
       "type": "landed-as",
       "confidence": "verified",
       "observed_at": "2026-12-09",
-      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066",
-      "merge_commit_sha": "3d3fe62dba764400f5b4e4cb24ceff374081a753"
+      "evidence_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6066"
     }
   ],
   "adjacency": {

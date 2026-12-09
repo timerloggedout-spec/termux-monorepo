@@ -924,7 +924,7 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0; branch chatgpt/scoring-5646. QUE #5646 nine-method scoring; DoE countersign and freshness reconciliation remain follow-ups.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0; branch chatgpt/scoring-5646. QUE #5646 nine-method scoring; DoE countersign and freshness reconciliation remain follow-ups.",
       "session_uuid": "6b18bb5d-8d44-83e8-96ff-3093a2c5b419",
       "linked_artifacts": [
         "pr:6067",
@@ -932,12 +932,12 @@
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0; branch chatgpt/scoring-5646. QUE #5646 nine-method scoring; DoE countersign and freshness reconciliation remain follow-ups."
     },
     {
       "session": "session:census-tab-h-002",
-      "artifact": "pr:6079",
+      "artifact": "pr:6080",
       "title": "Update session correlation PR",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -949,7 +949,32 @@
         "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6079 is open (mergeable=true), head e9e54f5b3d4878422483875ce731ad52ec2b5418; QDESK-SELF-MERGE-P0-REMEDIATION.md is advisory; implementation and CI validation pending.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded.",
+      "session_uuid": "6b18a8aa-dbe8-83e8-998b-8d6346178076",
+      "linked_artifacts": [
+        "pr:6080",
+        "pr:6066"
+      ],
+      "join_batch": "per-session-join-batch-1",
+      "join_type": "DUPLICATE",
+      "prior_classification": "COMPLETE-LANDED",
+      "evidence": "PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded."
+    },
+    {
+      "session": "session:census-tab-h-003",
+      "artifact": "pr:6079",
+      "title": "Selfmerge Remediation Build Packet",
+      "date": "2026-12-08",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-UNLANDED"
+      },
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6079 is open (mergeable=true), head e9e54f5b3d4878422483875ce731ad52ec2b5418; QDESK-SELF-MERGE-P0-REMEDIATION.md is advisory; implementation and CI validation pending.",
       "session_uuid": "6b18a775-b4a0-83e8-858c-55f3859384d1",
       "linked_artifacts": [
         "pr:6079"
@@ -960,20 +985,20 @@
       "evidence": "PR #6079 is open (mergeable=true), head e9e54f5b3d4878422483875ce731ad52ec2b5418; QDESK-SELF-MERGE-P0-REMEDIATION.md is advisory; implementation and CI validation pending."
     },
     {
-      "session": "session:census-tab-h-003",
+      "session": "session:census-tab-h-004",
       "artifact": "pr:5876",
-      "title": "Selfmerge Remediation Build Packet",
+      "title": "Termux monorepo daily stewardship",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #5876 open, mergeable=false; issue #5546 open. Recurring daily audit; P0 QDesk defect reconfirmed on master 8f56c017; executor_unverified; zero repository writes by this session.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #5876 open, mergeable=false; issue #5546 open. Recurring daily audit; P0 QDesk defect reconfirmed on master 8f56c017; executor_unverified; zero repository writes by this session.",
       "session_uuid": "6afe0832-d7b4-83e8-a3d4-1195b2497a09",
       "linked_artifacts": [
         "pr:5876",
@@ -981,13 +1006,13 @@
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "PR #5876 open, mergeable=false; issue #5546 open. Recurring daily audit; P0 QDesk defect reconfirmed on master 8f56c017; executor_unverified; zero repository writes by this session."
     },
     {
-      "session": "session:census-tab-h-004",
+      "session": "session:census-tab-h-005",
       "artifact": "pr:6076",
-      "title": "Termux monorepo daily stewardship",
+      "title": "Fix BRR Recovery",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
@@ -998,7 +1023,7 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6076 open, mergeable=false; VM verification pending. Session body failed repeated loads and one reload; classification retained from project-page subtitle evidence.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6076 open, mergeable=false; VM verification pending. Session body failed repeated loads and one reload; classification retained from project-page subtitle evidence.",
       "session_uuid": "6b0446e0-b234-83e8-b9e4-69b16f553194",
       "linked_artifacts": [
         "pr:6076",
@@ -1006,24 +1031,24 @@
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "PR #6076 open, mergeable=false; VM verification pending. Session body failed repeated loads and one reload; classification retained from project-page subtitle evidence."
     },
     {
-      "session": "session:census-tab-h-005",
+      "session": "session:census-tab-h-006",
       "artifact": "pr:5008",
-      "title": "Fix BRR Recovery",
+      "title": "Monitor PR #5008 daily",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #5008 open, draft=true, mergeable=false, head fa7ccb746ce50a7d2992402e4ecded8f630efc9a. Dec 8 report complete in chat; landing blocked by approved-clean-worktree requirement.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #5008 open, draft=true, mergeable=false, head fa7ccb746ce50a7d2992402e4ecded8f630efc9a. Dec 8 report complete in chat; landing blocked by approved-clean-worktree requirement.",
       "session_uuid": "6aed0f91-c5a4-83e8-80fc-dbd77078fb6a",
       "linked_artifacts": [
         "pr:5008"
@@ -1034,20 +1059,20 @@
       "evidence": "PR #5008 open, draft=true, mergeable=false, head fa7ccb746ce50a7d2992402e4ecded8f630efc9a. Dec 8 report complete in chat; landing blocked by approved-clean-worktree requirement."
     },
     {
-      "session": "session:census-tab-h-006",
+      "session": "session:census-tab-h-007",
       "artifact": "pr:6026",
-      "title": "Monitor PR #5008 daily",
+      "title": "Rebase Validation Results",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "INCOMPLETE"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "INCOMPLETE"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; Monorepo #6026 and Moneyball #74 open; QUE #5987 open. Rebase/validation/push blocked by github.com DNS failure; Moneyball validate_feeds.py run 47194256461 PASS.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; Monorepo #6026 and Moneyball #74 open; QUE #5987 open. Rebase/validation/push blocked by github.com DNS failure; Moneyball validate_feeds.py run 47194256461 PASS.",
       "session_uuid": "6b189cc2-88f8-83e8-9940-a94097328051",
       "linked_artifacts": [
         "pr:6026",
@@ -1056,24 +1081,24 @@
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "Monorepo #6026 and Moneyball #74 open; QUE #5987 open. Rebase/validation/push blocked by github.com DNS failure; Moneyball validate_feeds.py run 47194256461 PASS."
     },
     {
-      "session": "session:census-tab-h-007",
+      "session": "session:census-tab-h-008",
       "artifact": "pr:6022",
-      "title": "Rebase Validation Results",
+      "title": "KrakenD POC Build Plan",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6022 open, mergeable=true, head 8e251df87c8be563948b27d547833785aa3613a3. Tab I benchmark leg completed: run 48192139894 success; final verifier PASS 2026-12-09T00:09:18Z; artifact 16233540069, 88,196 bytes, SHA-256 05bdc95f88ef2fc8ebf937138c73aac692ded7d8ed9ff91612643f9ee557097d; 2 review threads unresolved.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6022 open, mergeable=true, head 8e251df87c8be563948b27d547833785aa3613a3. Tab I benchmark leg completed: run 48192139894 success; final verifier PASS 2026-12-09T00:09:18Z; artifact 16233540069, 88,196 bytes, SHA-256 05bdc95f88ef2fc8ebf937138c73aac692ded7d8ed9ff91612643f9ee557097d; 2 review threads unresolved.",
       "session_uuid": "6b11c54c-42cc-83e8-a901-505ad306b14b",
       "linked_artifacts": [
         "pr:6022"
@@ -1084,32 +1109,8 @@
       "evidence": "PR #6022 open, mergeable=true, head 8e251df87c8be563948b27d547833785aa3613a3. Tab I benchmark leg completed: run 48192139894 success; final verifier PASS 2026-12-09T00:09:18Z; artifact 16233540069, 88,196 bytes, SHA-256 05bdc95f88ef2fc8ebf937138c73aac692ded7d8ed9ff91612643f9ee557097d; 2 review threads unresolved."
     },
     {
-      "session": "session:census-tab-h-008",
-      "artifact": "pr:6066",
-      "title": "KrakenD POC Build Plan",
-      "date": "2026-12-08",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-LANDED"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-LANDED"
-      },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6066 merged; merge commit 3d3fe62dba764400f5b4e4cb24ceff374081a753. Phase 4 ledger landed; prior INCOMPLETE status superseded by live merge.",
-      "session_uuid": "6b187c05-c8ec-83e8-a3c8-c0a526ed1420",
-      "linked_artifacts": [
-        "pr:6066"
-      ],
-      "join_batch": "per-session-join-batch-1",
-      "join_type": "DUPLICATE",
-      "prior_classification": "INCOMPLETE",
-      "evidence": "PR #6066 merged; merge commit 3d3fe62dba764400f5b4e4cb24ceff374081a753. Phase 4 ledger landed; prior INCOMPLETE status superseded by live merge."
-    },
-    {
       "session": "session:census-tab-h-009",
-      "artifact": "pr:6072",
+      "artifact": "pr:6066",
       "title": "Compile Phase 4 Ledger",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -1121,20 +1122,19 @@
         "2026-12-08": "INCOMPLETE",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6072 merged; merge commit 8b4b47021a2af8f678c9f9025bbaab08f0e38bcd. Related PR #5029 remains open/draft and unmergeable; weekly report itself is landed.",
-      "session_uuid": "6af3525d-3ddc-83e8-907d-76ca4e58cd31",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6066 merged; merge commit 3d3fe62dba764400f5b4e4cb24ceff374081a753. Phase 4 ledger landed; prior INCOMPLETE status superseded by live merge.",
+      "session_uuid": "6b187c05-c8ec-83e8-a3c8-c0a526ed1420",
       "linked_artifacts": [
-        "pr:6072",
-        "pr:5029"
+        "pr:6066"
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "DUPLICATE",
-      "prior_classification": "COMPLETE-LANDED",
-      "evidence": "PR #6072 merged; merge commit 8b4b47021a2af8f678c9f9025bbaab08f0e38bcd. Related PR #5029 remains open/draft and unmergeable; weekly report itself is landed."
+      "prior_classification": "INCOMPLETE",
+      "evidence": "PR #6066 merged; merge commit 3d3fe62dba764400f5b4e4cb24ceff374081a753. Phase 4 ledger landed; prior INCOMPLETE status superseded by live merge."
     },
     {
       "session": "session:census-tab-h-010",
-      "artifact": "pr:6071",
+      "artifact": "pr:6072",
       "title": "Monitor RIDP delivery and efficiency",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -1146,7 +1146,32 @@
         "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6071 merged; merge commit 4e128a8b5e55eef63a692d68192928a72b428c66. Related #6022 remains open; #6068 is merged. Production rollout remains gated on measured validation.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6072 merged; merge commit 8b4b47021a2af8f678c9f9025bbaab08f0e38bcd. Related PR #5029 remains open/draft and unmergeable; weekly report itself is landed.",
+      "session_uuid": "6af3525d-3ddc-83e8-907d-76ca4e58cd31",
+      "linked_artifacts": [
+        "pr:6072",
+        "pr:5029"
+      ],
+      "join_batch": "per-session-join-batch-1",
+      "join_type": "DUPLICATE",
+      "prior_classification": "COMPLETE-LANDED",
+      "evidence": "PR #6072 merged; merge commit 8b4b47021a2af8f678c9f9025bbaab08f0e38bcd. Related PR #5029 remains open/draft and unmergeable; weekly report itself is landed."
+    },
+    {
+      "session": "session:census-tab-h-011",
+      "artifact": "pr:6071",
+      "title": "Research KrakenD FOSS Benefits",
+      "date": "2026-12-08",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "COMPLETE-LANDED",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6071 merged; merge commit 4e128a8b5e55eef63a692d68192928a72b428c66. Related #6022 remains open; #6068 is merged. Production rollout remains gated on measured validation.",
       "session_uuid": "6b0f85b4-9e8c-83e8-8cba-568ff26087ba",
       "linked_artifacts": [
         "pr:6071",
@@ -1159,33 +1184,8 @@
       "evidence": "PR #6071 merged; merge commit 4e128a8b5e55eef63a692d68192928a72b428c66. Related #6022 remains open; #6068 is merged. Production rollout remains gated on measured validation."
     },
     {
-      "session": "session:census-tab-h-011",
-      "artifact": "pr:6070",
-      "title": "Research KrakenD FOSS Benefits",
-      "date": "2026-12-08",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-LANDED"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-LANDED"
-      },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed.",
-      "session_uuid": "6b187447-e91c-83e8-8cd9-c436a0851880",
-      "linked_artifacts": [
-        "pr:6070",
-        "pr:6026"
-      ],
-      "join_batch": "per-session-join-batch-1",
-      "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
-      "evidence": "PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed."
-    },
-    {
       "session": "session:census-tab-h-012",
-      "artifact": "pr:6069",
+      "artifact": "pr:6070",
       "title": "Create Rebase Validation Packet",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -1197,20 +1197,20 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed.",
-      "session_uuid": "6b187459-7f68-83e8-abc6-79fff03fbc2a",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed.",
+      "session_uuid": "6b187447-e91c-83e8-8cd9-c436a0851880",
       "linked_artifacts": [
-        "pr:6069",
-        "pr:6034"
+        "pr:6070",
+        "pr:6026"
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
-      "evidence": "PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed."
+      "prior_classification": null,
+      "evidence": "PR #6070 merged; merge commit 2bb7d55892ea24f114395cf2b675c728c417ea0d. Source PR #6026 remains open; packet artifact WAGER-REBASE-VALIDATION.md (509 lines) landed."
     },
     {
       "session": "session:census-tab-h-013",
-      "artifact": "pr:6068",
+      "artifact": "pr:6069",
       "title": "Provider Resolution Spec",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -1222,7 +1222,32 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6068 merged; merge commit dc6091076d2d15e05b1fd5477459195a0ad2d9a0. Related PR #6022 remains open; run 47507567421 mocker body fidelity FAIL, FIX-001 seeded.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed.",
+      "session_uuid": "6b187459-7f68-83e8-abc6-79fff03fbc2a",
+      "linked_artifacts": [
+        "pr:6069",
+        "pr:6034"
+      ],
+      "join_batch": "per-session-join-batch-1",
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "PR #6069 merged; merge commit b8031ec2607aee24212b60b6f48f71feac1ca2b2. Related P0 implementation PR #6034 remains open; spec artifact PROVIDER-RESOLUTION-P1.md (836 lines) landed."
+    },
+    {
+      "session": "session:census-tab-h-014",
+      "artifact": "pr:6068",
+      "title": "Runtime validation packet",
+      "date": "2026-12-08",
+      "occurrence": 1,
+      "status_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "classification_by_snapshot": {
+        "2026-12-08": "UNKNOWN",
+        "2026-12-09": "COMPLETE-LANDED"
+      },
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6068 merged; merge commit dc6091076d2d15e05b1fd5477459195a0ad2d9a0. Related PR #6022 remains open; run 47507567421 mocker body fidelity FAIL, FIX-001 seeded.",
       "session_uuid": "6b18742c-9624-83e8-bfa3-00884280e732",
       "linked_artifacts": [
         "pr:6068",
@@ -1230,24 +1255,24 @@
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "PR #6068 merged; merge commit dc6091076d2d15e05b1fd5477459195a0ad2d9a0. Related PR #6022 remains open; run 47507567421 mocker body fidelity FAIL, FIX-001 seeded."
     },
     {
-      "session": "session:census-tab-h-014",
+      "session": "session:census-tab-h-015",
       "artifact": "pr:1541",
-      "title": "Runtime validation packet",
+      "title": "Generate fix packet",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-UNLANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-UNLANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #1541 open, mergeable=true, head 42fa18f0d18916e2114f17e88d5e4056132d7c2e. Advisory 25-finding packet complete in chat; owning-seat P0/P1 application remains pending.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #1541 open, mergeable=true, head 42fa18f0d18916e2114f17e88d5e4056132d7c2e. Advisory 25-finding packet complete in chat; owning-seat P0/P1 application remains pending.",
       "session_uuid": "6b186c21-3dd0-83e8-88a8-f180bee984f4",
       "linked_artifacts": [
         "pr:1541"
@@ -1258,44 +1283,44 @@
       "evidence": "PR #1541 open, mergeable=true, head 42fa18f0d18916e2114f17e88d5e4056132d7c2e. Advisory 25-finding packet complete in chat; owning-seat P0/P1 application remains pending."
     },
     {
-      "session": "session:census-tab-h-015",
+      "session": "session:census-tab-h-016",
       "artifact": "pr:6067",
-      "title": "Generate fix packet",
+      "title": "Flywheel Registry Comparison",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-UNLANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-LANDED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-UNLANDED",
+        "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0. Comparison commit 3e6b57e2, sensitivity appendix head bfe1bc6f; QUE #5646 M4 leads.",
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0. Comparison commit 3e6b57e2, sensitivity appendix head bfe1bc6f; QUE #5646 M4 leads.",
       "session_uuid": "6b186ad6-fcf4-83e8-b1ae-f5e2390417fc",
       "linked_artifacts": [
         "pr:6067"
       ],
       "join_batch": "per-session-join-batch-1",
       "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
+      "prior_classification": null,
       "evidence": "PR #6067 merged; merge commit 4179976bae574ebddde7e1c8750dd2dfd78949f0. Comparison commit 3e6b57e2, sensitivity appendix head bfe1bc6f; QUE #5646 M4 leads."
     },
     {
-      "session": "session:census-tab-h-016",
+      "session": "session:census-tab-h-017",
       "artifact": "pr:6066",
-      "title": "Flywheel Registry Comparison",
+      "title": "Session correlation reconciliation",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "RENDER-BLOCKED"
       },
       "classification_by_snapshot": {
-        "2026-12-08": "UNKNOWN",
+        "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "RENDER-BLOCKED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6066 merged (3d3fe62dba764400f5b4e4cb24ceff374081a753); follow-up #6080 open. Session body failed repeated loads and one reload; preserve RENDER-BLOCKED session evidence classification.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6066 merged (3d3fe62dba764400f5b4e4cb24ceff374081a753); follow-up #6080 open. Session body failed repeated loads and one reload; preserve RENDER-BLOCKED session evidence classification.",
       "session_uuid": "6b186c32-ad0c-83e8-b531-ab59524fa262",
       "linked_artifacts": [
         "pr:6066",
@@ -1307,9 +1332,9 @@
       "evidence": "PR #6066 merged (3d3fe62dba764400f5b4e4cb24ceff374081a753); follow-up #6080 open. Session body failed repeated loads and one reload; preserve RENDER-BLOCKED session evidence classification."
     },
     {
-      "session": "session:census-tab-h-017",
+      "session": "session:census-tab-h-018",
       "artifact": "pr:6065",
-      "title": "Session correlation reconciliation",
+      "title": "GitHub Pages Repair Plan",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
@@ -1320,7 +1345,7 @@
         "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED.",
       "session_uuid": "6b186c0a-8f24-83e8-aec2-37ac3b2aec08",
       "linked_artifacts": [
         "pr:6065",
@@ -1333,9 +1358,9 @@
       "evidence": "Monorepo PR #6065 merged; merge commit 21d79e0890fc474c46a35639fbfa2cec4f56ab75. Pages PR #56 and issue #1588 remain open; overall multi-repository repair remains COMPLETE-UNLANDED."
     },
     {
-      "session": "session:census-tab-h-018",
+      "session": "session:census-tab-h-019",
       "artifact": "pr:6064",
-      "title": "GitHub Pages Repair Plan",
+      "title": "Write Continuity Spec",
       "date": "2026-12-08",
       "occurrence": 1,
       "status_by_snapshot": {
@@ -1346,7 +1371,7 @@
         "2026-12-08": "COMPLETE-LANDED",
         "2026-12-09": "COMPLETE-LANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6064 merged; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c. Current live state supersedes the earlier receipt that observed it open.",
+      "basis": "Batch 1 UUID join; duplicate by exact title/date/occurrence; PR #6064 merged; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c. Current live state supersedes the earlier receipt that observed it open.",
       "session_uuid": "6b186bf3-2590-83e8-a512-56787362730b",
       "linked_artifacts": [
         "pr:6064"
@@ -1357,30 +1382,8 @@
       "evidence": "PR #6064 merged; merge commit c2015ead4be5afaa1b0908c247913e9ee758359c. Current live state supersedes the earlier receipt that observed it open."
     },
     {
-      "session": "session:census-tab-h-019",
-      "artifact": null,
-      "title": "Write Continuity Spec",
-      "date": "2026-12-08",
-      "occurrence": 1,
-      "status_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-UNLANDED"
-      },
-      "classification_by_snapshot": {
-        "2026-12-08": "COMPLETE-LANDED",
-        "2026-12-09": "COMPLETE-UNLANDED"
-      },
-      "basis": "Batch 1 per-session UUID join; new by exact title/date/occurrence; Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact.",
-      "session_uuid": "6b180045-9f18-83e8-a8c1-d115abc47199",
-      "linked_artifacts": [],
-      "join_batch": "per-session-join-batch-1",
-      "join_type": "NEW",
-      "prior_classification": "UNKNOWN",
-      "evidence": "Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact."
-    },
-    {
       "session": "session:census-tab-h-020",
-      "artifact": "pr:6080",
+      "artifact": null,
       "title": "Apply Kemp Concepts",
       "date": "2026-12-08",
       "occurrence": 1,
@@ -1392,16 +1395,13 @@
         "2026-12-08": "UNKNOWN",
         "2026-12-09": "COMPLETE-UNLANDED"
       },
-      "basis": "Batch 1 per-session UUID join; duplicate by exact title/date/occurrence; PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded.",
-      "session_uuid": "6b18a8aa-dbe8-83e8-998b-8d6346178076",
-      "linked_artifacts": [
-        "pr:6080",
-        "pr:6066"
-      ],
+      "basis": "Batch 1 UUID join; new by exact title/date/occurrence; Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact.",
+      "session_uuid": "6b180045-9f18-83e8-a8c1-d115abc47199",
+      "linked_artifacts": [],
       "join_batch": "per-session-join-batch-1",
-      "join_type": "DUPLICATE",
-      "prior_classification": "COMPLETE-LANDED",
-      "evidence": "PR #6080 open, mergeable=true, head 3402eaf37b2ae8493f98fb485562bd43a4c04a33; prior #6066 merged at 3d3fe62dba764400f5b4e4cb24ceff374081a753. Current follow-up is unlanded."
+      "join_type": "NEW",
+      "prior_classification": null,
+      "evidence": "Advisory Agent LoadMaster architectural mapping completed in chat; LoadMaster specification remains the next step; no PR or repository artifact."
     },
     {
       "session": "session:census-tab-h-021",

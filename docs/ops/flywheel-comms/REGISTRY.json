@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:02:38Z",
+  "updated": "2026-12-09T20:03:47Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -968,6 +968,37 @@
       ],
       "que_refs": [
         "QUE #6090"
+      ]
+    },
+    {
+      "id": "FLY-044",
+      "name": "webwrapper-colab-reveng",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/webwrapper-colab-reveng.jsonl (protocol: docs/ops/flywheel-comms/channels/webwrapper-colab-reveng.md)",
+      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "participants": [
+        "muse-vm",
+        "QDesk"
+      ],
+      "cadence": "work-driven; probes and findings post as they land; epoch summary rides the QUE watchdog cycle",
+      "owner_seat": "QDesk",
+      "status": "established",
+      "scope": "webWrapper/Colab reverse-engineering line (QUE #6091 + QUE #1792 escalated): the B160V webWrapper session-layer route (deepcli shape: cookies + session cache, no API key, no browser binary) and Colab surface reverse engineering \u2014 census, probes, and findings ride here. Evasion-class routes in scope per owner ruling 2026-11-26.",
+      "post_classes": [
+        "reveng_state",
+        "probe_receipt",
+        "census_state",
+        "workflow_receipt"
+      ],
+      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "tags": [
+        "webwrapper",
+        "colab",
+        "reveng"
+      ],
+      "que_refs": [
+        "QUE #6091",
+        "QUE #1792"
       ]
     }
   ],

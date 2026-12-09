@@ -42,3 +42,7 @@
 - **Here (13_Third_Party_Refs)** = intake + concepts. **17_Papers/citations** = citation record for the four papers (companion file `unique-games-theorem.md`).
 - **smods: NO** — nothing here is forkable fleet code except Canvas Commons (C5, candidate only).
 - **Research-Astute org: NO new repo** — org holds 6 repos (forks/labs + molecular-biology-research), no TCS silo; a one-video silo would be drift. Revisit if TCS500 tracking becomes a standing lane.
+
+## Related
+
+- `formal-papers-lean.md` (this directory) — Google DeepMind's Lean 4 formalization collection + PaperLib: same Mathlib/Batteries substrate as this preprint's Lean formalization and the fleet NSE-023 set (`research/nse-023/`).

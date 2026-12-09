@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-09T05:11:03Z)
+# Lane matrix status (2026-12-09T05:12:48Z)
 
-- Master: `9087cf8092ec6f17e655e155a200fd3c5f6a37de`
+- Master: `da5905cbd22987906025041d64e93cc1405becd9`
 - Open PRs: **641**
 - Oldest: #47 (125.56d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -32,13 +32,13 @@
 | #5723 | 18.5 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 18.5 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 125.56 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
-| #81 | 123.3 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
+| #81 | 123.31 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 122.17 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 84.89 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 81.47 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 79.45 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 76.9 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
-| #969 | 68.8 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
+| #969 | 68.81 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 67.94 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 66.68 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 50.83 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
@@ -58,7 +58,7 @@
 | #1626 | 45.96 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 45.2 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
 | #1650 | 45.12 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
-| #1694 | 43.15 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
+| #1694 | 43.16 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 42.75 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 42.74 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 42.01 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |

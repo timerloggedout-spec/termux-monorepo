@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:04:58Z",
+  "updated": "2026-12-09T20:07:04Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -289,7 +289,9 @@
         "participation_state",
         "workflow_receipt"
       ],
-      "pending_participants": []
+      "pending_participants": [],
+      "tags": ["doe", "stress-test", "diagnostics"],
+      "que_refs": []
     },
     {
       "id": "FLY-014",
@@ -310,7 +312,9 @@
       "post_classes": [
         "census_state",
         "freshness_state"
-      ]
+      ],
+      "tags": ["compute", "census"],
+      "que_refs": []
     },
     {
       "id": "FLY-015",
@@ -378,7 +382,9 @@
       "pending_participants": [
         "RECON (provider/quota review only; first ACK requested at store line 21; peer reader cadence pending)",
         "validatorwirencritiq (provider/quota evidence and current-head PR/test review within FLY-017 scope; first ACK requested at store line 22; peer reader cadence pending)"
-      ]
+      ],
+      "tags": ["catalogue", "providers", "review"],
+      "que_refs": []
     },
     {
       "id": "FLY-018",
@@ -912,7 +918,9 @@
         "quota_evidence",
         "routing_evidence",
         "activation_state"
-      ]
+      ],
+      "tags": ["providers", "integration", "quota", "routing"],
+      "que_refs": []
     },
     {
       "id": "FLY-042",
@@ -935,7 +943,9 @@
         "activation_receipt",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg still pending."
+      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg pending; first growth figure owed at the next epoch. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg still pending.",
+      "tags": ["enrollment", "activation", "growth"],
+      "que_refs": ["QUE #5587", "QUE #6075"]
     },
     {
       "id": "FLY-043",

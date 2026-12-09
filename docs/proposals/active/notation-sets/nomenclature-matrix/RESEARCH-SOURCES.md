@@ -170,6 +170,36 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 
 ⊗constraint → The 1,308 x86 concepts and term records are now `evidence_backed` for mnemonic existence. Each term remains `claim_status: partially_verified`; definition text, representative encoding and operands, mode-validity, and feature annotations remain CSV-derived and were not independently checked field-by-field. Every imported x86 term remains `mapping_status: unmapped` with no canonical operation. The x86-csv repository’s MIT declaration is not a license conclusion about Intel material. Its generic, edition-unspecified upstream-lineage record remains `unverified`.
 
-⤵output → The exact imported-term count is the 1,308 `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix: 1,308 distinct mnemonic values and 1,308 corresponding concepts. This is not the source CSV’s 3,595 form rows, nor the 1,309 raw distinct names before filtering. `ARPL` is excluded because its source row is invalid in all three mode columns. The seed has 1,350 architecture-term rows across the full architecture set. No separate matrix source or dataset literally named “Standard Engineering language” was found; this task’s context ties that phrase to the x86-csv import, so 1,308 is the relevant matrix count.
+⤵output → The exact imported-term count is the 1,308 `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix: 1,308 distinct mnemonic values and 1,308 corresponding concepts. The source CSV has 3,595 form rows and 1,309 raw distinct names before filtering, so the filtered Matrice count differs. `ARPL` is excluded because its source row is invalid in all three mode columns. The seed has 1,350 architecture-term rows across the full architecture set. Owner clarification: “Standard Engineering language” denotes ASD-STE100 Issue 9; 1,308 remains the x86-csv mnemonic count. See the separate source review for the ASD-STE100 term counts.
 
 ~state → The pinned edition and each printed-page locator are recorded in `seed.json`. Mnemonic-level evidence supports promotion only to `evidence_backed`; it does not make the records accepted, fully verified, or mapped.
+
+## ASD-STE100 Issue 9 source and reuse review (2026-12-09)
+⌖scope → The owner clarified that “Standard Engineering language” means aerospace ASD-STE100 Simplified Technical English, Issue 9. Evaluate both source-library status groups; preserve their original status and category rather than collapsing them into one “approved vocabulary” set.
+▶action → Checked the [official Issue 9 PDF](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf), the [public vocabulary-library README](https://github.com/dfch/biz.dfch.AsdSte100Vocab), and its two current data files at pinned commit [`ed586df95436388e9004740ba81de8cb038279bb`](https://github.com/dfch/biz.dfch.AsdSte100Vocab/tree/ed586df95436388e9004740ba81de8cb038279bb). The library describes itself as an Issue 9-compatible dictionary; its README says it includes TN/TV lists, identifies ASD copyright, and disclaims affiliation/endorsement.
+⊗constraint → The official PDF records ASD ownership, all rights reserved, and its stated reuse terms; the public library declares AGPL-3.0 for the project and disclaims ASD affiliation/endorsement. The library’s `rejected` field is repository-local, official ASD status mapping remains unverified, and entry-level official page locators remain unverified. The owner-directed public-research import retains source attribution and original source statuses.
+⤵output → Counts are from the two pinned source JSONL files only; the lower-case mirror and versioned compatibility copy are excluded to avoid double-counting. “Distinct name” means the exact `name` field case-folded; stemming and spelling normalization remain unapplied.
+
+| Source file | Rows | Source status/category counts | Distinct case-folded names |
+|---|---:|---|---|
+| `asdste100_issue9_base.jsonl` | 2,200 | `approved` 881; `rejected` 1,319; all category `0` | approved 806; rejected 1,255 |
+| `asdste100_issue9_technical_words.jsonl` | 779 | `approved` 779: TN 616, TV 163; categories TN1–TN22 and TV1–TV4 | approved 753 |
+| Combined | 2,979 | approved 1,660; rejected 1,319 | approved 1,514; rejected 1,255; 170 names occur under both statuses; 2,599 names overall |
+
+The base-list approved/rejected name sets overlap by 71, and the combined status sets overlap by 170; union totals account for those overlaps. Four duplicate `(name, status, type_, category)` rows were found (three base, one technical). The earlier 875-approved/1,274-unapproved target differs from this pinned public library.
+~state → The following NSE-026 record completes the import with every row retained and the source-listed alternatives represented as candidate mappings.
+
+## ASD-STE100 Issue 9 evaluation import (2026-12-09)
+⌖scope → Owner-directed public research: include every top-level row from both pinned Issue 9 JSONL files in the existing Linguist Matrice.
+▶action → Preserve each source payload, file/row locator, source status, part of speech, category, examples, meanings, spellings, alternatives, and provenance. Apply the existing label taxonomy: base approved entries → `preferred_plain_language`; rejected entries with source alternatives → `alternative_synonym`; rejected entries without alternatives → `related_term`; TN/TV technical entries → `jargon`. Convert each source-listed alternative into a candidate `related_match` link; resolve targets by case-folded name and part of speech, preferring an exact category match.
+⊗constraint → Keep all 2,979 terms and all 1,847 links `candidate`; retain source `approved`/`rejected` labels separately. `related_match` records a source-listed alternative for evaluation, not exact equivalence. The source provides TN/TV classes and approved/rejected states; a source-supplied slang/colloquial flag count is 0, so the import leaves those registers unassigned.
+⤵output →
+
+| Source file | Rows | Preserved source statuses | Matrice label mapping |
+|---|---:|---|---|
+| `asdste100_issue9_base.jsonl` | 2,200 | `approved` 881; `rejected` 1,319 | approved 881 → `preferred_plain_language`; rejected 1,278 → `alternative_synonym`; rejected 41 → `related_term` |
+| `asdste100_issue9_technical_words.jsonl` | 779 | `approved` 779: TN 616, TV 163 | all 779 → `jargon` |
+| Combined | 2,979 | approved 1,660; rejected 1,319 | all Matrice records remain candidates |
+
+The 1,847 source alternatives produce 1,847 candidate `related_match` records: 1,664 resolve to included approved rows (1,580 by case-folded name, part of speech, and category; 84 by name and part of speech with category difference); 183 retain their target text with no matching included approved row. Four duplicate `(name, status, type_, category)` rows remain intact. The source's `approved`/`rejected` values remain library labels; they do not overwrite Matrice lifecycle status.
+~state → Full corpus and source-specified alternative links are in `seed.json`, relational `lexical_terms`/`lexical_mappings` tables, and the focused validation path; all added records remain candidate for research evaluation.

@@ -206,3 +206,16 @@ Route the repo-wide Siglary mandate through the existing Linguist Matrice and ro
 ⤵output → DO provide typed architecture-term fields for architecture/layer, mnemonic, encoding, operands, category, source version, scheduling, main memory, compute primitive, ISA size/unit/basis, host dependence, public-ISA claim, and canonical-operation linkage.
 
 ~state → DO hold promotion and any separate proposal until the owner supplies the remaining mappings; validate through the existing matrix validator, focused unit tests, and SQLite schema validation.
+
+
+## NSE-026 — ASD-STE100 Issue 9 vocabulary evaluation (candidate-only)
+
+⌖scope → DO include all 2,979 top-level rows from the two pinned public Issue 9 vocabulary files in the existing Linguist Matrice for research evaluation.
+
+▶action → DO preserve each source payload, source row, library status/category, duplicate row, and source pin; map technical nouns/verbs to the existing `jargon` label type, approved base terms to `preferred_plain_language`, and source-listed alternatives through candidate `related_match` links.
+
+⊗constraint → DO keep library status separate from Matrice lifecycle; retain unresolved alternative text; keep all imported terms and links `candidate`; assign `colloquial` only when supported by source evidence.
+
+⤵output → DO extend the seed, relational schema, validator, focused tests, source ledger, and Matrice summary with reproducible counts and mapping coverage.
+
+~state → DO validate through the matrix validator, focused tests, JSON/SQLite checks; keep exact-equivalence claims open for review.

@@ -273,6 +273,19 @@ The schema stores `architecture_term_sources` separately and indexes architectur
 
 ⊗constraint → Promote the 1,308 x86 concepts and term records to `evidence_backed` for mnemonic existence only. Term claims stay `partially_verified`; CSV-derived definitions, representative encodings and operands, mode-validity, and feature annotations remain unchecked field-by-field. Keep all x86 mappings `unmapped` and canonical-operation links null. The unpinned upstream-lineage record remains `unverified`; the cross-check does not establish that the 2021 CSV exactly reproduces or is licensed by this 2024 manual.
 
-⤵output → Use `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix as the imported-term count: **1,308 rows, 1,308 distinct mnemonics, and 1,308 corresponding concepts**. The source CSV instead has 3,595 instruction-form rows and 1,309 raw distinct names; `ARPL` is excluded because all three source mode columns mark its row invalid. The seed-wide total is 1,350 architecture-term rows, so that is not the x86 import count. No separate matrix dataset literally named “Standard Engineering language” was found; the task context identifies the x86-csv import as the intended set, yielding 1,308.
+⤵output → Use `architecture_terms` rows with the `x86-instr-x86csv-c638bbba-` prefix as the imported-term count: **1,308 rows, 1,308 distinct mnemonics, and 1,308 corresponding concepts**. The source CSV instead has 3,595 instruction-form rows and 1,309 raw distinct names; `ARPL` is excluded because all three source mode columns mark its row invalid. The seed-wide total is 1,350 architecture-term rows; the x86 import contains 1,308. Owner clarification: “Standard Engineering language” denotes ASD-STE100 Issue 9; 1,308 remains the x86-csv mnemonic count. See the separate source review for the ASD-STE100 term counts.
 
 ~state → Mnemonic presence is supported by the pinned manual; full field verification and operation mappings remain open. The 13 broad architecture terms and 29 operation-candidate rows retain their existing statuses.
+
+
+## ASD-STE100 Issue 9 vocabulary evaluation (2026-12-09)
+
+⌖scope → Include all rows from the pinned public Issue 9 base and technical-word files in the existing Linguist Matrice for research evaluation.
+
+▶action → Preserve each JSONL row and its source status, type/category, examples, definitions, spellings, alternatives, file/row locator, and pinned provenance. Apply the existing typed label scheme: 881 approved base entries → `preferred_plain_language`; 1,278 rejected entries with explicit alternatives → `alternative_synonym`; 41 rejected entries without alternatives → `related_term`; and 779 TN/TV entries (616 TN, 163 TV) → `jargon`.
+
+⊗constraint → All 2,979 lexical records and 1,847 alternative links remain `candidate`. Library `approved`/`rejected` labels remain separate from Matrice lifecycle status. Alternative links use candidate `related_match`, preserving source suggestions without claiming exact equivalence. The source has no slang/colloquial flag; the import assigns no unsupported colloquial register.
+
+⤵output → `seed.json` now contains 2,979 `lexical_terms` and 1,847 `lexical_mappings`. Of the alternative links, 1,664 resolve to included approved terms (1,580 exact name/type/category; 84 exact name/type with a category difference); 183 retain the source target text without an included approved match. The relational schema and validator cover both collections. Full source details and the exact source ledger appear in [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
+
+~state → Source statuses and all four duplicate `(name, status, type_, category)` rows are preserved; official ASD entry-level page locators and any independently confirmed slang/colloquial assignments remain open for later review.

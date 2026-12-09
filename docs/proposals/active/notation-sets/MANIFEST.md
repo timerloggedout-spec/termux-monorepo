@@ -145,3 +145,11 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Provenance is pinned to `GregoryComer/x86-csv` commit `c638bbbaa17f0c81abaa7e84a968335c985542fa`; the repository declares MIT. Its README cites Intel SDM Volume 2 but does not identify the exact manual edition or upstream licensing, so that lineage remains unverified.
 - All new instruction claims remain candidate/unverified and unmapped; the complete source corpus and one-off parser remain outside the repository. No automation or schema expansion was added.
 - Run only the existing matrix validator, focused test file, and SQLite schema validation for this scoped update.
+
+
+### ASD-STE100 Issue 9 vocabulary evaluation import (2026-12-09)
+
+- NSE-026 includes all 2,979 source rows in the existing Matrice seed, with original library status, nested source payload, source file/row, and attribution retained.
+- Existing typed labels apply the evaluation mapping: preferred plain language for 881 approved base terms, alternative synonyms for 1,278 rejected base terms with source-listed alternatives, related terms for 41 rejected base terms without alternatives, and jargon for 779 TN/TV technical entries.
+- The source's 1,847 alternative suggestions are candidate `related_match` records: 1,664 resolve by exact name/type (1,580 also match category) and 183 retain their source target text without an included approved row. All terms and mappings remain candidates.
+- Run `python3 scripts/ci/validate_nomenclature_matrix.py`, `python3 -m unittest tests/test_nomenclature_matrix.py`, and execute `schema.sql` in SQLite for the scoped validation.

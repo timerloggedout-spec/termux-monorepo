@@ -81,9 +81,45 @@ CREATE TABLE IF NOT EXISTS architecture_term_sources (
   source_id TEXT NOT NULL REFERENCES sources(source_id),
   PRIMARY KEY(term_record_id, source_id)
 );
+CREATE TABLE IF NOT EXISTS lexical_terms (
+  term_record_id TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(source_id),
+  source_file TEXT NOT NULL CHECK(source_file IN ('asdste100_issue9_base.jsonl','asdste100_issue9_technical_words.jsonl')),
+  source_row INTEGER NOT NULL CHECK(source_row > 0),
+  name TEXT NOT NULL,
+  source_status TEXT NOT NULL CHECK(source_status IN ('approved','rejected')),
+  part_of_speech TEXT NOT NULL,
+  category TEXT NOT NULL,
+  matrix_label_type TEXT NOT NULL CHECK(matrix_label_type IN ('preferred_formal','preferred_plain_language','alternative_synonym','colloquial','ad_hoc','jargon','abbreviation','symbolic_notation','historical','deprecated','misspelling','translation','analogy','near_synonym','related_term','external_identifier','hidden_search_alias')),
+  matrix_register TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('discovered','candidate','evidence_backed','reviewed','accepted','rejected','deprecated','superseded')),
+  mapping_note TEXT NOT NULL,
+  source_payload_json TEXT NOT NULL,
+  UNIQUE(source_file, source_row)
+);
+CREATE TABLE IF NOT EXISTS lexical_mappings (
+  mapping_id TEXT PRIMARY KEY,
+  source_term_record_id TEXT NOT NULL REFERENCES lexical_terms(term_record_id),
+  target_term_record_id TEXT REFERENCES lexical_terms(term_record_id),
+  target_text TEXT NOT NULL,
+  target_source_status TEXT NOT NULL CHECK(target_source_status IN ('approved','rejected')),
+  target_part_of_speech TEXT NOT NULL,
+  target_category TEXT NOT NULL,
+  target_resolution_status TEXT NOT NULL CHECK(target_resolution_status IN ('resolved_to_included_term','unresolved_included_term_set')),
+  target_match_basis TEXT NOT NULL CHECK(target_match_basis IN ('casefolded_name_type_category','casefolded_name_and_type','none')),
+  relation TEXT NOT NULL CHECK(relation IN ('same_concept_label','exact_match','close_match','broad_match','narrow_match','related_match','explains','analogy_to','translates_to','supersedes','ambiguous_with','contradicts')),
+  status TEXT NOT NULL CHECK(status IN ('discovered','candidate','evidence_backed','reviewed','accepted','rejected','deprecated','superseded')),
+  confidence REAL NOT NULL CHECK(confidence >= 0 AND confidence <= 1),
+  evidence_note TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(source_id)
+);
 CREATE INDEX IF NOT EXISTS idx_labels_concept ON labels(concept_id);
 CREATE INDEX IF NOT EXISTS idx_labels_text ON labels(text);
 CREATE INDEX IF NOT EXISTS idx_mappings_source ON mappings(source_concept_id);
+CREATE INDEX IF NOT EXISTS idx_lexical_terms_name ON lexical_terms(name);
+CREATE INDEX IF NOT EXISTS idx_lexical_terms_source ON lexical_terms(source_id, source_file, source_row);
+CREATE INDEX IF NOT EXISTS idx_lexical_mappings_source ON lexical_mappings(source_term_record_id);
+CREATE INDEX IF NOT EXISTS idx_lexical_mappings_target ON lexical_mappings(target_term_record_id);
 CREATE INDEX IF NOT EXISTS idx_mappings_target ON mappings(target_concept_id);
 CREATE INDEX IF NOT EXISTS idx_architecture_terms_arch ON architecture_terms(arch);
 CREATE INDEX IF NOT EXISTS idx_architecture_terms_layer ON architecture_terms(architecture_layer);

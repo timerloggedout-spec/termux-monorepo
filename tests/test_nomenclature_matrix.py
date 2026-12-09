@@ -1,5 +1,6 @@
 import importlib.util
 import json
+from collections import Counter
 from pathlib import Path
 import unittest
 
@@ -8,6 +9,7 @@ SPEC = importlib.util.spec_from_file_location("nomenclature_validator", ROOT / "
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 SEED = ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/seed.json"
+
 
 class NomenclatureMatrixTests(unittest.TestCase):
     @classmethod
@@ -105,6 +107,48 @@ class NomenclatureMatrixTests(unittest.TestCase):
         for evidence in ("`architecture_terms`", "1,308", "3,595", "1,309", "ARPL", "1,350", "Standard Engineering language"):
             self.assertIn(evidence, doc)
 
+    def test_asd_ste100_sources_preserve_provenance(self):
+        sources = {source["source_id"]: source for source in self.data["sources"]}
+        self.assertEqual("verified", sources["asd-ste100-issue9-official-pdf-2025"]["verification_status"])
+        for source_id in ("dfch-asdste100vocab-issue9-base-ed586df9", "dfch-asdste100vocab-issue9-technical-ed586df9"):
+            self.assertEqual("partially_verified", sources[source_id]["verification_status"])
+            self.assertIn("AGPL-3.0", sources[source_id]["source_note"])
+            self.assertIn("ed586df95436388e9004740ba81de8cb038279bb", sources[source_id]["url"])
+        ledger = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/RESEARCH-SOURCES.md").read_text(encoding="utf-8")
+        self.assertIn("875-approved/1,274-unapproved", ledger)
+        self.assertIn("2,979", ledger)
+
+    def test_asd_ste100_imports_all_source_rows_and_preserves_statuses(self):
+        terms = self.data["lexical_terms"]
+        self.assertEqual(2979, len(terms))
+        self.assertEqual({"asdste100_issue9_base.jsonl": 2200, "asdste100_issue9_technical_words.jsonl": 779}, dict(Counter(term["source_file"] for term in terms)))
+        self.assertEqual({("asdste100_issue9_base.jsonl", "approved"): 881, ("asdste100_issue9_base.jsonl", "rejected"): 1319, ("asdste100_issue9_technical_words.jsonl", "approved"): 779}, dict(Counter((term["source_file"], term["source_status"]) for term in terms)))
+        self.assertEqual({"preferred_plain_language": 881, "alternative_synonym": 1278, "related_term": 41, "jargon": 779}, dict(Counter(term["matrix_label_type"] for term in terms)))
+        self.assertTrue(all(term["status"] == "candidate" for term in terms))
+        self.assertTrue(all(term["source_status"] == term["source_record"]["status"] for term in terms))
+        self.assertTrue(all(term["name"] == term["source_record"]["name"] for term in terms))
+
+    def test_asd_ste100_alternative_mappings_remain_candidate_and_traceable(self):
+        terms = {term["term_record_id"]: term for term in self.data["lexical_terms"]}
+        mappings = self.data["lexical_mappings"]
+        self.assertEqual(1847, len(mappings))
+        self.assertEqual({"resolved_to_included_term": 1664, "unresolved_included_term_set": 183}, dict(Counter(mapping["target_resolution_status"] for mapping in mappings)))
+        self.assertTrue(all(mapping["status"] == "candidate" and mapping["relation"] == "related_match" for mapping in mappings))
+        for mapping in mappings:
+            self.assertIn(mapping["source_term_record_id"], terms)
+            source_term = terms[mapping["source_term_record_id"]]
+            self.assertEqual("rejected", source_term["source_status"])
+            self.assertIn(mapping["target_text"], {alternative["name"] for alternative in source_term["source_record"]["alternatives"]})
+            if mapping["target_term_record_id"] is not None:
+                target = terms[mapping["target_term_record_id"]]
+                self.assertEqual("approved", target["source_status"])
+                self.assertEqual(mapping["target_text"].casefold(), target["name"].casefold())
+
+    def test_lexical_schema_has_term_and_mapping_tables(self):
+        schema = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql").read_text(encoding="utf-8")
+        for item in ("CREATE TABLE IF NOT EXISTS lexical_terms", "CREATE TABLE IF NOT EXISTS lexical_mappings", "source_payload_json", "matrix_label_type", "target_resolution_status", "target_term_record_id"):
+            self.assertIn(item, schema)
+
     def test_architecture_schema_has_term_mapping_and_provenance_fields(self):
         schema = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql").read_text(encoding="utf-8")
         for field in ("architecture_layer", "mnemonic", "encoding", "operands", "source_version", "scheduling", "main_memory", "compute_primitive", "isa_size", "host_dependent", "canonical_operation_concept_id"):
@@ -112,7 +156,7 @@ class NomenclatureMatrixTests(unittest.TestCase):
         self.assertIn("discovered_via_source_id", schema)
 
     def test_expanded_seed_covers_colloquial_mapping_and_near_synonymy(self):
-        concepts = {c["concept_id"] for c in self.data["concepts"]}
+        concepts = {concept["concept_id"] for concept in self.data["concepts"]}
         self.assertIn("terminology.colloquial_to_formal_mapping", concepts)
         self.assertIn("linguistics.near_synonymy", concepts)
         self.assertGreaterEqual(len(self.data["sources"]), 8)
@@ -120,7 +164,8 @@ class NomenclatureMatrixTests(unittest.TestCase):
     def test_unknown_label_type_rejected(self):
         bad = json.loads(json.dumps(self.data))
         bad["labels"][0]["label_type"] = "just-a-synonym"
-        self.assertTrue(any("invalid type/status" in e for e in MODULE.validate(bad)))
+        self.assertTrue(any("invalid type/status" in error for error in MODULE.validate(bad)))
+
 
 if __name__ == "__main__":
     unittest.main()

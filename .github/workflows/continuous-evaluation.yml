@@ -243,6 +243,7 @@ jobs:
         with:
           provider: ${{ matrix.provider }}
           model: ${{ matrix.model }}
+          account_ref: ${{ matrix.provider == 'felo' && vars.FELO_ACCOUNT_REF || matrix.provider == 'omni' && vars.OMNI_ACCOUNT_REF || vars.OPENROUTER_ACCOUNT_REF }}
           role: review
           target_number: ${{ inputs.target_number || '337' }}
           api_key: ${{ matrix.provider == 'felo' && secrets.FELO_AI_API || matrix.provider == 'omni' && secrets.OMNI_API_KEY || secrets.OPENROUTER_API_KEY }}
@@ -299,4 +300,3 @@ jobs:
             /tmp/evaluation
             /tmp/model-performance/observations.ndjson
           if-no-files-found: ignore
-

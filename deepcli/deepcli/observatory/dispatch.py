@@ -17,8 +17,15 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+OPS_DIR = REPO_ROOT / "scripts" / "ops"
+if str(OPS_DIR) not in sys.path:
+    sys.path.insert(0, str(OPS_DIR))
+from provider_quota_gate import load_and_evaluate
 
 from .decide import decide_check
 from .trial import run_trial
@@ -35,6 +42,22 @@ def parse_endpoint(spec: str) -> tuple[str, str]:
     if not sep or not prov or not model:
         raise ValueError(f"endpoint must be prov:model, got {spec!r}")
     return prov, model
+
+
+def require_quota_proofs(endpoints: list[tuple[str, str]],
+                         proof_path: str | None = None) -> None:
+    """Fail closed unless every external completion has exact fresh proof."""
+    proof = proof_path or os.environ.get(
+        "PROVIDER_QUOTA_PROOF",
+        str(REPO_ROOT / "ops" / "quota" / "provider-quota-proof.json"))
+    for provider, model in endpoints:
+        account_env = f"{provider.upper().replace('-', '_')}_ACCOUNT_REF"
+        account_ref = os.environ.get(account_env, "")
+        result = load_and_evaluate(provider, model, account_ref, proof)
+        if not result["allowed"]:
+            raise SystemExit(
+                f"exact provider quota proof held for {provider}/{model}: "
+                f"{result['reason']}")
 
 
 def assert_free_only(providers: list, judge: tuple, allow_paid: bool) -> None:
@@ -88,14 +111,21 @@ def failure_annotations(record: dict) -> list[str]:
 async def _run(args) -> dict:
     rubric = json.loads(args.rubric) if args.rubric else DEFAULT_RUBRIC
     if args.decide_only:
+        decide_model = args.decide_model or os.environ.get("SYSTEMONE_MODEL", "")
+        require_quota_proofs([("systemone", decide_model)])
         dec = await decide_check(args.prompt, rubric,
                                  base_url=args.decide_url,
-                                 model=args.decide_model)
+                                 model=decide_model)
         return {"task": args.task, "artifacts": [], "jevs": [],
                 "kevs": [], "winner": {}, "decide": dec}
     providers = [parse_endpoint(s) for s in args.provider]
     judge = parse_endpoint(args.judge)
     assert_free_only(providers, judge, args.allow_paid)
+    proof_endpoints = providers + [judge]
+    if args.decide_url or args.decide:
+        proof_endpoints.append(("systemone", args.decide_model or
+                                os.environ.get("SYSTEMONE_MODEL", "")))
+    require_quota_proofs(proof_endpoints)
     reference = {"text": args.reference} if args.reference else None
     record = await run_trial(args.prompt, providers, rubric, judge,
                              reference=reference, task=args.task)

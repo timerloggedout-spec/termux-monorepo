@@ -1,9 +1,15 @@
 """Tests for the observatory dispatch entry point: endpoint parsing and
-the free-only policy gate."""
+fail-closed quota policy gates."""
+from datetime import datetime, timedelta, timezone
+import json
 import pytest
 
 from deepcli.observatory.dispatch import (
-    assert_free_only, failure_annotations, parse_endpoint)
+    assert_free_only, failure_annotations, parse_endpoint,
+    require_quota_proofs)
+from provider_quota_attestation_test_support import (
+    OPENROUTER_MODEL, signed_proof,
+)
 
 
 def test_parse_endpoint_splits_on_first_colon():
@@ -42,6 +48,26 @@ def test_free_only_refuses_unlisted_provider():
 def test_allow_paid_bypasses_gate():
     assert_free_only([("anthropic", "claude-x")],
                      ("openai", "gpt-x"), allow_paid=True)
+
+
+def test_quota_proof_gate_holds_when_proof_is_missing(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_ACCOUNT_REF", "acct-1")
+    monkeypatch.setenv("PROVIDER_QUOTA_PROOF", str(tmp_path / "missing.json"))
+    with pytest.raises(SystemExit, match="quota_proof_missing"):
+        require_quota_proofs([("openrouter", OPENROUTER_MODEL)])
+
+
+def test_quota_proof_gate_accepts_only_current_exact_identity(tmp_path, monkeypatch):
+    proof_path = tmp_path / "proof.json"
+    proof_path.write_text(json.dumps(signed_proof(
+        provider="openrouter", model=OPENROUTER_MODEL, account="acct-1")),
+        encoding="utf-8")
+    monkeypatch.setenv("OPENROUTER_ACCOUNT_REF", "acct-1")
+    monkeypatch.setenv("PROVIDER_QUOTA_PROOF", str(proof_path))
+    require_quota_proofs([("openrouter", OPENROUTER_MODEL)])
+
+    with pytest.raises(SystemExit, match="quota_proof_missing"):
+        require_quota_proofs([("openrouter", "different-model")])
 
 
 def test_failure_annotations_cover_failed_stages():

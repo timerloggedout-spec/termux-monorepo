@@ -38,7 +38,9 @@ on:
       - 'ops/quota/allocation-plan.json'
       - 'ops/quota/allocation-verification.json'
       - 'ops/quota/self-counts.json'
+      - 'ops/quota/provider-quota-proof.json'
       - 'scripts/quota_swarm_feed.py'
+      - 'scripts/quota_counter_reconciliation.py'
       - 'scripts/quota_usage_series.py'
       - '.github/workflows/quota-usage-series-refresh.yml'
 
@@ -83,6 +85,39 @@ jobs:
           cp ops/quota/quota-usage.json apps/tribute-dashboard/data/quota-usage.json
           cmp ops/quota/quota-usage.json apps/tribute-dashboard/data/quota-usage.json
           python3 -B scripts/quota_swarm_feed.py --root .
+      - name: Validate offline quota transport audit
+        run: |
+          python3 - <<'PY'
+          import json
+          feed = json.load(open('ops/quota/swarm-feed.json', encoding='utf-8'))
+          audit = feed['quota_transport_audit']
+          assert audit['execution'] == {
+              'network_requests': 0, 'provider_inference_calls': 0,
+              'cash_spend_usd': 0, 'runtime_admission_changed': False}
+          assert len(audit['routes']) == feed['summary']['registry_model_records']
+          assert audit['fresh_exact_account_bound_remaining_quota_routes'] == 0
+          assert any(row['service_id'] == 'openrouter.key'
+                     and row['endpoint'] == 'https://openrouter.ai/api/v1/key'
+                     for row in audit['read_only_services'])
+          reconcile = feed['quota_counter_reconciliation']
+          assert reconcile['schema'] == 'quota.counter-reconciliation/v1'
+          assert reconcile['execution'] == {
+              'network_requests': 0, 'provider_inference_calls': 0,
+              'cash_spend_usd': 0}
+          assert reconcile['comparison']['status'] in {
+              'match', 'mismatch', 'missing', 'stale', 'not_comparable'}
+          assert reconcile['comparison']['difference'] is None
+          assert reconcile['public_projection']['used'] is None
+          assert reconcile['public_projection']['limit'] is None
+          assert reconcile['public_projection']['remaining'] is None
+          history = reconcile['historical_dual_ledger']
+          assert history['status'] == 'established'
+          assert history['local_usage_ledger']['status'] == 'available'
+          assert history['reconciliation_contract']['path'] == 'docs/ops/QUOTA-USAGE-RECORDS.md'
+          print('Validated registry-driven response/read-only-reader audit; no calls or spend.')
+          PY
+      - name: Mirror validated quota feed
+        run: |
           cp ops/quota/swarm-feed.json apps/tribute-dashboard/data/swarm-feed.json
           cmp ops/quota/swarm-feed.json apps/tribute-dashboard/data/swarm-feed.json
       - name: Commit generated artifacts to master (single-writer)

@@ -1,6 +1,5 @@
 name: openrouter-free-counter-large-probe
-# [MUSEai]@{role:{quota-specialist}} Amendment-3 probe: ONE paid request
-# sized ~100k input tokens between bracketed reads. Manual dispatch only.
+# Retired large paid counter probe; manual dispatch emits a held no-call receipt.
 on:
   workflow_dispatch:
 jobs:
@@ -9,8 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run large probe
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/ops/openrouter_free_counter_large_probe.py
       - name: Upload large probe result
         if: always()

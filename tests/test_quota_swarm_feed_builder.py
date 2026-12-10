@@ -76,6 +76,75 @@ def test_mapping_alone_does_not_qualify_dispatchability(tmp_path):
     assert growth["historical"]["api_verified_families"] == 0
 
 
+def test_duplicate_usage_keys_keep_axis_metric_unit_and_provenance(tmp_path):
+    _write_json(tmp_path, "ops/quota/registry.json", {
+        "services": [
+            {"id": "test.model-a", "lane": "model",
+             "provider": "TestProvider", "metric": "requests"},
+            {"id": "jules.model-a", "lane": "model",
+             "provider": "Jules", "metric": "requests"},
+        ],
+    })
+    _write_json(tmp_path, "ops/quota/usage-series.json", {
+        "axes": {
+            "provider": [
+                {"key": "jules", "title": "Jules - sessions",
+                 "metric": "sessions", "unit": "sessions",
+                 "kind": "activity-proxy", "provenance": "desk-feed sessions",
+                 "points": [{"t": "2026-12-10T00:00:00Z", "v": 2}]},
+                {"key": "jules", "title": "Jules - activities",
+                 "metric": "activities", "unit": "activities",
+                 "kind": "activity-proxy", "provenance": "desk-feed activities",
+                 "points": [{"t": "2026-12-10T00:00:00Z", "v": 5}]},
+            ],
+            "service": [
+                {"key": "test.model-a", "title": "Test requests",
+                 "metric": "runs_delta", "unit": "runs/day",
+                 "kind": "reconstructed", "provenance": "source runs",
+                 "points": [{"t": "2026-12-10T00:00:00Z", "v": 3}]},
+                {"key": "test.model-a", "title": "Test duration",
+                 "metric": "minutes_est", "unit": "minutes/day",
+                 "kind": "estimated", "provenance": "source minutes",
+                 "points": [{"t": "2026-12-10T00:00:00Z", "v": 9}]},
+            ],
+            "events": [
+                {"key": "test.model-a", "title": "Test rate-limit events",
+                 "metric": "events", "unit": "events",
+                 "kind": "event", "provenance": "rate-limit log",
+                 "points": [{"t": "2026-12-10T00:00:00Z", "v": 1}]},
+            ],
+        },
+    })
+
+    feed = build(tmp_path)
+    records = {
+        record["id"]: record
+        for family in feed["providers"] for record in family["records"]
+    }
+    service = records["test.model-a"]
+    items = service["usage_series_items"]
+    assert [item["metric"] for item in items] == [
+        "runs_delta", "minutes_est", "events"]
+    assert [item["axis"] for item in items] == ["service", "service", "events"]
+    assert [item["unit"] for item in items] == [
+        "runs/day", "minutes/day", "events"]
+    assert [item["provenance"] for item in items] == [
+        "source runs", "source minutes", "rate-limit log"]
+    assert [item["series_identity"]["axis"] for item in items] == [
+        "service", "service", "events"]
+    assert service["usage_series"] == items[0]
+    assert service["usage_series"]["metric"] == "runs_delta"
+    assert service["populated"] is True
+
+    jules_items = records["jules.model-a"]["usage_series_items"]
+    assert [item["metric"] for item in jules_items] == [
+        "sessions", "activities"]
+    assert [item["unit"] for item in jules_items] == [
+        "sessions", "activities"]
+    assert [item["axis"] for item in jules_items] == [
+        "provider", "provider"]
+
+
 def test_repository_mapping_metrics_are_independent_of_population():
     root = Path(__file__).resolve().parents[1]
     feed = build(root)
@@ -120,13 +189,15 @@ def test_repository_mapping_metrics_are_independent_of_population():
     assert authoritative["source"] == "ops/quota/registry.json"
     assert authoritative["service_rows"] == len(registry["services"])
     assert authoritative["unique_service_ids"] == len(service_ids)
-    assert authoritative["owner_reference_floor"] == 172
-    assert authoritative["row_delta_vs_floor"] == (
-        len(registry["services"]) - 172)
-    assert authoritative["unique_id_delta_vs_floor"] == len(service_ids) - 172
+    assert authoritative["owner_corrected_registry_count"] == 172
+    assert authoritative["owner_reference_floor"] == 172  # v1 compatibility alias
+    assert authoritative["row_delta_vs_owner_corrected_count"] == 1
+    assert authoritative["unique_id_delta_vs_owner_corrected_count"] == 1
+    assert authoritative["row_delta_vs_floor"] == 1
+    assert authoritative["unique_id_delta_vs_floor"] == 1
     assert authoritative["service_rows"] == 173
     assert authoritative["unique_service_ids"] == 173
-    assert authoritative["row_delta_vs_floor"] == 1
+    assert "delta +1 rows / +1 IDs" in authoritative["reconciliation_note"]
     assert denominators["quota_feed_model_records"] == len(model_ids) == 99
     assert endpoint_db["source"] == "ops/quota/endpoints-db.csv"
     assert endpoint_db["rows"] == len(endpoint_rows) == 9588

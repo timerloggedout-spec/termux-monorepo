@@ -144,6 +144,24 @@ jobs:
                   fh.write(f"{key}={sel.get(key) or ''}\n")
           print('selected arm:', sel)
           PYEOF
+      - name: Verify exact provider quota proof
+        id: quota-proof
+        run: |
+          set -euo pipefail
+          PROOF_ARGS=()
+          if [ -f ops/quota/provider-quota-proof.json ]; then
+            PROOF_ARGS=(--proof ops/quota/provider-quota-proof.json)
+          fi
+          python3 scripts/ops/dispatch_executor.py check-quota \
+            --arms ops/dispatch/build-arms.json \
+            --arm "${{ steps.arm.outputs.arm_id }}" \
+            "${PROOF_ARGS[@]}" \
+            --out quota-proof-check.json
+          allowed="$(jq -r '.allowed' quota-proof-check.json)"
+          reason="$(jq -r '.reason // "exact provider-origin quota proof accepted"' quota-proof-check.json)"
+          echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          cat quota-proof-check.json
       - name: Post dispatch receipt (D-h/D-i)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -153,7 +171,7 @@ jobs:
           START="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           HEARTBEAT="$(date -u -d '+75 minutes' +%Y-%m-%dT%H:%M:%SZ)"
           gh issue comment "$BUILD_ISSUE" --body "<!-- build-dispatch-receipt:v1 -->
-          BUILD DISPATCH RECEIPT — route fired, builder starting.
+          BUILD DISPATCH RECEIPT — route selected; provider execution is gated on exact account-bound zero-cost quota proof.
           - route: build-dispatch
           - run_id: ${{ github.run_id }}
           - run_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -161,15 +179,31 @@ jobs:
           - arm: ${{ steps.arm.outputs.arm_id }} (harness: ${{ steps.arm.outputs.harness }})
           - provider/model: ${{ steps.arm.outputs.provider }} / ${{ steps.arm.outputs.model }}
           - selection_reason: ${{ steps.arm.outputs.selection_reason }}
+          - provider_quota_proof_allowed: ${{ steps.quota-proof.outputs.allowed }}
+          - provider_quota_proof_reason: ${{ steps.quota-proof.outputs.reason }}
           - quota_class: ${{ inputs.quota_class || 'primary' }}
           - fired_by: ${{ github.actor }}
           - started_at: $START
           - heartbeat_deadline: $HEARTBEAT
 
-          A claim on this issue is watchdog-ageable against heartbeat_deadline: if no PR or already-exists comment lands by then, treat the run as stalled, not silent."
+          A claim on this issue is watchdog-ageable against heartbeat_deadline only after provider_quota_proof_allowed=true; a held route sends no model request."
+      - name: Report provider call held
+        if: steps.quota-proof.outputs.allowed != 'true'
+        env:
+          BUILD_ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          {
+            echo "### Provider execution held"
+            echo "Selected route: ${{ steps.arm.outputs.provider }} / ${{ steps.arm.outputs.model }} (${{ steps.arm.outputs.arm_id }})."
+            echo "Reason: ${{ steps.quota-proof.outputs.reason }}."
+            echo "No provider inference request was sent; exact fresh provider×model×account zero-cost proof with remaining quota is required."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$BUILD_ISSUE" ]; then
+            gh issue comment "$BUILD_ISSUE" --body "Provider execution held for run ${{ github.run_id }}: ${{ steps.quota-proof.outputs.reason }}. No provider inference request was sent; an exact fresh provider×model×account zero-cost quota proof with positive remaining quota is required."
+          fi
       - name: Run Gemini CLI builder
         id: builder
-        if: steps.arm.outputs.harness == 'run-gemini-cli'
+        if: steps.arm.outputs.harness == 'run-gemini-cli' && steps.quota-proof.outputs.allowed == 'true'
         uses: google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489 # v0.1.22
         env:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
@@ -190,7 +224,7 @@ jobs:
             will create the review PR. If the work already exists on master, say so
             in the final response rather than exiting silently.
       - name: Fetch the build task (generic arm)
-        if: steps.arm.outputs.harness == 'generic-agent-loop'
+        if: steps.arm.outputs.harness == 'generic-agent-loop' && steps.quota-proof.outputs.allowed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
@@ -208,7 +242,7 @@ jobs:
           PYEOF
       - name: Run the generic agent-loop builder
         id: builder-generic
-        if: steps.arm.outputs.harness == 'generic-agent-loop'
+        if: steps.arm.outputs.harness == 'generic-agent-loop' && steps.quota-proof.outputs.allowed == 'true'
         env:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           SEALION_API_KEY: ${{ secrets.SEALION_API_KEY }}
@@ -223,6 +257,7 @@ jobs:
           exec python3 scripts/ops/build_arm_harness.py \
             --registry ops/dispatch/build-arms.json \
             --census /tmp/arm-census-effective.json \
+            --quota-proof ops/quota/provider-quota-proof.json \
             --arm "$ARM_REQUEST" --selection-reason "$SELECTION_REASON" --task-file /tmp/build-task.md \
             --issue "$BUILD_ISSUE" --trigger "${{ github.event_name }}" \
             --quota-class "$QUOTA_CLASS" \
@@ -248,7 +283,7 @@ jobs:
             {"arm_id":"$arm_id","date":"$quota_day","run_id":"${{ github.run_id }}"}"
           done < /tmp/arm-quota-terminal.tsv
       - name: Mint narrowly-scoped Swarm App token after all model execution (SEC-03)
-        if: always()
+        if: always() && steps.quota-proof.outputs.allowed == 'true'
         id: app-token
         uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
         with:
@@ -260,7 +295,7 @@ jobs:
           permission-pull-requests: write
           permission-actions: write
       - name: Commit and open PR for the generic builder
-        if: steps.arm.outputs.harness == 'generic-agent-loop'
+        if: steps.arm.outputs.harness == 'generic-agent-loop' && steps.quota-proof.outputs.allowed == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           BUILD_ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
@@ -295,7 +330,7 @@ jobs:
               --body "Authored by the $ARM_ID arm of multi-arm build-dispatch (#5151) for issue #$BUILD_ISSUE. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not merge without oracle review."
           fi
       - name: Commit and open PR for Gemini builder
-        if: steps.builder.outcome == 'success'
+        if: steps.builder.outcome == 'success' && steps.quota-proof.outputs.allowed == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           BUILD_ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
@@ -411,6 +446,9 @@ jobs:
           exit 0
       - name: Verify build completion evidence
         id: verify
+        if: >-
+          steps.quota-proof.outputs.allowed == 'true' &&
+          (steps.builder.outcome == 'success' || steps.builder-generic.outcome == 'success')
         # #5142: convert silent-empty SUCCESS into honest FAILURE in-run.
         # Default condition (no `if`): runs only when the builder step
         # succeeded. A builder that exits 0 having produced nothing must
@@ -518,7 +556,7 @@ jobs:
           - branch: $BUILD_BRANCH"
           exit 1
       - name: Emit rotation stamp to the scoring planes
-        if: always() && steps.arm.outputs.arm_id != ''
+        if: always() && steps.arm.outputs.arm_id != '' && steps.quota-proof.outputs.allowed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

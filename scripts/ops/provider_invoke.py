@@ -26,6 +26,7 @@ import urllib.error
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 from llm_api_hub.server import research_providers, provider_extensions, provider_protocols
+from scripts.ops.provider_quota_gate import load_and_evaluate
 
 try:
     from scripts import provider_catalog_protocols
@@ -92,6 +93,10 @@ def main() -> int:
     ap.add_argument("--prompt-file", required=True)
     ap.add_argument("--out", default="/tmp/invoke-completion.md")
     ap.add_argument("--max-tokens", type=int, default=300)
+    ap.add_argument("--account-ref", default=os.environ.get("INVOKE_ACCOUNT_REF", ""),
+                    help="exact provider account/project identity bound by the proof")
+    ap.add_argument("--quota-proof", default="ops/quota/provider-quota-proof.json",
+                    help="provider-origin exact quota proof feed")
     ap.add_argument("--catalog-only", action="store_true",
                     help="Count the provider's live catalog instead of invoking")
     args = ap.parse_args()
@@ -99,6 +104,16 @@ def main() -> int:
     provider = args.provider
     verdict = {"provider": provider, "ok": False, "diagnosis": "", "model": None,
                "http": None, "latency_ms": None, "catalog_http": None}
+    if not args.catalog_only:
+        requested_model = (os.environ.get("INVOKE_MODEL") or "").strip()
+        proof_gate = load_and_evaluate(
+            provider, requested_model, args.account_ref, args.quota_proof)
+        if not proof_gate["allowed"]:
+            verdict.update(model=requested_model or None,
+                           diagnosis="held: " + str(proof_gate["reason"]))
+            print("INVOKE_VERDICT " + json.dumps(verdict))
+            return 0
+        verdict["quota_proof_gate"] = "passed"
     url, secret_names, catalog_url, note = resolve_provider(provider)
     if url is None:
         verdict["diagnosis"] = note or "unresolved provider"

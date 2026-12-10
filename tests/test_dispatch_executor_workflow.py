@@ -44,10 +44,8 @@ def test_mint_scopes_cover_claim_and_fire():
     with_ = mint["with"]
     assert with_["permission-issues"] == "write"
     assert with_["permission-actions"] == "write"
-    # contents: write since the probe amendment (QUE #5176 fold
-    # c.6842923762): the executor commits ONLY the probe record
-    # (bucket-headroom feed + quota-probe ledger).
-    assert with_["permission-contents"] == "write"
+    assert "permission-contents" not in with_
+    assert _doc()["jobs"]["execute"]["permissions"]["contents"] == "read"
 
 
 def test_decide_uses_repo_script_and_feeds():
@@ -58,19 +56,19 @@ def test_decide_uses_repo_script_and_feeds():
     assert "ops/que/feeds/arm-census.json" in run
     assert "--usage pool-usage.json" in run
     assert "--max-conversions" in run
-    assert "--measured ops/que/feeds/bucket-headroom.json" in run
+    assert "--quota-proof ops/quota/provider-quota-proof.json" in run
+    assert "--measured" not in run
 
 
-def test_probe_step_dispatches_census_and_records_via_5230_surface():
-    step = _step("Probe (bounded validation")
-    run = step["run"]
-    assert step["if"] == "inputs.dry_run != true"
-    assert "select(.probe != null)" in run
-    assert "gh workflow run build-arm-census.yml" in run
-    assert "-f arm=\"$arm\"" in run
-    assert "dispatch_executor.py probe-result" in run
-    assert "bucket_headroom.py record-probe" in run
-    assert "ops/quota/quota-probe-ledger.jsonl" in run
+def test_probe_route_is_retired_and_unknown_quota_never_launches_inference():
+    text = WF.read_text()
+    names = [s.get("name") or "" for s in _steps()]
+    assert not any("probe" in name.lower() for name in names)
+    assert "build-arm-census.yml" not in text
+    assert "probe-result" not in text
+    assert "record-probe" not in text
+    assert "--quota-proof ops/quota/provider-quota-proof.json" in text
+    assert "contents: read" in text
 
 
 def test_derive_step_runs_before_decide_and_feeds_usage():

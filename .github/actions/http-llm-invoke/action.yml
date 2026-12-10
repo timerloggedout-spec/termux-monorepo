@@ -9,6 +9,7 @@ inputs:
   target_number: { description: 'PR or issue number', required: true }
   prompt: { description: 'User prompt text', required: true }
   api_key: { description: 'Provider API key', required: true }
+  account_ref: { description: 'Non-secret provider account/project reference matching current quota proof', required: false, default: '' }
   base_url: { description: 'Optional OpenAI-compatible base URL', required: false, default: '' }
   github_token: { description: 'Token for gh comment API', required: true }
   repository: { description: 'owner/repo', required: true }
@@ -24,6 +25,7 @@ runs:
       env:
         PROVIDER: ${{ inputs.provider }}
         MODEL: ${{ inputs.model }}
+        ACCOUNT_REF: ${{ inputs.account_ref }}
         ROLE: ${{ inputs.role }}
         TARGET: ${{ inputs.target_number }}
         PROMPT: ${{ inputs.prompt }}
@@ -37,6 +39,16 @@ runs:
         POST_COMMENT: ${{ inputs.post_comment }}
       run: |
         set -euo pipefail
+        GATE_JSON=$(python3 "$GITHUB_WORKSPACE/scripts/ops/provider_quota_gate.py" \
+          --provider "$PROVIDER" --model "$MODEL" --account-ref "$ACCOUNT_REF" \
+          --proof "$GITHUB_WORKSPACE/ops/quota/provider-quota-proof.json")
+        GATE_ALLOWED=$(printf '%s' "$GATE_JSON" | jq -r '.allowed // false')
+        GATE_REASON=$(printf '%s' "$GATE_JSON" | jq -r '.reason // "invalid_gate_result"')
+        if [ "$GATE_ALLOWED" != 'true' ]; then
+          echo "::warning::${PROVIDER}/${MODEL} completion held by exact quota proof gate (${GATE_REASON})."
+          echo "- held: ${PROVIDER}/${MODEL}; reason: ${GATE_REASON}" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
         START_NS=$(date +%s%N)
         STATUS=failed
         ERROR_CLASS="unknown"

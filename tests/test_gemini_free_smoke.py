@@ -1,16 +1,25 @@
 import json
-from datetime import timedelta
+from datetime import timedelta, timezone
 from unittest.mock import patch
 import urllib.error
 
 import pytest
 
 from scripts.ops import gemini_free_smoke as smoke
+from provider_quota_attestation_test_support import signed_proof
 
 KEY = "synthetic-api-key-not-a-real-credential"
 OAUTH = "synthetic-oauth-not-a-real-credential"
 RESOURCE = "projects/123456789/locations/global/keys/synthetic-key-id"
 NOW = smoke.PRICE_VERIFIED_AT + timedelta(minutes=1)
+
+
+def quota_proof():
+    return signed_proof(
+        provider="gemini", model=smoke.MODEL,
+        account="projects/123456789",
+        observed_at=(NOW - timedelta(seconds=5)).isoformat(),
+        valid_until=(NOW + timedelta(minutes=30)).isoformat())
 
 
 def project_replies():
@@ -29,6 +38,7 @@ def completion():
 
 def run(replies=None, **kwargs):
     replies = replies if replies is not None else project_replies() + [model_reply()] + project_replies() + [completion()]
+    kwargs.setdefault("quota_proof", quota_proof())
     with patch.object(smoke, "request", side_effect=replies) as request:
         report = smoke.observe(KEY, oauth=OAUTH, resource=RESOURCE, execute=True, now=NOW, **kwargs)
     return report, request
@@ -59,9 +69,17 @@ def test_key_resource_must_be_exact_global_project_resource(resource):
 
 def test_api_key_only_is_not_project_tier_proof():
     with patch.object(smoke, "request") as request:
-        report = smoke.observe(KEY, resource=RESOURCE, execute=True, now=NOW)
+        report = smoke.observe(KEY, resource=RESOURCE, execute=True, now=NOW,
+                               quota_proof=quota_proof())
     request.assert_not_called()
     assert report["reason"] == "project_project_read_authorization_missing"
+
+
+def test_missing_exact_quota_proof_blocks_before_provider_api_access():
+    report, request = run(quota_proof=None)
+    request.assert_not_called()
+    assert report["reason"] == "quota_proof_missing"
+    assert not report["inference_attempted"]
 
 
 @pytest.mark.parametrize("now", [smoke.PRICE_VERIFIED_AT - timedelta(seconds=1), smoke.PRICE_VERIFIED_AT + timedelta(days=2), smoke.PRICE_VERIFIED_AT.replace(tzinfo=None)])

@@ -19,7 +19,21 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MODEL: ${{ inputs.model }}
+      ACCOUNT_REF: ${{ vars.GEMINI_ACCOUNT_REF }}
     steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Require current exact Gemini quota proof
+        id: quota
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ops/provider_quota_gate.py \
+            --provider gemini --model "$MODEL" --account-ref "$ACCOUNT_REF" \
+            --proof ops/quota/provider-quota-proof.json
+
       - name: Verify secret is available without printing it
         shell: bash
         run: |
@@ -32,6 +46,7 @@ jobs:
 
       - name: Create stored Interactions API probe
         id: probe
+        if: steps.quota.outputs.eligible == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -76,6 +91,7 @@ jobs:
           {
             echo "## Gemini Interactions API"
             echo
+            echo "- quota proof gate: \`${{ steps.quota.outputs.eligible }}\` (\`${{ steps.quota.outputs.reason }}\`)"
             echo "- status: \`${{ steps.probe.outputs.status }}\`"
             echo "- interaction_id: \`${{ steps.probe.outputs.interaction_id }}\`"
             echo "- input_tokens: \`${{ steps.probe.outputs.input_tokens }}\`"

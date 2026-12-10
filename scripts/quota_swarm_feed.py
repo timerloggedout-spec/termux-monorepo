@@ -18,12 +18,18 @@ stdlib only.
 Usage: python3 scripts/quota_swarm_feed.py [--root .] [--out PATH]
 """
 import argparse
+import ast
 import csv
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 
-OWNER_REFERENCE_SERVICE_FLOOR = 172
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.quota_counter_reconciliation import build as build_counter_reconciliation
+
+OWNER_CORRECTED_REGISTRY_COUNT = 172
 
 FRESH_MEASUREMENT_EPOCH = {
     "epoch_at": "2026-12-09T19:22:04Z",
@@ -111,6 +117,45 @@ def fam_of(rec_id):
     return str(rec_id).split(".")[0]
 
 
+def usage_series_index(series):
+    """Index populated series without collapsing equal display keys."""
+    by_key = {}
+    by_axis_key = {}
+    for axis_name, rows in (series.get("axes") or {}).items():
+        if not isinstance(rows, list):
+            continue
+        for source in rows:
+            if not isinstance(source, dict) or not source.get("points"):
+                continue
+            key = source.get("key")
+            if key is None:
+                continue
+            axis = str(axis_name)
+            entry = {**source, "axis": axis}
+            entry["series_identity"] = {
+                "axis": axis,
+                "key": str(key),
+                "metric": source.get("metric"),
+                "unit": source.get("unit"),
+                "kind": source.get("kind"),
+                "provenance": source.get("provenance"),
+                "title": source.get("title"),
+            }
+            by_key.setdefault(str(key), []).append(entry)
+            by_axis_key.setdefault((axis, str(key)), []).append(entry)
+
+    # Preserve source order for the first-match v1 compatibility value.
+    return {"by_key": by_key, "by_axis_key": by_axis_key}
+
+
+def usage_series_for(index, record_id, family):
+    """Prefer exact record-keyed series; otherwise use provider-axis series."""
+    exact = index["by_key"].get(str(record_id), [])
+    if exact:
+        return exact
+    return index["by_axis_key"].get(("provider", str(family)), [])
+
+
 def endpoint_mapping_index(root, model_ids):
     """Index exact endpoint-to-model-quota links, not account quota."""
     path = Path(root) / "ops/quota/endpoints-db.csv"
@@ -160,6 +205,212 @@ def endpoint_mapping_index(root, model_ids):
     return index, summary
 
 
+def _function_source(text, name):
+    match = re.search(rf"^def {re.escape(name)}\s*\(.*?(?=^def |\Z)",
+                      text, re.MULTILINE | re.DOTALL)
+    return match.group(0) if match else ""
+
+
+def quota_transport_audit(root, providers):
+    """Classify repository-described quota surfaces without making requests."""
+    root = Path(root)
+    manager_doc = load(root, "ops/quota/provider-managers.json") or {}
+    managers = {
+        row.get("provider_family"): row
+        for row in manager_doc.get("provider_families", [])
+        if isinstance(row, dict) and isinstance(row.get("provider_family"), str)
+    }
+    invoke_text = (root / "scripts/ops/provider_invoke.py").read_text(
+        encoding="utf-8") if (root / "scripts/ops/provider_invoke.py").exists() else ""
+    invoke_http = _function_source(invoke_text, "http_json")
+    catalog_text = (root / "scripts/provider_model_catalog.py").read_text(
+        encoding="utf-8") if (root / "scripts/provider_model_catalog.py").exists() else ""
+    transport_text = "\n".join(
+        (root / rel).read_text(encoding="utf-8")
+        for rel in ("scripts/provider_quota_transport.py",
+                    "scripts/provider_quota_service.py",
+                    "scripts/ops/provider_free_smoke.py")
+        if (root / rel).exists())
+    service_text = (root / "scripts/provider_quota_service.py").read_text(
+        encoding="utf-8") if (root / "scripts/provider_quota_service.py").exists() else ""
+    read_only_services = []
+    try:
+        service_tree = ast.parse(service_text)
+        service_constants = {}
+        transport_module = root / "scripts/provider_quota_transport.py"
+        if transport_module.exists():
+            transport_tree = ast.parse(transport_module.read_text(
+                encoding="utf-8"))
+            for node in transport_tree.body:
+                if isinstance(node, ast.Assign) and len(node.targets) == 1:
+                    target = node.targets[0]
+                    if isinstance(target, ast.Name):
+                        try:
+                            service_constants[target.id] = ast.literal_eval(
+                                node.value)
+                        except (ValueError, TypeError):
+                            pass
+        service_node = None
+        for node in service_tree.body:
+            if not isinstance(node, ast.Assign):
+                continue
+            names = [target.id for target in node.targets
+                     if isinstance(target, ast.Name)]
+            if "SERVICES" in names:
+                service_node = node.value
+            elif len(names) == 1:
+                try:
+                    service_constants[names[0]] = ast.literal_eval(node.value)
+                except (ValueError, TypeError):
+                    pass
+        if isinstance(service_node, ast.Dict):
+            for key_node, row_node in zip(service_node.keys, service_node.values):
+                service_id = ast.literal_eval(key_node)
+                if not isinstance(row_node, ast.Dict):
+                    continue
+                row = {}
+                for field_node, value_node in zip(row_node.keys, row_node.values):
+                    field = ast.literal_eval(field_node)
+                    if isinstance(value_node, ast.Name):
+                        row[field] = service_constants.get(value_node.id)
+                    else:
+                        row[field] = ast.literal_eval(value_node)
+                read_only_services.append({
+                    "service_id": service_id,
+                    "provider_family": row.get("provider_family"),
+                    "endpoint": row.get("source"),
+                    "scope": row.get("scope"),
+                    "activation": row.get("activation"),
+                })
+    except (SyntaxError, ValueError):
+        read_only_services = []
+    manager_text = (root / "scripts/provider_quota_managers.py").read_text(
+        encoding="utf-8") if (root / "scripts/provider_quota_managers.py").exists() else ""
+    catalog_header_families = []
+    try:
+        tree = ast.parse(manager_text)
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                    isinstance(target, ast.Name)
+                    and target.id == "_CATALOG_HEADER_SOURCES"
+                    for target in node.targets):
+                catalog_header_families = sorted(ast.literal_eval(node.value))
+                break
+    except (SyntaxError, ValueError):
+        catalog_header_families = []
+
+    route_rows = []
+    for family in providers:
+        family_name = family.get("provider")
+        manager = managers.get(family_name, {})
+        for record in family.get("records", []):
+            live = record.get("live")
+            text = live if isinstance(live, str) else ""
+            lower = text.lower()
+            headers = sorted({h.lower() for h in re.findall(
+                r"\b(?:x-[a-z0-9-]+|retry-after)\b", text, re.IGNORECASE)})
+            if "billed_units" in lower:
+                response_class = "registry-listed-usage-metadata-not-remaining-quota"
+                response_fields = ["billed_units"]
+            elif "hub ratelimit" in lower:
+                response_class = "registry-listed-hub-header-not-hosted-inference-quota"
+                response_fields = ["RateLimit"]
+            elif headers and ("response headers" in lower
+                              or any("ratelimit" in h for h in headers)):
+                response_class = "registry-listed-inference-rate-limit-headers"
+                response_fields = headers
+            elif "response" in lower and "retry-after" in lower:
+                response_class = "registry-listed-inference-retry-hint-only"
+                response_fields = ["Retry-After"]
+            else:
+                response_class = "no-inference-quota-response-signal-listed"
+                response_fields = []
+
+            separate_reads = []
+            for endpoint in re.findall(r"\bGET\s+([^\s;,]+)", text,
+                                       re.IGNORECASE):
+                endpoint_lower = endpoint.lower()
+                if "/models" in endpoint_lower:
+                    kind = "catalog-read-not-account-quota"
+                elif "/api/v1/key" in endpoint_lower:
+                    kind = "separate-live-account-counter-reader"
+                elif "usage" in endpoint_lower:
+                    kind = "separate-usage-reader"
+                elif "balance" in endpoint_lower or "userinfo" in endpoint_lower:
+                    kind = "separate-balance-reader"
+                else:
+                    kind = "separate-account-reader"
+                wired = endpoint_lower in transport_text.lower()
+                separate_reads.append({
+                    "endpoint": endpoint,
+                    "kind": kind,
+                    "scope_binding": manager.get("scope"),
+                    "implementation": (
+                        "read-only-transport-present-not-current-proof" if wired
+                        else "documented-or-mapped-only"),
+                })
+            route_rows.append({
+                "quota_record_id": record.get("id"),
+                "provider_family": family_name,
+                "documented_tier_limit": record.get(
+                    "documented_tier_limit"),
+                "inference_response": {
+                    "classification": response_class,
+                    "fields": response_fields,
+                    "remaining_quota_proof": False,
+                    "observation_status": "registry-description-not-live-observation",
+                },
+                "separate_reads": separate_reads,
+                "manager": {
+                    "status": manager.get("status", "unlisted"),
+                    "signals": manager.get("signals", []),
+                    "catalog_header_reader": (
+                        "wired-for-catalog-response-only"
+                        if family_name in catalog_header_families
+                        else "not-wired-for-catalog-headers"),
+                },
+            })
+
+    openrouter_scope_unverified = (
+        "caller_declared_unverified" in transport_text)
+    free_smoke_usage_cost = (
+        "usage.get(\"cost\")" in transport_text
+        or "usage.get('cost')" in transport_text)
+    return {
+        "schema": "quota-transport-audit/v1",
+        "classification_basis": [
+            "ops/quota/registry.json route descriptions",
+            "ops/quota/provider-managers.json",
+            "scripts/provider_invoke.py and provider catalog/reader code",
+        ],
+        "execution": {
+            "network_requests": 0,
+            "provider_inference_calls": 0,
+            "cash_spend_usd": 0,
+            "runtime_admission_changed": False,
+        },
+        "capture": {
+            "inference_response_headers_persisted_by_provider_invoke":
+                bool(re.search(r"(?:resp|response)\.headers", invoke_http)),
+            "provider_invoke_http_json_returns_status_and_body_only":
+                "return resp.status, json.loads" in invoke_http,
+            "catalog_response_headers_captured":
+                "response.headers.items()" in catalog_text,
+            "catalog_header_reader_families": catalog_header_families,
+            "openrouter_per_call_usage_cost_is_not_remaining_quota":
+                free_smoke_usage_cost,
+            "openrouter_account_reader_scope_binding": (
+                "caller-declared-unverified" if openrouter_scope_unverified
+                else "not-established"),
+        },
+        "read_only_services": read_only_services,
+        "fresh_exact_account_bound_remaining_quota_routes":
+            FRESH_MEASUREMENT_EPOCH["fresh_quota_qualified_routes"],
+        "fresh_evidence_epoch": FRESH_MEASUREMENT_EPOCH["epoch_at"],
+        "routes": route_rows,
+    }
+
+
 def build(root):
     reg = load(root, "ops/quota/registry.json") or {}
     census = load(root, "ops/quota/allocation-verification.json") or {}
@@ -175,11 +426,7 @@ def build(root):
     read_by_id = {}
     for r in status.get("readings", []):
         read_by_id[r.get("resource_id")] = r
-    pts_by_key = {}
-    for axis in (series.get("axes") or {}).values():
-        for s in axis:
-            if s.get("points"):
-                pts_by_key.setdefault(s.get("key"), s)
+    series_index = usage_series_index(series)
 
     registry_services = reg.get("services", [])
     registry_service_ids = {
@@ -215,11 +462,14 @@ def build(root):
         for rec in recs:
             rd = read_by_id.get(rec["id"]) or {}
             endpoint_mapping = endpoint_by_record.get(rec["id"], {})
+            usage_items = usage_series_for(series_index, rec["id"], fam)
             records.append({
                 "id": rec["id"],
                 "provider": rec.get("provider"),
                 "metric": rec.get("metric"),
                 "limit": rec.get("limit"),
+                "documented_tier_limit": rec.get(
+                    "documented_tier_limit"),
                 "unit": rec.get("unit"),
                 "window": rec.get("window"),
                 "reset": rec.get("reset"),
@@ -239,11 +489,10 @@ def build(root):
                     "horizon": rd.get("horizon"),
                     "observed_at": rd.get("observed_at"),
                 } if rd else None,
-                "usage_series": pts_by_key.get(rec["id"])
-                or pts_by_key.get(fam),
+                "usage_series": usage_items[0] if usage_items else None,
+                "usage_series_items": usage_items,
                 "populated": bool(
-                    pts_by_key.get(rec["id"]) or pts_by_key.get(fam)
-                    or (bool(rd)
+                    usage_items or (bool(rd)
                         and (rd.get("status") not in (None, "unknown")
                              or rd.get("used") is not None
                              or rd.get("observed_at")))),
@@ -255,7 +504,7 @@ def build(root):
                         or rdg.get("used") is not None
                         or rdg.get("observed_at")):
                 fam_bases.add("readings")
-            if r.get("usage_series"):
+            if r.get("usage_series_items") or r.get("usage_series"):
                 fam_bases.add("usage-series")
         if cen:
             fam_bases.add("census")
@@ -341,6 +590,32 @@ def build(root):
              "path": "GitHub issue #5587 comment 7203548241",
              "observed_at": HISTORICAL_OPERATIONAL_SNAPSHOTS[1]["snapshot_at"],
              "url": HISTORICAL_OPERATIONAL_SNAPSHOTS[1]["source"]["url"]},
+            {"id": "provider-managers",
+             "path": "ops/quota/provider-managers.json",
+             "generated_at": None},
+            {"id": "provider-counter-proof",
+             "path": "ops/quota/provider-quota-proof.json",
+             "purpose": "signed read-only provider counter evidence; optional"},
+            {"id": "counter-reconciliation",
+             "path": "scripts/quota_counter_reconciliation.py",
+             "schema": "quota.counter-reconciliation/v1"},
+            {"id": "counter-reconciliation-contract",
+             "path": "docs/ops/QUOTA-COUNTER-RECONCILIATION.md"},
+            {"id": "historical-dual-ledger-contract",
+             "path": "docs/ops/QUOTA-USAGE-RECORDS.md",
+             "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                     "blob/master/docs/ops/QUOTA-USAGE-RECORDS.md#L81-L127"),
+             "purpose": "established quota_delta usage-versus-entitlement reconciliation"},
+            {"id": "local-consumption-ledger",
+             "path": "ops/quota/usage-series.json",
+             "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                     "blob/master/ops/quota/usage-series.json"),
+             "purpose": "local usage/dispatch ledger; not an account quota counter"},
+            {"id": "provider-readings-projection",
+             "path": "docs/ops/generated/quota-status.json",
+             "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                     "blob/master/docs/ops/generated/quota-status.json"),
+             "purpose": "separate provider-readings projection; account values withheld"},
             {"id": "rate-limit-events",
              "path": "ops/quota/rate-limit-events.json",
              "generated_at": events_doc.get("generated_at")},
@@ -351,20 +626,27 @@ def build(root):
                     "source": "ops/quota/registry.json",
                     "service_rows": len(registry_services),
                     "unique_service_ids": len(registry_service_ids),
-                    "owner_reference_floor": OWNER_REFERENCE_SERVICE_FLOOR,
+                    "owner_corrected_registry_count": (
+                        OWNER_CORRECTED_REGISTRY_COUNT),
+                    "owner_reference_floor": OWNER_CORRECTED_REGISTRY_COUNT,
+                    "row_delta_vs_owner_corrected_count": (
+                        len(registry_services) - OWNER_CORRECTED_REGISTRY_COUNT),
+                    "unique_id_delta_vs_owner_corrected_count": (
+                        len(registry_service_ids)
+                        - OWNER_CORRECTED_REGISTRY_COUNT),
                     "row_delta_vs_floor": (
-                        len(registry_services) - OWNER_REFERENCE_SERVICE_FLOOR),
+                        len(registry_services) - OWNER_CORRECTED_REGISTRY_COUNT),
                     "unique_id_delta_vs_floor": (
                         len(registry_service_ids)
-                        - OWNER_REFERENCE_SERVICE_FLOOR),
+                        - OWNER_CORRECTED_REGISTRY_COUNT),
                     "reconciliation_note": (
                         f"Source has {len(registry_services)} service rows and "
                         f"{len(registry_service_ids)} unique IDs; delta "
-                        f"{len(registry_services) - OWNER_REFERENCE_SERVICE_FLOOR:+d} "
+                        f"{len(registry_services) - OWNER_CORRECTED_REGISTRY_COUNT:+d} "
                         f"rows / "
-                        f"{len(registry_service_ids) - OWNER_REFERENCE_SERVICE_FLOOR:+d} "
-                        f"IDs versus the owner-stated "
-                        f"{OWNER_REFERENCE_SERVICE_FLOOR}-service floor."),
+                        f"{len(registry_service_ids) - OWNER_CORRECTED_REGISTRY_COUNT:+d} "
+                        f"IDs versus the owner-corrected "
+                        f"{OWNER_CORRECTED_REGISTRY_COUNT}-service count."),
                 },
                 "quota_feed_model_records": len(model_recs),
                 "endpoint_database": {
@@ -464,6 +746,8 @@ def build(root):
             },
         },
         "providers": providers,
+        "quota_counter_reconciliation": build_counter_reconciliation(root),
+        "quota_transport_audit": quota_transport_audit(root, providers),
         "events": {
             "schema": events_doc.get("schema"),
             "source": "ops/quota/rate-limit-events.json",

@@ -10,11 +10,18 @@ the prime-suspect protocol correction.
 Run: python3 -m pytest tests/test_build_arm_harness.py
 """
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts" / "ops"))
 import build_arm_census as census  # noqa: E402
 import build_arm_harness as harness  # noqa: E402
+from dispatch_executor import ACCOUNT_QUOTA_PROOF_SCHEMA  # noqa: E402
+from provider_quota_attestation_test_support import (  # noqa: E402
+    OPENROUTER_MODEL, signed_proof,
+)
 
 ROOT = Path(__file__).parent.parent
 CALL = {"id": "call-1", "name": "read_file",
@@ -22,8 +29,18 @@ CALL = {"id": "call-1", "name": "read_file",
 
 
 def _arm(protocol):
-    return {"arm_id": "fixture-arm", "model": "fixture-model",
-            "endpoint": {"provider": "fixture", "protocol": protocol}}
+    return {"arm_id": "fixture-arm", "model": OPENROUTER_MODEL,
+            "account_or_project_ref": "fixture-account",
+            "endpoint": {"provider": "openrouter", "protocol": protocol}}
+
+
+def _quota_proof():
+    now = datetime.now(timezone.utc)
+    return signed_proof(
+        provider="openrouter", model=OPENROUTER_MODEL,
+        account="fixture-account",
+        observed_at=(now - timedelta(seconds=5)).isoformat(),
+        valid_until=(now + timedelta(minutes=30)).isoformat())
 
 
 def test_cohere_v2_tool_result_document_carries_id():
@@ -50,9 +67,10 @@ def test_openai_tool_result_shape_unchanged():
 
 
 def _census_with_final(monkeypatch, final_text):
-    arm = {"arm_id": "fixture-arm", "model": "fixture-model",
+    arm = {"arm_id": "fixture-arm", "model": OPENROUTER_MODEL,
            "budget": {"class": "free-tier"}, "status": "candidate",
-           "endpoint": {"provider": "fixture", "protocol": "openai",
+           "account_or_project_ref": "fixture-account",
+           "endpoint": {"provider": "openrouter", "protocol": "openai",
                         "secret_env": "FIXTURE_ARM_KEY"}}
     monkeypatch.setenv("FIXTURE_ARM_KEY", "fixture")
     replies = iter([
@@ -61,8 +79,33 @@ def _census_with_final(monkeypatch, final_text):
         {"content": final_text, "tool_calls": [], "usage": {}},    # final
     ])
     monkeypatch.setattr(harness, "chat_once",
-                        lambda a, m, t, max_tokens=2048: next(replies))
-    return census.census_http_arm(arm, ROOT)
+                        lambda a, m, t, max_tokens=2048, quota_proof=None: next(replies))
+    return census.census_http_arm(arm, ROOT, _quota_proof())
+
+
+def test_chat_once_refuses_provider_call_without_exact_proof(monkeypatch):
+    monkeypatch.setattr(harness, "http_chat",
+                        lambda *args, **kwargs: (_ for _ in ()).throw(
+                            AssertionError("provider request must not be sent")))
+    arm = _arm("openai")
+    arm["endpoint"]["url"] = "https://example.invalid/chat/completions"
+    with pytest.raises(harness.QuotaProofHold, match="quota_proof_missing"):
+        harness.chat_once(arm, [{"role": "user", "content": "test"}], None)
+
+
+def test_census_without_proof_is_held_before_any_provider_call(monkeypatch):
+    arm = {"arm_id": "fixture-arm", "model": OPENROUTER_MODEL,
+           "budget": {"class": "free-tier"}, "status": "candidate",
+           "account_or_project_ref": "fixture-account",
+           "endpoint": {"provider": "openrouter", "protocol": "openai",
+                        "secret_env": "FIXTURE_ARM_KEY"}}
+    monkeypatch.setenv("FIXTURE_ARM_KEY", "fixture")
+    monkeypatch.setattr(harness, "chat_once",
+                        lambda *args, **kwargs: (_ for _ in ()).throw(
+                            AssertionError("provider request must not be sent")))
+    row = census.census_http_arm(arm, ROOT)
+    assert row["verdict"] == "held"
+    assert row["reason"] == "quota_proof_missing"
 
 
 def test_census_marker_exact_reports_and_is_eligible(monkeypatch):

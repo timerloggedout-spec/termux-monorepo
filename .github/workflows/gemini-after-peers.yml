@@ -117,6 +117,35 @@ jobs:
           target-sha: ${{ steps.pr.outputs.head_sha }}
           current-sha: ${{ steps.pr.outputs.head_sha }}
 
+      - name: Require current exact provider quota proof
+        id: quota
+        if: steps.pr.outputs.skip != 'true' && steps.router.outputs.skip != 'true'
+        env:
+          PROVIDER: ${{ steps.router.outputs.provider }}
+          MODEL: ${{ steps.router.outputs.model }}
+          GEMINI_ACCOUNT_REF: ${{ vars.GEMINI_ACCOUNT_REF }}
+          OMNI_ACCOUNT_REF: ${{ vars.OMNI_ACCOUNT_REF }}
+          OPENROUTER_ACCOUNT_REF: ${{ vars.OPENROUTER_ACCOUNT_REF }}
+        run: |
+          set -euo pipefail
+          case "$PROVIDER" in
+            gemini) ACCOUNT_REF="$GEMINI_ACCOUNT_REF" ;;
+            omni) ACCOUNT_REF="$OMNI_ACCOUNT_REF" ;;
+            openrouter) ACCOUNT_REF="$OPENROUTER_ACCOUNT_REF" ;;
+            *) ACCOUNT_REF="" ;;
+          esac
+          python3 scripts/ops/provider_quota_gate.py --provider "$PROVIDER" --model "$MODEL" \
+            --account-ref "$ACCOUNT_REF" --proof ops/quota/provider-quota-proof.json
+
+      - name: Record exact quota hold
+        if: steps.pr.outputs.skip != 'true' && steps.router.outputs.skip != 'true' && steps.quota.outputs.eligible != 'true'
+        env:
+          PROVIDER: ${{ steps.router.outputs.provider }}
+          MODEL: ${{ steps.router.outputs.model }}
+          REASON: ${{ steps.quota.outputs.reason }}
+        run: |
+          echo "Second-pass review held before provider completion: ${PROVIDER}/${MODEL} (${REASON})." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Record capability-spine observe decision
         if: steps.pr.outputs.skip != 'true'
         env:
@@ -169,12 +198,14 @@ jobs:
         if: |
           steps.pr.outputs.skip != 'true' &&
           steps.router.outputs.skip != 'true' &&
+          steps.quota.outputs.eligible == 'true' &&
           steps.router.outputs.provider == 'omni'
         continue-on-error: true
         uses: ./.github/actions/http-llm-invoke
         with:
           provider: omni
           model: ${{ steps.router.outputs.model }}
+          account_ref: ${{ vars.OMNI_ACCOUNT_REF }}
           role: review
           target_number: ${{ steps.pr.outputs.pr_number }}
           api_key: ${{ secrets.OMNI_API_KEY || secrets.OMNIROUTE_API_KEY }}
@@ -187,12 +218,14 @@ jobs:
         if: |
           steps.pr.outputs.skip != 'true' &&
           steps.router.outputs.skip != 'true' &&
+          steps.quota.outputs.eligible == 'true' &&
           steps.router.outputs.provider == 'openrouter'
         continue-on-error: true
         uses: ./.github/actions/http-llm-invoke
         with:
           provider: openrouter
           model: ${{ steps.router.outputs.model }}
+          account_ref: ${{ vars.OPENROUTER_ACCOUNT_REF }}
           role: review
           target_number: ${{ steps.pr.outputs.pr_number }}
           api_key: ${{ secrets.OPENROUTER_API_KEY }}
@@ -204,6 +237,7 @@ jobs:
         if: |
           steps.pr.outputs.skip != 'true' &&
           steps.router.outputs.skip != 'true' &&
+          steps.quota.outputs.eligible == 'true' &&
           steps.router.outputs.provider == 'gemini'
         uses: google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489 # v0.1.22
         continue-on-error: true

@@ -1,7 +1,5 @@
 name: openrouter-free-counter-batch-probe
-# [MUSEai]@{role:{quota-specialist}} Amendment-2 batch probe: N=10 paid
-# calls in one tight window; verdict = delta of free_model_daily_requests.
-# Manual dispatch only.
+# Retired paid batch probe; manual dispatch emits a held no-call receipt.
 on:
   workflow_dispatch:
 jobs:
@@ -10,8 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run batch probe
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/ops/openrouter_free_counter_batch_probe.py
       - name: Upload batch probe result
         if: always()

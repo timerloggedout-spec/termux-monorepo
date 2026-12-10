@@ -58,7 +58,7 @@ function recordRow(r){
   return '<div class="rec"><strong>'+esc(r.provider||r.id)+'</strong><span class="muted"> · '+esc(r.metric||'')+'</span><br><span class="muted">'
     +(r.limit!=null?('limit '+esc(r.limit)+' '+esc(r.unit||'')+' · '):'')+esc(r.window||'')+(rd?(' · reading: '+esc(rd.status||'unknown')):'')+'</span>'
     +(r.populated===false?'<br><span class="muted">gap - no readings or usage on record</span>':'')
-    +(r.usage_series?('<div data-usage="'+esc(r.id)+'"></div>'):'')+'</div>';
+    +((r.usage_series||(Array.isArray(r.usage_series_items)&&r.usage_series_items.length))?('<div data-usage="'+esc(r.id)+'"></div>'):'')+'</div>';
 }
 function familyCard(p){
   const recs=p.records||[];
@@ -83,13 +83,14 @@ async function load(){
   $('layers-note').textContent='Registry lists '+(s.registry_model_records||0)+' model records across '+(s.distinct_providers||0)+' provider entries. '+(s.g4f_children||0)+' of them are g4f/* backends behind ONE aggregator, so the population surfaces as '+(s.families||0)+' families ('+(s.families_direct||0)+' direct + g4f). Historical API-verified census evidence: '+(s.historical_api_verified_families||0)+' families; prior qualification only, not current invocation, entitlement or dispatchability.';
   const growth=s.catalogue_growth||{},reg=growth.registered||{},mapped=growth.mapped||{},dispatchable=growth.dispatchable||{},transacting=growth.transacting||{},historical=growth.historical||{};
   const den=s.service_denominators||{},auth=den.authoritative_registry||{},endpointDb=den.endpoint_database||{};
-  const serviceDelta=Number(auth.row_delta_vs_floor||0);
+  const ownerCorrectedCount=Number(auth.owner_corrected_registry_count||auth.owner_reference_floor||172);
+  const serviceDelta=Number(auth.row_delta_vs_owner_corrected_count??auth.row_delta_vs_floor??0);
   const activity=s.activity_evidence||{},fresh=activity.fresh_measurement_epoch||{},snapshots=activity.historical_operational_snapshots||[];
   const ledger=((fresh.activity||{}).inference_ledger_run)||{},epochCalls=(fresh.activity||{}).epoch_calls||{},spend=fresh.spend||{};
   const countText=v=>v==null?'—':String(v);
   const formattedCount=v=>v==null?'—':Number(v).toLocaleString();
   const activationCards=[
-    {title:'Authoritative quota registry',value:(auth.service_rows||0).toLocaleString()+' service rows',detail:(auth.unique_service_ids||0).toLocaleString()+' unique IDs · owner reference floor '+(auth.owner_reference_floor||0)+' · source delta '+(serviceDelta>0?'+':'')+serviceDelta+' · '+(den.quota_feed_model_records||0)+' quota-feed model records (separate).'},
+    {title:'Authoritative quota registry',value:(auth.service_rows||0).toLocaleString()+' service rows',detail:(auth.unique_service_ids||0).toLocaleString()+' unique IDs · owner-corrected count '+ownerCorrectedCount+' · source delta '+(serviceDelta>0?'+':'')+serviceDelta+' · '+(den.quota_feed_model_records||0)+' quota-feed model records (separate).'},
     {title:'Endpoint database',value:(endpointDb.rows||0).toLocaleString()+' rows',detail:(endpointDb.provider_labels||0)+' provider labels · '+(reg.endpoint_models||0).toLocaleString()+' unique endpoint/model pairs; separate from registry services.'},
     {title:'Mapped',value:(mapped.endpoint_models||0).toLocaleString()+' endpoint models',detail:(mapped.model_quota_records||0)+' quota records · '+(mapped.service_families||0)+' families with static service mappings'},
     {title:'Dispatchable',value:(dispatchable.qualified_routes||0)+' fresh-qualified routes',detail:'Evidence epoch '+(dispatchable.evidence_as_of||fresh.epoch_at||'—')+' · this is a dated evidence-stage count; historical activity appears below.'},
@@ -97,7 +98,7 @@ async function load(){
     {title:'Historical qualification',value:(historical.api_verified_families||0)+' families',detail:'Prior API-verification evidence; current quota and route qualification use separately dated fresh evidence.'}
   ];
   $('catalogue-growth-cards').innerHTML=activationCards.map(c=>'<div class="card"><div class="label">'+esc(c.title)+'</div><strong>'+esc(c.value)+'</strong><p class="muted">'+esc(c.detail)+'</p></div>').join('');
-  $('catalogue-growth-note').textContent='Registry service rows/IDs, quota-feed model records, and endpoint database rows/provider labels are distinct denominators. The registry is compared with the owner-stated 172-service floor. Catalogue mapping is linkage evidence. Zero fresh-qualified routes are scoped to the dated Dec. 9 evidence epoch; historical wiring and activity snapshots below retain their own dates and denominators.';
+  $('catalogue-growth-note').textContent='Registry service rows/IDs, quota-feed model records, and endpoint database rows/provider labels are distinct denominators. The Registry is compared with the owner-corrected '+ownerCorrectedCount+'-service count. Catalogue mapping is linkage evidence. Zero fresh-qualified routes are scoped to the dated Dec. 9 evidence epoch; historical wiring and activity snapshots below retain their own dates and denominators.';
   const sourceAnchor=(url,label)=>url?'<a href="'+esc(url)+'" rel="noopener">'+esc(label)+'</a>':'';
   const evidenceCards=[
     {title:'Fresh quota evidence · '+(fresh.epoch_at||'—'),value:countText(fresh.remaining_nonnull_records)+' of '+countText(fresh.quota_model_records)+' records with a non-null remaining value · '+countText(fresh.fresh_quota_qualified_routes)+' qualified routes',detail:(fresh.providers||0)+' providers · '+(fresh.interpretation||''),links:[[fresh.source&&fresh.source.url,'FLY-042 epoch'],[fresh.source&&fresh.source.receipt_url,'receipt']]},
@@ -113,9 +114,15 @@ async function load(){
   $('chart-families').innerHTML=CK.bars(fams.map(p=>({label:p.provider,value:p.record_count||0})));
   $('family-cards').innerHTML=fams.map(familyCard).join('');
   fams.forEach(p=>(p.records||[]).forEach(r=>{
-    if(r.usage_series){
+    const seriesList=Array.isArray(r.usage_series_items)&&r.usage_series_items.length
+      ?r.usage_series_items:(r.usage_series?[r.usage_series]:[]);
+    if(seriesList.length){
       const host=document.querySelector('[data-usage="'+CSS.escape(r.id)+'"]');
-      if(host)host.innerHTML='<div class="label" style="margin-top:.4rem">'+esc(r.usage_series.title||'Usage')+' ('+esc(r.usage_series.unit||'')+')</div>'+CK.line((r.usage_series.points||[]).map(pt=>({t:pt.t,v:pt.v})));
+      if(host)host.innerHTML=seriesList.map(series=>{
+        const label=[series.axis,series.title||series.metric||'Usage'].filter(Boolean).join(' · ');
+        return '<div class="label" style="margin-top:.4rem">'+esc(label)+(series.unit?' ('+esc(series.unit)+')':'')+'</div>'
+          +CK.line((series.points||[]).map(pt=>({t:pt.t,v:pt.v})));
+      }).join('');
     }}));
   const evs=(feed.events&&feed.events.events)||[];
   const lastEv=evs.length?evs.map(e=>e.at).sort().pop():null;

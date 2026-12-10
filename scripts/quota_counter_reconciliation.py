@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""Offline comparison of signed provider counters with local dispatch receipts.
+
+The public feed exposes only reconciliation state and source links. Provider
+counter values and account references remain in the signed input and are never
+copied into the generated public feed.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+
+try:
+    from scripts.ops import provider_quota_attestation
+except ModuleNotFoundError:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts.ops import provider_quota_attestation
+
+SCHEMA = "quota.counter-reconciliation/v1"
+COUNTER_KEY = "free_model_daily_requests"
+PROOF_PATH = "ops/quota/provider-quota-proof.json"
+MAX_AGE_SECONDS = 60 * 60
+LOCAL_SOURCES = [
+    "ops/3l0/intake.jsonl",
+    "experiments/doe/routed-dispatch/records/*.json",
+    "experiments/doe/routed-dispatch/stamps/*.json",
+    "ops/tracking/nested-family.json",
+]
+
+
+def _parse_ts(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("timestamp missing")
+    parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("timestamp timezone missing")
+    return parsed.astimezone(timezone.utc)
+
+
+def _age_status(observed_at, now):
+    try:
+        age = (now - _parse_ts(observed_at)).total_seconds()
+    except (TypeError, ValueError):
+        return "not_comparable", None
+    if age < -60:
+        return "not_comparable", age
+    if age > MAX_AGE_SECONDS:
+        return "stale", age
+    return "available", age
+
+
+def _read_records(root):
+    """Read exact local dispatch sources; never infer account or counter scope."""
+    root = Path(root)
+    events = {}
+    parse_errors = 0
+
+    def add(row, source):
+        nonlocal parse_errors
+        if not isinstance(row, dict):
+            parse_errors += 1
+            return
+        provider = str(row.get("provider") or "").strip().lower()
+        if provider != "openrouter":
+            return
+        ts = row.get("ts")
+        try:
+            parsed_ts = _parse_ts(ts)
+        except (TypeError, ValueError):
+            parse_errors += 1
+            parsed_ts = None
+        dispatch_id = row.get("dispatch_id")
+        if not dispatch_id:
+            dispatch_id = "|".join(str(row.get(k) or "")
+                                    for k in ("provider", "model", "ts"))
+        key = str(dispatch_id)
+        binding = row.get("counter_binding")
+        candidate = {
+            "provider": provider,
+            "model": row.get("model"),
+            "ts": ts,
+            "parsed_ts": parsed_ts,
+            "binding": binding if isinstance(binding, dict) else None,
+            "sources": [source],
+            "conflict": False,
+        }
+        prior = events.get(key)
+        if prior is None:
+            events[key] = candidate
+            return
+        prior["sources"].append(source)
+        prior_binding = prior.get("binding")
+        if (prior.get("ts") != candidate.get("ts")
+                or prior.get("model") != candidate.get("model")
+                or (prior_binding and candidate["binding"]
+                    and prior_binding != candidate["binding"])):
+            prior["conflict"] = True
+        elif prior_binding is None and candidate["binding"] is not None:
+            prior["binding"] = candidate["binding"]
+
+    intake = root / "ops/3l0/intake.jsonl"
+    if intake.is_file():
+        for line_no, line in enumerate(intake.read_text(
+                encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                add(json.loads(line), {"path": "ops/3l0/intake.jsonl",
+                                      "line": line_no})
+            except (json.JSONDecodeError, UnicodeError):
+                parse_errors += 1
+
+    for sub in ("records", "stamps"):
+        rel = f"experiments/doe/routed-dispatch/{sub}"
+        for path in sorted((root / rel).glob("*.json")):
+            try:
+                add(json.loads(path.read_text(encoding="utf-8")),
+                    {"path": str(path.relative_to(root))})
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                parse_errors += 1
+
+    nested_path = root / "ops/tracking/nested-family.json"
+    if nested_path.is_file():
+        try:
+            nested = json.loads(nested_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            parse_errors += 1
+            nested = {}
+        for provider in nested.get("providers", []):
+            if str(provider.get("provider") or "").strip().lower() != "openrouter":
+                continue
+            for model in provider.get("models", []):
+                for task in model.get("tasks", []):
+                    add({**task, "provider": provider.get("provider"),
+                         "model": model.get("model")},
+                        {"path": "ops/tracking/nested-family.json"})
+
+    return events, parse_errors
+
+
+def _provider_observation(root, now):
+    path = Path(root) / PROOF_PATH
+    if not path.is_file():
+        return {"status": "missing", "reason": "signed provider counter proof absent",
+                "source": PROOF_PATH}, None
+    try:
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return {"status": "not_comparable",
+                "reason": "provider proof is unreadable or malformed",
+                "source": PROOF_PATH}, None
+
+    attestation, error = provider_quota_attestation.verify_envelope(
+        envelope, root=Path(root))
+    if error:
+        return {"status": "not_comparable",
+                "reason": error,
+                "source": PROOF_PATH}, None
+    records = [row for row in attestation["records"]
+               if isinstance(row, dict)
+               and str(row.get("provider", "")).lower() == "openrouter"]
+    if not records:
+        return {"status": "missing",
+                "reason": "signed proof contains no OpenRouter record",
+                "source": PROOF_PATH}, None
+    with_counter = [row for row in records
+                    if isinstance(row.get("counter_observation"), dict)
+                    and row["counter_observation"].get("key") == COUNTER_KEY]
+    if len(with_counter) != 1:
+        state = "missing" if not with_counter else "not_comparable"
+        reason = ("signed OpenRouter record has no daily counter observation"
+                  if not with_counter else "multiple OpenRouter counter observations")
+        return {"status": state, "reason": reason,
+                "source": PROOF_PATH}, None
+
+    record = with_counter[0]
+    model = record.get("model")
+    account_ref = record.get("account_or_project_ref")
+    route = record.get("route_identity")
+    route_id = route.get("quota_record_id") if isinstance(route, dict) else None
+    route_error = provider_quota_attestation.validate_route_identity(
+        "openrouter", model, route, root=Path(root))
+    source_error = provider_quota_attestation.validate_provider_origin_source(
+        record.get("source"), "openrouter", model, route_id or "",
+        root=Path(root))
+    source = record.get("source") if isinstance(record.get("source"), dict) else {}
+    try:
+        ref = urlsplit(source.get("ref", ""))
+        exact_endpoint = (ref.scheme == "https" and ref.path == "/api/v1/key"
+                          and not ref.query and not ref.fragment
+                          and not ref.username and not ref.password
+                          and ref.port in (None, 443))
+    except (TypeError, ValueError):
+        exact_endpoint = False
+    if route_error or source_error or not exact_endpoint:
+        return {"status": "not_comparable",
+                "reason": route_error or source_error
+                          or "counter source is not the exact /api/v1/key endpoint",
+                "source": PROOF_PATH}, None
+    if (not isinstance(account_ref, str) or not account_ref.strip()
+            or record.get("zero_cost_entitlement") is not True):
+        return {"status": "not_comparable",
+                "reason": "exact account binding or $0 entitlement is unproven",
+                "source": PROOF_PATH}, None
+
+    counter = record["counter_observation"]
+    if (counter.get("unit") != "requests"
+            or counter.get("scope") != "account-key-daily"
+            or type(counter.get("used")) is not int
+            or type(counter.get("limit")) is not int
+            or type(counter.get("remaining")) is not int
+            or min(counter["used"], counter["limit"],
+                   counter["remaining"]) < 0
+            or counter["used"] + counter["remaining"] != counter["limit"]):
+        return {"status": "not_comparable",
+                "reason": "provider counter fields are incomplete or inconsistent",
+                "source": PROOF_PATH}, None
+    try:
+        start = _parse_ts(counter.get("window_start"))
+        end = _parse_ts(counter.get("window_end"))
+        observed = _parse_ts(record.get("observed_at"))
+        valid_until = _parse_ts(record.get("valid_until"))
+    except (TypeError, ValueError):
+        return {"status": "not_comparable",
+                "reason": "counter window or freshness timestamps are invalid",
+                "source": PROOF_PATH}, None
+    age_status, age = _age_status(record.get("observed_at"), now)
+    if end <= start or not (start <= observed < end):
+        return {"status": "not_comparable",
+                "reason": "provider observation is outside its declared counter window",
+                "source": PROOF_PATH}, None
+    expected_start = datetime(start.year, start.month, start.day,
+                               tzinfo=timezone.utc)
+    if (start != expected_start
+            or end != expected_start + timedelta(days=1)):
+        return {"status": "not_comparable",
+                "reason": "provider counter window is not a UTC-midnight daily window",
+                "source": PROOF_PATH}, None
+    if valid_until <= observed or (valid_until - observed).total_seconds() > MAX_AGE_SECONDS:
+        return {"status": "not_comparable",
+                "reason": "provider proof validity window is invalid",
+                "source": PROOF_PATH}, None
+    if age_status == "not_comparable":
+        return {"status": age_status, "reason": "provider observation clock is invalid",
+                "source": PROOF_PATH}, None
+    if age_status == "stale" or now >= valid_until:
+        return {"status": "stale", "reason": "provider counter observation is stale",
+                "source": PROOF_PATH,
+                "observed_at": record.get("observed_at")}, None
+
+    local_ledger = counter.get("local_ledger")
+    covered_sources = (local_ledger.get("sources")
+                       if isinstance(local_ledger, dict) else None)
+    complete = (isinstance(local_ledger, dict)
+                and local_ledger.get("coverage") == "complete"
+                and local_ledger.get("account_use_scope") == "dedicated-key"
+                and isinstance(covered_sources, list)
+                and all(isinstance(source, str) for source in covered_sources)
+                and set(covered_sources) == set(LOCAL_SOURCES))
+    if not complete:
+        return {"status": "not_comparable",
+                "reason": "signed evidence does not establish complete dedicated-key local coverage",
+                "source": PROOF_PATH}, None
+    return {
+        "status": "available", "reason": None, "source": PROOF_PATH,
+        "observed_at": record.get("observed_at"),
+        "account_ref": account_ref,
+        "used": counter["used"], "limit": counter["limit"],
+        "remaining": counter["remaining"],
+        "window_start": start, "window_end": end,
+        "observed": observed,
+    }, record
+
+
+def _local_count(root, observation, record):
+    if observation.get("status") != "available":
+        root = Path(root)
+        local_ledger = root / "ops/quota/usage-series.json"
+        required_sources = (
+            root / "ops/3l0/intake.jsonl",
+            root / "experiments/doe/routed-dispatch/records",
+            root / "experiments/doe/routed-dispatch/stamps",
+            root / "ops/tracking/nested-family.json",
+        )
+        available = local_ledger.is_file() and all(
+            source.exists() for source in required_sources)
+        return {"status": "available" if available else "missing",
+                "reason": ("existing local usage/dispatch ledger is present; no fresh provider counter window/account binding is available for an exact slice"
+                           if available else "local usage or dispatch ledger source is unavailable"),
+                "count": None, "source": LOCAL_SOURCES}
+    root = Path(root)
+    required_sources = (
+        root / "ops/3l0/intake.jsonl",
+        root / "experiments/doe/routed-dispatch/records",
+        root / "experiments/doe/routed-dispatch/stamps",
+        root / "ops/tracking/nested-family.json",
+    )
+    if not all(source.exists() for source in required_sources):
+        return {"status": "missing",
+                "reason": "one or more declared local receipt sources are absent",
+                "count": None, "source": LOCAL_SOURCES}
+    events, parse_errors = _read_records(root)
+    matched = {}
+    unbound_in_window = 0
+    for dispatch_id, event in events.items():
+        ts = event.get("parsed_ts")
+        if ts is None or not (observation["window_start"] <= ts
+                              <= observation["observed"]):
+            continue
+        binding = event.get("binding")
+        if not isinstance(binding, dict):
+            unbound_in_window += 1
+            continue
+        if (binding.get("key") != COUNTER_KEY
+                or binding.get("account_ref") != observation["account_ref"]
+                or binding.get("model_scope") != "all-free-models"):
+            unbound_in_window += 1
+            continue
+        if event.get("conflict"):
+            return {"status": "not_comparable",
+                    "reason": "duplicate dispatch receipt has conflicting identity",
+                    "count": None, "source": LOCAL_SOURCES}
+        matched[dispatch_id] = event
+    if unbound_in_window or parse_errors:
+        return {"status": "not_comparable",
+                "reason": "local receipts contain unbound or malformed candidate records",
+                "count": None, "source": LOCAL_SOURCES}
+    return {"status": "available", "reason": None,
+            "count": len(matched), "source": LOCAL_SOURCES}
+
+
+def _historical_observation(root, now):
+    rel = "docs/ops/OPENROUTER-FREE-COUNTER-PROBE.md"
+    path = Path(root) / rel
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    match = re.search(
+        r"free counter live: used (\d+) / limit (\d+) / remaining (\d+) at ([0-9T:.+-]+Z)",
+        text)
+    run_match = re.search(r"probe v1 run (\d+)", text)
+    if not match:
+        return None
+    used, limit, remaining = map(int, match.groups()[:3])
+    observed_at = match.group(4)
+    status, age = _age_status(observed_at, now)
+    return {
+        "status": "stale" if status == "available" and age is not None
+        else status,
+        "evidence_kind": "documented_historical_provider_observation",
+        "observed_at": observed_at,
+        "used": used, "limit": limit, "remaining": remaining,
+        "run_id": run_match.group(1) if run_match else None,
+        "usable_for_current_decision": False,
+        "source": {
+            "path": rel,
+            "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                    "blob/master/docs/ops/OPENROUTER-FREE-COUNTER-PROBE.md#L11-L15"),
+            "run_url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                        "actions/runs/" + run_match.group(1))
+            if run_match else None,
+        },
+    }
+
+
+def _historical_dual_ledger(root):
+    root = Path(root)
+    contract_path = root / "docs/ops/QUOTA-USAGE-RECORDS.md"
+    builder_path = root / "scripts/quota_usage_series.py"
+    usage_path = root / "ops/quota/usage-series.json"
+    status_path = root / "docs/ops/generated/quota-status.json"
+    usage = {}
+    status = {}
+    try:
+        usage = json.loads(usage_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        pass
+    try:
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        pass
+    readings = status.get("readings", [])
+    openrouter = next((row for row in readings
+                       if row.get("resource_id") == "openrouter.key"), None)
+    established = (contract_path.is_file() and builder_path.is_file()
+                   and bool(usage) and bool(status))
+    return {
+        "status": "established" if established else "incomplete",
+        "temporal_scope": "historically-established dual-ledger system; distinct from current account quota proof",
+        "reconciliation_contract": {
+            "method": "quota_delta: local measured consumption reconciled with the mapped Registry entitlement when units and windows permit",
+            "path": "docs/ops/QUOTA-USAGE-RECORDS.md",
+            "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
+                    "blob/master/docs/ops/QUOTA-USAGE-RECORDS.md#L81-L127"),
+        },
+        "local_usage_ledger": {
+            "status": "available" if usage else "missing",
+            "path": "ops/quota/usage-series.json",
+            "generated_at": usage.get("generated_at"),
+            "builder": "scripts/quota_usage_series.py",
+        },
+        "provider_readings_projection": {
+            "status": "available" if status else "missing",
+            "path": "docs/ops/generated/quota-status.json",
+            "generated_at": status.get("generated_at"),
+            "readings_rows": len(readings),
+            "openrouter_key": {
+                "status": openrouter.get("status") if openrouter else None,
+                "used": None, "limit": None, "remaining": None,
+                "values_withheld": True,
+            },
+        },
+        "sources": [
+            "docs/ops/QUOTA-USAGE-RECORDS.md",
+            "scripts/quota_usage_series.py",
+            "ops/quota/usage-series.json",
+            "docs/ops/generated/quota-status.json",
+        ],
+        "note": ("The existing local consumption ledger and separate provider-readings projection are retained as historical dual-ledger evidence. They do not provide a fresh authenticated OpenRouter account counter for a matching window."),
+    }
+
+
+def build(root, now=None):
+    """Build a redacted, offline reconciliation summary for the public feed."""
+    root = Path(root)
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    now = now.astimezone(timezone.utc)
+
+    provider, signed_record = _provider_observation(root, now)
+    local = _local_count(root, provider, signed_record)
+    if provider.get("status") == "stale":
+        status = "stale"
+        reason = provider.get("reason")
+    elif provider.get("status") in ("missing", "not_comparable"):
+        status = provider["status"]
+        reason = provider.get("reason")
+    elif local.get("status") in ("missing", "stale", "not_comparable"):
+        status = local["status"]
+        reason = local.get("reason")
+    else:
+        status = ("match" if provider["used"] == local["count"]
+                  else "mismatch")
+        reason = None
+
+    status_doc = {}
+    status_path = root / "docs/ops/generated/quota-status.json"
+    if status_path.is_file():
+        try:
+            status_doc = json.loads(status_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            status_doc = {}
+    projection = next((row for row in status_doc.get("readings", [])
+                       if row.get("resource_id") == "openrouter.key"), None)
+    projection_state = "missing"
+    projection_at = None
+    if projection:
+        projection_at = projection.get("observed_at") or status_doc.get("generated_at")
+        projection_state, _ = _age_status(projection_at, now)
+        if projection_state == "available":
+            projection_state = "missing"
+    historical = _historical_observation(root, now)
+
+    # Do not serialize account aliases, live counter values, local totals, or deltas.
+    provider_view = {
+        "status": provider.get("status"),
+        "observed_at": provider.get("observed_at"),
+        "source": provider.get("source", PROOF_PATH),
+        "reason": provider.get("reason"),
+    }
+    local_view = {
+        "status": local.get("status"),
+        "source": LOCAL_SOURCES,
+        "reason": local.get("reason"),
+        "count_withheld": True,
+    }
+    result = {
+        "schema": SCHEMA,
+        "execution": {
+            "network_requests": 0,
+            "provider_inference_calls": 0,
+            "cash_spend_usd": 0,
+        },
+        "policy": {
+            "max_age_seconds": MAX_AGE_SECONDS,
+            "comparison_requires": [
+                "verified signed read-only collector envelope",
+                "exact OpenRouter /api/v1/key origin and mapped route",
+                "exact account binding and $0 entitlement",
+                "actual provider used/limit/remaining fields",
+                "UTC-midnight daily window and complete dedicated-key local ledger",
+            ],
+            "redacted_fields": [
+                "account reference", "provider used/limit/remaining",
+                "local request count", "difference",
+            ],
+        },
+        "comparison": {
+            "provider": "openrouter",
+            "counter_key": COUNTER_KEY,
+            "status": status,
+            "reason": reason,
+            "provider_observation": provider_view,
+            "local_receipts": local_view,
+            "difference": None,
+            "sources": [
+                {"id": "signed-provider-counter-proof", "path": PROOF_PATH},
+                {"id": "local-dispatch-and-usage-receipts",
+                 "paths": LOCAL_SOURCES},
+                {"id": "usage-series", "path": "ops/quota/usage-series.json",
+                 "role": "derived activity/consumption context; not an account counter"},
+            ],
+        },
+        "historical_dual_ledger": _historical_dual_ledger(root),
+        "public_projection": {
+            "status": projection_state,
+            "observed_at": projection_at,
+            "used": None, "limit": None, "remaining": None,
+            "source": "docs/ops/generated/quota-status.json#openrouter.key",
+            "note": "Public projection withholds account counter values; it is not a provider-counter observation.",
+        },
+        "historical_provider_observation": historical,
+    }
+    return result

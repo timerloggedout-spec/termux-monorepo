@@ -1,0 +1,171 @@
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import shutil
+
+from scripts import quota_counter_reconciliation as reconciliation
+from tests.provider_quota_attestation_test_support import (
+    OPENROUTER_MODEL, make_record, sign_records,
+)
+from scripts.ops.provider_quota_attestation import mapping_sha256
+
+ROOT = Path(__file__).resolve().parents[1]
+NOW = datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc)
+ACCOUNT = "test-account-alias"
+
+
+def _write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def _fixture_root(tmp_path):
+    for rel in (
+        "ops/quota/registry.json",
+        "ops/quota/endpoints-db.csv",
+        "ops/telemetry/integration-observability-index.json",
+    ):
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, target)
+    (tmp_path / "ops/3l0").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "ops/3l0/intake.jsonl").write_text("", encoding="utf-8")
+    (tmp_path / "experiments/doe/routed-dispatch/records").mkdir(
+        parents=True, exist_ok=True)
+    (tmp_path / "experiments/doe/routed-dispatch/stamps").mkdir(
+        parents=True, exist_ok=True)
+    _write_json(tmp_path / "ops/tracking/nested-family.json",
+                {"providers": [], "generated_at": NOW.isoformat()})
+    return tmp_path
+
+
+def _signed_counter(root, used=1, *, observed_at=None, valid_until=None,
+                    local_scope="dedicated-key",
+                    window_start="2026-12-10T00:00:00Z",
+                    window_end="2026-12-11T00:00:00Z"):
+    observed_at = observed_at or (NOW - timedelta(minutes=2)).isoformat()
+    valid_until = valid_until or (NOW + timedelta(minutes=10)).isoformat()
+    record = make_record(
+        provider="openrouter", model=OPENROUTER_MODEL, account=ACCOUNT,
+        observed_at=observed_at, valid_until=valid_until)
+    record["counter_observation"] = {
+        "key": "free_model_daily_requests",
+        "used": used,
+        "limit": 50,
+        "remaining": 50 - used,
+        "unit": "requests",
+        "scope": "account-key-daily",
+        "window_start": window_start,
+        "window_end": window_end,
+        "local_ledger": {
+            "coverage": "complete",
+            "account_use_scope": local_scope,
+            "sources": reconciliation.LOCAL_SOURCES,
+        },
+    }
+    envelope = sign_records(
+        [record], mapping_digests=mapping_sha256(root))
+    _write_json(root / reconciliation.PROOF_PATH, envelope)
+
+
+def _write_dispatch(root, *, account=ACCOUNT, at="2026-12-10T10:00:00Z",
+                    binding=True):
+    row = {
+        "provider": "openrouter",
+        "model": OPENROUTER_MODEL,
+        "dispatch_id": "dispatch-1",
+        "ts": at,
+    }
+    if binding:
+        row["counter_binding"] = {
+            "key": "free_model_daily_requests",
+            "account_ref": account,
+            "model_scope": "all-free-models",
+        }
+    with (root / "ops/3l0/intake.jsonl").open(
+            "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row) + "\n")
+
+
+def test_current_repository_has_missing_counter_and_no_comparison():
+    view = reconciliation.build(ROOT, NOW)
+    comparison = view["comparison"]
+    assert comparison["status"] == "missing"
+    assert comparison["provider_observation"]["status"] == "missing"
+    assert comparison["local_receipts"]["status"] == "available"
+    assert comparison["difference"] is None
+    assert view["public_projection"]["status"] == "stale"
+    assert view["public_projection"]["used"] is None
+    assert view["public_projection"]["limit"] is None
+    assert view["public_projection"]["remaining"] is None
+    assert view["historical_provider_observation"]["status"] == "stale"
+    assert view["historical_provider_observation"]["used"] == 3
+    assert view["historical_provider_observation"]["limit"] == 50
+    assert view["historical_provider_observation"]["remaining"] == 47
+    assert view["historical_provider_observation"]["usable_for_current_decision"] is False
+    assert view["historical_dual_ledger"]["status"] == "established"
+    assert view["historical_dual_ledger"]["local_usage_ledger"]["status"] == "available"
+    assert view["historical_dual_ledger"]["reconciliation_contract"]["path"] == "docs/ops/QUOTA-USAGE-RECORDS.md"
+
+
+def test_fresh_signed_complete_same_scope_counter_matches_local_receipts(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root)
+    _signed_counter(root, used=1)
+
+    view = reconciliation.build(root, NOW)
+    comparison = view["comparison"]
+    assert comparison["status"] == "match"
+    assert comparison["provider_observation"]["status"] == "available"
+    assert comparison["local_receipts"]["status"] == "available"
+    assert comparison["difference"] is None
+    assert "account reference" in view["policy"]["redacted_fields"]
+    assert "used" not in comparison["provider_observation"]
+    assert "account_ref" not in json.dumps(view)
+
+
+def test_fresh_signed_complete_same_scope_counter_reports_mismatch(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root)
+    _signed_counter(root, used=2)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "mismatch"
+    assert view["comparison"]["difference"] is None
+    assert "difference" in view["policy"]["redacted_fields"]
+
+
+def test_unbound_local_receipt_is_not_misreported_as_mismatch(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, binding=False)
+    _signed_counter(root, used=0)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert view["comparison"]["local_receipts"]["status"] == "not_comparable"
+
+
+def test_old_signed_provider_counter_is_stale(tmp_path):
+    root = _fixture_root(tmp_path)
+    _signed_counter(
+        root, used=0,
+        observed_at="2026-12-10T09:00:00Z",
+        valid_until="2026-12-10T09:55:00Z")
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "stale"
+    assert view["comparison"]["provider_observation"]["status"] == "stale"
+
+
+def test_signed_counter_window_must_start_and_end_at_utc_midnight(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root)
+    _signed_counter(
+        root, used=1,
+        window_start="2026-12-10T01:00:00Z",
+        window_end="2026-12-11T01:00:00Z")
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert view["comparison"]["provider_observation"]["status"] == "not_comparable"
+    assert "UTC-midnight daily" in view["comparison"]["reason"]

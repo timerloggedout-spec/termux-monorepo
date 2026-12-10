@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-10T20:25:44Z)
+# Lane matrix status (2026-12-10T20:27:03Z)
 
-- Master: `b1c5b791a61b384b0ae48b89a4fe70c8afcb6182`
+- Master: `a26e114481dd1bbdf8c62783b2720e2363e79817`
 - Open PRs: **652**
 - Oldest: #47 (127.2d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -26,7 +26,7 @@
 | #2702 | 40.17 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 37.67 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 36.98 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
-| #4898 | 36.32 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
+| #4898 | 36.33 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 34.23 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 20.13 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 20.13 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
@@ -37,7 +37,7 @@
 | #527 | 86.52 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 83.11 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 81.08 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
-| #769 | 78.53 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
+| #769 | 78.54 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 70.44 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 69.58 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 68.31 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
@@ -52,7 +52,7 @@
 | #1537 | 49.48 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 49.36 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
 | #1557 | 48.81 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
-| #1614 | 47.72 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
+| #1614 | 47.73 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 47.72 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 47.71 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 47.59 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |

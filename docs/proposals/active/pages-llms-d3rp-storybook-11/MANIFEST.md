@@ -56,7 +56,7 @@ The owner task request authorizes this bounded repository implementation, task-b
 ### 2026-12-10 — Cue
 
 - Disposition: implementation and delivery complete; PDS-001 through PDS-004 done
-- Evidence: commit `d2c24627ac7bd4caad9b54763fa4488cbadaaea0` passed the focused contract, proposal registry, Siglary, repository gate, Termux smoke, whitespace, embedded Python, and four skill validation checks. The remote task branch matched that commit, the task worktree was clean, and the original staged patch hash remained unchanged.
+- Evidence: implementation commit `d2c24627ac7bd4caad9b54763fa4488cbadaaea0` and completion-record commit `3b0e070357162265026fcaad6ef12a2c28f372e3` passed the focused contract, proposal registry, Siglary, repository gate, Termux smoke, whitespace, embedded Python, and four skill validation checks. The remote branch matched the completion-record SHA, the task worktree was clean, and the original staged patch hash remained unchanged.
 - Review: independent review remains requested; deployed Pages artifact SHA remains PENDING for the normal publisher workflow.
 
 ## Checklist (process)
@@ -66,7 +66,7 @@ The owner task request authorizes this bounded repository implementation, task-b
 - [ ] At least one independent review recorded
 - [ ] Status → accepted before integration merges
 - [ ] PRs cite `Implements: <ITEM-ID>`
-- [ ] Gates green on the same candidate SHA
+- [x] Gates green on the same candidate SHA
 - [ ] Closed + moved to `closed/` when terminal
 
 ## Sources

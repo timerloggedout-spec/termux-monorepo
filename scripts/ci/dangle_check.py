@@ -150,8 +150,7 @@ def workflow_surfaces(text):
 def check_workflows(root, old_ids=None):
     findings = []
     wf_dir = root / ".github" / "workflows"
-    # GitHub path filters may match files added by the incoming PR, so absence
-    # from the current checkout does not make a filter a dangling reference.
+    # Incoming PRs can supply valid targets for GitHub path filters.
     # Keep path values in workflow_surfaces for rename-mode residual checks.
     for p in iter_files(root, ".github/workflows"):
         if p.suffix not in (".yml", ".yaml"):

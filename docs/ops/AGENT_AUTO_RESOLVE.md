@@ -14,11 +14,11 @@ Workflows on the **default branch `master`** so review events are handled as soo
 
 ## Linear capacity and rotation
 
-The worker counts **all non-archived issues across the Linear workspace**, not just the configured team. It creates a new rollup only while the workspace has fewer than 250 non-archived issues. Feedback events first persist in GitHub, so hitting the cap leaves a recoverable queue record instead of dropping the event.
+The worker counts every non-archived issue across the Linear workspace, including issues outside the configured team. It creates a new rollup only while the workspace has fewer than 250 non-archived issues. Feedback events persist first in GitHub, so a full cap leaves a recoverable queue record for later delivery.
 
-A rollup is integration-managed only when its description has the `cue-linear-feedback-rollup:v1` marker. After its PR is verified as merged, the worker can move that managed issue into a completed state. When capacity is needed, it archives only managed leaf rollups that are both completed and linked to a merged PR; issues with sub-issues are excluded from the rotation. It never closes, completes, or archives an unmarked legacy issue. If a legacy same-PR rollup already exists, the worker may append feedback comments there without changing its status or adding the management marker.
+A rollup is integration-managed only when its description has the `cue-linear-feedback-rollup:v1` marker. After its PR is verified as merged, the worker can move that managed issue into a completed state. When capacity is needed, it archives only managed leaf rollups that are both completed and linked to a merged PR; issues with sub-issues stay outside the rotation. Unmarked legacy issues retain their current status and archive state. For an existing same-PR legacy rollup, the worker may append feedback comments while preserving its status and leaving the rollup unmarked.
 
-The initial read-only audit found at least 251 non-archived workspace issues and no eligible completed `agent-feedback` items. Because legacy issues remain untouched, the first new managed rollup that needs a new issue may stay queued until an owner-approved legacy change frees a slot or a managed completed rollup exists to rotate. The worker retains those events and retries them on subsequent runs.
+The initial read-only audit found at least 251 non-archived workspace issues and zero eligible completed `agent-feedback` items. Preserve every legacy issue as-is; queue a new managed rollup until an owner-approved legacy change frees a slot or a completed managed rollup becomes eligible for rotation. The worker retains each event and retries it on subsequent runs.
 
 ## Access and operation
 

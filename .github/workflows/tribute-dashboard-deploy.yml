@@ -122,6 +122,7 @@ jobs:
           cp -a apps/project-pages-hub/brain-ops/. _site/brain-ops/
           cp -a apps/project-pages-hub/storage-accountability/. _site/storage-accountability/
           cp apps/project-pages-hub/index.md _site/index.md
+          cp apps/project-pages-hub/llms.txt _site/llms.txt
           cp apps/tribute-dashboard/matrix.html _site/matrix.html
           cp apps/tribute-dashboard/matrix.md _site/matrix.md
           cp apps/tribute-dashboard/dashboard.css _site/dashboard.css
@@ -217,6 +218,7 @@ jobs:
           mkdir -p _user_site/tribute _user_site/help-wanted _user_site/matrix/data
           cp -a _tribute/. _user_site/tribute/
           cp -a _tribute/. _user_site/help-wanted/
+          cp apps/project-pages-hub/llms.txt _user_site/llms.txt
           cp apps/tribute-dashboard/matrix.html _user_site/matrix/index.html
           cp apps/tribute-dashboard/matrix.md _user_site/matrix/index.md
           cp apps/tribute-dashboard/dashboard.css _user_site/matrix/dashboard.css
@@ -244,10 +246,9 @@ jobs:
           # keep_files:true on the publish step overlays the artifact but
           # never deletes: files removed from apps/tribute-dashboard kept
           # serving forever (the queue-feed.json orphan, 2026-11-04).
-          # The workflow owns exactly three landing subtrees; prune any
-          # file in them that the just-published artifact does not carry.
-          # Everything else in the landing repo (marketing root,
-          # previews/, project sites) is hand-owned and untouchable.
+          # The workflow owns three landing subtrees and the exact root llms.txt;
+          # prune owned files absent from the just-published artifact.
+          # Every other landing-repo path stays hand-owned.
           # Credential: the publish step's own proven chain (it writes
           # this same repo every run) — secrets.PAT_TOKEN alone died on
           # the first git-data call in-job (Repair 2026-11-04: its scope
@@ -261,7 +262,8 @@ jobs:
           TOK = os.environ["PAT_TOKEN"]
           print("prune token present:", bool(TOK), "length:", len(TOK))
           API = "https://api.github.com/repos/timerloggedout-spec/timerloggedout-spec.github.io"
-          OWNED = ("tribute/", "help-wanted/", "matrix/")
+          OWNED_DIRS = ("tribute/", "help-wanted/", "matrix/")
+          OWNED_FILES = {"llms.txt"}
           def call(method, path, body=None):
               req = urllib.request.Request(API + path, method=method,
                   data=json.dumps(body).encode() if body is not None else None,
@@ -285,7 +287,7 @@ jobs:
               tip = ref["object"]["sha"]
               tree = call("GET", f"/git/trees/{tip}?recursive=1")
               orphans = [e["path"] for e in tree["tree"]
-                         if e["type"] == "blob" and e["path"].startswith(OWNED)
+                         if e["type"] == "blob" and (e["path"] in OWNED_FILES or e["path"].startswith(OWNED_DIRS))
                          and e["path"] not in artifact]
               print(f"attempt {attempt}: orphans = {len(orphans)}")
               for p in orphans: print("prune:", p)

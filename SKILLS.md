@@ -72,3 +72,14 @@ Do not treat queued/in-progress as success. Preserve provenance and keep promoti
 - Canonical contract: [`docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md`](docs/ops/REPO-WIDE-LINGUIST-SYGLARY-MANDATE.md).
 - Apply DO-first CAVEMAN-6 and `CHAT := STATE-CHANGE ∨ OVERSIGHT` to repository chat, skills, comments, commits, PRs, issues, and workflow directives.
 - Keep OPERATORS / GLYPHS / CHORDS distinct; resolve chords in named domains; preserve technical literals and approval boundaries.
+
+## Storybook 11 UI workflows
+
+| Need | Skill |
+|------|------|
+| Component discovery, props, and reuse | [`.agents/skills/storybook-11-component-docs/SKILL.md`](.agents/skills/storybook-11-component-docs/SKILL.md) |
+| Component states and interactions | [`.agents/skills/storybook-11-write-stories/SKILL.md`](.agents/skills/storybook-11-write-stories/SKILL.md) |
+| Story and accessibility tests | [`.agents/skills/storybook-11-test-stories/SKILL.md`](.agents/skills/storybook-11-test-stories/SKILL.md) |
+| Curated visible UI review | [`.agents/skills/storybook-11-ui-review/SKILL.md`](.agents/skills/storybook-11-ui-review/SKILL.md) |
+
+Use these skills with an installed Storybook 11 project; follow each skill's setup and approval gates.

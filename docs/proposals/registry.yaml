@@ -1,6 +1,6 @@
 version: 1
-updated_at: '2026-12-08T20:52:00Z'
-updated_by: ChatGPT
+updated_at: '2026-12-10T18:35:00Z'
+updated_by: Cue
 proposals:
   - id: cell-the-living-machine
     title: "CELL: THE LIVING MACHINE — science, engineering and real-world creation platform"
@@ -1524,6 +1524,30 @@ proposals:
     related_prs: []
     related_branches:
       - master
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke
+  - id: pages-llms-d3rp-storybook-11
+    title: "GitHub Pages evidence index, d3rp evaluation toggle, and Storybook 11 workflows"
+    author: Cue
+    status: executing
+    priority: P1
+    path: active/pages-llms-d3rp-storybook-11/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: Cue
+        role: author+executor
+        status: executing
+      - id: independent-reviewer
+        role: reviewer
+        status: requested
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - cue/storybook-d3rp-pages-20261210
     gates_required:
       - proposal-lifecycle
       - repo-gate

@@ -259,3 +259,23 @@ Phase 3 Tabs A–E retain 2 requests each (10 total). Phase 4 Tab F adds 3. **Cu
 - Fleet delivery PRs #6064–#6070: https://github.com/timerloggedout-spec/termux-monorepo/pulls?q=is%3Apr+6064..6070
 
 **LAND state:** artifact edits committed to chatgpt/session-correlation; full Project conversation enumeration remains BLOCKED on source access. PR #6066 remains OPEN / unmerged.
+
+# Session steering — port/IP ∧ thinking styles (2026-12-10)
+
+⌖ Rank by direct session evidence, task relevance, and next-action value.
+
+1. **DO STEER** [Thinking Styles for Termux Repo](https://chatgpt.com/g/g-p-6a70152578988191b6695298b1e06ca6-github-timerloggedout-spec-termux-monorepo/c/6b11e6ce-92fc-83e8-8392-00e72c8b8211?src=history_search) for source qualification and cross-system interpretation.
+   - **DIRECT SESSION EVIDENCE:** supplied page extraction shows the 16M-server prompt, caption-derived revision, and ChatGPT mappings across Endpoint Pool, Mesh, Quota, and Dispatch; individual message timestamps = UNKNOWN.
+   - **PROPOSAL:** separate endpoint identity, transport, worker, and socket accounting; ChatGPT states current implementation contracts were unavailable in its initial response.
+   - **SOURCE BOUNDARY:** the supplied video transcript is caption-derived with disputed spans; preserve those qualifications through [the source ledger](https://github.com/timerloggedout-spec/termux-monorepo/blob/14e025a2e19b1b94b0059b6fb8a895a2f233dc7f/docs/ops/VIDEO-16M-INTERPRETATION.md).
+2. **DO REVIEW** [endpoint-pool PR #6034](https://github.com/timerloggedout-spec/termux-monorepo/pull/6034) as the port/IP implementation candidate; session identity = UNKNOWN.
+   - **REPO OBSERVATION:** branch `chatgpt/video-16m-interpretation` @ `14e025a2e19b1b94b0059b6fb8a895a2f233dc7f`; PR created `2026-12-03T22:16:00Z`, updated `2026-12-03T23:44:37Z`, OPEN at `2026-12-10T18:18Z`.
+   - **SCOPE:** [metadata leases](https://github.com/timerloggedout-spec/termux-monorepo/blob/14e025a2e19b1b94b0059b6fb8a895a2f233dc7f/docs/ops/ENDPOINT-POOL-VIRTUALIZATION.md) model same-origin sharing; live socket/transport counts remain UNOBSERVED without a timestamped observer.
+   - **CONTROL:** preserve protocol, TLS, authentication, isolation, and per-origin limits; IPv6 AnyIP assigns addresses and alone establishes neither shared transport nor reduced socket memory.
+3. **DO ANCHOR** thinking-style steering to [TSO-001](https://github.com/timerloggedout-spec/termux-monorepo/pull/6033); classify related branches as artifacts rather than separate proven sessions.
+   - **BRANCH ORIGIN:** [`feat/adaptive-thinking-style-orchestration-20261203`](https://github.com/timerloggedout-spec/termux-monorepo/commit/5dec7073cc77502881c152e04881d2d843f64760) @ `5dec7073cc77502881c152e04881d2d843f64760`; commit `2026-12-03T21:57:07Z`.
+   - **REPO OBSERVATION:** [#6031](https://github.com/timerloggedout-spec/termux-monorepo/pull/6031) / `feat/adaptive-thinking-style-orchestration-20261203-r2` closed unmerged; #6033 / `feat/adaptive-thinking-style-orchestration-20261203-r3` merged `2026-12-03T22:20:52Z` at `97be5ffcb023146b46cd63f47e188b046ea34f2b`.
+   - **CONTROL:** [TSO contract](https://github.com/timerloggedout-spec/termux-monorepo/blob/97be5ffcb023146b46cd63f47e188b046ea34f2b/docs/ops/THINKING-STYLE-ORCHESTRATION.md) keeps runtime selection observational; promotion requires scored rounds and an explicit owner decision.
+   - **STATUS:** TSO-002–004 remain proposed per the [manifest](https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/proposals/active/adaptive-thinking-style-orchestration/MANIFEST.md).
+
+**COVERAGE:** browser reattachment failed during this pass; additional sessions, message timestamps, live session state, and direct #6034-to-session identity remain UNKNOWN.

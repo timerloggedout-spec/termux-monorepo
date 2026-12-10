@@ -1,23 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-10T19:01:17Z",
+ "generated_at": "2026-12-10T19:10:47Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 8,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-10T18:58:20Z",
+   "queued": 9,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-10T19:10:26Z",
    "by_workflow_queued": {
-    "repo gate": 3,
-    "PR scope guard": 4,
-    "Orchestration Regression Guard": 1
+    "PR scope guard": 6,
+    "repo gate": 3
    }
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -30,44 +29,38 @@
   },
   "4": {
    "tier": 4,
-   "queued": 90,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-10T18:56:49Z",
+   "queued": 88,
+   "in_progress": 18,
+   "oldest_queued_at": "2026-12-10T19:07:15Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 9,
-    "lane events recorder": 28,
-    "DO Statement Style": 7,
-    "PR production ledger": 5,
-    "Gemini review after peers": 3,
-    "Repository development evaluation": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "archwiz dangle check": 2,
-    "Agent PR Jules Handoff": 2,
-    "Lane matrix event-driven inventory": 2,
+    "lane events recorder": 21,
+    "PR production ledger": 6,
     "termux smoke": 3,
+    "Lane matrix event-driven inventory": 3,
+    "Repository development evaluation": 3,
+    "archwiz dangle check": 2,
+    "Sweep Accountability": 6,
     "Agent Readability Source Contract": 2,
     "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "Action Effectiveness Ledger": 3,
+    "Action Effectiveness Ledger": 6,
     "Context Relationship + Lead/Lag Audit": 3,
-    "Peer review orchestrator": 2,
-    "Sweep Accountability": 2,
-    "Flywheel adapter validation": 1,
-    "graph-matrix-probe": 1,
-    "Flywheel first-ACK shared promoter": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "que-cadence-kick": 1,
-    "flywheel-comms-feed": 1,
-    "Foresight Evidence Spine": 1,
-    "hitl-control-plane-verify": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "PR evidence evaluation": 1
+    "Agent PR Jules Handoff": 3,
+    "DO Statement Style": 6,
+    "PR Change Effectiveness Ledger": 3,
+    "PR evidence evaluation": 3,
+    "Peer review orchestrator": 3,
+    "Workflow Surface Policy": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "Agent Throughput Evidence": 7,
+    "delphi-rfp-feed-collect": 1,
+    "Reviewer metrics collect": 1,
+    "Issue Observatory \u2014 similarity, refinement, lifecycle evidence": 1
    }
   }
  },
  "totals": {
-  "queued": 98,
-  "in_progress": 19
+  "queued": 97,
+  "in_progress": 20
  },
  "wedged_ancient": [],
  "wedged_excluded_from_counts": true,
@@ -75,12 +68,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 9,
-   "2": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 10,
-  "default_t4": 107,
+  "explicit_total": 11,
+  "default_t4": 106,
   "unmatched": 0,
   "ancient_excluded": 0,
   "operator_excluded": 0

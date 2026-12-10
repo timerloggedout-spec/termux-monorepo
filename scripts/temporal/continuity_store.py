@@ -250,7 +250,7 @@ def branch_head(api: GitHubAPI, repo: str, branch: str) -> str:
     response = api.json("GET", f"repos/{repo}/git/ref/heads/{branch}")
     sha = response.get("object", {}).get("sha")
     if not isinstance(sha, str) or not SHA256_RE.fullmatch(sha):
-        # Git commit ids are currently 40 hex characters (Git SHA-1), not payload hashes.
+        # Keep commit identifiers separate from payload SHA-256 digests.
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40,64}", sha):
             raise ContinuityError("store branch head could not be verified")
     return sha

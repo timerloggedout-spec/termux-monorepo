@@ -58,23 +58,37 @@ function eventTimeline(events,w=860,h=74){
 function validPublicCounterRow(r){
   const rd=r&&r.readings,counter=rd&&rd.public_counter;
   const counterKeys=counter&&typeof counter==='object'?Object.keys(counter).sort().join(','):'';
-  const age=rd&&rd.observed_at?Date.now()-Date.parse(rd.observed_at):Infinity;
+  const source=rd&&rd.source,sourceKeys=source&&typeof source==='object'?Object.keys(source).sort().join(','):'';
+  const start=rd&&rd.window_start?Date.parse(rd.window_start):NaN;
+  const end=rd&&rd.window_end?Date.parse(rd.window_end):NaN;
+  const observed=rd&&rd.observed_at?Date.parse(rd.observed_at):NaN;
+  const validUntil=rd&&rd.valid_until?Date.parse(rd.valid_until):NaN;
   return r&&r.id==='openrouter.free_models'&&r.provider==='openrouter'
     &&counterKeys==='account_identity_status,key,reset,scope,unit,window'
     &&counter.key==='free_model_daily_requests'&&counter.unit==='requests'
     &&counter.window==='daily UTC'&&counter.reset==='UTC midnight'
     &&counter.scope==='credential-selected-key'&&counter.account_identity_status==='unverified'
+    &&sourceKeys==='endpoint,method,read_only'
+    &&source.endpoint==='https://openrouter.ai/api/v1/key'&&source.method==='GET'&&source.read_only===true
+    &&['fresh','stale'].includes(rd.status)&&rd.unit==='requests'
     &&rd.reset==='UTC midnight'&&rd.horizon==='H0'&&rd.evidence_status==='confirmed'
     &&Number.isInteger(rd.used)&&Number.isInteger(rd.limit)&&Number.isInteger(rd.remaining)
     &&rd.used>=0&&rd.limit>=0&&rd.remaining>=0&&rd.used<=rd.limit
-    &&rd.remaining<=rd.limit&&rd.used+rd.remaining===rd.limit&&age>=0&&age<=900000;
+    &&rd.remaining<=rd.limit&&rd.used+rd.remaining===rd.limit
+    &&Number.isFinite(start)&&Number.isFinite(end)&&Number.isFinite(observed)&&Number.isFinite(validUntil)
+    &&start%86400000===0&&end-start===86400000&&start<=observed&&observed<end
+    &&observed<validUntil&&validUntil<=end&&observed<=Date.now()+60000;
+}
+function freshPublicCounterRow(r){
+  const rd=r&&r.readings,age=rd&&rd.observed_at?Date.now()-Date.parse(rd.observed_at):Infinity;
+  return validPublicCounterRow(r)&&rd.status==='fresh'&&age>=0&&age<=3600000&&Date.now()<Date.parse(rd.valid_until);
 }
 function recordRow(r){
   const rd=r.readings;
   const counter=rd&&rd.public_counter;
-  const validCounter=validPublicCounterRow(r);
+  const validCounter=validPublicCounterRow(r),freshCounter=validCounter&&freshPublicCounterRow(r);
   const counterLine=validCounter
-    ?'<br><span class="muted">Public counter: '+esc(rd.used)+' used / '+esc(rd.limit)+' limit / '+esc(rd.remaining)+' remaining requests · daily UTC · observed '+esc(rd.observed_at)+' · scope credential-selected-key · account identity unverified · dispatch gate held</span>'
+    ?'<br><span class="muted">'+(freshCounter?'Fresh':'STALE validated')+' public counter: '+esc(rd.used)+' used / '+esc(rd.limit)+' limit / '+esc(rd.remaining)+' remaining '+esc(rd.unit)+' · '+esc(counter.window)+' UTC window '+esc(rd.window_start)+' to '+esc(rd.window_end)+' · observed '+esc(rd.observed_at)+' · valid until '+esc(rd.valid_until)+' · scope '+esc(counter.scope)+' · account identity '+esc(counter.account_identity_status)+' · dispatch gate held</span>'
     :(counter?'<br><span class="muted">OpenRouter counter hidden: missing, stale, or invalid scope/value evidence · dispatch gate held</span>':'');
   return '<div class="rec"><strong>'+esc(r.provider||r.id)+'</strong><span class="muted"> · '+esc(r.metric||'')+'</span><br><span class="muted">'
     +(r.limit!=null?('limit '+esc(r.limit)+' '+esc(r.unit||'')+' · '):'')+esc(r.window||'')+(rd?(' · reading: '+esc(rd.status||'unknown')):'')+'</span>'
@@ -86,8 +100,11 @@ function openrouterCounterSummary(feed){
   const records=(feed.providers||[]).flatMap(p=>p.records||[]);
   const current=records.find(r=>r.id==='openrouter.free_models'&&r.provider==='openrouter');
   const rd=current&&current.readings;
-  const currentText=validPublicCounterRow(current)
-    ?'Fresh public counter: '+rd.used+' used / '+rd.limit+' limit / '+rd.remaining+' remaining requests · observed '+rd.observed_at+' · daily UTC · credential-selected-key scope; account identity unverified.'
+  const counter=rd&&rd.public_counter,validCounter=validPublicCounterRow(current),freshCounter=validCounter&&freshPublicCounterRow(current);
+  const currentText=freshCounter
+    ?'Fresh public counter: '+rd.used+' used / '+rd.limit+' limit / '+rd.remaining+' remaining '+rd.unit+' · observed '+rd.observed_at+' · UTC window '+rd.window_start+' to '+rd.window_end+' · valid until '+rd.valid_until+' · '+counter.scope+' scope; account identity '+counter.account_identity_status+'.'
+    :validCounter
+      ?'Stale validated public counter: '+rd.used+' used / '+rd.limit+' limit / '+rd.remaining+' remaining '+rd.unit+' · observed '+rd.observed_at+' · UTC window '+rd.window_start+' to '+rd.window_end+' · validity ended '+rd.valid_until+' · '+counter.scope+' scope; account identity '+counter.account_identity_status+'. Not current quota.'
     :'No fresh, validated public counter is present in this feed.';
   const hist=((feed.quota_counter_reconciliation||{}).historical_provider_observation)||{};
   const historicalValid=hist.evidence_kind==='documented_historical_provider_observation'

@@ -3,6 +3,7 @@ import csv
 import importlib.util
 import json
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -10,12 +11,78 @@ SPEC = importlib.util.spec_from_file_location(
 FEED_BUILDER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(FEED_BUILDER)
 build = FEED_BUILDER.build
+from scripts.ops.provider_quota_attestation import mapping_sha256
+from scripts.provider_quota_scope import credential_scope_ref
+from tests.provider_quota_attestation_test_support import sign_records
 
 
 def _write_json(root, relative, value):
     path = root / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value))
+
+
+def _counter_fixture_root(root, unit):
+    _write_json(root, "ops/quota/registry.json", {"services": [
+        {"id": "openrouter.free_models", "lane": "model",
+         "provider": "openrouter", "metric": "free-model daily requests",
+         "limit": None, "documented_tier_limit": "50/day", "unit": unit,
+         "window": "daily UTC", "reset": "UTC midnight",
+         "source": "https://openrouter.ai/docs"},
+        {"id": "openrouter.key", "lane": "model-observation",
+         "provider": "openrouter",
+         "live": "GET https://openrouter.ai/api/v1/key"},
+    ]})
+    endpoint_path = root / "ops/quota/endpoints-db.csv"
+    endpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    endpoint_path.write_text(
+        "provider,model,source,probe_ok,endpoint_url,auth,quota_record,"
+        "limit,window,limit_diagnostic\n", encoding="utf-8")
+    _write_json(root, "ops/telemetry/integration-observability-index.json", {})
+
+
+def _write_signed_key_counter(root, *, now=None, used=12, limit=73,
+                              valid_until=None, source=None,
+                              scope="credential-key-daily",
+                              account_ref=None):
+    now = now or datetime.now(timezone.utc)
+    start = datetime(now.year, now.month, now.day, tzinfo=timezone.utc)
+    end = start + timedelta(days=1)
+    credential_ref = credential_scope_ref("synthetic-openrouter-test-key")
+    valid_until = valid_until or (now + timedelta(minutes=5))
+    record = {
+        "record_type": "provider-key-counter/v1",
+        "provider": "openrouter", "service_id": "openrouter.key",
+        "account_identity_status": "unverified",
+        "account_or_project_ref": account_ref,
+        "credential_scope_algorithm": "hmac-sha256-v1",
+        "credential_scope_ref": credential_ref,
+        "observed_at": now.isoformat().replace("+00:00", "Z"),
+        "valid_until": valid_until.isoformat().replace("+00:00", "Z"),
+        "source": source or {
+            "type": "provider-origin", "provider": "openrouter",
+            "ref": "https://openrouter.ai/api/v1/key",
+            "origin_host": "openrouter.ai", "method": "GET",
+            "read_only": True, "status_code": 200,
+            "response_sha256": "a" * 64,
+        },
+        "counter_observation": {
+            "key": "free_model_daily_requests", "used": used,
+            "limit": limit, "remaining": limit - used, "unit": "requests",
+            "scope": scope,
+            "window_start": start.isoformat().replace("+00:00", "Z"),
+            "window_end": end.isoformat().replace("+00:00", "Z"),
+            "local_ledger": {
+                "coverage": "incomplete",
+                "account_use_scope": "credential-scope",
+                "credential_scope_ref": credential_ref,
+                "sources": [],
+            },
+        },
+    }
+    _write_json(root, "ops/quota/provider-quota-proof.json",
+                sign_records([record], mapping_digests=mapping_sha256(root)))
+    return credential_ref
 
 
 def test_mapping_alone_does_not_qualify_dispatchability(tmp_path):
@@ -76,21 +143,14 @@ def test_mapping_alone_does_not_qualify_dispatchability(tmp_path):
     assert growth["historical"]["api_verified_families"] == 0
 
 
-def test_openrouter_public_counter_flows_without_changing_denominators(tmp_path):
+def test_unsigned_openrouter_status_counter_is_ignored(tmp_path):
     unit = "requests/day (dynamic tier; endpoint supplies limit)"
-    _write_json(tmp_path, "ops/quota/registry.json", {
-        "services": [{
-            "id": "openrouter.free_models", "lane": "model",
-            "provider": "openrouter", "metric": "free-model daily requests",
-            "limit": None, "unit": unit, "window": "daily UTC",
-            "reset": "UTC midnight", "source": "https://openrouter.ai/docs",
-        }],
-    })
+    _counter_fixture_root(tmp_path, unit)
     _write_json(tmp_path, "docs/ops/generated/quota-status.json", {
         "schema": "quota.readings.v2",
         "generated_at": "2026-12-10T12:00:00Z",
         "readings": [{
-            "resource_id": "openrouter.free_models", "status": "unknown",
+            "resource_id": "openrouter.free_models", "status": "confirmed",
             "used": 12, "limit": 50, "remaining": 38, "unit": unit,
             "reset": "UTC midnight", "evidence_status": "confirmed",
             "horizon": "H0", "observed_at": "2026-12-10T12:00:00Z",
@@ -100,33 +160,89 @@ def test_openrouter_public_counter_flows_without_changing_denominators(tmp_path)
                 "scope": "credential-selected-key",
                 "account_identity_status": "unverified",
             },
+            "account_ref": "PRIVATE-ACCOUNT-CANARY",
+            "api_key": "PRIVATE-KEY-CANARY",
         }],
     })
 
     feed = build(tmp_path)
     record = feed["providers"][0]["records"][0]
     assert record["id"] == "openrouter.free_models"
-    assert record["readings"]["used"] == 12
-    assert record["readings"]["limit"] == 50
-    assert record["readings"]["remaining"] == 38
-    assert record["readings"]["unit"] == unit
-    assert record["readings"]["public_counter"] == {
-        "key": "free_model_daily_requests", "unit": "requests",
-        "window": "daily UTC", "reset": "UTC midnight",
-        "scope": "credential-selected-key",
-        "account_identity_status": "unverified",
-    }
-    assert record["populated"] is True
+    assert record["limit"] is None
+    assert record["readings"]["status"] == "missing"
+    assert record["readings"]["used"] is None
+    assert record["readings"]["limit"] is None
+    assert record["readings"]["remaining"] is None
+    assert record["readings"]["public_counter"] is None
+    assert record["readings"]["observed_at"] is None
+    assert record["populated"] is False
+    serialized = json.dumps(feed)
+    assert "PRIVATE-ACCOUNT-CANARY" not in serialized
+    assert "PRIVATE-KEY-CANARY" not in serialized
+    assert feed["quota_counter_reconciliation"]["public_projection"][
+        "status"] == "missing"
     assert feed["summary"]["service_denominators"][
-        "authoritative_registry"]["service_rows"] == 1
+        "authoritative_registry"]["service_rows"] == 2
     assert feed["summary"]["service_denominators"][
         "quota_feed_model_records"] == 1
     assert feed["summary"]["service_denominators"][
         "endpoint_database"]["rows"] == 0
     assert feed["summary"]["catalogue_growth"][
         "dispatchable"]["qualified_routes"] == 0
-    assert feed["quota_counter_reconciliation"][
-        "public_projection"]["used"] is None
+
+
+def test_verified_public_handoff_flows_without_changing_denominators(tmp_path):
+    unit = "requests/day (dynamic tier; endpoint supplies limit)"
+    _counter_fixture_root(tmp_path, unit)
+    now = datetime.now(timezone.utc)
+    credential_ref = _write_signed_key_counter(tmp_path, now=now)
+    _write_json(tmp_path, "docs/ops/generated/quota-status.json", {
+        "schema": "quota.readings.v2", "generated_at": now.isoformat(),
+        "readings": [{
+            "resource_id": "openrouter.free_models", "status": "unknown",
+            "used": 41, "limit": 50, "remaining": 9,
+            "unit": unit, "public_counter": {"scope": "forged"},
+        }],
+    })
+
+    feed = build(tmp_path)
+    record = feed["providers"][0]["records"][0]
+    reading = record["readings"]
+    assert record["id"] == "openrouter.free_models"
+    assert record["limit"] is None  # static 50/day cap is not the live counter
+    assert (reading["used"], reading["limit"], reading["remaining"]) == (
+        12, 73, 61)
+    assert reading["unit"] == "requests"
+    assert reading["status"] == "fresh"
+    assert reading["window_start"].endswith("T00:00:00Z")
+    assert reading["window_end"].endswith("T00:00:00Z")
+    assert reading["valid_until"] > reading["observed_at"]
+    assert reading["public_counter"] == {
+        "key": "free_model_daily_requests", "unit": "requests",
+        "window": "daily UTC", "reset": "UTC midnight",
+        "scope": "credential-selected-key",
+        "account_identity_status": "unverified",
+    }
+    assert reading["source"] == {
+        "endpoint": "https://openrouter.ai/api/v1/key",
+        "method": "GET", "read_only": True,
+    }
+    assert record["populated"] is True
+    comparison = feed["quota_counter_reconciliation"]["comparison"]
+    assert comparison["status"] == "not_comparable"
+    assert "used" not in comparison["provider_observation"]
+    assert feed["summary"]["service_denominators"][
+        "authoritative_registry"]["service_rows"] == 2
+    assert feed["summary"]["service_denominators"][
+        "quota_feed_model_records"] == 1
+    assert feed["summary"]["service_denominators"][
+        "endpoint_database"]["rows"] == 0
+    serialized = json.dumps(feed)
+    assert credential_ref not in serialized
+    assert "synthetic-openrouter-test-key" not in serialized
+    assert "a" * 64 not in serialized
+    assert "PRIVATE-KEY-CANARY" not in serialized
+    assert "PRIVATE-ACCOUNT-CANARY" not in serialized
 
 
 def test_duplicate_usage_keys_keep_axis_metric_unit_and_provenance(tmp_path):

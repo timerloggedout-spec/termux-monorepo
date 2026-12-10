@@ -24,10 +24,12 @@ except ModuleNotFoundError:
     from scripts.provider_quota_scope import valid_credential_scope_ref
 
 SCHEMA = "quota.counter-reconciliation/v1"
+PUBLIC_COUNTER_SCHEMA = "quota.public-openrouter-counter/v1"
 COUNTER_KEY = "free_model_daily_requests"
 NON_FREE_COST_CLASSES = {"free-credit", "metered", "funded-out", "card-gated"}
 PROOF_PATH = "ops/quota/provider-quota-proof.json"
 PROOF_BUNDLE_PATH = "ops/quota/provider-quota-proof.sigstore.jsonl"
+OPENROUTER_KEY_SOURCE = "https://openrouter.ai/api/v1/key"
 MAX_AGE_SECONDS = 60 * 60
 LOCAL_SOURCES = [
     "ops/3l0/intake.jsonl",
@@ -56,6 +58,33 @@ def _age_status(observed_at, now):
     if age > MAX_AGE_SECONDS:
         return "stale", age
     return "available", age
+
+
+def _public_counter_handoff(record, counter, *, status):
+    """Return only public-eligible fields from a verified key-counter record."""
+    return {
+        "schema": PUBLIC_COUNTER_SCHEMA,
+        "status": status,
+        "provider": "openrouter",
+        "counter_key": COUNTER_KEY,
+        "used": counter["used"],
+        "limit": counter["limit"],
+        "remaining": counter["remaining"],
+        "unit": "requests",
+        "window": "daily UTC",
+        "window_start": counter["window_start"],
+        "window_end": counter["window_end"],
+        "reset": "UTC midnight",
+        "observed_at": record["observed_at"],
+        "valid_until": record["valid_until"],
+        "scope": "credential-selected-key",
+        "account_identity_status": "unverified",
+        "source": {
+            "endpoint": OPENROUTER_KEY_SOURCE,
+            "method": "GET",
+            "read_only": True,
+        },
+    }
 
 
 def _read_records(root):
@@ -357,10 +386,15 @@ def _provider_observation(root, now, proof_path=None, proof_bundle_path=None):
     if age_status == "not_comparable":
         return {"status": age_status, "reason": "provider observation clock is invalid",
                 "source": PROOF_PATH}, None
+    handoff_status = ("stale" if age_status == "stale" or now >= valid_until
+                      else "fresh")
+    public_handoff = (_public_counter_handoff(
+        record, counter, status=handoff_status) if credential_scoped else None)
     if age_status == "stale" or now >= valid_until:
         return {"status": "stale", "reason": "provider counter observation is stale",
                 "source": PROOF_PATH,
-                "observed_at": record.get("observed_at")}, None
+                "observed_at": record.get("observed_at"),
+                "public_counter_handoff": public_handoff}, None
 
     local_ledger = counter.get("local_ledger")
     covered_sources = (local_ledger.get("sources")
@@ -380,10 +414,13 @@ def _provider_observation(root, now, proof_path=None, proof_bundle_path=None):
     if not complete:
         return {"status": "not_comparable",
                 "reason": "signed evidence does not establish complete matching local receipt coverage",
-                "source": PROOF_PATH}, None
+                "source": PROOF_PATH,
+                "observed_at": record.get("observed_at"),
+                "public_counter_handoff": public_handoff}, None
     return {
         "status": "available", "reason": None, "source": PROOF_PATH,
         "observed_at": record.get("observed_at"),
+        "public_counter_handoff": public_handoff,
         "account_ref": account_ref,
         "credential_scope_ref": credential_ref,
         "used": counter["used"], "limit": counter["limit"],
@@ -575,22 +612,31 @@ def build(root, now=None):
                   else "mismatch")
         reason = None
 
-    status_doc = {}
-    status_path = root / "docs/ops/generated/quota-status.json"
-    if status_path.is_file():
-        try:
-            status_doc = json.loads(status_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, json.JSONDecodeError):
-            status_doc = {}
-    projection = next((row for row in status_doc.get("readings", [])
-                       if row.get("resource_id") == "openrouter.key"), None)
-    projection_state = "missing"
-    projection_at = None
-    if projection:
-        projection_at = projection.get("observed_at") or status_doc.get("generated_at")
-        projection_state, _ = _age_status(projection_at, now)
-        if projection_state == "available":
-            projection_state = "missing"
+    public_projection = provider.get("public_counter_handoff")
+    if not isinstance(public_projection, dict):
+        public_status = ("missing" if provider.get("status") == "missing"
+                         else "not_comparable")
+        public_projection = {
+            "schema": PUBLIC_COUNTER_SCHEMA,
+            "status": public_status,
+            "provider": "openrouter",
+            "counter_key": COUNTER_KEY,
+            "used": None, "limit": None, "remaining": None,
+            "unit": "requests",
+            "window": "daily UTC",
+            "window_start": None, "window_end": None,
+            "reset": "UTC midnight",
+            "observed_at": None, "valid_until": None,
+            "scope": None, "account_identity_status": None,
+            "source": {
+                "proof_path": PROOF_PATH,
+                "endpoint": OPENROUTER_KEY_SOURCE,
+                "method": "GET",
+                "read_only": True,
+            },
+            "note": (provider.get("reason")
+                     or "No validated credential-selected-key handoff is available."),
+        }
     historical = _historical_observation(root, now)
 
     # Do not serialize account aliases, live counter values, local totals, or deltas.
@@ -624,8 +670,14 @@ def build(root, now=None):
                 "separate exact provider × model × account and $0 evidence for dispatch admission",
             ],
             "redacted_fields": [
-                "account reference", "provider used/limit/remaining",
-                "local request count", "difference",
+                "account reference and aliases", "opaque credential scope reference",
+                "signature, raw proof, and response digest", "local request count",
+                "difference", "monetary signals",
+            ],
+            "publicly_projected_fields": [
+                "verified OpenRouter used/limit/remaining as requests",
+                "UTC daily window and reset", "observed_at and valid_until",
+                "credential-selected-key scope; account identity unverified",
             ],
         },
         "comparison": {
@@ -645,13 +697,7 @@ def build(root, now=None):
             ],
         },
         "historical_dual_ledger": _historical_dual_ledger(root),
-        "public_projection": {
-            "status": projection_state,
-            "observed_at": projection_at,
-            "used": None, "limit": None, "remaining": None,
-            "source": "docs/ops/generated/quota-status.json#openrouter.key",
-            "note": "Public projection withholds account counter values; it is not a provider-counter observation.",
-        },
+        "public_projection": public_projection,
         "historical_provider_observation": historical,
     }
     return result

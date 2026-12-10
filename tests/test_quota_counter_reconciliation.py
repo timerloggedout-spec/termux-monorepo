@@ -144,7 +144,7 @@ def test_current_repository_has_missing_counter_and_no_comparison():
     assert comparison["provider_observation"]["status"] == "missing"
     assert comparison["local_receipts"]["status"] == "available"
     assert comparison["difference"] is None
-    assert view["public_projection"]["status"] == "stale"
+    assert view["public_projection"]["status"] == "missing"
     assert view["public_projection"]["used"] is None
     assert view["public_projection"]["limit"] is None
     assert view["public_projection"]["remaining"] is None
@@ -169,7 +169,7 @@ def test_fresh_signed_complete_same_scope_counter_matches_local_receipts(tmp_pat
     assert comparison["provider_observation"]["status"] == "available"
     assert comparison["local_receipts"]["status"] == "available"
     assert comparison["difference"] is None
-    assert "account reference" in view["policy"]["redacted_fields"]
+    assert "account reference and aliases" in view["policy"]["redacted_fields"]
     assert "used" not in comparison["provider_observation"]
     assert "account_ref" not in json.dumps(view)
 
@@ -261,8 +261,20 @@ def test_key_scoped_daily_counter_matches_only_the_same_opaque_fingerprint(tmp_p
     assert comparison["status"] == "match"
     assert comparison["provider_observation"]["status"] == "available"
     assert comparison["local_receipts"]["status"] == "available"
+    handoff = view["public_projection"]
+    assert handoff["schema"] == reconciliation.PUBLIC_COUNTER_SCHEMA
+    assert handoff["status"] == "fresh"
+    assert (handoff["used"], handoff["limit"], handoff["remaining"]) == (
+        1, 50, 49)
+    assert handoff["scope"] == "credential-selected-key"
+    assert handoff["account_identity_status"] == "unverified"
+    assert handoff["source"] == {
+        "endpoint": "https://openrouter.ai/api/v1/key",
+        "method": "GET", "read_only": True,
+    }
     assert "credential_scope_ref" not in json.dumps(view)
     assert "account_ref" not in json.dumps(view)
+    assert KEY_SCOPE not in json.dumps(view)
     assert comparison["difference"] is None
 
 
@@ -295,6 +307,8 @@ def test_key_scoped_counter_rejects_account_identity_conflation(tmp_path):
     view = reconciliation.build(root, NOW)
     assert view["comparison"]["status"] == "not_comparable"
     assert "conflated with account identity" in view["comparison"]["reason"]
+    assert view["public_projection"]["status"] == "not_comparable"
+    assert view["public_projection"]["used"] is None
 
 
 def test_key_scoped_counter_rejects_unrecognized_fingerprint_algorithm(tmp_path):
@@ -325,3 +339,53 @@ def test_signed_complete_claim_does_not_hide_unbound_duplicate_receipt(tmp_path)
     assert view["comparison"]["status"] == "not_comparable"
     assert view["comparison"]["local_receipts"]["status"] == "not_comparable"
     assert "conflicting identity" in view["comparison"]["local_receipts"]["reason"]
+
+
+def test_stale_signed_key_handoff_keeps_values_and_explicit_timestamps(tmp_path):
+    root = _fixture_root(tmp_path)
+    record = _signed_key_counter(root, used=4)
+    record["observed_at"] = "2026-12-10T09:00:00Z"
+    record["valid_until"] = "2026-12-10T09:55:00Z"
+    envelope = sign_records([record], mapping_digests=mapping_sha256(root))
+    _write_json(root / reconciliation.PROOF_PATH, envelope)
+
+    view = reconciliation.build(root, NOW)
+    handoff = view["public_projection"]
+    assert handoff["status"] == "stale"
+    assert (handoff["used"], handoff["limit"], handoff["remaining"]) == (
+        4, 50, 46)
+    assert handoff["observed_at"] == "2026-12-10T09:00:00Z"
+    assert handoff["valid_until"] == "2026-12-10T09:55:00Z"
+    assert view["comparison"]["status"] == "stale"
+    assert KEY_SCOPE not in json.dumps(view)
+
+
+def test_malformed_signed_counter_never_becomes_a_public_handoff(tmp_path):
+    root = _fixture_root(tmp_path)
+    record = _signed_key_counter(root, used=1)
+    record["counter_observation"]["remaining"] = 40
+    _write_json(root / reconciliation.PROOF_PATH, sign_records(
+        [record], mapping_digests=mapping_sha256(root)))
+
+    view = reconciliation.build(root, NOW)
+    assert view["public_projection"]["status"] == "not_comparable"
+    assert view["public_projection"]["used"] is None
+    assert view["comparison"]["provider_observation"]["status"] == (
+        "not_comparable")
+
+
+def test_unsigned_quota_status_counter_is_not_a_public_handoff(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_json(root / "docs/ops/generated/quota-status.json", {
+        "generated_at": NOW.isoformat(),
+        "readings": [{
+            "resource_id": "openrouter.key", "status": "confirmed",
+            "used": 12, "limit": 50, "remaining": 38,
+            "public_counter": {"scope": "credential-selected-key"},
+        }],
+    })
+
+    view = reconciliation.build(root, NOW)
+    assert view["public_projection"]["status"] == "missing"
+    assert view["public_projection"]["used"] is None
+    assert "12" not in json.dumps(view["public_projection"])

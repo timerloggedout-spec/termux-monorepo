@@ -92,35 +92,47 @@ def test_swarm_dashboard_labels_public_counter_scope_and_gate():
     html = (ROOT / "apps/tribute-dashboard/quota-swarm.html").read_text()
     feed_path = ROOT / "apps/tribute-dashboard/data/swarm-feed.json"
     assert (ROOT / "ops/quota/swarm-feed.json").read_bytes() == feed_path.read_bytes()
-    assert "Public counter: " in html
+    assert "Fresh public counter: " in html and "STALE validated" in html
     assert "rd.remaining" in html and "counter.window" in html
+    assert "rd.window_start" in html and "rd.window_end" in html
+    assert "rd.valid_until" in html and "freshPublicCounterRow" in html
     assert "counter.scope" in html and "counter.account_identity_status" in html
     assert "dispatch gate held" in html
 
     helpers = [re.search(pattern, html, re.S).group(0) for pattern in (
         r"function validPublicCounterRow\(r\)\{.*?\n\}",
+        r"function freshPublicCounterRow\(r\)\{.*?\n\}",
         r"function recordRow\(r\)\{.*?\n\}",
         r"function openrouterCounterSummary\(feed\)\{.*?\n\}",
     )]
     source = "\n".join(helpers)
     script = r"""
 const assert=require('node:assert/strict');
-const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const api=(new Function('esc',process.argv[1]+';return {recordRow,openrouterCounterSummary};'))(esc);
 const {recordRow,openrouterCounterSummary}=api;
 const now=Date.now();
 const counter={key:'free_model_daily_requests',unit:'requests',window:'daily UTC',
  reset:'UTC midnight',scope:'credential-selected-key',account_identity_status:'unverified'};
-const row=observed_at=>({id:'openrouter.free_models',provider:'openrouter',
- readings:{used:12,limit:50,remaining:38,unit:'requests/day',reset:'UTC midnight',
-  horizon:'H0',evidence_status:'confirmed',observed_at,public_counter:counter}});
-const fresh=recordRow(row(new Date(now-60000).toISOString()));
+const row=observed_at=>{
+ const observed=Date.parse(observed_at),start=new Date(observed),startMs=(()=>{start.setUTCHours(0,0,0,0);return start.getTime()})(),end=new Date(startMs+86400000);
+ const validUntil=new Date(Math.min(observed+10*60*1000,end.getTime()));
+ return {id:'openrouter.free_models',provider:'openrouter',readings:{
+  status:Date.now()-observed>15*60*1000?'stale':'fresh',used:12,limit:50,remaining:38,
+  unit:'requests',reset:'UTC midnight',horizon:'H0',evidence_status:'confirmed',observed_at,
+  window_start:new Date(startMs).toISOString(),window_end:end.toISOString(),
+  valid_until:validUntil.toISOString(),
+  source:{endpoint:'https://openrouter.ai/api/v1/key',method:'GET',read_only:true},
+  public_counter:counter}};
+};
+const fresh=recordRow(row(new Date(now-30000).toISOString()));
 assert(fresh.includes('12 used / 50 limit / 38 remaining requests'));
 assert(fresh.includes('credential-selected-key')&&fresh.includes('account identity unverified'));
+assert(fresh.includes('UTC window')&&fresh.includes('valid until'));
 assert(fresh.includes('dispatch gate held'));
 const stale=recordRow(row(new Date(now-16*60*1000).toISOString()));
-assert(!stale.includes('12 used / 50 limit'));
-assert(stale.includes('counter hidden'));
+assert(stale.includes('12 used / 50 limit'));
+assert(stale.includes('STALE validated')&&stale.includes('observed')&&stale.includes('valid until'));
 const malformed=row(new Date(now-60000).toISOString());
 malformed.readings.public_counter={...counter,account_ref:'private-canary'};
 const rejected=recordRow(malformed);
@@ -136,6 +148,7 @@ const feed={providers:[{provider:'openrouter',records:[{
  comparison:{status:'missing'}}};
 const summary=openrouterCounterSummary(feed);
 assert(summary.includes('Fresh public counter: 12 used / 50 limit / 38 remaining'));
+assert(summary.includes('UTC window')&&summary.includes('valid until'));
 assert(summary.includes('Historical only: 3 used / 50 limit / 47 remaining'));
 assert(summary.includes('2026-11-01T01:26Z')&&summary.includes('Not current quota proof.'));
 assert(summary.includes('account identity unverified'));
@@ -148,6 +161,11 @@ const actual=openrouterCounterSummary(require(process.argv[2]));
 assert(actual.includes('No fresh, validated public counter is present in this feed.'));
 assert(actual.includes('Historical only: 3 used / 50 limit / 47 remaining'));
 assert(actual.includes('2026-11-01T01:26Z')&&actual.includes('Signed provider counter proof is missing'));
+const staleFeed={providers:[{provider:'openrouter',records:[row(new Date(now-16*60*1000).toISOString())]}],
+ quota_counter_reconciliation:{historical_provider_observation:historical,comparison:{status:'stale'}}};
+const staleSummary=openrouterCounterSummary(staleFeed);
+assert(staleSummary.includes('Stale validated public counter: 12 used / 50 limit / 38 remaining'));
+assert(staleSummary.includes('Not current quota.'));
 """
     subprocess.run(["node", "-e", script, source, str(feed_path)], check=True)
 

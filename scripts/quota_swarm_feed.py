@@ -23,12 +23,15 @@ import ast
 import csv
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.quota_counter_reconciliation import build as build_counter_reconciliation
+from scripts.quota_counter_reconciliation import (
+    PUBLIC_COUNTER_SCHEMA,
+    build as build_counter_reconciliation,
+)
 
 OWNER_CORRECTED_REGISTRY_COUNT = 172
 
@@ -112,6 +115,101 @@ HISTORICAL_OPERATIONAL_SNAPSHOTS = [
 def load(root, rel):
     p = Path(root) / rel
     return json.loads(p.read_text()) if p.exists() else None
+
+
+def _parse_counter_timestamp(value):
+    if not isinstance(value, str) or not value:
+        raise ValueError("timestamp missing")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError("timestamp timezone missing")
+    return parsed.astimezone(timezone.utc)
+
+
+def _openrouter_reading(handoff):
+    """Project only the exact verified public-counter handoff contract."""
+    expected = {
+        "schema", "status", "provider", "counter_key", "used", "limit",
+        "remaining", "unit", "window", "window_start", "window_end",
+        "reset", "observed_at", "valid_until", "scope",
+        "account_identity_status", "source",
+    }
+    try:
+        if (not isinstance(handoff, dict) or set(handoff) != expected
+                or handoff.get("schema") != PUBLIC_COUNTER_SCHEMA
+                or handoff.get("status") not in ("fresh", "stale")
+                or handoff.get("provider") != "openrouter"
+                or handoff.get("counter_key") != "free_model_daily_requests"
+                or handoff.get("unit") != "requests"
+                or handoff.get("window") != "daily UTC"
+                or handoff.get("reset") != "UTC midnight"
+                or handoff.get("scope") != "credential-selected-key"
+                or handoff.get("account_identity_status") != "unverified"):
+            raise ValueError("handoff metadata invalid")
+        source = handoff.get("source")
+        if (not isinstance(source, dict)
+                or set(source) != {"endpoint", "method", "read_only"}
+                or source.get("endpoint") != "https://openrouter.ai/api/v1/key"
+                or source.get("method") != "GET"
+                or source.get("read_only") is not True):
+            raise ValueError("handoff source invalid")
+        counts = (handoff.get("used"), handoff.get("limit"),
+                  handoff.get("remaining"))
+        if (any(type(value) is not int or value < 0 for value in counts)
+                or counts[0] + counts[2] != counts[1]):
+            raise ValueError("handoff counter invalid")
+        start = _parse_counter_timestamp(handoff.get("window_start"))
+        end = _parse_counter_timestamp(handoff.get("window_end"))
+        observed = _parse_counter_timestamp(handoff.get("observed_at"))
+        valid_until = _parse_counter_timestamp(handoff.get("valid_until"))
+        if (start.hour or start.minute or start.second or start.microsecond
+                or end - start != timedelta(days=1)
+                or end.hour or end.minute or end.second or end.microsecond
+                or not start <= observed < end
+                or not observed < valid_until <= end):
+            raise ValueError("handoff time window invalid")
+    except (TypeError, ValueError, OverflowError):
+        status = (handoff.get("status") if isinstance(handoff, dict) else None)
+        status = "missing" if status == "missing" else "not_comparable"
+        return {
+            "status": status, "used": None, "limit": None,
+            "remaining": None, "unit": "requests", "reset": "UTC midnight",
+            "public_counter": None, "note": (
+                "No validated, public-eligible read-only OpenRouter counter handoff."),
+            "evidence_status": None, "horizon": None, "observed_at": None,
+            "window_start": None, "window_end": None, "valid_until": None,
+            "source": None,
+        }
+    return {
+        "status": handoff["status"],
+        "used": handoff["used"], "limit": handoff["limit"],
+        "remaining": handoff["remaining"], "unit": "requests",
+        "reset": "UTC midnight",
+        "public_counter": {
+            "key": "free_model_daily_requests", "unit": "requests",
+            "window": "daily UTC", "reset": "UTC midnight",
+            "scope": "credential-selected-key",
+            "account_identity_status": "unverified",
+        },
+        "note": None, "evidence_status": "confirmed", "horizon": "H0",
+        "observed_at": handoff["observed_at"],
+        "window_start": handoff["window_start"],
+        "window_end": handoff["window_end"],
+        "valid_until": handoff["valid_until"],
+        "source": {
+            "endpoint": "https://openrouter.ai/api/v1/key",
+            "method": "GET", "read_only": True,
+        },
+    }
+
+
+def _has_reading_evidence(reading):
+    if not isinstance(reading, dict):
+        return False
+    return (reading.get("status") not in
+            (None, "unknown", "missing", "not_comparable")
+            or reading.get("used") is not None
+            or reading.get("observed_at") is not None)
 
 
 def fam_of(rec_id):
@@ -418,6 +516,9 @@ def build(root):
     status = load(root, "docs/ops/generated/quota-status.json") or {}
     series = load(root, "ops/quota/usage-series.json") or {}
     events_doc = load(root, "ops/quota/rate-limit-events.json") or {}
+    counter_reconciliation = build_counter_reconciliation(root)
+    openrouter_reading = _openrouter_reading(
+        counter_reconciliation.get("public_projection"))
 
     cen_by_fam = {}
     for row in census.get("rows", []):
@@ -462,6 +563,20 @@ def build(root):
         records = []
         for rec in recs:
             rd = read_by_id.get(rec["id"]) or {}
+            reading = (openrouter_reading
+                       if rec.get("id") == "openrouter.free_models" else {
+                           "status": rd.get("status"),
+                           "used": rd.get("used"),
+                           "limit": rd.get("limit"),
+                           "remaining": rd.get("remaining"),
+                           "unit": rd.get("unit", rec.get("unit")),
+                           "reset": rd.get("reset"),
+                           "public_counter": rd.get("public_counter"),
+                           "note": rd.get("note"),
+                           "evidence_status": rd.get("evidence_status"),
+                           "horizon": rd.get("horizon"),
+                           "observed_at": rd.get("observed_at"),
+                       } if rd else None)
             endpoint_mapping = endpoint_by_record.get(rec["id"], {})
             usage_items = usage_series_for(series_index, rec["id"], fam)
             records.append({
@@ -482,33 +597,15 @@ def build(root):
                     "basis": "exact quota_record match in "
                              "ops/quota/endpoints-db.csv",
                 },
-                "readings": {
-                    "status": rd.get("status"),
-                    "used": rd.get("used"),
-                    "limit": rd.get("limit"),
-                    "remaining": rd.get("remaining"),
-                    "unit": rd.get("unit", rec.get("unit")),
-                    "reset": rd.get("reset"),
-                    "public_counter": rd.get("public_counter"),
-                    "note": rd.get("note"),
-                    "evidence_status": rd.get("evidence_status"),
-                    "horizon": rd.get("horizon"),
-                    "observed_at": rd.get("observed_at"),
-                } if rd else None,
+                "readings": reading,
                 "usage_series": usage_items[0] if usage_items else None,
                 "usage_series_items": usage_items,
-                "populated": bool(
-                    usage_items or (bool(rd)
-                        and (rd.get("status") not in (None, "unknown")
-                             or rd.get("used") is not None
-                             or rd.get("observed_at")))),
+                "populated": bool(usage_items or _has_reading_evidence(reading)),
             })
         fam_bases = set()
         for r in records:
             rdg = r.get("readings") or {}
-            if rdg and (rdg.get("status") not in (None, "unknown")
-                        or rdg.get("used") is not None
-                        or rdg.get("observed_at")):
+            if _has_reading_evidence(rdg):
                 fam_bases.add("readings")
             if r.get("usage_series_items") or r.get("usage_series"):
                 fam_bases.add("usage-series")
@@ -752,7 +849,7 @@ def build(root):
             },
         },
         "providers": providers,
-        "quota_counter_reconciliation": build_counter_reconciliation(root),
+        "quota_counter_reconciliation": counter_reconciliation,
         "quota_transport_audit": quota_transport_audit(root, providers),
         "events": {
             "schema": events_doc.get("schema"),

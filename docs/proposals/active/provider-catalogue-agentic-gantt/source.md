@@ -2,7 +2,7 @@
 
 ## Intent
 
-Sequence provider-catalogue work as a dependency plan. Start with an adaptive endpoint harness and its live-run safety gate, then assess Vultr freshness, verify fold-in parity, define account-specific quota/model evidence, validate dynamic DoE pool participation, conditionally perform a human-approved live firing, and adapt routing only from analyzed comparison evidence. `ITEMS.md` defines acceptance criteria; the separate plan JSON records dependencies and approval mode.
+Sequence provider-catalogue work as a dependency plan. Start with an adaptive endpoint harness and its live-run safety gate, then assess Vultr freshness, verify fold-in parity, define account-specific quota/model evidence, validate dynamic DoE pool participation, conditionally perform a human-approved live firing, compare routing implementations on matched evidence, and adapt allocations across the current eligible provider/model set. `ITEMS.md` defines acceptance criteria; the separate plan JSON records dependencies and approval mode.
 
 The order is dependency-based. Calendar dates and durations await owner input. Derive population counts dynamically from current sources; preserve owner-observed `89` as a dynamic observation. Admit any live run only with current exact provider×model×account proof of `$0` entitlement **and** remaining quota, admitted-harness evidence, and explicit owner approval immediately before dispatch.
 

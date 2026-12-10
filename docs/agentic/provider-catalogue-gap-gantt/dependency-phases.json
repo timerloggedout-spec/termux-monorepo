@@ -89,8 +89,8 @@
     },
     {
       "phase_id": "PCG-060",
-      "title": "Adapt routing from analyzed comparative evidence",
-      "description": "Translate analyzed DoE comparison results into evidence-bounded routing recommendations while preserving incumbent authority and separating catalogue presence, access/entitlement, quota, readiness, health, and inference success. Keep provider activation and production-routing changes behind separate review.",
+      "title": "Adapt dynamic allocations over eligible provider/model routes",
+      "description": "Derive the eligible provider/model set dynamically for each evaluation from task requirements and current provider×model×account capability, entitlement, quota, and availability evidence; preserve 89 as an observed count and recalculate the denominator from current evidence. Compare incumbent and candidate routing implementations on matched workloads and the same eligibility snapshot using outcome quality, candidate coverage, reliability, latency, cost, and quota-use metrics. Adapt versioned allocation weights across the current eligible provider/model set from replicated comparative evidence; enforce task, capability, account-quota, capacity, and policy constraints; record evidence provenance, implementation version, allocation, rationale, and outcomes. Keep the incumbent authoritative until separate review and promotion gates pass.",
       "depends_on": ["PCG-000", "PCG-020", "PCG-030", "PCG-040", "PCG-050"],
       "project": {"title_marker": "PCG-060"},
       "approval_required": false,

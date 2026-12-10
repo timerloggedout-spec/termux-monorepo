@@ -1,6 +1,6 @@
 # Provider Catalogue Agentic Gantt
 
-This proposal orders seven provider-catalogue and DoE items under `ITEMS.md` and the separate Agentic dependency plan. Start with an adaptive endpoint harness; preserve `89` as a dynamic observation; keep live DoE firing human-only behind exact account evidence and approval gates.
+This proposal orders seven provider-catalogue and DoE items under `ITEMS.md` and the separate Agentic dependency plan. Start with an adaptive endpoint harness; preserve `89` as a dynamic observation; compare routing implementations and adapt allocations across the current eligible provider/model set from evidence; keep live DoE firing human-only behind exact account evidence and approval gates.
 
 - [Work items and acceptance criteria](ITEMS.md)
 - [Proposal source and evidence boundaries](source.md)

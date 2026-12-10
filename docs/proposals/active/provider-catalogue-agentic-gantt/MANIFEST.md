@@ -31,7 +31,7 @@ gates_required:
 
 ## Summary
 
-Post a dependency-ordered plan for provider-catalogue freshness and parity, account-specific quota/model evidence, dynamic DoE-pool validation, and evidence-bounded comparative routing. Make the adaptive endpoint harness the first prerequisite. Derive counts from current sources and preserve `89` as an owner-reported observation. Keep live DoE firing human-only and conditional on an admitted harness, fresh exact provider×model×account proof of `$0` entitlement and positive remaining quota, and explicit owner approval immediately before dispatch.
+Post a dependency-ordered plan for provider-catalogue freshness and parity, account-specific quota/model evidence, dynamic DoE-pool validation, and evidence-bounded routing comparisons with adaptive allocation over the current eligible provider/model set. Make the adaptive endpoint harness the first prerequisite. Derive counts from current sources and preserve `89` as an owner-reported observation. Keep live DoE firing human-only and conditional on an admitted harness, fresh exact provider×model×account proof of `$0` entitlement and positive remaining quota, and explicit owner approval immediately before dispatch.
 
 ## Authorization boundary
 

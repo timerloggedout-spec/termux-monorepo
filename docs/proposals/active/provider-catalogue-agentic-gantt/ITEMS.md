@@ -12,7 +12,7 @@
 | 4 | `PCG-030` | Account-specific quota, limits, RPD, and model evidence | `PCG-000`, `PCG-010` | Exact provider×model×account evidence contract distinguishes public limits from current account entitlement and remaining quota. |
 | 5 | `PCG-040` | Dynamic DoE pool participation validation | `PCG-000`, `PCG-010`, `PCG-020`, `PCG-030` | Offline source-pool reconciliation and dry-run checks pass; counts remain source-derived and dynamic. |
 | 6 | `PCG-050` | Conditional DoE live firing | `PCG-000`, `PCG-010`, `PCG-020`, `PCG-030`, `PCG-040` | Owner-approved run follows admitted harness and fresh exact account proof of `$0` entitlement **and** positive remaining quota immediately before dispatch. |
-| 7 | `PCG-060` | Comparative routing adaptation | `PCG-000`, `PCG-020`, `PCG-030`, `PCG-040`, `PCG-050` | Evidence-bounded recommendation follows analyzed DoE outcomes; incumbent stays authoritative pending separate review. |
+| 7 | `PCG-060` | Dynamic allocation and comparative routing adaptation | `PCG-000`, `PCG-020`, `PCG-030`, `PCG-040`, `PCG-050` | Compare routing implementations against current eligibility snapshots; derive allocations from the current eligible provider/model set and evidence; keep incumbent authoritative through separate review. |
 
 ## Acceptance criteria and safety gates
 
@@ -58,12 +58,13 @@
 - Preserve design/revision, assignment, task/run identity, gate evidence references, dispatch status, and outcome. Score blocked or skipped attempts separately from model responses.
 - **Current state:** Reviewed local evidence records `EXACT_ACCOUNT_PROOF=UNESTABLISHED` for `$0` entitlement plus positive remaining quota and `HARNESS_ADMISSION=UNLOCATED`. Set `LIVE_DISPATCH=HOLD` and `LIVE_RUNS_PERFORMED=0`; execute prerequisite phases first. Keep this phase human-only. Cite a fresh run-specific preflight receipt and admitted-harness record in owner-approval evidence. Enforce the provider gate immediately before dispatch.
 
-### `PCG-060` — Comparative routing adaptation
+### `PCG-060` — Dynamic allocation and comparative routing adaptation
 
-- Translate analyzed comparison measurements into routing recommendations while keeping candidate-population coverage distinct from task-specific eligibility.
-- Keep catalogue presence, access/entitlement, quota, readiness, health, and inference success as separate evidence classes; represent unknown state explicitly.
-- Keep the incumbent authoritative. Require separate review and applicable repository gates before provider activation, quota mutation, or production-routing changes.
-- Bind recommendations to source, fixture, implementation revision, and comparison provenance.
+- Derive eligible provider/model candidates dynamically for each task from task requirements and current capability, account access, remaining quota, and availability evidence; record candidate identity, eligibility reason, provenance, and freshness.
+- Preserve `89` as a descriptive population observation; recalculate the eligible-set size and allocation denominator from current evidence for each evaluation.
+- Compare incumbent and candidate routing implementations on matched workloads and the same timestamped eligibility snapshot; record task outcomes, candidate coverage, reliability, latency, cost, and quota use across implementation versions.
+- Adapt versioned allocation weights across the current eligible provider/model set from replicated comparison evidence; normalize weights over current eligible candidates and enforce task, capability, account-quota, capacity, and policy constraints.
+- Record proposed and active allocations separately with source evidence, eligibility snapshot, implementation version, rationale, weights, fallback, and observed outcomes. Keep the incumbent authoritative until separate review and promotion gates pass.
 
 ## Evidence references
 

@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-10T02:16:13Z",
+ "read_at": "2026-12-10T02:17:36Z",
  "status": "ok",
- "count": 146944,
+ "count": 146946,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "da6f69b73475a9cf3bafc94d0f4ed965f7085c60",
+   "occurred_at": "2026-12-10 02:16:23+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "da6f69b73475a9cf3bafc94d0f4ed965f7085c60",
+   "occurred_at": "2026-12-10 02:16:01+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -991,7 +1009,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "a9cf625318427d7dfda8f24e9031db739076d968",
+   "head_sha": "1e0f8709383b257c4f6c096caa4b4627efb4280d",
    "occurred_at": "2026-12-10 01:27:28+00"
   },
   {
@@ -1000,7 +1018,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "1e0f8709383b257c4f6c096caa4b4627efb4280d",
+   "head_sha": "a9cf625318427d7dfda8f24e9031db739076d968",
    "occurred_at": "2026-12-10 01:27:28+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "8308ad5972cd24d7858dce79a84e65e0d85b61c2",
    "occurred_at": "2026-12-10 00:49:14+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "ed1868ce9bb3e6e54ed09c64b4af0152ec8ce4a8",
-   "occurred_at": "2026-12-10 00:48:25+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "ed1868ce9bb3e6e54ed09c64b4af0152ec8ce4a8",
-   "occurred_at": "2026-12-10 00:48:13+00"
   }
  ]
 }

@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-10T11:08:46Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-10T11:18:41Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-10T11:08:46Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`148039` read_at=`2026-12-10T11:08:46Z`
+Sources: PR feed read_at=`2026-12-10T11:18:40Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`148048` read_at=`2026-12-10T11:18:40Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
@@ -28,7 +28,7 @@ Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=
 | providers | `telemetry` | HindSight + Provenance telemetry ingest | in-flight | #5930 `9dda7b309757` 2026-11-26T21:10:31Z | land/close PR #3890 — chore(telemetry): refresh HindSight+Provenance ingest |
 | quota | `quota` | Quota registry / allocations / dispatch-tree | in-flight | #5797 `b8f70c7e0a86` 2026-11-23T11:11:55Z | land/close PR #5034 — chore(dashboards): refresh dispatch-tree feed |
 | replay | `repo-replay` | Repo Replay | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| swarm | `swarm` | Swarm App + F1 token migration wave | in-flight | #1470 `c93413f40213` 2026-12-02T13:32:53Z | land/close PR #6009 — flywheel(FLY-017): swarm-oversight coordination posture for swarms/RECON |
+| swarm | `swarm` | Swarm App + F1 token migration wave | in-flight | #1470 `c93413f40213` 2026-12-02T13:32:53Z | land/close PR #5919 — fix(mvt): add admission validation and performance index |
 | webdev-viz | `web-design-viz` | Fleet landing + dashboard/viz surfaces | in-flight | NOT_ESTABLISHED | land/close PR #4069 — chore(dashboards): refresh surface feeds |
 
 ## Provider × DoE settings (join: DESIGN.json × treatment.instance)

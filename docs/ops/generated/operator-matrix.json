@@ -1,11 +1,11 @@
 {
   "counts": {
-    "open_issues": 749,
-    "open_prs": 503,
+    "open_issues": 827,
+    "open_prs": 646,
     "pr_classes": {
-      "CANDIDATE": 262,
+      "CANDIDATE": 300,
       "EXTRACT": 16,
-      "NEED_EVIDENCE": 225,
+      "NEED_EVIDENCE": 330,
       "SUPERSEDE": 0
     }
   },
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 466,
+      "issues": 539,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -53,8 +53,8 @@
       "unlabelled_numbers": []
     },
     "unlabelled": {
-      "issues": 85,
-      "prs": 497,
+      "issues": 90,
+      "prs": 640,
       "unlabelled_numbers": [
         308,
         388,
@@ -140,11 +140,16 @@
         5700,
         5701,
         5702,
-        5703
+        5703,
+        5907,
+        5912,
+        5920,
+        5987,
+        6044
       ]
     }
   },
-  "generated_at": "2026-11-21T15:39:03Z",
+  "generated_at": "2026-12-10T15:21:16Z",
   "issues_unlabelled": [
     308,
     388,
@@ -230,7 +235,12 @@
     5700,
     5701,
     5702,
-    5703
+    5703,
+    5907,
+    5912,
+    5920,
+    5987,
+    6044
   ],
   "master": {
     "functional_gate": "NOT ESTABLISHED",
@@ -238,7 +248,7 @@
       "hygiene": "not_reported",
       "smoke": "not_reported"
     },
-    "sha": "e17e9203d7"
+    "sha": "c161b134f5"
   },
   "prs": [
     {
@@ -282,20 +292,6 @@
       "number": 1569,
       "title": "docs(agy): establish MVT-DoE V0 validation and telemetry protocol",
       "updated_at": "2026-10-24T04:02:40Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "51f487117d",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 2310,
-      "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-11-21T15:36:27Z"
     },
     {
       "class": "EXTRACT",
@@ -402,20 +398,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "284461105d",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 5339,
-      "title": "docs: enforce DO-first communication law across repository",
-      "updated_at": "2026-11-13T14:41:24Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "c2f20cf815",
       "labels": [],
       "mergeable_state": "unstable",
@@ -458,12 +440,40 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "a2b4cd5940",
+      "head_sha": "17e9583684",
       "labels": [],
       "mergeable_state": "unstable",
-      "number": 5747,
-      "title": "docs(architecture): add linked modular data-flow maps",
-      "updated_at": "2026-11-21T15:29:06Z"
+      "number": 5841,
+      "title": "chore(docs): remove AGENTS entrypoint and projections",
+      "updated_at": "2026-11-26T08:28:24Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "f5e6ee9758",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 5938,
+      "title": "feat(refTemplates): FOSS observability and research comparators",
+      "updated_at": "2026-11-27T13:22:01Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "7f8b8cb433",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6093,
+      "title": "docs(msm): register privacy and diffusion references",
+      "updated_at": "2026-12-10T00:18:53Z"
     },
     {
       "class": "CANDIDATE",
@@ -785,12 +795,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "e9fb8f1d81",
+      "head_sha": "42fa18f0d1",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 1541,
       "title": "feat: implement THUB-017 Research and existing MSM-005 paper accounting",
-      "updated_at": "2026-11-13T13:17:43Z"
+      "updated_at": "2026-12-03T22:43:06Z"
     },
     {
       "class": "CANDIDATE",
@@ -1779,20 +1789,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "3b6a46bacb",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 4069,
-      "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-11-19T12:22:33Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "e3301f94e9",
       "labels": [],
       "mergeable_state": "unknown",
@@ -2143,20 +2139,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "817ef3c48a",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 4646,
-      "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
-      "updated_at": "2026-11-17T17:01:44Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "a581e066ac",
       "labels": [],
       "mergeable_state": "unknown",
@@ -2246,7 +2228,7 @@
       "mergeable_state": "unknown",
       "number": 4901,
       "title": "docs(ops): continuous-operations dependency register \u2014 runway view (dependencies x inflow cover x gap)",
-      "updated_at": "2026-11-14T15:58:01Z"
+      "updated_at": "2026-11-26T17:35:42Z"
     },
     {
       "class": "CANDIDATE",
@@ -2303,20 +2285,6 @@
       "number": 4972,
       "title": "Records hygiene: sweep-thresholds values -> null (token never storable)",
       "updated_at": "2026-11-05T03:46:33Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "9188e9095b",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 4990,
-      "title": "chore(linguist): refresh linguist-panel-feed.json",
-      "updated_at": "2026-11-19T09:52:24Z"
     },
     {
       "class": "CANDIDATE",
@@ -2457,20 +2425,6 @@
       "number": 5031,
       "title": "fix(proposals): complete AppID control-plane registry contract",
       "updated_at": "2026-11-06T05:32:12Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "89297c8d5a",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5034,
-      "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-11-21T15:21:16Z"
     },
     {
       "class": "CANDIDATE",
@@ -2913,20 +2867,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "e747441893",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5274,
-      "title": "chore(delphi): refresh oracle-panel-feed.json",
-      "updated_at": "2026-11-21T14:29:36Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "9f4685ecc1",
       "labels": [],
       "mergeable_state": "unknown",
@@ -3137,20 +3077,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "0f6486b149",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5378,
-      "title": "Enforce QUE admission and provider-dispatch boundaries",
-      "updated_at": "2026-11-13T19:31:56Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "4be33b06be",
       "labels": [],
       "mergeable_state": "unknown",
@@ -3269,12 +3195,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "5e9984983f",
+      "head_sha": "82f2c316ce",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5425,
       "title": "fix(ci): repair dispatch admission and DO statement gates",
-      "updated_at": "2026-11-21T08:21:12Z"
+      "updated_at": "2026-11-25T08:19:41Z"
     },
     {
       "class": "CANDIDATE",
@@ -3399,10 +3325,10 @@
       },
       "head_sha": "467c20f28e",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "dirty",
       "number": 5440,
       "title": "fix(msm005): address unresolved THUB-017 review findings",
-      "updated_at": "2026-11-15T07:12:17Z"
+      "updated_at": "2026-12-03T14:26:44Z"
     },
     {
       "class": "CANDIDATE",
@@ -3817,20 +3743,6 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "76482ce0ff",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5622,
-      "title": "update(que): update v1 ranking and claim pipeline",
-      "updated_at": "2026-11-18T13:14:12Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
       "head_sha": "7018c79f0a",
       "labels": [],
       "mergeable_state": "unknown",
@@ -3859,12 +3771,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "ede96d45f3",
+      "head_sha": "30c51febf0",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5638,
       "title": "Adapt ICM maintenance workflow to repository FA-ADE governance",
-      "updated_at": "2026-11-18T15:47:14Z"
+      "updated_at": "2026-11-21T16:05:53Z"
     },
     {
       "class": "CANDIDATE",
@@ -3893,6 +3805,20 @@
       "number": 5655,
       "title": "Improve ICM CCTV board navigation and governance",
       "updated_at": "2026-11-19T12:04:28Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "367b8d537b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5659,
+      "title": "PolyGlot\u2013Linguist capability federation and Matrice transport lane",
+      "updated_at": "2026-11-21T17:12:14Z"
     },
     {
       "class": "CANDIDATE",
@@ -3990,21 +3916,7 @@
       "mergeable_state": "unknown",
       "number": 5681,
       "title": "feat(capabilities): nested skill/plugin/tool discovery and progressive activation",
-      "updated_at": "2026-11-20T06:26:25Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "dcfca0c548",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5713,
-      "title": "docs(cns): add CNS-06 integration record",
-      "updated_at": "2026-11-20T11:02:34Z"
+      "updated_at": "2026-11-23T12:44:15Z"
     },
     {
       "class": "CANDIDATE",
@@ -4083,26 +3995,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "2463795a65",
+      "head_sha": "3be13fa316",
       "labels": [],
       "mergeable_state": "unknown",
-      "number": 5737,
-      "title": "docs(notation): propose NSE-021 sidecar comment overlays",
-      "updated_at": "2026-11-20T22:53:28Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "c9b1eab149",
-      "labels": [],
-      "mergeable_state": "unstable",
       "number": 5739,
       "title": "feat: add DoE-controlled AlphaEvolve and Dream-RSI policy planes",
-      "updated_at": "2026-11-21T15:29:45Z"
+      "updated_at": "2026-11-21T16:11:41Z"
     },
     {
       "class": "CANDIDATE",
@@ -4139,12 +4037,656 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "624200c1d8",
+      "head_sha": "8ba641c444",
       "labels": [],
       "mergeable_state": "unknown",
-      "number": 5745,
-      "title": "Add MermaidChart affiliate lane",
-      "updated_at": "2026-11-21T14:15:26Z"
+      "number": 5749,
+      "title": "docs(notation): record NSE-021 acceptance",
+      "updated_at": "2026-11-21T15:52:27Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "11c6a19804",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5750,
+      "title": "fix(archwiz): repair data-flow snapshot provenance",
+      "updated_at": "2026-11-21T16:44:30Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "0780bc2b77",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5751,
+      "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+      "updated_at": "2026-11-21T16:33:39Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "ddb28ca601",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5752,
+      "title": "feat(linguist): Build cross-custom mapping benchmark suite",
+      "updated_at": "2026-11-21T16:51:58Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "c36b7257c7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5758,
+      "title": "docs(ops): expand Devpost + GitLab challenge OSINT observatory",
+      "updated_at": "2026-11-23T15:47:36Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "b3fed047c7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5760,
+      "title": "Add Antinuous affiliate lane",
+      "updated_at": "2026-11-22T08:37:57Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "bf8fc094b7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5769,
+      "title": "docs(observatory): intake Ksarith portfolio into DoE tournament planning",
+      "updated_at": "2026-11-22T11:58:05Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "ec79bc8760",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5772,
+      "title": "docs(architecture): add semantic versioning and automated refresh",
+      "updated_at": "2026-11-22T12:02:06Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "85b467dcda",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5775,
+      "title": "feat(skills): add adaptive capability evolution",
+      "updated_at": "2026-11-22T11:55:23Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "a524f6b21e",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5776,
+      "title": "docs(ops): automate Actions architecture updates and prioritize GitHub Pages publishing",
+      "updated_at": "2026-11-22T12:51:56Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "263ec1e2ce",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5782,
+      "title": "docs(ops): map GitHub quota and Actions optimization plan",
+      "updated_at": "2026-11-22T15:21:37Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "436b2fe78f",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5784,
+      "title": "docs: register Lookyloo as web reconnaissance candidate",
+      "updated_at": "2026-11-22T15:42:56Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "4c5d5f76c1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5786,
+      "title": "docs: document GitHub issue intake and completion automation",
+      "updated_at": "2026-11-22T16:44:43Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "5db0463799",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5788,
+      "title": "fix(que): restore deferred admission drain on current master",
+      "updated_at": "2026-11-23T08:17:52Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "2f47d32343",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5791,
+      "title": "docs(doe): port logistics and free-inference control-plane proposal to current master",
+      "updated_at": "2026-11-22T17:14:24Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "42cddef407",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5799,
+      "title": "docs(brain): add evidence-backed integration backlog",
+      "updated_at": "2026-11-23T09:13:48Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "2af2d7eabd",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5800,
+      "title": "fix(marketing): route Neon partner name through referral link",
+      "updated_at": "2026-11-23T09:16:10Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "784355999d",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5801,
+      "title": "feat(brain): connect SIE observations to the root kernel",
+      "updated_at": "2026-11-23T09:45:34Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "1e4d8a6990",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5802,
+      "title": "docs(ops): add continuous inference endpoint harvest contract",
+      "updated_at": "2026-11-23T10:03:03Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "65910c2e85",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5807,
+      "title": "docs(mesh): expand utilization options and reconcile live lanes",
+      "updated_at": "2026-11-23T10:53:43Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "b7a2b258b7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5808,
+      "title": "docs(quota): Clarify bucket headroom runtime coverage",
+      "updated_at": "2026-11-23T11:29:28Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "f867dd878e",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5811,
+      "title": "feat(refTemplates): artemis_fork smod + Termux ADB adapter",
+      "updated_at": "2026-11-23T12:03:18Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "a2fc085e5a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5813,
+      "title": "feat(pages): add versioned RFP and DoE view switching",
+      "updated_at": "2026-11-24T05:02:04Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "45994570a3",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5814,
+      "title": "feat(doe): preserve original skills as immutable CMP-7 controls",
+      "updated_at": "2026-11-23T12:57:15Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "947da0761c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5815,
+      "title": "feat(mesh): integrate CockroachDB continuity projection",
+      "updated_at": "2026-11-23T13:10:49Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "f1ee101590",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5822,
+      "title": "docs(refTemplates): wire Spaceship IDE interaction patterns",
+      "updated_at": "2026-11-23T14:33:29Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "a72a817b11",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5831,
+      "title": "feat(mesh): meter Docker Hub pull quota for self-hosted workers",
+      "updated_at": "2026-11-24T04:09:15Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "8c8fa39e8a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5837,
+      "title": "docs(design): create repository design surface map",
+      "updated_at": "2026-11-24T08:01:14Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "cb37f7578a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5859,
+      "title": "[fix] Make dispatch lease releases idempotent",
+      "updated_at": "2026-11-25T08:46:22Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "0bf714c017",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5866,
+      "title": "Remove tracked session artifacts and ignore local session files",
+      "updated_at": "2026-11-25T13:03:56Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "179afb0c53",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5874,
+      "title": "security: remove tracked session artifacts from source",
+      "updated_at": "2026-11-25T15:10:58Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "b342cff999",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5876,
+      "title": "feat(que): implement binding v1 dispatch on master",
+      "updated_at": "2026-11-25T15:30:04Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "90b153adfa",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5878,
+      "title": "docs: FLY-005 collaborator access (Exports + Telemetry) + comms upgrade notes",
+      "updated_at": "2026-11-25T21:55:33Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "aa9ceeec44",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5879,
+      "title": "docs: Siglary{best} mandatory on flywheel comms (Policy Rule 9)",
+      "updated_at": "2026-11-25T21:55:35Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "8b6ddd57f7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5891,
+      "title": "docs(thub): register Flywheel Siglary conformance work",
+      "updated_at": "2026-11-25T21:43:14Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "f919badc2b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5892,
+      "title": "feat(capabilities): export ChatGPT session skills and tool inventory",
+      "updated_at": "2026-11-25T19:18:06Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "ed2061eb06",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5893,
+      "title": "docs(linguist): record FLY-006 sidecar adaptation audit",
+      "updated_at": "2026-11-25T21:55:37Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "43d8534fe5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5964,
+      "title": "docs(ops): refresh master-staging reconciliation baseline",
+      "updated_at": "2026-11-29T20:54:35Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "3aa2eea887",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5969,
+      "title": "feat: add Predictive Fit Evidence foundation",
+      "updated_at": "2026-11-30T12:38:16Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "377936f9cb",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5971,
+      "title": "fix(telemetry): reconcile backup provenance and publish coherent results index",
+      "updated_at": "2026-11-30T13:08:09Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "a0a329ecc6",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5975,
+      "title": "fix(dispatch): restore manual-only arm requests and selection contracts",
+      "updated_at": "2026-11-30T14:42:06Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "8b598cd7cd",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6024,
+      "title": "feat(ci): add device release evidence gate",
+      "updated_at": "2026-12-03T20:23:19Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "e48e8b86cc",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6032,
+      "title": "feat(que): enforce execution-route completion evidence",
+      "updated_at": "2026-12-03T22:19:58Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "b19f483b16",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6038,
+      "title": "Add paired evidence protocol for CMP-1 skill packaging",
+      "updated_at": "2026-12-04T10:29:48Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "2dbe222fe5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6042,
+      "title": "Restore Termux steward companion templates and provenance",
+      "updated_at": "2026-12-04T10:18:42Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "6cad01ba12",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6046,
+      "title": "docs(research): plan Automata LINQ integration for Research and CELL",
+      "updated_at": "2026-12-05T07:51:29Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "05d32fc775",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6082,
+      "title": "Regenerate root Claude projection and clear Pages gate failures",
+      "updated_at": "2026-12-09T03:52:55Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -4405,20 +4947,6 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "5e57dcd3d1",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 1470,
-      "title": "feat(swarms): publish Kye parity adapters, research lanes, and remote validation",
-      "updated_at": "2026-11-13T17:24:19Z"
-    },
-    {
-      "class": "NEED_EVIDENCE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
-      },
       "head_sha": "8c8c2f3078",
       "labels": [],
       "mergeable_state": "unknown",
@@ -4531,12 +5059,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "0e1b342afa",
+      "head_sha": "d57d3d4abf",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-11-21T15:36:08Z"
+      "updated_at": "2026-12-09T22:47:37Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -4657,12 +5185,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "071a641a56",
+      "head_sha": "f7f9a9f38e",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2235,
       "title": "chore(osint): refresh coverage + page snapshots",
-      "updated_at": "2026-11-18T17:24:49Z"
+      "updated_at": "2026-12-09T23:41:01Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -4682,15 +5210,29 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "queued",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "3dffe970a1",
+      "head_sha": "dfe8d2e2c1",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-11-21T15:37:25Z"
+      "updated_at": "2026-12-10T15:04:01Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "c8a38adc0c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 2310,
+      "title": "chore(delphi): refresh delphi-rfp-feed.json",
+      "updated_at": "2026-12-10T15:09:20Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5259,12 +5801,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "acbf83b592",
+      "head_sha": "b54ff69102",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 3209,
       "title": "chore(cadence): auto-register providers from surface drift",
-      "updated_at": "2026-11-18T17:07:23Z"
+      "updated_at": "2026-12-09T21:27:30Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5329,26 +5871,26 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "10ef5e0ece",
+      "head_sha": "3ad693cd97",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-11-21T15:21:29Z"
+      "updated_at": "2026-12-10T15:16:58Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "queued",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "df744a31eb",
+      "head_sha": "ec5880e35a",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-11-21T15:37:07Z"
+      "updated_at": "2026-12-10T15:17:04Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5419,6 +5961,20 @@
       "number": 4048,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-11-03T03:28:17Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f01368aff2",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 4069,
+      "title": "chore(dashboards): refresh surface feeds",
+      "updated_at": "2026-12-09T21:51:50Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5858,6 +6414,20 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "cabc734ace",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 4646,
+      "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
+      "updated_at": "2026-12-08T19:41:10Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
@@ -6054,15 +6624,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "b84cf72495",
+      "head_sha": "61dc65da16",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4930,
       "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
-      "updated_at": "2026-11-18T15:54:02Z"
+      "updated_at": "2026-12-09T21:33:31Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6119,6 +6689,20 @@
       "number": 4964,
       "title": "QUE governor rule QUE-GOV-MEDIA-001: media-generation admission (PR #1967 as machinery)",
       "updated_at": "2026-11-05T03:44:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "9e6f07cee7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 4990,
+      "title": "chore(linguist): refresh linguist-panel-feed.json",
+      "updated_at": "2026-12-08T19:13:55Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6217,6 +6801,20 @@
       "number": 5021,
       "title": "chore(recon): refresh pinned free-provider research",
       "updated_at": "2026-11-05T20:03:31Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "abdf490b69",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5034,
+      "title": "chore(dashboards): refresh dispatch-tree feed",
+      "updated_at": "2026-12-09T22:25:21Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6530,15 +7128,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
+        "hygiene": "cancelled",
+        "smoke": "success"
       },
-      "head_sha": "efcd8db007",
+      "head_sha": "a1097c22cb",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5171,
       "title": "fix(secrets): phantom-secret remediation (dead-branch)",
-      "updated_at": "2026-11-18T16:06:27Z"
+      "updated_at": "2026-12-09T21:33:50Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6575,20 +7173,6 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "3f4da063a2",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5198,
-      "title": "docs(doe): establish governed free-inference endpoint tournament order",
-      "updated_at": "2026-11-13T13:03:58Z"
-    },
-    {
-      "class": "NEED_EVIDENCE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
-      },
       "head_sha": "470791e6c6",
       "labels": [],
       "mergeable_state": "unknown",
@@ -6600,15 +7184,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "70cf7eef1b",
+      "head_sha": "b6dda8d657",
       "labels": [],
       "mergeable_state": "unknown",
-      "number": 5331,
-      "title": "feat(que): add guarded deferred-admission drain",
-      "updated_at": "2026-11-13T19:27:20Z"
+      "number": 5274,
+      "title": "chore(delphi): refresh oracle-panel-feed.json",
+      "updated_at": "2026-12-09T03:17:07Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6678,7 +7262,7 @@
       "mergeable_state": "unknown",
       "number": 5390,
       "title": "feat(que): establish SIE lifecycle contract and intake receipts",
-      "updated_at": "2026-11-15T13:07:41Z"
+      "updated_at": "2026-11-23T09:13:03Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6813,12 +7397,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "5b2c58537a",
+      "head_sha": "469b889923",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5486,
       "title": "chore(proposals): refresh proposals-feed.json",
-      "updated_at": "2026-11-21T14:26:21Z"
+      "updated_at": "2026-12-09T03:21:31Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7079,20 +7663,6 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "24caa9dd16",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5659,
-      "title": "PolyGlot\u2013Linguist capability federation and Matrice transport lane",
-      "updated_at": "2026-11-19T14:54:54Z"
-    },
-    {
-      "class": "NEED_EVIDENCE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
-      },
       "head_sha": "78ea3ed9a8",
       "labels": [],
       "mergeable_state": "unknown",
@@ -7202,6 +7772,20 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "cc2d3b63ad",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5713,
+      "title": "docs(cns): add CNS-06 integration record",
+      "updated_at": "2026-11-23T08:14:08Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
         "hygiene": "failure",
         "smoke": "success"
       },
@@ -7210,7 +7794,7 @@
       "mergeable_state": "unknown",
       "number": 5721,
       "title": "Skills selective-promote: #5667 payload to master (QUE #5669)",
-      "updated_at": "2026-11-20T17:10:23Z"
+      "updated_at": "2026-11-23T12:44:13Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7258,29 +7842,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "not_reported",
-        "smoke": "not_reported"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "7f3bb2274a",
+      "head_sha": "e1b3fcc432",
       "labels": [],
       "mergeable_state": "unknown",
-      "number": 5735,
-      "title": "feat(mesh): add CockroachDB continuity projection",
-      "updated_at": "2026-11-21T07:43:50Z"
-    },
-    {
-      "class": "NEED_EVIDENCE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "queued",
-        "smoke": "queued"
-      },
-      "head_sha": "6aa4d3f7fa",
-      "labels": [],
-      "mergeable_state": "unstable",
       "number": 5738,
       "title": "test(linguist): add cross-custom mapping benchmark suite",
-      "updated_at": "2026-11-21T15:38:02Z"
+      "updated_at": "2026-11-21T15:49:27Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7295,6 +7865,1448 @@
       "number": 5741,
       "title": "draft: superseded BioFeedBack activity trace",
       "updated_at": "2026-11-21T13:04:32Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "cancelled"
+      },
+      "head_sha": "085aefed15",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5753,
+      "title": "feat(pinecone): register vector-store DoE and refTemplates source",
+      "updated_at": "2026-11-21T16:54:51Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "83c25ee760",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5755,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-21T19:29:48Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "6d4561244a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5759,
+      "title": "feat(catalog): seed full provider model tournament pool",
+      "updated_at": "2026-12-03T22:20:41Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "c719148f27",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5763,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-22T10:11:22Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "5ac3d1bdfd",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5764,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-22T10:08:44Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "54756943ad",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5765,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-22T10:22:53Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "7698b50a80",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5766,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-22T10:24:02Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "e619f1919b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5767,
+      "title": "feat(gitlab): register secondary mesh compute and quota ledger",
+      "updated_at": "2026-11-22T11:33:20Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "03a2df5aaa",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5777,
+      "title": "doe(cmp-register): add Ksarith tournament placement comparison",
+      "updated_at": "2026-11-22T11:57:56Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "efd15badf3",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5780,
+      "title": "feat(marketing): add GitHub profile marketing surface",
+      "updated_at": "2026-11-22T13:56:07Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "f544a155d1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5781,
+      "title": "feat(marketing): add GitHub profile marketing surface",
+      "updated_at": "2026-11-22T14:11:46Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "50e9a8a01c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5790,
+      "title": "Build classifier graph tournament and SIE operating system",
+      "updated_at": "2026-12-04T00:12:05Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "784d4d9ff5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5793,
+      "title": "doe: compare Rust migration tools; add extensible Rust lane",
+      "updated_at": "2026-11-24T05:18:19Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "abf4ef3959",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5798,
+      "title": "Benchmark Blacksmith free-trial runners against incumbent GitHub Actions",
+      "updated_at": "2026-12-06T23:18:18Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "1213dc048e",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5803,
+      "title": "Integrate Puter Pool as a harvested free-provider source",
+      "updated_at": "2026-11-23T11:34:04Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "fe75630d25",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 5806,
+      "title": "feat: enforce DO-first communication law in repo gate",
+      "updated_at": "2026-11-23T10:22:17Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "4a5069a13c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5809,
+      "title": "docs: define extensible RFP competitor admission and lane mixing",
+      "updated_at": "2026-11-23T11:36:11Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "f8a48ae792",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5816,
+      "title": "fix(providers): reconcile AgentRouter and UnoRouter observation",
+      "updated_at": "2026-11-23T14:02:58Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "skipped"
+      },
+      "head_sha": "4e75174750",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 5823,
+      "title": "DERP language: competing v0.1 specs and discovery entrance",
+      "updated_at": "2026-11-23T15:31:52Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "aaa9a0efbe",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5824,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-23T15:51:00Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "b980c8b906",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5827,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-24T00:04:44Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "3941c415f1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5829,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-24T02:55:12Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "85d784c435",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5830,
+      "title": "docs(ceel): establish upstream intelligence pipeline taxonomy",
+      "updated_at": "2026-11-24T03:45:18Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "a889321ea1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5832,
+      "title": "feat(doe): add BRR cross-repository relevance campaign",
+      "updated_at": "2026-11-24T16:13:55Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "cancelled"
+      },
+      "head_sha": "e56ca218de",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5834,
+      "title": "Add Mobile Agent Testers provider integration",
+      "updated_at": "2026-11-24T05:59:42Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "538b07e145",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5838,
+      "title": "refactor: migrate legal research out of production (AR-32)",
+      "updated_at": "2026-11-24T09:02:08Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "11ab889bc7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5839,
+      "title": "fix(mesh): retire Fly/Koyeb execution and enforce provider lifecycle",
+      "updated_at": "2026-11-24T09:24:29Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "not_reported"
+      },
+      "head_sha": "1aa858a976",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5840,
+      "title": "feat(hackathon-desk): register proposal and safe feed foundation",
+      "updated_at": "2026-11-28T08:50:57Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f64dada2de",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5844,
+      "title": "reconcile: align master-staging gates and Termux scope",
+      "updated_at": "2026-11-24T14:50:59Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "3d62deb6f8",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5851,
+      "title": "feat(delphi): add harmonious research intake and selection catalogue",
+      "updated_at": "2026-11-24T16:22:45Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "da98b89a1f",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5857,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-24T22:35:00Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "failure"
+      },
+      "head_sha": "bd17ccfeae",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5860,
+      "title": "fix(dispatch): defer watchdog safely on GitHub API rate limits",
+      "updated_at": "2026-11-25T09:03:45Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "6951379e10",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5872,
+      "title": "feat(research-astute): create verified organization collection bootstrap",
+      "updated_at": "2026-12-04T10:21:04Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "ff3183cf44",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5897,
+      "title": "docs(flywheel): add central nested channel and topic navigation",
+      "updated_at": "2026-11-25T21:43:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "cb1accba79",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5906,
+      "title": "docs(flywheel): centralize extensible multi-context navigation",
+      "updated_at": "2026-11-25T22:04:49Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "not_reported"
+      },
+      "head_sha": "a943a61b4b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5908,
+      "title": "feat(ceel): category-aware concept adaptation and competition",
+      "updated_at": "2026-11-27T13:30:53Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "not_reported"
+      },
+      "head_sha": "7739da7c2b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5909,
+      "title": "Swarms: add evidence-linked pre-pool adapter and catalog diagnostics",
+      "updated_at": "2026-11-26T04:25:34Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "not_reported"
+      },
+      "head_sha": "4b56fa8a08",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5915,
+      "title": "flywheel: reconcile Lab-Spec FLY-006 participant state",
+      "updated_at": "2026-11-26T12:24:28Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "e49d0d441d",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5919,
+      "title": "fix(mvt): add admission validation and performance index",
+      "updated_at": "2026-12-10T11:19:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "d9909ffa69",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5926,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-11-26T20:10:15Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "cc324ab8b8",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5931,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-26T21:47:26Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "eb238a9745",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5939,
+      "title": "feat(rhythms): add Temporal Intelligence, Ballet, and Brain/CNS Composer",
+      "updated_at": "2026-11-27T20:22:14Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "e74006318a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5942,
+      "title": "feat(polyglot): add Urdu-first Teammate Portal localization",
+      "updated_at": "2026-11-28T06:09:53Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "6613e78e87",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 5944,
+      "title": "fix(brain): harden CNS Composer contracts and publish score schema",
+      "updated_at": "2026-11-27T20:07:06Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "2ce5bae526",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5945,
+      "title": "feat(atlas): add evidence-backed domain layer to corpus explorer",
+      "updated_at": "2026-11-27T20:35:32Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "c377d8d110",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5946,
+      "title": "feat(she): add optional toroidal domain relationship explorer",
+      "updated_at": "2026-11-27T20:26:53Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "9b3e5e9bd5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5947,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-27T21:35:08Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "bcd89b1ed7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5948,
+      "title": "feat(ci): optimize surface-aware gate admission",
+      "updated_at": "2026-11-27T22:23:39Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "39dca36d43",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5957,
+      "title": "Engineering toolchain activation \u2014 CAD/EDA/CAE/RTL, QUE/QDesk + ArchWiz",
+      "updated_at": "2026-11-28T09:00:07Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "3463d7b4fb",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5961,
+      "title": "feat(hymt3): establish controlled translation pilot and refTemplates registry",
+      "updated_at": "2026-11-29T12:21:17Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "cancelled"
+      },
+      "head_sha": "eaf2abfed6",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5963,
+      "title": "feat(compression): validate final Wikipedia challenge production lane",
+      "updated_at": "2026-11-29T12:12:07Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "1be5342699",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5965,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-11-29T20:43:42Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "failure"
+      },
+      "head_sha": "a3776aa95d",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5966,
+      "title": "test(ci): move bucket-headroom contracts to owning workflow",
+      "updated_at": "2026-11-29T20:49:07Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "869f0360c1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5970,
+      "title": "docs(linguist): candidate Dirac Bra-Ket notation + FOSS references",
+      "updated_at": "2026-11-30T11:58:39Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "1ca6e95fb4",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5972,
+      "title": "Stop dispatch watchdog notification loops and defer rate-limited sweeps",
+      "updated_at": "2026-11-30T13:15:46Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "396bfb995c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5979,
+      "title": "feat(providers): add Pokee catalog discovery and credit-gated integration contract",
+      "updated_at": "2026-11-30T14:56:24Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "a6089d0e41",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5980,
+      "title": "DoE: adapt GVS5H ledger orchestration to participant-pool tournaments",
+      "updated_at": "2026-12-01T22:09:12Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "95956d1e3a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5983,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-01T06:39:11Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "not_reported"
+      },
+      "head_sha": "db66e551d9",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5984,
+      "title": "docs(agentic): propose autonomous lifecycle policy and typed tool recovery",
+      "updated_at": "2026-12-01T08:01:09Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "16ac5b3b2c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5985,
+      "title": "Affiliate sweep 2026-12-01: catch-up Monday pass (Hark monthly re-check + census/Gantt refresh)",
+      "updated_at": "2026-12-01T17:19:01Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "failure"
+      },
+      "head_sha": "a329460fd1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5986,
+      "title": "fix(que): bind conversion evidence and escalate cycle two",
+      "updated_at": "2026-12-02T13:13:20Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "e513f0f504",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5988,
+      "title": "DoE: integrate GVS5H manager arena and routing comparison lanes",
+      "updated_at": "2026-12-01T22:20:13Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "ced3f842da",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5989,
+      "title": "feat(ops): integrate Cue VM backup tools",
+      "updated_at": "2026-12-03T16:04:19Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "c9025c34d0",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5990,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-12-02T10:59:08Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "15b20c88bd",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5991,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-02T13:20:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "40e5675e74",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5992,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-02T13:53:50Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "5068176287",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5993,
+      "title": "Affiliate sweep 2026-12-02: reconcile Cue pool to owner sensor (5 available)",
+      "updated_at": "2026-12-02T18:30:49Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "ea03e9a654",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5994,
+      "title": "QUE-5587: Add offline fail-closed provenance validation",
+      "updated_at": "2026-12-03T01:05:25Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "be2f729bfc",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6001,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-12-03T15:25:47Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "134ff87990",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6004,
+      "title": "fix(mvt): gate dispatch and ranking on fresh evidence",
+      "updated_at": "2026-12-08T06:33:38Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "fa3b4b1086",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6009,
+      "title": "flywheel(FLY-017): swarm-oversight coordination posture for swarms/RECON",
+      "updated_at": "2026-12-03T16:51:59Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "failure"
+      },
+      "head_sha": "3f35c2f394",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6015,
+      "title": "feat(ci): separate portable smoke from device release evidence",
+      "updated_at": "2026-12-03T19:58:31Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "failure"
+      },
+      "head_sha": "822ca5b886",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6017,
+      "title": "fix(termux): isolate queue sync and enforce Origin bridge identity",
+      "updated_at": "2026-12-03T20:00:55Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "9ce2869d8e",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6018,
+      "title": "docs: specify evidence-gated provider compounding waves",
+      "updated_at": "2026-12-03T22:23:22Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "b9208cd0e4",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6019,
+      "title": "docs(doe): add GVS5H tournament adaptation spec",
+      "updated_at": "2026-12-03T20:31:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f55adb9335",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6021,
+      "title": "docs: add openness-to-revision scoring to Delphi debate",
+      "updated_at": "2026-12-03T20:19:46Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "8e251df87c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6022,
+      "title": "POC: evaluate KrakenD CE 3.0.6 as an API gateway",
+      "updated_at": "2026-12-09T00:16:42Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "bba7abda6d",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6023,
+      "title": "[ops] Refresh G4F endpoint pool from live runtime and endpoints-db",
+      "updated_at": "2026-12-03T20:22:09Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "failure"
+      },
+      "head_sha": "66bbd9fd2f",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6025,
+      "title": "fix(termux): isolate queue sync and enforce Origin bridge identity",
+      "updated_at": "2026-12-03T20:14:18Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "0beac00f7e",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6026,
+      "title": "QUE #5987: stamp source wagering feeds and sync pools mirrors",
+      "updated_at": "2026-12-03T22:23:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "759d8c91c6",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6027,
+      "title": "QUE #6014: workflow completion receipt poster",
+      "updated_at": "2026-12-03T22:11:19Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "not_reported"
+      },
+      "head_sha": "f2e56e3e4b",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6029,
+      "title": "feat(ops): Environment Stats + dispatch provenance (QUE #6012)",
+      "updated_at": "2026-12-03T21:22:42Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "14e025a2e1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6034,
+      "title": "docs(ops): document 16M web server architecture lessons",
+      "updated_at": "2026-12-03T23:44:37Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "af74a20484",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6039,
+      "title": "feat(brain): add TSO-002 strategy profile adapter",
+      "updated_at": "2026-12-04T10:22:47Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f6911f1bfb",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6045,
+      "title": "docs(workflows): add cross-lane visual artifact production skill",
+      "updated_at": "2026-12-04T19:46:20Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "4973c4a8a5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6047,
+      "title": "feat(temporal): bridge provider observations to execution evidence",
+      "updated_at": "2026-12-05T09:04:05Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "fa270b5b1c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6054,
+      "title": "[NA] [DOCS] docs: add Opik FOSS evaluation and observability reference",
+      "updated_at": "2026-12-05T10:43:13Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "c0591dcecd",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6055,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-12-05T20:38:37Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "896437794a",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6056,
+      "title": "Integrate ASD-STE100 into the Linguist Notation Matrice",
+      "updated_at": "2026-12-06T22:45:50Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "5d8a884030",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6057,
+      "title": "feat(linguist): ingest LEAN, Batteries and Mathlib dictionaries into Siglary Matrice",
+      "updated_at": "2026-12-06T18:12:39Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "33ca2c7141",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6058,
+      "title": "chore(recon): refresh pinned free-provider research",
+      "updated_at": "2026-12-06T20:39:42Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "41c59313f5",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6059,
+      "title": "Integrate ASD-STE100 into the Linguist Matrice and Termux pipeline",
+      "updated_at": "2026-12-06T23:12:29Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "not_reported"
+      },
+      "head_sha": "cd7c7f6572",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6060,
+      "title": "Implement AR-32 runner-plane census and three-plane assignment",
+      "updated_at": "2026-12-06T23:37:23Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "43c561ddc1",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6061,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-08T04:56:02Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "0381a7d266",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6076,
+      "title": "docs: publish adaptive dynamic awareness and CTF learnings",
+      "updated_at": "2026-12-09T00:49:38Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f72d99a0b6",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6078,
+      "title": "docs: PROCESS.md \u2014 branch off master, PR to master (master-staging regression fix)",
+      "updated_at": "2026-12-09T00:50:56Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "e9e54f5b3d",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6079,
+      "title": "docs(ops): QDesk self-merge P0 remediation packet",
+      "updated_at": "2026-12-09T01:17:38Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "f62eb5d1d8",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6080,
+      "title": "docs(ops): land post-merge session correlation follow-up",
+      "updated_at": "2026-12-09T13:26:03Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "3737d3da15",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6081,
+      "title": "FLY-020: register Connector Specialist onboarding",
+      "updated_at": "2026-12-09T03:21:51Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "6bed01e9a7",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6086,
+      "title": "Declare UTC for the shared first-ACK poll",
+      "updated_at": "2026-12-09T18:03:57Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "5df4f21ded",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6089,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-09T17:55:36Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "7997257e4c",
+      "labels": [],
+      "mergeable_state": "dirty",
+      "number": 6094,
+      "title": "Add evidence-bound adaptive coverage integration",
+      "updated_at": "2026-12-10T13:02:18Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "failure",
+        "smoke": "success"
+      },
+      "head_sha": "67288e9b72",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6095,
+      "title": "feat(linear): add durable feedback intake and rollup rotation",
+      "updated_at": "2026-12-10T14:14:08Z"
     }
   ],
   "schema": "operator-matrix/v1",

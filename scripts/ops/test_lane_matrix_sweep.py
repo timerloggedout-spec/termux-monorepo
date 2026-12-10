@@ -20,6 +20,17 @@ class LaneMatrixSweepTests(unittest.TestCase):
             self.assertIn(f"{variable}:", commit_step)
 
 
+    def test_privileged_sweep_skips_draft_pull_request_target(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "ops-lane-matrix-sweep.yml"
+        ).read_text(encoding="utf-8")
+        sweep_if = workflow.split("\n  sweep:\n", 1)[1].split("\n  concurrency:\n", 1)[0]
+        self.assertIn("github.event.pull_request.draft == false", sweep_if)
+
+
     def test_age_buckets(self):
         self.assertEqual(_age_bucket(46), "ancient")
         self.assertEqual(_age_bucket(25), "stale")

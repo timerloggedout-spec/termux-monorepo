@@ -2,10 +2,9 @@ name: archwiz dangle check
 
 # Repo-side adaptive variant of archwiz/dangle_detector.py (device-home,
 # SyntaxError-broken at master 2ca24a24) — see scripts/ci/dangle_check.py.
-# Census mode gates NEW dangling references against the recorded baseline
-# (scripts/ci/dangle_baseline.json, scope .github/ + apps/); rename mode is
-# the Wave V verifier: residual old-identifier sweep across workflow
-# trigger surfaces + scripts/docs/apps pointers, strictly read-only.
+# PR census gates NEW findings against the recorded baseline only when a
+# changed PR path is the source or target (scope .github/ + apps/); manual
+# census keeps the full lane scan. Rename mode remains read-only.
 
 on:
   pull_request:
@@ -13,9 +12,8 @@ on:
       - 'scripts/ci/dangle_check.py'
       - 'scripts/ci/dangle_baseline.json'
       - 'tests/test_dangle_check.py'
-      - '.github/workflows/**'
+      - '.github/**'
       - 'apps/**'
-      - '.github/workflows/archwiz-dangle.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -28,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: archwiz-dangle-${{ github.ref }}
@@ -47,8 +46,35 @@ jobs:
       - name: Unit tests (seeded fixtures)
         run: python3 -B -m unittest discover -s tests -p 'test_dangle_check.py' -v
 
-      - name: Census vs baseline
-        if: github.event_name != 'repository_dispatch'
+      - name: Collect changed PR paths
+        id: changed-paths
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100,
+            });
+            const paths = [...new Set(files.flatMap((file) =>
+              [file.filename, file.previous_filename].filter(Boolean)))].sort();
+            core.setOutput('paths', JSON.stringify(paths));
+
+      - name: Census changed PR paths vs baseline
+        if: github.event_name == 'pull_request'
+        env:
+          CHANGED_PATHS_JSON: ${{ steps.changed-paths.outputs.paths }}
+        run: |
+          python3 scripts/ci/dangle_check.py \
+            --baseline scripts/ci/dangle_baseline.json \
+            --scope .github/ --scope apps/ \
+            --changed-paths-json "$CHANGED_PATHS_JSON" \
+            --out dangle-report.json
+
+      - name: Full census vs baseline (manual)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python3 scripts/ci/dangle_check.py \
             --baseline scripts/ci/dangle_baseline.json \

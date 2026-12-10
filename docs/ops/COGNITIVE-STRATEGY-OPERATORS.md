@@ -38,7 +38,7 @@ Select profiles using task uncertainty, impact, novelty, reversibility, evidence
 
 - Brain owns reasoning stages and typed strategy-stage decisions.
 - SIE and CEEL retain their separately documented CNS ownership and interfaces.
-- The requested `S.I.E. → CEEL → CNS → brain.*` sequence is an integration hierarchy, not evidence of an end-to-end runtime route; see [adaptive validated-coverage design](ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md).
+- The requested `S.I.E. → CEEL → CNS → brain.*` sequence defines an integration hierarchy; [adaptive validated-coverage design](ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) tracks end-to-end runtime-route evidence.
 - QUE/QDesk retains admission and lifecycle.
 - DoE owns experimental design and analysis.
 - MVT owns treatment assignment and canonical EXPERIMENT records.

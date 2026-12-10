@@ -98,7 +98,7 @@ Source-reported evidence includes ten paired coding continuations where SIM wins
 
 The Nature paper [“Evolving transition-state search with agentic large language models”](https://doi.org/10.1038/s41524-026-02301-9) contributes an unresolved-case exploration strategy. Its reported strict endpoint-validation result (80.88%) is distinct from its 99.99% Hessian-only saddle-localization result; neither is a repository benchmark. The bounded adaptation, metric contract and full-cohort regression safeguard are defined in [Adaptive Validated Coverage](ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) and implemented as a data-only scorer in `scripts/agent_evolution/adaptive_frontier.py`.
 
-The adaptation records only outcomes supplied by a fixed external validator. It does not import chemistry-specific code, execute generated source, create a second evidence ledger or alter promotion authority. Existing DoE/MVT/ATES evidence and owner gates remain in force.
+The adaptation records outcomes supplied by a fixed external validator; chemistry-specific code and generated-source execution remain outside its scope, while evidence-ledger ownership and promotion authority stay with existing owners. Existing DoE/MVT/ATES evidence and owner gates remain in force.
 
 ---
 

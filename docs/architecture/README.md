@@ -64,6 +64,7 @@ The root entry is [architecture.md](../../architecture.md); paired subsystem map
 | Profile / assignment registry | [docs/ops/PROFILE-REGISTRY.md](../ops/PROFILE-REGISTRY.md) |
 | Delphi system (status, RFP feed contract) | [docs/ops/DELPHI-STATUS-AND-CROSSOVER.md](../ops/DELPHI-STATUS-AND-CROSSOVER.md) · [docs/ops/DELPHI-RFP-FEED.md](../ops/DELPHI-RFP-FEED.md) |
 | Platform201 deployment | [docs/ops/PLATFORM201-LIVE-2026-10-27.md](../ops/PLATFORM201-LIVE-2026-10-27.md) · [docs/ops/PLATFORM201-BLUEPRINT-ADAPTATION-PLAN.md](../ops/PLATFORM201-BLUEPRINT-ADAPTATION-PLAN.md) |
+| Adaptive validated coverage (S.I.E. → CEEL → CNS → `brain.*`) | [docs/ops/ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md](../ops/ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) · [Mermaid flow](../ops/diagrams/adaptive-validated-coverage.mmd) |
 
 ## Conventions for architecture documents
 

@@ -50,6 +50,14 @@ scripts/agent_evolution/replay_simulator.py provides:
 
 No generated code is executed by the simulator. No provider is called during replay. No repository mutation occurs inside the evolutionary engine.
 
+## Adaptive validated coverage
+
+The paper [“Evolving transition-state search with agentic large language models”](https://doi.org/10.1038/s41524-026-02301-9) adds a distinct exploration tactic: retain validated cases and focus later batches on the unresolved frontier. The repository adaptation is specified in [Adaptive Validated Coverage](ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md), with its [editable flow](diagrams/adaptive-validated-coverage.mmd).
+
+`scripts/agent_evolution/adaptive_frontier.py` is a pure data scorer. It requires a fixed cohort, validator identity/version, complete per-frontier outcomes and evidence references. Cumulative coverage keeps the original cohort denominator; no-progress candidates receive a zero adaptive score without erasing historical coverage. A separate full-cohort audit reports regressions against previously validated cases. Neither score nor audit authorizes selection or promotion.
+
+The scorer does not call the provider, execute candidate code, persist a ledger, schedule experiments or change the existing SIE → CEEL → CNS → `brain.*` authority boundaries. Existing DoE, MVT, ATES, CI, review and owner gates remain authoritative.
+
 ## How this connects to the existing system
 
 | Existing surface | Evolutionary replay role |

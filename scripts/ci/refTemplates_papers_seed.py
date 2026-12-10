@@ -69,6 +69,21 @@ SEEDS = [
         "priority": "HIGH",
         "eval_notes": "Optimizer-side harness-edit history; adapted contract in docs/ops/SELF-IMPROVEMENT-MEMORY.md. Preprint results remain source-reported; no public implementation linked.",
     },
+    {
+        "id": "evolving-transition-state-search-agentic-llm",
+        "title": "Evolving transition-state search with agentic large language models",
+        "url": "https://doi.org/10.1038/s41524-026-02301-9",
+        "doi": "10.1038/s41524-026-02301-9",
+        "source_class": "nature",
+        "linked_slots": [
+            "17_Papers",
+            "Paper2Agent",
+            "docs/ops/EVOLUTIONARY-REPLAY.md",
+            "docs/ops/ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md",
+        ],
+        "priority": "HIGH",
+        "eval_notes": "Adaptive validated-coverage method adapted as a pure scorer with a fixed-cohort regression audit. Paper-reported chemistry results are not local benchmarks; Hessian-only localization is distinct from strict two-endpoint validation.",
+    },
 ]
 
 

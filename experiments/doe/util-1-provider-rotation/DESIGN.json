@@ -11,6 +11,7 @@
  "design": {
   "units": "Live desk dispatches (challenge-entry builds + fleet build tasks) in the window — the continuous production flow itself; no synthetic units.",
   "factor": "provider arm as assigned by the desk rotation rule over the bench read from ops/quota/registry.json at run time (rule 6: bench never hard-pinned in this design; expected {jules, gemini, deepseek, command-dispatch} + any bench additions the registry gains).",
+  "provider_membership": "Resolve DoE pool membership by exact Registry service ID to quota_record joins in ops/quota/endpoint-mappings.csv and ops/quota/endpoints-db.csv, adopting only an unambiguous mapped provider label. These sources map deepseek.api and g4f.deepseek to the single provider label DeepSeek; preserve their distinct service IDs, raw Registry/dispatch labels, route eligibility, quota metadata, and model/workflow/run/instance provenance. deepseek.build_dispatch follows its Registry provider github; model/workflow text stays provenance while explicit route and label joins determine membership. Preserve Registry service records, provider choices, and quota-accounting pools separately.",
   "assignment": "Desk's rotation rule assigns; this campaign observes and audits. Dispenses lacking a {provider, selection_reason, ts} stamp are OBSERVATIONAL only (rule 5).",
   "responses": [
    "first_pass_success (PR merged with no rework dispatch)",

@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       observe_openrouter_quota:
-        description: 'One private read-only OpenRouter current-key GET; status only, no inference or artifacts'
+        description: 'One read-only OpenRouter current-key GET; attest exact observation; no inference or routing changes'
         type: boolean
         default: false
       execute_free_smoke:
@@ -237,21 +237,42 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
+      attestations: write
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Observe private OpenRouter current-key quota once
+      - name: Observe OpenRouter current-key quota once
+        id: quota_observation
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          private_dir=$(mktemp -d)
-          trap 'rm -rf -- "$private_dir"' EXIT
+          private_dir="$RUNNER_TEMP/openrouter-quota-observation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -m 700 -- "$private_dir"
+          printf 'private_dir=%s\n' "$private_dir" >> "$GITHUB_OUTPUT"
+          printf 'subject_path=%s\n' "$private_dir/observation.json" >> "$GITHUB_OUTPUT"
           python3 scripts/provider_quota_service.py --service openrouter.key --scope key:primary --observe --private-out "$private_dir/observation.json"
+      - name: Attest exact read-only OpenRouter observation
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.quota_observation.outputs.subject_path }}
+          push-to-registry: false
+      - name: Remove temporary OpenRouter observation
+        if: always()
+        env:
+          PRIVATE_DIR: ${{ steps.quota_observation.outputs.private_dir }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PRIVATE_DIR:-}" ]; then exit 0; fi
+          case "$PRIVATE_DIR" in
+            "$RUNNER_TEMP"/openrouter-quota-observation-*) rm -rf -- "$PRIVATE_DIR" ;;
+            *) echo "refusing unexpected temporary path" >&2; exit 1 ;;
+          esac
   diagnose:
     needs: contracts
     if: github.event_name == 'workflow_dispatch' && inputs.diagnose_free_limits && !inputs.observe_openrouter_quota && !inputs.check_operational_providers && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

@@ -1,17 +1,17 @@
 {
  "schema": "repo-tracking/v1",
- "generated_at": "2026-12-10T13:38:11Z",
+ "generated_at": "2026-12-10T13:40:48Z",
  "generated_by": "scripts/tracking/repo_tracking.py via repo-tracking-collect.yml (single-writer)",
  "sources": {
   "pr_feed": {
-   "read_at": "2026-12-10T13:38:10Z",
-   "merged": 150,
-   "open": 200
+   "read_at": "2026-12-10T13:40:47Z",
+   "merged": 0,
+   "open": 0
   },
   "lane_events": {
-   "read_at": "2026-12-10T13:38:10Z",
+   "read_at": "2026-12-10T13:40:47Z",
    "status": "ok",
-   "count": 148481,
+   "count": 148482,
    "events_in_snapshot": 200
   },
   "records": [
@@ -46,10 +46,8 @@
   },
   "by_state": {
    "closed": 1,
-   "unknown": 9,
-   "landed": 1,
-   "quiet": 2,
-   "in-flight": 9
+   "unknown": 20,
+   "landed": 1
   }
  },
  "rows": [
@@ -65,10 +63,9 @@
    "evidence": [
     "coordinator submission=none",
     "coordinator event D0 status=closed",
-    "desk-feed traversal D0 pr=#1702",
-    "open PRs: #5851"
+    "desk-feed traversal D0 pr=#1702"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-d1",
@@ -84,7 +81,7 @@
     "coordinator event D1 status=submitted - PUBLISHED 2026-11-03; in edit window until the Nov 4 23:59 PT freeze",
     "desk-feed traversal D1 pr=#2626"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-d2",
@@ -99,7 +96,7 @@
     "coordinator submission=DRAFT saved on lablab (NOT submitted) - 76%",
     "coordinator event D2 status=registered - PICK DECIDED (B Quarantine Browser Clerk); build sequence firing 2026-11-04; landing Nov 7, wall Nov 8 15:00 PT"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-d3",
@@ -113,7 +110,7 @@
    "evidence": [
     "desk-feed traversal D3 pr=#2616"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-d4",
@@ -128,103 +125,74 @@
     "coordinator submission=none",
     "coordinator event D4 status=registering"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-d5",
    "project": "D5 Aha! AI Builder Day",
    "domain": "challenges",
    "project_id": "d5-aha",
-   "state": "quiet",
-   "last_merge": {
-    "pr": 5582,
-    "sha": "c4159225e3da",
-    "at": "2026-11-17T16:29:57Z",
-    "title": "D5 AppID landed: Termux Fleet Understudy 5803279"
-   },
+   "state": "unknown",
+   "last_merge": null,
    "next": "kickoff 2026-11-17 09:00 PT \u00b7 on Registry issuance \u21d2 repo+AppID dispatch (AppID lane 7075f9c0) \u21d2 spec \u21d2 Desk QUE filing \u21d2 Swarm build (claim-free construction; submission claim OFF \u2014 ruling issued; reinstatement pre-wall re-opens it; appeal in flight) \u00b7 landing Nov 18 EOD \u00b7 wall 2026-11-19 12:00 PT SUBMIT-ONCE (claim gated) \u00b7 awards 2026-11-20 11:30 PT",
    "next_basis": "record",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries-amd",
    "project": "C11 AMD AI League / Academy",
    "domain": "challenges",
    "project_id": "c11-amd",
-   "state": "quiet",
-   "last_merge": {
-    "pr": 5312,
-    "sha": "ec92552eced8",
-    "at": "2026-11-13T07:05:43Z",
-    "title": "docs(guides): evidence index \u2014 AMD Academy C3 completion (1/5)"
-   },
+   "state": "unknown",
+   "last_merge": null,
    "next": "Routes after M3 or when builders idle \u00b7 LANDING TARGET Nov 28 (league wall Dec 1 11:00 PT; M4 target Nov 9 stands). OWNER BUFFER RULE (2026-11-02): wall \u2260 landing \u2014 desk dispatch planning consumes the LANDING TARGET; final stretch = buffer + submission mechanics only, \u2205 build dispatch into it.",
    "next_basis": "record",
    "evidence": [
     "coordinator submission=none",
     "coordinator event C11 status=active"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "challenge-entries",
    "project": "Challenge OSINT + opportunity ledger",
    "domain": "opportunities",
    "project_id": "challenge-osint",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 5558,
-    "sha": "bca4313025b0",
-    "at": "2026-11-17T14:18:40Z",
-    "title": "docs(registry): opportunity moniker issuance \u2014 A/C/D remap register (QUE #5556)"
-   },
-   "next": "land/close PR #2235 \u2014 chore(osint): refresh coverage + page snapshots",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #2235, #5758"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "quota",
    "project": "Quota registry / allocations / dispatch-tree",
    "domain": "quota",
    "project_id": "quota-system",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 5797,
-    "sha": "b8f70c7e0a86",
-    "at": "2026-11-23T11:11:55Z",
-    "title": "ops(quota): Update bucket headroom polling and rate evidence"
-   },
-   "next": "land/close PR #5034 \u2014 chore(dashboards): refresh dispatch-tree feed",
-   "next_basis": "open-pr",
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
    "evidence": [
-    "quota registry services=173",
-    "open PRs: #5034, #5972, #5860, #5831, #5808"
+    "quota registry services=173"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "doe",
    "project": "DoE campaigns (lab-1 / pilot-1 / live waves)",
    "domain": "doe",
    "project_id": "doe-campaigns",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 6033,
-    "sha": "97be5ffcb023",
-    "at": "2026-12-03T22:20:52Z",
-    "title": "feat(doe): add adaptive thinking-style orchestration contract"
-   },
-   "next": "land/close PR #5798 \u2014 Benchmark Blacksmith free-trial runners against incumbent GitHub Actions",
-   "next_basis": "open-pr",
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
    "evidence": [
-    "doe DESIGN.json campaigns=19",
-    "open PRs: #5798, #5790, #6019, #5988, #5980"
+    "doe DESIGN.json campaigns=19"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "doe-nc1",
@@ -236,21 +204,19 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "tier-1",
    "project": "Tier-1 classifier engine",
    "domain": "classifiers",
    "project_id": "classifiers-tier1",
-   "state": "in-flight",
+   "state": "unknown",
    "last_merge": null,
-   "next": "land/close PR #5681 \u2014 feat(capabilities): nested skill/plugin/tool discovery and progressive activation",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #5681"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "contribution-desk",
@@ -264,40 +230,31 @@
    "evidence": [
     "desk-feed traversals=13 generated_at=2026-11-17T14:36:00Z"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "web-design-viz",
    "project": "Fleet landing + dashboard/viz surfaces",
    "domain": "webdev-viz",
    "project_id": "webdev-viz",
-   "state": "in-flight",
+   "state": "unknown",
    "last_merge": null,
-   "next": "land/close PR #4069 \u2014 chore(dashboards): refresh surface feeds",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #4069"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "marketing",
    "project": "FB Pages MVT + challenge promo",
    "domain": "marketing",
    "project_id": "marketing-fb-mvt",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 5914,
-    "sha": "d5783ed994df",
-    "at": "2026-11-26T11:18:42Z",
-    "title": "feat(flywheel): add shared first-ACK promoter"
-   },
-   "next": "land/close PR #5721 \u2014 Skills selective-promote: #5667 payload to master (QUE #5669)",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #5721, #5800, #5781, #5780"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "marketing-social",
@@ -309,46 +266,33 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "swarm",
    "project": "Swarm App + F1 token migration wave",
    "domain": "swarm",
    "project_id": "swarm-f1",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 1470,
-    "sha": "c93413f40213",
-    "at": "2026-12-02T13:32:53Z",
-    "title": "feat(swarms): publish Kye parity adapters, research lanes, and remote validation"
-   },
-   "next": "land/close PR #5919 \u2014 fix(mvt): add admission validation and performance index",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #5919, #6009, #5909"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "providers",
    "project": "Provider registry / catalog / availability",
    "domain": "providers",
    "project_id": "providers-registry",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 6069,
-    "sha": "b8031ec2607a",
-    "at": "2026-12-09T00:45:34Z",
-    "title": "docs(ops): add provider resolution P1 integration spec"
-   },
-   "next": "land/close PR #3916 \u2014 chore(reviewer-metrics): regenerate provider x context map",
-   "next_basis": "open-pr",
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
    "evidence": [
-    "quota registry services=173",
-    "open PRs: #3916, #3209, #6058, #6055, #6047"
+    "quota registry services=173"
    ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "providers-phrases",
@@ -360,7 +304,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "repo-replay",
@@ -372,7 +316,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "ops",
@@ -384,26 +328,19 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "updated_at": "2026-12-10T13:40:48Z"
   },
   {
    "lane": "telemetry",
    "project": "HindSight + Provenance telemetry ingest",
    "domain": "providers",
    "project_id": "telemetry-ingest",
-   "state": "in-flight",
-   "last_merge": {
-    "pr": 5930,
-    "sha": "9dda7b309757",
-    "at": "2026-11-26T21:10:31Z",
-    "title": "provenance: ChatGPT session \"Rhythmic Systems Architecture\" transcript (#5929 premise artifact)"
-   },
-   "next": "land/close PR #3890 \u2014 chore(telemetry): refresh HindSight+Provenance ingest",
-   "next_basis": "open-pr",
-   "evidence": [
-    "open PRs: #3890, #6042, #6029, #5994, #5971"
-   ],
-   "updated_at": "2026-12-10T13:38:11Z"
+   "state": "unknown",
+   "last_merge": null,
+   "next": "NOT_ESTABLISHED",
+   "next_basis": "none",
+   "evidence": [],
+   "updated_at": "2026-12-10T13:40:48Z"
   }
  ],
  "doe_join": {
@@ -919,6 +856,6 @@
   ]
  },
  "gaps": [
-  "merged PRs unclassified by seed match rules: 115/150 (extend ops/tracking/projects.json match rules)"
+  "pr feed source status=error:HTTPError: HTTP Error 503: Service Unavailable: last-merge/open state NOT_ESTABLISHED this run"
  ]
 }

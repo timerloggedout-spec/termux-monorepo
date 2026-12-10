@@ -96,6 +96,10 @@ Evidence identity remains: workflow + workflow_run + event + issue/PR + head_sha
 8. Record `observed_at_utc`, provider/model, run/request identity, and available quota/rate-limit evidence.
 9. Treat other agents’ concurrent jobs as situational inputs inside RECON, not invisible background.
 
+## Service-update rotation
+
+`scripts/ops/service_update_rotation.py` builds a read-only advisory plan. It prioritizes Environment, then Hark, then other named targets, and Temporal last. The planner requires fresh free-tier quota evidence, verified private management routes, and encrypted Temporal export/read-back/isolated-restore proof. It serializes steps and requires a completed update, health check, and continuity revalidation before the next step. It produces plans only; service updates and workflow scheduling belong to separately reviewed execution procedures. `EVIDENCE_BOUND` means schema, freshness, and identity/digest bindings passed; evidence producers verify underlying route probes, API retrieval, and isolated restore outcomes. See [Service-Update Rotation](SERVICE-UPDATE-ROTATION.md).
+
 ## Security / taint boundary
 
 **Sources:** issue titles/bodies, issue comments, PR titles/bodies/diffs, event payloads, provider responses.

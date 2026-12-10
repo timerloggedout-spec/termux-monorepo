@@ -1,0 +1,40 @@
+{
+  "schema": "service-update-rotation-policy/v1",
+  "mode": "advisory",
+  "execution_enabled": false,
+  "priority_target_order": ["environment", "hark"],
+  "temporal_target_id": "temporal",
+  "max_parallel_updates": 1,
+  "stop_after_failed_health_check": true,
+  "require_continuity_checkpoint_before_each_step": true,
+  "quota_feed_max_age_seconds": 3600,
+  "census_evidence_max_age_seconds": 172800,
+  "minimum_provider_headroom": 1,
+  "allowed_quota_classes": ["free-tier"],
+  "route_evidence_max_age_seconds": 900,
+  "allowed_future_skew_seconds": 120,
+  "allowed_management_transports": ["tailscale_ssh", "cloudflare_access_ssh"],
+  "required_route_facts": [
+    "authentication_verified",
+    "transport_encrypted",
+    "access_policy_verified"
+  ],
+  "route_must_be_private": true,
+  "require_eligible_feed_roster_agreement": true,
+  "require_source_file_digest_binding": true,
+  "continuity_evidence_max_age_seconds": 3600,
+  "continuity": {
+    "allowed_store_kind": "private_github_repo_contents",
+    "allowed_readback_method": "github_api_contents",
+    "allowed_restore_method": "isolated_restore",
+    "required_encryption": "age",
+    "digest_algorithm": "sha256",
+    "require_export_identity_binding": true,
+    "require_unique_proof_ids": true,
+    "require_proof_sha256": true,
+    "require_proof_chronology": true,
+    "require_isolated_restore_identity": true,
+    "required_status": "verified",
+    "require_append_only_store": true
+  }
+}

@@ -17,7 +17,7 @@ reviewers:
     role: reviewer
     status: accepted
 related_issues: []
-related_prs: []
+related_prs: [6108]
 related_branches:
   - cue/storybook-d3rp-pages-20261210
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
@@ -70,7 +70,7 @@ The owner task request authorizes this bounded repository implementation, task-b
 - [x] ITEMS.md itemized
 - [x] At least one independent review recorded
 - [x] Status → accepted before integration merges
-- [ ] PRs cite `Implements: <ITEM-ID>`
+- [x] PRs cite `Implements: <ITEM-ID>`
 - [x] Gates green on the same candidate SHA
 - [ ] Closed + moved to `closed/` when terminal
 

@@ -23,6 +23,7 @@ except ModuleNotFoundError:
 SCHEMA = "quota.counter-reconciliation/v1"
 COUNTER_KEY = "free_model_daily_requests"
 PROOF_PATH = "ops/quota/provider-quota-proof.json"
+PROOF_BUNDLE_PATH = "ops/quota/provider-quota-proof.sigstore.jsonl"
 MAX_AGE_SECONDS = 60 * 60
 LOCAL_SOURCES = [
     "ops/3l0/intake.jsonl",
@@ -154,8 +155,10 @@ def _provider_observation(root, now):
                 "reason": "provider proof is unreadable or malformed",
                 "source": PROOF_PATH}, None
 
+    bundle_path = Path(root) / PROOF_BUNDLE_PATH
     attestation, error = provider_quota_attestation.verify_envelope(
-        envelope, root=Path(root))
+        envelope, root=Path(root), proof_path=str(path),
+        sigstore_bundle_path=(str(bundle_path) if bundle_path.is_file() else None))
     if error:
         return {"status": "not_comparable",
                 "reason": error,

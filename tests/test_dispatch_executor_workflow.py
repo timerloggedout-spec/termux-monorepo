@@ -57,6 +57,7 @@ def test_decide_uses_repo_script_and_feeds():
     assert "--usage pool-usage.json" in run
     assert "--max-conversions" in run
     assert "--quota-proof ops/quota/provider-quota-proof.json" in run
+    assert "--quota-proof-bundle ops/quota/provider-quota-proof.sigstore.jsonl" in run
     assert "--measured" not in run
 
 
@@ -68,6 +69,7 @@ def test_probe_route_is_retired_and_unknown_quota_never_launches_inference():
     assert "probe-result" not in text
     assert "record-probe" not in text
     assert "--quota-proof ops/quota/provider-quota-proof.json" in text
+    assert "--quota-proof-bundle ops/quota/provider-quota-proof.sigstore.jsonl" in text
     assert "contents: read" in text
 
 

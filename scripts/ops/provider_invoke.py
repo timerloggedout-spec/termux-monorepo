@@ -97,6 +97,8 @@ def main() -> int:
                     help="exact provider account/project identity bound by the proof")
     ap.add_argument("--quota-proof", default="ops/quota/provider-quota-proof.json",
                     help="provider-origin exact quota proof feed")
+    ap.add_argument("--quota-proof-bundle",
+                    help="local Sigstore bundle attesting the exact proof file")
     ap.add_argument("--catalog-only", action="store_true",
                     help="Count the provider's live catalog instead of invoking")
     args = ap.parse_args()
@@ -107,7 +109,8 @@ def main() -> int:
     if not args.catalog_only:
         requested_model = (os.environ.get("INVOKE_MODEL") or "").strip()
         proof_gate = load_and_evaluate(
-            provider, requested_model, args.account_ref, args.quota_proof)
+            provider, requested_model, args.account_ref, args.quota_proof,
+            bundle_path=args.quota_proof_bundle)
         if not proof_gate["allowed"]:
             verdict.update(model=requested_model or None,
                            diagnosis="held: " + str(proof_gate["reason"]))

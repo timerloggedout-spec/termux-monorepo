@@ -110,6 +110,9 @@ jobs:
           PROOF_ARGS=()
           if [ -f ops/quota/provider-quota-proof.json ]; then
             PROOF_ARGS=(--quota-proof ops/quota/provider-quota-proof.json)
+            if [ -f ops/quota/provider-quota-proof.sigstore.jsonl ]; then
+              PROOF_ARGS+=(--quota-proof-bundle ops/quota/provider-quota-proof.sigstore.jsonl)
+            fi
           fi
           python3 scripts/ops/dispatch_executor.py decide \
             --filings filings.json \

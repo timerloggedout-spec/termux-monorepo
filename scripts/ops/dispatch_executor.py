@@ -213,7 +213,9 @@ def quota_headroom(arm: dict, usage: dict | None, now: datetime,
 
 
 def account_quota_proof(arm: dict, proof: dict | None,
-                        now: datetime) -> tuple[dict | None, str | None]:
+                        now: datetime, *, proof_path: str | None = None,
+                        proof_bundle_path: str | None = None
+                        ) -> tuple[dict | None, str | None]:
     """Require fresh, exact provider/model/account proof for any model call."""
     endpoint = arm.get("endpoint") or {}
     provider = endpoint.get("provider") or arm.get("provider")
@@ -224,7 +226,9 @@ def account_quota_proof(arm: dict, proof: dict | None,
         return None, "quota_proof_arm_identity_incomplete"
     if not isinstance(proof, dict):
         return None, "quota_proof_missing"
-    attestation, attestation_error = verify_envelope(proof)
+    attestation, attestation_error = verify_envelope(
+        proof, proof_path=proof_path,
+        sigstore_bundle_path=proof_bundle_path)
     if attestation_error:
         return None, attestation_error
     records = attestation["records"]
@@ -295,6 +299,10 @@ def account_quota_proof(arm: dict, proof: dict | None,
             "payload_sha256": attestation["payload_sha256"],
             "trust_key_sha256": attestation["trust_key_sha256"],
             "signature_keyid": attestation.get("signature_keyid"),
+            "signing_scheme": attestation["signing_scheme"],
+            "sigstore_subject_sha256": attestation.get("sigstore_subject_sha256"),
+            "sigstore_signer_workflow": attestation.get("sigstore_signer_workflow"),
+            "sigstore_source_ref": attestation.get("sigstore_source_ref"),
         },
     }, None
 
@@ -440,7 +448,9 @@ def decide(filings: list[dict], registry: dict, census: dict,
            usage: dict | None, now: datetime, run_id: str,
            max_conversions: int = 1, workflow_ref: str = "",
            workflow_sha: str = "", script_sha: str = "",
-           quota_proof: dict | None = None) -> dict:
+           quota_proof: dict | None = None,
+           quota_proof_path: str | None = None,
+           quota_proof_bundle: str | None = None) -> dict:
     """Decide the executor's actions for one run. Pure + deterministic.
 
     Fires require fresh exact provider/model/account proof of zero-cost
@@ -476,7 +486,8 @@ def decide(filings: list[dict], registry: dict, census: dict,
         for arm in generic + gemini:
             constrained = arm["arm_id"] == "gemini-cli"
             proof_record, proof_hold = account_quota_proof(
-                arm, quota_proof, now)
+                arm, quota_proof, now, proof_path=quota_proof_path,
+                proof_bundle_path=quota_proof_bundle)
             if proof_hold:
                 arm_holds.append({"arm": arm["arm_id"],
                                   "hold_reason": proof_hold})
@@ -541,6 +552,8 @@ def main(argv: list[str] | None = None) -> int:
     decide_p.add_argument("--usage")
     decide_p.add_argument("--quota-proof",
                           help="exact provider/model/account proof feed")
+    decide_p.add_argument("--quota-proof-bundle",
+                          help="local Sigstore bundle attesting the exact proof file")
     decide_p.add_argument("--now")
     decide_p.add_argument("--run-id", default="local")
     decide_p.add_argument("--max-conversions", type=int, default=1)
@@ -553,6 +566,8 @@ def main(argv: list[str] | None = None) -> int:
     check_p.add_argument("--arms", required=True)
     check_p.add_argument("--arm", required=True)
     check_p.add_argument("--proof")
+    check_p.add_argument("--proof-bundle",
+                         help="local Sigstore bundle attesting the exact proof file")
     check_p.add_argument("--now")
     check_p.add_argument("--out")
     args = parser.parse_args(argv)
@@ -566,7 +581,8 @@ def main(argv: list[str] | None = None) -> int:
             result = {"allowed": False, "reason": "quota_proof_arm_unknown"}
         else:
             proof_record, reason = account_quota_proof(
-                arm, _load(args.proof), now)
+                arm, _load(args.proof), now, proof_path=args.proof,
+                proof_bundle_path=args.proof_bundle)
             result = {"allowed": reason is None,
                       "reason": reason,
                       "proof": proof_record}
@@ -588,6 +604,8 @@ def main(argv: list[str] | None = None) -> int:
         workflow_ref=args.workflow_ref,
         workflow_sha=args.workflow_sha, script_sha=args.script_sha,
         quota_proof=quota_proof,
+        quota_proof_path=args.quota_proof,
+        quota_proof_bundle=args.quota_proof_bundle,
     )
     text = json.dumps(result, indent=2, sort_keys=True)
     if args.out:

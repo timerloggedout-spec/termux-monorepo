@@ -1,7 +1,10 @@
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
+import subprocess
 
 from scripts.ops import provider_quota_gate as gate
+from scripts.ops import provider_quota_attestation as attestation
 from provider_quota_attestation_test_support import (
     OPENROUTER_MODEL, make_record, sign_records, signed_proof,
 )
@@ -122,3 +125,77 @@ def test_cli_marks_hold_in_github_output_without_failing_job(
         "eligible=false", "reason=quota_proof_missing"]
     assert json.loads(capsys.readouterr().out) == {
         "allowed": False, "reason": "quota_proof_missing"}
+
+
+def test_keyless_sigstore_bundle_is_pinned_and_binds_exact_proof_bytes(
+        tmp_path, monkeypatch):
+    envelope = proof()
+    envelope["signatures"] = []
+    proof_path = tmp_path / "proof.json"
+    bundle_path = tmp_path / "proof.sigstore.jsonl"
+    raw = json.dumps(envelope, sort_keys=True).encode("utf-8")
+    proof_path.write_bytes(raw)
+    bundle_path.write_text("{}\n", encoding="utf-8")
+    subject_sha = hashlib.sha256(raw).hexdigest()
+    monkeypatch.delenv("PROVIDER_QUOTA_PROOF_PUBLIC_KEY", raising=False)
+    monkeypatch.setattr(attestation.shutil, "which", lambda name: "/usr/bin/gh")
+    calls = {}
+
+    def fake_run(command, **kwargs):
+        calls["command"] = command
+        result = [{"verificationResult": {
+            "statement": {
+                "subject": [{"digest": {"sha256": subject_sha}}],
+                "predicateType": attestation.KEYLESS_PREDICATE_TYPE,
+            },
+            "signature": {"certificate": {"subjectAlternativeName": "verified"}},
+            "verifiedTimestamps": [{"timestamp": "verified"}],
+        }}]
+        return subprocess.CompletedProcess(command, 0, json.dumps(result), "")
+
+    monkeypatch.setattr(attestation.subprocess, "run", fake_run)
+    result = gate.load_and_evaluate(
+        "openrouter", OPENROUTER_MODEL, ACCOUNT, str(proof_path), NOW,
+        str(bundle_path))
+    assert result == {"allowed": True, "reason": None}
+    command = calls["command"]
+    expected = {
+        "--repo": attestation.KEYLESS_REPO,
+        "--signer-workflow": attestation.KEYLESS_SIGNER_WORKFLOW,
+        "--source-ref": attestation.KEYLESS_SOURCE_REF,
+        "--cert-oidc-issuer": attestation.KEYLESS_OIDC_ISSUER,
+        "--predicate-type": attestation.KEYLESS_PREDICATE_TYPE,
+        "--bundle": str(bundle_path),
+    }
+    for flag, value in expected.items():
+        assert command[command.index(flag) + 1] == value
+    assert "--deny-self-hosted-runners" in command
+
+
+def test_keyless_sigstore_mismatch_and_missing_bundle_hold(
+        tmp_path, monkeypatch):
+    envelope = proof()
+    envelope["signatures"] = []
+    proof_path = tmp_path / "proof.json"
+    bundle_path = tmp_path / "proof.sigstore.jsonl"
+    proof_path.write_text(json.dumps(envelope), encoding="utf-8")
+    monkeypatch.delenv("PROVIDER_QUOTA_PROOF_PUBLIC_KEY", raising=False)
+    assert gate.load_and_evaluate(
+        "openrouter", OPENROUTER_MODEL, ACCOUNT, str(proof_path), NOW,
+        str(bundle_path))["reason"] == "quota_proof_sigstore_bundle_missing"
+
+    bundle_path.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(attestation.shutil, "which", lambda name: "/usr/bin/gh")
+    fake = [{"verificationResult": {
+        "statement": {
+            "subject": [{"digest": {"sha256": "0" * 64}}],
+            "predicateType": attestation.KEYLESS_PREDICATE_TYPE,
+        },
+        "signature": {"certificate": {"subjectAlternativeName": "verified"}},
+        "verifiedTimestamps": [{"timestamp": "verified"}],
+    }}]
+    monkeypatch.setattr(attestation.subprocess, "run", lambda command, **kwargs:
+                        subprocess.CompletedProcess(command, 0, json.dumps(fake), ""))
+    assert gate.load_and_evaluate(
+        "openrouter", OPENROUTER_MODEL, ACCOUNT, str(proof_path), NOW,
+        str(bundle_path))["reason"] == "quota_proof_attestation_invalid"

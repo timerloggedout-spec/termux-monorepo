@@ -1,7 +1,7 @@
 """Fail-closed DSSE/in-toto verifier for exact provider quota evidence.
 
-The verifier performs no network requests and never creates trust keys. Production
-admission requires a configured public key in PROVIDER_QUOTA_PROOF_PUBLIC_KEY.
+The verifier performs no provider requests or signing. It supports the existing
+static PEM trust path and an explicitly supplied local GitHub OIDC/Sigstore bundle.
 """
 from __future__ import annotations
 
@@ -27,6 +27,15 @@ PREDICATE_TYPE = (
 PROOF_SCHEMA = "provider-quota-proof/v2"
 COLLECTOR_ID = "witness.provider-quota-collector"
 MAX_PAYLOAD_BYTES = 1_048_576
+MAX_ENVELOPE_BYTES = 1_500_000
+KEYLESS_REPO = "timerloggedout-spec/termux-monorepo"
+KEYLESS_SIGNER_WORKFLOW = (
+    "github.com/timerloggedout-spec/termux-monorepo/"
+    ".github/workflows/provider-batch.yml"
+)
+KEYLESS_SOURCE_REF = "refs/heads/master"
+KEYLESS_OIDC_ISSUER = "https://token.actions.githubusercontent.com"
+KEYLESS_PREDICATE_TYPE = "https://slsa.dev/provenance/v1"
 MAPPING_PATHS = {
     "registry": "ops/quota/registry.json",
     "endpoints_db": "ops/quota/endpoints-db.csv",
@@ -64,58 +73,156 @@ def _unique_object(pairs):
     return result
 
 
-def verify_envelope(envelope: dict | None, *, root: Path = ROOT,
-                    public_key_path: str | None = None):
-    """Return verified statement metadata and records, or (None, hold_reason)."""
-    if not isinstance(envelope, dict):
-        return None, "quota_proof_missing"
-    if (envelope.get("payloadType") != PAYLOAD_TYPE
-            or not isinstance(envelope.get("payload"), str)
-            or not isinstance(envelope.get("signatures"), list)
-            or len(envelope["signatures"]) != 1):
-        return None, "quota_proof_signature_missing"
-
-    key_name = public_key_path or os.environ.get(
-        "PROVIDER_QUOTA_PROOF_PUBLIC_KEY", "").strip()
-    if not key_name:
-        return None, "quota_proof_trust_key_missing"
-    key_path = Path(key_name)
-    if not key_path.is_file():
-        return None, "quota_proof_trust_key_unavailable"
-    openssl = shutil.which("openssl")
-    if not openssl:
+def _verify_keyless_bundle(envelope: dict, proof_path: str | None,
+                           bundle_path: str | None):
+    """Verify exact proof-file bytes against a pinned GitHub OIDC signer."""
+    if not proof_path or not bundle_path:
+        return None, "quota_proof_sigstore_bundle_missing"
+    proof_file = Path(proof_path)
+    bundle_file = Path(bundle_path)
+    if not proof_file.is_file() or not bundle_file.is_file():
+        return None, "quota_proof_sigstore_bundle_missing"
+    try:
+        raw = proof_file.read_bytes()
+        if not raw or len(raw) > MAX_ENVELOPE_BYTES:
+            return None, "quota_proof_attestation_invalid"
+        parsed = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
+                            parse_constant=lambda _: (_ for _ in ()).throw(
+                                ValueError("nonfinite JSON")))
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError):
+        return None, "quota_proof_attestation_invalid"
+    if parsed != envelope:
+        return None, "quota_proof_attestation_invalid"
+    gh = shutil.which("gh")
+    if not gh:
         return None, "quota_proof_signature_verifier_unavailable"
 
-    signature_row = envelope["signatures"][0]
-    if not isinstance(signature_row, dict) or not isinstance(
-            signature_row.get("sig"), str):
-        return None, "quota_proof_signature_invalid"
     try:
-        payload = base64.b64decode(envelope["payload"], validate=True)
-        signature = base64.b64decode(signature_row["sig"], validate=True)
-    except (ValueError, TypeError):
-        return None, "quota_proof_signature_invalid"
-    if not payload or len(payload) > MAX_PAYLOAD_BYTES or not signature:
-        return None, "quota_proof_signature_invalid"
-
-    pae = dsse_pae(PAYLOAD_TYPE, payload)
-    try:
-        with tempfile.TemporaryDirectory(prefix="quota-proof-verify-") as temp:
-            data_path = Path(temp) / "pae.bin"
-            sig_path = Path(temp) / "signature.bin"
-            data_path.write_bytes(pae)
-            sig_path.write_bytes(signature)
+        with tempfile.TemporaryDirectory(prefix="quota-proof-sigstore-") as temp:
+            artifact = Path(temp) / "provider-quota-proof.json"
+            artifact.write_bytes(raw)
             result = subprocess.run(
-                [openssl, "pkeyutl", "-verify", "-pubin", "-inkey",
-                 str(key_path), "-rawin", "-in", str(data_path),
-                 "-sigfile", str(sig_path)],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                timeout=8, check=False,
+                [gh, "attestation", "verify", str(artifact),
+                 "--bundle", str(bundle_file),
+                 "--repo", KEYLESS_REPO,
+                 "--signer-workflow", KEYLESS_SIGNER_WORKFLOW,
+                 "--source-ref", KEYLESS_SOURCE_REF,
+                 "--cert-oidc-issuer", KEYLESS_OIDC_ISSUER,
+                 "--predicate-type", KEYLESS_PREDICATE_TYPE,
+                 "--deny-self-hosted-runners", "--format", "json"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, timeout=20, check=False,
             )
     except (OSError, subprocess.SubprocessError):
         return None, "quota_proof_signature_verifier_unavailable"
     if result.returncode != 0:
         return None, "quota_proof_signature_invalid"
+    try:
+        attestations = json.loads(result.stdout)
+    except (TypeError, json.JSONDecodeError):
+        return None, "quota_proof_attestation_invalid"
+    if not isinstance(attestations, list):
+        return None, "quota_proof_attestation_invalid"
+
+    subject_sha = hashlib.sha256(raw).hexdigest()
+    for row in attestations:
+        verification = row.get("verificationResult") if isinstance(row, dict) else None
+        statement = (verification.get("statement")
+                     if isinstance(verification, dict) else None)
+        subjects = statement.get("subject") if isinstance(statement, dict) else None
+        cert = verification.get("signature", {}).get("certificate") if (
+            isinstance(verification, dict)
+            and isinstance(verification.get("signature"), dict)) else None
+        timestamps = verification.get("verifiedTimestamps") if isinstance(
+            verification, dict) else None
+        if (isinstance(statement, dict)
+                and statement.get("predicateType") == KEYLESS_PREDICATE_TYPE
+                and isinstance(subjects, list) and len(subjects) == 1
+                and isinstance(subjects[0], dict)
+                and isinstance(subjects[0].get("digest"), dict)
+                and subjects[0]["digest"].get("sha256") == subject_sha
+                and isinstance(cert, dict) and cert
+                and isinstance(timestamps, list) and timestamps):
+            return {
+                "subject_sha256": subject_sha,
+                "signer_workflow": KEYLESS_SIGNER_WORKFLOW,
+                "source_ref": KEYLESS_SOURCE_REF,
+            }, None
+    return None, "quota_proof_attestation_invalid"
+
+
+def verify_envelope(envelope: dict | None, *, root: Path = ROOT,
+                    public_key_path: str | None = None,
+                    proof_path: str | None = None,
+                    sigstore_bundle_path: str | None = None):
+    """Return verified statement metadata and records, or (None, hold_reason)."""
+    if not isinstance(envelope, dict):
+        return None, "quota_proof_missing"
+    if (envelope.get("payloadType") != PAYLOAD_TYPE
+            or not isinstance(envelope.get("payload"), str)
+            or not isinstance(envelope.get("signatures"), list)):
+        return None, "quota_proof_signature_missing"
+
+    signatures = envelope["signatures"]
+    keyless_metadata = None
+    signature_row = {}
+    key_path = None
+    if not signatures:
+        if not proof_path:
+            return None, "quota_proof_signature_missing"
+        if not sigstore_bundle_path:
+            return None, "quota_proof_sigstore_bundle_missing"
+        keyless_metadata, keyless_error = _verify_keyless_bundle(
+            envelope, proof_path, sigstore_bundle_path)
+        if keyless_error:
+            return None, keyless_error
+    elif len(signatures) == 1:
+        key_name = public_key_path or os.environ.get(
+            "PROVIDER_QUOTA_PROOF_PUBLIC_KEY", "").strip()
+        if not key_name:
+            return None, "quota_proof_trust_key_missing"
+        key_path = Path(key_name)
+        if not key_path.is_file():
+            return None, "quota_proof_trust_key_unavailable"
+        openssl = shutil.which("openssl")
+        if not openssl:
+            return None, "quota_proof_signature_verifier_unavailable"
+        signature_row = signatures[0]
+        if not isinstance(signature_row, dict) or not isinstance(
+                signature_row.get("sig"), str):
+            return None, "quota_proof_signature_invalid"
+    else:
+        return None, "quota_proof_signature_missing"
+
+    try:
+        payload = base64.b64decode(envelope["payload"], validate=True)
+        signature = (base64.b64decode(signature_row["sig"], validate=True)
+                     if key_path else b"")
+    except (ValueError, TypeError):
+        return None, "quota_proof_signature_invalid"
+    if (not payload or len(payload) > MAX_PAYLOAD_BYTES
+            or (key_path and not signature)):
+        return None, "quota_proof_signature_invalid"
+
+    if key_path:
+        pae = dsse_pae(PAYLOAD_TYPE, payload)
+        try:
+            with tempfile.TemporaryDirectory(prefix="quota-proof-verify-") as temp:
+                data_path = Path(temp) / "pae.bin"
+                sig_path = Path(temp) / "signature.bin"
+                data_path.write_bytes(pae)
+                sig_path.write_bytes(signature)
+                result = subprocess.run(
+                    [openssl, "pkeyutl", "-verify", "-pubin", "-inkey",
+                     str(key_path), "-rawin", "-in", str(data_path),
+                     "-sigfile", str(sig_path)],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    timeout=8, check=False,
+                )
+        except (OSError, subprocess.SubprocessError):
+            return None, "quota_proof_signature_verifier_unavailable"
+        if result.returncode != 0:
+            return None, "quota_proof_signature_invalid"
 
     try:
         statement = json.loads(payload.decode("utf-8"),
@@ -153,16 +260,25 @@ def verify_envelope(envelope: dict | None, *, root: Path = ROOT,
 
     envelope_sha = hashlib.sha256(canonical_json(envelope)).hexdigest()
     payload_sha = hashlib.sha256(payload).hexdigest()
-    try:
-        key_sha = hashlib.sha256(key_path.read_bytes()).hexdigest()
-    except OSError:
-        return None, "quota_proof_trust_key_unavailable"
+    if key_path:
+        try:
+            key_sha = hashlib.sha256(key_path.read_bytes()).hexdigest()
+        except OSError:
+            return None, "quota_proof_trust_key_unavailable"
+        signing_scheme = "dsse-ed25519-pem"
+    else:
+        key_sha = None
+        signing_scheme = "github-oidc-sigstore"
     metadata = {
         "records": records,
         "envelope_sha256": envelope_sha,
         "payload_sha256": payload_sha,
         "trust_key_sha256": key_sha,
         "signature_keyid": signature_row.get("keyid"),
+        "signing_scheme": signing_scheme,
+        "sigstore_subject_sha256": (keyless_metadata or {}).get("subject_sha256"),
+        "sigstore_signer_workflow": (keyless_metadata or {}).get("signer_workflow"),
+        "sigstore_source_ref": (keyless_metadata or {}).get("source_ref"),
     }
     return metadata, None
 

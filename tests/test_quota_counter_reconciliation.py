@@ -1,9 +1,12 @@
 import json
+import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import shutil
+import subprocess
 
 from scripts import quota_counter_reconciliation as reconciliation
+from scripts.ops import provider_quota_attestation as attestation
 from tests.provider_quota_attestation_test_support import (
     OPENROUTER_MODEL, make_record, sign_records,
 )
@@ -121,6 +124,36 @@ def test_fresh_signed_complete_same_scope_counter_matches_local_receipts(tmp_pat
     assert comparison["difference"] is None
     assert "account reference" in view["policy"]["redacted_fields"]
     assert "used" not in comparison["provider_observation"]
+    assert "account_ref" not in json.dumps(view)
+
+
+def test_keyless_sigstore_counter_sidecar_matches_local_receipts(tmp_path, monkeypatch):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root)
+    _signed_counter(root, used=1)
+    proof_path = root / reconciliation.PROOF_PATH
+    envelope = json.loads(proof_path.read_text(encoding="utf-8"))
+    envelope["signatures"] = []
+    proof_path.write_text(json.dumps(envelope), encoding="utf-8")
+    bundle_path = root / reconciliation.PROOF_BUNDLE_PATH
+    bundle_path.write_text("{}\n", encoding="utf-8")
+    subject_sha = hashlib.sha256(proof_path.read_bytes()).hexdigest()
+    monkeypatch.delenv("PROVIDER_QUOTA_PROOF_PUBLIC_KEY", raising=False)
+    monkeypatch.setattr(attestation.shutil, "which", lambda name: "/usr/bin/gh")
+    result = [{"verificationResult": {
+        "statement": {
+            "subject": [{"digest": {"sha256": subject_sha}}],
+            "predicateType": attestation.KEYLESS_PREDICATE_TYPE,
+        },
+        "signature": {"certificate": {"subjectAlternativeName": "verified"}},
+        "verifiedTimestamps": [{"timestamp": "verified"}],
+    }}]
+    monkeypatch.setattr(attestation.subprocess, "run", lambda command, **kwargs:
+                        subprocess.CompletedProcess(command, 0, json.dumps(result), ""))
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "match"
+    assert view["comparison"]["provider_observation"]["status"] == "available"
     assert "account_ref" not in json.dumps(view)
 
 

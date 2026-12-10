@@ -81,6 +81,21 @@ CREATE TABLE IF NOT EXISTS architecture_term_sources (
   source_id TEXT NOT NULL REFERENCES sources(source_id),
   PRIMARY KEY(term_record_id, source_id)
 );
+CREATE TABLE IF NOT EXISTS architecture_term_field_evidence (
+  term_record_id TEXT NOT NULL REFERENCES architecture_terms(term_record_id),
+  field_name TEXT NOT NULL CHECK(field_name IN ('definition','encoding','operands','mode_validity','feature_flags')),
+  verification_status TEXT NOT NULL CHECK(verification_status IN ('unverified','partially_verified','verified')),
+  source_id TEXT REFERENCES sources(source_id),
+  source_locator TEXT,
+  observed_value_json TEXT,
+  evidence_note TEXT NOT NULL CHECK(length(trim(evidence_note)) > 0),
+  CHECK (
+    (verification_status = 'unverified' AND ((source_id IS NULL AND source_locator IS NULL AND observed_value_json IS NULL) OR (source_id IS NOT NULL AND source_locator IS NOT NULL AND observed_value_json IS NOT NULL)))
+    OR
+    (verification_status IN ('partially_verified','verified') AND source_id IS NOT NULL AND source_locator IS NOT NULL AND observed_value_json IS NOT NULL)
+  ),
+  PRIMARY KEY(term_record_id, field_name)
+);
 CREATE TABLE IF NOT EXISTS lexical_terms (
   term_record_id TEXT PRIMARY KEY,
   source_id TEXT NOT NULL REFERENCES sources(source_id),

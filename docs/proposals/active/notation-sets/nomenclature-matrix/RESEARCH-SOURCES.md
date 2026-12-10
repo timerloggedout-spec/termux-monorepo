@@ -174,6 +174,26 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 
 ~state → The pinned edition and each printed-page locator are recorded in `seed.json`. Mnemonic-level evidence supports promotion only to `evidence_backed`; it does not make the records accepted, fully verified, or mapped.
 
+## x86 instruction field-level verification (2026-12-10)
+
+⌖scope → Continue the pinned x86-csv import review by checking each of the 1,308 representative records’ definition, encoding, operands, mode-validity, and feature-flag fields against Intel’s [official Volume 2 SDM PDF](https://cdrdv2-public.intel.com/835757/325383-sdm-vol2abcd.pdf), Order 325383-085US, October 2024 (PDF SHA-256 `9e7e8214b2ec35082c10e89c4a63870a733bf91bf45c76421c6cc722d37b72f`). The pinned x86-csv commit remains a row/value locator only; it is not verification evidence.
+
+▶action → Added one field assertion for each of the five fields on every x86 term (6,540 assertions total). A supported assertion records the Intel source ID, printed-page/opcode-table locator, observed cell value, and field-specific note. An open assertion records `unverified`; when a matched Intel row exposes a cell that does not establish the seeded value, the observed cell and locator are retained but the seed claim remains open. Rows or cells with no direct evidence retain null source, locator, and observed value. Encoding normalization treats only layout punctuation as equivalent; unsupported/different prefix qualifiers or incomplete opcode cells remain partial/open. A CPUID cell verified as blank means only that Intel lists no flag in that cell, not that no processor feature is required. Mode evidence remains partial when Intel’s shared Compat/Legacy or combined 64/32-bit columns do not separately establish every seed mode.
+
+⤵output → Final field status counts across 1,308 records:
+
+| Field | Verified | Partially verified | Open |
+|---|---:|---:|---:|
+| Definition | 1,213 | 0 | 95 |
+| Representative encoding | 841 | 455 | 12 |
+| Operands | 1,296 | 0 | 12 |
+| Mode validity | 0 | 1,295 | 13 |
+| Feature flags | 664 | 1 | 643 |
+
+The parser aligned 1,296 representative forms to a unique Intel opcode row; 12 remain unmatched and entirely open: EXTRACTPS, FBLD, INT, LAHF, LODSQ, VMOVD, VMOVDQU32, VPEXTRB, VPEXTRW, VPINSRB, VPINSRW, and XCHG. VPEXTRQ’s mode field also remains open where the Intel 64/32 cell disagrees with the seeded mode values. No record is fully verified across all five fields; all 1,308 retain at least one open field. The 13 broad architecture terms, 29 operation candidates, all STE records and links, and every x86 unmapped/null canonical-operation state remain unchanged.
+
+~state → The seed is schema version 2 with normalized `architecture_term_field_evidence` records and matching relational storage. Overall x86 claim status remains `partially_verified`; evidence does not promote lifecycle status, assign an operation mapping, or convert unknown values into facts.
+
 ## ASD-STE100 Issue 9 source and reuse review (2026-12-09)
 ⌖scope → The owner clarified that “Standard Engineering language” means aerospace ASD-STE100 Simplified Technical English, Issue 9. Evaluate both source-library status groups; preserve their original status and category rather than collapsing them into one “approved vocabulary” set.
 ▶action → Checked the [official Issue 9 PDF](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf), the [public vocabulary-library README](https://github.com/dfch/biz.dfch.AsdSte100Vocab), and its two current data files at pinned commit [`ed586df95436388e9004740ba81de8cb038279bb`](https://github.com/dfch/biz.dfch.AsdSte100Vocab/tree/ed586df95436388e9004740ba81de8cb038279bb). The library describes itself as an Issue 9-compatible dictionary; its README says it includes TN/TV lists, identifies ASD copyright, and disclaims affiliation/endorsement.

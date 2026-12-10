@@ -102,6 +102,54 @@ class NomenclatureMatrixTests(unittest.TestCase):
             self.assertIn("Intel SDM mnemonic attestation:", term["notes"])
             self.assertRegex(term["notes"], r"printed page [3-8]-\d+")
 
+    def test_x86_field_evidence_is_complete_and_conservative(self):
+        fields = {"definition", "encoding", "operands", "mode_validity", "feature_flags"}
+        terms = [term for term in self.data["architecture_terms"] if term["term_record_id"].startswith("x86-instr-x86csv-c638bbba-")]
+        term_ids = {term["term_record_id"] for term in terms}
+        evidence = self.data["architecture_term_field_evidence"]
+        self.assertEqual(2, self.data["schema_version"])
+        self.assertEqual(6540, len(evidence))
+        grouped = {}
+        counts = Counter()
+        for item in evidence:
+            self.assertIn(item["term_record_id"], term_ids)
+            self.assertIn(item["field"], fields)
+            key = (item["term_record_id"], item["field"])
+            self.assertNotIn(key, grouped)
+            grouped[key] = item
+            counts[(item["field"], item["verification_status"])] += 1
+            self.assertTrue(item["evidence_note"].strip())
+            if item["verification_status"] == "unverified":
+                if item["source_id"] is None:
+                    self.assertIsNone(item["source_locator"])
+                    self.assertIsNone(item["observed_value"])
+                else:
+                    self.assertEqual("intel-sdm-vol2-2024-10", item["source_id"])
+                    self.assertTrue(item["source_locator"])
+                    self.assertIsNotNone(item["observed_value"])
+            else:
+                self.assertEqual("intel-sdm-vol2-2024-10", item["source_id"])
+                self.assertTrue(item["source_locator"])
+                self.assertIsNotNone(item["observed_value"])
+        expected = {
+            "definition": {"verified": 1213, "partially_verified": 0, "unverified": 95},
+            "encoding": {"verified": 841, "partially_verified": 455, "unverified": 12},
+            "operands": {"verified": 1296, "partially_verified": 0, "unverified": 12},
+            "mode_validity": {"verified": 0, "partially_verified": 1295, "unverified": 13},
+            "feature_flags": {"verified": 664, "partially_verified": 1, "unverified": 643},
+        }
+        for field, statuses in expected.items():
+            self.assertEqual(statuses, {status: counts[(field, status)] for status in ("verified", "partially_verified", "unverified")})
+        self.assertEqual(0, sum(all(grouped[(term_id, field)]["verification_status"] == "verified" for field in fields) for term_id in term_ids))
+        self.assertEqual(12, sum(all(grouped[(term_id, field)]["verification_status"] == "unverified" for field in fields) for term_id in term_ids))
+        self.assertTrue(all(term["claim_status"] == "partially_verified" and term["mapping_status"] == "unmapped" and term["canonical_operation_concept_id"] is None for term in terms))
+
+    def test_architecture_term_field_evidence_has_relational_schema(self):
+        schema = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql").read_text(encoding="utf-8")
+        self.assertIn("CREATE TABLE IF NOT EXISTS architecture_term_field_evidence", schema)
+        for column in ("field_name", "verification_status", "source_id", "source_locator", "observed_value_json", "evidence_note"):
+            self.assertIn(column, schema)
+
     def test_x86_import_count_basis_is_documented(self):
         doc = (ROOT / "docs/proposals/active/notation-sets/NOMENCLATURE-EQUIVALENCY-MATRIX.md").read_text(encoding="utf-8")
         for evidence in ("`architecture_terms`", "1,308", "3,595", "1,309", "ARPL", "1,350", "Standard Engineering language"):

@@ -25,19 +25,24 @@ LEXICAL_SOURCE_FILES = {"asdste100_issue9_base.jsonl", "asdste100_issue9_technic
 LEXICAL_SOURCE_STATUSES = {"approved", "rejected"}
 LEXICAL_TARGET_RESOLUTION = {"resolved_to_included_term", "unresolved_included_term_set"}
 LEXICAL_TARGET_MATCH_BASIS = {"casefolded_name_type_category", "casefolded_name_and_type", "none"}
-
+X86_TERM_PREFIX = "x86-instr-x86csv-c638bbba-"
+X86_EVIDENCE_FIELDS = {"definition", "encoding", "operands", "mode_validity", "feature_flags"}
 
 def validate(data):
     errors = []
-    if data.get("schema_version") != 1:
-        errors.append("schema_version must be 1")
+    if data.get("schema_version") != 2:
+        errors.append("schema_version must be 2")
     sources = data.get("sources", [])
     concepts = data.get("concepts", [])
     labels = data.get("labels", [])
     mappings = data.get("mappings", [])
     architecture_terms = data.get("architecture_terms", [])
+    architecture_term_field_evidence = data.get("architecture_term_field_evidence", [])
     lexical_terms = data.get("lexical_terms", [])
     lexical_mappings = data.get("lexical_mappings", [])
+    if not isinstance(architecture_term_field_evidence, list):
+        errors.append("architecture_term_field_evidence must be a list")
+        architecture_term_field_evidence = []
     source_ids = [x.get("source_id") for x in sources]
     concept_ids = [x.get("concept_id") for x in concepts]
     label_ids = [x.get("label_id") for x in labels]
@@ -114,6 +119,51 @@ def validate(data):
                 errors.append(f"architecture term {term_id} {field} must be boolean or null")
         if not set(term.get("source_ids", [])).issubset(source_set):
             errors.append(f"architecture term {term_id} references unknown sources")
+
+    x86_term_ids = {
+        term.get("term_record_id") for term in architecture_terms
+        if term.get("term_record_id", "").startswith(X86_TERM_PREFIX)
+    }
+    evidence_pairs = set()
+    for assertion in architecture_term_field_evidence:
+        if not isinstance(assertion, dict):
+            errors.append("architecture-term field evidence entries must be objects")
+            continue
+        term_id = assertion.get("term_record_id")
+        field = assertion.get("field")
+        status = assertion.get("verification_status")
+        source_id = assertion.get("source_id")
+        locator = assertion.get("source_locator")
+        observed = assertion.get("observed_value")
+        pair = (term_id, field)
+        if term_id not in x86_term_ids:
+            errors.append(f"architecture-term field evidence references non-x86 or unknown term {term_id}")
+        if field not in X86_EVIDENCE_FIELDS:
+            errors.append(f"architecture-term field evidence for {term_id} has invalid field {field}")
+        if pair in evidence_pairs:
+            errors.append(f"architecture-term field evidence duplicates {term_id}/{field}")
+        evidence_pairs.add(pair)
+        if status not in SOURCE_VERIFICATION_STATUSES:
+            errors.append(f"architecture-term field evidence for {term_id}/{field} has invalid status")
+        if not isinstance(assertion.get("evidence_note"), str) or not assertion.get("evidence_note", "").strip():
+            errors.append(f"architecture-term field evidence for {term_id}/{field} needs an evidence note")
+        if status == "unverified":
+            has_source = source_id is not None
+            has_locator = locator is not None
+            has_observation = observed is not None
+            if not (has_source == has_locator == has_observation):
+                errors.append(f"open architecture-term field evidence for {term_id}/{field} must keep source, locator, and observation together")
+            if has_source and (source_id not in source_set or not isinstance(locator, str) or not locator.strip()):
+                errors.append(f"open architecture-term field evidence for {term_id}/{field} has an invalid source or locator")
+        elif status in {"verified", "partially_verified"}:
+            if source_id not in source_set or not isinstance(locator, str) or not locator.strip() or observed is None:
+                errors.append(f"supported architecture-term field evidence for {term_id}/{field} needs source, locator, and observed value")
+    expected_evidence_pairs = {(term_id, field) for term_id in x86_term_ids for field in X86_EVIDENCE_FIELDS}
+    if evidence_pairs != expected_evidence_pairs:
+        errors.append(
+            "architecture_term_field_evidence must contain exactly one assertion for each of the five fields on every x86 term "
+            f"({len(expected_evidence_pairs - evidence_pairs)} missing, {len(evidence_pairs - expected_evidence_pairs)} unexpected)"
+        )
 
     lexical_term_by_id = {term.get("term_record_id"): term for term in lexical_terms}
     source_rows = set()

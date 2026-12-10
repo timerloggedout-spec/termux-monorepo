@@ -56,8 +56,8 @@ The owner task request authorizes this bounded repository implementation, task-b
 ### 2026-12-10 — Cue
 
 - Disposition: implementation and delivery complete; PDS-001 through PDS-004 done
-- Evidence: implementation commit `0fc0727e96545eb843258bf4e592133382d565ce`, PDS-004 completion commit `aba5ea5bd1430a694c0dbe48a7c3a6499f744828`, and prior gate-evidence commit `f856a37d69238ed29eb634ffcbb2e81700521634`; the prior candidate passed the full same-SHA suite before the latest master-base refresh. Run the full suite on the final rebased SHA after this evidence refresh.
-- Delivery receipt: final task-branch push and remote-SHA verification follow the same-SHA validation; the original worktree's four staged paths retain patch SHA `92d3fcf24a1e5cc94008784493b0f1cd454432b6edb7c797d261105e76b38093`.
+- Evidence: implementation commit `0fc0727e96545eb843258bf4e592133382d565ce`, PDS-004 completion commit `aba5ea5bd1430a694c0dbe48a7c3a6499f744828`, and prior gate-evidence commit `f856a37d69238ed29eb634ffcbb2e81700521634`; the final task-branch head passed the focused contract, proposal registry, Siglary, repository gate, Termux smoke, whitespace, embedded Python, and four skill validations.
+- Delivery receipt: task branch `cue/storybook-d3rp-pages-20261210` was pushed and its remote SHA matched local HEAD; the original worktree's four staged paths retain patch SHA `92d3fcf24a1e5cc94008784493b0f1cd454432b6edb7c797d261105e76b38093`.
 - Review: independent review remains requested; deployed Pages artifact SHA remains PENDING for the normal publisher workflow.
 
 ## Checklist (process)

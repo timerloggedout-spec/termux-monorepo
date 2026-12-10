@@ -66,6 +66,7 @@ jobs:
     if: >-
       github.event_name != 'pull_request_target' ||
       (
+        github.event.pull_request.draft != true &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.sender.type == 'User' &&
         contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)

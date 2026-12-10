@@ -36,11 +36,14 @@ jobs:
     # PR + dispatch always; issue_comment only for a non-bot @cellcog mention on a PR.
     # Parentheses required: && binds tighter than || in GHA expressions.
     if: >-
-      (github.event_name != 'issue_comment') ||
+      vars.CELLCOG_REFERRAL_CONFIRMED == 'true' &&
       (
-        github.event.issue.pull_request != null &&
-        github.event.comment.user.type != 'Bot' &&
-        (contains(github.event.comment.body, '@cellcog') || contains(github.event.comment.body, '@CellCog'))
+        (github.event_name != 'issue_comment') ||
+        (
+          github.event.issue.pull_request != null &&
+          github.event.comment.user.type != 'Bot' &&
+          (contains(github.event.comment.body, '@cellcog') || contains(github.event.comment.body, '@CellCog'))
+        )
       )
     permissions:
       contents: read

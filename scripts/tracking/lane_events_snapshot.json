@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-10T01:51:08Z",
+ "read_at": "2026-12-10T01:53:20Z",
  "status": "ok",
- "count": 146888,
+ "count": 146890,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "46998a68a650665101550543b117efc8f41c98b9",
+   "occurred_at": "2026-12-10 01:52:48+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "dc187bcb528e647a90b43692ba991b32185c4acb",
+   "occurred_at": "2026-12-10 01:51:05+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -1585,7 +1603,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "8476964c847b29bee5383708ae85832bcf5bb3e4",
+   "head_sha": "fbcef1430dfb535c90b6ebaf9e7a16ec4220a637",
    "occurred_at": "2026-12-10 00:31:18+00"
   },
   {
@@ -1594,7 +1612,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "fbcef1430dfb535c90b6ebaf9e7a16ec4220a637",
+   "head_sha": "8476964c847b29bee5383708ae85832bcf5bb3e4",
    "occurred_at": "2026-12-10 00:31:18+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "fbcef1430dfb535c90b6ebaf9e7a16ec4220a637",
    "occurred_at": "2026-12-10 00:29:22+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "fbcef1430dfb535c90b6ebaf9e7a16ec4220a637",
-   "occurred_at": "2026-12-10 00:29:22+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "fbcef1430dfb535c90b6ebaf9e7a16ec4220a637",
-   "occurred_at": "2026-12-10 00:29:19+00"
   }
  ]
 }

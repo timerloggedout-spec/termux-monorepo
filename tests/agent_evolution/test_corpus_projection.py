@@ -1,7 +1,8 @@
 import unittest
 
+from scripts.agent_evolution.adaptive_frontier import AdaptiveCoverageState, CaseOutcome
 from scripts.agent_evolution.replay_simulator import DiscoveryHistory, DiscoveryNode, ExplorationPolicy, ReplaySimulator
-from scripts.agent_evolution.corpus_projection import to_experiment_record
+from scripts.agent_evolution.corpus_projection import to_adaptive_coverage_record, to_experiment_record
 
 
 class CorpusProjectionTests(unittest.TestCase):
@@ -44,6 +45,48 @@ class CorpusProjectionTests(unittest.TestCase):
         self.assertEqual(record["status"], "observed")
         self.assertIsNone(record["outcome"])
         self.assertEqual(record["confidence"], "medium")
+
+    def test_adaptive_coverage_projects_to_doe_mvt_schema(self):
+        _, evaluation = AdaptiveCoverageState(("case-a", "case-b")).evaluate(
+            candidate_id="candidate-v2",
+            outcomes=(CaseOutcome("case-a", "success"), CaseOutcome("case-b", "failure")),
+        )
+        record = to_adaptive_coverage_record(
+            experiment_id="adaptive-001",
+            observed_at="2026-12-10T10:00:00Z",
+            baseline_sha=self.BASE,
+            candidate_sha=self.HEAD,
+            suite="adaptive-coverage",
+            manager_policy_id="policy-v2",
+            evaluation=evaluation,
+            cohort="fixed-cohort-1",
+            evidence_refs=["https://example.invalid/candidate-v2/evidence"],
+        )
+        self.assertEqual(record["schema_version"], "1.0")
+        self.assertEqual(record["treatment"]["manager_policy_id"], "policy-v2")
+        self.assertEqual(record["treatment"]["arm"], "adaptive_coverage")
+        self.assertEqual(record["status"], "observed")
+        self.assertEqual(record["outcome"], "new_validated_coverage")
+        self.assertEqual(record["metrics"]["adaptive_score"], 0.5)
+        self.assertEqual(record["metrics"]["candidate_id"], "candidate-v2")
+
+    def test_failed_candidate_projects_as_observed_failure_evidence(self):
+        _, evaluation = AdaptiveCoverageState(("case-a",)).evaluate(
+            candidate_id="candidate-crash",
+            execution_status="failed",
+        )
+        record = to_adaptive_coverage_record(
+            experiment_id="adaptive-002",
+            observed_at="2026-12-10T10:00:00Z",
+            baseline_sha=self.BASE,
+            candidate_sha=self.HEAD,
+            suite="adaptive-coverage",
+            manager_policy_id="policy-crash",
+            evaluation=evaluation,
+        )
+        self.assertEqual(record["status"], "failed")
+        self.assertEqual(record["outcome"], "evaluation_failed")
+        self.assertEqual(record["metrics"]["adaptive_score"], 0.0)
 
 
 if __name__ == "__main__":

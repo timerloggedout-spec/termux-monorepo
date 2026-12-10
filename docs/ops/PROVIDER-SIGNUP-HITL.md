@@ -1,0 +1,41 @@
+# Free-provider signup: what can happen next
+
+No new account, API key, paid plan, trial, or runtime admission was completed in this signup pass. No terms were accepted. The authorized Agent email is available; lack of an email address is no longer a blocker. Verification messages, if later sent, must be retrieved by the coordinator through Touchpoint, not by asking the owner or substituting another email.
+
+## Implementation counts remain separate from usable accounts
+
+The checkout is at merged PR #1308 (`2452bcd`). Existing production receipts establish 117/117 exact mnfst model claims with transport coverage across 16 families; catalog adapters cover 15/16 families. Production observed 30 exact pinned matches and 702 catalog entries across six providers, but zero runtime-eligible models. FreeLLMAPI contributes 37 static service references, three implemented family mappings and zero extracted exact models. These are different denominators, not 37 completed services. See [existing evidence and remaining inputs](PROVIDER-HITL.md).
+
+A fresh session-wide saved-secret metadata search returned **no saved secrets**. This is not proof that organization/environment stores or issue #184 never contained a Hugging Face token. Existing production receipts separately found no supported HF alias in the tested repository/runtime scope. No token values were read or exposed, and no alias was invented.
+
+## Signup attempts and exact next steps
+
+| Provider | Official page and actual observation | What blocks completion |
+|---|---|---|
+| **Mistral** | Opened the [official console](https://console.mistral.ai/), entered only the authorized Agent email, and clicked the email-discovery Continue step. It reached **Signup below**, with Password, First name, Last name and Signup. Signup was not submitted. | Owner must identify the legitimate account holder and provide accurate first/last names (or approve a provider-permitted organizational identity); approve applicable exact terms. A password can be generated and securely stored after approval, rather than requested in chat. No verification email was observed. |
+| **Groq** | Opened the [official key/login surface](https://console.groq.com/keys). It offers email signup. The exact statement is: “By continuing, I accept the Services Agreement and acknowledge that I have read the Privacy Policy.” | Owner must approve the linked [Services Agreement](https://console.groq.com/docs/legal/services-agreement) and [Privacy Policy](https://groq.com/privacy-policy) before Continue with email. No email submission or verification request occurred. Agreement also requires legal capacity/authority to bind the actual customer; the Agent must not invent that authority or a human identity. |
+| **Hugging Face** | Opened [Join](https://huggingface.co/join): Email Address, Password, Next. No signup submitted. | Existing credential still unavailable in this session. [Account terms](https://huggingface.co/terms-of-service) require a natural person aged at least 13 or a duly registered legal entity, accurate information and authority for organization accounts. The research pass found [current inference pricing](https://huggingface.co/docs/inference-providers/en/pricing) grants free users no included inference credits; a free Hub signup alone does not establish a no-cost inference route. Do not purchase credits or PRO. |
+| **SambaNova** | Opened the [official cloud dashboard](https://cloud.sambanova.ai/), rejected optional cookies, opened Login/Signup and followed its menu item to the official Auth0 login. Attempted Sign up; it remained at login with a reCAPTCHA requirement. Attempted the displayed checkbox; verification was not established. No account form submitted. | Technical verification remains incomplete. More importantly, [plans](https://cloud.sambanova.ai/plans) requests a payment method and purchased credits, whereas [rate-limit docs](https://docs.sambanova.ai/docs/en/models/rate-limits) describe a no-payment-method free tier. No-card availability is unresolved; do not request payment or activate a paid fallback. Terms link: [legal agreements](https://sambanova.ai/legal-agreements). |
+| **Cerebras** | Opened [official cloud signup](https://cloud.cerebras.ai/): Work email and Continue with email. No submission. The page links [Terms of Use](https://www.cerebras.ai/terms-of-service) and [Privacy Policy](https://www.cerebras.ai/privacy-policy). | The reviewed [pricing](https://www.cerebras.ai/pricing) offer is promotional credit requiring a valid payment method and expiring after 30 days, not the authorized no-card permanent-free path. Do not enroll in that offer. No claim is made that every possible Cerebras account class is unavailable. |
+
+## Mistral: exact approval and no-card conflict
+
+The [official Free-mode quickstart](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key) says: **“Free mode: API access is enabled by default with no credit card required. Usage and rate limits apply.”** That makes Mistral the most promising candidate, but is not evidence that this account is entitled or activated.
+
+The signup footer links a [terms index](https://legal.mistral.ai/terms), not a single definitive customer-class contract. For commercial Studio use, the [Commercial Terms](https://legal.mistral.ai/terms/commercial-terms-of-service), effective September 25, 2026, state that signup acceptance or accessing/using products on behalf of the customer represents legal authority to bind that customer. They incorporate the [Additional Product Terms](https://legal.mistral.ai/terms/additional-terms), [Usage Policy](https://legal.mistral.ai/terms/usage-policy) and other applicable policies. The [Privacy Policy](https://legal.mistral.ai/terms/privacy-policy) is also linked from signup.
+
+Additional Product Terms §2 says account setup must include complete and accurate information, **“including accurate billing information and a valid method of payment.”** This conflicts with the no-card Free-mode quickstart. Do not silently resolve it in favor of signup. Owner approval must preserve the no-payment restriction; if registration/activation demands a card, stop. Consumer terms may instead apply to a genuine individual consumer; do not infer the customer's legal classification from an IP address or the Agent email.
+
+Commercial Terms §4.2 permits training in specified opt-in/default/feedback circumstances; §4.3 says Labs/Preview inputs and outputs can be used for training regardless of other opt-out preferences. Before any admitted test, verify the actual workspace privacy settings, use public/synthetic inputs only and avoid Labs/Preview models unless separately approved.
+
+### Coordinator collection checklist
+
+1. Obtain the actual customer classification and legitimate account-holder first/last name for Mistral. These are missing factual inputs, not permission to fabricate an Agent's human identity.
+2. Present the exact linked terms above for Mistral and/or Groq and obtain explicit owner approval for the selected provider, customer and no-cost scope. General “carry on” does not override the explicit no-terms-without-approval instruction.
+3. After approval, resume the existing browser flow, generate/store a strong credential on an authorized secret surface, and create the account only if no card, paid trial or identity fabrication is required.
+4. If verification is sent to the Agent mailbox, stop and ask the coordinator to retrieve that provider's verification message/code using Touchpoint. None is currently known to have been sent.
+5. Verify actual free entitlement, quotas, exact models, privacy controls and a hard no-spend boundary before enabling inference. Record evidence without secrets; a successful signup is not runtime admission.
+
+## Unchanged operational boundaries
+
+No code change was warranted by the signup blockers, and no Origin/DeepAgent connectivity success is claimed. Existing DNS/manifest blockers remain those recorded in [PROVIDER-HITL.md](PROVIDER-HITL.md); no tunnel, administrator permission or worker dispatch was bypassed. [DEBATE.md](../proposals/active/free-llm-provider-prioritization/DEBATE.md) remains the research/RFP prioritization matrix, with no fabricated ballots or inferred acceptance.

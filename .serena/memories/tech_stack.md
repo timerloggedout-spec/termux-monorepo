@@ -1,0 +1,1 @@
+Termux-first polyglot monorepo. scripts/ci/repo_gate.py must remain Python stdlib-only, network-free and index-based. scripts/ci/termux_smoke.py supports optional probes separately from required runtime checks. Dependencies and runtime assumptions are component-local; no universal install/build command.

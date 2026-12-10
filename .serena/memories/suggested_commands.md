@@ -1,0 +1,1 @@
+Required local parity: python3 scripts/ci/repo_gate.py; python3 scripts/ci/termux_smoke.py. Focused root tests can run with python3 -m unittest discover -s tests -p test_<component>.py. Stage intended files before repo-gate: its contract reads indexed blobs, not working-tree contents. Do not initialize reference submodules to run gates.

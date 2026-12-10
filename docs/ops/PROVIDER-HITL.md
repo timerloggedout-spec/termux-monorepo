@@ -2,6 +2,8 @@
 
 This checklist covers decisions automation cannot establish safely. No provider was signed up for, no terms accepted, and no credential or route was activated in this task. A catalog listing, key name, or green contract test is not account-entitlement evidence.
 
+**Signup follow-through:** An authorized Agent-owned email is now available. The [signup HITL follow-through](PROVIDER-SIGNUP-HITL.md) supersedes the historical missing-contact statements below: five official provider surfaces were inspected, Mistral reached its registration form, and no account or key was created. Remaining blockers are exact terms approval, legitimate account-holder facts, unresolved no-card entitlement and any verification actually requested—not lack of an Agent contact.
+
 ## What is already implemented
 
 The completed transport batch covers all **117 exact directory model claims across 16 provider families**: 101 through explicit native admission and 16 through the pre-existing OpenRouter transport. It does not prove that all models are currently offered or usable. Catalog adapters now cover **15/16** families: 14 published contracts plus ModelScope's current, explicitly runtime-observed public route. Only Z.ai's model-list contract remains unverified (3 claims). FreeLLMAPI's 37 static provider references contain no extracted exact models; three class identities (Cloudflare, Cohere and ModelScope) map to implemented transports, not 37 completed endpoint integrations. Additional SambaNova and public-research service code are tracked separately in [continued expansion](PROVIDER-SERVICE-EXPANSION.md), without inflating the pinned-model denominator.

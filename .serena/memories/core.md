@@ -1,0 +1,2 @@
+Primary governance: root CLAUDE.md; AGENTS.md is deprecated. Scope source discovery through docs/icm/CLAUDE.md and one relevant card. Read proposal registry and itemize work before implementation.
+For technology boundaries see `mem:tech_stack`; coding constraints see `mem:conventions`; execution commands see `mem:suggested_commands`; promotion checks see `mem:task_completion`.

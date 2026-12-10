@@ -3,6 +3,8 @@
 **Seed paper / post:** [Toward Recursive Self-Improvement: How GLM Built Its Own Inference Infrastructure](https://z.ai/blog/glm-built-its-inference-infrastructure) (2026-09-17)  
 **Role in monorepo:** Template for turning research into attributable agent loops (not a clone of GLM infra).
 
+**Related scientific case study:** [Evolving transition-state search with agentic large language models](https://doi.org/10.1038/s41524-026-02301-9) — adaptive, validated-coverage scoring; see `EVOLUTIONARY-REPLAY.md`.
+
 ---
 
 ## 1. Core claim (from GLM)

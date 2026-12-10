@@ -1,0 +1,1 @@
+CLAUDE.md overrides stale master-staging/human-default instructions in older navigation cards. Register scope in docs/proposals/active/<id>/ITEMS.md before code edits; cite Implements: <ITEM-ID> in PR/commit. No session stores/browser profiles/secrets in Git. Generated lane inventory is the live board; docs/ops/LANE-MATRIX.md is durable policy, not a session pulse.

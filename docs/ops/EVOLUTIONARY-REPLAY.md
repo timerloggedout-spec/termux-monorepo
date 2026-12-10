@@ -23,6 +23,18 @@ Reference implementation/report: https://dream-rsi.com/
 
 The existing PAPER2AGENT.md requires thin adapters, local/cheap/objectively verifiable feedback, dual-gate evidence, attributable promotion/hold decisions, and explicitly rejects unrestricted recursive self-improvement. This integration keeps those constraints intact.
 
+### Dataset-specialized search: Meissner et al. (2026)
+
+[Evolving transition-state search with agentic large language models](https://doi.org/10.1038/s41524-026-02301-9) (Meissner, Kuboth & Meisner, *npj Computational Materials* 12, 298, 2026) uses a fixed validator to evolve workflow variants against a target reaction cohort. In adaptive mode, cases leave the active frontier only after a validated success; the score is `(previously solved + newly solved) / original cohort size`, and a candidate with no new success scores zero.
+
+The final article reports 5,322/10,073 (52.83%) endpoint-validated TSs for the initial workflow and 8,147/10,073 (80.88%) after adaptive evolution. A looser Hessian-only criterion found 10,072/10,073 first-order saddle points (99.99%); this is distinct from the strict endpoint-validated score and from agreement with the DFT reference. The study's population of 60, archive of 30, three islands, and model temperature of 0.7 are study settings, not defaults here; any transfer should enter DOE/MVT as explicit factors.
+
+This repository transfers only the evaluator contract: `scripts/agent_evolution/adaptive_frontier.py` accepts externally validated per-case outcomes, keeps the cohort denominator fixed, removes solved cases from later batches, and preserves failure/skipped/unavailable/censored counts. `scripts/agent_evolution/corpus_projection.py` maps each result into the existing DOE/MVT experiment schema. The static full-cohort score remains available as a control. The chemistry-specific Hessian/frequency and intrinsic-reaction-coordinate endpoint validator, hardware stack, and 10,000-force-evaluation budget are not imported as defaults.
+
+The concrete wiring is `scripts/agent_evolution` → `corpus_projection.py` → `docs/ops/corpus/EXPERIMENT.schema.json`. This checkout has no explicit `S.I.E.`, `CNS`, or `CEEL` module path or symbol; the integration therefore uses the existing engine/DoE boundary rather than inventing direct bindings.
+
+The article names [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) as its evolutionary framework. The paper separately reports its study-specific code/data in Zenodo; the article's short link was not resolvable from this environment. The framework reference is metadata-only at `refTemplates/11_Evaluation_Quality/openevolve/`; it is not a runtime dependency or Smods pin. Candidate execution, provider calls, repository mutation, and promotion remain outside this data-only adapter and behind existing gates.
+
 ## Architecture
 
 ONLINE AGENT RUN

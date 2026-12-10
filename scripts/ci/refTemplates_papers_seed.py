@@ -60,6 +60,15 @@ SEEDS = [
         "priority": "normal",
         "eval_notes": "Local-first research agents",
     },
+    {
+        "id": "evolving-transition-state-search-agentic-llm",
+        "title": "Evolving transition-state search with agentic large language models",
+        "url": "https://doi.org/10.1038/s41524-026-02301-9",
+        "source_class": "doi",
+        "linked_slots": ["11_Evaluation_Quality/openevolve", "Paper2Agent", "Evolutionary Replay", "DOE/MVT"],
+        "priority": "HIGH",
+        "eval_notes": "Validated-coverage frontier and fixed-denominator adaptive scoring; reported TS1X result is paper-specific, not a repo metric",
+    },
 ]
 
 

@@ -77,11 +77,22 @@ def inspect_git_range(base: str, head: str) -> None:
             )
 
 
+def fetch_remote_branch(branch: str) -> str:
+    remote_ref = f"refs/heads/{branch}"
+    tracking_ref = f"refs/remotes/origin/{branch}"
+    subprocess.run(["git", "check-ref-format", remote_ref], check=True)
+    subprocess.run(
+        ["git", "fetch", "--no-tags", "origin", f"{remote_ref}:{tracking_ref}"],
+        check=True,
+    )
+    return tracking_ref
+
+
 def inspect_pr_commits() -> None:
     if EVENT_NAME != "pull_request" or not BASE_REF:
         return
-    subprocess.run(["git", "fetch", "origin", BASE_REF], check=True)
-    inspect_git_range(f"origin/{BASE_REF}", "HEAD")
+    base_ref = fetch_remote_branch(BASE_REF)
+    inspect_git_range(base_ref, "HEAD")
 
 
 def inspect_push_commits(event: dict) -> None:
@@ -90,6 +101,12 @@ def inspect_push_commits(event: dict) -> None:
     before = event.get("before") or ""
     after = event.get("after") or "HEAD"
     if not before or set(before) == {"0"}:
+        return
+    default_branch = (event.get("repository") or {}).get("default_branch") or ""
+    ref = event.get("ref") or ""
+    if default_branch and ref != f"refs/heads/{default_branch}":
+        base_ref = fetch_remote_branch(default_branch)
+        inspect_git_range(base_ref, after)
         return
     inspect_git_range(before, after)
 

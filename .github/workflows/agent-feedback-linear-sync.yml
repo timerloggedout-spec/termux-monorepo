@@ -43,7 +43,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python .github/scripts/linear_feedback_sync.py enqueue
+          PYTHONPATH: .github
+        run: python -m scripts.linear_feedback_sync enqueue
 
   drain_feedback:
     needs: enqueue_feedback
@@ -73,4 +74,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
-        run: python .github/scripts/linear_feedback_sync.py drain
+          PYTHONPATH: .github
+        run: python -m scripts.linear_feedback_sync drain

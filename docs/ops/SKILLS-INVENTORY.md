@@ -1,6 +1,6 @@
 # Skills Inventory (termux-monorepo)
 
-**Version:** 2026-11-25 UTC · **Master base:** `bdabbd68` · **Active branch:** `feat/enterprise-org-preservation-20261125b`
+**Updated:** 2026-12-10 UTC · **Scope:** repo-tracked collaborator and CI skills
 **Primary agent entry:** [`CLAUDE.md`](../../CLAUDE.md)
 **Collaborator short entry:** [`SKILLS.md`](../../SKILLS.md)
 
@@ -54,6 +54,10 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 | termux-monorepo-agentic-governance | `.agents/skills/termux-monorepo-agentic-governance/SKILL.md` |
 | termux-mcp-project-steward | `.agents/skills/termux-mcp-project-steward/SKILL.md` |
 | wingman-project-integration | `.agents/skills/wingman-project-integration/SKILL.md` |
+| storybook-11-component-docs | `.agents/skills/storybook-11-component-docs/SKILL.md` |
+| storybook-11-write-stories | `.agents/skills/storybook-11-write-stories/SKILL.md` |
+| storybook-11-test-stories | `.agents/skills/storybook-11-test-stories/SKILL.md` |
+| storybook-11-ui-review | `.agents/skills/storybook-11-ui-review/SKILL.md` |
 
 ## `.github/skills/` (CI / production)
 

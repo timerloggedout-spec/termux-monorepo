@@ -12,7 +12,9 @@ See full skill body under `.agents/skills/github-pages-operator/SKILL.md`.
 **Quick:**
 1. Workflow `tribute-dashboard-deploy.yml` target=`all`
 2. Enable Pages API → `gh-pages`
-3. Mirror → `https://timerloggedout-spec.github.io/help-wanted/`
-4. Fallback CDN → raw.githack (not jsDelivr for HTML)
+3. Publish canonical dashboard → `https://timerloggedout-spec.github.io/tribute/`
+4. Publish compatibility route → `https://timerloggedout-spec.github.io/help-wanted/`; preserve duplicate-content and canonical-pointer evidence.
+5. Publish root machine index from `apps/project-pages-hub/llms.txt` to both Pages roots; prune only its exact user-site root path plus owned route subtrees.
+6. Fallback CDN → raw.githack (jsDelivr serves HTML as `text/plain`)
 
 Agent-Identity: Grok (Administrator)

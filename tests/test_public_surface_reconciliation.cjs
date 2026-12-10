@@ -97,5 +97,15 @@ assert.equal(api.selectPublicationRuns({ error: "rate limited" }, { error: "forb
 
 const publisherWorkflow = fs.readFileSync(path.join(__dirname, "../.github/workflows/tribute-dashboard-deploy.yml"), "utf8");
 assert.match(publisherWorkflow, /concurrency:\s*group:\s*tribute-dashboard-publish\s*cancel-in-progress:\s*false/);
+assert.match(publisherWorkflow, /cp apps\/project-pages-hub\/llms\.txt _site\/llms\.txt/);
+assert.match(publisherWorkflow, /cp apps\/project-pages-hub\/llms\.txt _user_site\/llms\.txt/);
+assert.match(publisherWorkflow, /OWNED_DIRS = \("tribute\/", "help-wanted\/", "matrix\/"\)/);
+assert.match(publisherWorkflow, /OWNED_FILES = \{"llms\.txt"\}/);
+assert.match(publisherWorkflow, /e\["path"\] in OWNED_FILES or e\["path"\]\.startswith\(OWNED_DIRS\)/);
+
+const llmsSource = fs.readFileSync(path.join(__dirname, "../apps/project-pages-hub/llms.txt"), "utf8");
+assert.match(llmsSource, /d3rp=OFF/);
+assert.match(llmsSource, /d3rp=ON/);
+assert.match(llmsSource, /Agent Ready/);
 
 console.log("public surface reconciliation contract: PASS");

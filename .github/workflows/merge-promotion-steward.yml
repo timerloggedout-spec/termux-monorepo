@@ -94,7 +94,7 @@ jobs:
           EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
         run: |
           set -euo pipefail
-          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/head" --jq '.sha')"
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.head.sha')"
           [[ "$current" == "$EXPECTED_HEAD_SHA" ]] || {
             echo "PR HEAD changed during promotion: $current"; exit 1;
           }
@@ -106,7 +106,7 @@ jobs:
           bad="$(jq -r '[.check_runs[] | select(.status == "completed") | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required")] | length' <<<"$checks")"
           [[ "$bad" == "0" ]] || { echo "Exact-head check-runs contain failures: $bad"; jq -r '.check_runs[] | select(.status == "completed") | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required") | [.name,.conclusion] | @tsv' <<<"$checks"; exit 1; }
 
-          for required in "repo gate" "termux smoke"; do
+          for required in "hygiene + portability gate" "termux smoke"; do
             count="$(jq --arg needle "$required" '[.check_runs[] | select((.name|ascii_downcase|contains($needle)) and .status == "completed" and .conclusion == "success")] | length' <<<"$checks")"
             [[ "$count" -gt 0 ]] || { echo "Missing successful core gate: $required"; exit 1; }
           done

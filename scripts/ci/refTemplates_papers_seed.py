@@ -69,6 +69,26 @@ SEEDS = [
         "priority": "HIGH",
         "eval_notes": "Optimizer-side harness-edit history; adapted contract in docs/ops/SELF-IMPROVEMENT-MEMORY.md. Preprint results remain source-reported; no public implementation linked.",
     },
+    {
+        "id": "arxiv-2610-23866",
+        "title": "GardenBench: A lightweight, daily evaluation of LLM capabilities",
+        "url": "https://arxiv.org/abs/2610.23866",
+        "source_class": "arxiv",
+        "linked_slots": ["11_Evaluation_Quality", "docs/ops/REFTEMPLATES-CONTINUOUS-EVAL.md"],
+        "priority": "HIGH",
+        "authors": [
+            "Benedict Cummins-Mburu",
+            "Mariana Garcia Mejia",
+            "Oscar Heath",
+            "Sabrina Kreyzerman",
+            "Ellie Murray",
+            "Arusan Surendiran",
+            "Rohan Alexander",
+        ],
+        "version": "v1",
+        "submitted": "2026-09-07",
+        "eval_notes": "11 test suites for lightweight daily tracking of LLM response accuracy, run costs, and times. Source-reported benchmark; repository evaluation remains separate.",
+    },
 ]
 
 

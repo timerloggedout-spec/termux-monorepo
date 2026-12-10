@@ -26,7 +26,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 concurrency:
   group: archwiz-dangle-${{ github.ref }}
@@ -40,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 2
           submodules: false
 
       - name: Unit tests (seeded fixtures)
@@ -49,18 +48,29 @@ jobs:
       - name: Collect changed PR paths
         id: changed-paths
         if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const files = await github.paginate(github.rest.pulls.listFiles, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: context.issue.number,
-              per_page: 100,
-            });
-            const paths = [...new Set(files.flatMap((file) =>
-              [file.filename, file.previous_filename].filter(Boolean)))].sort();
-            core.setOutput('paths', JSON.stringify(paths));
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "${BASE_SHA}^{commit}"
+          git cat-file -e "${MERGE_SHA}^{commit}"
+          paths_json="$(python3 - "$BASE_SHA" "$MERGE_SHA" <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          raw = subprocess.check_output([
+              "git", "diff", "--name-only", "--no-renames", "-z",
+              sys.argv[1], sys.argv[2],
+          ])
+          paths = [p.decode("utf-8", "surrogateescape")
+                   for p in raw.split(b"\0") if p]
+          print(json.dumps(paths))
+          PY
+          )"
+          test "$paths_json" != "[]"
+          printf 'paths=%s\n' "$paths_json" >> "$GITHUB_OUTPUT"
 
       - name: Census changed PR paths vs baseline
         if: github.event_name == 'pull_request'

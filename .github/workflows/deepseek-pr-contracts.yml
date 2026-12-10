@@ -1,0 +1,59 @@
+name: DeepSeek PR offline contracts
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/deepseek-ci.yml"
+      - ".github/workflows/deepseek-pr-contracts.yml"
+      - ".github/workflows/proposal-lifecycle.yml"
+      - ".github/workflows/provider-batch.yml"
+      - "deepcli/**"
+      - "scripts/ops/dispatch_executor.py"
+      - "scripts/ops/provider_quota_attestation.py"
+      - "scripts/ops/provider_quota_gate.py"
+      - "scripts/provider_quota_scope.py"
+      - "tests/test_ci_soft_skip.py"
+      - "tests/test_deepcli_waf_session.py"
+      - "tests/test_deepseek_pr_workflow.py"
+      - "tests/test_multi_ai_ci.py"
+      - "tests/test_multi_ai_session_manager_privileges.py"
+      - "tests/test_proposal_feedback_api.py"
+      - "tests/test_provider_quota_gate.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deepseek-pr-offline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+      - name: Install offline test dependencies
+        run: python3 -m pip install pytest==8.4.2 PyYAML==6.0.3 requests==2.32.5 cryptography
+      - name: Run offline DeepSeek, quota-gate, and workflow contracts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: >-
+          python3 -m pytest -p no:cacheprovider -q
+          tests/test_ci_soft_skip.py
+          tests/test_deepcli_waf_session.py
+          tests/test_multi_ai_ci.py
+          tests/test_multi_ai_session_manager_privileges.py
+          tests/test_deepseek_pr_workflow.py
+          tests/test_proposal_feedback_api.py
+          tests/test_provider_quota_gate.py

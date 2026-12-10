@@ -69,6 +69,54 @@ class CensusFixture(unittest.TestCase):
         self.assertEqual(got, want)
 
 
+class ScannerTriageRegressions(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_dynamic_html_fragments_are_skipped_and_static_missing_link_remains(self):
+        write(self.root, "apps/site/index.html",
+              '<a href="${base}/generated.html">templated</a>\n'
+              '<a href="\' + route + \'">joined</a>\n'
+              '<a href="missing.html">static missing</a>\n')
+        got = dc.check_links(self.root)
+        self.assertEqual([(f["kind"], f["ref"]) for f in got],
+                         [("dangling-link", "missing.html")])
+
+    def test_joined_feed_paths_and_globs_are_not_missing_files(self):
+        write(self.root, "apps/feed.json",
+              json.dumps({"joined": "apps/a.json + apps/b.json (legacy)",
+                          "bullet_list": "- docs/ops/guide.md — source notes\n"
+                                         "- scripts/tracking/collector.py via collector.yml",
+                          "glob": "apps/generated/*.json",
+                          "missing": "apps/actually-missing.json"}))
+        write(self.root, "apps/a.json", "{}\n")
+        write(self.root, "apps/b.json", "{}\n")
+        write(self.root, "docs/ops/guide.md", "# Guide\n")
+        write(self.root, "scripts/tracking/collector.py", "pass\n")
+        got = dc.check_feeds(self.root)
+        self.assertEqual([(f["kind"], f["ref"]) for f in got],
+                         [("dangling-feed-ref", "apps/actually-missing.json")])
+
+    def test_future_path_filters_are_valid_and_nested_script_paths_stay_whole(self):
+        write(self.root, ".github/workflows/paths.yml",
+              "name: future path filter\non:\n  push:\n    paths:\n"
+              "      - 'apps/added-by-the-pr/**'\n")
+        write(self.root, "experiments/doe/scripts/backfill_compare.py", "pass\n")
+        write(self.root, ".github/workflows/nested-scripts.yml",
+              "name: nested scripts\non:\n  workflow_dispatch:\njobs:\n"
+              "  run:\n    steps:\n"
+              "      - run: python experiments/doe/scripts/backfill_compare.py\n"
+              "      - run: python experiments/doe/scripts/missing_auditor.py\n")
+        got = dc.check_workflows(self.root)
+        self.assertEqual([(f["kind"], f["ref"]) for f in got],
+                         [("dangling-run-script",
+                           "experiments/doe/scripts/missing_auditor.py")])
+
+
 class RenameFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

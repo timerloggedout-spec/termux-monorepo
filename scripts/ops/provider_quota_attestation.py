@@ -36,6 +36,7 @@ KEYLESS_SIGNER_WORKFLOW = (
 KEYLESS_SOURCE_REF = "refs/heads/master"
 KEYLESS_OIDC_ISSUER = "https://token.actions.githubusercontent.com"
 KEYLESS_PREDICATE_TYPE = "https://slsa.dev/provenance/v1"
+OPENROUTER_KEY_SOURCE = "https://openrouter.ai/api/v1/key"
 MAPPING_PATHS = {
     "registry": "ops/quota/registry.json",
     "endpoints_db": "ops/quota/endpoints-db.csv",
@@ -76,11 +77,13 @@ def _unique_object(pairs):
 def _verify_keyless_bundle(envelope: dict, proof_path: str | None,
                            bundle_path: str | None):
     """Verify exact proof-file bytes against a pinned GitHub OIDC signer."""
-    if not proof_path or not bundle_path:
+    if not proof_path:
         return None, "quota_proof_sigstore_bundle_missing"
     proof_file = Path(proof_path)
-    bundle_file = Path(bundle_path)
-    if not proof_file.is_file() or not bundle_file.is_file():
+    bundle_file = Path(bundle_path) if bundle_path else None
+    if not proof_file.is_file() or (bundle_file and not bundle_file.is_file()):
+        return None, "quota_proof_sigstore_bundle_missing"
+    if bundle_file is None and not os.environ.get("GH_TOKEN"):
         return None, "quota_proof_sigstore_bundle_missing"
     try:
         raw = proof_file.read_bytes()
@@ -101,15 +104,18 @@ def _verify_keyless_bundle(envelope: dict, proof_path: str | None,
         with tempfile.TemporaryDirectory(prefix="quota-proof-sigstore-") as temp:
             artifact = Path(temp) / "provider-quota-proof.json"
             artifact.write_bytes(raw)
-            result = subprocess.run(
-                [gh, "attestation", "verify", str(artifact),
-                 "--bundle", str(bundle_file),
+            command = [gh, "attestation", "verify", str(artifact)]
+            if bundle_file:
+                command.extend(["--bundle", str(bundle_file)])
+            command.extend([
                  "--repo", KEYLESS_REPO,
                  "--signer-workflow", KEYLESS_SIGNER_WORKFLOW,
                  "--source-ref", KEYLESS_SOURCE_REF,
                  "--cert-oidc-issuer", KEYLESS_OIDC_ISSUER,
                  "--predicate-type", KEYLESS_PREDICATE_TYPE,
-                 "--deny-self-hosted-runners", "--format", "json"],
+                 "--deny-self-hosted-runners", "--format", "json"])
+            result = subprocess.run(
+                command,
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 text=True, timeout=20, check=False,
             )
@@ -170,7 +176,7 @@ def verify_envelope(envelope: dict | None, *, root: Path = ROOT,
     if not signatures:
         if not proof_path:
             return None, "quota_proof_signature_missing"
-        if not sigstore_bundle_path:
+        if not sigstore_bundle_path and not os.environ.get("GH_TOKEN"):
             return None, "quota_proof_sigstore_bundle_missing"
         keyless_metadata, keyless_error = _verify_keyless_bundle(
             envelope, proof_path, sigstore_bundle_path)
@@ -393,4 +399,47 @@ def validate_provider_origin_source(source: dict, provider: str,
     if parsed.hostname.lower().rstrip(".") not in _mapped_origin_hosts(
             record_id, model, Path(root)):
         return "quota_proof_source_unmapped"
+    return None
+
+
+def validate_openrouter_key_source(record: dict, source: dict,
+                                   *, root: Path = ROOT) -> str | None:
+    """Validate a key-scoped counter without treating its key as an account."""
+    if (not isinstance(record, dict)
+            or record.get("record_type") != "provider-key-counter/v1"
+            or record.get("provider") != "openrouter"
+            or record.get("service_id") != "openrouter.key"):
+        return "quota_proof_route_identity_missing"
+    if (not isinstance(source, dict)
+            or source.get("type") != "provider-origin"
+            or source.get("provider") != "openrouter"
+            or source.get("method") != "GET"
+            or source.get("read_only") is not True
+            or source.get("status_code") != 200
+            or not isinstance(source.get("response_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", source["response_sha256"])):
+        return "quota_proof_source_unverified"
+    try:
+        registry = json.loads((Path(root) / MAPPING_PATHS["registry"]).read_text(
+            encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return "quota_proof_mapping_unavailable"
+    rows = [row for row in registry.get("services", [])
+            if isinstance(row, dict) and row.get("id") == "openrouter.key"
+            and row.get("lane") == "model-observation"
+            and row.get("provider") == "openrouter"]
+    if len(rows) != 1 or f"GET {OPENROUTER_KEY_SOURCE}" not in rows[0].get("live", ""):
+        return "quota_proof_route_unmapped"
+    ref = source.get("ref")
+    if ref != OPENROUTER_KEY_SOURCE or source.get("origin_host") != "openrouter.ai":
+        return "quota_proof_source_unverified"
+    try:
+        parsed = urlsplit(ref)
+        port = parsed.port
+    except (TypeError, ValueError):
+        return "quota_proof_source_unverified"
+    if (parsed.scheme != "https" or parsed.hostname != "openrouter.ai"
+            or parsed.path != "/api/v1/key" or parsed.query or parsed.fragment
+            or parsed.username or parsed.password or port not in (None, 443)):
+        return "quota_proof_source_unverified"
     return None

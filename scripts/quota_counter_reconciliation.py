@@ -17,12 +17,15 @@ from urllib.parse import urlsplit
 
 try:
     from scripts.ops import provider_quota_attestation
+    from scripts.provider_quota_scope import valid_credential_scope_ref
 except ModuleNotFoundError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts.ops import provider_quota_attestation
+    from scripts.provider_quota_scope import valid_credential_scope_ref
 
 SCHEMA = "quota.counter-reconciliation/v1"
 COUNTER_KEY = "free_model_daily_requests"
+NON_FREE_COST_CLASSES = {"free-credit", "metered", "funded-out", "card-gated"}
 PROOF_PATH = "ops/quota/provider-quota-proof.json"
 PROOF_BUNDLE_PATH = "ops/quota/provider-quota-proof.sigstore.jsonl"
 MAX_AGE_SECONDS = 60 * 60
@@ -81,12 +84,19 @@ def _read_records(root):
                                     for k in ("provider", "model", "ts"))
         key = str(dispatch_id)
         binding = row.get("counter_binding")
+        quota = row.get("quota")
+        metrics = row.get("metrics")
+        cost_class = (quota.get("cost_class") if isinstance(quota, dict) else
+                      row.get("quota_cost_class"))
+        if cost_class is None and isinstance(metrics, dict):
+            cost_class = metrics.get("quota_cost_class")
         candidate = {
             "provider": provider,
             "model": row.get("model"),
             "ts": ts,
             "parsed_ts": parsed_ts,
             "binding": binding if isinstance(binding, dict) else None,
+            "cost_class": cost_class,
             "sources": [source],
             "conflict": False,
         }
@@ -96,10 +106,15 @@ def _read_records(root):
             return
         prior["sources"].append(source)
         prior_binding = prior.get("binding")
+        prior_cost_class = prior.get("cost_class")
+        if (prior_cost_class is not None and candidate["cost_class"] is not None
+                and prior_cost_class != candidate["cost_class"]):
+            prior["conflict"] = True
+        elif prior_cost_class is None and candidate["cost_class"] is not None:
+            prior["cost_class"] = candidate["cost_class"]
         if (prior.get("ts") != candidate.get("ts")
                 or prior.get("model") != candidate.get("model")
-                or (prior_binding and candidate["binding"]
-                    and prior_binding != candidate["binding"])):
+                or prior_binding != candidate["binding"]):
             prior["conflict"] = True
         elif prior_binding is None and candidate["binding"] is not None:
             prior["binding"] = candidate["binding"]
@@ -132,11 +147,32 @@ def _read_records(root):
         except (OSError, UnicodeError, json.JSONDecodeError):
             parse_errors += 1
             nested = {}
-        for provider in nested.get("providers", []):
+        providers = nested.get("providers", []) if isinstance(nested, dict) else []
+        if not isinstance(providers, list):
+            parse_errors += 1
+            providers = []
+        for provider in providers:
+            if not isinstance(provider, dict):
+                parse_errors += 1
+                continue
             if str(provider.get("provider") or "").strip().lower() != "openrouter":
                 continue
-            for model in provider.get("models", []):
-                for task in model.get("tasks", []):
+            models = provider.get("models", [])
+            if not isinstance(models, list):
+                parse_errors += 1
+                continue
+            for model in models:
+                if not isinstance(model, dict):
+                    parse_errors += 1
+                    continue
+                tasks = model.get("tasks", [])
+                if not isinstance(tasks, list):
+                    parse_errors += 1
+                    continue
+                for task in tasks:
+                    if not isinstance(task, dict):
+                        parse_errors += 1
+                        continue
                     add({**task, "provider": provider.get("provider"),
                          "model": model.get("model")},
                         {"path": "ops/tracking/nested-family.json"})
@@ -144,8 +180,59 @@ def _read_records(root):
     return events, parse_errors
 
 
-def _provider_observation(root, now):
-    path = Path(root) / PROOF_PATH
+def _counter_membership(event):
+    """Return included/excluded/unknown for the free-model request counter."""
+    cost_class = event.get("cost_class")
+    binding = event.get("binding")
+    if not isinstance(cost_class, str):
+        return "unknown"
+    if cost_class == "free-tier":
+        return "included"
+    if cost_class in NON_FREE_COST_CLASSES:
+        return "excluded" if binding is None else "unknown"
+    return "unknown"
+
+
+def local_ledger_coverage(root, credential_ref, window_start, observed):
+    """Describe whether every current-window local OpenRouter receipt is key-bound."""
+    root = Path(root)
+    required_sources = (
+        root / "ops/3l0/intake.jsonl",
+        root / "experiments/doe/routed-dispatch/records",
+        root / "experiments/doe/routed-dispatch/stamps",
+        root / "ops/tracking/nested-family.json",
+    )
+    sources_present = all(source.exists() for source in required_sources)
+    events, parse_errors = _read_records(root)
+    start = _parse_ts(window_start)
+    end = _parse_ts(observed)
+    unbound = 0
+    for event in events.values():
+        ts = event.get("parsed_ts")
+        if ts is None or not (start <= ts <= end):
+            continue
+        membership = _counter_membership(event)
+        if membership == "excluded":
+            continue
+        binding = event.get("binding")
+        if (membership != "included" or event.get("conflict")
+                or not isinstance(binding, dict)
+                or binding.get("key") != COUNTER_KEY
+                or binding.get("credential_scope_ref") != credential_ref
+                or binding.get("model_scope") != "all-free-models"):
+            unbound += 1
+    complete = (valid_credential_scope_ref(credential_ref) and sources_present
+                and parse_errors == 0 and unbound == 0)
+    return {
+        "coverage": "complete" if complete else "incomplete",
+        "account_use_scope": "credential-scope",
+        "credential_scope_ref": credential_ref,
+        "sources": LOCAL_SOURCES,
+    }
+
+
+def _provider_observation(root, now, proof_path=None, proof_bundle_path=None):
+    path = Path(proof_path) if proof_path else Path(root) / PROOF_PATH
     if not path.is_file():
         return {"status": "missing", "reason": "signed provider counter proof absent",
                 "source": PROOF_PATH}, None
@@ -156,7 +243,8 @@ def _provider_observation(root, now):
                 "reason": "provider proof is unreadable or malformed",
                 "source": PROOF_PATH}, None
 
-    bundle_path = Path(root) / PROOF_BUNDLE_PATH
+    bundle_path = (Path(proof_bundle_path) if proof_bundle_path else
+                   Path(root) / PROOF_BUNDLE_PATH)
     attestation, error = provider_quota_attestation.verify_envelope(
         envelope, root=Path(root), proof_path=str(path),
         sigstore_bundle_path=(str(bundle_path) if bundle_path.is_file() else None))
@@ -182,38 +270,56 @@ def _provider_observation(root, now):
                 "source": PROOF_PATH}, None
 
     record = with_counter[0]
+    credential_scoped = record.get("record_type") == "provider-key-counter/v1"
     model = record.get("model")
     account_ref = record.get("account_or_project_ref")
-    route = record.get("route_identity")
-    route_id = route.get("quota_record_id") if isinstance(route, dict) else None
-    route_error = provider_quota_attestation.validate_route_identity(
-        "openrouter", model, route, root=Path(root))
-    source_error = provider_quota_attestation.validate_provider_origin_source(
-        record.get("source"), "openrouter", model, route_id or "",
-        root=Path(root))
-    source = record.get("source") if isinstance(record.get("source"), dict) else {}
-    try:
-        ref = urlsplit(source.get("ref", ""))
-        exact_endpoint = (ref.scheme == "https" and ref.path == "/api/v1/key"
-                          and not ref.query and not ref.fragment
-                          and not ref.username and not ref.password
-                          and ref.port in (None, 443))
-    except (TypeError, ValueError):
-        exact_endpoint = False
-    if route_error or source_error or not exact_endpoint:
-        return {"status": "not_comparable",
-                "reason": route_error or source_error
-                          or "counter source is not the exact /api/v1/key endpoint",
-                "source": PROOF_PATH}, None
-    if (not isinstance(account_ref, str) or not account_ref.strip()
-            or record.get("zero_cost_entitlement") is not True):
-        return {"status": "not_comparable",
-                "reason": "exact account binding or $0 entitlement is unproven",
-                "source": PROOF_PATH}, None
+    credential_ref = record.get("credential_scope_ref")
+    if credential_scoped:
+        if (account_ref is not None
+                or record.get("account_identity_status") != "unverified"
+                or record.get("credential_scope_algorithm") != "hmac-sha256-v1"
+                or not valid_credential_scope_ref(credential_ref)):
+            return {"status": "not_comparable",
+                    "reason": "credential scope is missing or conflated with account identity",
+                    "source": PROOF_PATH}, None
+        source_error = provider_quota_attestation.validate_openrouter_key_source(
+            record, record.get("source"), root=Path(root))
+        if source_error:
+            return {"status": "not_comparable", "reason": source_error,
+                    "source": PROOF_PATH}, None
+    else:
+        route = record.get("route_identity")
+        route_id = route.get("quota_record_id") if isinstance(route, dict) else None
+        route_error = provider_quota_attestation.validate_route_identity(
+            "openrouter", model, route, root=Path(root))
+        source_error = provider_quota_attestation.validate_provider_origin_source(
+            record.get("source"), "openrouter", model, route_id or "",
+            root=Path(root))
+        source = record.get("source") if isinstance(record.get("source"), dict) else {}
+        try:
+            ref = urlsplit(source.get("ref", ""))
+            exact_endpoint = (ref.scheme == "https" and ref.path == "/api/v1/key"
+                              and not ref.query and not ref.fragment
+                              and not ref.username and not ref.password
+                              and ref.port in (None, 443))
+        except (TypeError, ValueError):
+            exact_endpoint = False
+        if route_error or source_error or not exact_endpoint:
+            return {"status": "not_comparable",
+                    "reason": route_error or source_error
+                              or "counter source is not the exact /api/v1/key endpoint",
+                    "source": PROOF_PATH}, None
+        if (not isinstance(account_ref, str) or not account_ref.strip()
+                or record.get("zero_cost_entitlement") is not True):
+            return {"status": "not_comparable",
+                    "reason": "exact account binding or $0 entitlement is unproven",
+                    "source": PROOF_PATH}, None
 
     counter = record["counter_observation"]
+    expected_counter_scope = ("credential-key-daily" if credential_scoped
+                              else "account-key-daily")
     if (counter.get("unit") != "requests"
-            or counter.get("scope") != "account-key-daily"
+            or counter.get("scope") != expected_counter_scope
             or type(counter.get("used")) is not int
             or type(counter.get("limit")) is not int
             or type(counter.get("remaining")) is not int
@@ -261,18 +367,25 @@ def _provider_observation(root, now):
                        if isinstance(local_ledger, dict) else None)
     complete = (isinstance(local_ledger, dict)
                 and local_ledger.get("coverage") == "complete"
-                and local_ledger.get("account_use_scope") == "dedicated-key"
                 and isinstance(covered_sources, list)
                 and all(isinstance(source, str) for source in covered_sources)
                 and set(covered_sources) == set(LOCAL_SOURCES))
+    if credential_scoped:
+        complete = (complete
+                    and local_ledger.get("account_use_scope") == "credential-scope"
+                    and local_ledger.get("credential_scope_ref") == credential_ref)
+    else:
+        complete = (complete
+                    and local_ledger.get("account_use_scope") == "dedicated-key")
     if not complete:
         return {"status": "not_comparable",
-                "reason": "signed evidence does not establish complete dedicated-key local coverage",
+                "reason": "signed evidence does not establish complete matching local receipt coverage",
                 "source": PROOF_PATH}, None
     return {
         "status": "available", "reason": None, "source": PROOF_PATH,
         "observed_at": record.get("observed_at"),
         "account_ref": account_ref,
+        "credential_scope_ref": credential_ref,
         "used": counter["used"], "limit": counter["limit"],
         "remaining": counter["remaining"],
         "window_start": start, "window_end": end,
@@ -316,11 +429,21 @@ def _local_count(root, observation, record):
                               <= observation["observed"]):
             continue
         binding = event.get("binding")
+        membership = _counter_membership(event)
+        if membership == "excluded":
+            continue
         if not isinstance(binding, dict):
             unbound_in_window += 1
             continue
-        if (binding.get("key") != COUNTER_KEY
-                or binding.get("account_ref") != observation["account_ref"]
+        if membership != "included":
+            unbound_in_window += 1
+            continue
+        scope_matches = (
+            binding.get("credential_scope_ref") == observation["credential_scope_ref"]
+            if observation.get("credential_scope_ref") else
+            binding.get("account_ref") == observation.get("account_ref")
+        )
+        if (binding.get("key") != COUNTER_KEY or not scope_matches
                 or binding.get("model_scope") != "all-free-models"):
             unbound_in_window += 1
             continue
@@ -494,10 +617,11 @@ def build(root, now=None):
             "max_age_seconds": MAX_AGE_SECONDS,
             "comparison_requires": [
                 "verified signed read-only collector envelope",
-                "exact OpenRouter /api/v1/key origin and mapped route",
-                "exact account binding and $0 entitlement",
+                "exact OpenRouter /api/v1/key origin and mapped observation route",
+                "matching opaque credential scope for the aggregate key counter; account identity remains unverified",
                 "actual provider used/limit/remaining fields",
-                "UTC-midnight daily window and complete dedicated-key local ledger",
+                "UTC-midnight daily window and complete matching free-tier local receipt ledger",
+                "separate exact provider × model × account and $0 evidence for dispatch admission",
             ],
             "redacted_fields": [
                 "account reference", "provider used/limit/remaining",

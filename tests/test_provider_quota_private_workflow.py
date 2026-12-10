@@ -27,7 +27,7 @@ def test_private_quota_is_manual_default_off_and_no_schedule():
     events = doc.get("on", doc.get(True))  # YAML 1.1 treats 'on' as a boolean.
     assert "schedule" not in events
     assert events["workflow_dispatch"]["inputs"]["observe_openrouter_quota"] == {
-        "description": "One read-only OpenRouter current-key GET; attest exact observation; no inference or routing changes",
+        "description": "One read-only OpenRouter current-key GET; attest a private v2 counter proof; no inference or routing changes",
         "type": "boolean", "default": False,
     }
     assert doc["permissions"] == {}
@@ -61,31 +61,63 @@ def test_all_flag_combinations_isolate_private_read_from_other_provider_jobs():
                     assert not active["diagnose"] and not active["observe"] and not active["operational_providers"]
 
 
-def test_private_job_has_one_get_attestation_and_ephemeral_output():
+def test_private_job_converts_attests_verifies_and_cleans_ephemeral_proof():
     job = workflow()["jobs"]["private_openrouter_quota"]
-    assert len(job["steps"]) == 4
-    observe = job["steps"][1]
+    steps = job["steps"]
+    assert len(steps) == 6
+    observe = steps[1]
     assert observe["id"] == "quota_observation"
     assert observe["env"] == {"OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}"}
     run = observe["run"]
     assert "umask 077" in run and 'mkdir -m 700 -- "$private_dir"' in run
-    assert 'printf \'subject_path=%s\\n\' "$private_dir/observation.json" >> "$GITHUB_OUTPUT"' in run
+    assert 'printf \'observation_path=%s\\n\' "$private_dir/observation.json" >> "$GITHUB_OUTPUT"' in run
+    assert 'printf \'subject_path=%s\\n\' "$private_dir/provider-quota-proof.json" >> "$GITHUB_OUTPUT"' in run
     assert run.count("provider_quota_service.py") == 1
     assert "--service openrouter.key" in run and "--observe" in run
     assert '--private-out "$private_dir/observation.json"' in run
     for forbidden in ("cat ", "upload-artifact", "GITHUB_STEP_SUMMARY", "provider_free_smoke", "quota_poll", "curl", "tee "):
         assert forbidden not in run
-    attest = job["steps"][2]
+
+    convert = steps[2]
+    assert "private v2" in convert["name"]
+    assert convert["env"] == {
+        "OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}",
+        "OBSERVATION_PATH": "${{ steps.quota_observation.outputs.observation_path }}",
+        "PROOF_PATH": "${{ steps.quota_observation.outputs.subject_path }}",
+    }
+    assert "provider_quota_proof_converter.py" in convert["run"]
+    assert "--root \"$GITHUB_WORKSPACE\"" in convert["run"]
+    assert "tee " not in convert["run"] and "GITHUB_STEP_SUMMARY" not in convert["run"]
+
+    attest = steps[3]
+    assert attest["id"] == "quota_attestation"
     assert attest["uses"] == "actions/attest@v4"
     assert attest["with"] == {
         "subject-path": "${{ steps.quota_observation.outputs.subject_path }}",
         "push-to-registry": False,
+        "show-summary": False,
     }
-    cleanup = job["steps"][3]
+
+    verify = steps[4]
+    assert verify["env"] == {
+        "GH_TOKEN": "${{ github.token }}",
+        "PROOF_PATH": "${{ steps.quota_observation.outputs.subject_path }}",
+    }
+    for pin in (
+        "gh attestation verify", "--repo timerloggedout-spec/termux-monorepo",
+        "--signer-workflow github.com/timerloggedout-spec/termux-monorepo/.github/workflows/provider-batch.yml",
+        "--source-ref refs/heads/master", "--cert-oidc-issuer https://token.actions.githubusercontent.com",
+        "--predicate-type https://slsa.dev/provenance/v1", "--deny-self-hosted-runners",
+    ):
+        assert pin in verify["run"]
+    assert ">/dev/null 2>&1" in verify["run"]
+
+    cleanup = steps[5]
     assert cleanup["if"] == "always()"
     assert cleanup["env"] == {"PRIVATE_DIR": "${{ steps.quota_observation.outputs.private_dir }}"}
     assert '"$RUNNER_TEMP"/openrouter-quota-observation-*' in cleanup["run"]
     assert "rm -rf -- \"$PRIVATE_DIR\"" in cleanup["run"]
+    assert "upload-artifact" not in str(job)
     assert "artifact-metadata" not in str(job["permissions"])
     assert "secrets." not in str(workflow()["jobs"]["contracts"])
 
@@ -97,7 +129,14 @@ def test_new_contracts_run_on_pull_requests_and_pushes():
     assert events["push"]["branches"] == ["master"]
     assert ".github/workflows/provider-batch.yml" in events["push"]["paths"]
     assert ".github/workflows/provider-batch.yml" in events["pull_request"]["paths"]
-    for filename in ("tests/test_provider_quota_openrouter.py", "tests/test_provider_quota_private_workflow.py"):
+    for filename in (
+        "tests/test_provider_quota_openrouter.py",
+        "tests/test_provider_quota_private_workflow.py",
+        "tests/test_provider_quota_proof_converter.py",
+        "tests/test_quota_counter_reconciliation.py",
+        "tests/test_provider_quota_gate.py",
+        "tests/test_stamp_fanout.py",
+    ):
         assert filename in commands
         assert filename in events["pull_request"]["paths"]
         assert filename in events["push"]["paths"]

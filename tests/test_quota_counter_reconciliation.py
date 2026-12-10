@@ -11,10 +11,12 @@ from tests.provider_quota_attestation_test_support import (
     OPENROUTER_MODEL, make_record, sign_records,
 )
 from scripts.ops.provider_quota_attestation import mapping_sha256
+from scripts.provider_quota_scope import credential_scope_ref
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc)
 ACCOUNT = "test-account-alias"
+KEY_SCOPE = credential_scope_ref("synthetic-openrouter-key")
 
 
 def _write_json(path, value):
@@ -72,22 +74,67 @@ def _signed_counter(root, used=1, *, observed_at=None, valid_until=None,
 
 
 def _write_dispatch(root, *, account=ACCOUNT, at="2026-12-10T10:00:00Z",
-                    binding=True):
+                    binding=True, credential_ref=None, cost_class="free-tier",
+                    dispatch_id="dispatch-1"):
     row = {
         "provider": "openrouter",
         "model": OPENROUTER_MODEL,
-        "dispatch_id": "dispatch-1",
+        "dispatch_id": dispatch_id,
         "ts": at,
+        "quota": {"cost_class": cost_class},
     }
-    if binding:
-        row["counter_binding"] = {
+    if binding and cost_class == "free-tier":
+        row["counter_binding"] = ({
+            "key": "free_model_daily_requests",
+            "credential_scope_ref": credential_ref,
+            "model_scope": "all-free-models",
+        } if credential_ref else {
             "key": "free_model_daily_requests",
             "account_ref": account,
             "model_scope": "all-free-models",
-        }
+        })
     with (root / "ops/3l0/intake.jsonl").open(
             "a", encoding="utf-8") as handle:
         handle.write(json.dumps(row) + "\n")
+
+
+def _signed_key_counter(root, *, used=1, account_ref=None,
+                        credential_ref=KEY_SCOPE, local_coverage="complete"):
+    observed_at = (NOW - timedelta(minutes=2)).isoformat()
+    record = {
+        "record_type": "provider-key-counter/v1",
+        "provider": "openrouter",
+        "service_id": "openrouter.key",
+        "account_identity_status": "unverified",
+        "account_or_project_ref": account_ref,
+        "credential_scope_algorithm": "hmac-sha256-v1",
+        "credential_scope_ref": credential_ref,
+        "observed_at": observed_at,
+        "valid_until": (NOW + timedelta(minutes=10)).isoformat(),
+        "source": {
+            "type": "provider-origin", "provider": "openrouter",
+            "ref": "https://openrouter.ai/api/v1/key",
+            "origin_host": "openrouter.ai", "method": "GET",
+            "read_only": True, "status_code": 200,
+            "response_sha256": "a" * 64,
+        },
+        "counter_observation": {
+            "key": "free_model_daily_requests", "used": used,
+            "limit": 50, "remaining": 50 - used, "unit": "requests",
+            "scope": "credential-key-daily",
+            "window_start": "2026-12-10T00:00:00Z",
+            "window_end": "2026-12-11T00:00:00Z",
+            "local_ledger": {
+                "coverage": local_coverage,
+                "account_use_scope": "credential-scope",
+                "credential_scope_ref": credential_ref,
+                "sources": reconciliation.LOCAL_SOURCES,
+            },
+        },
+    }
+    envelope = sign_records([record], mapping_digests=mapping_sha256(root))
+    _write_json(root / reconciliation.PROOF_PATH, envelope)
+    return record
 
 
 def test_current_repository_has_missing_counter_and_no_comparison():
@@ -202,3 +249,79 @@ def test_signed_counter_window_must_start_and_end_at_utc_midnight(tmp_path):
     assert view["comparison"]["status"] == "not_comparable"
     assert view["comparison"]["provider_observation"]["status"] == "not_comparable"
     assert "UTC-midnight daily" in view["comparison"]["reason"]
+
+
+def test_key_scoped_daily_counter_matches_only_the_same_opaque_fingerprint(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE)
+    _signed_key_counter(root, used=1)
+
+    view = reconciliation.build(root, NOW)
+    comparison = view["comparison"]
+    assert comparison["status"] == "match"
+    assert comparison["provider_observation"]["status"] == "available"
+    assert comparison["local_receipts"]["status"] == "available"
+    assert "credential_scope_ref" not in json.dumps(view)
+    assert "account_ref" not in json.dumps(view)
+    assert comparison["difference"] is None
+
+
+def test_known_non_free_openrouter_receipt_is_excluded_from_free_model_counter(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE)
+    _write_dispatch(root, cost_class="metered", dispatch_id="dispatch-paid")
+    _signed_key_counter(root, used=1)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "match"
+    assert view["comparison"]["local_receipts"]["status"] == "available"
+
+
+def test_unknown_openrouter_cost_class_fails_closed_for_free_model_counter(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE, cost_class="unclassified")
+    _signed_key_counter(root, used=1)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert view["comparison"]["local_receipts"]["status"] == "not_comparable"
+
+
+def test_key_scoped_counter_rejects_account_identity_conflation(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE)
+    _signed_key_counter(root, used=1, account_ref=ACCOUNT)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert "conflated with account identity" in view["comparison"]["reason"]
+
+
+def test_key_scoped_counter_rejects_unrecognized_fingerprint_algorithm(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE)
+    record = _signed_key_counter(root, used=1)
+    record["credential_scope_algorithm"] = "sha256"
+    envelope = sign_records([record], mapping_digests=mapping_sha256(root))
+    _write_json(root / reconciliation.PROOF_PATH, envelope)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert "credential scope is missing" in view["comparison"]["reason"]
+
+
+def test_signed_complete_claim_does_not_hide_unbound_duplicate_receipt(tmp_path):
+    root = _fixture_root(tmp_path)
+    _write_dispatch(root, credential_ref=KEY_SCOPE)
+    duplicate = {
+        "provider": "openrouter", "model": OPENROUTER_MODEL,
+        "dispatch_id": "dispatch-1", "ts": "2026-12-10T10:00:00Z",
+    }
+    _write_json(root / "experiments/doe/routed-dispatch/records/dispatch-1.json",
+                duplicate)
+    _signed_key_counter(root, used=1)
+
+    view = reconciliation.build(root, NOW)
+    assert view["comparison"]["status"] == "not_comparable"
+    assert view["comparison"]["local_receipts"]["status"] == "not_comparable"
+    assert "conflicting identity" in view["comparison"]["local_receipts"]["reason"]

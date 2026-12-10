@@ -5,6 +5,7 @@ import subprocess
 
 from scripts.ops import provider_quota_gate as gate
 from scripts.ops import provider_quota_attestation as attestation
+from scripts.provider_quota_scope import credential_scope_ref
 from provider_quota_attestation_test_support import (
     OPENROUTER_MODEL, make_record, sign_records, signed_proof,
 )
@@ -36,6 +37,30 @@ def test_missing_or_mismatched_proof_holds():
         "allowed": False, "reason": "quota_proof_missing"}
     assert gate.evaluate("openrouter", OPENROUTER_MODEL, "other-account", proof(), NOW) == {
         "allowed": False, "reason": "quota_proof_missing"}
+
+
+def test_signed_aggregate_key_counter_never_satisfies_model_account_gate():
+    key_record = {
+        "record_type": "provider-key-counter/v1",
+        "provider": "openrouter",
+        "service_id": "openrouter.key",
+        "account_identity_status": "unverified",
+        "account_or_project_ref": None,
+        "credential_scope_algorithm": "hmac-sha256-v1",
+        "credential_scope_ref": credential_scope_ref("synthetic-openrouter-key"),
+        "observed_at": (NOW - timedelta(minutes=1)).isoformat(),
+        "valid_until": (NOW + timedelta(minutes=1)).isoformat(),
+        "source": {"ref": "https://openrouter.ai/api/v1/key"},
+        "counter_observation": {
+            "key": "free_model_daily_requests", "used": 0,
+            "limit": 50, "remaining": 50, "unit": "requests",
+            "scope": "credential-key-daily",
+        },
+    }
+    result = gate.evaluate(
+        "openrouter", OPENROUTER_MODEL, ACCOUNT,
+        sign_records([key_record]), NOW)
+    assert result == {"allowed": False, "reason": "quota_proof_missing"}
 
 
 def test_missing_and_invalid_signatures_hold():
@@ -199,3 +224,43 @@ def test_keyless_sigstore_mismatch_and_missing_bundle_hold(
     assert gate.load_and_evaluate(
         "openrouter", OPENROUTER_MODEL, ACCOUNT, str(proof_path), NOW,
         str(bundle_path))["reason"] == "quota_proof_attestation_invalid"
+
+
+def test_remote_keyless_attestation_verification_uses_scoped_token(
+        tmp_path, monkeypatch):
+    envelope = proof()
+    envelope["signatures"] = []
+    proof_path = tmp_path / "proof.json"
+    raw = json.dumps(envelope, sort_keys=True).encode("utf-8")
+    proof_path.write_bytes(raw)
+    subject_sha = hashlib.sha256(raw).hexdigest()
+    monkeypatch.delenv("PROVIDER_QUOTA_PROOF_PUBLIC_KEY", raising=False)
+    monkeypatch.setenv("GH_TOKEN", "synthetic-workflow-token")
+    monkeypatch.setattr(attestation.shutil, "which", lambda name: "/usr/bin/gh")
+    calls = {}
+    result_rows = [{"verificationResult": {
+        "statement": {
+            "subject": [{"digest": {"sha256": subject_sha}}],
+            "predicateType": attestation.KEYLESS_PREDICATE_TYPE,
+        },
+        "signature": {"certificate": {"subjectAlternativeName": "verified"}},
+        "verifiedTimestamps": [{"timestamp": "verified"}],
+    }}]
+
+    def fake_run(command, **kwargs):
+        calls["command"] = command
+        return subprocess.CompletedProcess(command, 0, json.dumps(result_rows), "")
+
+    monkeypatch.setattr(attestation.subprocess, "run", fake_run)
+    metadata, error = attestation.verify_envelope(
+        envelope, proof_path=str(proof_path))
+    assert error is None
+    assert metadata["signing_scheme"] == "github-oidc-sigstore"
+    assert metadata["sigstore_subject_sha256"] == subject_sha
+    command = calls["command"]
+    assert "--bundle" not in command
+    assert command[command.index("--repo") + 1] == attestation.KEYLESS_REPO
+    assert command[command.index("--signer-workflow") + 1] == (
+        attestation.KEYLESS_SIGNER_WORKFLOW)
+    assert command[command.index("--source-ref") + 1] == attestation.KEYLESS_SOURCE_REF
+    assert "--deny-self-hosted-runners" in command

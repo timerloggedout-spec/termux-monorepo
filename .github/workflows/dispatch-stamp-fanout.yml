@@ -51,6 +51,7 @@ jobs:
         if: inputs.phase != 'score'
         env:
           STAMP_JSON: ${{ inputs.stamp }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           printf '%s' "$STAMP_JSON" > /tmp/stamp.json
           python3 scripts/dispatch/stamp_fanout.py --stamp /tmp/stamp.json --head-sha "${{ github.sha }}" --phase "${{ inputs.phase }}"

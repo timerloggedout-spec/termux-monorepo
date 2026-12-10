@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import http.client
 import json
 import os
@@ -33,6 +34,7 @@ from scripts.provider_quota_transport import (
     MAX_RESPONSE_BYTES, MAX_TIMEOUT_SECONDS, OLLAMA_BALANCE_URL,
     OPENROUTER_KEY_URL, observe_ollama_balance, observe_openrouter_key,
 )
+from scripts.provider_quota_scope import credential_scope_ref
 
 SERVICES = {
     "ollama.balance": {
@@ -116,7 +118,8 @@ def https_request(*, method, url, headers, timeout, allow_redirects, max_respons
         if len(body) > max_response_bytes:
             raise ValueError("oversized response")
         payload = json.loads(body.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_reject_constant)
-        return SimpleNamespace(status_code=200, json=lambda: payload)
+        return SimpleNamespace(status_code=200, json=lambda: payload,
+                               response_sha256=hashlib.sha256(body).hexdigest())
     finally:
         conn.close()
 
@@ -142,6 +145,11 @@ def observe_service(service_id: str, api_key: str, *, scope: str,
         "signals": {}, "valid_until": None, "runtime_admission": "unchanged",
         "request_quota": "unknown", "entitlement": "unknown",
     }
+    if service_id == "openrouter.key":
+        result["credential_scope"] = {
+            "algorithm": "hmac-sha256-v1",
+            "ref": credential_scope_ref(api_key),
+        }
     adapter = observe_ollama_balance if service_id == "ollama.balance" else observe_openrouter_key
     observation = adapter(
         api_key, https_request if request is None else request,
@@ -153,6 +161,8 @@ def observe_service(service_id: str, api_key: str, *, scope: str,
     if service_id == "openrouter.key":
         counters = {"free_model_daily_used", "free_model_daily_limit", "free_model_daily_remaining"}
         result.update(status="observed", reason="sanitized_key_observation", signals=signals)
+        if isinstance(observation.get("source"), dict):
+            result["source_provenance"] = observation["source"]
         if counters <= signals.keys():
             result["request_quota"] = "observed"
         reset = signals.get("openrouter_effective_budget_resets_at")

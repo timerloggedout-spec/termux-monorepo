@@ -61,4 +61,10 @@
 |----|--------------|-----|--------------|----------|
 | sim-crsi-2026 | Self-Improvement Memory / Continual Recursive Self-Improvement; optimizer-side harness-edit history | https://arxiv.org/abs/2611.18856 | 13_Third_Party_Refs/self-improvement-memory-crsi, 17_Papers | HIGH |
 
+## Operator-seeded (2026-12-10)
+
+| id | title / note | url | linked_slots | priority |
+|----|--------------|-----|--------------|----------|
+| arxiv-2610-23866 | GardenBench; lightweight daily LLM capability evaluation | https://arxiv.org/abs/2610.23866 | 11_Evaluation_Quality, REFTEMPLATES-CONTINUOUS-EVAL | HIGH |
+
 Scanners under `scripts/ci/refTemplates_*` — rate-limited, dual-gate, free-first.

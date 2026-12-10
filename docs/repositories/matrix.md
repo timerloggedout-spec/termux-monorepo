@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-09T17:59:45.174711Z`
+Observed: `2026-12-10T19:45:09.774135Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-12-09T17:59:45.174711Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `frontsteplabs/agent-command-atlas`
-- **Removed (2):** `kishormorol/agent-command-atlas`, `ribeiromiranda/gemini-cli-extension-conductor-jules`
-- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred, watching → issue, owned, starred, watching)
+- **Added (2):** `milind-soni/OpenMausBot`, `timerloggedout-spec/OpenMausBot_fork`
+- **Removed (1):** `hpcarlos/hpcarlos-awesome`
+- **Provenance changed (3):** `frappe/gantt` (issue, starred → starred), `gravitee-io/gravitee-api-management` (issue, starred → starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred, watching → owned, starred, watching)
 
 ## Owned
 
@@ -496,7 +496,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [timerloggedout-spec/opencode-research-papers_fork](https://github.com/timerloggedout-spec/opencode-research-papers_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/Xbox2Windows_fork](https://github.com/timerloggedout-spec/Xbox2Windows_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/portals](https://github.com/timerloggedout-spec/portals) | owned | research, platform | high | upstream-comparison |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
@@ -736,6 +736,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [timerloggedout-spec/Open-Source-Accessibility-Framework_fork](https://github.com/timerloggedout-spec/Open-Source-Accessibility-Framework_fork) | owned, starred | unclassified | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork](https://github.com/timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork](https://github.com/timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork) | owned, starred | unclassified | medium | upstream-comparison |
+| [timerloggedout-spec/OpenMausBot_fork](https://github.com/timerloggedout-spec/OpenMausBot_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/OpenPoker](https://github.com/timerloggedout-spec/OpenPoker) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples-python_fork](https://github.com/timerloggedout-spec/openrouter-examples-python_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples_fork](https://github.com/timerloggedout-spec/openrouter-examples_fork) | owned | unclassified | medium | upstream-comparison |
@@ -1113,6 +1114,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [microsoft/ignite25-LAB512-prototyping-multimodal-agents-with-microsoft-foundry-and-the-ai-toolkit](https://github.com/microsoft/ignite25-LAB512-prototyping-multimodal-agents-with-microsoft-foundry-and-the-ai-toolkit) | starred | agent, ai | medium | — |
 | [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) | starred, watching | agent, ai | medium | — |
 | [midhunsezhi/LogisticsPlanning](https://github.com/midhunsezhi/LogisticsPlanning) | starred | agent, ai | medium | — |
+| [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) | starred | agent, ai | medium | — |
 | [mitkox/SkillOpt](https://github.com/mitkox/SkillOpt) | starred | agent, ai | medium | — |
 | [moonbitlang/openseek](https://github.com/moonbitlang/openseek) | starred, watching | agent, ai | medium | — |
 | [MuratKomurcu1/orqenly](https://github.com/MuratKomurcu1/orqenly) | starred | agent, ai | medium | — |
@@ -1388,7 +1390,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [linxule/opencli](https://github.com/linxule/opencli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [Manitchahar/jules-foreman](https://github.com/Manitchahar/jules-foreman) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [moazbuilds/CodeMachine-CLI](https://github.com/moazbuilds/CodeMachine-CLI) | starred | agent, ai, developer-tools | medium | workflow-candidate |
-| [ningbainb/deepseek-harness-desktop](https://github.com/ningbainb/deepseek-harness-desktop) | starred | agent, ai, developer-tools | medium | — |
+| [ningbainb/deepseek-harness-desktop](https://github.com/ningbainb/deepseek-harness-desktop) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | starred | agent, ai, developer-tools | medium | — |
 | [org2AI/ORG2](https://github.com/org2AI/ORG2) | starred | agent, ai, developer-tools | medium | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -2753,7 +2755,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [alechilczenko/kimi](https://github.com/alechilczenko/kimi) | starred | security | medium | — |
@@ -2778,7 +2780,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [tokyoneon/Chimera](https://github.com/tokyoneon/Chimera) | starred | security | medium | — |
 | [twpayne/chezmoi](https://github.com/twpayne/chezmoi) | starred | security | medium | — |
 | [Vishisht16/awesome-workflows](https://github.com/Vishisht16/awesome-workflows) | starred | security | medium | workflow-candidate |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [Wbaker7702/nova-wallet-android](https://github.com/Wbaker7702/nova-wallet-android) | starred | security, termux | medium | upstream-comparison |
@@ -3261,7 +3263,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [frankier/awesome-institutional-hpc](https://github.com/frankier/awesome-institutional-hpc) | starred | unclassified | medium | — |
 | [frankiethull/tabfm](https://github.com/frankiethull/tabfm) | starred | unclassified | medium | — |
 | [frankwswang/Quiqbox.jl](https://github.com/frankwswang/Quiqbox.jl) | starred | unclassified | medium | — |
-| [frappe/gantt](https://github.com/frappe/gantt) | issue, starred | unclassified | medium | — |
+| [frappe/gantt](https://github.com/frappe/gantt) | starred | unclassified | medium | — |
 | [fred4jupiter/fredbet](https://github.com/fred4jupiter/fredbet) | starred | unclassified | medium | — |
 | [FreeLanguageTools/vocabsieve](https://github.com/FreeLanguageTools/vocabsieve) | starred | unclassified | medium | — |
 | [freuk/awesome-nix-hpc](https://github.com/freuk/awesome-nix-hpc) | starred | unclassified | medium | — |
@@ -3370,7 +3372,6 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [HongyuanLuke/frequencylaw](https://github.com/HongyuanLuke/frequencylaw) | starred | unclassified | medium | — |
 | [hoop33/bracket](https://github.com/hoop33/bracket) | starred | unclassified | medium | — |
 | [HotCakeX/Official-IANA-IP-blocks](https://github.com/HotCakeX/Official-IANA-IP-blocks) | starred | unclassified | medium | — |
-| [hpcarlos/hpcarlos-awesome](https://github.com/hpcarlos/hpcarlos-awesome) | starred | unclassified | medium | — |
 | [hsiangfeng/awesome-gemini-gems](https://github.com/hsiangfeng/awesome-gemini-gems) | starred | unclassified | medium | — |
 | [HughParsonage/waterfalls](https://github.com/HughParsonage/waterfalls) | starred | unclassified | medium | — |
 | [huhj225131/skillopt_custom](https://github.com/huhj225131/skillopt_custom) | starred | unclassified | medium | — |
@@ -4499,7 +4500,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) | starred, watching | developer-tools | medium | — |
 | [thekozugroup/Ratchet](https://github.com/thekozugroup/Ratchet) | starred, watching | developer-tools | medium | — |
 | [zhangjinshui-nerveee/gantt-cli](https://github.com/zhangjinshui-nerveee/gantt-cli) | starred, watching | developer-tools | medium | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [thekozugroup/Entanglement](https://github.com/thekozugroup/Entanglement) | starred, watching | security | medium | — |
 | [djunekz/termux-sync](https://github.com/djunekz/termux-sync) | starred, watching | termux | medium | — |
@@ -5223,6 +5224,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [timerloggedout-spec/Open-Source-Accessibility-Framework_fork](https://github.com/timerloggedout-spec/Open-Source-Accessibility-Framework_fork) | owned, starred | unclassified | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork](https://github.com/timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork](https://github.com/timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork) | owned, starred | unclassified | medium | upstream-comparison |
+| [timerloggedout-spec/OpenMausBot_fork](https://github.com/timerloggedout-spec/OpenMausBot_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/OpenPoker](https://github.com/timerloggedout-spec/OpenPoker) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples-python_fork](https://github.com/timerloggedout-spec/openrouter-examples-python_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples_fork](https://github.com/timerloggedout-spec/openrouter-examples_fork) | owned | unclassified | medium | upstream-comparison |
@@ -5991,9 +5993,9 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [alphaSeclab/awesome-reverse-engineering](https://github.com/alphaSeclab/awesome-reverse-engineering) | starred | security, termux, platform | high | — |
@@ -6247,6 +6249,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [linxule/opencli](https://github.com/linxule/opencli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [Manitchahar/jules-foreman](https://github.com/Manitchahar/jules-foreman) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [moazbuilds/CodeMachine-CLI](https://github.com/moazbuilds/CodeMachine-CLI) | starred | agent, ai, developer-tools | medium | workflow-candidate |
+| [ningbainb/deepseek-harness-desktop](https://github.com/ningbainb/deepseek-harness-desktop) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | starred | agent, ai, developer-tools | medium | dependency-candidate, workflow-candidate |
 | [subinium/agf](https://github.com/subinium/agf) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -7223,6 +7226,7 @@ Observed: `2026-12-09T17:59:45.174711Z`
 | [timerloggedout-spec/Open-Source-Accessibility-Framework_fork](https://github.com/timerloggedout-spec/Open-Source-Accessibility-Framework_fork) | owned, starred | unclassified | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork](https://github.com/timerloggedout-spec/Open-Source-Face-Recognition-Ultimate_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork](https://github.com/timerloggedout-spec/Open-WebUI-OpenRouter-pipe_fork) | owned, starred | unclassified | medium | upstream-comparison |
+| [timerloggedout-spec/OpenMausBot_fork](https://github.com/timerloggedout-spec/OpenMausBot_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/OpenPoker](https://github.com/timerloggedout-spec/OpenPoker) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples-python_fork](https://github.com/timerloggedout-spec/openrouter-examples-python_fork) | owned | unclassified | medium | upstream-comparison |
 | [timerloggedout-spec/openrouter-examples_fork](https://github.com/timerloggedout-spec/openrouter-examples_fork) | owned | unclassified | medium | upstream-comparison |
@@ -7488,14 +7492,4 @@ Observed: `2026-12-09T17:59:45.174711Z`
 
 | Issue | Kind | Target | Declared signal | Seed |
 |---|---|---|---|---|
-| #2059 | service | gravitee-io/gravitee-api-management | starred | `github:research-seed:gravitee-io/gravitee-api-management` |
-| #2125 | provider | https://acme.example/docs | none | `research-seed:provider:acme-ai-proof` |
-| #2130 | service | frappe/gantt | none | `github:research-seed:frappe/gantt` |
-| #2131 | provider | https://quickchart.io | none | `research-seed:provider:quickchart` |
-| #2135 | provider | https://example.com/alpha2132 | none | `research-seed:provider:alpha2132` |
-| #2136 | provider | https://example.com/beta2132 | none | `research-seed:provider:beta2132` |
-| #2138 | provider | https://example.com/gamma2137 | none | `research-seed:provider:gamma2137` |
-| #2139 | provider | https://example.com/delta2137 | none | `research-seed:provider:delta2137` |
-| #2146 | service | timerloggedout-spec/termux-monorepo | owned | `github:research-seed:timerloggedout-spec/termux-monorepo` |
-| #2206 | service | MoneyBall — decision engine and cross-domain schema expansion | none | `research-seed:service:moneyball-decision-engine` |
 

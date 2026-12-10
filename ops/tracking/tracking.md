@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-10T16:30:57Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-10T16:35:52Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-10T16:30:57Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`149031` read_at=`2026-12-10T16:30:57Z`
+Sources: PR feed read_at=`2026-12-10T16:35:51Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`149042` read_at=`2026-12-10T16:35:51Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=9
 
@@ -20,7 +20,7 @@ Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=2 · unknown=
 | desk | `ops` | Lane-events Neon ledger | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | doe | `doe` | DoE campaigns (lab-1 / pilot-1 / live waves) | in-flight | #6033 `97be5ffcb023` 2026-12-03T22:20:52Z | land/close PR #5798 — Benchmark Blacksmith free-trial runners against incumbent GitHub Actions |
 | doe | `doe-nc1` | DoE nc-1 notation-compliance | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| marketing | `marketing` | FB Pages MVT + challenge promo | in-flight | #5914 `d5783ed994df` 2026-11-26T11:18:42Z | land/close PR #5721 — Skills selective-promote: #5667 payload to master (QUE #5669) |
+| marketing | `marketing` | FB Pages MVT + challenge promo | in-flight | #5914 `d5783ed994df` 2026-11-26T11:18:42Z | land/close PR #6101 — fix: verify steward head and required gates |
 | marketing | `marketing-social` | Social connectors (Meta Pages / WhatsApp) | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | opportunities | `challenge-entries` | Challenge OSINT + opportunity ledger | in-flight | #5558 `bca4313025b0` 2026-11-17T14:18:40Z | land/close PR #2235 — chore(osint): refresh coverage + page snapshots |
 | providers | `providers` | Provider registry / catalog / availability | in-flight | #6069 `b8031ec2607a` 2026-12-09T00:45:34Z | land/close PR #3916 — chore(reviewer-metrics): regenerate provider x context map |

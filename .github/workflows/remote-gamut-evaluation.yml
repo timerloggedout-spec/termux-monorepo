@@ -67,8 +67,34 @@ jobs:
           test -n "${RESPONSES_PATH}" || { echo "responses_path is required" >&2; exit 2; }
           test -f "${RESPONSES_PATH}" || { echo "response file missing: ${RESPONSES_PATH}" >&2; exit 2; }
           test -n "${JUDGE_MODEL}" || { echo "judge_model is required" >&2; exit 2; }
-      - name: Run benchmark evaluation
+      - name: Require exact quota proof for judge route
+        id: quota
         if: ${{ inputs.run_benchmark }}
+        env:
+          PROVIDER: ${{ vars.GAMUT_JUDGE_PROVIDER }}
+          ACCOUNT_REF: ${{ vars.GAMUT_JUDGE_ACCOUNT_REF }}
+          JUDGE_MODEL: ${{ inputs.judge_model }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_URL" ]; then
+            echo 'eligible=false' >> "$GITHUB_OUTPUT"
+            echo 'reason=custom_base_url_route_unverified' >> "$GITHUB_OUTPUT"
+            echo 'GAMUT judge held: custom base URL has no verified provider/account binding.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          result=$(python3 scripts/ops/provider_quota_gate.py \
+            --provider "$PROVIDER" --model "$JUDGE_MODEL" --account-ref "$ACCOUNT_REF" \
+            --proof ops/quota/provider-quota-proof.json)
+          allowed=$(printf '%s' "$result" | jq -r '.allowed // false')
+          reason=$(printf '%s' "$result" | jq -r '.reason // "invalid_gate_result"')
+          echo "eligible=$allowed" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          if [ "$allowed" != 'true' ]; then
+            echo "GAMUT judge held before provider inference: ${PROVIDER:-unbound}/${JUDGE_MODEL} (${reason})." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Run benchmark evaluation
+        if: ${{ inputs.run_benchmark && steps.quota.outputs.eligible == 'true' }}
         env:
           OPENAI_API_KEY: ${{ secrets.GAMUT_JUDGE_API_KEY }}
           BASE_URL: ${{ inputs.base_url }}
@@ -92,7 +118,7 @@ jobs:
             echo "- Observational / benchmark-scoped; not a merge gate."
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload bounded results
-        if: ${{ always() && inputs.run_benchmark }}
+        if: ${{ always() && inputs.run_benchmark && steps.quota.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: gamut-results-${{ github.run_id }}-${{ github.run_attempt }}

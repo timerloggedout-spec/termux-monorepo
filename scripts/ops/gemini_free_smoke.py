@@ -36,6 +36,11 @@ TIMEOUT = 10
 KEY_RESOURCE = re.compile(r"projects/([1-9][0-9]*)/locations/global/keys/([A-Za-z0-9_-]{1,128})")
 PROJECT_ID = re.compile(r"[a-z][a-z0-9-]{4,61}[a-z0-9]")
 
+try:
+    from scripts.ops.provider_quota_gate import evaluate as evaluate_quota_proof
+except ModuleNotFoundError:  # direct script execution places scripts/ops on sys.path
+    from provider_quota_gate import evaluate as evaluate_quota_proof
+
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -115,7 +120,8 @@ def verify_project(key, oauth, resource):
         raise SmokeError("unbilled_project_unverified")
 
 
-def observe(key=None, *, oauth=None, resource=None, execute=False, now=None):
+def observe(key=None, *, oauth=None, resource=None, execute=False, now=None,
+            quota_proof=None):
     report = {"schema": "gemini-free-smoke/v1", "provider": "gemini", "model": MODEL,
               "credential_present": bool(key), "free_project_verified": False,
               "official_zero_price_verified": False, "exact_model_available": False,
@@ -133,6 +139,15 @@ def observe(key=None, *, oauth=None, resource=None, execute=False, now=None):
         report["reason"] = "official_zero_price_evidence_expired"
         return report
     report["official_zero_price_verified"] = True
+    key_resource = KEY_RESOURCE.fullmatch(resource) if isinstance(resource, str) else None
+    if key_resource is None:
+        report["reason"] = "project_api_key_resource_missing_or_invalid"
+        return report
+    account_ref = "projects/" + key_resource.group(1)
+    proof_gate = evaluate_quota_proof("gemini", MODEL, account_ref, quota_proof, now)
+    if not proof_gate["allowed"]:
+        report["reason"] = proof_gate["reason"]
+        return report
     stage = "project"
     try:
         verify_project(key, oauth, resource)
@@ -173,10 +188,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--quota-proof", default="ops/quota/provider-quota-proof.json")
     args = parser.parse_args(argv)
+    try:
+        with open(args.quota_proof, encoding="utf-8") as handle:
+            quota_proof = json.load(handle)
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        quota_proof = None
     report = observe(os.environ.get("GEMINI_API_KEY"),
                      oauth=os.environ.get("GOOGLE_OAUTH_ACCESS_TOKEN"),
-                     resource=os.environ.get("GEMINI_API_KEY_RESOURCE"), execute=args.execute)
+                     resource=os.environ.get("GEMINI_API_KEY_RESOURCE"), execute=args.execute,
+                     quota_proof=quota_proof)
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

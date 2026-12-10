@@ -33,20 +33,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Gate provider-backed runtime activation
+        id: runtime_gate
+        run: |
+          set -euo pipefail
+          echo 'allowed=false' >> "$GITHUB_OUTPUT"
+          echo 'Koyeb provider-backed activation is held: the hosted Hindsight runtime has no per-request exact quota/spend gate.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Whoami
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'status'
         run: |
           curl -sf -H "Authorization: Bearer $KOYEB_TOKEN" \
             https://app.koyeb.com/v1/account | jq -r '.user.email // .organization.name'
 
       - name: Check if app exists
         id: check
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'status'
         run: |
           exists=$(curl -sf -H "Authorization: Bearer $KOYEB_TOKEN" \
             "https://app.koyeb.com/v1/apps?name=$APP_NAME" | jq -r '.apps | length')
           echo "exists=$exists" >> $GITHUB_OUTPUT
 
       - name: Delete stale app (for clean slate)
-        if: steps.check.outputs.exists != '0'
+        if: steps.runtime_gate.outputs.allowed == 'true' && steps.check.outputs.exists != '0'
         run: |
           echo "  app already exists — deleting for clean redeploy"
           curl -sf -X DELETE "https://app.koyeb.com/v1/apps/$APP_NAME" \
@@ -59,6 +68,7 @@ jobs:
           done
 
       - name: Create app + service
+        if: steps.runtime_gate.outputs.allowed == 'true'
         run: |
           cat > /tmp/payload.json <<'JSON'
           {
@@ -95,6 +105,7 @@ jobs:
 
       - name: Get service URL
         id: url
+        if: steps.runtime_gate.outputs.allowed == 'true'
         run: |
           url=$(curl -sf -H "Authorization: Bearer $KOYEB_TOKEN" \
             "https://app.koyeb.com/v1/apps/$APP_NAME" | \
@@ -105,6 +116,7 @@ jobs:
           echo "url=https://$url" >> $GITHUB_OUTPUT
 
       - name: Wait for health
+        if: steps.runtime_gate.outputs.allowed == 'true'
         run: |
           URL="${{ steps.url.outputs.url }}/health"
           echo "  polling $URL"
@@ -131,8 +143,14 @@ jobs:
           exit 1
 
       - name: Report
+        if: steps.runtime_gate.outputs.allowed == 'true'
         run: |
           echo "## Hindsight deployed on Koyeb" >> $GITHUB_STEP_SUMMARY
           echo "- URL: ${{ steps.url.outputs.url }}" >> $GITHUB_STEP_SUMMARY
           echo "- Region: $REGION" >> $GITHUB_STEP_SUMMARY
           echo "- Image: $IMAGE" >> $GITHUB_STEP_SUMMARY
+
+      - name: Report held provider activation
+        if: steps.runtime_gate.outputs.allowed != 'true' && (github.event_name != 'workflow_dispatch' || inputs.action == 'deploy')
+        run: |
+          echo 'Provider credentials were not provisioned and the existing app was not deleted or redeployed.' >> "$GITHUB_STEP_SUMMARY"

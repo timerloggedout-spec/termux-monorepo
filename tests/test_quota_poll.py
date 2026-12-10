@@ -21,7 +21,9 @@ class QuotaPollTest(unittest.TestCase):
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "not-a-real-key"}), \
              patch.object(_qp, "_get", return_value=payload):
             result = _qp.openrouter_reader(None)
-        self.assertEqual(result, {"used": 12, "limit": 50, "elapsed": None, "reset": "UTC midnight"})
+        self.assertEqual(result, {"used": 12, "limit": 50, "remaining": 38,
+                                  "counter_key": "free_model_daily_requests",
+                                  "elapsed": None, "reset": "UTC midnight"})
         self.assertNotIn("private", json.dumps(result))
 
     def test_openrouter_rejects_missing_or_malformed_counter(self):
@@ -41,6 +43,49 @@ class QuotaPollTest(unittest.TestCase):
             for payload in cases:
                 with self.subTest(payload=payload), patch.object(_qp, "_get", return_value=payload):
                     self.assertIsNone(_qp.openrouter_reader(None))
+
+    def test_public_snapshot_allows_openrouter_counter_with_identity_scope(self):
+        svc = {"id": "openrouter.free_models", "provider": "openrouter",
+               "lane": "model", "source": "https://openrouter.ai/docs",
+               "limit": None, "unit": "requests/day (dynamic tier; endpoint supplies limit)",
+               "planned_use": {"safety": 0.9}}
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        reading = {"used": 12, "limit": 50, "remaining": 38,
+                   "counter_key": "free_model_daily_requests",
+                   "reset": "UTC midnight"}
+        public = _qp.public_snapshot([svc], {svc["id"]: reading}, now)
+        self.assertEqual(public["schema"], "quota-public-status/v3")
+        row = public["readings"][0]
+        self.assertEqual(row["public_counter"], {
+            "key": "free_model_daily_requests", "used": 12, "limit": 50,
+            "remaining": 38, "unit": "requests", "window": "daily UTC",
+            "reset": "UTC midnight", "scope": "credential-selected-key",
+            "account_identity_status": "unverified"})
+        converted = _qp.readings_snapshot(public, [svc])["readings"][0]
+        self.assertEqual((converted["used"], converted["limit"],
+                          converted["remaining"], converted["reset"]),
+                         (12, 50, 38, "UTC midnight"))
+        self.assertEqual(converted["unit"], svc["unit"])
+        self.assertEqual(converted["public_counter"]["account_identity_status"],
+                         "unverified")
+        self.assertEqual(converted["status"], "unknown")
+        self.assertIn("Dispatch remains held", converted["note"])
+        self.assertNotIn("account_ref", json.dumps(public) + json.dumps(converted))
+
+    def test_public_counter_rejects_extra_identity_fields(self):
+        svc = {"id": "openrouter.free_models", "provider": "openrouter",
+               "lane": "model", "source": "https://openrouter.ai/docs",
+               "limit": None, "unit": "requests/day"}
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        public = _qp.public_snapshot([svc], {svc["id"]: {
+            "used": 12, "limit": 50, "remaining": 38,
+            "counter_key": "free_model_daily_requests",
+            "reset": "UTC midnight"}}, now)
+        public["readings"][0]["public_counter"]["account_ref"] = "IDENTITY CANARY"
+        converted = _qp.readings_snapshot(public, [svc])["readings"][0]
+        self.assertIsNone(converted["used"])
+        self.assertIsNone(converted["remaining"])
+        self.assertNotIn("IDENTITY CANARY", json.dumps(converted))
 
     def test_hf_hub_reads_documented_ratelimit_header_only(self):
         headers = {"RateLimit": '"api";r=2999;t=240'}
@@ -183,7 +228,7 @@ class QuotaPollTest(unittest.TestCase):
                     "example.model": {"used": 714239, "limit": 714240}}
         now = datetime(2026, 10, 27, 12, 0, tzinfo=timezone.utc)
         snap = _qp.public_snapshot(services, readings, now)
-        self.assertEqual(snap["schema"], "quota-public-status/v2")
+        self.assertEqual(snap["schema"], "quota-public-status/v3")
         rows = {r["resource_id"]: r for r in snap["readings"]}
         self.assertEqual(rows["example.ok"]["status"], "ok")
         self.assertEqual(rows["example.watch"]["status"], "watch")
@@ -227,7 +272,7 @@ class QuotaPollTest(unittest.TestCase):
         snap = _qp.readings_snapshot(_qp.public_snapshot(services, readings, now), services)
         self.assertEqual(snap["schema"], "quota.readings.v2")
         self.assertEqual(snap["generated_at"], now.isoformat())
-        self.assertIn("not a live quota feed", snap["source"])
+        self.assertIn("credential-selected-key scope", snap["source"])
         self.assertNotIn("714239", json.dumps(snap))
         rows = {r["resource_id"]: r for r in snap["readings"]}
         for r in rows.values():

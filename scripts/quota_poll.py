@@ -130,7 +130,9 @@ def openrouter_reader(now):
         return None
     # Docs define the daily counter as UTC-day and say it resets at UTC midnight;
     # the endpoint does not return a per-counter reset timestamp.
-    return {"used": used, "limit": limit, "elapsed": None, "reset": "UTC midnight"}
+    return {"used": used, "limit": limit, "remaining": remaining,
+            "counter_key": "free_model_daily_requests",
+            "elapsed": None, "reset": "UTC midnight"}
 
 
 HF_TOKEN_ENVS = ("HUGGINGFACE_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_API_TOKEN", "HF_TOKEN")
@@ -299,15 +301,43 @@ def _public_status(svc, reading):
     return "ok"
 
 
+def _public_counter(svc, reading):
+    """Allowlist the mapped OpenRouter daily request counter with explicit scope."""
+    if (svc.get("id") != "openrouter.free_models"
+            or svc.get("provider") != "openrouter"
+            or reading.get("counter_key") != "free_model_daily_requests"):
+        return None
+    used, limit, remaining = (reading.get("used"), reading.get("limit"),
+                               reading.get("remaining"))
+    if (any(type(value) is not int or value < 0
+            for value in (used, limit, remaining))
+            or used > limit or remaining > limit or used + remaining != limit
+            or reading.get("reset") != "UTC midnight"):
+        return None
+    return {
+        "key": "free_model_daily_requests",
+        "used": used,
+        "limit": limit,
+        "remaining": remaining,
+        "unit": "requests",
+        "window": "daily UTC",
+        "reset": "UTC midnight",
+        "scope": "credential-selected-key",
+        "account_identity_status": "unverified",
+    }
+
+
 def public_snapshot(services, readings, now):
-    """Allowlist status metadata only; never export values or hashes of private data.
+    """Allowlist status metadata and the public OpenRouter request counter.
 
     Rows carry the dashboard readings contract shape (observed_at / horizon /
     evidence_status, quota-evidence.js) so a publisher can feed the panel
     without a hand-seeded file: a live read is an H0 confirmed observation
     stamped at poll time; an unobserved service carries observed_at null /
     H1, exactly as record() stamps private records. Statuses are the coarse
-    derived states from _public_status, never the underlying values."""
+    derived states from _public_status. The OpenRouter free-model counter is
+    separately allowlisted with request units and credential-selected-key scope;
+    account references and monetary signals remain private."""
     rows = []
     for svc in services:
         reading = readings.get(svc["id"])
@@ -316,20 +346,50 @@ def public_snapshot(services, readings, now):
                          "status": "unknown", "observed_at": None, "horizon": "H1",
                          "evidence_status": "attributed_claim" if svc["source"].startswith("http") else "early_signal"})
         else:
-            rows.append({"resource_id": svc["id"], "provider": svc["provider"],
-                         "status": _public_status(svc, reading),
-                         "observed_at": now.isoformat(), "horizon": "H0",
-                         "evidence_status": "confirmed"})
-    return {"schema": "quota-public-status/v2", "generated_at": now.isoformat(),
-            "policy": "Private values withheld; coarse derived status + evidence shape only; status is not remaining quota or admission.",
+            row = {"resource_id": svc["id"], "provider": svc["provider"],
+                   "status": _public_status(svc, reading),
+                   "observed_at": now.isoformat(), "horizon": "H0",
+                   "evidence_status": "confirmed"}
+            counter = _public_counter(svc, reading)
+            if counter is not None:
+                row["public_counter"] = counter
+            rows.append(row)
+    return {"schema": "quota-public-status/v3", "generated_at": now.isoformat(),
+            "policy": "OpenRouter free-model requests are public with credential-selected-key scope and unverified account identity; monetary signals and account references remain private; the counter is not dispatch admission.",
             "readings": rows}
 
 
 DISPLAY_STATUSES = {"ok", "watch", "exhausted", "cap_tripped"}
 
 
+def _validated_public_counter(row):
+    if (row.get("resource_id") != "openrouter.free_models"
+            or row.get("provider") != "openrouter"
+            or row.get("horizon") != "H0"
+            or row.get("evidence_status") != "confirmed"
+            or row.get("observed_at") is None):
+        return None
+    counter = row.get("public_counter")
+    expected = {"key", "used", "limit", "remaining", "unit", "window",
+                "reset", "scope", "account_identity_status"}
+    if (not isinstance(counter, dict) or set(counter) != expected
+            or counter.get("key") != "free_model_daily_requests"
+            or counter.get("unit") != "requests"
+            or counter.get("window") != "daily UTC"
+            or counter.get("reset") != "UTC midnight"
+            or counter.get("scope") != "credential-selected-key"
+            or counter.get("account_identity_status") != "unverified"
+            or any(type(counter.get(key)) is not int or counter[key] < 0
+                   for key in ("used", "limit", "remaining"))
+            or counter["used"] > counter["limit"]
+            or counter["remaining"] > counter["limit"]
+            or counter["used"] + counter["remaining"] != counter["limit"]):
+        return None
+    return counter
+
+
 def readings_snapshot(public, services):
-    """Convert a quota-public-status/v1|v2 projection into the dashboard
+    """Convert a quota-public-status/v1|v2|v3 projection into the dashboard
     readings contract (quota.readings.v2).
 
     This is the publisher step of the generated-file path: a human/agent
@@ -338,10 +398,11 @@ def readings_snapshot(public, services):
     apps/tribute-dashboard/data/quota.json through a PR. The poller
     itself still never commits anything.
 
-    Honesty rules: the projection exports no account values, so every
-    converted row carries used null and reset null (no inferred reset,
-    ever). Documented limit/unit come from the public registry —
-    entitlements, not balances. A coarse display status is carried only
+    Honesty rules: only a validated OpenRouter free-model request counter
+    carries public used/limit/remaining values. Its scope stays credential-selected
+    with account identity unverified; all other rows keep used null. Documented
+    limits and units come from the public registry — entitlements, not balances.
+    A coarse display status is carried only
     when the projection row carries it on genuine live evidence
     (H0 + confirmed + an observation time) — exactly what the consumers'
     fail-closed gate would require anyway; private_preflight and unknown
@@ -356,8 +417,10 @@ def readings_snapshot(public, services):
     the completeness guard (disclosed in the row note + a stderr warning)
     rather than silently under-covering the registry.
     """
-    if not isinstance(public, dict) or public.get("schema") not in ("quota-public-status/v1", "quota-public-status/v2"):
-        raise ValueError("expected a quota-public-status/v1 or quota-public-status/v2 projection")
+    if not isinstance(public, dict) or public.get("schema") not in (
+            "quota-public-status/v1", "quota-public-status/v2",
+            "quota-public-status/v3"):
+        raise ValueError("expected a quota-public-status/v1, v2, or v3 projection")
     by_id = {svc["id"]: svc for svc in services}
     rows = []
     for row in public.get("readings") or []:
@@ -371,21 +434,34 @@ def readings_snapshot(public, services):
         if status not in DISPLAY_STATUSES or horizon != "H0" or evidence_status != "confirmed" \
                 or row.get("observed_at") is None:
             status = "unknown"
+        counter = (_validated_public_counter(row)
+                   if public.get("schema") == "quota-public-status/v3" else None)
+        counter_meta = ({key: counter[key] for key in (
+            "key", "unit", "window", "reset", "scope",
+            "account_identity_status")} if counter else None)
+        if counter:
+            note = ("Public OpenRouter free-model request counter from the credential-selected key; "
+                    "account identity is unverified. Dispatch remains held pending exact signed "
+                    "provider/model/account evidence.")
+        elif status != "unknown":
+            note = ("Probe-derived status from a private live read; private account and monetary "
+                    "signals remain withheld. Converted through the generated-file path.")
+        elif row.get("status") == "private_preflight":
+            note = ("Probe run observed this service privately (private_preflight); private account "
+                    "and monetary signals remain withheld. Public status stays unknown; authoritative "
+                    "preflight is required.")
+        else:
+            note = "Probe run did not observe this service; no account state is published."
         rows.append({
             "resource_id": row.get("resource_id"),
             "status": status,
-            "used": None,
-            "limit": svc.get("limit"),
+            "used": counter.get("used") if counter else None,
+            "limit": counter.get("limit") if counter else svc.get("limit"),
+            "remaining": counter.get("remaining") if counter else None,
             "unit": svc.get("unit"),
-            "reset": None,
-            "note": ("Probe-derived status from a private live read; account values are withheld "
-                     "from the public projection. Converted through the generated-file path."
-                     if status != "unknown" else
-                     "Probe run observed this service privately (private_preflight); account values "
-                     "and the real status are withheld from the public projection, so the public "
-                     "row is unknown. Private authoritative preflight required."
-                     if row.get("status") == "private_preflight" else
-                     "Probe run did not observe this service; no account state is published."),
+            "reset": counter.get("reset") if counter else None,
+            "public_counter": counter_meta,
+            "note": note,
             "evidence_status": evidence_status,
             "horizon": horizon,
             "observed_at": row.get("observed_at"),
@@ -422,10 +498,10 @@ def readings_snapshot(public, services):
               f"{len(missing)} registry record(s) absent from the artifact: "
               f"{', '.join(s['id'] for s in missing)}", file=sys.stderr)
     return {"schema": "quota.readings.v2", "generated_at": public.get("generated_at"),
-            "source": ("Converted from the quota probe's status-only public projection "
-                       "(quota-public-status) through the generated-file path; not a live quota "
-                       "feed. The projection withholds account values by design, so every "
-                       "converted row carries used null and reset null."),
+            "source": ("Converted from quota-public-status/v1-v3 through the generated-file path. "
+                       "The v3 projection may carry the public OpenRouter free-model request "
+                       "counter with credential-selected-key scope and unverified account identity; "
+                       "all other account and monetary values remain private."),
             "readings": rows}
 
 
@@ -434,7 +510,7 @@ def main(argv=None):
     ap.add_argument("--registry", default="ops/quota/registry.json")
     ap.add_argument("--out", default="quota-out")
     ap.add_argument("--offline", action="store_true", help="skip all network reads")
-    ap.add_argument("--public", action="store_true", help="publish status metadata only; suppress private reader logs and artifacts")
+    ap.add_argument("--public", action="store_true", help="publish status plus the allowlisted OpenRouter request counter; suppress private reader logs and artifacts")
     ap.add_argument("--from-public", metavar="PATH", help="convert a quota-public-status.json artifact into a readings-contract quota-status.json under --out; no network reads, nothing is committed")
     a = ap.parse_args(argv)
     if a.public and a.from_public:
@@ -453,7 +529,7 @@ def main(argv=None):
         with open(os.path.join(a.out, "quota-status.json"), "w") as f:
             json.dump(snap, f, indent=2)
             f.write("\n")
-        print(f"QUOTA readings snapshot written from public projection; {len(snap['readings'])} rows (values withheld by design)")
+        print(f"QUOTA readings snapshot written from public projection; {len(snap['readings'])} rows (OpenRouter request counter allowlisted; account identity unverified)")
         return 0
     now = datetime.now(timezone.utc)
     readings = {}
@@ -468,7 +544,7 @@ def main(argv=None):
         with open(os.path.join(a.out, "quota-public-status.json"), "w") as f:
             json.dump(public_snapshot(reg["services"], readings, now), f, indent=2)
             f.write("\n")
-        print("QUOTA public status projection written; private readings and routing weights withheld")
+        print("QUOTA public projection written; OpenRouter request counter allowlisted; account references, monetary signals, private readings, and routing weights remain private")
         return 0
     recs = [record(s, readings.get(s["id"]), now) for s in reg["services"]]
     with open(os.path.join(a.out, "quota-records.jsonl"), "w") as f:

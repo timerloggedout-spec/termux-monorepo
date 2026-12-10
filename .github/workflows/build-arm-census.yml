@@ -61,6 +61,7 @@ jobs:
           exec python3 scripts/ops/build_arm_census.py \
             --registry ops/dispatch/build-arms.json \
             --output arm-census.json \
+            --quota-proof ops/quota/provider-quota-proof.json \
             --arm "$ARM_INPUT"
       - name: Append census feed to step summary
         if: always()
@@ -96,7 +97,8 @@ jobs:
         run: |
           exec python3 scripts/ops/build_arm_census.py \
             --registry ops/dispatch/build-arms.json \
-            --output ops/que/feeds/arm-census.json
+            --output ops/que/feeds/arm-census.json \
+            --quota-proof ops/quota/provider-quota-proof.json
       - name: Prepare the live-build task
         run: |
           cat > /tmp/live-build-task.md <<'EOF'
@@ -123,6 +125,7 @@ jobs:
           exec python3 scripts/ops/build_arm_harness.py \
             --registry ops/dispatch/build-arms.json \
             --census ops/que/feeds/arm-census.json \
+            --quota-proof ops/quota/provider-quota-proof.json \
             --arm auto --task-file /tmp/live-build-task.md \
             --issue 5151 --trigger pull_request_label \
             --stamp-out /tmp/build-dispatch-stamp.json \

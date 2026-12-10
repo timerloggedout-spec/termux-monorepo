@@ -15,18 +15,17 @@ on:
         type: choice
         options: [auto, gemini, groq, cohere, mistral, openrouter]
 
-# HindSight extraction route (#5553): multi-arm fleet inference route.
-# OpenRouter is demoted to one arm among many (last in probe order); the
-# extraction lane is no longer single-homed on one credit pool.
+# HindSight extraction route (#5553): multi-arm evidence path.
+# OpenRouter is one arm among many; exact proof is required immediately
+# before every one-call probe. Persistent provider activation remains held
+# until the hosted runtime enforces quota/spend proof per request.
 # Arms (independent providers, per-arm keys already provisioned as Actions secrets):
 #   gemini     provider=gemini     model=gemini-2.5-flash                    key=GEMINI_API_KEY
 #   groq       provider=groq       model=openai/gpt-oss-120b             key=GROQ_API_KEY
 #   openrouter provider=openrouter model=meta-llama/llama-3.3-70b-instruct:free key=OPENROUTER_API_KEY
-# apply(auto): probe each arm's provider endpoint in order; the first arm
-# answering a live chat completion is written to the Fly app secrets and the
-# app is restarted + health-gated. A dead arm is skipped automatically --
-# that rotation IS the failover. probe-all: evidence run, probes every arm
-# and reports the table without changing config.
+# apply: held before any provider call or secret update because the hosted
+# runtime has no per-request proof gate. probe-all: one bounded completion
+# per arm with current exact proof, reporting evidence without config change.
 
 jobs:
   config:
@@ -41,7 +40,7 @@ jobs:
       - name: Add flyctl to PATH
         run: echo "$HOME/.fly/bin" >> $GITHUB_PATH
 
-      - name: Probe arms / apply winning arm
+      - name: Proof-gated one-call probes / held runtime activation
         if: ${{ github.event.inputs.action == 'apply' || github.event.inputs.action == 'probe-all' }}
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_IO_ORG_TOKEN }}
@@ -50,33 +49,69 @@ jobs:
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           COHERE_KEY: ${{ secrets.COHERE_API_KEY }}
           MISTRAL_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_ACCOUNT_REF: ${{ vars.GEMINI_ACCOUNT_REF }}
+          GROQ_ACCOUNT_REF: ${{ vars.GROQ_ACCOUNT_REF }}
+          OPENROUTER_ACCOUNT_REF: ${{ vars.OPENROUTER_ACCOUNT_REF }}
+          COHERE_ACCOUNT_REF: ${{ vars.COHERE_ACCOUNT_REF }}
+          MISTRAL_ACCOUNT_REF: ${{ vars.MISTRAL_ACCOUNT_REF }}
           ACTION: ${{ github.event.inputs.action }}
           ARM: ${{ github.event.inputs.arm }}
-          HINDSIGHT_BASE_URL: ${{ secrets.HINDSIGHT_BASE_URL }}
-          HINDSIGHT_API_KEY: ${{ secrets.HINDSIGHT_API_KEY }}
-          HINDSIGHT_BANK_ID: ${{ secrets.HINDSIGHT_BANK_ID }}
         run: |
           set -uo pipefail
-          probe() { # $1=probe_url $2=key $3=model -> echoes http code
+          probe() { # $1=probe_url $2=key $3=model -> one bounded completion
             curl -sS -o /dev/null -w '%{http_code}' -m 30 -X POST "$1" \
               -H "Authorization: Bearer $2" -H 'Content-Type: application/json' \
               -d "{\"model\":\"$3\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":1}" || echo 000
           }
+          quota_gate() { # $1=provider $2=model $3=account/project ref
+            local out_file eligible reason
+            out_file=$(mktemp)
+            GITHUB_OUTPUT="$out_file" python3 scripts/ops/provider_quota_gate.py \
+              --provider "$1" --model "$2" --account-ref "$3" \
+              --proof ops/quota/provider-quota-proof.json >/dev/null || true
+            eligible=$(sed -n 's/^eligible=//p' "$out_file" | tail -1)
+            reason=$(sed -n 's/^reason=//p' "$out_file" | tail -1)
+            rm -f "$out_file"
+            if [ "$eligible" != "true" ]; then
+              echo "quota proof held: provider=$1 model=$2 reason=${reason:-gate_unavailable}"
+              return 1
+            fi
+            echo "quota proof valid: provider=$1 model=$2"
+          }
           arm_probe() { # $1=arm -> 0 if live; always annotates the HTTP code
-            local code=000
+            local provider model account_ref url key code=HELD_QUOTA
             case "$1" in
-              gemini)     [ -n "$GEMINI_KEY" ] && code=$(probe https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "$GEMINI_KEY" gemini-2.5-flash) ;;
-              groq)       [ -n "$GROQ_KEY" ] && code=$(probe https://api.groq.com/openai/v1/chat/completions "$GROQ_KEY" openai/gpt-oss-120b) ;;
-              cohere)     [ -n "$COHERE_KEY" ] && code=$(probe https://api.cohere.com/v2/chat "$COHERE_KEY" command-a-03-2025) ;;
-              mistral)    [ -n "$MISTRAL_KEY" ] && code=$(probe https://api.mistral.ai/v1/chat/completions "$MISTRAL_KEY" mistral-small-latest) ;;
-              openrouter) [ -n "$OPENROUTER_KEY" ] && code=$(probe https://openrouter.ai/api/v1/chat/completions "$OPENROUTER_KEY" meta-llama/llama-3.3-70b-instruct:free) ;;
+              gemini)     provider=gemini;     model=gemini-2.5-flash;                    account_ref="$GEMINI_ACCOUNT_REF";     url=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions; key="$GEMINI_KEY" ;;
+              groq)       provider=groq;       model=openai/gpt-oss-120b;             account_ref="$GROQ_ACCOUNT_REF";       url=https://api.groq.com/openai/v1/chat/completions; key="$GROQ_KEY" ;;
+              cohere)     provider=cohere;     model=command-a-03-2025;                   account_ref="$COHERE_ACCOUNT_REF";     url=https://api.cohere.com/v2/chat; key="$COHERE_KEY" ;;
+              mistral)    provider=mistral;    model=mistral-small-latest;                account_ref="$MISTRAL_ACCOUNT_REF";    url=https://api.mistral.ai/v1/chat/completions; key="$MISTRAL_KEY" ;;
+              openrouter) provider=openrouter; model=meta-llama/llama-3.3-70b-instruct:free; account_ref="$OPENROUTER_ACCOUNT_REF"; url=https://openrouter.ai/api/v1/chat/completions; key="$OPENROUTER_KEY" ;;
             esac
+            if quota_gate "$provider" "$model" "$account_ref"; then
+              if [ -n "$key" ]; then
+                code=$(probe "$url" "$key" "$model")
+              else
+                code=MISSING_KEY
+              fi
+            fi
+            LAST_PROBE_CODE="$code"
             echo "::warning title=arm-probe::arm=$1 http=$code"
             [ "$code" = "200" ]
           }
+          if [ "$ACTION" = "apply" ]; then
+            echo "persistent Hindsight provider configuration held: hosted runtime has no per-request exact quota/spend gate"
+            echo "apply=held_runtime_quota_gate_unavailable" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$ACTION" = "probe-all" ]; then
             for a in cohere groq gemini mistral openrouter; do
-              if arm_probe "$a"; then echo "arm $a: LIVE"; else echo "arm $a: DOWN"; fi
+              if arm_probe "$a"; then
+                echo "arm $a: LIVE"
+              elif [ "$LAST_PROBE_CODE" = "HELD_QUOTA" ]; then
+                echo "arm $a: HELD_QUOTA (no provider call)"
+              else
+                echo "arm $a: DOWN or credential unavailable"
+              fi
             done
             exit 0
           fi
@@ -84,7 +119,15 @@ jobs:
           if [ "$ARM" = "auto" ]; then ORDER="cohere groq gemini mistral openrouter"; else ORDER="$ARM"; fi
           WIN=""
           for a in $ORDER; do
-            if arm_probe "$a"; then echo "arm $a: LIVE"; WIN="$a"; break; else echo "arm $a: DOWN (rotating)"; fi
+            if arm_probe "$a"; then
+              echo "arm $a: LIVE"
+              WIN="$a"
+              break
+            elif [ "$LAST_PROBE_CODE" = "HELD_QUOTA" ]; then
+              echo "arm $a: HELD_QUOTA (no provider call; checking next arm)"
+            else
+              echo "arm $a: DOWN or credential unavailable (rotating)"
+            fi
           done
           [ -n "$WIN" ] || { echo "::error::no live extraction arm in [$ORDER]"; exit 1; }
           case "$WIN" in
@@ -95,6 +138,10 @@ jobs:
             openrouter) PROVIDER=openrouter; MODEL=meta-llama/llama-3.3-70b-instruct:free; KEY="$OPENROUTER_KEY" ;;
           esac
           echo "winning arm: $WIN (provider=$PROVIDER model=$MODEL)"
+          if [ "$ACTION" = "apply" ] && ! quota_gate gemini text-embedding-004 "$GEMINI_ACCOUNT_REF"; then
+            echo "::error::embedding quota proof held; no Hindsight configuration was applied"
+            exit 1
+          fi
           fly secrets set -a hindsight-termux \
             HINDSIGHT_API_LLM_PROVIDER="$PROVIDER" \
             HINDSIGHT_API_LLM_API_KEY="$KEY" \
@@ -116,16 +163,7 @@ jobs:
             sleep 20
           done
           [ "$LIVE" = "1" ] || { echo "::error::app did not return to health on arm $WIN"; exit 1; }
-          # Retain probe (evidence, not a gate): one payload through the new route.
-          if [ -n "${HINDSIGHT_BASE_URL:-}" ] && [ -n "${HINDSIGHT_API_KEY:-}" ] && [ -n "${HINDSIGHT_BANK_ID:-}" ]; then
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -m 60 -X POST \
-              "$HINDSIGHT_BASE_URL/v1/default/banks/$HINDSIGHT_BANK_ID/memories" \
-              -H "Authorization: Bearer $HINDSIGHT_API_KEY" -H 'Content-Type: application/json' \
-              -d '{"content":"HindSight extraction route probe: multi-arm failover verification payload (#5553).","context":"fly-hindsight-config apply probe"}' || echo 000)
-            echo "retain probe on arm $WIN: HTTP $code"
-          else
-            echo "retain probe skipped: HINDSIGHT_* secrets incomplete in this workflow context"
-          fi
+          echo "indirect Hindsight memory probe skipped; provider calls require a separate task-specific authorization"
           echo "=== last 40 log lines ==="
           fly logs -a hindsight-termux --no-tail 2>&1 | tail -40 || true
 

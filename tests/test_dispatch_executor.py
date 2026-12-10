@@ -11,6 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
+from provider_quota_attestation_test_support import (
+    make_record, sign_records, signed_proof,
+)
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts" / "ops"))
@@ -39,6 +42,7 @@ def _registry():
                 "model_version": "gemini-3.5-flash-lite", "status": "eligible",
                 "selectable": True, "harness": "run-gemini-cli",
                 "endpoint": {"provider": "google", "route_id": "google::gemini-3.5-flash-lite"},
+                "account_or_project_ref": "google-project:test-account",
                 "budget": {"class": "free-tier", "daily_total": 20,
                            "spendable_primary": 16, "reserved_escalation": 4},
             },
@@ -66,12 +70,30 @@ def _usage(draws=3, coverage_complete=True):
     }
 
 
+def _quota_proof(**changes):
+    defaults = {
+        "remaining": 5,
+        "unit": "requests",
+        "observed_at": "2026-11-12T14:30:00Z",
+        "valid_until": "2026-11-12T15:30:00Z",
+        "route_id": "gemini.api_free",
+    }
+    defaults.update(changes)
+    return signed_proof(
+        provider=defaults.pop("provider", "google"),
+        model=defaults.pop("model", "gemini-3.5-flash-lite"),
+        account=defaults.pop("account_or_project_ref",
+                             "google-project:test-account"),
+        **defaults)
+
+
 def _decide(filings, **kw):
     return ex.decide(
         filings, _registry(), kw.get("census", _census()),
         kw.get("usage", _usage()), NOW, run_id="test-1",
         max_conversions=kw.get("max_conversions", 1),
         workflow_ref="w.yml", workflow_sha="aa" * 20, script_sha="bb" * 20,
+        quota_proof=kw.get("quota_proof", _quota_proof()),
     )
 
 
@@ -223,109 +245,109 @@ def test_exactly_once_second_run_sees_claimed():
     assert second["decisions"] == []
 
 
-# --- probe amendment (QUE #5176 fold c.6842923762) ---
+# --- exact provider/model/account quota proof ---
 
-def _decide_full(filings, usage=None, measured=None, probe_budget=1):
-    return ex.decide(
-        filings, _registry(), _census(), usage, NOW, run_id="test-probe",
-        max_conversions=1, workflow_ref="w.yml", workflow_sha="aa" * 20,
-        script_sha="bb" * 20, measured=measured, probe_budget=probe_budget)
+def test_exact_fresh_zero_cost_proof_allows_dispatch_and_is_stamped():
+    d = _decide([_filing(5301)])
+    dec = d["decisions"][0]
+    assert dec["action"] == "fire"
+    stamped = dec["stamp"]["quota_proof"]
+    assert stamped["provider"] == "google"
+    assert stamped["model"] == "gemini-3.5-flash-lite"
+    assert stamped["account_or_project_ref"] == "google-project:test-account"
+    assert stamped["zero_cost_entitlement"] is True
+    assert stamped["remaining"] == 5
+    assert stamped["attestation"]["schema"] == ex.ACCOUNT_QUOTA_PROOF_SCHEMA
 
 
-def _measured(kind, value, as_of="2026-11-12T14:30:00Z", valid_until=None,
-              bucket="gemini-api-free"):
-    return {"buckets": [{"bucket": bucket, "headroom": {
-        "kind": kind, "value": value, "unit": "requests",
-        "as_of": as_of, "valid_until": valid_until}}]}
-
-
-def test_unknown_gate_outcome_earns_one_bounded_probe():
-    d = _decide_full([_filing(5301)], usage=None)
+def test_missing_proof_holds_without_probe_or_model_dispatch():
+    d = _decide([_filing(5302)], quota_proof=None)
     dec = d["decisions"][0]
     assert dec["action"] == "hold"
-    probe = dec["probe"]
-    assert probe["arm"] == "gemini-cli"
-    assert probe["bucket_id"] == "gemini-api-free"
-    assert probe["quota_dimension"] == "daily_requests"
-    assert probe["vehicle"] == "build-arm-census"
-    assert probe["max_requests"] == 3
+    assert dec["arm_holds"][0]["hold_reason"] == "quota_proof_missing"
+    assert "probe" not in dec
 
 
-def test_probe_budget_is_one_per_run():
-    d = _decide_full([_filing(5302), _filing(5303)], usage=None)
-    probes = [dec["probe"] for dec in d["decisions"]]
-    assert probes[0] is not None and probes[1] is None
+@pytest.mark.parametrize("changes", [
+    {"provider": "other"},
+    {"model": "other-model"},
+    {"account_or_project_ref": "other-account"},
+])
+def test_mismatched_provider_model_or_account_holds(changes):
+    d = _decide([_filing(5303)], quota_proof=_quota_proof(**changes))
+    assert d["decisions"][0]["action"] == "hold"
+    assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_missing"
 
 
-def test_measured_exact_converts_unknown_to_fire():
-    d = _decide_full([_filing(5304)], usage=None,
-                     measured=_measured("exact", 5,
-                                        valid_until="2026-11-13T00:00:00Z"))
+def test_ambiguous_matching_proof_holds():
+    proof = _quota_proof()
+    # Duplicate the signed record, then sign the complete ambiguous payload.
+    from scripts.ops.provider_quota_attestation import verify_envelope
+    metadata, error = verify_envelope(proof)
+    assert error is None
+    d = _decide([_filing(5304)], quota_proof=sign_records(
+        [metadata["records"][0], metadata["records"][0]]))
+    assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_ambiguous"
+
+
+def test_non_zero_cost_entitlement_holds():
+    d = _decide([_filing(5305)], quota_proof=_quota_proof(zero_cost_entitlement=False))
+    assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_not_zero_cost"
+
+
+@pytest.mark.parametrize("remaining", [0, -1, None, "5"])
+def test_zero_or_non_integer_remaining_holds(remaining):
+    d = _decide([_filing(5306)], quota_proof=_quota_proof(remaining=remaining))
+    assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_no_remaining"
+
+
+def test_stale_or_expired_proof_holds():
+    stale = _decide([_filing(5307)], quota_proof=_quota_proof(
+        observed_at="2026-11-12T13:59:59Z"))
+    assert stale["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_stale"
+    expired = _decide([_filing(5308)], quota_proof=_quota_proof(
+        valid_until="2026-11-12T14:59:00Z"))
+    assert expired["decisions"][0]["arm_holds"][0]["hold_reason"] == "quota_proof_expired"
+
+
+def test_invalid_timestamps_source_unit_and_schema_hold():
+    cases = [
+        (_quota_proof(observed_at="not-a-time"), "quota_proof_timestamp_invalid"),
+        (_quota_proof(source={"type": "bucket-summary", "ref": "x"}), "quota_proof_source_unverified"),
+        (_quota_proof(unit=" "), "quota_proof_unit_missing"),
+    ]
+    for proof, expected in cases:
+        d = _decide([_filing(5309)], quota_proof=proof)
+        assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == expected
+    invalid_signature = _quota_proof()
+    invalid_signature["signatures"][0]["sig"] = "c2ln"
+    d = _decide([_filing(5309)], quota_proof=invalid_signature)
+    assert d["decisions"][0]["arm_holds"][0]["hold_reason"] == (
+        "quota_proof_signature_invalid")
+
+
+def test_arm_without_exact_account_identity_holds():
+    arm = _registry()["arms"][1]
+    arm.pop("account_or_project_ref")
+    proof, reason = ex.account_quota_proof(arm, _quota_proof(), NOW)
+    assert proof is None
+    assert reason == "quota_proof_arm_identity_incomplete"
+
+
+def test_unknown_draws_remain_hold_even_with_valid_proof():
+    d = _decide([_filing(5310)], usage=None, quota_proof=_quota_proof())
     dec = d["decisions"][0]
-    assert dec["action"] == "fire" and dec["arm"] == "gemini-cli"
-    pf = dec["stamp"]["preflight"]
-    assert pf["source"] == "quota-probe-measured"
-    assert pf["headroom"] == 5 and pf["headroom_kind"] == "exact"
-    assert dec.get("probe") is None
+    assert dec["action"] == "hold"
+    assert dec["arm_holds"][0]["hold_reason"] == "quota_unknown"
+    assert "probe" not in dec
 
 
-def test_measured_zero_until_reset_holds_terminal_without_probe():
-    d = _decide_full([_filing(5305)], usage=None,
-                     measured=_measured("zero_until_reset", 0))
-    dec = d["decisions"][0]
-    assert dec["action"] == "hold" and dec["probe"] is None
-    assert dec["arm_holds"][-1]["hold_reason"] == "quota_terminal"
-
-
-def test_measured_lower_bound_fresh_fires_stale_probes():
-    fresh = _decide_full([_filing(5306)], usage=None,
-                         measured=_measured("lower_bound", 1))
-    assert fresh["decisions"][0]["action"] == "fire"
-    assert fresh["decisions"][0]["stamp"]["preflight"]["headroom_kind"] \
-        == "lower_bound"
-    stale = _decide_full([_filing(5307)], usage=None,
-                         measured=_measured("lower_bound", 1,
-                                            as_of="2026-11-12T12:00:00Z"))
-    dec = stale["decisions"][0]
-    assert dec["action"] == "hold" and dec["probe"] is not None
-
-
-def test_measured_expired_exact_does_not_convert():
-    d = _decide_full([_filing(5308)], usage=None,
-                     measured=_measured("exact", 9,
-                                        valid_until="2026-11-12T14:00:00Z"))
-    dec = d["decisions"][0]
-    assert dec["action"] == "hold" and dec["probe"] is not None
-
-
-def test_probe_outcome_mapping_measures_quota_not_eligibility():
-    ok_loop_fail = {"quota_terminal": {"terminal": False},
-                    "checks": {"invocable_from_actions": {"ok": True},
-                               "agent_loop": {"tool_call_seen": False}}}
-    assert ex.probe_outcome_from_census(ok_loop_fail) == "success"
-    terminal = {"quota_terminal": {"terminal": True, "date": TODAY},
-                "checks": {"invocable_from_actions":
-                           {"ok": False, "error_class": "quota_terminal_429"}}}
-    assert ex.probe_outcome_from_census(terminal) == "quota_terminal"
-    missing = {"quota_terminal": {"terminal": False},
-               "checks": {"invocable_from_actions":
-                          {"ok": False, "error_class": "missing_secret"}}}
-    assert ex.probe_outcome_from_census(missing) == "auth_error"
-    broken = {"quota_terminal": {"terminal": False},
-              "checks": {"invocable_from_actions":
-                         {"ok": False, "error_class": "invoke_failed:HTTP 502"}}}
-    assert ex.probe_outcome_from_census(broken) == "route_error"
-
-
-def test_probe_result_shape_for_record_probe():
-    census = {"arms": [{"arm_id": "gemini-cli", "provider": "google",
-                        "model": "gemini-3.5-flash-lite",
-                        "quota_terminal": {"terminal": False},
-                        "checks": {"invocable_from_actions": {"ok": True}}}]}
-    result = ex.probe_result(census, _registry(), "gemini-cli", "run-9", NOW)
-    assert result["bucket_id"] == "gemini-api-free"
-    assert result["quota_dimension"] == "daily_requests"
-    assert result["outcome"] == "success"
-    assert result["probe"]["request_count"] == 3
-    assert result["probe"]["token_draw"] == 1  # the proven invoke draw
-    assert result["coverage_scope"] == "exact-bucket"
+def test_check_quota_cli_fails_closed_without_provider_origin_proof(tmp_path):
+    arms = tmp_path / "arms.json"
+    proof = tmp_path / "proof.json"
+    out = tmp_path / "out.json"
+    arms.write_text(json.dumps(_registry()))
+    proof.write_text(json.dumps(_quota_proof(source={"type": "bucket-summary", "ref": "x"})))
+    assert ex.main(["check-quota", "--arms", str(arms), "--arm", "gemini-cli",
+                    "--proof", str(proof), "--now", NOW.isoformat(), "--out", str(out)]) == 0
+    assert json.loads(out.read_text())["allowed"] is False

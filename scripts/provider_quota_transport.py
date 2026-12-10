@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -81,6 +82,16 @@ def observe_openrouter_key(api_key: str, request: Callable[..., Any], *,
         data = payload.get("data")
         if not isinstance(data, Mapping):
             return unknown
+        response_sha256 = getattr(response, "response_sha256", None)
+        source = None
+        if (isinstance(response_sha256, str)
+                and re.fullmatch(r"[0-9a-f]{64}", response_sha256)):
+            source = {
+                "type": "provider-origin", "provider": "openrouter",
+                "ref": OPENROUTER_KEY_URL, "origin_host": "openrouter.ai",
+                "method": "GET", "read_only": True, "status_code": 200,
+                "response_sha256": response_sha256,
+            }
         signals: dict[str, Any] = {}
         counters = data.get("free_model_daily_requests")
         if isinstance(counters, Mapping):
@@ -112,8 +123,11 @@ def observe_openrouter_key(api_key: str, request: Callable[..., Any], *,
             signals["openrouter_is_free_tier"] = tier
         substantive = any(value is not None for key, value in signals.items()
                           if key != "openrouter_effective_budget_resets_at")
-        return {"provider_family": "openrouter", "observed_at": observed_at,
+        result = {"provider_family": "openrouter", "observed_at": observed_at,
                 "scope": scope, "scope_status": "caller_declared_unverified", "signals": signals,
                 "status": "observed" if substantive else "unknown"}
+        if source is not None:
+            result["source"] = source
+        return result
     except Exception:
         return unknown

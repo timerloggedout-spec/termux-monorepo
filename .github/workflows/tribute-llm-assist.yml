@@ -124,6 +124,9 @@ jobs:
           FELO_AI_API: ${{ secrets.FELO_AI_API }}
           OMNI_API_KEY: ${{ secrets.OMNI_API_KEY }}
           OMNIROUTE_API_KEY: ${{ secrets.OMNIROUTE_API_KEY }}
+          OPENROUTER_ACCOUNT_REF: ${{ vars.OPENROUTER_ACCOUNT_REF }}
+          FELO_ACCOUNT_REF: ${{ vars.FELO_ACCOUNT_REF }}
+          OMNI_ACCOUNT_REF: ${{ vars.OMNI_ACCOUNT_REF }}
         run: |
           set -euo pipefail
           # Unify omni env name for catalog script
@@ -164,8 +167,12 @@ jobs:
           if not eligible:
               # last resort hard free list (still not MoneyBall)
               if os.environ.get("OPENROUTER_API_KEY"):
+                  account_ref = os.environ.get("OPENROUTER_ACCOUNT_REF", "")
+                  if not re.fullmatch(r"[A-Za-z0-9:/@._+-]{1,256}", account_ref):
+                      account_ref = ""
                   open(os.environ["GITHUB_OUTPUT"], "a").write(
                       "skip=false\nprovider=openrouter\nmodel=qwen/qwen3-coder:free\n"
+                      "account_ref=" + account_ref + "\n"
                   )
                   print("fallback list qwen3-coder:free")
                   raise SystemExit(0)
@@ -175,19 +182,40 @@ jobs:
           top = eligible[0]
           provider = top["provider"]
           model = top["id"]
+          account_ref = {
+              "openrouter": os.environ.get("OPENROUTER_ACCOUNT_REF", ""),
+              "felo": os.environ.get("FELO_ACCOUNT_REF", ""),
+              "omni": os.environ.get("OMNI_ACCOUNT_REF", ""),
+          }.get(provider, "")
+          if not re.fullmatch(r"[A-Za-z0-9:/@._+-]{1,256}", account_ref):
+              account_ref = ""
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("skip=false\n")
               f.write(f"provider={provider}\n")
               f.write(f"model={model}\n")
+              f.write(f"account_ref={account_ref}\n")
           print(f"SELECTED {provider}/{model} score={score(top)} from {len(eligible)} eligible")
           print(f"catalog_models={len(rows)} errors={len(doc.get('errors') or [])}")
           PY
+
+      - name: Require exact current provider quota proof
+        id: quota
+        if: steps.target.outputs.skip != 'true' && steps.pick.outputs.skip != 'true'
+        env:
+          PROVIDER: ${{ steps.pick.outputs.provider }}
+          MODEL: ${{ steps.pick.outputs.model }}
+          ACCOUNT_REF: ${{ steps.pick.outputs.account_ref }}
+        run: |
+          set -euo pipefail
+          python3 scripts/ops/provider_quota_gate.py \
+            --provider "$PROVIDER" --model "$MODEL" --account-ref "$ACCOUNT_REF" \
+            --proof ops/quota/provider-quota-proof.json
 
       - name: Invoke selected model + record plan (never posts)
         # Rung 1/2 never posts: a public comment on a foreign repo needs owner
         # approval. The plan is written to the run's artifacts and the
         # evidence ledger (kind=llm_assist_plan, posted=false) instead.
-        if: steps.target.outputs.skip != 'true' && steps.pick.outputs.skip != 'true'
+        if: steps.target.outputs.skip != 'true' && steps.pick.outputs.skip != 'true' && steps.quota.outputs.eligible == 'true'
         env:
           PROVIDER: ${{ steps.pick.outputs.provider }}
           MODEL: ${{ steps.pick.outputs.model }}
@@ -239,6 +267,15 @@ jobs:
             echo
             cat "llm-assist-plan/${SAFE}.md"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record model-call hold
+        if: steps.target.outputs.skip != 'true' && steps.pick.outputs.skip != 'true' && steps.quota.outputs.eligible != 'true'
+        env:
+          PROVIDER: ${{ steps.pick.outputs.provider }}
+          MODEL: ${{ steps.pick.outputs.model }}
+          QUOTA_REASON: ${{ steps.quota.outputs.reason }}
+        run: |
+          echo "LLM assist held before completion: ${PROVIDER}/${MODEL}; ${QUOTA_REASON}." >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -107,10 +107,16 @@ def test_posted_and_already_present_are_distinct_real_outcomes():
 def test_pr_workflow_keeps_vote_scan_and_never_receives_operator_secrets():
     text = (ROOT / '.github/workflows/proposal-lifecycle.yml').read_text()
     assert 'VOTE:' in text and 'MANIFEST Review log is the binding store' in text
-    assert 'secrets.OPERATOR' not in text and 'pull_request_target' not in text
+    assert 'secrets.' not in text
     workflow = yaml.safe_load(text)
+    events = yaml.load(text, Loader=yaml.BaseLoader)['on']
+    # The workflow is unprivileged pull_request, not pull_request_target;
+    # target's name in a concurrency expression is not an enabled trigger.
+    assert set(events) == {'pull_request', 'push', 'workflow_dispatch'}
+    assert 'pull_request_target' not in events
     assert workflow['permissions'] == {'contents': 'read'}
     vote_job = workflow['jobs']['vote-hygiene']
+    assert vote_job['if'] == "github.event_name == 'pull_request'"
     assert vote_job['permissions'] == {'contents': 'read', 'pull-requests': 'write'}
     assert all(not s.get('uses', '').startswith('actions/checkout') for s in vote_job['steps'])
     script = next(s['with']['script'] for s in vote_job['steps'] if 'script' in s.get('with', {}))

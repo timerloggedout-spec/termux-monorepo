@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import hashlib
 import json
@@ -39,6 +39,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from dispatch_executor import account_quota_proof
 
 NOT_ESTABLISHED = "NOT_ESTABLISHED"
 TOOLS_REF = "scripts/ops/build_arm_harness.py#tools"
@@ -58,6 +59,10 @@ class ArmFailure(Exception):
     def __init__(self, message: str, http: int | None = None):
         super().__init__(message)
         self.http = http
+
+
+class QuotaProofHold(ArmFailure):
+    """Exact fresh provider-origin zero-cost proof is missing or invalid."""
 
 
 # ---------------------------------------------------------------- registry
@@ -307,9 +312,14 @@ def http_chat(arm: dict, payload: dict, timeout: int = HTTP_TIMEOUT) -> tuple[in
 
 
 def chat_once(arm: dict, messages: list[dict], tools: list[dict] | None,
-              max_tokens: int = 2048) -> dict:
+              max_tokens: int = 2048,
+              quota_proof: dict | None = None) -> dict:
     """One completion, protocol-normalized to an OpenAI-shaped message:
     {content: str|None, tool_calls: [{id, name, arguments: dict}], usage}."""
+    _, proof_hold = account_quota_proof(arm, quota_proof,
+                                        datetime.now(timezone.utc))
+    if proof_hold:
+        raise QuotaProofHold(f"provider quota proof hold: {proof_hold}")
     protocol = arm["endpoint"].get("protocol")
     model = arm["model"]
     if protocol == "openai":
@@ -447,7 +457,8 @@ def run_tool(root: Path, name: str, args: dict) -> str:
 
 # --------------------------------------------------------------- agent loop
 
-def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int) -> dict:
+def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int,
+                   quota_proof: dict | None = None) -> dict:
     messages = [{"role": "system", "content": system_prompt_text()},
                 {"role": "user", "content": task_text}]
     tools = tool_definitions()
@@ -457,7 +468,7 @@ def run_agent_loop(arm: dict, task_text: str, root: Path, max_turns: int) -> dic
     started = time.time()
     while turns < max_turns:
         turns += 1
-        reply = chat_once(arm, messages, tools)
+        reply = chat_once(arm, messages, tools, quota_proof=quota_proof)
         u = reply.get("usage") or {}
         cohere_tokens = u.get("tokens") or {}
         tin = u.get("prompt_tokens", u.get("input_tokens", cohere_tokens.get("input_tokens")))
@@ -511,6 +522,7 @@ def main(argv=None) -> int:
     ap.add_argument("--quota-class", default="primary")
     ap.add_argument("--selection-reason", default=None)
     ap.add_argument("--max-turns", type=int, default=20)
+    ap.add_argument("--quota-proof", help="exact provider/model/account proof feed")
     ap.add_argument("--root", default=".")
     ap.add_argument("--stamp-out", default="/tmp/build-dispatch-stamp.json")
     ap.add_argument("--result-out", default="/tmp/build-arm-result.json")
@@ -541,6 +553,9 @@ def main(argv=None) -> int:
     budget = arm.get("budget") or {}
     max_turns = min(args.max_turns, int(budget["max_build_turns"])) if budget.get("max_build_turns") else args.max_turns
     task_text = Path(args.task_file).read_text(encoding="utf-8")
+    quota_proof = None
+    if args.quota_proof and Path(args.quota_proof).exists():
+        quota_proof = json.loads(Path(args.quota_proof).read_text(encoding="utf-8"))
     run_id = os.environ.get("GITHUB_RUN_ID")
     root = Path(args.root).resolve()
     attempts = []
@@ -568,6 +583,21 @@ def main(argv=None) -> int:
             chosen_arm = candidates[0]
             chosen_reason = args.selection_reason or reason
 
+    authorized_candidates = []
+    quota_holds = []
+    for candidate in candidates:
+        _, hold = account_quota_proof(candidate, quota_proof,
+                                       datetime.now(timezone.utc))
+        if hold:
+            quota_holds.append({"arm_id": candidate.get("arm_id"), "reason": hold})
+        else:
+            authorized_candidates.append(candidate)
+    if not authorized_candidates:
+        print("QUOTA_PROOF_HELD " + json.dumps({"holds": quota_holds}))
+        return 4
+    candidates = authorized_candidates
+    chosen_arm = candidates[0]
+
     if chosen_arm["harness"] != "generic-agent-loop":
         print(f"ARM_NOT_GENERIC harness={chosen_arm['harness']} (driven by its own step)")
         return 3
@@ -586,7 +616,8 @@ def main(argv=None) -> int:
         budget = candidate.get("budget") or {}
         max_turns = min(args.max_turns, int(budget["max_build_turns"])) if budget.get("max_build_turns") else args.max_turns
         try:
-            result = run_agent_loop(candidate, task_text, root, max_turns)
+            result = run_agent_loop(candidate, task_text, root, max_turns,
+                                    quota_proof=quota_proof)
             status = result["status"]
             usage = result.get("usage") or {"status": "not_established"}
             attempts.append({"arm_id": candidate["arm_id"], "status": status})
@@ -600,6 +631,11 @@ def main(argv=None) -> int:
             if args.arm != "auto" or index == len(candidates) - 1:
                 break
             continue
+        except QuotaProofHold as exc:
+            attempts.append({"arm_id": candidate["arm_id"], "status": "held_quota_proof"})
+            result = {"status": "held", "final": str(exc), "attempts": attempts}
+            usage = {"status": "not_established"}
+            break
         except ArmFailure as exc:
             attempts.append({"arm_id": candidate["arm_id"], "status": "failed"})
             result = {"status": "failed", "final": str(exc), "http": exc.http,

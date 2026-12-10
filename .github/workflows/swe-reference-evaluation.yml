@@ -90,8 +90,28 @@ jobs:
             exit 2
           fi
 
-      - name: Checkout pinned mini-SWE-agent reference without provider credentials
+      - name: Require exact live quota proof for external reference model
+        id: quota
         if: steps.gate.outputs.run == 'true'
+        env:
+          PROVIDER: ${{ vars.SWE_REFERENCE_PROVIDER }}
+          MODEL_ID: ${{ inputs.model_id }}
+          ACCOUNT_REF: ${{ vars.SWE_REFERENCE_ACCOUNT_REF }}
+        run: |
+          set -euo pipefail
+          result=$(python3 scripts/ops/provider_quota_gate.py \
+            --provider "$PROVIDER" --model "$MODEL_ID" --account-ref "$ACCOUNT_REF" \
+            --proof ops/quota/provider-quota-proof.json)
+          allowed=$(printf '%s' "$result" | jq -r '.allowed // false')
+          reason=$(printf '%s' "$result" | jq -r '.reason // "invalid_gate_result"')
+          echo "eligible=$allowed" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          if [ "$allowed" != 'true' ]; then
+            echo "External SWE reference held before cloning or inference: ${PROVIDER:-unbound}/${MODEL_ID} (${reason})." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout pinned mini-SWE-agent reference without provider credentials
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         run: |
           set -euo pipefail
           git clone --filter=blob:none https://github.com/timerloggedout-spec/mini-swe-agent_fork.git reference
@@ -99,14 +119,14 @@ jobs:
           test "$(git -C reference rev-parse HEAD)" = "${MINI_SWE_REVISION}"
 
       - name: Install pinned reference dependencies without provider credentials
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check --no-input --upgrade pip
           python -m pip install --disable-pip-version-check --no-input ./reference
 
       - name: Run one bounded benchmark instance
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         id: run
         env:
           MODEL_ID: ${{ inputs.model_id }}
@@ -138,7 +158,7 @@ jobs:
           echo "runner_exit_code=${RUNNER_EXIT_CODE}" >> "${GITHUB_OUTPUT}"
 
       - name: Build redacted result manifest
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         env:
           MODEL_ID: ${{ inputs.model_id }}
         run: |
@@ -159,7 +179,7 @@ jobs:
           python3 scripts/ci/swe_evaluation_contract.py audit evaluation-results/manifest.json
 
       - name: Upload redacted evaluation manifest
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: swe-evaluation-manifest-${{ github.run_id }}-${{ github.run_attempt }}
@@ -169,7 +189,7 @@ jobs:
           include-hidden-files: false
 
       - name: Set evaluation outcome
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.quota.outputs.eligible == 'true'
         run: |
           set -euo pipefail
           exit "${{ steps.run.outputs.runner_exit_code }}"

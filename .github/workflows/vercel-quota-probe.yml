@@ -1,7 +1,7 @@
 name: vercel-quota-probe
-# Quota probe: full quota registry poll with a status-only public projection.
-# Private CLI consumers retain their existing default output; this public job
-# must not expose account readings, routing weights or legacy numeric log lines.
+# Quota probe: full registry poll with a narrow public request-counter projection.
+# OpenRouter free-model requests carry credential-selected-key scope and
+# unverified account identity; monetary signals, account refs, and routing weights stay private.
 # (ops/quota/registry.json -> scripts/quota_poll.py). Run on demand only by the
 # scheduled one-shots; no cron, so it is not a second monitor.
 # Lean by design: sparse checkout of 4 paths, no installs, artifacts not commits.
@@ -39,7 +39,7 @@ jobs:
         run: |
           python3 scripts/quota_poll.py --public --registry ops/quota/registry.json --out quota-out
           {
-            echo "### Quota observation status (private values withheld)"
+            echo "### Quota observation status (OpenRouter request counter public; account identity unverified)"
             python3 -c "import json;[print('- '+r['resource_id']+': '+r['status']) for r in json.load(open('quota-out/quota-public-status.json'))['readings']]"
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

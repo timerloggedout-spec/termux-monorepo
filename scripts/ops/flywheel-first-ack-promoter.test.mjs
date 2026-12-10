@@ -419,6 +419,27 @@ test('Registry writer refuses a master head movement during compare-and-swap', a
   }), /HTTP 422/);
 });
 
+test('Registry writer reports safe bounded method, path, status, and API message diagnostics', async () => {
+  const fetchImpl = async () => ({
+    ok: false,
+    status: 403,
+    json: async () => ({ message: 'Resource not accessible by integration' }),
+  });
+  await assert.rejects(() => writeRegistryCompareAndSwap({
+    token: 'test-token',
+    headSha: 'head-sha',
+    registry: { updated: '2026-12-09T01:00:00Z' },
+    promotions: [{ peer: 'q', channel: 'FLY-017' }],
+    fetchImpl,
+    apiBase: 'https://api.example',
+  }), error => {
+    assert.match(error.message, /GET \/repos\/timerloggedout-spec\/termux-monorepo\/git\/commits\/head-sha HTTP 403/);
+    assert.match(error.message, /Resource not accessible by integration/);
+    assert.doesNotMatch(error.message, /test-token|Authorization|Bearer/);
+    return true;
+  });
+});
+
 test('Registry writer aborts when master has moved before the compare-and-swap update', async () => {
   const replies = [
     { sha: 'head-sha', tree: { sha: 'base-tree' } },

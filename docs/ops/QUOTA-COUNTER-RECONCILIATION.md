@@ -1,0 +1,19 @@
+# Quota counter reconciliation
+
+The feed contains two separate OpenRouter views. `quota.counter-reconciliation/v1` is an offline comparison of signed provider evidence with local dispatch receipts; it publishes comparison state and source links, not comparison totals. A separate `quota.public-openrouter-counter/v1` handoff can publish the read-only free-model daily request counter after the signed proof has passed verification and public-eligibility checks. Neither view makes provider requests, inference calls, or spend.
+
+The established historical dual-ledger system remains separate. Its `quota_delta` contract is documented in [`QUOTA-USAGE-RECORDS.md`](QUOTA-USAGE-RECORDS.md), and the local consumption ledger is built by `scripts/quota_usage_series.py` into `ops/quota/usage-series.json`; provider readings are projected separately. The additive OpenRouter counter view does not replace that system or mark its historical evidence missing.
+
+## Proof and comparison rules
+
+The provider evidence is read from the optional `ops/quota/provider-quota-proof.json` DSSE envelope. The envelope must verify against the configured trusted key or the pinned GitHub OIDC/Sigstore workflow. Its OpenRouter observation must be a read-only `GET` from the Registry-mapped `https://openrouter.ai/api/v1/key` origin, and contain the actual `free_model_daily_requests` fields: `used`, `limit`, `remaining`, `unit: requests`, and a UTC-midnight daily window. Counts must be nonnegative and consistent (`used + remaining = limit`); freshness timestamps and the proof's validity window must be valid. The observed limit is distinct from static tier ceilings such as the separate 50/day catalogue value.
+
+A credential-selected-key observation may establish a counter for that key scope only. It does not identify an account, prove a model-specific entitlement, or establish `$0` cost. Exact account-scoped comparison additionally requires a verified account binding and `$0` entitlement, plus complete matching local receipt coverage. Credential-key comparison instead requires the same opaque credential-scope binding on every included local receipt and complete coverage. The comparison is withheld as `missing`, `stale`, or `not_comparable` whenever its required evidence is absent, expired, mismatched, or incomplete; a mismatch is emitted only after all comparison checks pass.
+
+## Public handoff and dashboard
+
+Only the verified credential-key counter is eligible for the public handoff. `scripts/quota_counter_reconciliation.py` creates an allowlisted projection after signature, source, scope, counter, UTC-window, and freshness validation; `scripts/quota_swarm_feed.py` validates that handoff again before projecting it into the existing OpenRouter feed record. The raw or self-declared values in `docs/ops/generated/quota-status.json` are not a counter handoff and cannot populate that record.
+
+The public allowlist contains the `used`/`limit`/`remaining` triplet in requests, `window_start`, `window_end`, `reset`, `observed_at`, `valid_until`, the label `credential-selected-key`, `account_identity_status: unverified`, and the fixed read-only `/api/v1/key` source. The HMAC credential-scope reference, account aliases, signatures, raw proof, response digest, local totals, monetary values, and differences are never copied into the public projection. A verified expired handoff may remain visible with an explicit stale label and its timestamps; a missing or invalid handoff remains visible as missing/not-comparable with null values.
+
+Public counter values do not qualify dispatch. Dispatch admission still requires fresh exact provider × model × account evidence of `$0` entitlement and positive quota. The documented historical counter remains dated, stale, and unusable for current decisions; it cannot satisfy current quota or dispatch gates.

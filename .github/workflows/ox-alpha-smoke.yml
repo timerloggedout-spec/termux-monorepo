@@ -115,6 +115,7 @@ jobs:
         with:
           provider: ${{ steps.selection.outputs.provider }}
           model: ${{ steps.selection.outputs.model }}
+          account_ref: ${{ steps.selection.outputs.provider == 'felo' && vars.FELO_ACCOUNT_REF || vars.OPENROUTER_ACCOUNT_REF }}
           role: ${{ steps.selection.outputs.role }}
           target_number: ${{ steps.selection.outputs.target }}
           api_key: ${{ steps.selection.outputs.provider == 'felo' && secrets.FELO_AI_API || secrets.OPENROUTER_API_KEY }}

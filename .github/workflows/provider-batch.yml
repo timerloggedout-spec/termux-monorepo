@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       observe_openrouter_quota:
-        description: 'One private read-only OpenRouter current-key GET; status only, no inference or artifacts'
+        description: 'One read-only OpenRouter current-key GET; attest a private v2 counter proof; no inference or routing changes'
         type: boolean
         default: false
       execute_free_smoke:
@@ -50,9 +50,18 @@ on:
       - 'scripts/provider_quota_coverage.py'
       - 'scripts/provider_quota_managers.py'
       - 'scripts/provider_quota_service.py'
+      - 'scripts/provider_quota_scope.py'
+      - 'scripts/provider_quota_proof_converter.py'
+      - 'scripts/ops/provider_quota_attestation.py'
+      - 'scripts/quota_counter_reconciliation.py'
+      - 'scripts/dispatch/stamp_fanout.py'
       - 'tests/test_provider_quota_service.py'
       - 'tests/test_provider_quota_openrouter.py'
       - 'tests/test_provider_quota_private_workflow.py'
+      - 'tests/test_provider_quota_proof_converter.py'
+      - 'tests/test_quota_counter_reconciliation.py'
+      - 'tests/test_provider_quota_gate.py'
+      - 'tests/test_stamp_fanout.py'
       - 'scripts/provider_quota_transport.py'
       - 'ops/quota/static-service-mappings.json'
       - 'tests/test_provider_quota_transport.py'
@@ -127,9 +136,18 @@ on:
       - 'scripts/provider_quota_coverage.py'
       - 'scripts/provider_quota_managers.py'
       - 'scripts/provider_quota_service.py'
+      - 'scripts/provider_quota_scope.py'
+      - 'scripts/provider_quota_proof_converter.py'
+      - 'scripts/ops/provider_quota_attestation.py'
+      - 'scripts/quota_counter_reconciliation.py'
+      - 'scripts/dispatch/stamp_fanout.py'
       - 'tests/test_provider_quota_service.py'
       - 'tests/test_provider_quota_openrouter.py'
       - 'tests/test_provider_quota_private_workflow.py'
+      - 'tests/test_provider_quota_proof_converter.py'
+      - 'tests/test_quota_counter_reconciliation.py'
+      - 'tests/test_provider_quota_gate.py'
+      - 'tests/test_stamp_fanout.py'
       - 'scripts/provider_quota_transport.py'
       - 'ops/quota/static-service-mappings.json'
       - 'tests/test_provider_quota_transport.py'
@@ -201,7 +219,7 @@ jobs:
           python3 -m pytest -q tests/test_provider_model_catalog.py tests/test_provider_batch.py tests/test_review_evidence.py tests/test_research_provider_hub.py tests/test_llm_api_hub_server.py
           python3 -m pytest -q tests/test_provider_recon.py tests/test_market_cadence.py tests/test_publish_provider_recon.py tests/test_resource_index.py tests/test_resource_registry.py
           python3 -m unittest scripts.model_selection_market.test_msm
-          python3 -m pytest -q tests/test_provider_quota_managers.py tests/test_provider_quota_transport.py tests/test_provider_quota_service.py tests/test_provider_quota_openrouter.py tests/test_provider_quota_private_workflow.py tests/test_provider_quota_coverage.py tests/test_quota_dashboard.py tests/test_quota_poll.py tests/test_delphi_gate.py
+          python3 -m pytest -q tests/test_provider_quota_managers.py tests/test_provider_quota_transport.py tests/test_provider_quota_service.py tests/test_provider_quota_openrouter.py tests/test_provider_quota_private_workflow.py tests/test_provider_quota_proof_converter.py tests/test_quota_counter_reconciliation.py tests/test_provider_quota_gate.py tests/test_stamp_fanout.py tests/test_provider_quota_coverage.py tests/test_quota_dashboard.py tests/test_quota_poll.py tests/test_delphi_gate.py
           python3 -m pytest -q tests/test_quota_allocations.py
           python3 scripts/provider_quota_coverage.py --check apps/tribute-dashboard/data/provider-quota-coverage.json
       - name: Upload contracts log for diagnostics
@@ -237,21 +255,72 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
+      attestations: write
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Observe private OpenRouter current-key quota once
+      - name: Observe OpenRouter current-key quota once
+        id: quota_observation
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          private_dir=$(mktemp -d)
-          trap 'rm -rf -- "$private_dir"' EXIT
+          private_dir="$RUNNER_TEMP/openrouter-quota-observation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -m 700 -- "$private_dir"
+          printf 'private_dir=%s\n' "$private_dir" >> "$GITHUB_OUTPUT"
+          printf 'observation_path=%s\n' "$private_dir/observation.json" >> "$GITHUB_OUTPUT"
+          printf 'subject_path=%s\n' "$private_dir/provider-quota-proof.json" >> "$GITHUB_OUTPUT"
           python3 scripts/provider_quota_service.py --service openrouter.key --scope key:primary --observe --private-out "$private_dir/observation.json"
+      - name: Convert observation to private v2 key-counter proof
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OBSERVATION_PATH: ${{ steps.quota_observation.outputs.observation_path }}
+          PROOF_PATH: ${{ steps.quota_observation.outputs.subject_path }}
+        run: |
+          set -euo pipefail
+          python3 scripts/provider_quota_proof_converter.py \
+            --observation "$OBSERVATION_PATH" \
+            --proof "$PROOF_PATH" \
+            --root "$GITHUB_WORKSPACE"
+      - name: Attest private v2 OpenRouter counter proof
+        id: quota_attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.quota_observation.outputs.subject_path }}
+          push-to-registry: false
+          show-summary: false
+      - name: Verify exact proof attestation from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF_PATH: ${{ steps.quota_observation.outputs.subject_path }}
+        run: |
+          set -euo pipefail
+          if ! gh attestation verify "$PROOF_PATH" \
+            --repo timerloggedout-spec/termux-monorepo \
+            --signer-workflow github.com/timerloggedout-spec/termux-monorepo/.github/workflows/provider-batch.yml \
+            --source-ref refs/heads/master \
+            --cert-oidc-issuer https://token.actions.githubusercontent.com \
+            --predicate-type https://slsa.dev/provenance/v1 \
+            --deny-self-hosted-runners --format json >/dev/null 2>&1; then
+            echo "private quota proof attestation verification failed" >&2
+            exit 1
+          fi
+      - name: Remove temporary OpenRouter observation
+        if: always()
+        env:
+          PRIVATE_DIR: ${{ steps.quota_observation.outputs.private_dir }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PRIVATE_DIR:-}" ]; then exit 0; fi
+          case "$PRIVATE_DIR" in
+            "$RUNNER_TEMP"/openrouter-quota-observation-*) rm -rf -- "$PRIVATE_DIR" ;;
+            *) echo "refusing unexpected temporary path" >&2; exit 1 ;;
+          esac
   diagnose:
     needs: contracts
     if: github.event_name == 'workflow_dispatch' && inputs.diagnose_free_limits && !inputs.observe_openrouter_quota && !inputs.check_operational_providers && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

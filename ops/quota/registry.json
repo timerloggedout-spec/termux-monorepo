@@ -362,13 +362,26 @@
    "lane": "model",
    "metric": "free-model (:free) daily request entitlement/counter",
    "limit": null,
+   "documented_tier_limit": {
+    "metric": "free-model requests",
+    "published_tiers": [
+     {"all_time_credits_purchased": "<10", "requests_per_day": 50},
+     {"all_time_credits_purchased": ">=10", "requests_per_day": 1000}
+    ],
+    "higher_tier_effective_start_credits": 9,
+    "requests_per_minute": 20,
+    "source": "https://openrouter.ai/docs/api_reference/limits",
+    "source_observed_at": "2026-12-10",
+    "applicability": "Dynamic documented tier ceiling; BYOK and exempt accounts may not be gated. This is not live account remaining quota."
+   },
    "unit": "requests/day (dynamic tier; endpoint supplies limit)",
    "window": "daily UTC",
    "reset": "UTC midnight; endpoint documents reset cadence but supplies no reset timestamp",
    "zone": "UTC",
    "source": "https://openrouter.ai/docs/api_reference/limits",
-   "doc_quote": "The free_model_daily_requests field ... reports the daily counter and ceiling ... The counter resets at UTC midnight.",
+   "doc_quote": "The free_model_daily_requests field reports the daily counter and ceiling; published tiers are 50 requests/day below 10 all-time credits purchased and 1,000/day at the higher tier (effective from 9 credits at present). The counter resets at UTC midnight.",
    "live": "GET /api/v1/key -> data.free_model_daily_requests {used, limit, remaining} (OPENROUTER_API_KEY); ignore private credit/budget fields and openrouter_metadata",
+   "quota_origin_hosts": ["openrouter.ai"],
    "planned_use": {
     "safety": 0.9,
     "note": "Only the documented free-model request counter drives this record; daily tier ceiling depends on credits purchased. Credit balances and budgets are separate private monetary limits, not request counts."
@@ -390,6 +403,7 @@
    "reset": "midnight",
    "zone": "America/Los_Angeles",
    "source": "https://ai.google.dev/gemini-api/docs/rate-limits",
+   "quota_origin_hosts": ["generativelanguage.googleapis.com"],
    "doc_quote": "Requests per day (RPD) quotas reset at midnight Pacific time.",
    "live": "none; .github/actions/gemini-quota-gate soft budgets + 429s",
    "planned_use": {

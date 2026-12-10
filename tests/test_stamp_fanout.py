@@ -4,6 +4,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
+from scripts.provider_quota_scope import credential_scope_ref
+
 ROOT = Path(__file__).resolve().parents[1]
 EMITTER = ROOT / "scripts/dispatch/stamp_fanout.py"
 SHA = "a" * 40
@@ -28,13 +32,23 @@ STAMP = {
 }
 
 
-def _run(tmp_path):
+def test_workflow_scopes_openrouter_key_to_stamp_emission():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/dispatch-stamp-fanout.yml").read_text())
+    steps = workflow["jobs"]["fanout"]["steps"]
+    emit = next(step for step in steps if step.get("name") == "Emit stamp to all plane intakes")
+    score = next(step for step in steps if step.get("name") == "Judge + score-fill (phase=score)")
+    assert emit["env"]["OPENROUTER_API_KEY"] == "${{ secrets.OPENROUTER_API_KEY }}"
+    assert "OPENROUTER_API_KEY" not in score.get("env", {})
+    assert sum("OPENROUTER_API_KEY" in step.get("env", {}) for step in steps) == 1
+
+
+def _run(tmp_path, stamp=STAMP):
     (tmp_path / "ops/challenge").mkdir(parents=True, exist_ok=True)
     feed = tmp_path / "ops/challenge/desk-feed.json"
     if not feed.exists():
         feed.write_text(json.dumps({"traversals": []}))
     stamp_file = tmp_path / "stamp.json"
-    stamp_file.write_text(json.dumps(STAMP))
+    stamp_file.write_text(json.dumps(stamp))
     return subprocess.run(
         [sys.executable, str(EMITTER), "--stamp", str(stamp_file), "--root", str(tmp_path)],
         capture_output=True, text=True, cwd=ROOT)
@@ -81,6 +95,34 @@ def test_fanout_populates_all_intakes(tmp_path):
     feed = json.loads((tmp_path / "ops/challenge/desk-feed.json").read_text())
     trav = [t for t in feed["traversals"] if t["entry"] == "routed-dispatch"]
     assert trav and trav[0]["provider_usage"][0]["provider"] == "cohere"
+
+
+def test_openrouter_receipt_derives_opaque_scope_separate_from_account(
+        tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "synthetic-openrouter-key")
+    fingerprint = credential_scope_ref("synthetic-openrouter-key")
+    stamp = {**STAMP, "provider": "OpenRouter",
+             "credential_scope_ref": "hmac-sha256-v1:" + "d" * 64}
+    proc = _run(tmp_path, stamp)
+    assert proc.returncode == 0, proc.stderr
+    rec = json.loads((tmp_path / "ops/3l0/intake.jsonl").read_text().strip())
+    assert rec["counter_binding"] == {
+        "key": "free_model_daily_requests",
+        "credential_scope_ref": fingerprint,
+        "model_scope": "all-free-models",
+    }
+    assert "account_ref" not in rec["counter_binding"]
+
+
+def test_metered_openrouter_receipt_is_not_bound_to_free_model_counter(
+        tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "synthetic-openrouter-key")
+    stamp = {**STAMP, "provider": "openrouter",
+             "quota": {"cost_class": "metered"}}
+    proc = _run(tmp_path, stamp)
+    assert proc.returncode == 0, proc.stderr
+    rec = json.loads((tmp_path / "ops/3l0/intake.jsonl").read_text().strip())
+    assert "counter_binding" not in rec
 
 
 def test_fanout_idempotent(tmp_path):

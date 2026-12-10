@@ -25,21 +25,35 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_arm_harness as harness  # noqa: E402
+from dispatch_executor import account_quota_proof  # noqa: E402
 
 PROBE_FILE = "ops/dispatch/build-arms.json"
 PROBE_MARKER = "build-arms/v1"
 
 
-def census_http_arm(arm: dict, root: Path) -> dict:
+def census_http_arm(arm: dict, root: Path,
+                    quota_proof: dict | None = None) -> dict:
     checks = {"free": (arm.get("budget") or {}).get("class") == "free-tier",
               "budget_class": (arm.get("budget") or {}).get("class")}
     row = {"arm_id": arm["arm_id"], "provider": arm["endpoint"].get("provider"),
            "model": arm.get("model"), "budget_class": checks["budget_class"],
            "status_before": arm.get("status"), "checks": checks}
+    _, proof_hold = account_quota_proof(arm, quota_proof,
+                                        datetime.now(timezone.utc))
+    if proof_hold:
+        checks["invocable_from_actions"] = {"ok": False,
+                                             "error_class": proof_hold}
+        checks["agent_loop"] = {"tool_call_seen": False,
+                                "roundtrip_ok": False,
+                                "error_class": proof_hold}
+        row.update(verdict="held", reason=proof_hold,
+                   quota_terminal={"terminal": False})
+        return row
     token_env = arm["endpoint"].get("secret_env")
     if not token_env or not os.environ.get(token_env):
         row.update(verdict="failed", reason=f"missing_secret:{token_env}",
@@ -52,7 +66,8 @@ def census_http_arm(arm: dict, root: Path) -> dict:
     started = time.time()
     try:
         reply = harness.chat_once(
-            arm, [{"role": "user", "content": "Reply with exactly: OK"}], None, max_tokens=16)
+            arm, [{"role": "user", "content": "Reply with exactly: OK"}], None,
+            max_tokens=16, quota_proof=quota_proof)
         checks["invocable_from_actions"] = {
             "ok": True, "http": 200,
             "latency_ms": int((time.time() - started) * 1000)}
@@ -81,7 +96,8 @@ def census_http_arm(arm: dict, root: Path) -> dict:
             f"the value of the top-level \"schema\" field from that file.")},
     ]
     try:
-        reply = harness.chat_once(arm, messages, harness.census_tool_definitions(), max_tokens=512)
+        reply = harness.chat_once(arm, messages, harness.census_tool_definitions(),
+                                  max_tokens=512, quota_proof=quota_proof)
         tool_seen = any(c.get("name") == "read_file" and (c.get("arguments") or {}).get("path") == PROBE_FILE for c in reply["tool_calls"])
         if not tool_seen:
             checks["agent_loop"] = {"tool_call_seen": False, "roundtrip_ok": False,
@@ -99,7 +115,8 @@ def census_http_arm(arm: dict, root: Path) -> dict:
                 results.append((call, f"tool error: {type(exc).__name__}: {exc}"))
         tool_result = "\n".join(result for _, result in results)
         harness.append_assistant_and_results(messages, arm, reply, results)
-        final = harness.chat_once(arm, messages, None, max_tokens=128)
+        final = harness.chat_once(arm, messages, None, max_tokens=128,
+                                  quota_proof=quota_proof)
         final_text = final.get("content") or ""
         roundtrip_ok = PROBE_MARKER in tool_result and (final.get("content") or "").strip() == PROBE_MARKER
         # Observability before protocol change (#5151 c.6823803091,
@@ -140,10 +157,11 @@ def census_http_arm(arm: dict, root: Path) -> dict:
         return row
 
 
-def census_arm(arm: dict, root: Path) -> dict:
+def census_arm(arm: dict, root: Path,
+               quota_proof: dict | None = None) -> dict:
     method = (arm.get("census") or {}).get("method")
     if method == "http-tool-roundtrip":
-        return census_http_arm(arm, root)
+        return census_http_arm(arm, root, quota_proof)
     if method == "existing-harness-evidence":
         return {"arm_id": arm["arm_id"], "provider": arm["endpoint"].get("provider"),
                 "model": arm.get("model"),
@@ -175,10 +193,15 @@ def main(argv=None) -> int:
     ap.add_argument("--registry", default="ops/dispatch/build-arms.json")
     ap.add_argument("--output", required=True)
     ap.add_argument("--arm", default=None, help="census one arm only")
+    ap.add_argument("--quota-proof", default="ops/quota/provider-quota-proof.json",
+                    help="exact provider/model/account zero-cost quota proof feed")
     ap.add_argument("--root", default=".")
     args = ap.parse_args(argv)
     harness.harden_process()
     registry = harness.load_registry(args.registry)
+    proof_path = Path(args.quota_proof)
+    quota_proof = (json.loads(proof_path.read_text(encoding="utf-8"))
+                   if proof_path.exists() else None)
     known_ids = {arm["arm_id"] for arm in registry.get("arms", [])}
     if args.arm and args.arm not in known_ids:
         ap.error(f"unknown arm id: {args.arm}")
@@ -187,7 +210,7 @@ def main(argv=None) -> int:
     for arm in registry.get("arms", []):
         if args.arm and arm["arm_id"] != args.arm:
             continue
-        rows.append(census_arm(arm, root))
+        rows.append(census_arm(arm, root, quota_proof))
         print("CENSUS_VERDICT " + json.dumps(rows[-1]))
     feed = {"schema": "arm-census/v1",
             "generated_at": harness.now_iso(),

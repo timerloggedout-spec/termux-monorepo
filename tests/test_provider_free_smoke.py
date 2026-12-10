@@ -1,9 +1,11 @@
 import json
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 import urllib.error
 
 import pytest
 from scripts.ops import provider_free_smoke as smoke
+from provider_quota_attestation_test_support import signed_proof
 
 
 def model(pricing=None):
@@ -14,12 +16,26 @@ def response():
     return {"model": smoke.MODEL, "choices": [{"message": {"content": "OK"}}], "usage": {"cost": 0}}
 
 
-def run(account=None, catalog=None, completion=None):
-    replies = [account if account is not None else {"data": {"is_free_tier": True}},
+def proof(account_ref):
+    now = datetime.now(timezone.utc)
+    return signed_proof(
+        provider="openrouter", model=smoke.MODEL, account=account_ref,
+        observed_at=(now - timedelta(seconds=5)).isoformat(),
+        valid_until=(now + timedelta(minutes=30)).isoformat())
+
+
+def run(account=None, catalog=None, completion=None, quota_proof="default"):
+    account = account if account is not None else {"data": {"is_free_tier": True, "hash": "account-id"}}
+    if quota_proof == "default":
+        account_data = account.get("data") if isinstance(account, dict) else None
+        account_ref = account_data.get("hash") if isinstance(account_data, dict) else ""
+        quota_proof = proof(account_ref) if account_ref else None
+    replies = [account,
                {"data": [model()]} if catalog is None else catalog,
                response() if completion is None else completion]
     with patch.object(smoke, "request", side_effect=replies) as request:
-        report = smoke.observe("never-serialize-secret", execute=True)
+        report = smoke.observe("never-serialize-secret", execute=True,
+                               quota_proof=quota_proof)
     return report, request
 
 
@@ -78,6 +94,13 @@ def test_one_bounded_smoke_with_zero_price_no_fallback():
     assert report["production_admission_changed"] is False
 
 
+def test_missing_account_bound_quota_proof_blocks_completion():
+    report, request = run(quota_proof=None)
+    assert request.call_count == 2
+    assert report["reason"] == "quota_proof_missing"
+    assert not report["inference_attempted"]
+
+
 @pytest.mark.parametrize("completion", [{}, {"model": "other", "choices": [{"message": {"content": "OK"}}]}, {"model": smoke.MODEL, "choices": [{"message": {"content": "private-provider-text"}}]}, {"model": smoke.MODEL, "choices": [{"message": {"content": "OK"}}], "usage": {"cost": ".1"}}, {"model": smoke.MODEL, "choices": [{"message": {"content": "OK"}}]}])
 def test_invalid_completion_or_cost_never_claims_success(completion):
     report, request = run(completion=completion)
@@ -88,15 +111,16 @@ def test_invalid_completion_or_cost_never_claims_success(completion):
 
 def test_error_no_retry_no_body_no_token():
     error = urllib.error.HTTPError("https://private?key=secret", 429, "private", {}, None)
-    with patch.object(smoke, "request", side_effect=[{"data": {"is_free_tier": True}}, {"data": [model()]}, error]) as request:
-        report = smoke.observe("never-leak", execute=True)
+    with patch.object(smoke, "request", side_effect=[{"data": {"is_free_tier": True, "hash": "account-id"}}, {"data": [model()]}, error]) as request:
+        report = smoke.observe("never-leak", execute=True,
+                               quota_proof=proof("account-id"))
     assert request.call_count == 3
     assert report["completion_requests"] == 1
     assert report["reason"] == "inference_http_429"
     assert "private" not in json.dumps(report) and "never-leak" not in json.dumps(report)
 
 
-def test_account_labels_balances_and_ids_are_not_evidence():
+def test_account_id_binds_proof_but_labels_and_balances_are_not_evidence():
     account = {"data": {"is_free_tier": True, "label": "PRIVATE_ACCOUNT_LABEL", "limit_remaining": 12345, "hash": "PRIVATE_ACCOUNT_ID"}}
     report, _ = run(account=account)
     assert report["inference_ok"]

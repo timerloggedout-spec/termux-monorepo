@@ -142,6 +142,7 @@ jobs:
         with:
           provider: felo
           model: ${{ steps.lane.outputs.model }}
+          account_ref: ${{ vars.FELO_ACCOUNT_REF }}
           role: review
           target_number: ${{ inputs.target_number || '337' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -159,6 +160,7 @@ jobs:
         with:
           provider: openrouter
           model: ${{ steps.lane.outputs.model }}
+          account_ref: ${{ vars.OPENROUTER_ACCOUNT_REF }}
           role: review
           target_number: ${{ inputs.target_number || '337' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -176,6 +178,7 @@ jobs:
         with:
           provider: omni
           model: ${{ steps.lane.outputs.model }}
+          account_ref: ${{ vars.OMNI_ACCOUNT_REF }}
           role: review
           target_number: ${{ inputs.target_number || '337' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -193,6 +196,7 @@ jobs:
         with:
           provider: huggingface
           model: ${{ steps.lane.outputs.model }}
+          account_ref: ${{ vars.HUGGINGFACE_ACCOUNT_REF }}
           role: review
           target_number: ${{ inputs.target_number || '337' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -288,4 +292,3 @@ jobs:
         with:
           name: team-mvt-${{ github.run_id }}-evaluation
           path: /tmp/evaluation/summary.json
-

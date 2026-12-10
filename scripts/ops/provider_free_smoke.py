@@ -12,6 +12,11 @@ import tempfile
 import urllib.error
 import urllib.request
 
+try:
+    from scripts.ops.provider_quota_gate import evaluate as evaluate_quota_proof
+except ModuleNotFoundError:  # direct script execution places scripts/ops on sys.path
+    from provider_quota_gate import evaluate as evaluate_quota_proof
+
 BASE = "https://openrouter.ai/api/v1"
 # Reviewed exact identity from the production catalog; never select the first model.
 MODEL = "liquid/lfm-2.5-2.6b:free"
@@ -62,7 +67,7 @@ def free_model(row):
             and all(zero(price) for price in pricing.values()))
 
 
-def observe(token, execute=False):
+def observe(token, execute=False, quota_proof=None):
     report = {"schema": "provider-free-smoke/v1", "provider": "openrouter",
               "credential_environment": "OPENROUTER_API_KEY", "credential_present": bool(token),
               "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -81,6 +86,10 @@ def observe(token, execute=False):
         if not isinstance(account, dict) or account.get("is_free_tier") is not True:
             report["reason"] = "free_account_unverified"
             return report
+        account_ref = account.get("hash")
+        if not isinstance(account_ref, str) or not account_ref.strip():
+            report["reason"] = "provider_account_unidentified"
+            return report
         report["free_account_verified"] = True
         # Do not persist labels, balances, quotas, identifiers, or account responses.
         stage = "catalog"
@@ -90,6 +99,11 @@ def observe(token, execute=False):
             report["reason"] = "exact_zero_price_model_unverified"
             return report
         report["zero_price_verified"] = True
+        proof_gate = evaluate_quota_proof(
+            "openrouter", MODEL, account_ref, quota_proof)
+        if not proof_gate["allowed"]:
+            report["reason"] = proof_gate["reason"]
+            return report
         payload = {"model": MODEL, "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
                    "max_tokens": 16, "stream": False,
                    "provider": {"allow_fallbacks": False, "require_parameters": True,
@@ -126,8 +140,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--quota-proof", default="ops/quota/provider-quota-proof.json")
     args = parser.parse_args(argv)
-    report = observe(os.environ.get("OPENROUTER_API_KEY"), execute=args.execute)
+    try:
+        with open(args.quota_proof, encoding="utf-8") as handle:
+            quota_proof = json.load(handle)
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        quota_proof = None
+    report = observe(os.environ.get("OPENROUTER_API_KEY"), execute=args.execute,
+                     quota_proof=quota_proof)
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:

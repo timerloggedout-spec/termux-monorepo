@@ -465,7 +465,26 @@ async function githubRequest(url, token, options = {}, fetchImpl = fetch) {
       ...(options.headers || {}),
     },
   });
-  if (!response.ok) fail(`GitHub API request failed with HTTP ${response.status}`);
+  if (!response.ok) {
+    let apiMessage = '';
+    try {
+      const body = await response.json();
+      if (typeof body?.message === 'string') {
+        apiMessage = body.message.replace(/[\r\n\t]+/g, ' ').slice(0, 240);
+      }
+    } catch {
+      // The HTTP status and endpoint remain useful when a proxy returns non-JSON.
+    }
+    const method = String(options.method || 'GET').toUpperCase();
+    let path = '[invalid URL]';
+    try {
+      path = new URL(url).pathname;
+    } catch {
+      // Do not include the raw URL: it may carry sensitive query parameters.
+    }
+    const detail = apiMessage ? `: ${apiMessage}` : '';
+    fail(`GitHub API request failed: ${method} ${path} HTTP ${response.status}${detail}`);
+  }
   return response;
 }
 

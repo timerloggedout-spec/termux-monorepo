@@ -26,6 +26,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -126,6 +128,25 @@ def emit(stamp: dict, root: Path, head_sha: str | None = None) -> dict:
         # team n/posterior are NEVER derived here from member records.
         "team": stamp.get("team"),
     }
+    credential_ref = None
+    if (str(provider or "").strip().lower() == "openrouter"
+            and quota.get("cost_class") == "free-tier"):
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from scripts.provider_quota_scope import (
+                credential_scope_ref as derive_credential_scope_ref,
+            )
+            credential_ref = derive_credential_scope_ref(
+                os.environ.get("OPENROUTER_API_KEY", ""))
+        except (ImportError, OSError):
+            credential_ref = None
+    if (isinstance(credential_ref, str)
+            and re.fullmatch(r"hmac-sha256-v1:[0-9a-f]{64}", credential_ref)):
+        rec_3l0["counter_binding"] = {
+            "key": "free_model_daily_requests",
+            "credential_scope_ref": credential_ref,
+            "model_scope": "all-free-models",
+        }
     intake_path.parent.mkdir(parents=True, exist_ok=True)
     with intake_path.open("a") as fh:
         fh.write(json.dumps(rec_3l0, sort_keys=True) + "\n")

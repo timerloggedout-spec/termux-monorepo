@@ -1,0 +1,50 @@
+{
+  "window": "2026-12-01/2026-12-07",
+  "channels": {
+    "FLY-005": {
+      "observed_path": "cue/comms.jsonl",
+      "protocol_present": true,
+      "source_snapshot": {
+        "previous_records": [
+          {"ts": "2026-12-01T10:00:00Z", "from": "muse-vm", "to": "manus-cue", "body": "hello"}
+        ],
+        "records": [
+          {"ts": "2026-12-01T10:00:00Z", "from": "muse-vm", "to": "manus-cue", "body": "hello"},
+          {"ts": "2026-12-01T10:15:00Z", "from": "manus-cue", "to": "muse-vm", "body": "token=ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+        ]
+      },
+      "round_trip": {
+        "message": {"from": "muse-vm", "to": "manus-cue", "record_index": 0},
+        "reply": {"from": "manus-cue", "to": "muse-vm", "record_index": 1}
+      },
+      "cadence": {
+        "expected_cycles": 4,
+        "observed_cycles": 3,
+        "expected_proof_ref": "telemetry/cadence/expected",
+        "observed_proof_ref": "telemetry/cadence/observed"
+      },
+      "events": [
+        {"eligible": true, "actioned": true},
+        {"eligible": true, "actioned": false},
+        {"eligible": false, "actioned": false}
+      ],
+      "requests": [
+        {"due": true, "answered": true},
+        {"due": true, "answered": false},
+        {"due": false, "answered": false}
+      ],
+      "routing_events": [
+        {"kind": "confirmation", "route_channel": "FLY-005"}
+      ],
+      "access_check": {
+        "live": false,
+        "required": ["read", "write"],
+        "observed": ["read"],
+        "proof_ref": "static claim only"
+      },
+      "semantic_review": [
+        {"candidate": true, "note": "password=hypothetical-secret"}
+      ]
+    }
+  }
+}

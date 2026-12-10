@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "policy": "docs/ops/flywheel-comms/POLICY.md",
+  "channels": [
+    {
+      "id": "FLY-003",
+      "name": "backup-relays-feed",
+      "store_repo": "example/store",
+      "path": "ops/tracking/backup-relays.jsonl",
+      "format": "JSONL append-only",
+      "participants": ["muse-vm", "pages-reader"],
+      "cadence": "relay-reader 1h",
+      "owner_seat": "backup-lane",
+      "status": "established"
+    },
+    {
+      "id": "FLY-005",
+      "name": "cue-comms",
+      "store_repo": "example/store",
+      "path": "cue/comms.jsonl (protocol: cue/COMMS.md)",
+      "format": "JSONL append-only {ts, from, to, body}",
+      "participants": ["muse-vm", "manus-cue"],
+      "cadence": "cue watch 900s",
+      "owner_seat": "joint",
+      "status": "established"
+    },
+    {
+      "id": "FLY-009",
+      "name": "candidate-lane",
+      "store_repo": "example/store",
+      "path": "candidate/events.jsonl",
+      "format": "JSONL append-only",
+      "participants": ["agent-a", "agent-b"],
+      "cadence": "reader loop 1h",
+      "owner_seat": "agent-a",
+      "status": "proposed"
+    },
+    {
+      "id": "FLY-002",
+      "name": "retired-history-lane",
+      "store_repo": "example/store",
+      "path": "retired/history.jsonl",
+      "format": "JSONL append-only",
+      "participants": ["agent-a", "agent-b"],
+      "cadence": "archived",
+      "owner_seat": "agent-a",
+      "status": "retired"
+    }
+  ]
+}

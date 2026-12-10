@@ -11,7 +11,7 @@ The repository's merge model is **review → verify exact head → protected-bra
 3. The operator manually dispatches **Merge Promotion Steward** with the PR number and that exact SHA.
 4. The steward re-reads the PR and refuses promotion if the PR is closed, draft, not based on `master`, has moved to another SHA, or is reported unmergeable.
 5. The steward re-reads check-runs for the exact SHA. Any completed `failure`, `timed_out`, or `action_required` result blocks promotion. The `hygiene + portability gate` and `termux smoke` checks must be successful.
-6. Active `CHANGES_REQUESTED` reviews block promotion. Dismissed provider reviews are not treated as active objections.
+6. For each reviewer, the latest formal decision—`APPROVED`, `CHANGES_REQUESTED`, or `DISMISSED`—defines that reviewer’s current review state. A latest `CHANGES_REQUESTED` blocks promotion. A later `APPROVED` or `DISMISSED` decision supersedes only that reviewer’s earlier decision; other reviewers retain their own current state. `COMMENTED` and `PENDING` reviews leave formal state unchanged.
 7. GitHub remains the final protected-branch authority: `gh pr merge --match-head-commit <expected_head_sha>` is invoked only after the preceding checks pass, and GitHub can still reject the merge if the head changes before promotion.
 8. After the command, the steward re-reads the PR and `master` ref and requires a positive `merged` result plus a concrete `merged_at` and resulting `master` SHA.
 9. A machine-readable promotion receipt is written to the workflow summary and an immutable PR comment records the verified head, merge commit, resulting `master` SHA, and steward run.

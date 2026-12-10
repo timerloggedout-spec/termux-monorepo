@@ -113,16 +113,39 @@ jobs:
 
           echo "Exact-head checks are clean; core gates are green."
 
-      - name: Reject active change requests
+      - name: Evaluate latest formal review decisions
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
         run: |
           set -euo pipefail
-          reviews="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews?per_page=100")"
-          changes="$(jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length' <<<"$reviews")"
-          [[ "$changes" == "0" ]] || { echo "Active changes-requested reviews: $changes"; exit 1; }
-          echo "No active CHANGES_REQUESTED review remains."
+          reviews="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews?per_page=100" | jq -s 'add // []')"
+          latest_reviews="$(jq -c '
+            [
+              .[]
+              | select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED")
+            ] as $formal
+            | if all($formal[];
+                ((.user.login | type) == "string")
+                and ((.user.login | length) > 0)
+                and ((.submitted_at | type) == "string")
+                and ((.id | type) == "number"))
+              then
+                [$formal[] | {reviewer: (.user.login | ascii_downcase), state, submitted_at, id}]
+                | sort_by(.reviewer, .submitted_at, .id)
+                | group_by(.reviewer)
+                | map(.[-1])
+              else
+                error("Formal review record requires reviewer, submitted_at, and numeric id")
+              end
+          ' <<<"$reviews")"
+          changes="$(jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length' <<<"$latest_reviews")"
+          if [[ "$changes" != "0" ]]; then
+            echo "Latest formal CHANGES_REQUESTED decisions: $changes"
+            jq -r '.[] | select(.state == "CHANGES_REQUESTED") | [.reviewer,.state] | @tsv' <<<"$latest_reviews"
+            exit 1
+          fi
+          echo "Latest formal review gate: 0 active CHANGES_REQUESTED decisions."
 
       - name: Merge exact verified head
         env:

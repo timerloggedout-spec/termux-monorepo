@@ -39,6 +39,18 @@ class MergePromotionStewardContract(unittest.TestCase):
         self.assertIn('`hygiene + portability gate`', doc)
         self.assertNotIn('`repo gate`', doc)
 
+    def test_review_gate_uses_latest_formal_decision_per_reviewer(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        doc = DOC.read_text(encoding="utf-8")
+        review_gate = step_block(workflow, "Evaluate latest formal review decisions")
+        self.assertIn("gh api --paginate", review_gate)
+        self.assertIn("jq -s 'add // []'", review_gate)
+        self.assertIn('state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED"', review_gate)
+        self.assertIn("sort_by(.reviewer, .submitted_at, .id)", review_gate)
+        self.assertIn("group_by(.reviewer)", review_gate)
+        self.assertIn("`COMMENTED` and `PENDING` reviews leave formal state unchanged", doc)
+        self.assertIn("supersedes only that reviewer’s earlier decision", doc)
+
     def test_merge_command_is_bound_to_verified_head(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         doc = DOC.read_text(encoding="utf-8")

@@ -1,26 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-10T13:08:40Z",
+ "generated_at": "2026-12-10T13:22:03Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 6,
-   "in_progress": 0,
+   "queued": 4,
+   "in_progress": 2,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "PR scope guard": 3,
+    "Orchestration Regression Guard": 2,
     "repo gate": 1,
-    "dispatch-watchdog": 1
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-10T13:08:08Z",
+   "oldest_queued_at": "2026-12-10T13:19:39Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -33,40 +33,32 @@
   },
   "4": {
    "tier": 4,
-   "queued": 31,
-   "in_progress": 18,
+   "queued": 24,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "graph-matrix-probe": 1,
-    "hitl-control-plane-verify": 2,
-    "Agent Readability Source Contract": 1,
-    "quota-served-probe": 2,
+    "repo-tracking-collect": 2,
+    "lane events recorder": 1,
+    "Agent Throughput Evidence": 2,
+    "termux smoke": 2,
+    "hitl-control-plane-verify": 3,
+    "Agent Readability Source Contract": 2,
+    "Foresight Evidence Spine": 2,
+    "quota-usage-series-refresh": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-analysis": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-allocation-planner": 1,
-    "termux smoke": 3,
+    "DO Statement Style": 1,
+    "quota-served-probe": 2,
     "que-cadence-kick": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "Agent PR Jules Handoff": 1,
-    "Sweep Accountability": 2,
-    "Workflow Surface Policy": 1,
-    "Lane matrix event-driven inventory": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Action Effectiveness Ledger": 1,
-    "Repository development evaluation": 1,
-    "RECON INTEL discovery": 1,
-    "Quota Dispatch Tree": 2,
+    "Sweep Accountability": 1,
     "CellCog review": 1,
-    "repo-tracking-collect": 1
+    "Quota Dispatch Tree": 1,
+    "n8n SHE bridge": 1
    }
   }
  },
  "totals": {
-  "queued": 38,
-  "in_progress": 19
+  "queued": 30,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -135,12 +127,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 6,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 49,
+  "explicit_total": 9,
+  "default_t4": 41,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

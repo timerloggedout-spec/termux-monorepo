@@ -1507,6 +1507,27 @@ proposals:
     gates_required:
       - repo-gate
       - termux-smoke
+  - id: linear-feedback-issue-rotation
+    title: Free-tier Linear feedback intake with per-PR rollups and 250-issue rotation
+    author: Cue
+    status: executing
+    priority: P1
+    path: active/linear-feedback-issue-rotation/
+    reviewers:
+      - id: timerloggedout-spec
+        role: operator-authorizer
+        status: accepted
+      - id: Cue
+        role: author+executor
+        status: executing
+    related_issues: []
+    related_prs: []
+    related_branches:
+      - cue/sie-paper2code-integration-20261210
+    gates_required:
+      - proposal-lifecycle
+      - repo-gate
+      - termux-smoke
   - id: flywheel-agent-onboarding
     title: 'Registry-driven Flywheel Agent onboarding and first-ACK reconciliation'
     author: Cue

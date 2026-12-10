@@ -12,6 +12,13 @@ Allocation of the fleet's large jobs across the extended compute surface. Compan
 | Free-tier planes | Workers - Deno - Lambda - Cloud Run (~233k req/day in registry) | request-shaped slices |
 | Pool | 9,588 inference endpoints - unmetered bulk | inference only |
 
+## Coordination/control surface candidates
+
+| Surface | Mesh role | State | Evidence / gate |
+|---|---|---|---|
+| Linear | Coordination/control: issues, projects, docs, comments. | `PENDING CANDIDATE` | Connected surface available; feedback→issue run skipped issue creation at the workspace Free issue limit. Compute Mesh routing remains pending evidence. |
+| Workbench cloud coding | Candidate executor only for Linear-coordinated repo work. | `EXECUTION UNVERIFIED` | Workbench enabled; Small `termux-monorepo` environment exists; coding sessions = 0 reported. Verify an actual run, run-specific credits/quota, and mesh routing before execution promotion. Cloud coding ∧ Automations consume shared AI credits; both remain `UNTRIGGERED`. |
+
 ## Allocation
 
 | Large job | Surface | Pattern |

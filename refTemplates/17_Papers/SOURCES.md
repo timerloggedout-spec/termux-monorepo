@@ -65,6 +65,7 @@
 
 | id | title / note | url | linked_slots | priority |
 |----|--------------|-----|--------------|----------|
+| arxiv-2610-23866 | GardenBench; lightweight daily LLM capability evaluation | https://arxiv.org/abs/2610.23866 | 11_Evaluation_Quality, REFTEMPLATES-CONTINUOUS-EVAL | HIGH |
 | evolving-transition-state-search-agentic-llm | Adaptive validated-coverage search; repository adaptation uses a fixed-cohort regression audit | https://doi.org/10.1038/s41524-026-02301-9 | 17_Papers, Paper2Agent, EVOLUTIONARY-REPLAY | HIGH |
 
 Scanners under `scripts/ci/refTemplates_*` — rate-limited, dual-gate, free-first.

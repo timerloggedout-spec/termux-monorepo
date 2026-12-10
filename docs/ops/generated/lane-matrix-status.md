@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-10T00:16:53Z)
+# Lane matrix status (2026-12-10T00:17:34Z)
 
-- Master: `b109011421fa8735223f19b4ac1b37b7e572c34e`
+- Master: `5b0bfbcd8969a1a48cc2a3dbb97d03c36d8ca2c3`
 - Open PRs: **644**
 - Oldest: #47 (126.36d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -26,7 +26,7 @@
 | #2702 | 39.33 | EXTRACT | state:unknown, minesweeper-title | docs(dashboard): standing preview QA checklist |
 | #4069 | 36.83 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 36.14 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
-| #4898 | 35.48 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
+| #4898 | 35.49 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
 | #5034 | 33.39 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 19.29 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 19.29 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
@@ -37,10 +37,10 @@
 | #527 | 85.68 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 82.27 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 80.24 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
-| #769 | 77.69 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
+| #769 | 77.7 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 69.6 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 68.74 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
-| #1020 | 67.47 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
+| #1020 | 67.48 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 51.62 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
 | #1441 | 49.69 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 49.47 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |

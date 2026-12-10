@@ -140,7 +140,7 @@ def workflow_surfaces(text):
                 out.append(("concurrency.group", val, i))
             if key == "run":
                 for sm in re.finditer(
-                        r"(?<![\w./-])(?:\.\.?/)*(?:[\w.-]+/)*scripts/[\w./-]+",
+                        r"(?<![$\w./-])(?:[\w.-]+/)*scripts/[\w./-]+",
                         val):
                     out.append(("run.script", sm.group(0), i))
             stack.append((indent, key))
@@ -236,19 +236,21 @@ def check_links(root):
             refs = [(m.group(1), text[:m.start()].count("\n") + 1)
                     for m in HTML_REF.finditer(text)]
         for refv, line in refs:
-            if is_dynamic_ref(refv):
+            if re.match(r"^(https?:|mailto:|tel:|data:)", refv):
                 continue
-            if re.match(r"^(https?:|mailto:|tel:|data:|#)", refv):
-                if refv.startswith("#") and len(refv) > 1:
-                    anchors = (html_ids(p) if p.suffix == ".html"
-                               else md_slugs(p))
-                    if refv[1:] not in anchors:
-                        findings.append(finding("dangling-anchor", rp, line,
-                                                refv, "link"))
+            if refv.startswith("#"):
+                anchor = refv[1:]
+                if anchor == "" or is_dynamic_ref(anchor):
+                    continue
+                anchors = (html_ids(p) if p.suffix == ".html"
+                           else md_slugs(p))
+                if anchor not in anchors:
+                    findings.append(finding("dangling-anchor", rp, line,
+                                            refv, "link"))
                 continue
-            target, _, anchor = refv.partition("#")
-            target = target.split("?")[0]
-            if not target:
+            path_query, _, anchor = refv.partition("#")
+            target = path_query.split("?", 1)[0]
+            if target == "" or is_dynamic_ref(target):
                 continue
             tp = (p.parent / target).resolve()
             try:
@@ -258,7 +260,7 @@ def check_links(root):
             if not tp.exists():
                 findings.append(finding("dangling-link", rp, line, refv,
                                         "link"))
-            elif anchor:
+            elif anchor and not is_dynamic_ref(anchor):
                 anchors = None
                 if tp.suffix == ".html":
                     anchors = html_ids(tp)

@@ -77,14 +77,22 @@ class ScannerTriageRegressions(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_dynamic_html_fragments_are_skipped_and_static_missing_link_remains(self):
+    def test_dynamic_html_parts_preserve_static_targets(self):
         write(self.root, "apps/site/index.html",
               '<a href="${base}/generated.html">templated</a>\n'
               '<a href="\' + route + \'">joined</a>\n'
-              '<a href="missing.html">static missing</a>\n')
+              '<a href="missing.html">static missing</a>\n'
+              '<a href="missing.html?x=${value}">dynamic query</a>\n'
+              '<a href="missing.html#${anchor}">dynamic fragment</a>\n'
+              '<a href="ok.html#${anchor}">dynamic existing fragment</a>\n'
+              '<a href="ok.html?x=${value}#top">dynamic query and static anchor</a>\n'
+              '<a href="#${anchor}">dynamic current fragment</a>\n')
+        write(self.root, "apps/site/ok.html", '<h1 id="top">ok</h1>\n')
         got = dc.check_links(self.root)
         self.assertEqual([(f["kind"], f["ref"]) for f in got],
-                         [("dangling-link", "missing.html")])
+                         [("dangling-link", "missing.html"),
+                          ("dangling-link", "missing.html?x=${value}"),
+                          ("dangling-link", "missing.html#${anchor}")])
 
     def test_joined_feed_paths_and_globs_are_not_missing_files(self):
         write(self.root, "apps/feed.json",
@@ -106,10 +114,13 @@ class ScannerTriageRegressions(unittest.TestCase):
               "name: future path filter\non:\n  push:\n    paths:\n"
               "      - 'apps/added-by-the-pr/**'\n")
         write(self.root, "experiments/doe/scripts/backfill_compare.py", "pass\n")
+        write(self.root, "scripts/build.sh", "echo ready\n")
         write(self.root, ".github/workflows/nested-scripts.yml",
               "name: nested scripts\non:\n  workflow_dispatch:\njobs:\n"
               "  run:\n    steps:\n"
               "      - run: python experiments/doe/scripts/backfill_compare.py\n"
+              "      - run: bash $GITHUB_WORKSPACE/scripts/build.sh\n"
+              "      - run: bash ${GITHUB_WORKSPACE}/scripts/build.sh\n"
               "      - run: python experiments/doe/scripts/missing_auditor.py\n")
         got = dc.check_workflows(self.root)
         self.assertEqual([(f["kind"], f["ref"]) for f in got],

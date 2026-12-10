@@ -8,11 +8,29 @@ WORKFLOW = ROOT / ".github/workflows/merge-promotion-steward.yml"
 DOC = ROOT / "docs/ops/MERGE-PROMOTION-STEWARD.md"
 
 
+def step_block(workflow, name):
+    lines = workflow.splitlines()
+    marker = f"      - name: {name}"
+    start = next((i for i, line in enumerate(lines) if line == marker), None)
+    if start is None:
+        raise AssertionError(f"workflow step missing: {name}")
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith("      - ")), len(lines))
+    return "\n".join(lines[start:end])
+
+
 class MergePromotionStewardContract(unittest.TestCase):
     def test_lookup_reads_the_pull_request_resource(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('pulls/${PR_NUMBER}"', workflow)
-        self.assertNotIn('pulls/${PR_NUMBER}/head', workflow)
+        lookup = step_block(workflow, "Verify exact PR identity and mergeability")
+        self.assertRegex(
+            lookup,
+            r'(?m)^\s*pr_json="\$\(gh api "repos/\$\{GITHUB_REPOSITORY\}/pulls/\$\{PR_NUMBER\}"\)"$',
+        )
+        self.assertRegex(
+            lookup,
+            r'''(?m)^\s*head_sha="\$\(jq -r '\.head\.sha' <<<"\$pr_json"\)"$''',
+        )
 
     def test_live_core_gate_name_is_consistent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -24,9 +42,10 @@ class MergePromotionStewardContract(unittest.TestCase):
     def test_merge_command_is_bound_to_verified_head(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         doc = DOC.read_text(encoding="utf-8")
+        merge = step_block(workflow, "Merge exact verified head")
         self.assertRegex(
-            workflow,
-            r'gh pr merge .*--match-head-commit "\$EXPECTED_HEAD_SHA"',
+            merge,
+            r'(?m)^\s*gh pr merge "\$PR_NUMBER" --repo "\$GITHUB_REPOSITORY" --"\$MERGE_METHOD" --delete-branch=false --match-head-commit "\$EXPECTED_HEAD_SHA"$',
         )
         self.assertIn("`--match-head-commit`", doc)
 

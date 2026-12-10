@@ -76,6 +76,59 @@ def test_mapping_alone_does_not_qualify_dispatchability(tmp_path):
     assert growth["historical"]["api_verified_families"] == 0
 
 
+def test_openrouter_public_counter_flows_without_changing_denominators(tmp_path):
+    unit = "requests/day (dynamic tier; endpoint supplies limit)"
+    _write_json(tmp_path, "ops/quota/registry.json", {
+        "services": [{
+            "id": "openrouter.free_models", "lane": "model",
+            "provider": "openrouter", "metric": "free-model daily requests",
+            "limit": None, "unit": unit, "window": "daily UTC",
+            "reset": "UTC midnight", "source": "https://openrouter.ai/docs",
+        }],
+    })
+    _write_json(tmp_path, "docs/ops/generated/quota-status.json", {
+        "schema": "quota.readings.v2",
+        "generated_at": "2026-12-10T12:00:00Z",
+        "readings": [{
+            "resource_id": "openrouter.free_models", "status": "unknown",
+            "used": 12, "limit": 50, "remaining": 38, "unit": unit,
+            "reset": "UTC midnight", "evidence_status": "confirmed",
+            "horizon": "H0", "observed_at": "2026-12-10T12:00:00Z",
+            "public_counter": {
+                "key": "free_model_daily_requests", "unit": "requests",
+                "window": "daily UTC", "reset": "UTC midnight",
+                "scope": "credential-selected-key",
+                "account_identity_status": "unverified",
+            },
+        }],
+    })
+
+    feed = build(tmp_path)
+    record = feed["providers"][0]["records"][0]
+    assert record["id"] == "openrouter.free_models"
+    assert record["readings"]["used"] == 12
+    assert record["readings"]["limit"] == 50
+    assert record["readings"]["remaining"] == 38
+    assert record["readings"]["unit"] == unit
+    assert record["readings"]["public_counter"] == {
+        "key": "free_model_daily_requests", "unit": "requests",
+        "window": "daily UTC", "reset": "UTC midnight",
+        "scope": "credential-selected-key",
+        "account_identity_status": "unverified",
+    }
+    assert record["populated"] is True
+    assert feed["summary"]["service_denominators"][
+        "authoritative_registry"]["service_rows"] == 1
+    assert feed["summary"]["service_denominators"][
+        "quota_feed_model_records"] == 1
+    assert feed["summary"]["service_denominators"][
+        "endpoint_database"]["rows"] == 0
+    assert feed["summary"]["catalogue_growth"][
+        "dispatchable"]["qualified_routes"] == 0
+    assert feed["quota_counter_reconciliation"][
+        "public_projection"]["used"] is None
+
+
 def test_duplicate_usage_keys_keep_axis_metric_unit_and_provenance(tmp_path):
     _write_json(tmp_path, "ops/quota/registry.json", {
         "services": [

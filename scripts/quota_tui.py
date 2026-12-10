@@ -169,7 +169,7 @@ def wrap(text: str, width: int, indent: str = "  ") -> list[str]:
 
 
 def public_readings(services: list[dict], readings: list[dict], now=None) -> list[dict]:
-    """Allowlist display metadata; never expose private account balances or notes."""
+    """Allowlist display metadata and the scoped public OpenRouter request counter."""
     now = datetime.now(timezone.utc) if now is None else now
     by_id, seen = {}, set()
     lanes = {s.get("id"): s.get("lane") for s in services}
@@ -185,6 +185,44 @@ def public_readings(services: list[dict], readings: list[dict], now=None) -> lis
         seen.add(sid)
         if lanes.get(sid) == "model":
             row["status"] = "private_preflight"
+            if sid == "openrouter.free_models":
+                counter = raw.get("public_counter")
+                expected = {"key", "unit", "window", "reset", "scope",
+                            "account_identity_status"}
+                try:
+                    stamp = datetime.fromisoformat(
+                        raw["observed_at"].replace("Z", "+00:00"))
+                    age = (now - stamp).total_seconds()
+                    current = (stamp.tzinfo is not None and 0 <= age <= 900
+                               and raw.get("horizon") == "H0"
+                               and raw.get("evidence_status") == "confirmed")
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    current = False
+                values = (raw.get("used"), raw.get("limit"),
+                          raw.get("remaining"))
+                valid = (current and isinstance(counter, dict)
+                         and set(counter) == expected
+                         and counter.get("key") == "free_model_daily_requests"
+                         and counter.get("unit") == "requests"
+                         and counter.get("window") == "daily UTC"
+                         and counter.get("reset") == "UTC midnight"
+                         and raw.get("reset") == "UTC midnight"
+                         and counter.get("scope") == "credential-selected-key"
+                         and counter.get("account_identity_status") == "unverified"
+                         and all(type(value) is int and value >= 0 for value in values)
+                         and values[0] <= values[1]
+                         and values[2] <= values[1]
+                         and values[0] + values[2] == values[1])
+                if valid:
+                    row.update({
+                        "used": values[0], "limit": values[1],
+                        "remaining": values[2], "unit": raw.get("unit"),
+                        "reset": "UTC midnight",
+                        "public_counter": {key: counter[key] for key in expected},
+                        "note": ("Credential-selected-key request counter; account identity "
+                                 "unverified. Dispatch gate remains held pending exact signed "
+                                 "provider/model/account evidence."),
+                    })
         else:
             try:
                 stamp = datetime.fromisoformat(raw["observed_at"].replace("Z", "+00:00"))
@@ -246,7 +284,7 @@ def render(services: list[dict], readings: list[dict], meta: dict,
         lines.append(f" Snapshot generated (not observation time): {gen}")
     lines.extend(wrap(f"Source: {source_label}", width, indent=" "))
     lines.append(" Limits are documented entitlements, not balances.")
-    lines.append(" Private balances are hidden; unknown is not healthy or admitted.")
+    lines.append(" Private balances stay hidden; OpenRouter request counts carry scope labels; unknown is not healthy or admitted.")
     lines.append(c(rule, CYAN))
 
     # ---- alerts first -------------------------------------------------
@@ -311,6 +349,13 @@ def render(services: list[dict], readings: list[dict], meta: dict,
                 if r.get("used") is not None and r.get("limit") is not None:
                     lines.append(f"    live reading: used {r['used']} / "
                                  f"{r['limit']} {r.get('unit') or ''}".rstrip())
+                    if r.get("public_counter"):
+                        lines.append(f"    remaining: {r['remaining']} {r['public_counter']['unit']} "
+                                     f"over {r['public_counter']['window']}")
+                        lines.append(
+                            f"    counter scope: {r['public_counter']['scope']} · "
+                            f"account identity {r['public_counter']['account_identity_status']}; "
+                            "dispatch gate held")
                 elif r.get("used") is not None:
                     lines.append(f"    live reading: used {r['used']}")
                 else:

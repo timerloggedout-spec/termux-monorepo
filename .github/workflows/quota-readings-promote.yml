@@ -19,9 +19,9 @@ name: quota-readings-promote
 # docs/ops/generated/quota-status.json and regenerates them from the
 # promoted pair as the immediate downstream commit.
 # Writer = Swarm app token (own 5000/h bucket, F1 pattern), never the
-# shared PAT bucket. Converter contract unchanged: quota_poll.py
-# --from-public (used/reset null always, completeness guard synthesizes
-# disclosed unobserved rows, H0 evidence gate untouched). The probe
+# shared PAT bucket. Converter contract: quota_poll.py --from-public carries
+# the allowlisted OpenRouter request counter; other account values stay private,
+# completeness guard synthesizes disclosed unobserved rows, H0 evidence gate untouched. The probe
 # workflow stays as the manual one-shot surface; this workflow polls
 # in-job with the same invocation and env.
 
@@ -31,6 +31,7 @@ on:
     branches: [master]
     paths:
       - 'ops/quota/registry.json'
+      - 'scripts/quota_poll.py'
       - '.github/workflows/quota-readings-promote.yml'
 
 concurrency:

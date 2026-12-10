@@ -11,9 +11,10 @@ verdict/evidence for the family, readings status, and any usage
 series points. The GitHub rate-limit events series
 (ops/quota/rate-limit-events.json) is embedded whole. Values are
 carried only where a source establishes them - the public readings
-projection withholds account values by design, so remaining/used
-stay null there and the census evidence class says what is known.
-stdlib only.
+projection may carry the allowlisted OpenRouter free-model daily request
+counter with credential-selected-key scope and unverified account identity;
+other account and monetary values remain withheld. Census evidence says what
+is known independently of current quota qualification. stdlib only.
 
 Usage: python3 scripts/quota_swarm_feed.py [--root .] [--out PATH]
 """
@@ -484,7 +485,12 @@ def build(root):
                 "readings": {
                     "status": rd.get("status"),
                     "used": rd.get("used"),
-                    "remaining": None,
+                    "limit": rd.get("limit"),
+                    "remaining": rd.get("remaining"),
+                    "unit": rd.get("unit", rec.get("unit")),
+                    "reset": rd.get("reset"),
+                    "public_counter": rd.get("public_counter"),
+                    "note": rd.get("note"),
                     "evidence_status": rd.get("evidence_status"),
                     "horizon": rd.get("horizon"),
                     "observed_at": rd.get("observed_at"),
@@ -615,7 +621,7 @@ def build(root):
              "path": "docs/ops/generated/quota-status.json",
              "url": ("https://github.com/timerloggedout-spec/termux-monorepo/"
                      "blob/master/docs/ops/generated/quota-status.json"),
-             "purpose": "separate provider-readings projection; account values withheld"},
+             "purpose": "separate provider-readings projection; OpenRouter free-model request counts may be public in credential-selected-key scope with account identity unverified; monetary signals and account references remain private"},
             {"id": "rate-limit-events",
              "path": "ops/quota/rate-limit-events.json",
              "generated_at": events_doc.get("generated_at")},
@@ -754,10 +760,11 @@ def build(root):
             "events": events,
         },
         "gaps": [
-            "readings used/remaining are null in the public projection "
-            "by design (account values withheld); per-provider "
-            "remaining/usage render only where the census or a usage "
-            "series establishes them.",
+            "OpenRouter free-model request counts may render from the public "
+            "allowlist as credential-selected-key values with account identity "
+            "unverified; they do not establish exact account binding, $0 "
+            "entitlement, model-specific admission, or dispatchability. Other "
+            "account and monetary values remain private.",
             "families with no census row carry census=null - their "
             "allocation state is not-established, not zero.",
             "endpoint mappings establish catalogue linkage only; they do "

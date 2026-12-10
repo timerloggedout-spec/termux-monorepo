@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Offline comparison of signed provider counters with local dispatch receipts.
 
-The public feed exposes only reconciliation state and source links. Provider
-counter values and account references remain in the signed input and are never
-copied into the generated public feed.
+The reconciliation subsection of the public feed exposes only state and source
+links; signed counter values and account references remain private. A separate,
+schema-allowlisted projection may publish OpenRouter free-model daily request
+counts in credential-selected-key scope with account identity unverified.
 """
 from __future__ import annotations
 

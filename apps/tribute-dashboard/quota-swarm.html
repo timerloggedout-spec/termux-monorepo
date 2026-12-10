@@ -9,7 +9,7 @@
 <style>.chip{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.05rem .5rem;font-size:.78rem;margin-left:.5rem}.rec{padding:.3rem 0;border-top:1px solid rgba(127,127,127,.25)}details.card summary{cursor:pointer}</style>
 </head>
 <body>
-<header><div class="hero"><div><div class="eyebrow">Ops · swarm quota</div><h1>Swarm <span>Quota</span></h1><p class="lede">The Swarm is the DoE participant population — ALL providers' inference endpoints in the population, with dispatchability qualified separately — not the general quota registry (that is <a href="./quota.html">Quota</a>). Three layers, kept legible: what the registry lists, how endpoint models collapse into aggregator families, and which families have historical API-verification census evidence. Historical evidence does not establish current entitlement, remaining quota or dispatchability. Quota values render only where the census or a usage series establishes them — readings used/remaining are null in the public projection by design.</p><div class="links" style="margin-top:1rem"><a class="button" href="./quota.html">Quota registry</a><a class="button" href="./family.html">Nested family</a><a class="button" href="./doe-settings.html">DoE settings</a><a class="button" href="./quota-graphs.html">Quota graphs</a><a class="button" href="https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/PROVIDER-DISPATCH-CAPABILITY.md">Capability spec</a><a class="button" href="./data/swarm-feed.json">Swarm feed</a></div></div><div class="fresh" aria-live="polite"><strong id="freshness">Loading…</strong><small id="generated">Fetching swarm feed.</small></div></div></header>
+<header><div class="hero"><div><div class="eyebrow">Ops · swarm quota</div><h1>Swarm <span>Quota</span></h1><p class="lede">The Swarm is the DoE participant population — ALL providers' inference endpoints in the population, with dispatchability qualified separately — not the general quota registry (that is <a href="./quota.html">Quota</a>). Three layers, kept legible: what the registry lists, how endpoint models collapse into aggregator families, and which families have historical API-verification census evidence. Historical evidence does not establish current entitlement, remaining quota or dispatchability. OpenRouter's free-model daily request counter may render in credential-selected-key scope with account identity unverified; this shared daily counter does not prove model-specific admission or dispatchability.</p><div class="links" style="margin-top:1rem"><a class="button" href="./quota.html">Quota registry</a><a class="button" href="./family.html">Nested family</a><a class="button" href="./doe-settings.html">DoE settings</a><a class="button" href="./quota-graphs.html">Quota graphs</a><a class="button" href="https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/ops/PROVIDER-DISPATCH-CAPABILITY.md">Capability spec</a><a class="button" href="./data/swarm-feed.json">Swarm feed</a></div></div><div class="fresh" aria-live="polite"><strong id="freshness">Loading…</strong><small id="generated">Fetching swarm feed.</small></div></div></header>
 <div class="wrap"><nav aria-label="Primary"><a class="brand" href="https://timerloggedout-spec.github.io/">Autonomous AI Employees</a><a href="https://timerloggedout-spec.github.io/">Marketing</a><a href="https://timerloggedout-spec.github.io/tribute/">Ops · Tribute</a><a href="https://timerloggedout-spec.github.io/matrix/">Lane matrix</a><a href="https://timerloggedout-spec.github.io/tribute/quota.html">Quota</a><a href="https://timerloggedout-spec.github.io/tribute/quota-usage.html">Quota Usage</a><a href="https://timerloggedout-spec.github.io/tribute/quota-graphs.html">Quota Graphs</a>
 <a href="https://timerloggedout-spec.github.io/tribute/quota-swarm.html" aria-current="page">Swarm Quota</a><a href="https://timerloggedout-spec.github.io/tribute/admin.html">Admin</a><a href="https://timerloggedout-spec.github.io/tribute/oracle.html">Oracle</a><a href="https://timerloggedout-spec.github.io/tribute/3l0.html">3L0</a><a href="https://timerloggedout-spec.github.io/tribute/moneyball.html">MoneyBall</a>
 <a href="https://timerloggedout-spec.github.io/tribute/wagering-book.html">Wagering Book</a><a href="https://timerloggedout-spec.github.io/tribute/pools.html">Pools</a><a href="https://timerloggedout-spec.github.io/tribute/mvt.html">MVT</a><a href="https://timerloggedout-spec.github.io/tribute/doe.html">DoE</a><a href="https://timerloggedout-spec.github.io/tribute/doe-settings.html">DoE Settings</a><a href="https://timerloggedout-spec.github.io/tribute/ates.html">ATES</a>
@@ -28,6 +28,8 @@
 <section aria-labelledby="activity-evidence"><div class="head"><h2 id="activity-evidence">Fresh evidence vs. historical operations</h2><span class="note">Dated observations · separate denominators</span></div>
 <div class="grid grid-2" id="activity-evidence-cards" style="margin-top:.5rem"></div>
 <div class="card"><p class="muted" id="activity-evidence-note">Zero fresh-evidence counts describe their dated epoch and window; historical wiring and activity snapshots are shown separately.</p></div></section>
+<section aria-labelledby="openrouter-counter"><div class="head"><h2 id="openrouter-counter">OpenRouter free-model request counter</h2><span class="note">Current and historical observations kept separate</span></div>
+<div class="card"><p class="muted" id="openrouter-counter-summary">—</p></div></section>
 <section aria-labelledby="providers"><div class="head"><h2 id="providers">Provider families</h2><span class="note" id="prov-note">—</span></div>
 <div class="card"><div class="label">Registry records per family</div><div id="chart-families"></div></div>
 <div class="grid grid-2" id="family-cards" style="margin-top:1rem"></div></section>
@@ -53,12 +55,54 @@ function eventTimeline(events,w=860,h=74){
   s+='<text x="'+pad+'" y="'+(h-4)+'" font-size="10">'+esc(evs[0].at.slice(0,10))+'</text><text x="'+(w-pad)+'" y="'+(h-4)+'" font-size="10" text-anchor="end">'+esc(evs[evs.length-1].at.slice(0,10))+'</text></svg>';
   return s;
 }
+function validPublicCounterRow(r){
+  const rd=r&&r.readings,counter=rd&&rd.public_counter;
+  const counterKeys=counter&&typeof counter==='object'?Object.keys(counter).sort().join(','):'';
+  const age=rd&&rd.observed_at?Date.now()-Date.parse(rd.observed_at):Infinity;
+  return r&&r.id==='openrouter.free_models'&&r.provider==='openrouter'
+    &&counterKeys==='account_identity_status,key,reset,scope,unit,window'
+    &&counter.key==='free_model_daily_requests'&&counter.unit==='requests'
+    &&counter.window==='daily UTC'&&counter.reset==='UTC midnight'
+    &&counter.scope==='credential-selected-key'&&counter.account_identity_status==='unverified'
+    &&rd.reset==='UTC midnight'&&rd.horizon==='H0'&&rd.evidence_status==='confirmed'
+    &&Number.isInteger(rd.used)&&Number.isInteger(rd.limit)&&Number.isInteger(rd.remaining)
+    &&rd.used>=0&&rd.limit>=0&&rd.remaining>=0&&rd.used<=rd.limit
+    &&rd.remaining<=rd.limit&&rd.used+rd.remaining===rd.limit&&age>=0&&age<=900000;
+}
 function recordRow(r){
   const rd=r.readings;
+  const counter=rd&&rd.public_counter;
+  const validCounter=validPublicCounterRow(r);
+  const counterLine=validCounter
+    ?'<br><span class="muted">Public counter: '+esc(rd.used)+' used / '+esc(rd.limit)+' limit / '+esc(rd.remaining)+' remaining requests · daily UTC · observed '+esc(rd.observed_at)+' · scope credential-selected-key · account identity unverified · dispatch gate held</span>'
+    :(counter?'<br><span class="muted">OpenRouter counter hidden: missing, stale, or invalid scope/value evidence · dispatch gate held</span>':'');
   return '<div class="rec"><strong>'+esc(r.provider||r.id)+'</strong><span class="muted"> · '+esc(r.metric||'')+'</span><br><span class="muted">'
     +(r.limit!=null?('limit '+esc(r.limit)+' '+esc(r.unit||'')+' · '):'')+esc(r.window||'')+(rd?(' · reading: '+esc(rd.status||'unknown')):'')+'</span>'
+    +counterLine
     +(r.populated===false?'<br><span class="muted">gap - no readings or usage on record</span>':'')
     +((r.usage_series||(Array.isArray(r.usage_series_items)&&r.usage_series_items.length))?('<div data-usage="'+esc(r.id)+'"></div>'):'')+'</div>';
+}
+function openrouterCounterSummary(feed){
+  const records=(feed.providers||[]).flatMap(p=>p.records||[]);
+  const current=records.find(r=>r.id==='openrouter.free_models'&&r.provider==='openrouter');
+  const rd=current&&current.readings;
+  const currentText=validPublicCounterRow(current)
+    ?'Fresh public counter: '+rd.used+' used / '+rd.limit+' limit / '+rd.remaining+' remaining requests · observed '+rd.observed_at+' · daily UTC · credential-selected-key scope; account identity unverified.'
+    :'No fresh, validated public counter is present in this feed.';
+  const hist=((feed.quota_counter_reconciliation||{}).historical_provider_observation)||{};
+  const historicalValid=hist.evidence_kind==='documented_historical_provider_observation'
+    &&hist.usable_for_current_decision===false&&typeof hist.observed_at==='string'
+    &&[hist.used,hist.limit,hist.remaining].every(Number.isInteger)
+    &&hist.used>=0&&hist.limit>=0&&hist.remaining>=0
+    &&hist.used+hist.remaining===hist.limit;
+  const historicalText=historicalValid
+    ?'Historical only: '+hist.used+' used / '+hist.limit+' limit / '+hist.remaining+' remaining requests · observed '+hist.observed_at+'; credential-selected-key scope, account identity unverified. Not current quota proof.'
+    :'No dated historical public counter is available in this feed.';
+  const comparison=((feed.quota_counter_reconciliation||{}).comparison)||{};
+  const proofText=comparison.status==='missing'
+    ?'Signed provider counter proof is missing; dispatch remains held.'
+    :'Dispatch still requires fresh exact provider/model/account proof of $0 entitlement and positive quota.';
+  return currentText+' '+historicalText+' '+proofText;
 }
 function familyCard(p){
   const recs=p.records||[];
@@ -74,6 +118,7 @@ async function load(){
   const s=feed.summary||{};
   $('freshness').textContent='Swarm loaded';
   $('generated').textContent='Schema '+(feed.schema||'—')+' · generated '+(feed.generated_at||'—')+' · '+(s.registry_model_records||0)+' records · '+(s.distinct_providers||0)+' provider entries · '+(s.families||0)+' families'+(s.population?(' · population: '+s.population.providers_populated+'/'+s.population.providers_total+' providers populated, '+s.population.providers_gap+' gap · families '+s.population.families_populated+'/'+s.population.families_total+' populated, '+s.population.families_gap+' gap'):'');
+  $('openrouter-counter-summary').textContent=openrouterCounterSummary(feed);
   const st=CK.stampState(feed.generated_at,Date.now(),86400000);
   $('layers-stamp').textContent='Feed generated '+(feed.generated_at||'—')+(st==='STALE'?' · STALE':(st==='unknown'?' · stamp unknown':''));
   $('chart-layers').innerHTML=CK.bars([

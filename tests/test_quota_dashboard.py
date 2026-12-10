@@ -59,6 +59,99 @@ def test_terminal_render_does_not_leak_private_content():
     assert "unknown is not healthy" in output
 
 
+def test_openrouter_counter_displays_scope_but_malformed_identity_is_withheld():
+    service = {"id": "openrouter.free_models", "lane": "model",
+               "provider": "openrouter", "limit": None,
+               "unit": "requests/day (dynamic tier; endpoint supplies limit)"}
+    counter = {"key": "free_model_daily_requests", "unit": "requests",
+               "window": "daily UTC", "reset": "UTC midnight",
+               "scope": "credential-selected-key",
+               "account_identity_status": "unverified"}
+    raw = reading(resource_id=service["id"], status="private_preflight",
+                  observed_at="2026-10-21T08:59:00Z", horizon="H0",
+                  evidence_status="confirmed", used=12, limit=50,
+                  remaining=38, unit=service["unit"], reset="UTC midnight",
+                  public_counter=counter)
+    safe = tui.public_readings([service], [raw], NOW)[0]
+    assert safe["status"] == "private_preflight"
+    assert (safe["used"], safe["limit"], safe["remaining"]) == (12, 50, 38)
+    assert safe["public_counter"] == counter
+    output = tui.render([service], [raw], {}, 100, "test", now=NOW)
+    assert "remaining: 38 requests over daily UTC" in output
+    assert "credential-selected-key" in output
+    assert "account identity unverified" in output
+    assert "dispatch gate held" in output
+
+    malformed = {**raw, "public_counter": {**counter, "account_ref": "PRIVATE CANARY"}}
+    rejected = tui.public_readings([service], [malformed], NOW)[0]
+    assert "used" not in rejected
+    assert "PRIVATE CANARY" not in json.dumps(rejected)
+
+
+def test_swarm_dashboard_labels_public_counter_scope_and_gate():
+    html = (ROOT / "apps/tribute-dashboard/quota-swarm.html").read_text()
+    feed_path = ROOT / "apps/tribute-dashboard/data/swarm-feed.json"
+    assert (ROOT / "ops/quota/swarm-feed.json").read_bytes() == feed_path.read_bytes()
+    assert "Public counter: " in html
+    assert "rd.remaining" in html and "counter.window" in html
+    assert "counter.scope" in html and "counter.account_identity_status" in html
+    assert "dispatch gate held" in html
+
+    helpers = [re.search(pattern, html, re.S).group(0) for pattern in (
+        r"function validPublicCounterRow\(r\)\{.*?\n\}",
+        r"function recordRow\(r\)\{.*?\n\}",
+        r"function openrouterCounterSummary\(feed\)\{.*?\n\}",
+    )]
+    source = "\n".join(helpers)
+    script = r"""
+const assert=require('node:assert/strict');
+const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const api=(new Function('esc',process.argv[1]+';return {recordRow,openrouterCounterSummary};'))(esc);
+const {recordRow,openrouterCounterSummary}=api;
+const now=Date.now();
+const counter={key:'free_model_daily_requests',unit:'requests',window:'daily UTC',
+ reset:'UTC midnight',scope:'credential-selected-key',account_identity_status:'unverified'};
+const row=observed_at=>({id:'openrouter.free_models',provider:'openrouter',
+ readings:{used:12,limit:50,remaining:38,unit:'requests/day',reset:'UTC midnight',
+  horizon:'H0',evidence_status:'confirmed',observed_at,public_counter:counter}});
+const fresh=recordRow(row(new Date(now-60000).toISOString()));
+assert(fresh.includes('12 used / 50 limit / 38 remaining requests'));
+assert(fresh.includes('credential-selected-key')&&fresh.includes('account identity unverified'));
+assert(fresh.includes('dispatch gate held'));
+const stale=recordRow(row(new Date(now-16*60*1000).toISOString()));
+assert(!stale.includes('12 used / 50 limit'));
+assert(stale.includes('counter hidden'));
+const malformed=row(new Date(now-60000).toISOString());
+malformed.readings.public_counter={...counter,account_ref:'private-canary'};
+const rejected=recordRow(malformed);
+assert(!rejected.includes('12 used / 50 limit')&&!rejected.includes('private-canary'));
+assert(rejected.includes('counter hidden'));
+const historical={evidence_kind:'documented_historical_provider_observation',
+ observed_at:'2026-11-01T01:26Z',used:3,limit:50,remaining:47,
+ usable_for_current_decision:false};
+const feed={providers:[{provider:'openrouter',records:[{
+ id:'openrouter.free_models',provider:'openrouter',
+ readings:{...row(new Date(now-60000).toISOString()).readings,public_counter:counter}
+}]}],quota_counter_reconciliation:{historical_provider_observation:historical,
+ comparison:{status:'missing'}}};
+const summary=openrouterCounterSummary(feed);
+assert(summary.includes('Fresh public counter: 12 used / 50 limit / 38 remaining'));
+assert(summary.includes('Historical only: 3 used / 50 limit / 47 remaining'));
+assert(summary.includes('2026-11-01T01:26Z')&&summary.includes('Not current quota proof.'));
+assert(summary.includes('account identity unverified'));
+assert(summary.includes('Signed provider counter proof is missing; dispatch remains held.'));
+const noCurrent=openrouterCounterSummary({providers:[],quota_counter_reconciliation:{
+ historical_provider_observation:historical,comparison:{status:'missing'}}});
+assert(noCurrent.includes('No fresh, validated public counter is present in this feed.'));
+assert(noCurrent.includes('Historical only: 3 used / 50 limit / 47 remaining'));
+const actual=openrouterCounterSummary(require(process.argv[2]));
+assert(actual.includes('No fresh, validated public counter is present in this feed.'));
+assert(actual.includes('Historical only: 3 used / 50 limit / 47 remaining'));
+assert(actual.includes('2026-11-01T01:26Z')&&actual.includes('Signed provider counter proof is missing'));
+"""
+    subprocess.run(["node", "-e", script, source, str(feed_path)], check=True)
+
+
 def test_public_snapshot_does_not_invent_openrouter_reset():
     snapshots = [json.loads((ROOT / p).read_text()) for p in (
         "docs/ops/generated/quota-status.json", "apps/tribute-dashboard/data/quota.json")]

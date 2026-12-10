@@ -40,6 +40,8 @@
 
 | MSM-025 | Full provider/model population and loss-aware catalogue projections; review and reproducible offline artifacts | **in_review** | MSM-006, MSM-010, MSM-024 | PR #5759; source-hash-bound population, Incumbent v6.0.0 + VultrInspired v2.0.0 representations; Mesh remains execution fabric; independent review + exact-head gates + paired artifact receipts required. |
 
+| MSM-027 | Register six supplied privacy, synthetic-data, and diffusion references in the implementation matrix and aggregate search | **executing** | MSM-008 | User-supplied sources; preserve platform/hardware limits and research-only paper status; limit this item to registry/search/docs/tests; runtime implementation remains OUT OF SCOPE. |
+
 ## Runtime package
 
 ```text

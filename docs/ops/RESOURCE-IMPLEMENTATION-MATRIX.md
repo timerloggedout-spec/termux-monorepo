@@ -1,6 +1,6 @@
 # Resource implementation matrix and aggregate search
 
-**27 resources, including every one of the 20 supplied links.** The supplied links resolve to 19 distinct references: FreeLLMAPI appears twice. The registry also includes Hex, Neon, Supabase, GitHub Codespaces, DigitalOcean, and the previously researched optional gpt4free reference, plus the owner's OmniRouter fork as the routing-template reference, and the owner's g4f-working fork (https://github.com/timerloggedout-spec/g4f-working_fork) as the harvested no-auth provider/model catalog reference (`scripts/g4f_working_harvest.py` -> `data/g4f-working/providers.json`: 60 providers, 4242 catalogued models, 100 tester-working entries at source 49599e76). Google redirect wrappers and advertising parameters are removed, not followed; search queries remain queries. Source line numbers and hashes preserve attribution without copying the tracking URLs.
+**33 resources, including all 26 supplied references.** The references resolve to 25 distinct URLs: FreeLLMAPI appears twice. The registry retains source-line hashes for the original 20 note entries and exact canonical-URL SHA-256 fingerprints plus message provenance for six follow-up references. The registry also includes Hex, Neon, Supabase, GitHub Codespaces, DigitalOcean, and the previously researched optional gpt4free reference, plus the owner's OmniRouter fork as the routing-template reference, and the owner's g4f-working fork (https://github.com/timerloggedout-spec/g4f-working_fork) as the harvested provider/model catalog reference (`scripts/g4f_working_harvest.py` -> `data/g4f-working/providers.json`: 60 providers, 4242 catalogued models, 100 tester-working entries at source 49599e76). Preserve canonical URLs and queries as supplied; source hashes retain provenance.
 
 The working implementation is a portable, offline aggregate search over reviewed resource references and the existing commit-pinned provider claims. It does not turn a directory's “free” label into permission to deploy or invoke a service. Every record stays `runtime_eligible: false`.
 
@@ -46,6 +46,12 @@ These rows document supplied references and implementation next actions, not ver
 | [gpt4free, optional prior reference](https://github.com/xtekky/gpt4free) | Access-method template / discovery | Retain [prior license and access-method review](FREE-LLM-PROVIDER-RECON.md); no upstream execution, cookies or HAR harvesting. |
 | [g4f-working fork](https://github.com/timerloggedout-spec/g4f-working_fork) | Harvested no-auth provider/model catalog / discovery | `scripts/g4f_working_harvest.py` -> `data/g4f-working/providers.json` (60 providers, 4242 models, 100 tester-working); see [provisioning record](G4F-WORKING-PROVISIONING.md); no upstream execution, cookies or HAR harvesting. |
 | [OmniRouter fork](https://github.com/timerloggedout-spec/omnirouter_fork) | Routing template / discovery and inference | Model the OmniRoute (omni) provider leg of `scripts/live_catalog_feed.py` and `scripts/model_router.py` from this fork; verify entitlements separately; no upstream execution. |
+| [Inference-aware text anonymization paper](https://openreview.net/forum?id=92ml2LrPGj) | Research paper / privacy | Keep research-only; review the inference-aware anonymization method; installable-implementation status remains UNCONFIRMED. |
+| [NeMo Anonymizer](https://nvidia-nemo.github.io/Anonymizer/latest/) | Library / privacy preprocessing | Candidate for PII detection, replacement and rewriting. Assess platform support and local-versus-remote endpoint policy before a separate pilot; official docs describe local GLiNER2 detection and a default OpenRouter LLM path. |
+| [NeMo Safe Synthesizer](https://nvidia-nemo.github.io/Safe-Synthesizer/latest/) | Library / synthetic tabular data and privacy evaluation | Off-device candidate: training and generation require Linux, an NVIDIA GPU and CUDA 12.9+; CPU-only use supports development and configuration validation. |
+| [NeMo Data Designer](https://docs.nvidia.com/nemo/datadesigner/getting-started/welcome) | Library / synthetic data and configured LLM endpoints | Review Python/platform dependencies and endpoint policy before a pilot; Termux compatibility remains UNKNOWN. |
+| [Learn from Your Mistakes / ProSeCo](https://arxiv.org/abs/2602.11590) | Research paper / masked diffusion | Keep research-only as literature on self-correcting masked diffusion; runtime eligibility remains false. |
+| [Clock Diffusion](https://arxiv.org/abs/2610.00894) | Research paper / semi-autoregressive continuous diffusion | Keep research-only as literature on continuous diffusion language models; runtime eligibility remains false. |
 
 ## Search that works without a vendor account
 
@@ -61,7 +67,7 @@ python3 -m scripts.model_selection_market.resource_index --query 'postgres'
 python3 -m scripts.model_selection_market.resource_index --query 'free' --mesh-role discovery
 python3 -m scripts.model_selection_market.resource_index --kind service --query 'compute' --limit 50
 
-# Regression contracts, including all supplied links and the workflow boundary.
+# Regression contracts, including all supplied references and the workflow boundary.
 python3 -m pytest -q tests/test_resource_index.py tests/test_resource_registry.py
 ```
 

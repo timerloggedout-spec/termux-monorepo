@@ -1,0 +1,144 @@
+name: Temporal continuity export and restore
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_export:
+        description: Type EXPORT to authorize one encrypted Temporal continuity export from master
+        required: true
+        type: choice
+        default: NO
+        options:
+          - NO
+          - EXPORT
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    if: ${{ inputs.confirm_export == 'EXPORT' && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.preflight.outputs.ready }}
+    env:
+      TEMPORAL_RUNNER_LABEL: ${{ vars.TEMPORAL_RUNNER_LABEL }}
+      TEMPORAL_DB_PATH: ${{ vars.TEMPORAL_DB_PATH }}
+      TEMPORAL_STORE_REPO: ${{ vars.TEMPORAL_STORE_REPO }}
+      TEMPORAL_STORE_TOKEN: ${{ secrets.TEMPORAL_STORE_TOKEN }}
+      TEMPORAL_AGE_RECIPIENT: ${{ vars.TEMPORAL_AGE_RECIPIENT }}
+      TEMPORAL_AGE_IDENTITY: ${{ secrets.TEMPORAL_AGE_IDENTITY }}
+    steps:
+      - id: preflight
+        name: Require explicit destination, runner, and encryption configuration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          required = (
+              "TEMPORAL_RUNNER_LABEL",
+              "TEMPORAL_DB_PATH",
+              "TEMPORAL_STORE_REPO",
+              "TEMPORAL_STORE_TOKEN",
+              "TEMPORAL_AGE_RECIPIENT",
+              "TEMPORAL_AGE_IDENTITY",
+          )
+          missing = [name for name in required if not os.environ.get(name)]
+          if os.environ.get("TEMPORAL_STORE_REPO") != "timerloggedout-spec/temporal-continuity-store":
+              missing.append("TEMPORAL_STORE_REPO must name the dedicated private Temporal store")
+          if missing:
+              print("Preflight blocked; missing or invalid configuration: " + ", ".join(missing))
+              sys.exit(1)
+          if not os.environ["TEMPORAL_AGE_RECIPIENT"].startswith("age1"):
+              print("Preflight blocked; TEMPORAL_AGE_RECIPIENT is not an age public recipient")
+              sys.exit(1)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("ready=true\n")
+          print("Preflight passed; no Temporal database was opened.")
+          PY
+
+  export:
+    needs: preflight
+    if: ${{ needs.preflight.outputs.ready == 'true' }}
+    runs-on: [self-hosted, "${{ vars.TEMPORAL_RUNNER_LABEL }}"]
+    timeout-minutes: 30
+    concurrency:
+      group: temporal-continuity-export
+      cancel-in-progress: false
+    outputs:
+      prefix: ${{ steps.export.outputs.prefix }}
+      commit_sha: ${{ steps.export.outputs.commit_sha }}
+      payload_commit_sha: ${{ steps.export.outputs.payload_commit_sha }}
+      payload_sha256: ${{ steps.export.outputs.payload_sha256 }}
+      chunk_count: ${{ steps.export.outputs.chunk_count }}
+      export_proof_id: ${{ steps.export.outputs.export_proof_id }}
+      export_proof_sha256: ${{ steps.export.outputs.export_proof_sha256 }}
+      export_proof_ref: ${{ steps.export.outputs.export_proof_ref }}
+      export_observed_at_utc: ${{ steps.export.outputs.export_observed_at_utc }}
+    env:
+      TEMPORAL_DB_PATH: ${{ vars.TEMPORAL_DB_PATH }}
+      TEMPORAL_STORE_REPO: ${{ vars.TEMPORAL_STORE_REPO }}
+      TEMPORAL_STORE_BRANCH: main
+      TEMPORAL_STORE_TOKEN: ${{ secrets.TEMPORAL_STORE_TOKEN }}
+      TEMPORAL_AGE_RECIPIENT: ${{ vars.TEMPORAL_AGE_RECIPIENT }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - id: export
+        name: Online-backup, age-encrypt, and append bounded ciphertext chunks
+        shell: bash
+        run: python3 scripts/temporal/continuity_store.py export
+
+  verify:
+    needs: [preflight, export]
+    if: ${{ needs.preflight.outputs.ready == 'true' && needs.export.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEMPORAL_STORE_REPO: ${{ vars.TEMPORAL_STORE_REPO }}
+      TEMPORAL_STORE_BRANCH: main
+      TEMPORAL_STORE_TOKEN: ${{ secrets.TEMPORAL_STORE_TOKEN }}
+      TEMPORAL_AGE_IDENTITY: ${{ secrets.TEMPORAL_AGE_IDENTITY }}
+      TEMPORAL_EXPORT_PREFIX: ${{ needs.export.outputs.prefix }}
+      TEMPORAL_EXPORT_COMMIT_SHA: ${{ needs.export.outputs.commit_sha }}
+      TEMPORAL_EXPORT_PAYLOAD_COMMIT_SHA: ${{ needs.export.outputs.payload_commit_sha }}
+      TEMPORAL_EXPORT_SHA256: ${{ needs.export.outputs.payload_sha256 }}
+      TEMPORAL_EXPORT_CHUNK_COUNT: ${{ needs.export.outputs.chunk_count }}
+      TEMPORAL_EXPORT_PROOF_ID: ${{ needs.export.outputs.export_proof_id }}
+      TEMPORAL_EXPORT_PROOF_SHA256: ${{ needs.export.outputs.export_proof_sha256 }}
+      TEMPORAL_EXPORT_PROOF_REF: ${{ needs.export.outputs.export_proof_ref }}
+      TEMPORAL_EXPORT_OBSERVED_AT: ${{ needs.export.outputs.export_observed_at_utc }}
+      TEMPORAL_EVIDENCE_OUTPUT: ${{ runner.temp }}/temporal-continuity-evidence-v2.json
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install age for verification
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age
+      - name: Install the host-matching Temporal CLI 1.9.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/temporal_cli_1.9.1_linux_amd64.tar.gz"
+          curl --fail --location --retry 3 \
+            --output "$archive" \
+            https://github.com/temporalio/cli/releases/download/v1.9.1/temporal_cli_1.9.1_linux_amd64.tar.gz
+          echo '09a0326a51db84d02735e53542b9ebd8c4758daf47482a9ab0abce15844e60d5  '"$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/temporal-cli"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/temporal-cli"
+          cli="$(find "$RUNNER_TEMP/temporal-cli" -type f -name temporal -print -quit)"
+          test -n "$cli"
+          chmod 0755 "$cli"
+          echo "TEMPORAL_CLI_PATH=$cli" >> "$GITHUB_ENV"
+      - name: Contents API read-back and isolated Temporal restore
+        run: python3 scripts/temporal/continuity_store.py verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: temporal-continuity-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/temporal-continuity-evidence-v2.json
+          if-no-files-found: error
+          retention-days: 30

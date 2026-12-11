@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-11T18:02:55Z",
+ "generated_at": "2026-12-11T18:14:17Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 0,
+   "queued": 3,
+   "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1,
     "PR scope guard": 1
    }
   },
@@ -28,30 +30,33 @@
   },
   "4": {
    "tier": 4,
-   "queued": 17,
-   "in_progress": 18,
+   "queued": 21,
+   "in_progress": 14,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "hitl-control-plane-verify": 2,
-    "quota-usage-series-refresh": 1,
-    "quota-served-probe": 2,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
-    "que-cadence-kick": 1,
     "lane events recorder": 1,
-    "repo-tracking-collect": 2,
+    "Agent Throughput Evidence": 1,
+    "Gemini review after peers": 1,
+    "Quota Dispatch Tree": 2,
+    "n8n SHE bridge": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "Foresight Evidence Spine": 1,
+    "quota-usage-series-refresh": 1,
+    "Sweep Accountability": 2,
+    "RECON INTEL discovery": 1,
+    "PR evidence evaluation": 1,
     "telemetry-ingest": 1,
     "termux smoke": 1,
-    "Sweep Accountability": 1,
     "CellCog review": 1,
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1
+    "hitl-control-plane-verify": 1,
+    "quota-served-probe": 1,
+    "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 18,
-  "in_progress": 20
+  "queued": 24,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -119,12 +124,12 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 4,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
+  "explicit_total": 6,
   "default_t4": 35,
   "unmatched": 0,
   "ancient_excluded": 10,

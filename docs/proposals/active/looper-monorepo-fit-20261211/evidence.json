@@ -1,0 +1,411 @@
+{
+  "schema": "delphi-evidence-set/v1",
+  "artifact": {
+    "kind": "file",
+    "ref": "docs/proposals/active/looper-monorepo-fit-20261211/brief.json",
+    "repo": "timerloggedout-spec/termux-monorepo",
+    "subject": "Looper fit evaluation"
+  },
+  "assembled_at": "2026-12-11T19:12:23Z",
+  "fresh_until": "2026-12-11T19:27:23Z",
+  "assembly_method": "Manual research record: requested Looper fork pages, pinned MonoRepo source snapshot, completed 12-lane synthesis, and roster review map. This is not a live provider run.",
+  "items": [
+    {
+      "claim": "looper.arch",
+      "value": "The requested README describes a local looperd daemon and looper CLI; planner/reviewer/fixer/worker handoffs use forge issues, pull requests, labels, reviews, and assignees, with per-role Git worktrees. Polling is default; webhook discovery is optional. These are documented upstream behaviors, not MonoRepo integration evidence.",
+      "provenance": {
+        "source": "requested-looper-fork",
+        "path": "https://github.com/timerloggedout-spec/looper_fork/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/looper-upstream.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "0136b8042dbbbddb5bdc859c03989b623546414c3f58561ee79b2d378512ceff"
+    },
+    {
+      "claim": "looper.platform",
+      "value": "The installation guide lists macOS darwin-arm64 and Linux linux-amd64/linux-arm64 targets, requires Git and gh for GitHub projects, and documents Go 1.22 for source development. It says Linux daemon supervision/systemd is not implemented. Android/Termux are not named, so support remains undocumented; Linux arm64 is not evidence of Android support.",
+      "provenance": {
+        "source": "requested-looper-fork",
+        "path": "https://github.com/timerloggedout-spec/looper_fork/blob/main/docs/installation.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/looper-upstream.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "e8e8df9748067a407c82e9ffff8aa712962c2ea64b2c883fa57ae31d748666cf"
+    },
+    {
+      "claim": "repo.queue",
+      "value": "The BRR→QUE/QDesk contract makes BRR an observer/intake producer and names the existing qdesk-self-repair cycle as the sole recurring execution owner. Findings enter existing QUE ranking, auto-claim, lease/reclaim, escalation, and Desk surfaces; a second queue, scheduler, claim system, rank algorithm, or promotion engine is explicitly rejected.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/BRR-QUE-QDESK-INTEGRATION.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "4932ead0f1ec56cf417f022ab52b730a434b615c2a60cf5ac340dab31569fc67"
+    },
+    {
+      "claim": "repo.sie",
+      "value": "qdesk-self-repair.yml is a scheduled three-hour SIE⇒Desk QUE cycle (cron 41 */3 * * *), running observe/promote/learn work on hosted Ubuntu with QDesk/QUE controls. It is the existing recurring self-repair loop.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/workflows/qdesk-self-repair.yml",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "5d12a3d4fc732573bc63269e4a39e44fbefcc20a1e7aa1040182375185a8c825"
+    },
+    {
+      "claim": "repo.termux_bridge",
+      "value": "termux-remote-exec.yml is dispatch-only and owner-only; it runs a supplied command on a Termux device through a live Pinggy TCP tunnel. This is an explicit remote bridge, not a resident service or evidence that Looper runs on Termux.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/workflows/termux-remote-exec.yml",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "3ec6f513aba3b90ddae83d3b3c22a68744cc54e1e10288b7f07fc376c5af410f"
+    },
+    {
+      "claim": "repo.termux_smoke",
+      "value": "termux-smoke.yml runs on GitHub-hosted ubuntu-latest and executes repo smoke/unit tests; its comments distinguish intended on-device commands from the hosted workflow runner. A green hosted run is not Android runtime verification.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/workflows/termux-smoke.yml",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "067650976a8e5bbad3ffd1058e044e75a0e529b1b2caad2403a665354a51b19d"
+    },
+    {
+      "claim": "repo.issue_template",
+      "value": "ISSUE-TEMPLATE-DISPATCH.md defines a filing as dispatch only through QUE admission. Admission gates the existing route and its queue tier/after/chain/flow checks; raw fan-out is prohibited and the queue issue remains queued when deferred.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/ISSUE-TEMPLATE-DISPATCH.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "b442a952c66783017b72751349007c63bd5ce2355db02b1dd0234e8d2145f1cb"
+    },
+    {
+      "claim": "repo.brain",
+      "value": "The root Brain card defines a seven-stage provider-neutral reasoning kernel. It does not execute tools, persist memory, own policy, schedule work, or promote changes; QUE/QDesk owns admission/lifecycle and existing dispatch/provider/evidence systems remain canonical.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/icm/objects/operations/brain-kernel.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "c2f2b0c07521e5b4e013d102928a3cc422c435af270c7b832b6a9f6784e0b7c8"
+    },
+    {
+      "claim": "repo.mosaic",
+      "value": "MOSAIC is a pure deterministic methodology-intelligence specialist returning PromotionCandidate/Hold/Revise recommendations. It does not call GitHub or models, dispatch experiments, mutate proposal state, merge, deploy, or promote; the production host route is not wired.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/icm/objects/operations/mosaic-brain.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "82c571152309b1225253483f9e7c4130ebdf5ab2e4011294f9d627553533fc70"
+    },
+    {
+      "claim": "repo.doe",
+      "value": "DOE-FAMILY.md defines DoE as a family of experiment-design campaigns and states MVT is one member, not the whole. Campaign admission/design state is distinct from execution evidence.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/DOE-FAMILY.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "abc77f67099080770100ab85957f94af984d98a205d7a8470603bb3cf0c471ff"
+    },
+    {
+      "claim": "repo.claude",
+      "value": "Root CLAUDE.md routes DoE and thinking-style comparisons through FLY-021 and says existing Scout, Mesh, provider registry, quota/admission/routing, EXPERIMENT, Brain, QUE, and promotion authorities remain in force. It also calls the repository's LOOPS.md process a bounded Observe/Choose/Act/Verify/Record/Repeat cycle, distinct from upstream Looper.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/CLAUDE.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "31b6cabf6dbbd4516aa54dfd1eb7a6887392c87847ae9f84cd5169b0dc02a66b"
+    },
+    {
+      "claim": "repo.templates",
+      "value": "refTemplates is organized as metadata categories with live custom pins under smods; its hooks require source inventory and dual-gate handling. refTemplates-eval runs strict inventory/scoring on hosted Ubuntu for repo changes, schedules, or manual dispatch. These are catalog/validation surfaces, not Looper worker dispatch.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/REFTEMPLATES-WORKFLOW-HOOKS.md",
+        "related_sources": [
+          "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/workflows/refTemplates-eval.yml",
+          "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/refTemplates/00_Index/README.md"
+        ],
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "95ed2ee88886dc109501bc7cd45f296092045d60994ec5c364316ee883a0957d"
+    },
+    {
+      "claim": "repo.temporal",
+      "value": "TEMPORAL-MIGRATION.md places fleet work in GitHub Actions per-engagement runs, with a six-hour job cap and artifacts/repo records instead of a standing queryable endpoint between engagements. Temporal is a distinct workflow capability, not an inference that Looper is a substitute.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/TEMPORAL-MIGRATION.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "73ac225bab07bcd765191a2008a5d55e486a2d4a2ec4b4d751144eece8c0db5c"
+    },
+    {
+      "claim": "repo.bifrost",
+      "value": "The integration graph marks Bifrost as evaluation rather than live_verified; its contract requires mocker/benchmark evidence and dual-gate plus recorded results before promotion. Bifrost is an inference-gateway evaluation, separate from Looper's repository coordination loop.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/INTEGRATION-GRAPH-MATRIX.md",
+        "related_sources": [
+          "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/ROUTING-ORCHESTRATION-MAP.md"
+        ],
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "270ccbed748796920dafd5bddf8c794718eb7b3ff85cbdf896aebf322face602"
+    },
+    {
+      "claim": "repo.platform201",
+      "value": "PLATFORM201-BLUEPRINT-ADAPTATION-PLAN.md is explicitly PLAN ONLY and says no deployment or payload change is authorized by that plan; it does not establish a Looper hosting surface.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/PLATFORM201-BLUEPRINT-ADAPTATION-PLAN.md",
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "460ab37904325e7dbf19e18dd539e75fe1da1715e392b60fab1acf7a9d964086"
+    },
+    {
+      "claim": "research.reference_class",
+      "value": "The completed synthesis covers all 12 registered research lanes and identifies explicit workflow boundaries, validation paths, configuration/provenance/artifact organization, and platform assumptions as comparison lenses. It explicitly says these patterns do not establish Looper integration, compatibility, or Termux support.",
+      "provenance": {
+        "source": "task-research-synthesis",
+        "path": "docs/proposals/active/looper-monorepo-fit-20261211/research/synthesis.md",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/proposals/active/looper-monorepo-fit-20261211/research/synthesis.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "ed2017bcba80f2f27e32647fe3ad78eb71639d4814b20743199d38d3a8e262a0"
+    },
+    {
+      "claim": "repo.fly049",
+      "value": "At source snapshot cc22f9f3dd11346087b2ba02c53ee74a089ab970, FLY-049 has seven participants and six genesis requests; muse-vm added the first read/cadence receipt and watcher leg. Reviewer ACKs from RECON, Q, QDeskOversights+fold, ExperimentsLab, and ez88o3 remain pending, so Registry status stays proposed.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/flywheel-comms/REGISTRY.json",
+        "related_sources": [
+          "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/docs/ops/flywheel-comms/channels/looper-monorepo-fit.jsonl"
+        ],
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "1b5a8b926b3401dfb9aaa1dd1b303280a1bc753bc110c25034596597ed4859fa"
+    },
+    {
+      "claim": "roster.review_map",
+      "value": "Prior Agent Directory review supports RECON for source/template mapping, Q for Actions event-boundary review, QDeskOversights+fold for queue/DoE routing, ExperimentsLab for DoE design, and ez88o3 for FLY governance. Q is the best-supported trigger reviewer, but direct Issue Template authorship is unverified; the map distinguishes reviewer fit from authorship evidence.",
+      "provenance": {
+        "source": "prior-agent-directory-review",
+        "path": "docs/proposals/active/looper-monorepo-fit-20261211/research/roster-review-map.md",
+        "url": "https://github.com/timerloggedout-spec/termux-monorepo/blob/master/docs/proposals/active/looper-monorepo-fit-20261211/research/roster-review-map.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "97644cb5022870f05d358c90179ff1333627e3378439242e5dc139bcf9650434"
+    },
+    {
+      "claim": "repo.delphi",
+      "value": "delphi-generate.yml accepts brief_path, evidence_path, proposal_id, and pass_mode; pass mode runs the Oracle cycle, uploads artifacts, and never commits. With no implementation results, implementation/evidence equalization/round 2/calibration are specified_not_run. The separate delphi-rfp.yml is the free-tier surface bidding form.",
+      "provenance": {
+        "source": "github-blob",
+        "path": "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/workflows/delphi-generate.yml",
+        "related_sources": [
+          "https://github.com/timerloggedout-spec/termux-monorepo/blob/cc22f9f3dd11346087b2ba02c53ee74a089ab970/.github/ISSUE_TEMPLATE/delphi-rfp.yml"
+        ],
+        "commit": "cc22f9f3dd11346087b2ba02c53ee74a089ab970",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "6b899988ce53e1ab469e727e659186e578d6fdbaf6acaa9f564e2d37454d271a"
+    },
+    {
+      "claim": "task.no_deadline",
+      "value": "The current task brief supplies no calendar due date; this pass assigns no fixed deadline and includes no implementation run.",
+      "provenance": {
+        "source": "task-brief",
+        "path": "task/current-request",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "364ff32f242b90d1e58db7d946c5b73766b6387ef6314068b10d943971cb7f39"
+    },
+    {
+      "claim": "research.jogyo",
+      "value": "The My-Jogyo lane documents a notebook-centric marker-structured flow with planning, execution, review, and reporting roles, two completion gates, and a single canonical notebook writer. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/Yeachan-Heo/My-Jogyo/blob/HEAD/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/01-jogyo-research-lab.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "697d8c80336b0f2ce9f35444df0a5ae69aae353c21be4945850d3e8c5daf916c"
+    },
+    {
+      "claim": "research.docxology",
+      "value": "The docxology lane documents two-layer infrastructure/project dependency direction and a staged build/publish pipeline, distinguishing routine CI from manual hardening/coverage. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/docxology/template/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/02-docxology-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "12ae40f1107331b374577620ce9101e7b1eee7a949230a1bdff3799054fe5086"
+    },
+    {
+      "claim": "research.yy",
+      "value": "The yy lane documents separated code/data/notes/workflow/paper areas, a Snakemake analysis-to-paper flow via Make, dry-run checks, and an explicit uv/lockfile reproducibility choice. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/yy/project-template/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/03-yy-project-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "9f2a00951a8e3558a69e2962469c920168943c1e87e51ff4daf4194ad1fa4ec4"
+    },
+    {
+      "claim": "research.buoyancy99",
+      "value": "The buoyancy99 lane documents algorithms/datasets/experiments separation, configuration-driven Hydra task entrypoints, and Slurm/W&B assumptions. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/buoyancy99/research-template/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/04-buoyancy99-research-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "a30bafba5ebfbb24d05d0062571c116f0bf7e291eb68b7b06a137bd1d8e0ef6a"
+    },
+    {
+      "claim": "research.yp_edu",
+      "value": "The yp-edu lane documents reusable package code separated from experiment scripts/configs, designated research-state/generated-result locations, Slurm recipes, and Ubuntu/Python CI. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/yp-edu/research-project-template/",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/05-yp-edu-research-project-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "a4cdaeb19efec73fd80c2f2ac701f1b07b1e65b6ffd98f4440e8887c57a03c99"
+    },
+    {
+      "claim": "research.seunghyukoh",
+      "value": "The seunghyukoh lane documents a UV workspace with evaluation and SFT packages, setup confirmation/secret-safety guidance, and separate training versus benchmark activities. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/seunghyukoh/research-template",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/06-seunghyukoh-research-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "048096d967912984283f9bd50d23453341edcb30335a6cc41e353e58f4b8d5f8"
+    },
+    {
+      "claim": "research.irudik",
+      "value": "The irudik lane documents shared AGENTS.md rules with assistant-specific wrappers, risk-scaled review, explicit manuscript/result authority, and Make-based build/check sequencing. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/irudik/repo-template",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/07-irudik-repo-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "6c4b0e4deb38f6417c761e92be834d1c426b6b30c7c0a4290517f833456f2f0a"
+    },
+    {
+      "claim": "research.jdingel",
+      "value": "The jdingel lane documents task-oriented Make/Git research infrastructure with replicability/portability criteria, task-level rebuild and output comparison, and Unix/Linux/macOS assumptions. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/jdingel/projecttemplate/",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/08-jdingel-projecttemplate.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "cc855fadd090eb675f348eb4d8b61d6f63e2ac5364b28b5feb51095f03688bdb"
+    },
+    {
+      "claim": "research.3rdcore",
+      "value": "The 3rdCore lane documents Lightning/Hydra module boundaries, config overrides/multirun and a Slurm option, with Ubuntu/Python pytest CI. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/3rdCore/Research_Project_Template/",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/09-3rdcore-research-project-template.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "4064cf251eea3258de3a434eeca1d63b5601704605fce96c3eab88ed74b10698"
+    },
+    {
+      "claim": "research.dicklesworthstone",
+      "value": "The agentic-flywheel lane distinguishes planning from persistent execution coordination and documents manifest metadata, task ownership, agent communication, file reservations, and apt-get/Debian/Ubuntu assumptions. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/Dicklesworthstone/agentic_coding_flywheel_setup/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/10-dicklesworthstone-agentic-flywheel.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "478c9ae85a62d7c3afc9e1f4f20906c503d713861d732b5d883a3173255545b2"
+    },
+    {
+      "claim": "research.opencode",
+      "value": "The OpenCode Research Papers lane documents an AI-callable plugin tool with typed inputs, filtering, merge/deduplication, and fallback; an OpenCode 2.0 API compatibility question remains open. This is a source pattern, not Looper compatibility evidence.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/saim-x/opencode-research-papers/",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/11-opencode-research-papers.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "a35b3f900ee045ac8cbcc3efeb44eabf9b5c37d6975a3927aa5b9055e18e7308"
+    },
+    {
+      "claim": "research.cactus_needle",
+      "value": "The Cactus/Needle lane treats the Needle README as a migration pointer; successor sources distinguish one-turn call proposals from managed execution loops and describe local fine-tuning/export and platform requirements. Successor details are not projected onto historical Needle versions.",
+      "provenance": {
+        "source": "research-lane",
+        "path": "https://github.com/cactus-compute/needle/blob/main/README.md",
+        "research_note": "docs/proposals/active/looper-monorepo-fit-20261211/research/12-cactus-needle.md",
+        "observed_at": "2026-12-11T19:12:23Z"
+      },
+      "fresh_until": "2026-12-11T19:27:23Z",
+      "sha256": "f51587a79aeaa5d6fdb88128c84987d12231558d355084ea52fcb2866d041c62"
+    }
+  ],
+  "material": true
+}

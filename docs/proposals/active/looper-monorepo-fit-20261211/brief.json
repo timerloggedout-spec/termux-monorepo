@@ -1,0 +1,182 @@
+{
+  "id": "looper-monorepo-fit-20261211",
+  "title": "Looper fit in the Termux MonoRepo: authority-preserving comparison",
+  "priority": "P2",
+  "kind": "architecture comparison and bounded pilot design",
+  "surface": "GitHub Actions, Termux control plane, FLY/A2A, QUE/QDesk, SIE, DoE, Brain/MOSAIC, refTemplates/CLAUDE.md, BiFrost, Temporal, Platform201, and upstream Looper",
+  "related_issues": [],
+  "related_prs": [],
+  "item_prefix": "LOOPER",
+  "require_plan": true,
+  "deadline": "No fixed date assigned; this pass includes no implementation run",
+  "deadline_evidence_refs": ["task.no_deadline"],
+  "eligibility_gate": "This pass generates research proposals only. Preserve existing admission, ranking, queue, lease, provider/model routing, quota, promotion, and Termux control-plane authorities. Keep Termux mostly offline. Do not use Linux arm64 as evidence of Android/Termux support. Any runtime comparison stays isolated from production; require exact provider/model/instance and current zero-cost entitlement proof before live calls, otherwise use frozen fixtures and record the run as not executed.",
+  "executive_request": "Compare three Looper fit patterns against the current MonoRepo source contracts. Keep Looper out of production dispatch and the Termux control plane; identify the safest next evidence step and the gates for any later implementation.",
+  "summary_points": [
+    {
+      "text": "The requested Looper fork documents a local `looperd` daemon and `looper` CLI, with planner/reviewer/fixer/worker handoffs mediated by forge issues and labels and role-specific Git worktrees; polling is the default.",
+      "evidence_refs": ["looper.arch"]
+    },
+    {
+      "text": "The installation guide lists macOS arm64 and Linux amd64/arm64 targets. Android and Termux are not named, so Android/Termux support remains undocumented; Linux arm64 is a distinct target.",
+      "evidence_refs": ["looper.platform"]
+    },
+    {
+      "text": "The MonoRepo queue contract assigns admission and lifecycle to QUE/QDesk and reuses existing ranking, auto-claim, lease/reclaim, escalation, and Desk surfaces; it rejects a second queue, scheduler, ranker, or promotion engine.",
+      "evidence_refs": ["repo.queue"]
+    },
+    {
+      "text": "The repository's issue-template contract treats a filing as dispatch only through QUE admission; admission gates existing routes and does not replace them or spawn raw work.",
+      "evidence_refs": ["repo.issue_template"]
+    },
+    {
+      "text": "Termux remote execution is owner-only `workflow_dispatch` over a live tunnel, while `termux-smoke` runs on hosted Ubuntu; neither establishes a resident Looper daemon on Android.",
+      "evidence_refs": ["repo.termux_bridge", "repo.termux_smoke"]
+    },
+    {
+      "text": "The SIE/QDesk self-repair workflow is a single scheduled three-hour observe/promote/learn cycle; a second poller could duplicate cadence and authority.",
+      "evidence_refs": ["repo.sie"]
+    },
+    {
+      "text": "Root Brain is a reasoning kernel, not a tool executor, scheduler, policy owner, memory writer, or promotion authority; QUE/QDesk retains admission and lifecycle ownership.",
+      "evidence_refs": ["repo.brain"]
+    },
+    {
+      "text": "MOSAIC returns an advisory PromotionCandidate/Hold/Revise result and does not dispatch experiments or mutate proposal state; its production host route is not yet wired.",
+      "evidence_refs": ["repo.mosaic"]
+    },
+    {
+      "text": "DoE is a family and MVT is one member. Any Looper routing comparison must keep manager version, provider/model/instance, policy, and route-share as separate design factors; a proposal is not run evidence.",
+      "evidence_refs": ["repo.doe", "repo.claude"]
+    },
+    {
+      "text": "Root `CLAUDE.md` routes work through registered governance and FLY channels and distinguishes the repository's bounded LOOPS.md cycle from upstream Looper; reference templates are metadata/evaluation inputs, not dispatch authority.",
+      "evidence_refs": ["repo.claude", "repo.templates"]
+    },
+    {
+      "text": "The 12 completed reference-template research lanes identify workflow-boundary, validation, provenance/configuration, and platform-assumption patterns as comparison lenses; their findings establish no Looper interoperability or Termux support.",
+      "evidence_refs": ["research.reference_class"]
+    },
+    {
+      "text": "Temporal is documented as an Actions-hosted per-engagement capability with a six-hour job limit and no standing endpoint between engagements; this is a different execution shape from Looper's local polling daemon.",
+      "evidence_refs": ["repo.temporal", "looper.arch"]
+    },
+    {
+      "text": "Bifrost remains an evaluation candidate, not live_verified, and requires dual-gate plus recorded results before promotion; it is a separate inference-gateway question.",
+      "evidence_refs": ["repo.bifrost"]
+    },
+    {
+      "text": "The Platform201 adaptation plan is plan-only and authorizes no deployment or payload change; it does not establish a Looper hosting target.",
+      "evidence_refs": ["repo.platform201"]
+    },
+    {
+      "text": "FLY-049 has seven participants; muse-vm supplied the first read/cadence receipt and watcher leg, while five reviewer ACKs remain pending, so Registry status remains proposed.",
+      "evidence_refs": ["repo.fly049"]
+    },
+    {
+      "text": "The roster's best-fit reviewers are RECON for source/template mapping, Q for Actions event boundaries, QDeskOversights+fold for queue/DoE routing, ExperimentsLab for DoE design, and ez88o3 for FLY governance; no Issue Template authorship is verified.",
+      "evidence_refs": ["roster.review_map"]
+    },
+    {
+      "text": "The relevant Delphi route is manual `delphi-generate` pass mode with brief/evidence inputs; without implementation-result files, implementation, evidence equalization, round 2, and calibration are recorded `specified_not_run`. The free-tier RFP issue form is a separate surface.",
+      "evidence_refs": ["repo.delphi"]
+    },
+    {
+      "text": "No calendar deadline was supplied for this comparison; no fixed due date is assigned.",
+      "evidence_refs": ["task.no_deadline"]
+    }
+  ],
+  "variants": [
+    {
+      "suffix": "hold",
+      "concept": "Evidence-only control: preserve existing authorities",
+      "title": "Looper fit — evidence-only control",
+      "executive_request": "Maintain the current MonoRepo queue, Actions, routing, and Termux boundaries. Use Looper as a documented comparison target only; publish a source-backed fit/gap decision and acceptance rubric without creating a Looper runtime integration.",
+      "items": [
+        {"item": "Authority and trigger map", "state": "proposed", "evidence": "Exact source paths identify each current trigger, admission gate, scheduler, queue owner, and promotion gate; no behavior changes."},
+        {"item": "Looper fit-gap register", "state": "proposed", "evidence": "Each documented Looper capability maps to a current owner, a safe non-overlap, or an explicit unresolved gap; Android/Termux stays unknown."},
+        {"item": "Evaluation acceptance rubric", "state": "proposed", "evidence": "Freeze observable outcomes for worktree isolation, issue/label transitions, retry behavior, provenance, and validation before any runtime trial."},
+        {"item": "Decision record", "state": "proposed", "evidence": "Compare hold, isolated shadow, and later adapter paths; record route-share as zero and preserve all existing authorities."}
+      ],
+      "plan": {
+        "steps": [
+          "Pin the MonoRepo source snapshot and current Looper README/installation findings in the proposal evidence set.",
+          "Map Looper's local polling, issue/label, role, and worktree model against Actions, FLY/A2A, QUE/QDesk, SIE, Brain/MOSAIC, DoE, templates, Temporal, BiFrost, and Platform201.",
+          "Use the 12 reference-template lanes as validation, provenance, configuration, artifact, and environment questions rather than compatibility evidence.",
+          "Publish the fit/gap decision and stop at research; revisit only when a bounded, supported-host test is justified."
+        ],
+        "risks": [
+          "Documentation-only comparison cannot establish actual Looper runtime behavior or performance.",
+          "The fork's Linux target list does not resolve Android/Termux compatibility.",
+          "A no-runtime conclusion may defer useful worker experiments until an isolated test host is available."
+        ],
+        "alternatives": [
+          "Run a supported-Linux isolated shadow test against a synthetic repository.",
+          "Design a later QUE-owned adapter only after a successful isolated shadow test."
+        ]
+      }
+    },
+    {
+      "suffix": "linux-shadow",
+      "concept": "Isolated Linux shadow: measure Looper on a synthetic test repository",
+      "title": "Looper fit — isolated Linux shadow",
+      "executive_request": "After the evidence-only baseline, run one bounded Looper cycle on a supported Linux host against a separate synthetic test repository. Capture logs, worktree state, and issue/label receipts; keep production route-share at zero and do not run on Termux.",
+      "items": [
+        {"item": "Supported-host and fixture gate", "state": "proposed", "evidence": "Use only a documented `linux-amd64` host and a separate synthetic repository; record version, permissions, and clean starting state."},
+        {"item": "Single Looper lifecycle trace", "state": "proposed", "evidence": "Capture planner/reviewer/fixer/worker transitions, worktree boundaries, polling observations, and final artifact hashes for one frozen fixture."},
+        {"item": "Matched-control comparison", "state": "proposed", "evidence": "Replay the same fixture against the existing authority contract; compare completion, retries, duplicate work, and evidence retention."},
+        {"item": "Zero-cost and no-route gate", "state": "proposed", "evidence": "Require current zero-cost entitlement proof bound to provider/model/instance; if absent, use offline fixtures and record execution as not run; production route-share stays zero."}
+      ],
+      "plan": {
+        "steps": [
+          "Select a supported Linux `linux-amd64` host and an isolated synthetic forge repository; do not connect the test to Termux or production issues.",
+          "Use least-privilege credentials scoped only to that test repository; record exact Looper version, config, and test fixture hash.",
+          "Run one bounded role cycle and save daemon/CLI output, worktree state, label transitions, and generated artifacts.",
+          "Replay the same scenario through a frozen control trace and compare retries, duplicate effects, validation, and provenance.",
+          "Proceed to a queue-adapter design only if the shadow proves clean boundaries and all zero-cost and permission gates pass; otherwise park with the reason recorded."
+        ],
+        "risks": [
+          "Linux host results do not establish Android/Termux compatibility.",
+          "Looper writes issue and label state even in a test forge; permissions and repository separation must be exact.",
+          "The documented Linux daemon is not supervised by systemd and may not fit a persistent automation contract without additional lifecycle design.",
+          "A live model call without current zero-cost proof could consume quota or incur spend; use fixtures instead."
+        ],
+        "alternatives": [
+          "Keep the evidence-only control and do not install Looper.",
+          "If the isolated proof succeeds, design a QUE-owned adapter rather than granting Looper a second queue."
+        ]
+      }
+    },
+    {
+      "suffix": "qdesk-adapter",
+      "concept": "Conditional QDesk-owned adapter: leased work only, after shadow proof",
+      "title": "Looper fit — conditional QDesk-owned adapter",
+      "executive_request": "Design a future adapter only after the isolated shadow passes. QUE/QDesk remains the only admission, ranking, claim, lease, escalation, and lifecycle authority; Looper receives a bounded leased work item and returns an advisory result or reviewable change, never a merge or promotion decision.",
+      "items": [
+        {"item": "Claim-to-worker contract", "state": "proposed", "evidence": "Specify an idempotent handoff from an existing QUE claim/lease to one Looper worktree; preserve current issue and queue ownership."},
+        {"item": "Namespaced state and recovery", "state": "proposed", "evidence": "Define label namespace, task identity, lease expiry, retry, duplicate suppression, and recovery behavior without adding a second scheduler."},
+        {"item": "Advisory result return", "state": "proposed", "evidence": "Return logs, artifacts, and a reviewable patch to existing Desk/QDesk surfaces; exact-head CI and independent review remain required."},
+        {"item": "Zero-share promotion gate", "state": "proposed", "evidence": "Keep production route-share at zero until separate DoE admission, routing/quota proof, independent verification, and owner promotion gates are satisfied."}
+      ],
+      "plan": {
+        "steps": [
+          "Treat this as a design-only follow-on; require a clean isolated Linux shadow result before writing adapter code.",
+          "Define the source event, QUE claim/lease identity, Looper worktree identity, idempotency key, lease timeout, and terminal receipt mapping.",
+          "Route output back as an advisory artifact or reviewable patch; keep QUE/QDesk, DoE, exact-head CI, and owner promotion as the authorities.",
+          "Run a no-production synthetic replay to test duplicate delivery, runner loss, lease expiry, retries, cancellation, and evidence retention.",
+          "Submit any implementation through the normal proposal/PR gates; change route-share only through a separately designed and evidenced DoE campaign."
+        ],
+        "risks": [
+          "Two issue/label state machines can diverge or both claim lifecycle ownership.",
+          "A Looper poller can outlive or bypass the QUE lease unless cancellation and lease fencing are proven.",
+          "The adapter can alter production routing, quota, or promotion indirectly unless writes are strictly scoped and audited.",
+          "Android/Termux support remains unresolved and must not be inferred from Linux arm64 packages."
+        ],
+        "alternatives": [
+          "Use the evidence-only control if no supported host or isolated repo is available.",
+          "Use only a bounded Linux shadow if queue-state mapping adds more risk than value."
+        ]
+      }
+    }
+  ]
+}

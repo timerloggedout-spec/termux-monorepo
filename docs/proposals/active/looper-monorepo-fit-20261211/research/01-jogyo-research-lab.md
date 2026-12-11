@@ -1,0 +1,23 @@
+# Jogyo research-lab reference: architecture facts for Looper evaluation
+
+**Upstream:** [Yeachan-Heo/My-Jogyo](https://github.com/Yeachan-Heo/My-Jogyo)\
+**Scope:** Source research only. The findings below describe repository documentation, not verified runtime behavior or a recommendation to adopt it.
+
+## Findings
+
+1. **The documented product separates planning, execution, review, and report writing into named agents.** README describes Gyoshu as planning/orchestration, Jogyo as Python experiment execution, Baksa as adversarial reviewer/trust scoring, and Paper Writer as converting findings to narrative reports. **Evidence:** “The Cast” table. [README.md](https://github.com/Yeachan-Heo/My-Jogyo/blob/HEAD/README.md) — *Yeachan-Heo/My-Jogyo — README.md*. **Bounded Looper implication:** This is a useful comparison axis for whether Looper evaluation should assess distinct workflow responsibilities; it does not establish Looper can integrate with those agents or that MonoRepo needs them.
+
+2. **The README documents a goal-to-notebook workflow with structured textual markers and generated reports.** It says Gyoshu plans objectives/hypotheses, Jogyo runs Python using markers such as `[OBJECTIVE]`, `[HYPOTHESIS]`, `[METRIC]`, `[FINDING]`, and `[CONCLUSION]`, experiments are captured in `.ipynb`, and Paper Writer produces a narrative report. **Evidence:** “How Research Works,” “Output Markers,” and project structure. [README.md](https://github.com/Yeachan-Heo/My-Jogyo/blob/HEAD/README.md) — *Yeachan-Heo/My-Jogyo — README.md*. **Bounded implication:** Compare Looper’s own evaluation artifacts and observability against this explicit structured-output model; no equivalence or direct compatibility is documented.
+
+3. **The architecture document makes notebooks the stated source of truth and treats runtime data separately from durable artifacts.** Metadata, run history, and status are described as notebook YAML frontmatter; notebooks/reports are durable Git-tracked assets, while locks, sockets, and temporary runtime metadata live in OS temp locations. **Evidence:** “Core Principles,” “Durable Assets,” “Ephemeral Data,” and “Metadata Schema.” [ARCHITECTURE.md](https://github.com/Yeachan-Heo/My-Jogyo/blob/main/ARCHITECTURE.md) — *Gyoshu Architecture: Notebook-Centric Design*. **Bounded implication:** This suggests evaluating Looper/MonoRepo’s state persistence, artifact boundaries, and portability as separate questions. It does not show MonoRepo uses notebooks or that this filesystem convention is suitable there.
+
+4. **The parallel-protocol document specifies staged worker outputs and a single canonical notebook writer.** Workers are instructed to write candidate results to staging; the main session waits at a barrier, selects candidates, and commits selected cells/artifacts. It describes isolation and consistency as benefits. **Evidence:** “Core Invariant,” CandidateResult schema, and execute/complete/barrier/commit flow. [parallel-protocol.md](https://github.com/Yeachan-Heo/My-Jogyo/blob/main/docs/parallel-protocol.md) — *docs/parallel-protocol.md*. **Bounded implication:** A potential evaluation dimension for Looper is whether its workflows need staged outputs, deterministic selection, and single-writer commits. The protocol page documents a design, not proven implementation or Looper wiring.
+
+5. **README describes two completion gates and evidence requirements for verified findings.** SUCCESS is described as requiring both evidence quality (“Trust Gate”) and goal achievement (“Goal Gate”); finding claims without confidence intervals and effect sizes are downgraded, and ML standards include baselines and cross-validation. **Evidence:** Features, Finding Gating Rule, and Quality Standards. [README.md](https://github.com/Yeachan-Heo/My-Jogyo/blob/HEAD/README.md) — *Yeachan-Heo/My-Jogyo — README.md*. **Bounded implication:** Looper evaluation can distinguish evidence-quality checks from goal-completion checks when comparing workflow semantics; these are claims in upstream documentation, not evidence of Looper support or measured efficacy.
+
+## Meaningful unknowns
+
+- These sources document intended architecture and workflows; they do not independently verify implementation status, test coverage, reliability, or actual execution outcomes.
+- No reviewed source establishes Looper compatibility, production wiring into Termux MonoRepo, or Android/Termux support.
+- The sources do not establish whether MonoRepo needs or can host Jupyter notebooks, Python REPL sessions, MCP tools, OS-temp runtime directories, or the described multi-worker protocol.
+- The README’s use of “reproducible” is a stated project feature; the reviewed pages do not provide empirical reproducibility measurements.

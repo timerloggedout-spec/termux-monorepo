@@ -2,7 +2,7 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-10T20:54:57Z` UTC  
+**Generated:** `2026-12-11T23:30:24Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
 **Count:** 349 docs-lane branch(es)
@@ -347,7 +347,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/tribute-phase2-batch2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tribute-phase2-batch2) | `e3561b93b638` | — | — | orphan lane |
 | [`docs/tso001-closeout-20261203-r2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tso001-closeout-20261203-r2) | `cf1d1af23c8b` | — | — | orphan lane |
 | [`docs/tso001-merge-receipt-20261203`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/tso001-merge-receipt-20261203) | `23f70d399450` | — | `ChatGPT` | registered; no open PR |
-| [`docs/ui-surface-version-lane-map`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ui-surface-version-lane-map) | `dc4800a2ce58` | [#2978](https://github.com/timerloggedout-spec/termux-monorepo/pull/2978)→`master` (draft) | — | PR without registry link |
+| [`docs/ui-surface-version-lane-map`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ui-surface-version-lane-map) | `4482c72b431f` | [#2978](https://github.com/timerloggedout-spec/termux-monorepo/pull/2978)→`master` (draft) | — | PR without registry link |
 | [`docs/understudy-provisioned-2026-11-17`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/understudy-provisioned-2026-11-17) | `7f20016bbdc2` | — | — | orphan lane |
 | [`docs/vercel-alternatives-failover-plan`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/vercel-alternatives-failover-plan) | `d2a830738ca1` | [#4084](https://github.com/timerloggedout-spec/termux-monorepo/pull/4084)→`master` (draft) | — | PR without registry link |
 | [`docs/visual-architecture-versioning`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/visual-architecture-versioning) | `e48109e159ed` | [#4085](https://github.com/timerloggedout-spec/termux-monorepo/pull/4085)→`master` | — | PR without registry link |

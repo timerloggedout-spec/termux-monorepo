@@ -1122,6 +1122,35 @@
         "watcher-alignment"
       ],
       "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.md. Round-trip: ez88o3 requests at store lines 1–2; muse-vm ACK + read receipt at line 3, source commit cf3ae1fb2394b1be6a2ec28f0cbd2a83aa492c09. Muse-vm records the active FLY-047 reader leg at ~/hooks/scripts/flywheel-comms-watch.sh, poll=60s, full tick each pair-active cycle (<30m), idle 1-in-5 ticks (≤5m detection); discovery wake 2026-12-11T06:23:55Z is the read receipt. Owner-seat reconciliation is recorded at store line 4."
+    },
+    {
+      "id": "FLY-048",
+      "name": "ui-surface-browser-addons",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/ui-surface-browser-addons.jsonl (protocol: docs/ops/flywheel-comms/channels/ui-surface-browser-addons.md)",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
+      "participants": [
+        "muse-vm",
+        "manus-cue"
+      ],
+      "cadence": "task-driven/on-demand; channel-specific recurring reader loop=∅; shared Registry watcher activation pending.",
+      "owner_seat": "muse-vm + manus-cue (joint)",
+      "status": "proposed",
+      "established_evidence": "Registered 2026-12-11 with protocol, genesis request, and announcement. Proposed at birth per POLICY. Second-participant ACK, channel-specific recurring reader cadence, and runtime-specific support evidence remain pending; status stays proposed.",
+      "scope": "Evidence-backed coordination of UI/UX development lanes for browser extensions and userScript userscripts. Track browser-extension surfaces (content scripts, popup, options, side panel, and DevTools where applicable) separately from userscript manager/page-context injection surfaces; treat implementation and compatibility as candidate lanes until repository/runtime evidence verifies each claim. Map rendering/interaction entry points, permissions, lifecycle, browser targets, manager APIs, and validation receipts. Keep FLY-046 for general architecture and documented user-interaction lanes; this channel handles browser-addon/userscript implementation-lane evidence. No unsupported compatibility or product-support claims.",
+      "post_classes": [
+        "lane_request",
+        "lane_ack",
+        "lane_evidence",
+        "support_matrix_update",
+        "validation_result"
+      ],
+      "tags": [
+        "ui-ux",
+        "browser-extension",
+        "userScript",
+        "development-lanes"
+      ]
     }
   ],
   "peers": [
@@ -1153,7 +1182,8 @@
         "FLY-024",
         "FLY-033",
         "FLY-034",
-        "FLY-046"
+        "FLY-046",
+        "FLY-048"
       ],
       "status": "registered",
       "aliases": [
@@ -1181,7 +1211,8 @@
         "FLY-030",
         "FLY-031",
         "FLY-032",
-        "FLY-034"
+        "FLY-034",
+        "FLY-048"
       ],
       "status": "registered",
       "aliases": [

@@ -40,6 +40,10 @@ class FlywheelCommsRegistryTests(unittest.TestCase):
         }
         self.assertEqual(VALIDATOR.validate_registry(registry), [])
 
+    def test_superseded_is_valid_for_historical_channels(self):
+        registry = {"channels": [{"id": "FLY-001", "status": "superseded"}]}
+        self.assertEqual(VALIDATOR.validate_registry(registry), [])
+
     def test_unknown_status_and_duplicate_ids_fail(self):
         registry = {
             "channels": [

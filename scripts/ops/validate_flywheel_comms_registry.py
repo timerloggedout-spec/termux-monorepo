@@ -9,7 +9,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY = REPO_ROOT / "docs/ops/flywheel-comms/REGISTRY.json"
 VALID_CHANNEL_STATUSES = frozenset(
-    {"proposed", "mandatory", "established", "reserved", "retired"}
+    {"proposed", "mandatory", "established", "reserved", "retired", "superseded"}
 )
 
 

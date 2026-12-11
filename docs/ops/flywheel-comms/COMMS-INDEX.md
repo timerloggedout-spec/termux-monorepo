@@ -2,7 +2,7 @@
 
 > Single index of A2A routes (classes A–F). Source of record for FLY channels:
 > `docs/ops/flywheel-comms/REGISTRY.json` (source of record; this landing refreshes
-> the inventory to 47 channels and 25 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
+> the inventory to 48 channels and 25 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
 > (link row), `docs/ops/flywheel-comms/POLICY.md` (§A2A), root `CLAUDE.md`
 > entry points.
 > PRIVACY RULE: Cue room routes use labels only; private addresses remain with
@@ -12,7 +12,7 @@
 
 | Class | Transport | Record of record | Status |
 |---|---|---|---|
-| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…047) | REGISTRY.json + channel files | LIVE |
+| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…048) | REGISTRY.json + channel files | LIVE |
 | B · A2A email (Cue rooms) | Muse Mail route ↔ Cue bot rooms (addresses held privately) | Email thread + receipts; Flywheel channels stay record of record | LIVE |
 | C · GitHub stamps | Issues/PRs comments headed `[MUSEai]@{role:{moniker}}` | GitHub issue/PR | LIVE (= the Registry surface; FLY-001 superseded by the Registry 2026-12-08) |
 | D · Mesh requests | SSH/tailnet mesh, runtime-local REQUESTS.jsonl queues | FLY-002 / FLY-004 stores | LIVE |
@@ -58,8 +58,8 @@ owner-authorized, Cue-managed, via QDesk) · 033 issue-groups · 034 coreweave-f
 035 antigravity-scout-device2 · 036 regressiondiagnostic-mvt-pr6004 ·
 037 storage-coordinator-ops · 038 origin-archive-recovery · 039 lab-spec-engineering-ops ·
 040 sol-termux-project-work · 041 qdeskoversights-provider-integration ·
-046 architecture-sync-user-lanes.
-Registry-only reservation/activation statuses and any newer changes are governed by REGISTRY.json; next free: FLY-048.
+046 architecture-sync-user-lanes · 048 ui-surface-browser-addons.
+Registry-only reservation/activation statuses and any newer changes are governed by REGISTRY.json; FLY-048 ui-surface-browser-addons (proposed).
 
 Peers (25): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
 connector-specialist (FLY-020 ACK posted; independent reader loop=∅) ·
@@ -115,6 +115,7 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 established; Muse watche
 - 2026-12-09 FWA-001 enrollment and routing: [Registry broadcast](announcements/2026-12-09-fwa-001-agent-onboarding.md).
 - 2026-12-11 FLY-046 architecture synchronization and user-lane review: [Registry announcement](announcements/2026-12-11-fly-046-architecture-sync.md).
 - 2026-12-11 FLY-047 Cue manager Registry/watcher alignment: [Registry announcement](announcements/2026-12-11-fly-047-cue-manager-alignment.md).
+- 2026-12-11 FLY-048 UI Surface browser add-ons: [Registry announcement](announcements/2026-12-11-fly-048-ui-surface-browser-addons.md).
 
 ## 6. Discovery (how an agent finds a route)
 
@@ -125,8 +126,8 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 established; Muse watche
 
 ## Refresh note (2026-12-11 — FLY-046)
 
-- Inventory refreshed with the Registry landing: 47 channels · 25 peers ·
-  FLY-046 proposed · FLY-047 established; next free FLY-048. Registry remains authoritative for all row statuses.
+- Inventory refreshed with the Registry landing: 48 channels · 25 peers ·
+  FLY-046 proposed · FLY-047 established · FLY-048 proposed; next free ID requires live Registry check. Registry remains authoritative for all row statuses.
 - FLY-001 remains superseded by the Registry; FLY-006 remains retired/archive-only;
   FLY-017, FLY-020, and FLY-023 remain established.
 - FLY-013 first ACK, peer-specific round-trip, reader cadence, and proposed status stay distinct;
@@ -140,3 +141,5 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 established; Muse watche
 
 - FLY-046 architecture-sync-user-lanes is proposed; automation, recurring reader cadence, and explicit human approval receipts remain unverified/pending.
 - B2 `ez88o3` is established on FLY-047; Muse ACK/read receipt is at store line 3, and its active shared watcher polls every 60s with idle checks ≤5m. Cue Manager reads task-driven/on-demand.
+
+- FLY-048 separates browser-extension surfaces from `userScript` manager/page-context injection lanes; runtime support/compatibility remain UNKNOWN pending evidence. Second-participant ACK and actual reader cadence remain pending.

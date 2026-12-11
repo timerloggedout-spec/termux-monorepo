@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-10T19:45:09.774135Z`
+Observed: `2026-12-11T20:56:34.845193Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-12-10T19:45:09.774135Z`
 
 ## Changes since previous snapshot
 
-- **Added (2):** `milind-soni/OpenMausBot`, `timerloggedout-spec/OpenMausBot_fork`
-- **Removed (1):** `hpcarlos/hpcarlos-awesome`
-- **Provenance changed (3):** `frappe/gantt` (issue, starred → starred), `gravitee-io/gravitee-api-management` (issue, starred → starred), `timerloggedout-spec/termux-monorepo` (issue, owned, starred, watching → owned, starred, watching)
+- **Added (6):** `Thorium-Sim/thorium-classic`, `newfound-labs/agent-command-atlas`, `nexu-io/looper`, `nexu-io/openmotion`, `timerloggedout-spec/looper_fork`, `timerloggedout-spec/openmotion_fork`
+- **Removed (2):** `Thorium-Sim/thorium`, `frontsteplabs/agent-command-atlas`
+- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred, watching → issue, owned, starred, watching)
 
 ## Owned
 
@@ -71,6 +71,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/nanocoder](https://github.com/timerloggedout-spec/nanocoder) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/Observal_fork](https://github.com/timerloggedout-spec/Observal_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/opencode_fork](https://github.com/timerloggedout-spec/opencode_fork) | owned | agent | medium | upstream-comparison |
+| [timerloggedout-spec/openmotion_fork](https://github.com/timerloggedout-spec/openmotion_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/orchestra_fork](https://github.com/timerloggedout-spec/orchestra_fork) | owned, starred | agent | medium | upstream-comparison |
 | [timerloggedout-spec/oz-dev-environments_fork](https://github.com/timerloggedout-spec/oz-dev-environments_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/peekme_fork](https://github.com/timerloggedout-spec/peekme_fork) | owned, starred | agent | medium | upstream-comparison |
@@ -118,6 +119,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork](https://github.com/timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/grok-build_fork](https://github.com/timerloggedout-spec/grok-build_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/llm-antigravity-orchestrator_fork](https://github.com/timerloggedout-spec/llm-antigravity-orchestrator_fork) | owned, starred | agent, ai | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/looper_fork](https://github.com/timerloggedout-spec/looper_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mesa-llm_fork](https://github.com/timerloggedout-spec/mesa-llm_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mini-swe-agent_fork](https://github.com/timerloggedout-spec/mini-swe-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/multi-agent-observability-opentelemetry_fork](https://github.com/timerloggedout-spec/multi-agent-observability-opentelemetry_fork) | owned | agent, ai | medium | upstream-comparison |
@@ -496,7 +498,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/opencode-research-papers_fork](https://github.com/timerloggedout-spec/opencode-research-papers_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/Xbox2Windows_fork](https://github.com/timerloggedout-spec/Xbox2Windows_fork) | owned | research | high | upstream-comparison |
 | [timerloggedout-spec/portals](https://github.com/timerloggedout-spec/portals) | owned | research, platform | high | upstream-comparison |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
@@ -1120,6 +1122,8 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [MuratKomurcu1/orqenly](https://github.com/MuratKomurcu1/orqenly) | starred | agent, ai | medium | — |
 | [musistudio/claude-code-router](https://github.com/musistudio/claude-code-router) | starred | agent, ai | medium | — |
 | [n8n-io/self-hosted-ai-starter-kit](https://github.com/n8n-io/self-hosted-ai-starter-kit) | starred | agent, ai | medium | workflow-candidate |
+| [nexu-io/looper](https://github.com/nexu-io/looper) | starred | agent, ai | medium | — |
+| [nexu-io/openmotion](https://github.com/nexu-io/openmotion) | starred | agent, ai | medium | — |
 | [nickjvandyke/opencode.nvim](https://github.com/nickjvandyke/opencode.nvim) | starred | agent, ai | medium | — |
 | [numman-ali/n-skills](https://github.com/numman-ali/n-skills) | starred, watching | agent, ai | medium | — |
 | [numman-ali/openskills](https://github.com/numman-ali/openskills) | starred, watching | agent, ai | medium | — |
@@ -1366,7 +1370,6 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [eltociear/awesome-AI-driven-development](https://github.com/eltociear/awesome-AI-driven-development) | starred | agent, ai, developer-tools | medium | — |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | starred | agent, ai, developer-tools | medium | — |
 | [esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) | starred | agent, ai, developer-tools | medium | dependency-candidate |
-| [frontsteplabs/agent-command-atlas](https://github.com/frontsteplabs/agent-command-atlas) | starred | agent, ai, developer-tools | medium | — |
 | [Gentleman-Programming/engram](https://github.com/Gentleman-Programming/engram) | starred | agent, ai, developer-tools | medium | — |
 | [GlassOnTin/memory-skills](https://github.com/GlassOnTin/memory-skills) | starred | agent, ai, developer-tools | medium | — |
 | [gmickel/flow-next](https://github.com/gmickel/flow-next) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -1390,6 +1393,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [linxule/opencli](https://github.com/linxule/opencli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [Manitchahar/jules-foreman](https://github.com/Manitchahar/jules-foreman) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [moazbuilds/CodeMachine-CLI](https://github.com/moazbuilds/CodeMachine-CLI) | starred | agent, ai, developer-tools | medium | workflow-candidate |
+| [newfound-labs/agent-command-atlas](https://github.com/newfound-labs/agent-command-atlas) | starred | agent, ai, developer-tools | medium | — |
 | [ningbainb/deepseek-harness-desktop](https://github.com/ningbainb/deepseek-harness-desktop) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | starred | agent, ai, developer-tools | medium | — |
 | [org2AI/ORG2](https://github.com/org2AI/ORG2) | starred | agent, ai, developer-tools | medium | — |
@@ -2659,7 +2663,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [saadmaz/Nexora_Waypoint](https://github.com/saadmaz/Nexora_Waypoint) | starred | platform | high | — |
 | [spring/spring](https://github.com/spring/spring) | starred | platform | high | — |
 | [starship/rust-battery](https://github.com/starship/rust-battery) | starred | platform | high | upstream-comparison |
-| [Thorium-Sim/thorium](https://github.com/Thorium-Sim/thorium) | starred | platform | high | — |
+| [Thorium-Sim/thorium-classic](https://github.com/Thorium-Sim/thorium-classic) | starred | platform | high | — |
 | [timerloggedout-spec/MondrianLayout_fork-nested_portals-divergedPaths](https://github.com/timerloggedout-spec/MondrianLayout_fork-nested_portals-divergedPaths) | owned, starred | platform | high | upstream-comparison |
 | [timerloggedout-spec/oh-my-posh_fork](https://github.com/timerloggedout-spec/oh-my-posh_fork) | owned, starred | platform | high | upstream-comparison |
 | [travis-ci/travis-ci](https://github.com/travis-ci/travis-ci) | starred | platform | high | — |
@@ -2755,7 +2759,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [alechilczenko/kimi](https://github.com/alechilczenko/kimi) | starred | security | medium | — |
@@ -2780,7 +2784,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [tokyoneon/Chimera](https://github.com/tokyoneon/Chimera) | starred | security | medium | — |
 | [twpayne/chezmoi](https://github.com/twpayne/chezmoi) | starred | security | medium | — |
 | [Vishisht16/awesome-workflows](https://github.com/Vishisht16/awesome-workflows) | starred | security | medium | workflow-candidate |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [Wbaker7702/nova-wallet-android](https://github.com/Wbaker7702/nova-wallet-android) | starred | security, termux | medium | upstream-comparison |
@@ -3263,7 +3267,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [frankier/awesome-institutional-hpc](https://github.com/frankier/awesome-institutional-hpc) | starred | unclassified | medium | — |
 | [frankiethull/tabfm](https://github.com/frankiethull/tabfm) | starred | unclassified | medium | — |
 | [frankwswang/Quiqbox.jl](https://github.com/frankwswang/Quiqbox.jl) | starred | unclassified | medium | — |
-| [frappe/gantt](https://github.com/frappe/gantt) | starred | unclassified | medium | — |
+| [frappe/gantt](https://github.com/frappe/gantt) | issue, starred | unclassified | medium | — |
 | [fred4jupiter/fredbet](https://github.com/fred4jupiter/fredbet) | starred | unclassified | medium | — |
 | [FreeLanguageTools/vocabsieve](https://github.com/FreeLanguageTools/vocabsieve) | starred | unclassified | medium | — |
 | [freuk/awesome-nix-hpc](https://github.com/freuk/awesome-nix-hpc) | starred | unclassified | medium | — |
@@ -4500,7 +4504,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) | starred, watching | developer-tools | medium | — |
 | [thekozugroup/Ratchet](https://github.com/thekozugroup/Ratchet) | starred, watching | developer-tools | medium | — |
 | [zhangjinshui-nerveee/gantt-cli](https://github.com/zhangjinshui-nerveee/gantt-cli) | starred, watching | developer-tools | medium | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [2022it0489-hub/FUTURE_CS_01](https://github.com/2022it0489-hub/FUTURE_CS_01) | starred, watching | security | medium | — |
 | [thekozugroup/Entanglement](https://github.com/thekozugroup/Entanglement) | starred, watching | security | medium | — |
 | [djunekz/termux-sync](https://github.com/djunekz/termux-sync) | starred, watching | termux | medium | — |
@@ -4598,6 +4602,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/nanocoder](https://github.com/timerloggedout-spec/nanocoder) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/Observal_fork](https://github.com/timerloggedout-spec/Observal_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/opencode_fork](https://github.com/timerloggedout-spec/opencode_fork) | owned | agent | medium | upstream-comparison |
+| [timerloggedout-spec/openmotion_fork](https://github.com/timerloggedout-spec/openmotion_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/orchestra_fork](https://github.com/timerloggedout-spec/orchestra_fork) | owned, starred | agent | medium | upstream-comparison |
 | [timerloggedout-spec/oz-dev-environments_fork](https://github.com/timerloggedout-spec/oz-dev-environments_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/peekme_fork](https://github.com/timerloggedout-spec/peekme_fork) | owned, starred | agent | medium | upstream-comparison |
@@ -4644,6 +4649,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork](https://github.com/timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/grok-build_fork](https://github.com/timerloggedout-spec/grok-build_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/llm-antigravity-orchestrator_fork](https://github.com/timerloggedout-spec/llm-antigravity-orchestrator_fork) | owned, starred | agent, ai | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/looper_fork](https://github.com/timerloggedout-spec/looper_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mesa-llm_fork](https://github.com/timerloggedout-spec/mesa-llm_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mini-swe-agent_fork](https://github.com/timerloggedout-spec/mini-swe-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/multi-agent-observability-opentelemetry_fork](https://github.com/timerloggedout-spec/multi-agent-observability-opentelemetry_fork) | owned | agent, ai | medium | upstream-comparison |
@@ -5879,7 +5885,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [saadmaz/Nexora_Waypoint](https://github.com/saadmaz/Nexora_Waypoint) | starred | platform | high | — |
 | [spring/spring](https://github.com/spring/spring) | starred | platform | high | — |
 | [starship/rust-battery](https://github.com/starship/rust-battery) | starred | platform | high | upstream-comparison |
-| [Thorium-Sim/thorium](https://github.com/Thorium-Sim/thorium) | starred | platform | high | — |
+| [Thorium-Sim/thorium-classic](https://github.com/Thorium-Sim/thorium-classic) | starred | platform | high | — |
 | [timerloggedout-spec/agora](https://github.com/timerloggedout-spec/agora) | owned | platform | high | upstream-comparison |
 | [timerloggedout-spec/ATLAS](https://github.com/timerloggedout-spec/ATLAS) | owned | platform | high | upstream-comparison |
 | [timerloggedout-spec/ChessHome](https://github.com/timerloggedout-spec/ChessHome) | owned | platform | high | upstream-comparison |
@@ -5993,9 +5999,9 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [BARGHEST-ngo/MESHadb](https://github.com/BARGHEST-ngo/MESHadb) | starred | research, security, termux | high | — |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | starred | research, security, termux | high | — |
 | [Nishant-Pathak/MathView](https://github.com/Nishant-Pathak/MathView) | starred | research, termux | high | — |
-| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | owned, starred, watching | research, termux | high | — |
+| [timerloggedout-spec/termux-monorepo](https://github.com/timerloggedout-spec/termux-monorepo) | issue, owned, starred, watching | research, termux | high | — |
 | [timerloggedout-spec/termux-monorepo-sparked](https://github.com/timerloggedout-spec/termux-monorepo-sparked) | owned, starred | research, termux | high | — |
-| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | starred | security, api-management | high | — |
+| [gravitee-io/gravitee-api-management](https://github.com/gravitee-io/gravitee-api-management) | issue, starred | security, api-management | high | — |
 | [gravitee-io/gravitee-gateway-api](https://github.com/gravitee-io/gravitee-gateway-api) | starred | security, api-management | high | — |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |
 | [alphaSeclab/awesome-reverse-engineering](https://github.com/alphaSeclab/awesome-reverse-engineering) | starred | security, termux, platform | high | — |
@@ -6070,6 +6076,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/nanocoder](https://github.com/timerloggedout-spec/nanocoder) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/Observal_fork](https://github.com/timerloggedout-spec/Observal_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/opencode_fork](https://github.com/timerloggedout-spec/opencode_fork) | owned | agent | medium | upstream-comparison |
+| [timerloggedout-spec/openmotion_fork](https://github.com/timerloggedout-spec/openmotion_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/orchestra_fork](https://github.com/timerloggedout-spec/orchestra_fork) | owned, starred | agent | medium | upstream-comparison |
 | [timerloggedout-spec/oz-dev-environments_fork](https://github.com/timerloggedout-spec/oz-dev-environments_fork) | owned | agent | medium | upstream-comparison |
 | [timerloggedout-spec/peekme_fork](https://github.com/timerloggedout-spec/peekme_fork) | owned, starred | agent | medium | upstream-comparison |
@@ -6167,6 +6174,7 @@ Observed: `2026-12-10T19:45:09.774135Z`
 | [timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork](https://github.com/timerloggedout-spec/genpark-automated-leads-enrichment-skill_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/grok-build_fork](https://github.com/timerloggedout-spec/grok-build_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/llm-antigravity-orchestrator_fork](https://github.com/timerloggedout-spec/llm-antigravity-orchestrator_fork) | owned, starred | agent, ai | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/looper_fork](https://github.com/timerloggedout-spec/looper_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mesa-llm_fork](https://github.com/timerloggedout-spec/mesa-llm_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/mini-swe-agent_fork](https://github.com/timerloggedout-spec/mini-swe-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/multi-agent-observability-opentelemetry_fork](https://github.com/timerloggedout-spec/multi-agent-observability-opentelemetry_fork) | owned | agent, ai | medium | upstream-comparison |
@@ -7492,4 +7500,14 @@ Observed: `2026-12-10T19:45:09.774135Z`
 
 | Issue | Kind | Target | Declared signal | Seed |
 |---|---|---|---|---|
+| #2059 | service | gravitee-io/gravitee-api-management | starred | `github:research-seed:gravitee-io/gravitee-api-management` |
+| #2125 | provider | https://acme.example/docs | none | `research-seed:provider:acme-ai-proof` |
+| #2130 | service | frappe/gantt | none | `github:research-seed:frappe/gantt` |
+| #2131 | provider | https://quickchart.io | none | `research-seed:provider:quickchart` |
+| #2135 | provider | https://example.com/alpha2132 | none | `research-seed:provider:alpha2132` |
+| #2136 | provider | https://example.com/beta2132 | none | `research-seed:provider:beta2132` |
+| #2138 | provider | https://example.com/gamma2137 | none | `research-seed:provider:gamma2137` |
+| #2139 | provider | https://example.com/delta2137 | none | `research-seed:provider:delta2137` |
+| #2146 | service | timerloggedout-spec/termux-monorepo | owned | `github:research-seed:timerloggedout-spec/termux-monorepo` |
+| #2206 | service | MoneyBall — decision engine and cross-domain schema expansion | none | `research-seed:service:moneyball-decision-engine` |
 

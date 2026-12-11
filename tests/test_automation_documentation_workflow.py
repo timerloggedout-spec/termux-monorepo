@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/workflow-surface-policy.yml"
+CATALOG_WORKFLOW = ROOT / ".github/workflows/automation-catalog-refresh.yml"
 
 
 class AutomationDocumentationWorkflowTests(unittest.TestCase):
@@ -51,6 +52,31 @@ class AutomationDocumentationWorkflowTests(unittest.TestCase):
         )
         self.assertIn("name: automation-documentation-preview", section)
         self.assertIn("retention-days: 7", section)
+
+    def test_catalog_refresh_filter_matches_catalog_material_inputs(self) -> None:
+        text = CATALOG_WORKFLOW.read_text(encoding="utf-8")
+        push_section = text.split("  push:\n", 1)[1].split("\n\npermissions:", 1)[0]
+        configured = {
+            line.strip()[2:].strip("'\"")
+            for line in push_section.splitlines()
+            if line.strip().startswith("- ")
+        }
+        expected = {
+            ".github/workflows/*.yml",
+            ".github/actions/model-router/action.yml",
+            ".github/actions/http-llm-invoke/action.yml",
+            "scripts/model_router.py",
+            "scripts/ci/automation_docs.py",
+            "docs/schemas/model-success-matrix.yaml",
+            "docs/schemas/llm-leaderboard-matrix.yaml",
+            "docs/schemas/model-rotation.yaml",
+            "docs/schemas/routing-priority.yaml",
+            "docs/ops/OPERATOR_INTERACTIVE_ACTIONS.md",
+            "docs/ops/diagrams/*.mmd",
+            "docs/ops/generated/*.png",
+            "ops/n8n/**",
+        }
+        self.assertEqual(configured, expected)
 
 
 if __name__ == "__main__":

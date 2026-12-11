@@ -1,73 +1,59 @@
 name: Merge Promotion Steward
 
 on:
-  push:
-    branches: [ops/merge-promotion-steward]
-  workflow_dispatch:
-    inputs:
-      pr_number:
-        description: "Open PR number to promote into master"
-        required: true
-        type: string
-      expected_head_sha:
-        description: "Exact PR head SHA observed after final verification"
-        required: true
-        type: string
-      merge_method:
-        description: "GitHub merge method"
-        required: false
-        default: squash
-        type: choice
-        options:
-          - squash
-          - merge
-          - rebase
+  repository_dispatch:
+    types: [merge_promotion_request]
 
-permissions:
-  contents: write
-  pull-requests: write
-  checks: read
-
-concurrency:
-  group: merge-promotion-${{ inputs.pr_number || github.ref }}
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  refresh-catalog:
-    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
-    name: Refresh automation catalog
+  validate_request:
+    if: github.ref == 'refs/heads/master' && github.event.action == 'merge_promotion_request'
+    name: Validate promotion request
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      pr_number: ${{ steps.validate.outputs.pr_number }}
+      expected_head_sha: ${{ steps.validate.outputs.expected_head_sha }}
+      merge_method: ${{ steps.validate.outputs.merge_method }}
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
-          fetch-depth: 0
-      - name: Regenerate and commit automation catalog
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/automation_docs.py --write
-          if git diff --quiet -- docs/ops/generated; then
-            echo 'Automation catalog already current.'
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/ops/generated
-          git commit -m 'docs(ops): refresh generated automation catalog'
-          git push
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Validate request payload
+        id: validate
+        run: >-
+          python3 scripts/ci/validate_merge_promotion_request.py
+          --event "$GITHUB_EVENT_PATH"
+          --github-output "$GITHUB_OUTPUT"
 
   promote:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master'
+    needs: validate_request
     name: Verify and promote PR
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: merge-promotion-${{ needs.validate_request.outputs.pr_number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
     steps:
-      - name: Verify exact PR identity and mergeability
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Verify exact PR identity, current base and mergeability
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          PR_NUMBER: ${{ needs.validate_request.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ needs.validate_request.outputs.expected_head_sha }}
         run: |
           set -euo pipefail
           pr_json="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")"
@@ -76,72 +62,126 @@ jobs:
           head_sha="$(jq -r '.head.sha' <<<"$pr_json")"
           draft="$(jq -r '.draft' <<<"$pr_json")"
           mergeable="$(jq -r '.mergeable' <<<"$pr_json")"
+          master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/master" --jq '.object.sha')"
 
           [[ "$state" == "open" ]] || { echo "PR is not open: $state"; exit 1; }
-          [[ "$base" == "master" ]] || { echo "Refusing non-master promotion: $base"; exit 1; }
-          [[ "$draft" == "false" ]] || { echo "Refusing draft PR"; exit 1; }
+          [[ "$base" == "master" ]] || { echo "Promotion base is not master: $base"; exit 1; }
+          [[ "$draft" == "false" ]] || { echo "PR is still draft"; exit 1; }
           [[ "$head_sha" == "$EXPECTED_HEAD_SHA" ]] || {
-            echo "HEAD SHA moved: expected $EXPECTED_HEAD_SHA, observed $head_sha"; exit 1;
+            echo "PR head differs from the requested exact SHA"; exit 1;
           }
-          [[ "$mergeable" != "false" ]] || { echo "GitHub reports PR is not mergeable"; exit 1; }
+          merge_base_sha="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${master_sha}...${head_sha}" --jq '.merge_base_commit.sha')"
+          [[ "$merge_base_sha" == "$master_sha" ]] || {
+            echo "PR head does not include current master $master_sha as its merge base"; exit 1;
+          }
+          [[ "$mergeable" != "false" ]] || { echo "GitHub reports PR is unmergeable"; exit 1; }
 
-          echo "Verified PR #${PR_NUMBER} at ${head_sha} -> master"
+          echo "Verified PR #${PR_NUMBER} at ${head_sha} against current master ${master_sha}"
 
-      - name: Require clean current-head checks
+      - name: Require exact-head required contexts
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          PR_NUMBER: ${{ needs.validate_request.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ needs.validate_request.outputs.expected_head_sha }}
         run: |
           set -euo pipefail
-          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/head" --jq '.sha')"
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.head.sha')"
           [[ "$current" == "$EXPECTED_HEAD_SHA" ]] || {
-            echo "PR HEAD changed during promotion: $current"; exit 1;
+            echo "PR head changed before exact-head evidence collection"; exit 1;
           }
 
-          checks="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${EXPECTED_HEAD_SHA}/check-runs?per_page=100")"
-          total="$(jq '.total_count' <<<"$checks")"
-          [[ "$total" -gt 0 ]] || { echo "No check-runs found for exact head SHA"; exit 1; }
+          gh api --paginate --slurp \
+            "repos/${GITHUB_REPOSITORY}/commits/${EXPECTED_HEAD_SHA}/check-runs?per_page=100" \
+            > "$RUNNER_TEMP/merge-promotion-check-runs.json"
+          gh api --paginate --slurp \
+            "repos/${GITHUB_REPOSITORY}/commits/${EXPECTED_HEAD_SHA}/status?per_page=100" \
+            > "$RUNNER_TEMP/merge-promotion-commit-statuses.json"
 
-          bad="$(jq -r '[.check_runs[] | select(.status == "completed") | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required")] | length' <<<"$checks")"
-          [[ "$bad" == "0" ]] || { echo "Exact-head check-runs contain failures: $bad"; jq -r '.check_runs[] | select(.status == "completed") | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required") | [.name,.conclusion] | @tsv' <<<"$checks"; exit 1; }
+          python3 scripts/ci/merge_promotion_preflight.py \
+            --expected-head-sha "$EXPECTED_HEAD_SHA" \
+            --manifest docs/ops/merge-promotion-contexts.json \
+            --check-run-pages "$RUNNER_TEMP/merge-promotion-check-runs.json" \
+            --commit-status-pages "$RUNNER_TEMP/merge-promotion-commit-statuses.json"
 
-          for required in "repo gate" "termux smoke"; do
-            count="$(jq --arg needle "$required" '[.check_runs[] | select((.name|ascii_downcase|contains($needle)) and .status == "completed" and .conclusion == "success")] | length' <<<"$checks")"
-            [[ "$count" -gt 0 ]] || { echo "Missing successful core gate: $required"; exit 1; }
-          done
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.head.sha')"
+          [[ "$current" == "$EXPECTED_HEAD_SHA" ]] || {
+            echo "PR head changed during exact-head evidence collection"; exit 1;
+          }
 
-          echo "Exact-head checks are clean; core gates are green."
-
-      - name: Reject active change requests
+      - name: Evaluate latest formal review decisions
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number }}
+          PR_NUMBER: ${{ needs.validate_request.outputs.pr_number }}
         run: |
           set -euo pipefail
-          reviews="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews?per_page=100")"
-          changes="$(jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length' <<<"$reviews")"
-          [[ "$changes" == "0" ]] || { echo "Active changes-requested reviews: $changes"; exit 1; }
-          echo "No active CHANGES_REQUESTED review remains."
+          reviews="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews?per_page=100" | jq -s 'add // []')"
+          latest_reviews="$(jq -c '
+            [
+              .[]
+              | select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED")
+            ] as $formal
+            | if all($formal[];
+                ((.user.login | type) == "string")
+                and ((.user.login | length) > 0)
+                and ((.submitted_at | type) == "string")
+                and ((.id | type) == "number"))
+              then
+                [$formal[] | {reviewer: (.user.login | ascii_downcase), state, submitted_at, id}]
+                | sort_by(.reviewer, .submitted_at, .id)
+                | group_by(.reviewer)
+                | map(.[-1])
+              else
+                error("Formal review record requires reviewer, submitted_at, and numeric id")
+              end
+          ' <<<"$reviews")"
+          changes="$(jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length' <<<"$latest_reviews")"
+          if [[ "$changes" != "0" ]]; then
+            echo "Latest formal CHANGES_REQUESTED decisions: $changes"
+            jq -r '.[] | select(.state == "CHANGES_REQUESTED") | [.reviewer,.state] | @tsv' <<<"$latest_reviews"
+            exit 1
+          fi
+          echo "Latest formal review gate: 0 active CHANGES_REQUESTED decisions."
 
       - name: Merge exact verified head
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
-          MERGE_METHOD: ${{ inputs.merge_method }}
+          PR_NUMBER: ${{ needs.validate_request.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ needs.validate_request.outputs.expected_head_sha }}
+          MERGE_METHOD: ${{ needs.validate_request.outputs.merge_method }}
         run: |
           set -euo pipefail
-          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --"$MERGE_METHOD" --delete-branch=false
+          pr_json="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")"
+          state="$(jq -r '.state' <<<"$pr_json")"
+          base="$(jq -r '.base.ref' <<<"$pr_json")"
+          head_sha="$(jq -r '.head.sha' <<<"$pr_json")"
+          draft="$(jq -r '.draft' <<<"$pr_json")"
+          mergeable="$(jq -r '.mergeable' <<<"$pr_json")"
+          master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/master" --jq '.object.sha')"
+
+          [[ "$state" == "open" ]] || { echo "PR is not open immediately before merge"; exit 1; }
+          [[ "$base" == "master" ]] || { echo "Promotion base is not master immediately before merge"; exit 1; }
+          [[ "$draft" == "false" ]] || { echo "PR is still draft immediately before merge"; exit 1; }
+          [[ "$head_sha" == "$EXPECTED_HEAD_SHA" ]] || {
+            echo "PR head changed immediately before merge"; exit 1;
+          }
+          merge_base_sha="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${master_sha}...${head_sha}" --jq '.merge_base_commit.sha')"
+          [[ "$merge_base_sha" == "$master_sha" ]] || {
+            echo "PR head does not include current master $master_sha as its merge base"; exit 1;
+          }
+          [[ "$mergeable" != "false" ]] || { echo "GitHub reports PR is unmergeable"; exit 1; }
+
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --"$MERGE_METHOD" --delete-branch=false \
+            --match-head-commit "$EXPECTED_HEAD_SHA"
 
           merged="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merged')"
           merged_at="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merged_at')"
           merge_sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merge_commit_sha // empty')"
-          [[ "$merged" == "true" ]] || { echo "Merge command returned but PR is not merged"; exit 1; }
-          [[ -n "$merged_at" && "$merged_at" != "null" ]] || { echo "Missing merged_at receipt"; exit 1; }
+          [[ "$merged" == "true" ]] || { echo "Merge receipt reports PR as unmerged"; exit 1; }
+          [[ -n "$merged_at" && "$merged_at" != "null" ]] || { echo "Merge receipt lacks merged_at"; exit 1; }
 
           master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/master" --jq '.object.sha')"
-          [[ -n "$master_sha" ]] || { echo "Unable to resolve master SHA after merge"; exit 1; }
+          [[ -n "$master_sha" ]] || { echo "Merge receipt lacks resulting master SHA"; exit 1; }
 
           {
             echo "## Merge Promotion Receipt"
@@ -156,10 +196,10 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          PR_NUMBER: ${{ needs.validate_request.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ needs.validate_request.outputs.expected_head_sha }}
         run: |
           set -euo pipefail
           merge_sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merge_commit_sha // empty')"
           master_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/master" --jq '.object.sha')"
-          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "<!-- merge-promotion-steward -->\n### Merge Promotion Receipt\n- verified PR head: \`${EXPECTED_HEAD_SHA}\`\n- merge commit: \`${merge_sha}\`\n- master after merge: \`${master_sha}\`\n- steward run: \`${GITHUB_RUN_ID}\`\n\nPromotion was performed only after exact-head verification, core gate checks, and review disposition checks."
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "<!-- merge-promotion-steward -->\n### Merge Promotion Receipt\n- verified PR head: \`${EXPECTED_HEAD_SHA}\`\n- merge commit: \`${merge_sha}\`\n- master after merge: \`${master_sha}\`\n- steward run: \`${GITHUB_RUN_ID}\`\n\nPromotion followed exact-head checks, required-context evaluation, and formal-review validation."

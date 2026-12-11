@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "policy_sources": [
+    "docs/ops/MERGE-PROMOTION-STEWARD.md",
+    "docs/ops/ACTIONS-MATRIX-UPGRADE-PLAN.md"
+  ],
+  "required_check_runs": [
+    "hygiene + portability gate",
+    "agentic termux smoke"
+  ],
+  "required_commit_statuses": [],
+  "optional_commit_statuses": [
+    "Vercel"
+  ]
+}

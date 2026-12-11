@@ -12,9 +12,10 @@ on:
       priority:  { description: "P0 | P1 | P2", required: false, type: string, default: "P1" }
       inputs:    { description: "YAML mapping of job inputs (indented as-is)", required: false, type: string, default: "{}" }
       done_when: { description: "Completion criterion Hark checks before hark:done", required: false, type: string, default: "Hark comments with evidence" }
+      failure_debounce: { description: "Suppress identical failure-caller comments for 120 minutes", required: false, type: boolean, default: false }
     outputs:
       issue_number: { description: "Queue issue number", value: "${{ jobs.enqueue.outputs.issue_number }}" }
-      action:       { description: "created | appended", value: "${{ jobs.enqueue.outputs.action }}" }
+      action:       { description: "created | appended | suppressed", value: "${{ jobs.enqueue.outputs.action }}" }
   workflow_dispatch:
     inputs:
       title:     { description: "Job title", required: true, type: string }
@@ -56,6 +57,7 @@ jobs:
           J_PRIORITY: ${{ inputs.priority }}
           J_INPUTS: ${{ inputs.inputs }}
           J_DONE: ${{ inputs.done_when }}
+          J_FAILURE_DEBOUNCE: ${{ inputs.failure_debounce }}
           J_SOURCE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           J_WORKFLOW: ${{ github.workflow }}
         run: |
@@ -79,6 +81,46 @@ jobs:
             | jq -r --arg m "$marker" '[.[] | select(.body | contains($m))][0].number // empty')"
 
           if [ -n "$existing" ]; then
+            debounce_marker=""
+            # Default workflow_dispatch and older callers to false.
+            if [ "${J_FAILURE_DEBOUNCE:-false}" = "true" ]; then
+              # Preserve all request detail except execution-volatile fields explicitly named here.
+              stable_inputs="$(printf '%s\n' "$J_INPUTS" | grep -Eiv '^[[:space:]]*(run_id|run_url|head_sha|run_attempt|source):[[:space:]]*' || true)"
+              signature="$(printf '%s\0%s\0%s\0%s\0%s' "$J_TITLE" "$J_PROJECT" "$J_PRIORITY" "$stable_inputs" "$J_DONE" | sha256sum | cut -d' ' -f1)"
+              debounce_marker="<!-- hark-debounce:${signature} -->"
+              # --paginate emits one JSON array per page; slurp and concatenate before selecting newest.
+              # Keep errors visible and fail open when comment data is missing or invalid.
+              if comments="$(gh api "repos/$REPO/issues/$existing/comments?per_page=100" --paginate | jq -se 'if all(.[]; type == "array") then add else error("expected paginated arrays") end')"; then
+                :
+              else
+                echo "::warning title=hark-enqueue::could not read/parse issue comments; failing open (will append)"
+                comments='[]'
+              fi
+              # Any malformed newest Hark marker or invalid GitHub timestamp fails open.
+              if decision="$(printf '%s' "$comments" | jq -er --arg sig "$signature" '
+                [.[] | select(.body | contains("<!-- hark-debounce:"))] | last // empty |
+                if . == "" then "append"
+                elif (.body | test("<!-- hark-debounce:[0-9a-f]{64} -->")) == false then "append"
+                elif (.body | contains("<!-- hark-debounce:" + $sig + " -->")) == false then "append"
+                elif ((.created_at | fromdateiso8601?) == null) then "append"
+                elif ((now - (.created_at | fromdateiso8601)) < 7200) then "suppress"
+                else "append" end')"; then
+                :
+              else
+                echo "::warning title=hark-enqueue::could not evaluate debounce decision; failing open (will append)"
+                decision="append"
+              fi
+              case "$decision" in
+                append|suppress) ;;
+                *) echo "::warning title=hark-enqueue::invalid debounce decision output; failing open (will append)"; decision="append";;
+              esac
+              if [ "$decision" = "suppress" ]; then
+                echo "issue_number=$existing" >> "$GITHUB_OUTPUT"
+                echo "action=suppressed" >> "$GITHUB_OUTPUT"
+                echo "::notice title=hark-enqueue::suppressed identical failure comment on #$existing (120-minute cooldown)"
+                exit 0
+              fi
+            fi
             {
               echo "Re-enqueued by \`$J_WORKFLOW\` at $now ([run]($J_SOURCE))."
               echo
@@ -87,6 +129,7 @@ jobs:
               echo "inputs:"
               echo "$indent_inputs"
               echo '```'
+              if [ -n "$debounce_marker" ]; then echo; echo "$debounce_marker"; fi
             } > comment.md
             gh issue comment "$existing" -R "$REPO" --body-file comment.md >/dev/null
             echo "issue_number=$existing" >> "$GITHUB_OUTPUT"

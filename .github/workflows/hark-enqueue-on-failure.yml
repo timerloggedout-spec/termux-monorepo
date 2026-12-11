@@ -83,6 +83,7 @@ jobs:
       project: ${{ needs.prep.outputs.project }}
       priority: ${{ needs.prep.outputs.priority }}
       inputs: ${{ needs.prep.outputs.inputs }}
+      failure_debounce: true
       done_when: |
         The workflow's next master run succeeds (run URL in the closing comment), or a fix PR is linked
         and the failure is classified (transient rate_limit / config / code) with evidence.

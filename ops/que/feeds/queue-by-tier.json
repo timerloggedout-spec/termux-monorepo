@@ -1,16 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-11T18:57:09Z",
+ "generated_at": "2026-12-11T19:11:04Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 2,
+   "queued": 2,
+   "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 3
+    "dispatch-watchdog": 1,
+    "PR scope guard": 1
    }
   },
   "2": {
@@ -29,36 +29,29 @@
   },
   "4": {
    "tier": 4,
-   "queued": 25,
-   "in_progress": 15,
+   "queued": 21,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "Repository development evaluation": 1,
-    "Workflow Surface Policy": 1,
-    "Action Effectiveness Ledger": 2,
-    "Sweep Accountability": 2,
-    "Agent PR Jules Handoff": 1,
-    "termux smoke": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "PR production ledger": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "Peer review orchestrator": 1,
-    "PR evidence evaluation": 1,
+    "repo-tracking-collect": 2,
     "Quota Dispatch Tree": 2,
+    "lane events recorder": 2,
+    "n8n SHE bridge": 2,
+    "Agent Throughput Evidence": 1,
+    "quota-allocation-planner": 1,
+    "quota-served-probe": 2,
+    "hitl-control-plane-verify": 2,
+    "quota-analysis": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "termux smoke": 2,
     "telemetry-ingest": 1,
-    "CellCog review": 1,
-    "hitl-control-plane-verify": 1,
-    "quota-served-probe": 1,
-    "n8n SHE bridge": 1,
-    "repo-tracking-collect": 1
+    "Sweep Accountability": 1,
+    "CellCog review": 1
    }
   }
  },
  "totals": {
-  "queued": 29,
+  "queued": 23,
   "in_progress": 19
  },
  "wedged_ancient": [
@@ -127,13 +120,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
+   "1": 3,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 40,
+  "explicit_total": 5,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

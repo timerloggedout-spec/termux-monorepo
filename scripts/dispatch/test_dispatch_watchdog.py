@@ -393,6 +393,112 @@ def test_auto_claim_accepts_structured_task_ranking_result(monkeypatch):
     assert "score 321.0" in claim_posts[0]
     assert gap_records[0]["kind"] == "auto_claimed"
 
+
+
+def test_cleanup_only_rechecks_fresh_claim_before_label_delete(monkeypatch):
+    import auto_claim as ac
+    import dispatch_watchdog as dw
+
+    monkeypatch.setattr(
+        dw.task_ranking, "nearest_wall", lambda _tb, _now: (None, None))
+    monkeypatch.setattr(
+        dw.task_ranking, "score_dispatch",
+        lambda _row: {"score": 100, "components": {}})
+
+    released_at = NOW - timedelta(minutes=1)
+    release = {
+        "id": 1,
+        "body": ac.lease_release_comment(
+            claim_class="executor", claimant="dispatch-executor",
+            now=released_at, cycle=1),
+        "created_at": released_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    manual = {
+        "id": 2,
+        "body": "PRODUCER CLAIM — manual pickup",
+        "created_at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    issue = _issue(number=77, labels=("dispatch-claimed",))
+    context = {
+        "issue": issue,
+        "comments": [release],
+        "verdict": {
+            "state": "claimed", "action": None, "age_min": 100.0,
+            "tier": "BASE", "entry": None,
+        },
+    }
+    calls = []
+
+    def request(method, url, token, payload=None):
+        calls.append((method, url, payload))
+        if method == "GET" and url.endswith("/issues/77"):
+            return {"labels": []}
+        if method == "GET" and "/issues/77/comments?" in url:
+            return [release, manual] if "page=1" in url else []
+        return {}
+
+    monkeypatch.setattr(dw, "_request", request)
+    dw._run_auto_claim("owner/repo", "token", NOW, [context], {}, [])
+
+    assert context["verdict"]["state"] == "claimed"
+    assert context["verdict"]["action"] == "claim-preserved"
+    assert any(method == "GET" and url.endswith("/issues/77")
+               for method, url, _payload in calls)
+    assert any(method == "GET" and "/issues/77/comments?" in url
+               for method, url, _payload in calls)
+    assert all(method != "DELETE" for method, _url, _payload in calls)
+    assert any(method == "POST" and url.endswith("/labels")
+               and payload == {"labels": ["dispatch-claimed"]}
+               for method, url, payload in calls)
+
+
+def test_cleanup_only_deletes_label_after_fresh_release_confirmation(
+        monkeypatch):
+    import auto_claim as ac
+    import dispatch_watchdog as dw
+
+    monkeypatch.setattr(
+        dw.task_ranking, "nearest_wall", lambda _tb, _now: (None, None))
+    monkeypatch.setattr(
+        dw.task_ranking, "score_dispatch",
+        lambda _row: {"score": 100, "components": {}})
+
+    released_at = NOW - timedelta(minutes=1)
+    release = {
+        "id": 1,
+        "body": ac.lease_release_comment(
+            claim_class="executor", claimant="dispatch-executor",
+            now=released_at, cycle=1),
+        "created_at": released_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    issue = _issue(number=78, labels=("dispatch-claimed",))
+    context = {
+        "issue": issue,
+        "comments": [release],
+        "verdict": {
+            "state": "claimed", "action": None, "age_min": 100.0,
+            "tier": "BASE", "entry": None,
+        },
+    }
+    calls = []
+
+    def request(method, url, token, payload=None):
+        calls.append((method, url, payload))
+        if method == "GET" and url.endswith("/issues/78"):
+            return {"labels": [{"name": "dispatch-claimed"}]}
+        if method == "GET" and "/issues/78/comments?" in url:
+            return [release] if "page=1" in url else []
+        return {}
+
+    monkeypatch.setattr(dw, "_request", request)
+    dw._run_auto_claim("owner/repo", "token", NOW, [context], {}, [])
+
+    assert context["verdict"]["action"] == "lease-cleaned"
+    assert any(method == "DELETE"
+               and url.endswith("/labels/dispatch-claimed")
+               for method, url, _payload in calls)
+
+
 def test_get_retries_incomplete_read_and_write_methods_remain_single_shot(monkeypatch):
     import http.client
     import dispatch_watchdog as dw

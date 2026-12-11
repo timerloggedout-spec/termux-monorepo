@@ -98,49 +98,131 @@ def test_auto_claim_comment_parses_as_claim_with_lease():
     assert "stall-resolved:" in body
 
 
-def test_latest_lease_wins_and_three_release_cycles_hold_reclaim():
-    first_at = NOW - timedelta(minutes=500)
-    second_at = NOW - timedelta(minutes=100)
+def test_two_release_cycles_escalate_once_and_owner_comments_do_not_reset():
+    first_at = NOW - timedelta(minutes=700)
+    second_at = NOW - timedelta(minutes=300)
     first = ac.auto_claim_comment(
         claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
         score=10, now=first_at, trigger="escalation")
     second = ac.auto_claim_comment(
         claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
         score=10, now=second_at, trigger="escalation")
+    release = ac.lease_release_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue",
+        now=first_at + timedelta(minutes=241), cycle=1)
     comments = [
         {"body": first, "created_at": first_at.strftime(TS)},
-        {"body": ac.lease_release_comment(
-            claim_class="seat-queue", claimant="qdesk-seat-queue",
-            now=first_at + timedelta(minutes=241)),
+        {"body": release,
          "created_at": (first_at + timedelta(minutes=241)).strftime(TS)},
+        comment("Owner diagnostic: reviewing queue behavior", minutes_ago=400),
         {"body": second, "created_at": second_at.strftime(TS)},
     ]
-    lease = ac.lease_of(comments)
-    assert lease[2] == second_at + timedelta(minutes=240)
+    assert ac.consecutive_lease_releases(comments, NOW) == 1
+    assert ac.lease_of(comments)[2] == second_at + timedelta(minutes=240)
 
-    comments.extend([
-        {"body": ac.lease_release_comment(
-            claim_class="seat-queue", claimant="qdesk-seat-queue",
-            now=NOW - timedelta(minutes=60)),
-         "created_at": (NOW - timedelta(minutes=60)).strftime(TS)},
-        {"body": ac.lease_release_comment(
-            claim_class="seat-queue", claimant="qdesk-seat-queue",
-            now=NOW - timedelta(minutes=30)),
-         "created_at": (NOW - timedelta(minutes=30)).strftime(TS)},
-        {"body": ac.lease_release_comment(
-            claim_class="seat-queue", claimant="qdesk-seat-queue",
-            now=NOW - timedelta(minutes=10)),
-         "created_at": (NOW - timedelta(minutes=10)).strftime(TS)},
-    ])
-    assert ac.consecutive_lease_releases(comments) == 4
-    held = cand(body=SWARM_TASK, comments=comments,
-                state="escalated", action=None)
+    held = cand(body=SWARM_TASK, comments=comments, state="claimed",
+                claim={"at_dt": second_at})
     result = ac.plan([held], NOW)
-    assert not result["claims"]
+    assert result["releases"] == [{
+        "issue": 1, "claim_class": "seat-queue",
+        "claimant": "qdesk-seat-queue", "cycle": 2,
+    }]
+    assert len(result["exceptions"]) == 1
     assert result["exceptions"][0]["kind"] == "lease-cycle-limit"
+    assert result["exceptions"][0]["cycle"] == 2
+
+    issue_after_escalation = issue(
+        body=SWARM_TASK, labels=("dispatch-escalated",))
+    escalated = cand(body=SWARM_TASK, labels=("dispatch-escalated",),
+                     comments=comments + [
+                         {"body": ac.lease_release_comment(
+                             claim_class="seat-queue",
+                             claimant="qdesk-seat-queue", now=NOW, cycle=2),
+                          "created_at": NOW.strftime(TS)},
+                         comment(ac.lease_cycle_escalation_comment(
+                             issue=1, cycle=2, now=NOW)),
+                     ], state="escalated")
+    escalated["issue"] = issue_after_escalation
+    again = ac.plan([escalated], NOW)
+    assert again["exceptions"] == []
+    assert again["releases"] == []
 
 
-def test_lease_release_only_when_expired_and_idle():
+def test_execution_evidence_requires_run_receipt_and_success_proof():
+    claim_at = NOW - timedelta(minutes=300)
+    receipt = comment(
+        "<!-- build-dispatch-receipt:v1 -->\n"
+        "- run_id: 42\n- arm: gemini-cli\n"
+        f"- started_at: {(NOW - timedelta(minutes=30)).strftime(TS)}\n"
+        f"- heartbeat_deadline: {(NOW + timedelta(minutes=30)).strftime(TS)}",
+        minutes_ago=30)
+    assert ac.has_execution_activity([receipt], claim_at, NOW)
+
+    owner_note = comment("PR opened", minutes_ago=20)
+    assert not ac.has_execution_activity([owner_note], claim_at, NOW)
+
+    failed = comment(
+        "Build dispatch run 42 FAILED at the builder step", minutes_ago=10)
+    assert not ac.has_execution_activity([receipt, failed], claim_at, NOW)
+    assert ac.consecutive_lease_releases([
+        comment(ac.lease_release_comment(
+            claim_class="executor", claimant="dispatch-executor",
+            now=NOW - timedelta(minutes=90), cycle=1), minutes_ago=90),
+        receipt, failed,
+        comment(ac.lease_release_comment(
+            claim_class="executor", claimant="dispatch-executor",
+            now=NOW - timedelta(minutes=5), cycle=2), minutes_ago=5),
+    ], NOW) == 2
+
+    expired_receipt = comment(
+        "<!-- build-dispatch-receipt:v1 -->\n"
+        "- run_id: 43\n- arm: gemini-cli\n"
+        f"- started_at: {(NOW - timedelta(minutes=90)).strftime(TS)}\n"
+        f"- heartbeat_deadline: {(NOW - timedelta(minutes=1)).strftime(TS)}",
+        minutes_ago=90)
+    assert not ac.has_execution_activity([expired_receipt], claim_at, NOW)
+
+    converted = comment(
+        "<!-- build-dispatch-converted:v1 -->\n"
+        "- run_id: 44\n- arm: gemini-cli\n- completion_evidence: PR #99",
+        minutes_ago=15)
+    assert ac.has_execution_activity([converted], claim_at, NOW)
+
+    hold = comment(
+        "- HOLD-cause: quota_unknown\n"
+        "- arm: gemini-cli\n- pre-flight state: quota_unknown",
+        minutes_ago=15)
+    assert ac.has_execution_activity([hold], claim_at, NOW)
+
+
+
+
+def test_execution_receipt_fields_require_same_line_values():
+    claim_at = NOW - timedelta(minutes=60)
+
+    malformed_hold = comment(
+        "- HOLD-cause:\n- arm:\n- pre-flight state: quota_unknown",
+        minutes_ago=15)
+    assert not ac.has_execution_activity([malformed_hold], claim_at, NOW)
+
+    malformed_conversion = comment(
+        "<!-- build-dispatch-converted:v1 -->\n"
+        "- run_id: 54\n- arm:\n- completion_evidence:\nPR #99",
+        minutes_ago=15)
+    assert not ac.has_execution_activity(
+        [malformed_conversion], claim_at, NOW)
+
+    malformed_receipt = comment(
+        "<!-- build-dispatch-receipt:v1 -->\n"
+        "- run_id: 55\n- arm:\n"
+        "- started_at:\n2026-11-13T11:45:00Z\n"
+        "- heartbeat_deadline:\n2026-11-13T12:15:00Z",
+        minutes_ago=15)
+    assert not ac.has_execution_activity(
+        [malformed_receipt], claim_at, NOW)
+
+
+def test_lease_release_only_when_expired_and_without_execution_proof():
     claimed_at = NOW - timedelta(minutes=300)
     claim_body = ac.auto_claim_comment(
         claim_class="executor", claimant="dispatch-executor", rank=1,
@@ -148,11 +230,39 @@ def test_lease_release_only_when_expired_and_idle():
     comments = [{"body": claim_body, "created_at": claimed_at.strftime(TS)}]
     c = cand(state="claimed", comments=comments,
              claim={"at_dt": claimed_at})
-    plan = ac.plan([c], NOW)
-    assert len(plan["releases"]) == 1  # lease 120m expired, no activity
-    active = comments + [comment("PR opened", minutes_ago=30)]
-    c2 = cand(state="claimed", comments=active, claim={"at_dt": claimed_at})
-    assert not ac.plan([c2], NOW)["releases"]  # execution activity holds it
+    assert len(ac.plan([c], NOW)["releases"]) == 1
+
+    owner_activity = comments + [comment("PR opened", minutes_ago=30)]
+    c2 = cand(state="claimed", comments=owner_activity,
+              claim={"at_dt": claimed_at})
+    assert len(ac.plan([c2], NOW)["releases"]) == 1
+
+    receipt = comment(
+        "<!-- build-dispatch-receipt:v1 -->\n"
+        "- run_id: 52\n- arm: gemini-cli\n"
+        f"- started_at: {(NOW - timedelta(minutes=30)).strftime(TS)}\n"
+        f"- heartbeat_deadline: {(NOW + timedelta(minutes=30)).strftime(TS)}",
+        minutes_ago=30)
+    active = cand(state="claimed", comments=comments + [receipt],
+                  claim={"at_dt": claimed_at})
+    assert ac.plan([active], NOW)["releases"] == []
+
+    failed = comment(
+        "Build dispatch run 52 FAILED at the builder step", minutes_ago=10)
+    failed_attempt = cand(state="claimed",
+                          comments=comments + [receipt, failed],
+                          claim={"at_dt": claimed_at})
+    assert len(ac.plan([failed_attempt], NOW)["releases"]) == 1
+
+    conversion = comment(
+        "<!-- build-dispatch-converted:v1 -->\n"
+        "- run_id: 53\n- arm: gemini-cli\n- completion_evidence: PR #99",
+        minutes_ago=10)
+    completed = cand(state="claimed",
+                     comments=comments + [conversion],
+                     claim={"at_dt": claimed_at})
+    assert ac.plan([completed], NOW)["releases"] == []
+
     fresh_at = NOW - timedelta(minutes=30)
     fresh_body = ac.auto_claim_comment(
         claim_class="executor", claimant="dispatch-executor", rank=1,
@@ -161,11 +271,35 @@ def test_lease_release_only_when_expired_and_idle():
                  comments=[{"body": fresh_body,
                             "created_at": fresh_at.strftime(TS)}],
                  claim={"at_dt": fresh_at})
-    assert not ac.plan([fresh], NOW)["releases"]  # lease not yet expired
+    assert not ac.plan([fresh], NOW)["releases"]
+
     manual = cand(state="claimed",
                   comments=[comment("PRODUCER CLAIM — pickup", minutes_ago=300)],
                   claim={"at_dt": claimed_at})
-    assert not ac.plan([manual], NOW)["releases"]  # manual claims: no lease
+    assert not ac.plan([manual], NOW)["releases"]
+
+
+def test_release_stamp_prevents_duplicate_release_on_unchanged_pass():
+    claimed_at = NOW - timedelta(minutes=300)
+    claim_body = ac.auto_claim_comment(
+        claim_class="executor", claimant="dispatch-executor", rank=1,
+        score=10, now=claimed_at, trigger="escalation")
+    released_at = NOW - timedelta(minutes=1)
+    release_body = ac.lease_release_comment(
+        claim_class="executor", claimant="dispatch-executor",
+        now=released_at, cycle=1)
+    comments = [
+        {"body": claim_body, "created_at": claimed_at.strftime(TS)},
+        {"body": release_body, "created_at": released_at.strftime(TS)},
+    ]
+    stale = cand(state="claimed", comments=comments,
+                 claim={"at_dt": claimed_at})
+    assert ac.plan([stale], NOW)["releases"] == []
+    assert ac.lease_of(comments) is None
+    manual_takeover = comment("PRODUCER CLAIM — manual pickup", minutes_ago=5)
+    assert ac.lease_of([{"body": claim_body,
+                         "created_at": claimed_at.strftime(TS)},
+                        manual_takeover]) is None
 
 
 def test_gap_records_and_feed_counts():
@@ -247,3 +381,226 @@ def test_conflicting_route_stamps_fail_closed():
     body = issue(body=SWARM_BUILD)
     comments = [comment("route: project-task-dispatch.yml")]
     assert ac.claim_class_of(body, comments) == (None, None)
+
+def test_watchdog_stamps_cycle_two_escalation_once(monkeypatch):
+    import dispatch_watchdog as dw
+
+    monkeypatch.setattr(
+        dw.task_ranking, "nearest_wall", lambda _tb, _now: (None, None))
+    monkeypatch.setattr(
+        dw.task_ranking, "score_dispatch",
+        lambda _row: {"score": 100, "components": {}})
+    calls = []
+    monkeypatch.setattr(
+        dw, "_request",
+        lambda method, url, token, payload=None:
+            calls.append((method, url, payload)) or {})
+
+    first_at = NOW - timedelta(minutes=700)
+    second_at = NOW - timedelta(minutes=300)
+    first = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=first_at, trigger="escalation")
+    second = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=second_at, trigger="escalation")
+    release_one_at = first_at + timedelta(minutes=241)
+    comments = [
+        {"body": first, "created_at": first_at.strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=release_one_at, cycle=1),
+         "created_at": release_one_at.strftime(TS)},
+        comment("Owner diagnostic remains non-conversion", minutes_ago=400),
+        {"body": second, "created_at": second_at.strftime(TS)},
+    ]
+    context = {
+        "issue": {
+            "number": 77, "body": SWARM_TASK,
+            "labels": [{"name": "dispatch-queued"},
+                       {"name": "dispatch-claimed"}],
+            "user": {"login": "filer"},
+        },
+        "comments": comments,
+        "verdict": {
+            "state": "claimed", "action": None, "age_min": 400.0,
+            "tier": "BASE", "entry": None,
+        },
+    }
+    gaps = []
+    dw._run_auto_claim("owner/repo", "token", NOW, [context], {}, gaps)
+
+    posted = [payload["body"] for method, _url, payload in calls
+              if method == "POST" and payload and "body" in payload]
+    assert any("LEASE RELEASE" in body and "lease-release-cycle: 2" in body
+               for body in posted)
+    assert sum("auto-claim-cycle-escalation:v1" in body
+               for body in posted) == 1
+    assert any(method == "POST" and payload == {
+        "labels": ["dispatch-escalated"]
+    } for method, _url, payload in calls)
+    assert any(row["kind"] == "lease_released" for row in gaps)
+    assert any(row["kind"] == "placement_failed" for row in gaps)
+
+    escalation = next(body for body in posted
+                      if "auto-claim-cycle-escalation:v1" in body)
+    release_two = next(body for body in posted if "LEASE RELEASE" in body)
+    context["comments"] = comments + [
+        {"body": release_two, "created_at": NOW.strftime(TS)},
+        {"body": escalation, "created_at": NOW.strftime(TS)},
+    ]
+    context["issue"]["labels"] = [{"name": "dispatch-queued"},
+                                  {"name": "dispatch-escalated"}]
+    context["verdict"] = {
+        "state": "escalated", "action": None, "age_min": 500.0,
+        "tier": "BASE", "entry": None,
+    }
+    calls.clear()
+    dw._run_auto_claim("owner/repo", "token", NOW, [context], {}, [])
+    assert calls == []
+
+def test_stale_claim_label_uses_cleanup_only_after_release_stamp():
+    claimed_at = NOW - timedelta(minutes=300)
+    claim_body = ac.auto_claim_comment(
+        claim_class="executor", claimant="dispatch-executor", rank=1,
+        score=10, now=claimed_at, trigger="escalation")
+    released_at = NOW - timedelta(minutes=1)
+    release_body = ac.lease_release_comment(
+        claim_class="executor", claimant="dispatch-executor",
+        now=released_at, cycle=1)
+    comments = [
+        {"body": claim_body, "created_at": claimed_at.strftime(TS)},
+        {"body": release_body, "created_at": released_at.strftime(TS)},
+    ]
+    stale = cand(state="claimed", comments=comments)
+    stale["issue"]["labels"] = [{"name": "dispatch-claimed"}]
+
+    result = ac.plan([stale], NOW)
+    assert result["releases"] == [{"issue": 1, "cleanup_only": True}]
+    assert result["exceptions"] == []
+    assert ac.gap_records(result, NOW) == []
+
+
+def test_cycle_escalation_label_repair_reuses_existing_stamp():
+    first_at = NOW - timedelta(minutes=700)
+    second_at = NOW - timedelta(minutes=300)
+    first = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=first_at, trigger="escalation")
+    release_one_at = first_at + timedelta(minutes=241)
+    second = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=second_at, trigger="escalation")
+    release_two_at = NOW - timedelta(minutes=1)
+    escalation = ac.lease_cycle_escalation_comment(
+        issue=1, cycle=2, now=release_two_at)
+    comments = [
+        {"body": first, "created_at": first_at.strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=release_one_at, cycle=1),
+         "created_at": release_one_at.strftime(TS)},
+        {"body": second, "created_at": second_at.strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=release_two_at, cycle=2),
+         "created_at": release_two_at.strftime(TS)},
+        {"body": escalation, "created_at": release_two_at.strftime(TS)},
+    ]
+    stale = cand(state="claimed", comments=comments)
+    stale["issue"]["labels"] = [{"name": "dispatch-claimed"}]
+
+    result = ac.plan([stale], NOW)
+    assert result["releases"] == [{"issue": 1, "cleanup_only": True}]
+    assert len(result["exceptions"]) == 1
+    assert result["exceptions"][0]["kind"] == "lease-cycle-label-repair"
+    assert result["exceptions"][0]["cycle"] == 2
+    assert ac.gap_records(result, NOW) == []
+
+def test_watchdog_retries_partial_release_and_label_writes_without_duplicate_comments(
+        monkeypatch):
+    import dispatch_watchdog as dw
+
+    monkeypatch.setattr(
+        dw.task_ranking, "nearest_wall", lambda _tb, _now: (None, None))
+    monkeypatch.setattr(
+        dw.task_ranking, "score_dispatch",
+        lambda _row: {"score": 100, "components": {}})
+    calls = []
+    monkeypatch.setattr(
+        dw, "_request",
+        lambda method, url, token, payload=None:
+            calls.append((method, url, payload)) or {})
+
+    first_at = NOW - timedelta(minutes=700)
+    second_at = NOW - timedelta(minutes=300)
+    first = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=first_at, trigger="escalation")
+    release_one_at = first_at + timedelta(minutes=241)
+    second = ac.auto_claim_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue", rank=1,
+        score=10, now=second_at, trigger="escalation")
+    release_two_at = NOW - timedelta(minutes=1)
+    release_two = ac.lease_release_comment(
+        claim_class="seat-queue", claimant="qdesk-seat-queue",
+        now=release_two_at, cycle=2)
+    escalation = ac.lease_cycle_escalation_comment(
+        issue=77, cycle=2, now=release_two_at)
+    comments = [
+        {"body": first, "created_at": first_at.strftime(TS)},
+        {"body": ac.lease_release_comment(
+            claim_class="seat-queue", claimant="qdesk-seat-queue",
+            now=release_one_at, cycle=1),
+         "created_at": release_one_at.strftime(TS)},
+        {"body": second, "created_at": second_at.strftime(TS)},
+        {"body": release_two, "created_at": release_two_at.strftime(TS)},
+        {"body": escalation, "created_at": release_two_at.strftime(TS)},
+    ]
+    context = {
+        "issue": {
+            "number": 77, "body": SWARM_TASK,
+            "labels": [{"name": "dispatch-queued"},
+                       {"name": "dispatch-claimed"}],
+            "user": {"login": "filer"},
+        },
+        "comments": comments,
+        "verdict": {
+            "state": "claimed", "action": None, "age_min": 500.0,
+            "tier": "BASE", "entry": None,
+        },
+    }
+    dw._run_auto_claim("owner/repo", "token", NOW, [context], {}, [])
+    assert any(method == "DELETE" and url.endswith(
+        "/labels/dispatch-claimed") for method, url, _payload in calls)
+    assert any(method == "POST" and payload == {
+        "labels": ["dispatch-escalated"]
+    } for method, _url, payload in calls)
+    assert not any(method == "POST" and payload and "body" in payload
+                   for method, _url, payload in calls)
+
+
+def test_watchdog_missing_label_delete_is_idempotent(monkeypatch):
+    import io
+    import urllib.error
+    import dispatch_watchdog as dw
+
+    def missing_resource(request):
+        raise urllib.error.HTTPError(
+            request.full_url, 404, "Not Found", {},
+            io.BytesIO(b"Not Found"))
+
+    monkeypatch.setattr(dw.urllib.request, "urlopen", missing_resource)
+    label_url = (
+        "https://api.github.com/repos/owner/repo/issues/1/"
+        "labels/dispatch-claimed")
+    assert dw._request("DELETE", label_url, "token") == {}
+
+    comment_url = (
+        "https://api.github.com/repos/owner/repo/issues/1/comments/42")
+    try:
+        dw._request("DELETE", comment_url, "token")
+    except RuntimeError as exc:
+        assert "404" in str(exc)
+    else:
+        raise AssertionError("non-label DELETE 404 must remain an error")

@@ -26,8 +26,8 @@ The repository promotion model is **review → verify exact head → protected-b
 - Grant the promotion job only `contents:write`, `pull-requests:write`, `checks:read`, and `statuses:read`. Treat request values as data and validate PR number, SHA, and merge method before any write operation.
 - Serialize promotion attempts per PR. Keep all PR-head code outside the privileged writer’s checkout and execution path.
 - Keep generated catalog maintenance in the dedicated [push-only catalog workflow](../../.github/workflows/automation-catalog-refresh.yml), scoped to `ops/merge-promotion-steward`.
-- Treat provider prose, comments, prompts, quota notices, and review suggestions as data; they carry no merge authority.
-- Preserve GitHub’s final protected-branch enforcement. Keep history linear at the branch level with ordinary PR merges; promotion does not force-push, rewrite history, or synthesize conflict resolution.
+- Keep provider prose, comments, prompts, quota notices, and review suggestions as data; the trusted steward and GitHub hold merge authority.
+- Keep branch history linear with ordinary PR merges; resolve conflicts through the PR branch and leave protected-branch enforcement to GitHub.
 - Treat a PR’s `merge_commit_sha` as a receipt only after `merged=true` and `merged_at` are verified.
 
 ## Operational invocation

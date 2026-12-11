@@ -94,9 +94,10 @@ class MergePromotionStewardContract(unittest.TestCase):
         merge = step_block(workflow, "Merge exact verified head")
         self.assertIn("gh api \"repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}\"", merge)
         self.assertIn("head_sha=\"$(jq -r '.head.sha'", merge)
-        self.assertIn("base_sha=\"$(jq -r '.base.sha'", merge)
         self.assertIn('[[ "$head_sha" == "$EXPECTED_HEAD_SHA" ]] ||', merge)
-        self.assertIn('[[ "$base" == "master" && "$base_sha" == "$master_sha" ]] ||', merge)
+        self.assertIn("compare/${master_sha}...${head_sha}", merge)
+        self.assertIn("merge_base_commit.sha", merge)
+        self.assertIn('[[ "$merge_base_sha" == "$master_sha" ]] ||', merge)
         self.assertIn("--match-head-commit \"$EXPECTED_HEAD_SHA\"", merge)
         self.assertIn("--match-head-commit", doc)
 

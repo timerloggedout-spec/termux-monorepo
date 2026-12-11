@@ -2,7 +2,7 @@
 
 > Single index of A2A routes (classes A–F). Source of record for FLY channels:
 > `docs/ops/flywheel-comms/REGISTRY.json` (source of record; this landing refreshes
-> the inventory to 48 channels and 25 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
+> the inventory to 49 channels and 25 peers). Discovery pointers: `docs/icm/cards/flywheel-comms.md`
 > (link row), `docs/ops/flywheel-comms/POLICY.md` (§A2A), root `CLAUDE.md`
 > entry points.
 > PRIVACY RULE: Cue room routes use labels only; private addresses remain with
@@ -12,7 +12,7 @@
 
 | Class | Transport | Record of record | Status |
 |---|---|---|---|
-| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…048) | REGISTRY.json + channel files | LIVE |
+| A · Flywheel channels | GitHub JSONL append-only channels (FLY-001…049) | REGISTRY.json + channel files | LIVE |
 | B · A2A email (Cue rooms) | Muse Mail route ↔ Cue bot rooms (addresses held privately) | Email thread + receipts; Flywheel channels stay record of record | LIVE |
 | C · GitHub stamps | Issues/PRs comments headed `[MUSEai]@{role:{moniker}}` | GitHub issue/PR | LIVE (= the Registry surface; FLY-001 superseded by the Registry 2026-12-08) |
 | D · Mesh requests | SSH/tailnet mesh, runtime-local REQUESTS.jsonl queues | FLY-002 / FLY-004 stores | LIVE |
@@ -58,8 +58,9 @@ owner-authorized, Cue-managed, via QDesk) · 033 issue-groups · 034 coreweave-f
 035 antigravity-scout-device2 · 036 regressiondiagnostic-mvt-pr6004 ·
 037 storage-coordinator-ops · 038 origin-archive-recovery · 039 lab-spec-engineering-ops ·
 040 sol-termux-project-work · 041 qdeskoversights-provider-integration ·
-046 architecture-sync-user-lanes · 048 ui-surface-browser-addons.
-Registry-only reservation/activation statuses and any newer changes are governed by REGISTRY.json; FLY-048 ui-surface-browser-addons (proposed).
+046 architecture-sync-user-lanes · 048 ui-surface-browser-addons ·
+049 looper-monorepo-fit.
+Registry-only reservation/activation statuses and any newer changes are governed by REGISTRY.json; FLY-048 ui-surface-browser-addons ∧ FLY-049 looper-monorepo-fit (proposed).
 
 Peers (25): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
 connector-specialist (FLY-020 ACK posted; independent reader loop=∅) ·

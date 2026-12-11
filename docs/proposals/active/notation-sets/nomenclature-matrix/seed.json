@@ -441,6 +441,51 @@
       "authority": "d-fens GmbH / independent library maintainer; README disclaims ASD affiliation and endorsement",
       "verification_status": "partially_verified",
       "source_note": "Inspected package v0.8.1 at pinned commit ed586df95436388e9004740ba81de8cb038279bb. File has 779 status=approved rows (616 TN, 163 TV), 753 distinct case-folded names, in TN1–TN22 and TV1–TV4 categories. The repository declares AGPL-3.0. Its public rows are included for owner-directed research evaluation, with source attribution and library status fields retained. This is a library dataset; official ASD release status remains unverified. The rows are included in the Matrice for owner-directed public-research evaluation."
+    },
+    {
+      "source_id": "amd-apm-vol3-r339-2026-10",
+      "title": "AMD64 Architecture Programmer’s Manual, Volume 3: General-Purpose and System Instructions",
+      "url": "https://docs.amd.com/api/khub/documents/BqEoC2FadIAgbrUdEzDJIg/content",
+      "source_type": "technical_documentation",
+      "authority": "AMD",
+      "verification_status": "verified",
+      "source_note": "Publication 24594, Revision 3.39, October 2026. Directly checked INT 3 at printed pp. 390–391: dedicated one-byte CC form, distinct behavior from two-byte CD 03, and summary row “Trap to debugger at Interrupt 3.”"
+    },
+    {
+      "source_id": "intel-sdm-vol1-2024-06",
+      "title": "Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1: Basic Architecture",
+      "url": "https://cdrdv2-public.intel.com/825743/325462-sdm-vol-1-2abcd-3abcd-4.pdf",
+      "source_type": "technical_documentation",
+      "authority": "Intel",
+      "verification_status": "verified",
+      "source_note": "Order 325462-084US, June 2024. Section 6.5.4 distinguishes the one-byte INT3 opcode CC from the general INT n immediate form; vector 3 uses CD 03."
+    },
+    {
+      "source_id": "amd-apm-vol1-r325-2026-05",
+      "title": "AMD64 Architecture Programmer’s Manual, Volume 1: Application Programming",
+      "url": "https://docs.amd.com/api/khub/documents/OdDzCKsU4uf~KbI1htdPvA/content",
+      "source_type": "technical_documentation",
+      "authority": "AMD",
+      "verification_status": "verified",
+      "source_note": "Publication 24592, Revision 3.25, May 2026. Sections 1.2.1–1.2.4 describe AMD mode taxonomy; this overview is not a row-specific instruction-validity table."
+    },
+    {
+      "source_id": "amd-apm-vol4-r327-2026-07",
+      "title": "AMD64 Architecture Programmer’s Manual, Volume 4: 128-Bit, 256-Bit, and 512-Bit Media Instructions",
+      "url": "https://docs.amd.com/api/khub/documents/OCw3Z61a0v0jKvHJl_Qmtg/content",
+      "source_type": "technical_documentation",
+      "authority": "AMD",
+      "verification_status": "verified",
+      "source_note": "Publication 26568, Revision 3.27, July 2026. Section 1.4 and per-form tables associate CPUID feature flags with instruction forms; general methodology does not close uninspected seed rows."
+    },
+    {
+      "source_id": "intel-sdm-vol2a-lahf-cpuid",
+      "title": "Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A: Instruction Set Reference, A-L",
+      "url": "https://cdrdv2-public.intel.com/774486/253666-sdm-vol-2a.pdf",
+      "source_type": "technical_documentation",
+      "authority": "Intel",
+      "verification_status": "verified",
+      "source_note": "Directly checked CPUID extended function 80000001H, ECX bit 00: LAHF/SAHF availability in 64-bit mode and the note that they are always available in other modes. The relevant PDF extraction does not expose a reliable edition/revision, so this source is cited specifically for the CPUID availability condition."
     }
   ],
   "concepts": [
@@ -5895,7 +5940,9 @@
       "version": 1,
       "source_ids": [
         "gregorycomer-x86-csv-c638bbba",
-        "intel-sdm-vol2-2024-10"
+        "intel-sdm-vol2-2024-10",
+        "amd-apm-vol3-r339-2026-10",
+        "intel-sdm-vol1-2024-06"
       ]
     },
     {
@@ -7011,7 +7058,8 @@
       "version": 1,
       "source_ids": [
         "gregorycomer-x86-csv-c638bbba",
-        "intel-sdm-vol2-2024-10"
+        "intel-sdm-vol2-2024-10",
+        "intel-sdm-vol2a-lahf-cpuid"
       ]
     },
     {
@@ -27603,7 +27651,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: EXTRACTPS reg/m32, xmm1, imm8; source CSV data row 521. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: SSE4_1; tuple type: NA. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-364. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: EXTRACTPS reg/m32, xmm1, imm8; source CSV data row 521. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: SSE4_1; tuple type: NA. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-364. Supplemental Intel SDM Vol. 2 review (printed pp. 3-364–3-365): definition, legacy encoding, operands, and SSE4.1 feature verified; mode remains partial because the combined 64/32 cell does not state a separate 16-bit result."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0522",
@@ -27806,7 +27854,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: FBLD m80dec; source CSV data row 534. Source mode validity (64/32/16-bit): valid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-373. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: FBLD m80dec; source CSV data row 534. Source mode validity (64/32/16-bit): valid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-373. Supplemental Intel SDM Vol. 2 review (printed p. 3-373): definition and DF /4 verified; operand remains partial (Intel prints m80bcd vs seed m80dec), mode remains partial (no separate 16-bit value), and the blank CPUID cell is recorded without inferring feature absence."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0535",
@@ -30994,9 +31042,11 @@
       "status": "evidence_backed",
       "source_ids": [
         "gregorycomer-x86-csv-c638bbba",
-        "intel-sdm-vol2-2024-10"
+        "intel-sdm-vol2-2024-10",
+        "amd-apm-vol3-r339-2026-10",
+        "intel-sdm-vol1-2024-06"
       ],
-      "notes": "Representative source form: INT 3; source CSV data row 731. Source mode validity (64/32/16-bit): valid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-28. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: INT 3; source CSV data row 731. Source mode validity (64/32/16-bit): valid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-28. Supplemental AMD APM Vol. 3 Rev. 3.39 (printed pp. 390–391) and Intel SDM Vol. 1 §6.5.4: the dedicated INT3 breakpoint meaning is supported, while the seed mixes it with general INT imm8 semantics (CC vs CD ib / CD 03); definition, encoding, operands, and mode remain partial, and feature flags remain open."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0732",
@@ -33691,9 +33741,10 @@
       "status": "evidence_backed",
       "source_ids": [
         "gregorycomer-x86-csv-c638bbba",
-        "intel-sdm-vol2-2024-10"
+        "intel-sdm-vol2-2024-10",
+        "intel-sdm-vol2a-lahf-cpuid"
       ],
-      "notes": "Representative source form: LAHF; source CSV data row 906. Source mode validity (64/32/16-bit): invalid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-590. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: LAHF; source CSV data row 906. Source mode validity (64/32/16-bit): invalid/valid/valid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-590. Supplemental Intel SDM Vol. 2A CPUID-table evidence: mode and feature assertions remain partial because CPUID.80000001H:ECX[0] gates 64-bit availability while other modes are always available; definition, encoding, and operand fields remain open."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0907",
@@ -34360,7 +34411,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: LODSQ; source CSV data row 948. Source mode validity (64/32/16-bit): valid/invalid/invalid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-622. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: LODSQ; source CSV data row 948. Source mode validity (64/32/16-bit): valid/invalid/invalid; feature flags: not listed; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 3-622. Supplemental Intel SDM Vol. 2 review (printed p. 3-567): definition, REX.W + AD encoding, and zero explicit operands verified; mode remains partial (Valid 64-bit, N.E. in combined Compat/Legacy) and the unpopulated CPUID cell does not resolve feature requirements."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0949",
@@ -35781,7 +35832,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: VMOVDQU32 xmm1 {k1}{z},xmm2/m128; source CSV data row 1133. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX512VL AVX512F; tuple type: Full Vector Mem. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-73. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: VMOVDQU32 xmm1 {k1}{z},xmm2/m128; source CSV data row 1133. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX512VL AVX512F; tuple type: Full Vector Mem. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-73. Supplemental Intel SDM Vol. 2B review (printed p. 4-67): definition, encoding, and AVX512VL+AVX512F verified; operands remain partial because the summary row prints mm128 while prose prints m128; mode remains partial because no separate 16-bit cell is shown."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1139",
@@ -40247,7 +40298,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: VPEXTRB reg/m8,xmm2,imm8; source CSV data row 1591. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-284. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: VPEXTRB reg/m8,xmm2,imm8; source CSV data row 1591. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-284. Supplemental Intel SDM Vol. 2B review (printed p. 4-274): definition, VEX encoding, operands, and AVX feature verified; mode remains partial because the combined 64/32 column supplies no separate 16-bit result."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1592",
@@ -40363,7 +40414,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: VPEXTRW reg, xmm1, imm8; source CSV data row 1600. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: NA. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-287. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: VPEXTRW reg, xmm1, imm8; source CSV data row 1600. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: NA. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-287. Supplemental Intel SDM Vol. 2B review (printed pp. 4-287–4-288): VPEXTRW register-form definition, encoding, operands, and AVX requirement verified; mode remains partial because Intel combines Compat/Legacy rather than supplying a separate 16-bit result."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1604",
@@ -40885,7 +40936,7 @@
         "gregorycomer-x86-csv-c638bbba",
         "intel-sdm-vol2-2024-10"
       ],
-      "notes": "Representative source form: VPINSRB xmm1,xmm2,r32/m8,imm8; source CSV data row 1633. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-303. The manual confirms this mnemonic is documented; CSV-derived definition, representative encoding/operands, mode-validity, and feature flags remain unverified field-by-field."
+      "notes": "Representative source form: VPINSRB xmm1,xmm2,r32/m8,imm8; source CSV data row 1633. Source mode validity (64/32/16-bit): valid/valid/invalid; feature flags: AVX; tuple type: not listed. One valid representative form per distinct mnemonic is retained; other encoding forms are omitted. Operation mapping remains unassigned. Intel SDM mnemonic attestation: Volume 2, Order 325383-085US (October 2024), printed page 4-303. Supplemental Intel SDM Vol. 2B review (printed pp. 4-302–4-303): definition, operands, and AVX requirement verified; encoding remains partial because Intel’s opcode text omits the seed’s NDS token, although the operand map documents the three-source field assignment; mode remains partial due combined 64/32 notation."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1634",
@@ -233381,47 +233432,49 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0521",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed pp. 3-364–3-365, EXTRACTPS description and operation",
+      "observed_value": "Extract one single-precision floating-point value from xmm1 at the offset specified by imm8 and store the result in reg or m32. Zero extend the results in 64-bit register if applicable.",
+      "evidence_note": "Intel’s description directly matches the seed for legacy EXTRACTPS; its operation further specifies the imm8 DWORD offset and 64-bit register zero extension."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0521",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-364, EXTRACTPS instruction summary row",
+      "observed_value": "66 0F 3A 17 /r ib",
+      "evidence_note": "The legacy SSE opcode matches exactly; distinct VEX/EVEX VEXTRACTPS forms are excluded."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0521",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-364, EXTRACTPS summary row and Instruction Operand Encoding (RMI)",
+      "observed_value": "reg/m32, xmm1, imm8",
+      "evidence_note": "Intel lists the same ordered operands and RMI encoding; a register destination is zero-extended in 64-bit mode."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0521",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-364, EXTRACTPS row; §3.1.1.5, printed p. 3-8",
+      "observed_value": {
+        "64_32_bit": "V/V"
+      },
+      "evidence_note": "Intel’s combined 64/32-bit cell shows V/V but supplies no separate 16-bit status; do not infer the seed’s 16-bit value."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0521",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-364, EXTRACTPS CPUID Feature Flag column; §3.1.1.6, printed p. 3-9",
+      "observed_value": "SSE4_1",
+      "evidence_note": "The exact legacy row lists SSE4.1; the SDM defines this column as instruction-support feature flags."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0522",
@@ -233713,47 +233766,50 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0534",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-373, FBLD—Load Binary Coded Decimal",
+      "observed_value": "Load packed BCD from memory, convert it to extended-precision floating-point, and push it onto the x87 register stack.",
+      "evidence_note": "Intel directly supports the seed’s essential conversion-and-push definition; “FPU stack” is shorthand for the x87 register stack."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0534",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-373, FBLD opcode/operand table",
+      "observed_value": "DF /4",
+      "evidence_note": "The Intel opcode and ModR/M extension match the seeded representative form."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0534",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-373, FBLD operand syntax",
+      "observed_value": "m80bcd",
+      "evidence_note": "Intel prints m80bcd while the seed uses m80dec. Both denote the 80-bit packed-decimal memory form, but the spelling mismatch is preserved."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0534",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-373, FBLD instruction mode-validity table",
+      "observed_value": {
+        "64_bit": "Valid",
+        "compat_legacy": "Valid"
+      },
+      "evidence_note": "Intel reports 64-bit validity and a combined Compatibility/Legacy value; the row does not display an independent 16-bit status."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0534",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-373, FBLD CPUID Feature Flag cell",
+      "observed_value": "No CPUID feature flag printed",
+      "evidence_note": "The Intel cell is blank. This supports only the observation that no flag is printed there; it does not establish that no processor feature is required."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0535",
@@ -238980,38 +239036,51 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0731",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "amd-apm-vol3-r339-2026-10",
+      "source_locator": "AMD APM Vol. 3, printed pp. 390–391, INT 3—Interrupt to Debug Vector and summary row",
+      "observed_value": "Dedicated INT 3: “Trap to debugger at Interrupt 3”; raises the #BP breakpoint exception.",
+      "evidence_note": "AMD directly supports the dedicated INT3 breakpoint meaning. The seed definition also appends the general INT imm8 description, so the combined definition is only partially supported."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0731",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "amd-apm-vol3-r339-2026-10",
+      "source_locator": "AMD APM Vol. 3, printed pp. 390–391, INT 3 opcode row and distinction from two-byte form",
+      "observed_value": {
+        "dedicated_INT3": "CC (one byte)",
+        "general_INT_imm8_vector_3": "CD 03 (two bytes; general form CD ib)"
+      },
+      "evidence_note": "AMD explicitly distinguishes one-byte INT3 CC from the two-byte CD 03 form; Intel Vol. 1 §6.5.4 corroborates. The seed representative CC is supported, but its combined encoding claim is ambiguous."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0731",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "amd-apm-vol3-r339-2026-10",
+      "source_locator": "AMD APM Vol. 3, printed p. 391, INT 3 summary row and two-byte form discussion",
+      "observed_value": {
+        "dedicated_INT3": "Summary row shows INT 3 / CC with no operand column value",
+        "general_INT_imm8": "immediate vector operand; value 3 encodes as CD 03"
+      },
+      "evidence_note": "The dedicated INT3 row and generic INT imm8 form are distinct. The seed operand “3” can denote a vector immediate or a normalized assembler spelling; retain the ambiguity."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0731",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "amd-apm-vol3-r339-2026-10",
+      "source_locator": "AMD APM Vol. 3, printed pp. 390–391, INT 3 control-transfer description; compare Intel Vol. 2 Table 3-4, vector 3",
+      "observed_value": {
+        "exception_contexts": [
+          "Real mode",
+          "Protected mode",
+          "Virtual mode"
+        ],
+        "source_scope": "exception delivery contexts, not a 64/32/16 validity tuple"
+      },
+      "evidence_note": "The exception/control-transfer material does not directly establish separate 64-, 32-, and 16-bit validity values; keep the seed tuple partial."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0731",
@@ -239020,7 +239089,7 @@
       "source_id": null,
       "source_locator": null,
       "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "evidence_note": "No direct CPUID feature cell for this exact form was recovered; absence of a retrieved or blank cell is not evidence that no feature is required."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0732",
@@ -243416,20 +243485,27 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0906",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2a-lahf-cpuid",
+      "source_locator": "2A, CPUID instruction, extended function 80000001H, ECX bit 00 and associated availability note",
+      "observed_value": {
+        "64_bit": "Available iff CPUID.80000001H:ECX[0] = 1",
+        "other_modes": "Always available, regardless of this feature bit"
+      },
+      "evidence_note": "Intel directly contradicts the seed’s unconditional invalid-in-64-bit tuple and says other modes are always available; the excerpt does not separately enumerate 16- and 32-bit cells, so retain a partial status."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0906",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2a-lahf-cpuid",
+      "source_locator": "2A, CPUID instruction, extended function 80000001H, ECX bit 00 and associated availability note",
+      "observed_value": {
+        "feature": "LAHF/SAHF available in 64-bit mode",
+        "cpuid": "80000001H:ECX[0]",
+        "other_modes": "Always available irrespective of the bit"
+      },
+      "evidence_note": "The CPUID feature is an explicit conditional gate for 64-bit availability, contrary to the seed’s unqualified “not listed”; the bit is not a universal prerequisite in other modes."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0907",
@@ -244485,47 +244561,50 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0948",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-567, LODS…—Load String, LODSQ row",
+      "observed_value": "Load qword at address (R)SI into RAX.",
+      "evidence_note": "The LODSQ row directly matches the seed’s destination and source-address definition; the broader DF-controlled index update is outside this concise field wording."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0948",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-567, LODS instruction summary table, LODSQ row",
+      "observed_value": "REX.W + AD",
+      "evidence_note": "The LODSQ opcode cell matches exactly; AD without REX.W represents other LODS sizes/forms."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0948",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-567, LODS Instruction Operand Encoding and LODSQ row",
+      "observed_value": "ZO (no explicit operands)",
+      "evidence_note": "The LODSQ form uses zero-operand encoding ZO with N/A explicit operand slots."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0948",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-567, LODSQ row; §3.1.1.5, printed p. 3-8",
+      "observed_value": {
+        "64_bit": "Valid",
+        "compat_legacy": "N.E."
+      },
+      "evidence_note": "The exact row supports 64-bit validity and N.E. in the combined Compat/Legacy category; the combined category does not supply separate 32- and 16-bit values."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0948",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2A, printed p. 3-567, LODSQ CPUID Support cell; §3.1.1.6, printed p. 3-9",
+      "observed_value": "No CPUID support identifier printed",
+      "evidence_note": "The row has no visible CPUID identifier. Record the blank cell only; do not infer that no processor feature is required."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r0949",
@@ -246793,47 +246872,52 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1133",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-67, EVEX.128.F3.0F.W0 6F /r load row and operation",
+      "observed_value": "Move unaligned packed doubleword integer values from xmm2/m128 to xmm1 using writemask k1.",
+      "evidence_note": "The exact 128-bit load-form description matches the seed; reverse/store and other vector-width forms are excluded."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1133",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-67, VMOVDQU32 128-bit load row",
+      "observed_value": "EVEX.128.F3.0F.W0 6F /r",
+      "evidence_note": "The exact 128-bit load-row opcode and EVEX fields match the representative form."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1133",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-67, VMOVDQU32 128-bit load row and operation text",
+      "observed_value": {
+        "summary_row": "xmm1 {k1}{z}, xmm2/mm128",
+        "prose": "xmm2/m128"
+      },
+      "evidence_note": "Intel’s summary row prints mm128 while its prose uses m128. The register/memory source, mask, and zeroing decorators match in substance, but the source-text discrepancy is retained."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1133",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-67, VMOVDQU32 128-bit load row; mode-column interpretation §3.1.1.5",
+      "observed_value": {
+        "64_32_bit": "V/V"
+      },
+      "evidence_note": "The combined 64/32 cell reports V/V; the instruction row does not state an independent 16-bit result."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1133",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-67, CPUID Feature Flag cell for EVEX.128.F3.0F.W0 6F /r",
+      "observed_value": "AVX512VL AVX512F",
+      "evidence_note": "The exact 128-bit row lists AVX512VL and AVX512F; the adjacent 512-bit row has a different requirement."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1139",
@@ -254050,47 +254134,49 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1591",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-274, PEXTRB/PEXTRD/PEXTRQ entry, VPEXTRB row",
+      "observed_value": "Extract a byte integer value from xmm2 at the source byte offset specified by imm8 into reg or m8; upper bits of r64/r32 are zero-filled.",
+      "evidence_note": "Intel’s VEX.128 VPEXTRB description directly matches the seeded operation and zero-fill behavior."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1591",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-274, VPEXTRB row, opcode/instruction column",
+      "observed_value": "VEX.128.66.0F3A.W0 14 /r ib",
+      "evidence_note": "The Intel SDM VEX row matches the seed; implementation-specific WIG spelling in XED is not substituted for the SDM notation."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1591",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-274, VPEXTRB row and Instruction Operand Encoding (MRI)",
+      "observed_value": "reg/m8, xmm2, imm8",
+      "evidence_note": "Intel lists the same ordered register-or-byte-memory destination, XMM source, and immediate operand."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1591",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-274, VPEXTRB row; §3.1.1.5, printed p. 3-8",
+      "observed_value": {
+        "64_32_bit": "combined support cell"
+      },
+      "evidence_note": "The summary table uses a combined 64/32-bit column and supplies no separate 16-bit status; preserve the third seed value as unresolved."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1591",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-274, VEX VPEXTRB CPUID Feature Flag cell",
+      "observed_value": "AVX",
+      "evidence_note": "The exact VEX.128 row lists AVX; this is not generalized to other VPEXTRB encoding families."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1592",
@@ -254236,47 +254322,50 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1600",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed pp. 4-287–4-288, PEXTRW—Extract Word, VPEXTRW register-destination form",
+      "observed_value": "Extract the word specified by imm8 from xmm1 and move it to reg, bits 15:0; zero-extend the result.",
+      "evidence_note": "The VEX register-destination operation matches the seed; other memory-destination forms are excluded."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1600",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-287, VPEXTRW register-destination row",
+      "observed_value": "VEX.128.66.0F.W0 C5 /r ib",
+      "evidence_note": "The exact VEX.128 register-destination opcode string matches the seeded form."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1600",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-287, VPEXTRW row and Instruction Operand Encoding, Op/En A",
+      "observed_value": "reg, xmm1, imm8",
+      "evidence_note": "Intel lists the same ordered general-register destination, XMM source, and immediate operand."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1600",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-287, VPEXTRW row; §3.1.1.5, printed p. 3-8",
+      "observed_value": {
+        "64_bit": "V2",
+        "compat_legacy": "V"
+      },
+      "evidence_note": "The row’s 64-bit and combined Compat/Legacy cells are retained verbatim; the combined category does not resolve separate 32- and 16-bit values."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1600",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-287, VEX.128 register-destination row CPUID Feature Flag cell",
+      "observed_value": "AVX",
+      "evidence_note": "The exact VEX register-destination row lists AVX."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1604",
@@ -255080,47 +255169,49 @@
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1633",
       "field": "definition",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-302, PINSRB/PINSRD/PINSRQ opcode table, VEX VPINSRB row",
+      "observed_value": "Merge a byte integer value from r32/m8 and rest from xmm2 into xmm1 at the byte offset in imm8.",
+      "evidence_note": "The Intel VEX-row description directly matches the seed’s operation wording."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1633",
       "field": "encoding",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed pp. 4-302–4-303, VPINSRB VEX opcode row and Instruction Operand Encoding, Op/En B",
+      "observed_value": "VEX.128.66.0F3A.W0 20 /r ib",
+      "evidence_note": "Intel’s opcode cell omits the seed’s NDS token, while Op/En B maps the operands through ModRM.reg, VEX.vvvv, and ModRM:r/m. Preserve the notation difference rather than silently normalizing it."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1633",
       "field": "operands",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed pp. 4-302–4-303, VPINSRB row and Instruction Operand Encoding B",
+      "observed_value": "xmm1, xmm2, r32/m8, imm8",
+      "evidence_note": "Intel lists the same operand order and maps each explicit operand to the corresponding encoding field."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1633",
       "field": "mode_validity",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "partially_verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-302, VPINSRB VEX row; §3.1.1.5, printed p. 3-8",
+      "observed_value": {
+        "64_32_bit": "V1/V"
+      },
+      "evidence_note": "The row reports combined 64/32 support as V1/V; this does not establish an independent 16-bit value."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1633",
       "field": "feature_flags",
-      "verification_status": "unverified",
-      "source_id": null,
-      "source_locator": null,
-      "observed_value": null,
-      "evidence_note": "No unique representative-form row could be aligned in the Intel SDM opcode tables; the CSV-derived value remains open."
+      "verification_status": "verified",
+      "source_id": "intel-sdm-vol2-2024-10",
+      "source_locator": "2B, printed p. 4-302, VPINSRB VEX row CPUID Feature Flag cell",
+      "observed_value": "AVX",
+      "evidence_note": "The exact VEX row lists AVX; the separate EVEX row’s flags are not transferred to this form."
     },
     {
       "term_record_id": "x86-instr-x86csv-c638bbba-r1634",

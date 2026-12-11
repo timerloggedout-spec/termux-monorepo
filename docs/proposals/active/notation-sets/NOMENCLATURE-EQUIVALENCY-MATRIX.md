@@ -277,11 +277,21 @@ The schema stores `architecture_term_sources` separately and indexes architectur
 
 ~state → Mnemonic presence is supported by the pinned manual; full field verification and operation mappings remain open. The 13 broad architecture terms and 29 operation-candidate rows retain their existing statuses.
 
-## x86 representative-field evidence update (2026-12-10)
+## x86 representative-field evidence update (2026-12-10; supplemental review 2026-12-11)
 
-All 1,308 x86 records now have five separate field assertions—6,540 total—against the pinned [official Intel Volume 2 SDM](https://cdrdv2-public.intel.com/835757/325383-sdm-vol2abcd.pdf), Order 325383-085US, October 2024 (SHA-256 `9e7e8214b2ec35082c10e89c4a63870a733bf91bf45c76421c6cc722d37b72f`). Each directly supported field has its own Intel source locator and observed cell; unsupported values remain explicitly open. Results: definitions 1,213 verified / 95 open; encodings 841 verified / 455 partial / 12 open; operands 1,296 verified / 12 open; modes 1,295 partial / 13 open; feature flags 664 verified / 1 partial / 643 open. Twelve records have no unique Intel form row, and no record is fully verified across all five fields. The mode column never reaches full verification because the edition does not separately establish every seeded 64/32/16 value for each representative form.
+All 1,308 x86 records have five field assertions—6,540 total. The initial pass used Intel’s [official Volume 2 SDM](https://cdrdv2-public.intel.com/835757/325383-sdm-vol2abcd.pdf), Order 325383-085US, October 2024 (SHA-256 `9e7e8214b2ec35082c10e89c4ca63870a733bf91bf45c76421c6cc722d37b72f`). A supplemental review of the 12 records without unique Intel opcode rows found direct evidence for parts of nine records; 41 assertions moved from open to supported, while three records remain wholly open: VMOVD, VPINSRW, and XCHG AX,r16.
 
-The seed now stores the field assertions in `architecture_term_field_evidence` under schema version 2, with matching SQL storage and validator coverage. The x86 terms remain `partially_verified`, `evidence_backed` only for mnemonic presence, unmapped, and null-linked to canonical operations. The 13 broad terms, 29 operation candidates, and existing STE corpus remain unchanged.
+| Field | Verified | Partially verified | Open |
+|---|---:|---:|---:|
+| Definition | 1,220 | 1 | 87 |
+| Representative encoding | 847 | 457 | 4 |
+| Operands | 1,301 | 3 | 4 |
+| Mode validity | 0 | 1,304 | 4 |
+| Feature flags | 669 | 4 | 635 |
+
+The remaining partial/open evidence preserves specific boundaries: Intel’s combined mode columns do not establish an independent 16-bit result; LAHF’s 64-bit availability is gated by CPUID.80000001H:ECX[0] while it is always available in other modes; FBLD’s Intel operand spelling is `m80bcd` rather than the seed’s `m80dec`; INT 3’s dedicated `CC` form is distinct from general `INT imm8` / `CD 03`; VPINSRB’s SDM encoding notation omits the seed’s `NDS` token; and VMOVDQU32’s summary row (`mm128`) differs from its prose (`m128`). Blank CPUID cells are recorded without inferring feature absence. The detailed row-level evidence and sources appear in [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
+
+The seed stores one assertion per x86 term and field in `architecture_term_field_evidence`, with matching SQL storage and validator coverage. No record is fully verified across all five fields. X86 terms remain `partially_verified`, evidence-backed for mnemonic presence, `unmapped`, and null-linked to canonical operations. The 13 broad terms, 29 operation candidates, and existing STE corpus remain unchanged.
 
 ## ASD-STE100 Issue 9 vocabulary evaluation (2026-12-09)
 

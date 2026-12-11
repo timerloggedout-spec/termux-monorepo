@@ -128,21 +128,68 @@ class NomenclatureMatrixTests(unittest.TestCase):
                     self.assertTrue(item["source_locator"])
                     self.assertIsNotNone(item["observed_value"])
             else:
-                self.assertEqual("intel-sdm-vol2-2024-10", item["source_id"])
+                expected_source = ("amd-apm-vol3-r339-2026-10" if item["term_record_id"] == "x86-instr-x86csv-c638bbba-r0731" else "intel-sdm-vol2a-lahf-cpuid" if item["term_record_id"] == "x86-instr-x86csv-c638bbba-r0906" else "intel-sdm-vol2-2024-10")
+                self.assertEqual(expected_source, item["source_id"])
                 self.assertTrue(item["source_locator"])
                 self.assertIsNotNone(item["observed_value"])
         expected = {
-            "definition": {"verified": 1213, "partially_verified": 0, "unverified": 95},
-            "encoding": {"verified": 841, "partially_verified": 455, "unverified": 12},
-            "operands": {"verified": 1296, "partially_verified": 0, "unverified": 12},
-            "mode_validity": {"verified": 0, "partially_verified": 1295, "unverified": 13},
-            "feature_flags": {"verified": 664, "partially_verified": 1, "unverified": 643},
+            "definition": {"verified": 1220, "partially_verified": 1, "unverified": 87},
+            "encoding": {"verified": 847, "partially_verified": 457, "unverified": 4},
+            "operands": {"verified": 1301, "partially_verified": 3, "unverified": 4},
+            "mode_validity": {"verified": 0, "partially_verified": 1304, "unverified": 4},
+            "feature_flags": {"verified": 669, "partially_verified": 4, "unverified": 635},
         }
         for field, statuses in expected.items():
             self.assertEqual(statuses, {status: counts[(field, status)] for status in ("verified", "partially_verified", "unverified")})
         self.assertEqual(0, sum(all(grouped[(term_id, field)]["verification_status"] == "verified" for field in fields) for term_id in term_ids))
-        self.assertEqual(12, sum(all(grouped[(term_id, field)]["verification_status"] == "unverified" for field in fields) for term_id in term_ids))
+        self.assertEqual(3, sum(all(grouped[(term_id, field)]["verification_status"] == "unverified" for field in fields) for term_id in term_ids))
         self.assertTrue(all(term["claim_status"] == "partially_verified" and term["mapping_status"] == "unmapped" and term["canonical_operation_concept_id"] is None for term in terms))
+
+    def test_x86_supplemental_review_preserves_disagreements_and_open_rows(self):
+        evidence = {(item["term_record_id"], item["field"]): item for item in self.data["architecture_term_field_evidence"]}
+        expected = {
+            ("x86-instr-x86csv-c638bbba-r0521", "feature_flags"): "verified",
+            ("x86-instr-x86csv-c638bbba-r0534", "operands"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0534", "feature_flags"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0731", "definition"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0731", "encoding"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0731", "feature_flags"): "unverified",
+            ("x86-instr-x86csv-c638bbba-r0906", "mode_validity"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0906", "feature_flags"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r0948", "feature_flags"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r1133", "operands"): "partially_verified",
+            ("x86-instr-x86csv-c638bbba-r1633", "encoding"): "partially_verified",
+        }
+        for key, status in expected.items():
+            self.assertEqual(status, evidence[key]["verification_status"], key)
+        self.assertEqual("m80bcd", evidence[("x86-instr-x86csv-c638bbba-r0534", "operands")]["observed_value"])
+        self.assertIn("m80dec", evidence[("x86-instr-x86csv-c638bbba-r0534", "operands")]["evidence_note"])
+        self.assertEqual("AVX512VL AVX512F", evidence[("x86-instr-x86csv-c638bbba-r1133", "feature_flags")]["observed_value"])
+        self.assertIn("NDS", evidence[("x86-instr-x86csv-c638bbba-r1633", "encoding")]["evidence_note"])
+        for field in ("mode_validity", "feature_flags"):
+            self.assertEqual("intel-sdm-vol2a-lahf-cpuid", evidence[("x86-instr-x86csv-c638bbba-r0906", field)]["source_id"])
+        wholly_open = {
+            term_id for term_id in {key[0] for key in evidence}
+            if all(evidence[(term_id, field)]["verification_status"] == "unverified"
+                   for field in {"definition", "encoding", "operands", "mode_validity", "feature_flags"})
+        }
+        self.assertEqual({
+            "x86-instr-x86csv-c638bbba-r1082",
+            "x86-instr-x86csv-c638bbba-r1641",
+            "x86-instr-x86csv-c638bbba-r3527",
+        }, wholly_open)
+        sources = {source["source_id"]: source for source in self.data["sources"]}
+        self.assertEqual("verified", sources["amd-apm-vol3-r339-2026-10"]["verification_status"])
+        self.assertEqual("https://cdrdv2-public.intel.com/774486/253666-sdm-vol-2a.pdf", sources["intel-sdm-vol2a-lahf-cpuid"]["url"])
+        int_term = next(term for term in self.data["architecture_terms"] if term["term_record_id"] == "x86-instr-x86csv-c638bbba-r0731")
+        int_concept = next(concept for concept in self.data["concepts"] if concept["concept_id"] == int_term["concept_id"])
+        for record in (int_term, int_concept):
+            self.assertIn("amd-apm-vol3-r339-2026-10", record["source_ids"])
+            self.assertIn("intel-sdm-vol1-2024-06", record["source_ids"])
+        self.assertIn("intel-sdm-vol2a-lahf-cpuid", next(term for term in self.data["architecture_terms"] if term["term_record_id"] == "x86-instr-x86csv-c638bbba-r0906")["source_ids"])
+        self.assertTrue(all(term["mapping_status"] == "unmapped" and term["canonical_operation_concept_id"] is None
+                            for term in self.data["architecture_terms"]
+                            if term["term_record_id"].startswith("x86-instr-x86csv-c638bbba-")))
 
     def test_architecture_term_field_evidence_has_relational_schema(self):
         schema = (ROOT / "docs/proposals/active/notation-sets/nomenclature-matrix/schema.sql").read_text(encoding="utf-8")

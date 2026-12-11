@@ -180,7 +180,7 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 
 ▶action → Added one field assertion for each of the five fields on every x86 term (6,540 assertions total). A supported assertion records the Intel source ID, printed-page/opcode-table locator, observed cell value, and field-specific note. An open assertion records `unverified`; when a matched Intel row exposes a cell that does not establish the seeded value, the observed cell and locator are retained but the seed claim remains open. Rows or cells with no direct evidence retain null source, locator, and observed value. Encoding normalization treats only layout punctuation as equivalent; unsupported/different prefix qualifiers or incomplete opcode cells remain partial/open. A CPUID cell verified as blank means only that Intel lists no flag in that cell, not that no processor feature is required. Mode evidence remains partial when Intel’s shared Compat/Legacy or combined 64/32-bit columns do not separately establish every seed mode.
 
-⤵output → Final field status counts across 1,308 records:
+⤵output → Initial field status counts across 1,308 records (before the supplemental review below):
 
 | Field | Verified | Partially verified | Open |
 |---|---:|---:|---:|
@@ -190,9 +190,45 @@ The [Wikipedia overview of SKOS](https://en.wikipedia.org/wiki/Simple_Knowledge_
 | Mode validity | 0 | 1,295 | 13 |
 | Feature flags | 664 | 1 | 643 |
 
-The parser aligned 1,296 representative forms to a unique Intel opcode row; 12 remain unmatched and entirely open: EXTRACTPS, FBLD, INT, LAHF, LODSQ, VMOVD, VMOVDQU32, VPEXTRB, VPEXTRW, VPINSRB, VPINSRW, and XCHG. VPEXTRQ’s mode field also remains open where the Intel 64/32 cell disagrees with the seeded mode values. No record is fully verified across all five fields; all 1,308 retain at least one open field. The 13 broad architecture terms, 29 operation candidates, all STE records and links, and every x86 unmapped/null canonical-operation state remain unchanged.
+At the initial pass, the parser aligned 1,296 representative forms to a unique Intel opcode row; 12 records had no unique row and were entirely open: EXTRACTPS, FBLD, INT, LAHF, LODSQ, VMOVD, VMOVDQU32, VPEXTRB, VPEXTRW, VPINSRB, VPINSRW, and XCHG. The supplemental review below directly supports portions of nine of those records; VMOVD, VPINSRW, and XCHG remain wholly open. VPEXTRQ’s mode field also remains open where the Intel 64/32 cell disagrees with the seeded mode values. No record is fully verified across all five fields; all 1,308 retain at least one partial or open field. The 13 broad architecture terms, 29 operation candidates, all STE records and links, and every x86 unmapped/null canonical-operation state remain unchanged.
 
 ~state → The seed is schema version 2 with normalized `architecture_term_field_evidence` records and matching relational storage. Overall x86 claim status remains `partially_verified`; evidence does not promote lifecycle status, assign an operation mapping, or convert unknown values into facts.
+
+## Supplemental x86 field review (2026-12-11)
+
+⌖scope → Revisit the 12 records that had no unique Intel opcode row in the first pass, and assess unresolved mode/feature evidence without expanding combined columns or blank cells into unsupported claims.
+
+▶action → Directly reviewed the pinned [Intel Volume 2 SDM](https://cdrdv2-public.intel.com/835757/325383-sdm-vol2abcd.pdf), Order 325383-085US (October 2024), [Intel Volume 1 SDM](https://cdrdv2-public.intel.com/825743/325462-sdm-vol-1-2abcd-3abcd-4.pdf), Order 325462-084US (June 2024), and [AMD APM Volume 3, Revision 3.39](https://docs.amd.com/api/khub/documents/BqEoC2FadIAgbrUdEzDJIg/content) (October 2026). LAHF’s CPUID availability note was checked in [Intel Volume 2A](https://cdrdv2-public.intel.com/774486/253666-sdm-vol-2a.pdf), CPUID extended function 80000001H, ECX bit 00; that PDF extraction did not expose a reliable edition/revision. Cross-cutting context came from [AMD APM Volume 1](https://docs.amd.com/api/khub/documents/OdDzCKsU4uf~KbI1htdPvA/content), §§1.2.1–1.2.4, and [AMD APM Volume 4](https://docs.amd.com/api/khub/documents/OCw3Z61a0v0jKvHJl_Qmtg/content), §1.4 and per-form tables; these general mode/feature conventions do not close uninspected instruction rows.
+
+| Record | Directly supported or observed | Preserved partial/open fields |
+|---|---|---|
+| EXTRACTPS | Definition, legacy encoding, operands, SSE4.1 | Mode: combined 64/32 cell; 16-bit result open |
+| FBLD | Definition, DF /4 | Operand spelling differs (`m80bcd` vs `m80dec`); mode cell is combined; blank CPUID cell does not prove feature absence |
+| INT 3 | Dedicated breakpoint meaning; CC form | Definition/encoding/operand/mode remain partial because the seed also carries general INT imm8 / CD 03 semantics; feature row open |
+| LAHF | [Intel CPUID extended function 80000001H, ECX[0]](https://cdrdv2-public.intel.com/774486/253666-sdm-vol-2a.pdf) mode/feature condition | 64-bit availability requires CPUID.80000001H:ECX[0]; other modes are always available; seed’s unqualified tuple/feature label remain partial |
+| LODSQ | Definition, REX.W + AD, zero explicit operands | Mode: Valid 64-bit and N.E. in combined Compat/Legacy; blank CPUID cell does not prove feature absence |
+| VMOVD | — | All five fields remain open; exact row evidence was limited to search-result/snippet material |
+| VMOVDQU32 | Definition, encoding, AVX512VL + AVX512F | Operand source differs between summary (`mm128`) and prose (`m128`); mode has no separate 16-bit result |
+| VPEXTRB | Definition, encoding, operands, AVX | Mode has no separate 16-bit result |
+| VPEXTRW | Definition, register-form encoding, operands, AVX | Mode remains partial because Compat/Legacy is combined |
+| VPINSRB | Definition, operands, AVX | Encoding remains partial: Intel omits the seed’s NDS token while its operand map shows the three-source assignment; mode remains partial |
+| VPINSRW | — | All five fields remain open; the instruction-specific row was not retrieved |
+| XCHG AX,r16 | — | All five fields remain open; search-result text alone was insufficient for direct row verification |
+
+The review moved **41 of 60** assertions from open to supported: 7 definition fields verified and 1 definition field partial; 6 encodings verified and 2 partial; 5 operand fields verified and 3 partial; 9 mode fields partial; and 5 feature fields verified and 3 partial. The INT feature assertion remains open, with its note clarified because no exact CPUID cell was recovered. Three of the 12 records remain wholly open: VMOVD, VPINSRW, and XCHG AX,r16.
+
+| Field | Verified | Partially verified | Open |
+|---|---:|---:|---:|
+| Definition | 1,220 | 1 | 87 |
+| Representative encoding | 847 | 457 | 4 |
+| Operands | 1,301 | 3 | 4 |
+| Mode validity | 0 | 1,304 | 4 |
+| Feature flags | 669 | 4 | 635 |
+
+Intel SDM §§3.1.1.5–3.1.1.6 explain the combined mode columns and CPUID support column; AMD APM mode taxonomy and feature tables reinforce that mode and feature claims need exact form-level evidence. None of those general rules supports bulk-closing the remaining 1,304 partial mode assertions or 635 open feature assertions. Blank CPUID observations for FBLD and LODSQ remain partial, not evidence of no requirement. All x86 operation mappings remain `unmapped`, with null canonical-operation links.
+
+~state → Nine unmatched records now carry source-linked field evidence; three remain wholly open, and no x86 record is fully verified across all five fields.
+
 
 ## ASD-STE100 Issue 9 source and reuse review (2026-12-09)
 ⌖scope → The owner clarified that “Standard Engineering language” means aerospace ASD-STE100 Simplified Technical English, Issue 9. Evaluate both source-library status groups; preserve their original status and category rather than collapsing them into one “approved vocabulary” set.

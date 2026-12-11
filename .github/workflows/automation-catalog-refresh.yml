@@ -3,6 +3,20 @@ name: Automation Catalog Refresh
 on:
   push:
     branches: [ops/merge-promotion-steward]
+    paths:
+      - '.github/workflows/*.yml'
+      - '.github/actions/model-router/action.yml'
+      - '.github/actions/http-llm-invoke/action.yml'
+      - 'scripts/model_router.py'
+      - 'scripts/ci/automation_docs.py'
+      - 'docs/schemas/model-success-matrix.yaml'
+      - 'docs/schemas/llm-leaderboard-matrix.yaml'
+      - 'docs/schemas/model-rotation.yaml'
+      - 'docs/schemas/routing-priority.yaml'
+      - 'docs/ops/OPERATOR_INTERACTIVE_ACTIONS.md'
+      - 'docs/ops/diagrams/*.mmd'
+      - 'docs/ops/generated/*.png'
+      - 'ops/n8n/**'
 
 permissions: {}
 

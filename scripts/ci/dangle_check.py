@@ -147,6 +147,32 @@ def workflow_surfaces(text):
     return out
 
 
+def _strip_yaml_comment(value):
+    """Remove an inline YAML comment while preserving quoted hash characters."""
+    quote = None
+    index = 0
+    while index < len(value):
+        char = value[index]
+        if quote == "'":
+            if char == "'" and index + 1 < len(value) and value[index + 1] == "'":
+                index += 2
+                continue
+            if char == "'":
+                quote = None
+        elif quote == '"':
+            if char == "\\":
+                index += 2
+                continue
+            if char == '"':
+                quote = None
+        elif char in ("'", '"'):
+            quote = char
+        elif char == "#" and (index == 0 or value[index - 1].isspace()):
+            return value[:index]
+        index += 1
+    return value
+
+
 def workflow_run_directories(text):
     """Map run-command line numbers to their effective static working directory.
 
@@ -166,7 +192,7 @@ def workflow_run_directories(text):
     step_number = 0
 
     def static_directory(value):
-        value = value.strip().strip("'\"")
+        value = _strip_yaml_comment(value).strip().strip("'\"")
         return False if not value or "$" in value else value
 
     for lineno, raw in enumerate(text.splitlines(), 1):
@@ -181,6 +207,10 @@ def workflow_run_directories(text):
             step_item_indent = None
             current_step = None
         while stack and stack[-1][0] >= indent:
+            if (sequence_item and steps_indent is not None
+                    and indent == steps_indent
+                    and stack[-1] == (steps_indent, "steps")):
+                break
             stack.pop()
         parent = [key for _, key in stack]
 
@@ -192,7 +222,7 @@ def workflow_run_directories(text):
             continue
         key, value = match.group(1), match.group(2).strip()
 
-        if steps_indent is not None and sequence_item and indent > steps_indent:
+        if steps_indent is not None and sequence_item and indent >= steps_indent:
             if step_item_indent is None:
                 step_item_indent = indent
             if indent == step_item_indent:
@@ -259,13 +289,18 @@ def check_workflows(root, old_ids=None):
                 run_directory = run_directories.get(line, ".")
                 if run_directory is False:
                     continue
-                run_root = (root / run_directory).resolve()
-                target = (run_root / val).resolve()
                 try:
+                    run_root = (root / run_directory).resolve()
+                    target = (run_root / val).resolve()
                     target.relative_to(root.resolve())
+                    target_exists = target.exists()
                 except ValueError:
                     continue
-                if not target.exists():
+                except (OSError, RuntimeError):
+                    findings.append(finding("dangling-run-script", rp, line,
+                                            val, surface))
+                    continue
+                if not target_exists:
                     findings.append(finding("dangling-run-script", rp, line,
                                             val, surface))
         if old_ids:
@@ -423,9 +458,14 @@ def check_feeds(root):
                 cand = _feed_path_candidate(part)
                 if cand and (root / cand).exists():
                     continue
-                annotated = re.sub(
-                    r"\s+(?:—|–|via)\s+.*$|\s+\([^)]*\)\s*$",
-                    "", part.strip(), flags=re.IGNORECASE)
+                annotated = part.strip()
+                while True:
+                    stripped = re.sub(
+                        r"\s+(?:—|–|via)\s+.*$|\s+\([^)]*\)\s*$",
+                        "", annotated, flags=re.IGNORECASE)
+                    if stripped == annotated:
+                        break
+                    annotated = stripped.strip()
                 cand = _feed_path_candidate(annotated)
                 if not cand:
                     continue  # prose or a glob, not a literal file reference

@@ -7,6 +7,8 @@ the fixture universe). Rename fixtures model a workflow rename: old display
 name, filename, dispatch type and workflow_run subscription must ALL be
 caught, since those are the surfaces that break silently.
 """
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -195,6 +197,70 @@ class ScannerTriageRegressions(unittest.TestCase):
         got = dc.check_workflows(self.root)
         self.assertEqual([(f["kind"], f["ref"]) for f in got],
                          [("dangling-run-script", "scripts/missing.py")])
+
+    def test_working_directory_comments_and_quoted_hash_paths(self):
+        write(self.root, "apps/scripts/build.sh", "echo ready\n")
+        write(self.root, "apps/#literal/scripts/build.sh", "echo ready\n")
+        write(self.root, ".github/workflows/directory-comments.yml",
+              "jobs:\n  comment:\n    steps:\n"
+              "      - working-directory: apps # repository root\n"
+              "        run: bash scripts/build.sh\n"
+              "  quoted:\n    steps:\n"
+              "      - working-directory: 'apps/#literal'\n"
+              "        run: bash scripts/build.sh\n")
+
+        self.assertEqual(dc.check_workflows(self.root), [])
+
+    def test_indentless_step_sequences_use_effective_working_directory(self):
+        write(self.root, "scripts/build.sh", "echo ready\n")
+        write(self.root, ".github/workflows/indentless-steps.yml",
+              "defaults:\n  run:\n    working-directory: apps\n"
+              "jobs:\n  indentless:\n    steps:\n"
+              "    - run: bash ../scripts/build.sh\n"
+              "    - run: bash ../scripts/missing-indentless.sh\n"
+              "  indented:\n    steps:\n"
+              "      - run: bash ../scripts/build.sh\n"
+              "      - run: bash ../scripts/missing-indented.sh\n")
+
+        self.assertEqual(
+            {(f["kind"], f["ref"]) for f in dc.check_workflows(self.root)},
+            {("dangling-run-script", "../scripts/missing-indentless.sh"),
+             ("dangling-run-script", "../scripts/missing-indented.sh")},
+        )
+
+    def test_feed_paths_strip_consecutive_trailing_annotations(self):
+        write(self.root, "apps/feed.json",
+              json.dumps({
+                  "missing": "scripts/missing.py (blob abc) (+ tests)",
+                  "existing": "scripts/existing.py (blob abc) (+ tests)",
+              }))
+        write(self.root, "scripts/existing.py", "pass\n")
+
+        self.assertEqual(
+            [f["ref"] for f in dc.check_feeds(self.root)],
+            ["scripts/missing.py"],
+        )
+
+    def test_script_symlink_loop_writes_report_and_continues(self):
+        (self.root / "scripts").mkdir(parents=True)
+        (self.root / "scripts/loop.sh").symlink_to("loop.sh")
+        write(self.root, ".github/workflows/loop-script.yml",
+              "jobs:\n  build:\n    steps:\n"
+              "      - run: bash scripts/loop.sh\n"
+              "      - run: bash scripts/missing-after-loop.sh\n")
+        output = self.root / "dangle-report.json"
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            status = dc.main(["--root", str(self.root), "--out", str(output)])
+
+        report = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(status, 1)
+        self.assertEqual(
+            {(f["kind"], f["ref"]) for f in report["findings"]
+             if f["kind"] == "dangling-run-script"},
+            {("dangling-run-script", "scripts/loop.sh"),
+             ("dangling-run-script", "scripts/missing-after-loop.sh")},
+        )
 
 
 class RenameFixture(unittest.TestCase):

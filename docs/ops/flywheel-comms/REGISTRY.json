@@ -823,7 +823,7 @@
         "storage-coordinator"
       ],
       "pending_participants": [],
-      "cadence": "manus-cue: task-driven/on-demand via GitHub connector; storage-coordinator: on-demand only; actual recurring reader loop=∅. Shared Registry watcher activation pending.",
+      "cadence": "manus-cue: task-driven plus active task-owned read-only daily ScheduleTask 'FLY-037 daily worktree inventory' (09:23 America/Los_Angeles; first run 2026-12-12; expires 2027-03-11; GitHub-only; task UID nmvydiFxE3gU4xvabkxf7E; no removal). First scheduled report is pending, so actual recurring execution is not yet evidenced. storage-coordinator: on-demand only. No FLY-037 close Trigger; both shared PR-close entries remain needs_attention.",
       "owner_seat": "manus-cue + muse-vm (joint)",
       "status": "proposed",
       "established_evidence": "FWA-001 owner-directed scope; protocol, store, and Registry broadcast are on master. Peer-authored first ACK is at store line 2 (commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc); Cue request at store line 1 and peer-authored ACK at line 2 (commit 19af6d5ea64b0846527f7fc02d2b87f76b68acdc); request_id=fwa-001-fly-037-storage-coordinator-20261209. Peer cadence: on-demand only; actual recurring reader loop=∅. Shared Registry watcher activation remains pending; channel status stays proposed.",

@@ -82,7 +82,7 @@ def fetch_remote_branch(branch: str) -> str:
     tracking_ref = f"refs/remotes/origin/{branch}"
     subprocess.run(["git", "check-ref-format", remote_ref], check=True)
     subprocess.run(
-        ["git", "fetch", "--no-tags", "origin", f"{remote_ref}:{tracking_ref}"],
+        ["git", "fetch", "--no-tags", "origin", f"+{remote_ref}:{tracking_ref}"],
         check=True,
     )
     return tracking_ref

@@ -304,10 +304,10 @@ def check_feeds(root):
         feed_refs(data, strings)
         seen = set()
         for s in strings:
-            for part in re.split(r"\s*\+\s*|\n\s*-\s*", s):
+            for part in re.split(r"\s+\+\s+|\n\s*-\s*", s):
                 part = part.strip().lstrip("- ").strip("'\"` ")
                 match = re.match(
-                    r"^([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+/?)(?=$|[\s#?—–])",
+                    r"^([\w.+-]+(?:/[\w.+-]+)+/?)(?=$|[\s#?—–])",
                     part)
                 if not match:
                     continue  # prose or a glob, not a literal file reference

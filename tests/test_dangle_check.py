@@ -109,6 +109,24 @@ class ScannerTriageRegressions(unittest.TestCase):
         self.assertEqual([(f["kind"], f["ref"]) for f in got],
                          [("dangling-feed-ref", "apps/actually-missing.json")])
 
+    def test_feed_paths_preserve_plus_and_unicode_filenames(self):
+        write(self.root, "apps/feed.json",
+              json.dumps({
+                  "literal_plus": "apps/a.json+b.json",
+                  "joined_missing": "apps/missing-a.json + apps/missing-b.json",
+                  "existing_unicode": "apps/café.json",
+                  "missing_unicode": "apps/cafè-missing.json",
+              }))
+        write(self.root, "apps/a.json+b.json", "{}\n")
+        write(self.root, "apps/café.json", "{}\n")
+
+        refs = [f["ref"] for f in dc.check_feeds(self.root)]
+        self.assertEqual(sorted(refs), sorted([
+            "apps/cafè-missing.json",
+            "apps/missing-a.json",
+            "apps/missing-b.json",
+        ]))
+
     def test_future_path_filters_are_valid_and_nested_script_paths_stay_whole(self):
         write(self.root, ".github/workflows/paths.yml",
               "name: future path filter\non:\n  push:\n    paths:\n"

@@ -128,6 +128,69 @@ class DoStatementStyleBaseTests(unittest.TestCase):
             self.assertIn("DO-statement style: PASS", pr_result.stdout)
             self.assertEqual(git(repo, "rev-parse", "refs/remotes/origin/master"), upstream)
 
+    def test_fetch_refreshes_rewritten_remote_tracking_ref(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="do-style-rewrite-") as directory:
+            root = Path(directory)
+            remote = root / "origin.git"
+            repo = root / "repo"
+            rewrite = root / "rewrite"
+            repo.mkdir()
+            git(root, "init", "--bare", "-q", "--initial-branch=master", str(remote))
+            git(repo, "init", "-q", "--initial-branch=master")
+            for key, value in (
+                ("user.name", "Style Test"),
+                ("user.email", "style-test@example.com"),
+            ):
+                git(repo, "config", key, value)
+
+            base = commit_file(repo, "README.md", "Base.\n", "fix: initialize base")
+            git(repo, "remote", "add", "origin", str(remote))
+            git(repo, "push", "-q", "-u", "origin", "master")
+            old_master = commit_file(
+                repo, "docs/ops/old.md", "Old branch.\n", "fix: record old base"
+            )
+            git(repo, "push", "-q", "origin", "master")
+            git(repo, "checkout", "-q", "-b", "topic")
+            commit_file(
+                repo, "docs/ops/topic.md", "Topic branch.\n", "fix: record topic change"
+            )
+            git(repo, "push", "-q", "-u", "origin", "topic")
+
+            git(root, "clone", "-q", str(remote), str(rewrite))
+            for key, value in (
+                ("user.name", "Style Test"),
+                ("user.email", "style-test@example.com"),
+            ):
+                git(rewrite, "config", key, value)
+            git(rewrite, "reset", "-q", "--hard", base)
+            rewritten_master = commit_file(
+                rewrite,
+                "docs/ops/current.md",
+                "Current branch.\n",
+                "fix: record rewritten base",
+            )
+            git(rewrite, "push", "-q", "--force", "origin", "master")
+            git(repo, "update-ref", "refs/remotes/origin/master", old_master)
+
+            result = subprocess.run(
+                [sys.executable, str(CHECKER)],
+                cwd=repo,
+                env={
+                    **os.environ,
+                    "GITHUB_EVENT_NAME": "pull_request",
+                    "GITHUB_EVENT_PATH": "",
+                    "GITHUB_BASE_REF": "master",
+                },
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("DO-statement style: PASS", result.stdout)
+            self.assertEqual(
+                git(repo, "rev-parse", "refs/remotes/origin/master"), rewritten_master
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

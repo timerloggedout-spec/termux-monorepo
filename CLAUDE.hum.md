@@ -42,6 +42,8 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 - Route evidence-backed architecture prose, Mermaid/SVG diagram updates, and user-interaction-lane changes through proposed [FLY-046 — Architecture Sync & User Lanes](docs/ops/flywheel-comms/channels/architecture-sync-user-lanes.md). Automation is proposal/branch/PR-only; user-facing lane changes require explicit human approval; updater and reader-loop activation require evidence.
 
+- Route browser-extension and `userScript` UI/UX development-lane evidence through proposed [FLY-048 — UI Surface Browser Add-ons](docs/ops/flywheel-comms/channels/ui-surface-browser-addons.md). Keep browser-extension surfaces separate from userscript manager/page-context injection; mark support/compatibility UNKNOWN until code or runtime evidence verifies each claim. Keep FLY-046 for general architecture and documented user-interaction lanes.
+
 ## Execution contract
 
 - Target `master` for integration work; use `master-staging` when the active lane names it.

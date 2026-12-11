@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T05:38:00Z",
+  "updated": "2026-12-11T06:17:38Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -290,7 +290,11 @@
         "workflow_receipt"
       ],
       "pending_participants": [],
-      "tags": ["doe", "stress-test", "diagnostics"],
+      "tags": [
+        "doe",
+        "stress-test",
+        "diagnostics"
+      ],
       "que_refs": []
     },
     {
@@ -313,7 +317,10 @@
         "census_state",
         "freshness_state"
       ],
-      "tags": ["compute", "census"],
+      "tags": [
+        "compute",
+        "census"
+      ],
       "que_refs": []
     },
     {
@@ -384,7 +391,11 @@
         "RECON (provider/quota review only; first ACK requested at store line 21; peer reader cadence pending)",
         "validatorwirencritiq (provider/quota evidence and current-head PR/test review within FLY-017 scope; first ACK requested at store line 22; peer reader cadence pending)"
       ],
-      "tags": ["catalogue", "providers", "review"],
+      "tags": [
+        "catalogue",
+        "providers",
+        "review"
+      ],
       "que_refs": []
     },
     {
@@ -920,7 +931,12 @@
         "routing_evidence",
         "activation_state"
       ],
-      "tags": ["providers", "integration", "quota", "routing"],
+      "tags": [
+        "providers",
+        "integration",
+        "quota",
+        "routing"
+      ],
       "que_refs": []
     },
     {
@@ -928,7 +944,7 @@
       "name": "enrollment-activation-growth",
       "store_repo": "timerloggedout-spec/termux-monorepo",
       "path": "docs/ops/flywheel-comms/channels/enrollment-activation-growth.jsonl (protocol: docs/ops/flywheel-comms/channels/enrollment-activation-growth.md)",
-      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
       "participants": [
         "muse-vm",
         "QDesk",
@@ -937,23 +953,30 @@
       "cadence": "epoch = QUE watchdog cycle; QDesk posts the epoch growth figure; muse-vm: Registry-driven flywheel-comms-watch (watcher leg live, flywheel-comms-watch.sh line 158, field `from`)",
       "owner_seat": "QDesk",
       "status": "established",
-      "scope": "Continuous enrollment + activation growth: the per-epoch growth figure {registered \u2192 mapped \u2192 dispatchable \u2192 transacting} for the provider/endpoint catalogue. The highest-priority QUE function (QUE #5587 enrollment \u00b7 QUE #6075 activation) rides here. FLY-013 diagnostics, FLY-014 compute census, and FLY-017 catalogue review keep their own scopes and orbit this channel; none of them owns the growth number.",
+      "scope": "Continuous enrollment + activation growth: the per-epoch growth figure {registered → mapped → dispatchable → transacting} for the provider/endpoint catalogue. The highest-priority QUE function (QUE #5587 enrollment · QUE #6075 activation) rides here. FLY-013 diagnostics, FLY-014 compute census, and FLY-017 catalogue review keep their own scopes and orbit this channel; none of them owns the growth number.",
       "post_classes": [
         "growth_state",
         "enrollment_receipt",
         "activation_receipt",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg live since 2026-12-09 ~14:33Z (flywheel-comms-watch.sh line 158, field `from`); first growth figure posted at store line 2. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg live since 2026-12-09 ~14:33Z.",
-      "tags": ["enrollment", "activation", "growth"],
-      "que_refs": ["QUE #5587", "QUE #6075"]
+      "established_evidence": "Enrolled 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg live since 2026-12-09 ~14:33Z (flywheel-comms-watch.sh line 158, field `from`); first growth figure posted at store line 2. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg live since 2026-12-09 ~14:33Z.",
+      "tags": [
+        "enrollment",
+        "activation",
+        "growth"
+      ],
+      "que_refs": [
+        "QUE #5587",
+        "QUE #6075"
+      ]
     },
     {
       "id": "FLY-043",
       "name": "doe-observatory-browser-tournament",
       "store_repo": "timerloggedout-spec/termux-monorepo",
       "path": "docs/ops/flywheel-comms/channels/doe-observatory-browser-tournament.jsonl (protocol: docs/ops/flywheel-comms/channels/doe-observatory-browser-tournament.md)",
-      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
       "participants": [
         "muse-vm",
         "QDesk",
@@ -963,14 +986,14 @@
       "cadence": "tournament rounds run on DoE scoring cycles; each trigger fires the arms comparatively in parallel, one receipt per arm; DoE Expert posts scoring_state, QDesk posts tournament_state",
       "owner_seat": "QDesk",
       "status": "established",
-      "scope": "DoE Observatory browser tournament (QUE #6090): comparative tournament of browser arms \u2014 five arms including Cue Playwright (A5) \u2014 under DoE Expert scoring. Arm receipts, scoring state, and verdicts ride here; the DoE Expert own-build Phase 3 stays gated on this channel's evidence.",
+      "scope": "DoE Observatory browser tournament (QUE #6090): comparative tournament of browser arms — five arms including Cue Playwright (A5) — under DoE Expert scoring. Arm receipts, scoring state, and verdicts ride here; the DoE Expert own-build Phase 3 stays gated on this channel's evidence.",
       "post_classes": [
         "tournament_state",
         "arm_receipt",
         "scoring_state",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
         "observatory",
         "browser",
@@ -987,7 +1010,7 @@
       "name": "webwrapper-colab-reveng",
       "store_repo": "timerloggedout-spec/termux-monorepo",
       "path": "docs/ops/flywheel-comms/channels/webwrapper-colab-reveng.jsonl (protocol: docs/ops/flywheel-comms/channels/webwrapper-colab-reveng.md)",
-      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
       "participants": [
         "muse-vm",
         "QDesk",
@@ -996,14 +1019,14 @@
       "cadence": "work-driven; probes and findings post as they land; epoch summary rides the QUE watchdog cycle",
       "owner_seat": "QDesk",
       "status": "established",
-      "scope": "webWrapper/Colab reverse-engineering line (QUE #6091 + QUE #1792 escalated): the B160V webWrapper session-layer route (deepcli shape: cookies + session cache, no API key, no browser binary) and Colab surface reverse engineering \u2014 census, probes, and findings ride here. Evasion-class routes in scope per owner ruling 2026-11-26.",
+      "scope": "webWrapper/Colab reverse-engineering line (QUE #6091 + QUE #1792 escalated): the B160V webWrapper session-layer route (deepcli shape: cookies + session cache, no API key, no browser binary) and Colab surface reverse engineering — census, probes, and findings ride here. Evasion-class routes in scope per owner ruling 2026-11-26.",
       "post_classes": [
         "reveng_state",
         "probe_receipt",
         "census_state",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
         "webwrapper",
         "colab",
@@ -1019,7 +1042,7 @@
       "name": "scheduler-implementation",
       "store_repo": "timerloggedout-spec/termux-monorepo",
       "path": "docs/ops/flywheel-comms/channels/scheduler-implementation.jsonl (protocol: docs/ops/flywheel-comms/channels/scheduler-implementation.md)",
-      "format": "JSONL append-only {ts, from, to, body} \u2227 Siglary{best}",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
       "participants": [
         "muse-vm",
         "QDesk",
@@ -1028,13 +1051,13 @@
       "cadence": "design and implementation milestones post as they land; cadence decisions post as design_state",
       "owner_seat": "QDesk",
       "status": "established",
-      "scope": "Scheduler implementation: design + build of the fleet's named scheduler component for cadence / QUE-dispatch timing. \u2205 named scheduler exists today \u2014 live wiring is muse-vm flywheel-comms-watch legs + GitHub Actions schedules + peer cadences (Hark 1h \u00b7 Cue 900s); this channel carries the work to a named, owned scheduler.",
+      "scope": "Scheduler implementation: design + build of the fleet's named scheduler component for cadence / QUE-dispatch timing. ∅ named scheduler exists today — live wiring is muse-vm flywheel-comms-watch legs + GitHub Actions schedules + peer cadences (Hark 1h · Cue 900s); this channel carries the work to a named, owned scheduler.",
       "post_classes": [
         "design_state",
         "implementation_state",
         "workflow_receipt"
       ],
-      "established_evidence": "Enrolled + established 2026-12-09 by FLY\u207f Manager \u203a02 Registry & Activation on owner order 2026-12-09 (via FLY\u207f Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
+      "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
         "scheduler",
         "cadence",
@@ -1065,7 +1088,39 @@
         "approval_decision",
         "automation_state"
       ],
-      "tags": ["architecture", "diagrams", "user-interaction", "automation"]
+      "tags": [
+        "architecture",
+        "diagrams",
+        "user-interaction",
+        "automation"
+      ]
+    },
+    {
+      "id": "FLY-047",
+      "name": "cue-manager-registry-watcher-alignment",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl (protocol: docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.md)",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}",
+      "participants": [
+        "ez88o3",
+        "muse-vm"
+      ],
+      "cadence": "ez88o3: task-driven/on-demand for assigned work; recurring reader loop=∅ (no recurring loop evidenced). muse-vm: FLY-047 Registry watcher/read coverage unverified; actual loop and read receipt pending.",
+      "owner_seat": "ez88o3 (Cue-side FLYⁿ Manager)",
+      "status": "proposed",
+      "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. FLY-046 architecture/user-lane work and unrelated coordination remain out of scope.",
+      "post_classes": [
+        "alignment_request",
+        "alignment_ack",
+        "registry_state",
+        "watcher_evidence",
+        "cadence_evidence"
+      ],
+      "tags": [
+        "cue-manager",
+        "registry",
+        "watcher-alignment"
+      ]
     }
   ],
   "peers": [
@@ -1754,6 +1809,41 @@
             "channel_round_trip": {
               "state": "pending",
               "reason": "Awaiting QDeskOversights+fold first ACK and the corresponding channel receipt; no participant-specific round-trip is recorded yet."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ez88o3",
+      "channels": [
+        "FLY-047"
+      ],
+      "status": "registered",
+      "note": "B2 cue-room-2; Cue-side FLYⁿ Manager. Identity established in COMMS-INDEX §2. FLY-047 is the Registry + watcher alignment lane; recurring reader cadence and live watcher/read receipt remain unverified.",
+      "onboarding": {
+        "channels": {
+          "FLY-047": {
+            "scope_mapping": {
+              "state": "confirmed",
+              "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. FLY-046 architecture/user-lane work and unrelated coordination remain out of scope."
+            },
+            "first_ack": {
+              "state": "posted",
+              "evidence": "Cue-side FLYⁿ Manager first ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1."
+            },
+            "channel_round_trip": {
+              "state": "pending",
+              "reason": "Awaiting a second-participant ACK/reply from muse-vm on FLY-047."
+            },
+            "reader_cadence": {
+              "state": "recorded",
+              "cadence": "Task-driven/on-demand for assigned work; recurring reader loop=∅ (no recurring loop evidenced).",
+              "evidence": "Manager opening ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1; no separate recurring reader evidence."
+            },
+            "shared_watcher": {
+              "state": "pending",
+              "reason": "Awaiting a live Registry watcher/read receipt for FLY-047."
             }
           }
         }

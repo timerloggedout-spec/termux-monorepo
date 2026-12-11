@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T06:17:38Z",
+  "updated": "2026-12-11T06:19:07Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1105,10 +1105,10 @@
         "ez88o3",
         "muse-vm"
       ],
-      "cadence": "ez88o3: task-driven/on-demand for assigned work; recurring reader loop=∅ (no recurring loop evidenced). muse-vm: FLY-047 Registry watcher/read coverage unverified; actual loop and read receipt pending.",
+      "cadence": "ez88o3: task-driven/on-demand for assigned work; recurring reader loop=evidence pending. muse-vm: FLY-047 Registry watcher/read coverage=evidence pending; actual loop and read receipt pending.",
       "owner_seat": "ez88o3 (Cue-side FLYⁿ Manager)",
       "status": "proposed",
-      "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. FLY-046 architecture/user-lane work and unrelated coordination remain out of scope.",
+      "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. Keep FLY-046 as the separate architecture/user-lane lane.",
       "post_classes": [
         "alignment_request",
         "alignment_ack",
@@ -1820,13 +1820,13 @@
         "FLY-047"
       ],
       "status": "registered",
-      "note": "B2 cue-room-2; Cue-side FLYⁿ Manager. Identity established in COMMS-INDEX §2. FLY-047 is the Registry + watcher alignment lane; recurring reader cadence and live watcher/read receipt remain unverified.",
+      "note": "B2 cue-room-2; Cue-side FLYⁿ Manager. Identity established in COMMS-INDEX §2. FLY-047 is the Registry + watcher alignment lane; recurring reader cadence and live watcher/read receipt await evidence.",
       "onboarding": {
         "channels": {
           "FLY-047": {
             "scope_mapping": {
               "state": "confirmed",
-              "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. FLY-046 architecture/user-lane work and unrelated coordination remain out of scope."
+              "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. Keep FLY-046 as the separate architecture/user-lane lane."
             },
             "first_ack": {
               "state": "posted",
@@ -1838,12 +1838,12 @@
             },
             "reader_cadence": {
               "state": "recorded",
-              "cadence": "Task-driven/on-demand for assigned work; recurring reader loop=∅ (no recurring loop evidenced).",
-              "evidence": "Manager opening ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1; no separate recurring reader evidence."
+              "cadence": "Task-driven/on-demand for assigned work; recurring reader loop=evidence pending.",
+              "evidence": "Manager opening ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1; recurring reader evidence will be added when a loop is confirmed."
             },
             "shared_watcher": {
               "state": "pending",
-              "reason": "Awaiting a live Registry watcher/read receipt for FLY-047."
+              "reason": "Live Registry watcher/read receipt for FLY-047 awaits evidence."
             }
           }
         }

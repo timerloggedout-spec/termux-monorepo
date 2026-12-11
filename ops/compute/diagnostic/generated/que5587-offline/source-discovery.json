@@ -1,0 +1,131 @@
+{
+  "candidates": [
+    {
+      "account_bound_entries": 0,
+      "eligible_as_exact_target": false,
+      "entries": 9588,
+      "kind": "provider-model-pair-catalogue",
+      "path": "data/g4f-working/universe.json",
+      "reason_code": "catalogue_is_not_172_provider_model_account_census",
+      "schema": "g4f-endpoint-universe/v1",
+      "sha256": "6fa7ddea95308b05268526644247272c2fd68273b832d9a08352347fa705e2a2"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "evidence_classes": {
+        "REFERENCE_ONLY": 60
+      },
+      "kind": "g4f-reference-catalogue",
+      "path": "data/g4f-working/providers.json",
+      "provider_entries": 60,
+      "reason_code": "catalogue_reference_is_eligible_but_not_account_quota_evidence",
+      "schema": "g4f-working-catalog-v1",
+      "sha256": "b0a97b17a15d0c38a00d0dbf146ba104090a6f0833876bb4bbaf159959686157"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "kind": "quota-service-registry",
+      "path": "ops/quota/registry.json",
+      "provider_model_account_bound_entries": 0,
+      "reason_code": "registry_count_or_binding_does_not_define_exact_172_target",
+      "schema": "quota.registry.v2",
+      "service_entries": 173,
+      "sha256": "bb345c04a4db55eb354369013329d48e913e7b1c3e025b9a3c37c2f8ef2c2751"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "has_account_id_field": false,
+      "kind": "endpoint-catalogue",
+      "path": "ops/quota/endpoints-db.csv",
+      "reason_code": "endpoint_catalogue_is_not_current_account_bound_census",
+      "rows": 9588,
+      "sha256": "f089fc99f8f08c6f82e9e29a5aa2cf6d86a747ecc3bceba8fef12f95fe63a9a6"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "entries": 7,
+      "generated_at": null,
+      "kind": "dispatch-arm-registry",
+      "path": "ops/dispatch/build-arms.json",
+      "reason_code": "arm_scope_does_not_define_172_endpoint_universe",
+      "schema": "build-arms/v1",
+      "sha256": "1368122c210c21cbbe47f8780f01830888e756bc006c42a1516dc12f9bea31a4"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "entries": 7,
+      "freshness": "stale",
+      "freshness_reason": "snapshot_stale",
+      "generated_at": "2026-11-13T04:00:57Z",
+      "kind": "historical-arm-census",
+      "path": "ops/que/feeds/arm-census.json",
+      "reason_code": "arm_scope_does_not_define_172_endpoint_universe",
+      "schema": "arm-census/v1",
+      "sha256": "4762aac71240011db8f35ee107a5d9606094a244ec053c0147a7e9be59fce2c3"
+    },
+    {
+      "eligible_as_exact_target": false,
+      "entries": 37,
+      "freshness": "fresh",
+      "freshness_reason": null,
+      "generated_at": "2026-12-03T00:33:57Z",
+      "kind": "provider-level-quota-feed",
+      "path": "ops/quota/swarm-feed.json",
+      "provider_model_account_bound": false,
+      "reason_code": "aggregate_feed_does_not_bind_provider_model_account",
+      "schema": "quota.swarm-feed/v1",
+      "sha256": "2c1aaf37342333d46659a5fd789596368f14da00166dd85b5c0f01a571479731",
+      "summary_counts": {
+        "distinct_providers": 97,
+        "families": 37,
+        "families_gap": 8,
+        "families_populated": 29,
+        "live_verified_families": 12,
+        "records_populated": 2,
+        "records_total": 99,
+        "registry_model_records": 99
+      }
+    },
+    {
+      "eligible_as_exact_target": false,
+      "entries": 9,
+      "freshness": "fresh",
+      "freshness_reason": null,
+      "generated_at": "2026-12-03T00:33:57Z",
+      "kind": "aggregated-quota-usage-series",
+      "path": "ops/quota/usage-series.json",
+      "provider_model_account_bound": false,
+      "reason_code": "aggregate_feed_does_not_bind_provider_model_account",
+      "schema": "quota.usage-series/v1",
+      "sha256": "259313394704f348ae380a6b4b768af25216fb2415884e0e93f04f4b898abd96"
+    },
+    {
+      "contains_machine_readable_roster": false,
+      "eligible_as_exact_target": false,
+      "kind": "historical-capacity-map",
+      "mentions_172_service_count": true,
+      "path": "docs/ops/GITHUB-QUOTA-CAPACITY-MAP.md",
+      "reason_code": "historical_count_without_exact_roster",
+      "sha256": "d3532b5244c056ad3469a2cb22d9528fced28986fa25c8aded0b33d4497a2ced",
+      "snapshot_date": "2026-11-22"
+    }
+  ],
+  "exact_target_found": false,
+  "exact_target_source": null,
+  "expected_universe_entries": 172,
+  "fly014": {
+    "id": "FLY-014",
+    "lifecycle": "proposed",
+    "obligation": "mandatory",
+    "reason_code": "no_round_trip_receipt_in_local_registry",
+    "round_trip_established": false,
+    "source_present": true,
+    "source_sha256": "6c6cd11abfe6802f5bc169a8064fe90aa74f624d8dbdb015c21378dde649897a"
+  },
+  "generated_at": "2026-12-03T00:47:19Z",
+  "generator_sha256": "3f8a947c6b123e346148e2d0821440571dd032462beecfad4f3d215e2d41ba40",
+  "reason_code": "authoritative_172_provider_model_account_roster_missing",
+  "repository_revision": "6955646b542e3bcb52b1ea75f8b965216075d3c4",
+  "schema": "que5587.source-discovery/v1",
+  "target_issue": 5587
+}

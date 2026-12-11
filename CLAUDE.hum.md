@@ -40,6 +40,8 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 - Route scoped per-PR channel creation through the [FLY-022 owner-facing channel-creation record](docs/ops/flywheel-comms/pr-channel-creation-requests.md), separate from the census. Keep per-PR channels distinct from [FLY-024 — PR Groups](docs/ops/flywheel-comms/channels/pr-groups.md). Record each assigned ID, Registry row, protocol, store, and announcement; retain proposed status until a round-trip ACK and reader cadence evidence satisfy the Registry policy.
 - Route CoreWeave Forge product research and adapter-evidence coordination through registered [FLY-034 — CoreWeave Forge](docs/ops/flywheel-comms/channels/coreweave-forge.md). Keep the product roles distinct: W&B Models = experiment-lineage companion; W&B Weave = compatibility/transition surface; CoreWeave Agent Lens = successor candidate. Track the official successor-versus-complement wording as disputed (≟). FLY-021 retains DoE design and promotion review; canonical JSONL receipts remain evidence authority; OpenTelemetry remains the interoperability boundary.
 
+- Route evidence-backed architecture prose, Mermaid/SVG diagram updates, and user-interaction-lane changes through proposed [FLY-046 — Architecture Sync & User Lanes](docs/ops/flywheel-comms/channels/architecture-sync-user-lanes.md). Automation is proposal/branch/PR-only; user-facing lane changes require explicit human approval; updater and reader-loop activation require evidence.
+
 ## Execution contract
 
 - Target `master` for integration work; use `master-staging` when the active lane names it.

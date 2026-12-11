@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-10T23:54:17Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-11T00:02:28Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-10T23:54:17Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`150647` read_at=`2026-12-10T23:54:17Z`
+Sources: PR feed read_at=`2026-12-11T00:02:27Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`150663` read_at=`2026-12-11T00:02:27Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=1 · unknown=10
 
@@ -26,7 +26,7 @@ Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=1 · unknown=
 | providers | `providers` | Provider registry / catalog / availability | in-flight | #6069 `b8031ec2607a` 2026-12-09T00:45:34Z | land/close PR #3916 — chore(reviewer-metrics): regenerate provider x context map |
 | providers | `providers-phrases` | Provider-phrases SSOT + JIT phrase layer | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | providers | `telemetry` | HindSight + Provenance telemetry ingest | in-flight | #5930 `9dda7b309757` 2026-11-26T21:10:31Z | land/close PR #3890 — chore(telemetry): refresh HindSight+Provenance ingest |
-| quota | `quota` | Quota registry / allocations / dispatch-tree | in-flight | #6103 `e7ba5d64821c` 2026-12-10T17:37:19Z | land/close PR #6102 — quota: require scoped proof before provider execution |
+| quota | `quota` | Quota registry / allocations / dispatch-tree | in-flight | #6103 `e7ba5d64821c` 2026-12-10T17:37:19Z | land/close PR #5034 — chore(dashboards): refresh dispatch-tree feed |
 | replay | `repo-replay` | Repo Replay | unknown | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | swarm | `swarm` | Swarm App + F1 token migration wave | in-flight | #1470 `c93413f40213` 2026-12-02T13:32:53Z | land/close PR #5919 — fix(mvt): add admission validation and performance index |
 | webdev-viz | `web-design-viz` | Fleet landing + dashboard/viz surfaces | in-flight | NOT_ESTABLISHED | land/close PR #4069 — chore(dashboards): refresh surface feeds |

@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-11T06:22:49Z",
+ "generated_at": "2026-12-11T06:37:23Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 1,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-07T19:16:48Z",
+   "by_workflow_queued": {
+    "PR scope guard": 1
+   }
   },
   "2": {
    "tier": 2,
@@ -26,40 +28,111 @@
   },
   "4": {
    "tier": 4,
-   "queued": 99,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-11T06:07:26Z",
+   "queued": 41,
+   "in_progress": 17,
+   "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "lane events recorder": 50,
-    "n8n SHE bridge": 2,
-    "Agent Throughput Evidence": 42,
-    "Gemini review after peers": 1,
+    "lane events recorder": 4,
+    "platform201-support-response-check": 1,
+    "repo-tracking-collect": 2,
+    "Quota Dispatch Tree": 2,
+    "Agent Throughput Evidence": 22,
+    "n8n SHE bridge": 4,
+    "hark enqueue on failure": 1,
+    "termux smoke": 1,
     "Sweep Accountability": 1,
-    "Historical Evaluation Correlation": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "RECON INTEL discovery": 1
+    "CellCog review": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-served-probe": 1
    }
   }
  },
  "totals": {
-  "queued": 99,
-  "in_progress": 19
+  "queued": 42,
+  "in_progress": 18
  },
- "wedged_ancient": [],
+ "wedged_ancient": [
+  {
+   "id": 45574652539,
+   "workflow": "termux smoke",
+   "created_at": "2026-11-25T08:15:08Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652539"
+  },
+  {
+   "id": 45574652261,
+   "workflow": "repo gate",
+   "created_at": "2026-11-25T08:15:08Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45574652261"
+  },
+  {
+   "id": 44879580896,
+   "workflow": "Agent PR Jules Handoff",
+   "created_at": "2026-11-21T07:17:51Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580896"
+  },
+  {
+   "id": 44879580866,
+   "workflow": "PR Change Effectiveness Ledger",
+   "created_at": "2026-11-21T07:17:51Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580866"
+  },
+  {
+   "id": 44879580877,
+   "workflow": "PR scope guard",
+   "created_at": "2026-11-21T07:17:51Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580877"
+  },
+  {
+   "id": 44879580844,
+   "workflow": "Advisory GitHub Actions lint",
+   "created_at": "2026-11-21T07:17:51Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580844"
+  },
+  {
+   "id": 44697056321,
+   "workflow": "DO Statement Style",
+   "created_at": "2026-11-20T07:43:25Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056321"
+  },
+  {
+   "id": 44697056380,
+   "workflow": "PR scope guard",
+   "created_at": "2026-11-20T07:43:25Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056380"
+  },
+  {
+   "id": 36803855107,
+   "workflow": "PR production ledger",
+   "created_at": "2026-10-01T02:01:22Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803855107"
+  },
+  {
+   "id": 36803852632,
+   "workflow": "Peer review orchestrator",
+   "created_at": "2026-10-01T02:01:19Z",
+   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803852632"
+  }
+ ],
  "wedged_excluded_from_counts": true,
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 1,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 115,
+  "explicit_total": 2,
+  "default_t4": 58,
   "unmatched": 0,
-  "ancient_excluded": 0,
-  "operator_excluded": 0
+  "ancient_excluded": 10,
+  "operator_excluded": 1
  },
- "operator_excluded": []
+ "operator_excluded": [
+  {
+   "id": 37655538554,
+   "workflow": "Merge Promotion Queue",
+   "class": "ghost-never-queued"
+  }
+ ]
 }

@@ -1,6 +1,27 @@
 {
- "watermark": "2026-12-11T19:48:02Z",
+ "watermark": "2026-12-11T20:02:52Z",
  "active": {
+  "48864596600": {
+   "status": "queued",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864594012": {
+   "status": "queued",
+   "workflow": "pages build and deployment",
+   "tier": 2,
+   "created_at": "2026-12-11T20:02:37Z",
+   "run_started_at": "2026-12-11T20:02:37Z"
+  },
+  "48864432132": {
+   "status": "queued",
+   "workflow": "Quota Dispatch Tree",
+   "tier": 4,
+   "created_at": "2026-12-11T20:01:42Z",
+   "run_started_at": "2026-12-11T20:01:42Z"
+  },
   "48799821552": {
    "status": "queued",
    "workflow": "telemetry-ingest",
@@ -141,82 +162,131 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "48861955180": {
+  "48864628816": {
    "status": "in_progress",
-   "workflow": "Quota Dispatch Tree",
+   "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:41Z",
-   "run_started_at": "2026-12-11T19:47:41Z"
+   "created_at": "2026-12-11T20:02:49Z",
+   "run_started_at": "2026-12-11T20:02:49Z"
   },
-  "48861955039": {
+  "48864627761": {
    "status": "in_progress",
-   "workflow": "repo-tracking-collect",
+   "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:41Z",
-   "run_started_at": "2026-12-11T19:47:41Z"
+   "created_at": "2026-12-11T20:02:49Z",
+   "run_started_at": "2026-12-11T20:02:49Z"
   },
-  "48861949350": {
+  "48864596726": {
    "status": "in_progress",
-   "workflow": "que-feed-collect",
-   "tier": 4,
-   "created_at": "2026-12-11T19:47:39Z",
-   "run_started_at": "2026-12-11T19:47:39Z"
+   "workflow": "Orchestration Regression Guard",
+   "tier": 1,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
   },
-  "48861919565": {
+  "48864596503": {
    "status": "in_progress",
    "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
   },
-  "48861919693": {
+  "48864596643": {
    "status": "in_progress",
-   "workflow": "DO Statement Style",
+   "workflow": "termux smoke",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
   },
-  "48861919648": {
+  "48864596547": {
    "status": "in_progress",
-   "workflow": "repo gate",
-   "tier": 1,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
-  },
-  "48861919625": {
-   "status": "in_progress",
-   "workflow": "telemetry-ingest",
+   "workflow": "Agent Readability Source Contract",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
   },
-  "48861919699": {
+  "48864596623": {
+   "status": "in_progress",
+   "workflow": "quota-served-probe",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864596754": {
+   "status": "in_progress",
+   "workflow": "Foresight Evidence Spine",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864596568": {
+   "status": "in_progress",
+   "workflow": "quota-analysis",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864596668": {
+   "status": "in_progress",
+   "workflow": "hitl-control-plane-verify",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864596574": {
+   "status": "in_progress",
+   "workflow": "quota-allocation-planner",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:38Z",
+   "run_started_at": "2026-12-11T20:02:38Z"
+  },
+  "48864550437": {
+   "status": "in_progress",
+   "workflow": "que-feed-collect",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:22Z",
+   "run_started_at": "2026-12-11T20:02:22Z"
+  },
+  "48864516706": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:11Z",
+   "run_started_at": "2026-12-11T20:02:11Z"
+  },
+  "48864516957": {
    "status": "in_progress",
    "workflow": "Sweep Accountability",
    "tier": 4,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
+   "created_at": "2026-12-11T20:02:11Z",
+   "run_started_at": "2026-12-11T20:02:11Z"
   },
-  "48861919788": {
+  "48864516757": {
+   "status": "in_progress",
+   "workflow": "telemetry-ingest",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:11Z",
+   "run_started_at": "2026-12-11T20:02:11Z"
+  },
+  "48864517012": {
+   "status": "in_progress",
+   "workflow": "Context Relationship + Lead/Lag Audit",
+   "tier": 4,
+   "created_at": "2026-12-11T20:02:11Z",
+   "run_started_at": "2026-12-11T20:02:11Z"
+  },
+  "48864516746": {
    "status": "in_progress",
    "workflow": "tribute-dashboard-deploy",
    "tier": 2,
-   "created_at": "2026-12-11T19:47:28Z",
-   "run_started_at": "2026-12-11T19:47:28Z"
+   "created_at": "2026-12-11T20:02:11Z",
+   "run_started_at": "2026-12-11T20:02:11Z"
   },
-  "48861827134": {
-   "status": "in_progress",
-   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
-   "tier": 4,
-   "created_at": "2026-12-11T19:46:56Z",
-   "run_started_at": "2026-12-11T19:46:56Z"
-  },
-  "48860499107": {
+  "48863387164": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-11T19:39:23Z",
-   "run_started_at": "2026-12-11T19:39:23Z"
+   "created_at": "2026-12-11T19:55:52Z",
+   "run_started_at": "2026-12-11T19:55:52Z"
   },
   "48828151845": {
    "status": "in_progress",

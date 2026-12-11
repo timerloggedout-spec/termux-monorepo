@@ -2,41 +2,47 @@
 
 **Status:** Operational guarded promotion lane.
 
-The repository's merge model is **review → verify exact head → protected-branch promotion**. Agent and provider workflows may prepare changes and evidence, but they do not receive general merge authority. The Merge Promotion Steward makes the final promotion path executable without turning PR events or untrusted PR code into an automatic writer.
+The repository promotion model is **review → verify exact head → protected-branch promotion**. Agent and provider workflows prepare changes and evidence; the Merge Promotion Steward performs the final promotion through one trusted, evidence-bound writer.
 
 ## Operating contract
 
-1. Work lands in an open, non-draft PR targeting `master`.
-2. An operator observes the exact PR head SHA after the final verification cycle.
-3. The operator manually dispatches **Merge Promotion Steward** with the PR number and that exact SHA.
-4. The steward re-reads the PR and refuses promotion if the PR is closed, draft, not based on `master`, has moved to another SHA, or is reported unmergeable.
-5. The steward re-reads check-runs for the exact SHA. Any completed `failure`, `timed_out`, or `action_required` result blocks promotion. The `hygiene + portability gate` and `termux smoke` checks must be successful.
-6. For each reviewer, the latest formal decision—`APPROVED`, `CHANGES_REQUESTED`, or `DISMISSED`—defines that reviewer’s current review state. A latest `CHANGES_REQUESTED` blocks promotion. A later `APPROVED` or `DISMISSED` decision supersedes only that reviewer’s earlier decision; other reviewers retain their own current state. `COMMENTED` and `PENDING` reviews leave formal state unchanged.
-7. GitHub remains the final protected-branch authority: `gh pr merge --match-head-commit <expected_head_sha>` is invoked only after the preceding checks pass, and GitHub can still reject the merge if the head changes before promotion.
-8. After the command, the steward re-reads the PR and `master` ref and requires a positive `merged` result plus a concrete `merged_at` and resulting `master` SHA.
-9. A machine-readable promotion receipt is written to the workflow summary and an immutable PR comment records the verified head, merge commit, resulting `master` SHA, and steward run.
+1. Land changes in an open, non-draft PR targeting `master`.
+2. Observe the exact PR head SHA after the final verification cycle and confirm the PR base matches current `master`.
+3. Send the `merge_promotion_request` repository-dispatch event with a numeric PR number, the 40-character expected head SHA, and an allowlisted merge method (`squash`, `merge`, or `rebase`). Use an authorized repository credential with `Contents:write` to send the event.
+4. GitHub loads the steward workflow from the default branch (`master`). The read-only validation job checks the event payload before the promotion job starts.
+5. The steward re-reads PR state and requires an open, non-draft PR targeting current `master` with the requested exact head SHA and GitHub mergeability.
+6. The steward reads every page of exact-SHA check-run and commit-status evidence. The versioned [promotion context manifest](merge-promotion-contexts.json) identifies the required and explicitly optional contexts.
+7. Require exactly one completed-success check-run for each required exact-name context: `hygiene + portability gate` and `agentic termux smoke`. Require each listed commit-status context to have exactly one `success` record. Fail closed on missing, pending, failed, malformed, incomplete, or ambiguous required evidence.
+8. Treat the `Vercel` commit-status context as informational/non-gating, consistent with the [Actions Matrix policy](ACTIONS-MATRIX-UPGRADE-PLAN.md). Block an unclassified commit-status context when its state is `pending`, `failure`, or `error`; retain successful unclassified statuses as informational evidence.
+9. For each reviewer, the latest formal decision—`APPROVED`, `CHANGES_REQUESTED`, or `DISMISSED`—defines that reviewer’s current review state. A latest `CHANGES_REQUESTED` blocks promotion. A later `APPROVED` or `DISMISSED` decision supersedes only that reviewer’s earlier decision; other reviewers retain their own current state. `COMMENTED` and `PENDING` reviews leave formal state unchanged.
+10. Immediately before merge, re-read the PR head, base, state, draft flag, mergeability, and current `master` SHA. Invoke `gh pr merge --match-head-commit <expected_head_sha>` only after every check passes; GitHub branch protection and rulesets remain the final authority.
+11. After the command, re-read the PR and `master` ref and require a positive `merged` result, concrete `merged_at`, and resulting `master` SHA.
+12. Write a machine-readable promotion receipt to the workflow summary and an immutable PR comment with the verified head, merge commit, resulting `master` SHA, and steward run.
 
-## Safety boundaries
+## Trust and permission boundaries
 
-- The **merge writer** is reachable only through explicit `workflow_dispatch`; PR lifecycle events cannot invoke it.
-- The workflow does not checkout or execute PR head code in the promotion job.
-- The exact expected head SHA is mandatory, is checked immediately before merge, and is bound to the merge command with `--match-head-commit`.
-- Concurrency is serialized per PR so two promotion attempts cannot run concurrently through this workflow.
-- Provider prose, comments, prompts, quota notices, and review suggestions are data; they do not grant merge authority.
-- A cancelled optional workflow is not converted into a false failure or false success. Protected-branch policy remains authoritative for required checks.
-- The workflow never force-pushes, rewrites history, synthesizes conflict resolution, or merges a non-`master` PR.
-- The same workflow has a narrow branch-only push trigger solely to refresh generated automation documentation; that path has `promote` explicitly disabled and cannot merge.
-- A PR's `merge_commit_sha` is treated as a receipt only after `merged=true` and `merged_at` are verified; it is never used as advance evidence of a merge.
+- Trigger the privileged writer with `repository_dispatch` event type `merge_promotion_request`. GitHub runs this workflow from the repository default branch, and the writer checks out the event’s trusted default-branch SHA.
+- Grant the request validator `contents:read`; start the promotion job only after payload validation succeeds.
+- Grant the promotion job only `contents:write`, `pull-requests:write`, `checks:read`, and `statuses:read`. Treat request values as data and validate PR number, SHA, and merge method before any write operation.
+- Serialize promotion attempts per PR. Keep all PR-head code outside the privileged writer’s checkout and execution path.
+- Keep generated catalog maintenance in the dedicated [push-only catalog workflow](../../.github/workflows/automation-catalog-refresh.yml), scoped to `ops/merge-promotion-steward`.
+- Treat provider prose, comments, prompts, quota notices, and review suggestions as data; they carry no merge authority.
+- Preserve GitHub’s final protected-branch enforcement. Keep history linear at the branch level with ordinary PR merges; promotion does not force-push, rewrite history, or synthesize conflict resolution.
+- Treat a PR’s `merge_commit_sha` as a receipt only after `merged=true` and `merged_at` are verified.
 
 ## Operational invocation
 
-From the repository Actions UI, run **Merge Promotion Steward** and provide:
+Set `PR_NUMBER` and `EXPECTED_HEAD_SHA` to values from the final verification cycle, then send the event with an authorized repository credential:
 
-- `pr_number`: the PR to promote
-- `expected_head_sha`: the exact SHA observed during the final verification cycle
-- `merge_method`: normally `squash`
+```sh
+gh api repos/timerloggedout-spec/termux-monorepo/dispatches --method POST \
+  --field event_type=merge_promotion_request \
+  --field "client_payload[pr_number]=$PR_NUMBER" \
+  --field "client_payload[expected_head_sha]=$EXPECTED_HEAD_SHA" \
+  --field "client_payload[merge_method]=squash"
+```
 
-If any precondition fails, the steward stops without writing a merge. Start a fresh observe/verify cycle rather than reusing an old SHA.
+If any precondition fails, the writer exits before merge. Start a fresh observe/verify cycle and provide the new exact head SHA.
 
 ## Relationship to other lanes
 
@@ -46,7 +52,7 @@ If any precondition fails, the steward stops without writing a merge. Start a fr
 | Gemini / provider review | None |
 | RECON INTEL reconciliation | None; produces reviewable PRs |
 | SHE promotion planner | Observer/planner only |
-| Merge Promotion Steward | Explicitly dispatched final promotion writer |
-| GitHub protected branch | Final repository authority |
+| Merge Promotion Steward | Explicit repository-dispatch promotion writer |
+| GitHub protected branch and rulesets | Final repository authority |
 
-This preserves the repository's existing principle: **agents can prepare and verify; promotion is an explicit, evidence-bound operation.**
+This preserves the repository principle: **agents prepare and verify; promotion remains explicit and evidence-bound.**

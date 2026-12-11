@@ -1,0 +1,37 @@
+name: Automation Catalog Refresh
+
+on:
+  push:
+    branches: [ops/merge-promotion-steward]
+
+permissions: {}
+
+concurrency:
+  group: automation-catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh_catalog:
+    if: github.actor != 'github-actions[bot]'
+    name: Refresh generated automation catalog
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Regenerate and commit automation catalog
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/automation_docs.py --write
+          if git diff --quiet -- docs/ops/generated; then
+            echo 'Automation catalog already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/ops/generated
+          git commit -m 'docs(ops): Refresh generated automation catalog'
+          git push

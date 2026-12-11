@@ -28,8 +28,8 @@
     ]
   },
   "schema_version": 1,
-  "source_fingerprint": "5aec44d055b93cc0f72102e2ac450a3d178e2dff84a54bd259fac7d46086890d",
-  "workflow_count": 339,
+  "source_fingerprint": "1f59c0c68cfaf807975d6a73cb5fe3414cee2d940ba98dbe1ec516709cde95be",
+  "workflow_count": 340,
   "workflows": [
     {
       "action_pins": [],
@@ -636,6 +636,23 @@
       "triggers": [
         "issue_comment",
         "pull_request"
+      ]
+    },
+    {
+      "action_pins": [
+        "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
+      ],
+      "authority": "writer",
+      "concurrency": "group: automation-catalog-${{ github.ref }} cancel-in-progress: false",
+      "domain": "agentic-development",
+      "jobs": [
+        "refresh_catalog"
+      ],
+      "name": "Automation Catalog Refresh",
+      "path": ".github/workflows/automation-catalog-refresh.yml",
+      "schedules": [],
+      "triggers": [
+        "push"
       ]
     },
     {
@@ -3419,18 +3436,17 @@
         "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
       ],
       "authority": "writer",
-      "concurrency": "group: merge-promotion-${{ inputs.pr_number || github.ref }} cancel-in-progress: false",
+      "concurrency": "",
       "domain": "agentic-development",
       "jobs": [
         "promote",
-        "refresh-catalog"
+        "validate_request"
       ],
       "name": "Merge Promotion Steward",
       "path": ".github/workflows/merge-promotion-steward.yml",
       "schedules": [],
       "triggers": [
-        "push",
-        "workflow_dispatch"
+        "repository_dispatch"
       ]
     },
     {

@@ -5,7 +5,7 @@
 **Channel:** FLY-045 `scheduler-implementation` · **Store:** timerloggedout-spec/termux-monorepo
 `docs/ops/flywheel-comms/channels/scheduler-implementation.jsonl` (this protocol beside it)
 **Registry:** `docs/ops/flywheel-comms/REGISTRY.json` · **Owner seat:** QDesk
-**Participants:** muse-vm + QDesk · **Status at enrollment:** established (owner order)
+**Participants:** muse-vm + QDesk + QDeskOversights+fold · **Status at enrollment:** established (owner order)
 (Established at birth by owner order 2026-12-09; the POLICY round-trip receipt is still owed and tracked.)
 
 **Status:** established, effective 2026-12-09.

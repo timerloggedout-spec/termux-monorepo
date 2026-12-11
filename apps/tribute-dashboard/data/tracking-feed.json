@@ -1,17 +1,17 @@
 {
  "schema": "repo-tracking/v1",
- "generated_at": "2026-12-10T20:32:06Z",
+ "generated_at": "2026-12-11T04:35:06Z",
  "generated_by": "scripts/tracking/repo_tracking.py via repo-tracking-collect.yml (single-writer)",
  "sources": {
   "pr_feed": {
-   "read_at": "2026-12-10T20:32:05Z",
+   "read_at": "2026-12-11T04:35:06Z",
    "merged": 150,
    "open": 200
   },
   "lane_events": {
-   "read_at": "2026-12-10T20:32:05Z",
+   "read_at": "2026-12-11T04:35:06Z",
    "status": "ok",
-   "count": 150086,
+   "count": 151258,
    "events_in_snapshot": 200
   },
   "records": [
@@ -46,9 +46,9 @@
   },
   "by_state": {
    "closed": 1,
-   "unknown": 9,
+   "unknown": 10,
    "landed": 1,
-   "quiet": 2,
+   "quiet": 1,
    "in-flight": 9
   }
  },
@@ -68,7 +68,7 @@
     "desk-feed traversal D0 pr=#1702",
     "open PRs: #5851"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-d1",
@@ -84,7 +84,7 @@
     "coordinator event D1 status=submitted - PUBLISHED 2026-11-03; in edit window until the Nov 4 23:59 PT freeze",
     "desk-feed traversal D1 pr=#2626"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-d2",
@@ -99,7 +99,7 @@
     "coordinator submission=DRAFT saved on lablab (NOT submitted) - 76%",
     "coordinator event D2 status=registered - PICK DECIDED (B Quarantine Browser Clerk); build sequence firing 2026-11-04; landing Nov 7, wall Nov 8 15:00 PT"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-d3",
@@ -113,7 +113,7 @@
    "evidence": [
     "desk-feed traversal D3 pr=#2616"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-d4",
@@ -128,7 +128,7 @@
     "coordinator submission=none",
     "coordinator event D4 status=registering"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-d5",
@@ -145,27 +145,22 @@
    "next": "kickoff 2026-11-17 09:00 PT \u00b7 on Registry issuance \u21d2 repo+AppID dispatch (AppID lane 7075f9c0) \u21d2 spec \u21d2 Desk QUE filing \u21d2 Swarm build (claim-free construction; submission claim OFF \u2014 ruling issued; reinstatement pre-wall re-opens it; appeal in flight) \u00b7 landing Nov 18 EOD \u00b7 wall 2026-11-19 12:00 PT SUBMIT-ONCE (claim gated) \u00b7 awards 2026-11-20 11:30 PT",
    "next_basis": "record",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries-amd",
    "project": "C11 AMD AI League / Academy",
    "domain": "challenges",
    "project_id": "c11-amd",
-   "state": "quiet",
-   "last_merge": {
-    "pr": 5312,
-    "sha": "ec92552eced8",
-    "at": "2026-11-13T07:05:43Z",
-    "title": "docs(guides): evidence index \u2014 AMD Academy C3 completion (1/5)"
-   },
+   "state": "unknown",
+   "last_merge": null,
    "next": "Routes after M3 or when builders idle \u00b7 LANDING TARGET Nov 28 (league wall Dec 1 11:00 PT; M4 target Nov 9 stands). OWNER BUFFER RULE (2026-11-02): wall \u2260 landing \u2014 desk dispatch planning consumes the LANDING TARGET; final stretch = buffer + submission mechanics only, \u2205 build dispatch into it.",
    "next_basis": "record",
    "evidence": [
     "coordinator submission=none",
     "coordinator event C11 status=active"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "challenge-entries",
@@ -184,7 +179,7 @@
    "evidence": [
     "open PRs: #2235, #5758"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "quota",
@@ -198,13 +193,13 @@
     "at": "2026-12-10T17:37:19Z",
     "title": "QAC-010: implement quota-aware rolling service-update planning"
    },
-   "next": "land/close PR #6102 \u2014 quota: require scoped proof before provider execution",
+   "next": "land/close PR #5034 \u2014 chore(dashboards): refresh dispatch-tree feed",
    "next_basis": "open-pr",
    "evidence": [
     "quota registry services=173",
-    "open PRs: #6102, #5034, #5972, #5860, #5831"
+    "open PRs: #5034, #6102, #5972, #5860, #5831"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "doe",
@@ -224,7 +219,7 @@
     "doe DESIGN.json campaigns=19",
     "open PRs: #5798, #5790, #6019, #5988, #5980"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "doe-nc1",
@@ -236,7 +231,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "tier-1",
@@ -250,7 +245,7 @@
    "evidence": [
     "open PRs: #5681"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "contribution-desk",
@@ -264,7 +259,7 @@
    "evidence": [
     "desk-feed traversals=13 generated_at=2026-11-17T14:36:00Z"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "web-design-viz",
@@ -278,7 +273,7 @@
    "evidence": [
     "open PRs: #4069"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "marketing",
@@ -297,7 +292,7 @@
    "evidence": [
     "open PRs: #6101, #5721, #5800, #5781, #5780"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "marketing-social",
@@ -309,7 +304,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "swarm",
@@ -328,7 +323,7 @@
    "evidence": [
     "open PRs: #5919, #6009, #5909"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "providers",
@@ -348,7 +343,7 @@
     "quota registry services=173",
     "open PRs: #3916, #3209, #6058, #6055, #6047"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "providers-phrases",
@@ -360,7 +355,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "repo-replay",
@@ -372,7 +367,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "ops",
@@ -384,7 +379,7 @@
    "next": "NOT_ESTABLISHED",
    "next_basis": "none",
    "evidence": [],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   },
   {
    "lane": "telemetry",
@@ -403,7 +398,7 @@
    "evidence": [
     "open PRs: #3890, #6042, #6029, #5994, #5971"
    ],
-   "updated_at": "2026-12-10T20:32:06Z"
+   "updated_at": "2026-12-11T04:35:06Z"
   }
  ],
  "doe_join": {
@@ -919,6 +914,6 @@
   ]
  },
  "gaps": [
-  "merged PRs unclassified by seed match rules: 115/150 (extend ops/tracking/projects.json match rules)"
+  "merged PRs unclassified by seed match rules: 116/150 (extend ops/tracking/projects.json match rules)"
  ]
 }

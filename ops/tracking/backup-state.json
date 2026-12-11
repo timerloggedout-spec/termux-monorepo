@@ -1,6 +1,6 @@
 {
  "schema": "backup-state/v1",
- "generated_at": "2026-12-10T20:32:06Z",
+ "generated_at": "2026-12-11T04:35:07Z",
  "generated_by": "scripts/tracking/backup_state.py via repo-tracking-collect.yml (single-writer)",
  "spec": {
   "doc": "docs/ops/BACKUP-STATE.md",
@@ -10,13 +10,13 @@
   {
    "id": "relays",
    "path": "ops/tracking/backup-relays.jsonl",
-   "records": 1719
+   "records": 1723
   },
   {
    "id": "snapshot",
    "path": "scripts/tracking/backup_snapshot.json",
    "status": "error:HTTPError: HTTP Error 404: Not Found",
-   "read_at": "2026-12-10T20:32:06Z"
+   "read_at": "2026-12-11T04:35:06Z"
   }
  ],
  "marker": {
@@ -20198,6 +20198,30 @@
    "at": "2026-12-10T16:03:40Z",
    "state_hash": "e1af6fea27534e42e05beb231e4f9a993589bfff9f070bffa698406014b1f83d",
    "reason": null
+  },
+  {
+   "export_id": "exp-20261210T221421Z-a509d6",
+   "at": "2026-12-10T22:14:21Z",
+   "state_hash": "08034af8256b67b5dc8c0419e979a695296f15f54f48918aaadbe25a75a54601",
+   "reason": null
+  },
+  {
+   "export_id": "exp-20261211T002920Z-65651c",
+   "at": "2026-12-11T00:34:39Z",
+   "state_hash": "f076e02524cf6350958f71282b9e9883c2a22366c96e7faab9ba5d7a056cd920",
+   "reason": null
+  },
+  {
+   "export_id": "exp-20261211T022919Z-b27588",
+   "at": "2026-12-11T02:33:09Z",
+   "state_hash": "7fb1d518d5816a58a559882020e66af3a5540e6c40b4622f14c59d0368516725",
+   "reason": null
+  },
+  {
+   "export_id": "exp-20261211T042933Z-779a73",
+   "at": "2026-12-11T04:34:02Z",
+   "state_hash": "fa7f8e522b619ecf49bce2976e42faba58d1034a36844c357fb17b4f476299fc",
+   "reason": null
   }
  ],
  "drills": [
@@ -20222,12 +20246,12 @@
  "summary": {
   "exports": 1646,
   "drills": 1,
-  "failed_attempts": 70,
+  "failed_attempts": 74,
   "last_export_at": "2026-12-08T11:36:49Z",
   "last_export_id": "exp-20261208T112855Z-bc559b",
   "last_drill_verdict": "fail"
  },
  "gaps": [
-  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-10T20:32:06Z): data may be stale; relays remain live"
+  "backup snapshot refresh status=error:HTTPError: HTTP Error 404: Not Found (read_at 2026-12-11T04:35:06Z): data may be stale; relays remain live"
  ]
 }

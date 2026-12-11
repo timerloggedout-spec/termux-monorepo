@@ -190,6 +190,8 @@ This is a **separate taxonomy** from both the six Help-Wanted header categories 
 | **XR / spatial computing** | Immersive or spatially anchored interfaces | VR; AR; MR; spatial windows; world-locked and head-locked panels; hand/controller/eye interaction | Comfort, motion sickness, tracking loss, spatial legibility, input ergonomics, safety boundaries |
 | **Print / export** | Durable, portable, or offline reading artifacts | PDF; print CSS; paginated reports; static image/export | Pagination, selectable text, metadata, contrast, archival stability |
 
+Browser extensions and `userScript` are web-runtime integration lanes, not new device families. They may add or adapt a browser experience, but each is a separately scoped projection with its own install/update, permission, host-access, and conformance contract. A userscript-manager script is not equivalent to a packaged browser extension and must not inherit extension capabilities by implication.
+
 ### 8.2 Rendering and implementation lanes
 
 Surface family is not a framework choice. Track the renderer/runtime independently so the same product capability can have multiple implementations.
@@ -202,6 +204,8 @@ Surface family is not a framework choice. Track the renderer/runtime independent
 | **Go terminal UI** | Bubble Tea + Lip Gloss (and compatible components) | Model-driven Go TUI | Keep update/view state deterministic; degrade styles when color/TTY support is absent |
 | **Mixed terminal** | Text + ANSI + Unicode; optional sixel/Kitty/iTerm graphics where supported | Advanced terminal cockpit | Feature-detect graphics protocols; text-only fallback is mandatory |
 | **Web semantic** | HTML + CSS + DOM + JavaScript/TypeScript | Web GUI, PWA, eReader web reader | Semantic controls and progressive enhancement; keyboard and assistive technology support |
+| **Browser extension** | Browser extension package, manifest, popup/options UI, content scripts, and background/service worker where supported | Browser GUI augmentation | Declare supported browsers/runtime versions; minimize permissions and host matches; isolate page content from privileged extension contexts; test install, update, disable, and removal paths |
+| **`userScript`** | User-installed script executed by a userscript manager (for example, metadata block, explicit `@match`, and least-privilege `@grant`) | Browser pages on explicitly allowlisted origins | Treat page DOM and page data as untrusted; minimize grants; avoid credentials, session storage, broad host matches, and privileged APIs; test supported manager/browser combinations |
 | **Vector / 2D / GPU web** | SVG, Canvas 2D, WebGL, WebGPU | Charts, diagrams, editors, spatial previews | Choose by interaction/rendering need; keep accessible textual alternatives and data provenance |
 | **Native platform** | Swift/SwiftUI, UIKit; Kotlin/Compose, Android Views; platform desktop toolkits | Mobile, desktop, wearable | Platform lifecycle, accessibility APIs, signing and distribution are first-class |
 | **Cross-platform shell** | Tauri, Electron, React Native, Flutter, Kotlin Multiplatform | Desktop/mobile | Record shared-core vs platform-specific code and runtime version separately |
@@ -233,6 +237,8 @@ A capability may be projected to more than one surface, but each projection is i
 ```text
 Product capability / domain contract
 ├── Web GUI projection
+│   ├── Browser extension projection
+│   └── `userScript` projection (userscript manager)
 ├── Desktop GUI projection
 ├── Mobile projection
 ├── TUI projection
@@ -280,6 +286,7 @@ A framework upgrade does not automatically change the domain contract. A domain 
 - [ ] Offline, reconnect, low-bandwidth, and interrupted-session behavior is tested where applicable.
 - [ ] Resource and lifecycle behavior is tested on representative target hardware or a declared emulator.
 - [ ] Accessibility claims map to concrete tests and target-specific support evidence.
+- [ ] Browser extensions declare least-privilege permissions and host access; `userScript` declares explicit `@match` and minimal `@grant` metadata, with supported manager/browser combinations tested.
 - [ ] Renderer/framework/runtime versions, domain contract, surface schema, build ID, and source SHA remain separately observable.
 - [ ] Screenshots, recordings, golden terminal fixtures, EPUB/PDF samples, and XR captures are treated as derived test artifacts with source/build provenance.
 - [ ] Surface-specific failures do not get hidden by aggregate cross-platform pass rates.

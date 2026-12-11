@@ -22,6 +22,33 @@
       "confidence": "high"
     },
     {
+      "surface_id": "browser-extension.web",
+      "family": "web",
+      "renderer": "browser-extension-runtime",
+      "targets": [
+        "browser-extension-runtime"
+      ],
+      "evidence_paths": [],
+      "maturity": "proposed",
+      "support_status": "unknown",
+      "confidence": "low",
+      "note": "Explicit browser-extension development lane; no product browser-extension package or runtime implementation was confirmed in the inspected repository paths."
+    },
+    {
+      "surface_id": "user-script.web",
+      "family": "web",
+      "renderer": "userscript-manager",
+      "targets": [
+        "browser",
+        "userscript-manager"
+      ],
+      "evidence_paths": [],
+      "maturity": "proposed",
+      "support_status": "unknown",
+      "confidence": "low",
+      "note": "Explicit `userScript` development lane, separate from packaged browser extensions; no product userscript artifact or supported manager/browser combination was confirmed in the inspected repository paths."
+    },
+    {
       "surface_id": "help-wanted.tui.python",
       "family": "tui",
       "renderer": "python-terminal-text",

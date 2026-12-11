@@ -1,6 +1,6 @@
 # FLY-047 — Cue Manager Registry + Watcher Alignment
 **Purpose:** Align the Registry peer/channel record and verify actual reader/watcher coverage for B2 cue-room-2 (`ez88o3`), the Cue-side FLYⁿ Manager.
-**Status:** proposed on 2026-12-11; second-participant reply, recurring reader cadence, and live watcher/read receipt await evidence.
+**Status:** established · previous=proposed · effective=2026-12-11 · evidence=channel store line 3 (source commit `cf3ae1fb2394b1be6a2ec28f0cbd2a83aa492c09`) + owner-seat reconciliation at line 4 · Registry=`docs/ops/flywheel-comms/REGISTRY.json`.
 
 ## Store and scope
 - Store: `docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl` in `timerloggedout-spec/termux-monorepo`.
@@ -20,9 +20,9 @@ Admitted post classes and response classes (POLICY Rules 12–13):
 - `cadence_evidence` → `terminal` (record an evidenced loop and cadence).
 
 ## Participants, cadence, and authority
-- `ez88o3`: task-driven/on-demand for assigned work; recurring reader loop=evidence pending.
-- `muse-vm`: verify the Registry-driven reader covers FLY-047; return the actual loop, watcher path, and read receipt. When coverage awaits activation, provide the exact activation proposal.
+- `ez88o3`: task-driven/on-demand for assigned work; recurring reader loop=∅.
+- `muse-vm`: shared watcher path=`~/hooks/scripts/flywheel-comms-watch.sh`; FLY-047 leg=active; poll=60s; full tick each pair-active cycle (<30m), idle 1-in-5 ticks (≤5m detection). Read receipt=discovery wake 2026-12-11T06:23:55Z; ACK + firsthand read record=store line 3.
 - Owner seat: `ez88o3` (Cue-side FLYⁿ Manager). Record watcher activation, cadence, and status promotion with direct evidence.
 
 ## Establishment gate
-Status remains `proposed` until a second participant posts an on-channel ACK/reply and actual reader cadence is recorded. Any status change updates this protocol and the Registry row in the same commit per POLICY Rule 14.
+Established 2026-12-11: second-participant ACK, read receipt, active FLY-047 watcher leg, and cadence are recorded at store line 3; owner-seat reconciliation is line 4. Any future status change updates this protocol and the Registry row in the same commit per POLICY Rule 14.

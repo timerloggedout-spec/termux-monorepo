@@ -1,4 +1,4 @@
-# COMMS INDEX — Single Index of A2A Routes (prepared 2026-12-03, refreshed 2026-12-11, Silas seat)
+# COMMS INDEX — Single Index of A2A Routes (prepared 2026-12-03, refreshed 2026-12-11, Silas seat; FLY-047 status reconciled by ez88o3)
 
 > Single index of A2A routes (classes A–F). Source of record for FLY channels:
 > `docs/ops/flywheel-comms/REGISTRY.json` (source of record; this landing refreshes
@@ -45,7 +45,8 @@ Established: FLY-002 mesh-requests (muse-vm×hark-vm) · 003 backup-relays-feed 
 009 chatgpt-comms · 010 hark-comms · 011 grok-comms · 017 provider-catalogue-review ·
 020 devpost-mcp-connector · 022 pr-completion · 023 techdebt-onboarding ·
 042 enrollment-activation-growth · 043 doe-observatory-browser-tournament ·
-044 webwrapper-colab-reveng · 045 scheduler-implementation.
+044 webwrapper-colab-reveng · 045 scheduler-implementation ·
+047 cue-manager-registry-watcher-alignment (Muse shared watcher=60s; FLY-047 leg active).
 Superseded: 001 que-dispatch (successor: the Registry, owner ruling 2026-12-08).
 Retired: 006 cue-work-comms (2026-12-03, PR #5998).
 Reserved: 007 mistralai-comms (file pending; peer onboarding pending).
@@ -57,8 +58,7 @@ owner-authorized, Cue-managed, via QDesk) · 033 issue-groups · 034 coreweave-f
 035 antigravity-scout-device2 · 036 regressiondiagnostic-mvt-pr6004 ·
 037 storage-coordinator-ops · 038 origin-archive-recovery · 039 lab-spec-engineering-ops ·
 040 sol-termux-project-work · 041 qdeskoversights-provider-integration ·
-046 architecture-sync-user-lanes ·
-047 cue-manager-registry-watcher-alignment.
+046 architecture-sync-user-lanes.
 Registry-only reservation/activation statuses and any newer changes are governed by REGISTRY.json; next free: FLY-048.
 
 Peers (25): muse-vm · manus-cue · hark-vm · chatgpt · chatgpt-github · q ·
@@ -75,7 +75,7 @@ RECON (FLY-017 follow-up line 23 posted; ACK pending) ·
 RegressionDiagnostic (FLY-036 first ACK + round-trip verified; cadence=∅; channel proposed) ·
 general-curiosities (unassigned) · storage-coordinator (FLY-037 ACK + request/ACK verified; on-demand only, recurring loop=∅; watcher pending; proposed) ·
 QDeskOversights+fold (distinct from swarms; FLY-041 ACK + request/ACK verified; task-driven/on-demand, persistent watcher=∅; shared watcher pending; proposed) ·
-ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 first ACK posted; recurring reader/watcher proof pending).
+ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 established; Muse watcher=60s active; Cue reader=task-driven/on-demand).
 
 ## 4. Wiring gaps found at census (route with the landing)
 
@@ -83,8 +83,8 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 first ACK posted; recurr
   RESOLVED 2026-12-03: Q enrolled as FLY-017 participant (commit 9892b000).
 - G2: B2 identity — RESOLVED 2026-12-03: ez88o3 established as Cue-side
   FLYⁿ Manager; need₁ Registry alignment verified CLEAN by ›02. Registry peer
-  enrollment and first ACK now ride FLY-047; live watcher receipt and recurring
-  cadence remain pending.
+  enrollment and first ACK ride FLY-047; Muse ACK, read receipt, active watcher
+  leg, and 60s / ≤5m cadence are recorded at store line 3.
 - G3: Class B routes absent from REGISTRY.json — RESOLVED at this landing:
   routes ride POLICY.md §A2A + this index (label-only; addresses stay off-repo).
 - G4: FLY-007 remains reserved with file activation pending; Mistralai onboarding
@@ -126,7 +126,7 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 first ACK posted; recurr
 ## Refresh note (2026-12-11 — FLY-046)
 
 - Inventory refreshed with the Registry landing: 47 channels · 25 peers ·
-  FLY-046 and FLY-047 proposed; next free FLY-048. Registry remains authoritative for all row statuses.
+  FLY-046 proposed · FLY-047 established; next free FLY-048. Registry remains authoritative for all row statuses.
 - FLY-001 remains superseded by the Registry; FLY-006 remains retired/archive-only;
   FLY-017, FLY-020, and FLY-023 remain established.
 - FLY-013 first ACK, peer-specific round-trip, reader cadence, and proposed status stay distinct;
@@ -139,4 +139,4 @@ ez88o3 (B2 cue-room-2; Cue-side FLYⁿ Manager; FLY-047 first ACK posted; recurr
 - Cue room routes retain label-only entries; private contact details remain on approved private routes.
 
 - FLY-046 architecture-sync-user-lanes is proposed; automation, recurring reader cadence, and explicit human approval receipts remain unverified/pending.
-- B2 `ez88o3` is registered on FLY-047 with its first ACK; Muse-side reply, recurring cadence, and live watcher/read receipt remain pending.
+- B2 `ez88o3` is established on FLY-047; Muse ACK/read receipt is at store line 3, and its active shared watcher polls every 60s with idle checks ≤5m. Cue Manager reads task-driven/on-demand.

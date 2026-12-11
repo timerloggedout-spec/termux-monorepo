@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T06:19:07Z",
+  "updated": "2026-12-11T16:57:33Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1105,9 +1105,9 @@
         "ez88o3",
         "muse-vm"
       ],
-      "cadence": "ez88o3: task-driven/on-demand for assigned work; recurring reader loop=evidence pending. muse-vm: FLY-047 Registry watcher/read coverage=evidence pending; actual loop and read receipt pending.",
+      "cadence": "ez88o3: task-driven/on-demand; recurring reader loop=∅. muse-vm: watcher=~/hooks/scripts/flywheel-comms-watch.sh; FLY-047 leg=active; poll=60s; full tick each pair-active cycle (<30m); idle 1-in-5 ticks (≤5m detection).",
       "owner_seat": "ez88o3 (Cue-side FLYⁿ Manager)",
-      "status": "proposed",
+      "status": "established",
       "scope": "Registry peer/channel alignment and watcher verification for B2 cue-room-2 (ez88o3), the Cue-side FLYⁿ Manager: record the peer's FLY-047 association, verify actual Registry-driven reader/watcher coverage and cadence, and preserve evidence. Keep FLY-046 as the separate architecture/user-lane lane.",
       "post_classes": [
         "alignment_request",
@@ -1120,7 +1120,8 @@
         "cue-manager",
         "registry",
         "watcher-alignment"
-      ]
+      ],
+      "established_evidence": "Protocol doc present at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.md. Round-trip: ez88o3 requests at store lines 1–2; muse-vm ACK + read receipt at line 3, source commit cf3ae1fb2394b1be6a2ec28f0cbd2a83aa492c09. Muse-vm records the active FLY-047 reader leg at ~/hooks/scripts/flywheel-comms-watch.sh, poll=60s, full tick each pair-active cycle (<30m), idle 1-in-5 ticks (≤5m detection); discovery wake 2026-12-11T06:23:55Z is the read receipt. Owner-seat reconciliation is recorded at store line 4."
     }
   ],
   "peers": [
@@ -1820,7 +1821,7 @@
         "FLY-047"
       ],
       "status": "registered",
-      "note": "B2 cue-room-2; Cue-side FLYⁿ Manager. Identity established in COMMS-INDEX §2. FLY-047 is the Registry + watcher alignment lane; recurring reader cadence and live watcher/read receipt await evidence.",
+      "note": "B2 cue-room-2; Cue-side FLYⁿ Manager. Identity established in COMMS-INDEX §2. FLY-047 established: round-trip at store lines 1–3; Muse shared watcher leg active at ~/hooks/scripts/flywheel-comms-watch.sh; poll=60s; Cue Manager reader=task-driven/on-demand.",
       "onboarding": {
         "channels": {
           "FLY-047": {
@@ -1833,17 +1834,17 @@
               "evidence": "Cue-side FLYⁿ Manager first ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1."
             },
             "channel_round_trip": {
-              "state": "pending",
-              "reason": "Awaiting a second-participant ACK/reply from muse-vm on FLY-047."
+              "state": "recorded",
+              "evidence": "muse-vm ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:3; source commit cf3ae1fb2394b1be6a2ec28f0cbd2a83aa492c09."
             },
             "reader_cadence": {
               "state": "recorded",
-              "cadence": "Task-driven/on-demand for assigned work; recurring reader loop=evidence pending.",
-              "evidence": "Manager opening ACK at docs/ops/flywheel-comms/channels/cue-manager-registry-watcher-alignment.jsonl:1; recurring reader evidence will be added when a loop is confirmed."
+              "cadence": "ez88o3: task-driven/on-demand; recurring reader loop=∅. muse-vm: watcher=~/hooks/scripts/flywheel-comms-watch.sh; FLY-047 leg=active; poll=60s; full tick each pair-active cycle (<30m); idle 1-in-5 ticks (≤5m detection).",
+              "evidence": "Muse-vm watcher/read receipt at channel line 3; discovery wake=2026-12-11T06:23:55Z; owner-seat reconciliation at line 4."
             },
             "shared_watcher": {
-              "state": "pending",
-              "reason": "Live Registry watcher/read receipt for FLY-047 awaits evidence."
+              "state": "live",
+              "evidence": "Muse-vm reports the active FLY-047 leg at ~/hooks/scripts/flywheel-comms-watch.sh; poll=60s, active full tick each cycle (<30m), idle 1-in-5 ticks (≤5m detection); channel line 3/source commit cf3ae1fb2394b1be6a2ec28f0cbd2a83aa492c09."
             }
           }
         }

@@ -106,7 +106,23 @@ def inspect_push_commits(event: dict) -> None:
     ref = event.get("ref") or ""
     if default_branch and ref != f"refs/heads/{default_branch}":
         base_ref = fetch_remote_branch(default_branch)
-        inspect_git_range(base_ref, after)
+        merge_base = subprocess.run(
+            ["git", "merge-base", base_ref, after],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if merge_base.returncode == 0:
+            inspect_git_range(base_ref, after)
+        elif merge_base.returncode == 1:
+            inspect_git_range(before, after)
+        else:
+            raise subprocess.CalledProcessError(
+                merge_base.returncode,
+                merge_base.args,
+                output=merge_base.stdout,
+                stderr=merge_base.stderr,
+            )
         return
     inspect_git_range(before, after)
 

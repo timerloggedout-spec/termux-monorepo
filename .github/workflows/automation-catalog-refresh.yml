@@ -34,4 +34,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/ops/generated
           git commit -m 'docs(ops): Refresh generated automation catalog'
-          git push
+          git push origin HEAD:refs/heads/ops/merge-promotion-steward

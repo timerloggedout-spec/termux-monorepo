@@ -109,6 +109,27 @@ class ScannerTriageRegressions(unittest.TestCase):
         self.assertEqual([(f["kind"], f["ref"]) for f in got],
                          [("dangling-feed-ref", "apps/actually-missing.json")])
 
+    def test_spaced_feed_filenames_preserve_literals_and_annotations(self):
+        write(self.root, "apps/feed.json",
+              json.dumps({
+                  "existing_spaced": "apps/data/a.json backup.json",
+                  "missing_spaced": "apps/data/release notes.json",
+                  "annotated_missing": "apps/data/missing annotated.json — generated",
+                  "joined_spaced": "apps/data/missing left.json + apps/data/missing right.json",
+                  "existing_annotated": "apps/data/guide notes.md — source notes",
+                  "parenthetical": "apps/data/guide notes.md (legacy)",
+              }))
+        write(self.root, "apps/data/a.json backup.json", "{}\n")
+        write(self.root, "apps/data/guide notes.md", "# Guide\n")
+
+        refs = sorted(f["ref"] for f in dc.check_feeds(self.root))
+        self.assertEqual(refs, [
+            "apps/data/missing annotated.json",
+            "apps/data/missing left.json",
+            "apps/data/missing right.json",
+            "apps/data/release notes.json",
+        ])
+
     def test_feed_paths_preserve_plus_and_unicode_filenames(self):
         write(self.root, "apps/feed.json",
               json.dumps({
@@ -144,6 +165,36 @@ class ScannerTriageRegressions(unittest.TestCase):
         self.assertEqual([(f["kind"], f["ref"]) for f in got],
                          [("dangling-run-script",
                            "experiments/doe/scripts/missing_auditor.py")])
+
+    def test_run_scripts_resolve_effective_working_directory(self):
+        write(self.root, "scripts/root-build.sh", "echo ready\n")
+        write(self.root, "apps/sub/scripts/job_default.py", "pass\n")
+        write(self.root, "apps/scripts/step_before.py", "pass\n")
+        write(self.root, "apps/scripts/step_after.py", "pass\n")
+        write(self.root, "apps/scripts/workflow_default.py", "pass\n")
+        write(self.root, ".github/workflows/effective-directory.yml",
+              "defaults:\n  run:\n    working-directory: apps\n"
+              "jobs:\n  build:\n    defaults:\n      run:\n"
+              "        working-directory: apps/sub\n    steps:\n"
+              "      - name: job default\n"
+              "        run: python scripts/job_default.py\n"
+              "      - name: step override before run\n"
+              "        working-directory: apps\n"
+              "        run: python scripts/step_before.py\n"
+              "      - name: step override after run\n"
+              "        run: python scripts/step_after.py\n"
+              "        working-directory: apps\n"
+              "      - name: parent path\n"
+              "        working-directory: apps\n"
+              "        run: bash ../scripts/root-build.sh\n"
+              "  inherited:\n    steps:\n"
+              "      - run: python scripts/workflow_default.py\n"
+              "      - name: missing under workflow default\n"
+              "        run: python scripts/missing.py\n")
+
+        got = dc.check_workflows(self.root)
+        self.assertEqual([(f["kind"], f["ref"]) for f in got],
+                         [("dangling-run-script", "scripts/missing.py")])
 
 
 class RenameFixture(unittest.TestCase):

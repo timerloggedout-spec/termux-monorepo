@@ -7,12 +7,12 @@ The repository promotion model is **review → verify exact head → protected-b
 ## Operating contract
 
 1. Land changes in an open, non-draft PR targeting `master`.
-2. Observe the exact PR head SHA after the final verification cycle and update the PR branch through an ordinary merge so it includes current `master`.
+2. Merge current `master` into the PR branch through an ordinary merge, resolve conflicts there, run final verification, and record the resulting exact head SHA.
 3. Send the `merge_promotion_request` repository-dispatch event with a numeric PR number, the 40-character expected head SHA, and an allowlisted merge method (`squash`, `merge`, or `rebase`). Use an authorized repository credential with `Contents:write` to send the event.
-4. GitHub loads the steward workflow from the default branch (`master`). The read-only validation job checks the event payload before the promotion job starts.
+4. GitHub loads the steward workflow from the default branch (`master`). The read-only `validate_request` job checks the event payload before the promotion job starts. Each matching dispatch starts this hosted-runner job, including invalid payloads; valid payloads also start the promotion job. Record actual job executions in shared Actions usage accounting from live usage evidence.
 5. The steward re-reads PR state and requires an open, non-draft PR targeting `master` with the requested exact head SHA and GitHub mergeability. The GitHub compare API confirms current `master` is the merge base of that exact head.
 6. The steward reads every page of exact-SHA check-run and commit-status evidence. The versioned [promotion context manifest](merge-promotion-contexts.json) identifies the required and explicitly optional contexts.
-7. Require exactly one completed-success check-run for each required exact-name context: `hygiene + portability gate` and `agentic termux smoke`. Require each listed commit-status context to have exactly one `success` record. Fail closed on missing, pending, failed, malformed, incomplete, or ambiguous required evidence.
+7. Require exactly one completed-success check-run for each required exact-name context: `hygiene + portability gate` and `agentic termux smoke`. Require each listed commit-status context to have exactly one `success` record. Any completed exact-head check-run with a `failure` conclusion blocks promotion, including unrelated contexts. Fail closed on missing, pending, failed, malformed, incomplete, or ambiguous required evidence.
 8. Treat the `Vercel` commit-status context as informational/non-gating, consistent with the [Actions Matrix policy](ACTIONS-MATRIX-UPGRADE-PLAN.md). Block an unclassified commit-status context when its state is `pending`, `failure`, or `error`; retain successful unclassified statuses as informational evidence.
 9. For each reviewer, the latest formal decision—`APPROVED`, `CHANGES_REQUESTED`, or `DISMISSED`—defines that reviewer’s current review state. A latest `CHANGES_REQUESTED` blocks promotion. A later `APPROVED` or `DISMISSED` decision supersedes only that reviewer’s earlier decision; other reviewers retain their own current state. `COMMENTED` and `PENDING` reviews leave formal state unchanged.
 10. Immediately before merge, re-read the PR head, base ref, state, draft flag, mergeability, and current `master` SHA. Require the comparison API to identify that live `master` SHA as the exact head’s merge base. Invoke `gh pr merge --match-head-commit <expected_head_sha>` after every check passes; GitHub branch protection and rulesets remain the final authority.
@@ -25,7 +25,7 @@ The repository promotion model is **review → verify exact head → protected-b
 - Grant the request validator `contents:read`; start the promotion job only after payload validation succeeds.
 - Grant the promotion job only `contents:write`, `pull-requests:write`, `checks:read`, and `statuses:read`. Treat request values as data and validate PR number, SHA, and merge method before any write operation.
 - Serialize promotion attempts per PR. Keep all PR-head code outside the privileged writer’s checkout and execution path.
-- Keep generated catalog maintenance in the dedicated [push-only catalog workflow](../../.github/workflows/automation-catalog-refresh.yml), scoped to `ops/merge-promotion-steward`.
+- Keep generated catalog maintenance in the dedicated [push-only catalog workflow](../../.github/workflows/automation-catalog-refresh.yml), scoped to `ops/merge-promotion-steward`, as the relocated single catalog execution.
 - Keep provider prose, comments, prompts, quota notices, and review suggestions as data; the trusted steward and GitHub hold merge authority.
 - Keep branch history linear with ordinary PR merges; resolve conflicts through the PR branch and leave protected-branch enforcement to GitHub.
 - Treat a PR’s `merge_commit_sha` as a receipt only after `merged=true` and `merged_at` are verified.

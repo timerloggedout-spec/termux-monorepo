@@ -147,6 +147,94 @@ def workflow_surfaces(text):
     return out
 
 
+def workflow_run_directories(text):
+    """Map run-command line numbers to their effective static working directory.
+
+    The supported subset covers workflow defaults, job defaults, and step
+    overrides. A dynamic directory is represented by False so callers can
+    skip a path check that cannot be resolved statically.
+    """
+    stack = []
+    workflow_default = "."
+    job_defaults = {}
+    step_directories = {}
+    run_steps = {}
+    steps_indent = None
+    steps_job = None
+    step_item_indent = None
+    current_step = None
+    step_number = 0
+
+    def static_directory(value):
+        value = value.strip().strip("'\"")
+        return False if not value or "$" in value else value
+
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        stripped = raw.strip()
+        sequence_item = stripped.startswith("- ")
+        if steps_indent is not None and not sequence_item and indent <= steps_indent:
+            steps_indent = None
+            steps_job = None
+            step_item_indent = None
+            current_step = None
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        parent = [key for _, key in stack]
+
+        item = re.match(r"^-\s+(.*)$", stripped)
+        key_line = item.group(1).strip() if item else stripped
+        key_indent = indent + 2 if item else indent
+        match = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", key_line)
+        if not match:
+            continue
+        key, value = match.group(1), match.group(2).strip()
+
+        if steps_indent is not None and sequence_item and indent > steps_indent:
+            if step_item_indent is None:
+                step_item_indent = indent
+            if indent == step_item_indent:
+                step_number += 1
+                current_step = (steps_job, step_number)
+
+        if key == "working-directory":
+            directory = static_directory(value)
+            if parent == ["defaults", "run"]:
+                workflow_default = directory
+            elif (len(parent) >= 4 and parent[0] == "jobs"
+                  and parent[2:] == ["defaults", "run"]):
+                job_defaults[parent[1]] = directory
+            elif (len(parent) >= 3 and parent[0] == "jobs"
+                  and parent[2] == "steps" and current_step
+                  and current_step[0] == parent[1]):
+                step_directories[current_step] = directory
+
+        if key == "steps" and len(parent) >= 2 and parent[0] == "jobs":
+            steps_indent = key_indent
+            steps_job = parent[1]
+            step_item_indent = None
+            current_step = None
+        elif (key == "run" and len(parent) >= 3 and parent[0] == "jobs"
+              and parent[2] == "steps" and current_step
+              and current_step[0] == parent[1]):
+            run_steps[lineno] = current_step
+
+        stack.append((key_indent, key))
+
+    directories = {}
+    for lineno, (job, step) in run_steps.items():
+        if (job, step) in step_directories:
+            directory = step_directories[(job, step)]
+        elif job in job_defaults:
+            directory = job_defaults[job]
+        else:
+            directory = workflow_default
+        directories[lineno] = directory
+    return directories
+
+
 def check_workflows(root, old_ids=None):
     findings = []
     wf_dir = root / ".github" / "workflows"
@@ -160,15 +248,26 @@ def check_workflows(root, old_ids=None):
         if text is None:
             continue
         surfaces = workflow_surfaces(text)
+        run_directories = workflow_run_directories(text)
         for surface, val, line in surfaces:
             if surface == "uses.local":
                 target = val.split("@")[0].strip()
                 if target.startswith("./") and not (root / target[2:]).exists():
                     findings.append(finding("dangling-local-uses", rp, line,
                                             target, surface))
-            if surface == "run.script" and not (root / val).exists():
-                findings.append(finding("dangling-run-script", rp, line,
-                                        val, surface))
+            if surface == "run.script":
+                run_directory = run_directories.get(line, ".")
+                if run_directory is False:
+                    continue
+                run_root = (root / run_directory).resolve()
+                target = (run_root / val).resolve()
+                try:
+                    target.relative_to(root.resolve())
+                except ValueError:
+                    continue
+                if not target.exists():
+                    findings.append(finding("dangling-run-script", rp, line,
+                                            val, surface))
         if old_ids:
             for entry in old_ids:
                 old = entry["old"]
@@ -284,6 +383,20 @@ def feed_refs(obj, out):
             feed_refs(v, out)
 
 
+def _feed_path_candidate(part):
+    value = part.strip().lstrip("- ").strip("'\"` ")
+    value = re.split(r"[?#]", value, maxsplit=1)[0].strip()
+    if not value or any(ch in value for ch in "*?["):
+        return None
+    if not re.fullmatch(r"[\w.+ -]+(?:/[\w.+ -]+)+/?", value):
+        return None
+    if not value.startswith(FEED_PREFIXES):
+        return None
+    if not re.search(r"\.[\w]{1,6}$", value):
+        return None
+    return value
+
+
 def check_feeds(root):
     findings = []
     for p in iter_files(root):
@@ -305,15 +418,17 @@ def check_feeds(root):
         seen = set()
         for s in strings:
             for part in re.split(r"\s+\+\s+|\n\s*-\s*", s):
-                part = part.strip().lstrip("- ").strip("'\"` ")
-                match = re.match(
-                    r"^([\w.+-]+(?:/[\w.+-]+)+/?)(?=$|[\s#?—–])",
-                    part)
-                if not match:
+                # Check the complete literal target first so spaces inside a
+                # filename stay intact; strip only recognized annotations.
+                cand = _feed_path_candidate(part)
+                if cand and (root / cand).exists():
+                    continue
+                annotated = re.sub(
+                    r"\s+(?:—|–|via)\s+.*$|\s+\([^)]*\)\s*$",
+                    "", part.strip(), flags=re.IGNORECASE)
+                cand = _feed_path_candidate(annotated)
+                if not cand:
                     continue  # prose or a glob, not a literal file reference
-                cand = match.group(1).split("#")[0].split("?")[0]
-                if any(ch in cand for ch in "*?["):
-                    continue  # glob/pattern, not a literal file reference
                 if cand in seen:
                     continue
                 seen.add(cand)

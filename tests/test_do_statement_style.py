@@ -128,6 +128,75 @@ class DoStatementStyleBaseTests(unittest.TestCase):
             self.assertIn("DO-statement style: PASS", pr_result.stdout)
             self.assertEqual(git(repo, "rev-parse", "refs/remotes/origin/master"), upstream)
 
+    def test_push_to_orphan_branch_uses_before_after_range(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="do-style-orphan-") as directory:
+            root = Path(directory)
+            remote = root / "origin.git"
+            repo = root / "repo"
+            repo.mkdir()
+            git(root, "init", "--bare", "-q", "--initial-branch=master", str(remote))
+            git(repo, "init", "-q", "--initial-branch=master")
+            for key, value in (
+                ("user.name", "Style Test"),
+                ("user.email", "style-test@example.com"),
+            ):
+                git(repo, "config", key, value)
+
+            commit_file(
+                repo, "README.md", "Default history.\n",
+                "fix: initialize default history",
+            )
+            git(repo, "remote", "add", "origin", str(remote))
+            git(repo, "push", "-q", "-u", "origin", "master")
+            git(repo, "checkout", "-q", "--orphan", "orphan-topic")
+            git(repo, "rm", "-q", "-rf", ".")
+            before = commit_file(
+                repo,
+                "docs/ops/orphan.md",
+                "Record the orphan baseline.\n",
+                "fix: initialize orphan branch",
+            )
+            git(repo, "push", "-q", "-u", "origin", "orphan-topic")
+            after = commit_file(
+                repo,
+                "docs/ops/orphan.md",
+                "Record the orphan tip.\n",
+                "fix: no action on orphan history",
+            )
+            git(repo, "push", "-q", "origin", "orphan-topic")
+            event_path = root / "push-event.json"
+            event_path.write_text(
+                json.dumps(
+                    {
+                        "before": before,
+                        "after": after,
+                        "ref": "refs/heads/orphan-topic",
+                        "repository": {"default_branch": "master"},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            result = subprocess.run(
+                [sys.executable, str(CHECKER)],
+                cwd=repo,
+                env={
+                    **os.environ,
+                    "GITHUB_EVENT_NAME": "push",
+                    "GITHUB_EVENT_PATH": str(event_path),
+                    "GITHUB_BASE_REF": "",
+                },
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn(
+                "commit subject requires an imperative action verb after its scope",
+                result.stdout,
+            )
+            self.assertIn("fix: no action on orphan history", result.stdout)
+
     def test_fetch_refreshes_rewritten_remote_tracking_ref(self) -> None:
         with tempfile.TemporaryDirectory(prefix="do-style-rewrite-") as directory:
             root = Path(directory)

@@ -90,16 +90,32 @@ def test_step_order_collect_before_evaluate_before_page():
 
 
 class SmokeWorkflowRunnerTests(unittest.TestCase):
-    def test_bucket_headroom_function_tests_use_pytest(self):
+    def test_bucket_headroom_contract_tests_are_owned_by_bucket_workflow(self):
         smoke_path = ROOT / ".github" / "workflows" / "termux-smoke.yml"
         smoke = yaml.safe_load(smoke_path.read_text())
-        steps = smoke["jobs"]["smoke"]["steps"]
-        test_step = next(s for s in steps
-                         if s.get("name") == "Bucket headroom unit and workflow-contract tests")
-        install = test_step["run"].splitlines()[0]
-        command = test_step["run"].splitlines()[1]
-        self.assertIn("pytest", install.split())
-        self.assertEqual(
-            command,
-            "python3 -m pytest -q tests/test_bucket_headroom.py tests/test_bucket_headroom_workflow.py",
+        smoke_steps = smoke["jobs"]["smoke"]["steps"]
+        self.assertFalse(any(
+            step.get("name") == "Bucket headroom unit and workflow-contract tests"
+            for step in smoke_steps
+        ))
+
+        bucket_path = ROOT / ".github" / "workflows" / "bucket-headroom-watch.yml"
+        bucket = yaml.safe_load(bucket_path.read_text())
+        on = bucket.get(True) or bucket.get("on")
+        self.assertIn("pull_request", on)
+        contract = bucket["jobs"]["contract"]
+        self.assertEqual(contract["if"], "github.event_name == 'pull_request'")
+        self.assertEqual(contract["permissions"], {"contents": "read"})
+        test_step = next(
+            step for step in contract["steps"]
+            if step.get("name") == "Bucket headroom unit and workflow-contract tests"
         )
+        self.assertIn(
+            "python3 -m pytest -q tests/test_bucket_headroom.py tests/test_bucket_headroom_workflow.py",
+            test_step["run"],
+        )
+
+    def test_bucket_headroom_live_watcher_skips_pull_requests(self):
+        bucket_path = ROOT / ".github" / "workflows" / "bucket-headroom-watch.yml"
+        bucket = yaml.safe_load(bucket_path.read_text())
+        self.assertEqual(bucket["jobs"]["watch"]["if"], "github.event_name != 'pull_request'")

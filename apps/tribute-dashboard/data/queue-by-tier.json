@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-12T04:52:16Z",
+ "generated_at": "2026-12-12T05:05:15Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 0,
+   "in_progress": 2,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
     "PR scope guard": 1
@@ -14,10 +14,13 @@
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 3,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-12T05:03:32Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -28,27 +31,32 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 14,
+   "queued": 19,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "lane events recorder": 1,
-    "telemetry-ingest": 1,
-    "termux smoke": 1,
+    "Agent Throughput Evidence": 1,
+    "n8n SHE bridge": 2,
+    "quota-analysis": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
+    "Foresight Evidence Spine": 1,
+    "termux smoke": 2,
+    "telemetry-ingest": 2,
+    "RECON INTEL discovery": 1,
+    "PR evidence evaluation": 1,
     "Sweep Accountability": 1,
     "CellCog review": 1,
     "hitl-control-plane-verify": 1,
     "Quota Dispatch Tree": 1,
     "quota-served-probe": 1,
-    "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 17
+  "queued": 22,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -116,13 +124,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 3,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 25,
+  "explicit_total": 6,
+  "default_t4": 36,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

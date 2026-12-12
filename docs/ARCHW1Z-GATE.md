@@ -3,19 +3,21 @@
 > **Status:** LIVE
 > **Branches:** `master-staging` (hygiene) · `termux-smoke` (runtime surface)
 
-## Two gates, one constitution
+## Three gates, one constitution
 
 ```
-repo-gate          hygiene / portability / secrets / ratchet
+repo-gate             hygiene / portability / secrets / ratchet
        ↓
-termux-smoke       agent runtime surface is alive
+termux-smoke           portable runtime surface
+       ↓
+device-release-evidence  target-specific install / launch / health / recovery
        ↓
 language / provider gates (later)
        ↓
 master
 ```
 
-Every change that wants to reach `master` should survive both gates.
+Every change that wants to reach `master` should survive the repository and portable runtime gates. Device-certified releases add Gate 3.
 
 ---
 
@@ -81,6 +83,17 @@ Full docs: [`docs/TERMUX-SMOKE.md`](TERMUX-SMOKE.md)
 
 ---
 
+## Gate 3 — device-targeted release evidence
+
+Contract: [`docs/ops/DEVICE-RELEASE-GATE.md`](ops/DEVICE-RELEASE-GATE.md)  
+Validator: `scripts/ci/device_release_gate.py`  
+Workflow: `.github/workflows/device-release-evidence.yml`  
+Tests: `tests/test_device_release_gate.py`
+
+Use this gate for releases whose acceptance includes a specific physical device. Bind the receipt to the exact source SHA, artifact SHA-256, opaque device ID, execution class, freshness window, and required install/launch/health/recovery checks.
+
+Hosted CI and portable Termux smoke results remain independent evidence. Emulator evidence is classified as emulator evidence; physical-device acceptance requires a physical-device receipt. The portable smoke report explicitly marks device release validation as `unperformed_by_portable_smoke`.
+
 ## Integration order (ArchW1z)
 
 ```
@@ -105,8 +118,8 @@ P2  DeepForge ↔ Rust protocol
 
 1. Branch off `master-staging` or `termux-smoke`.
 2. Smallest atomic change that preserves invariants.
-3. Push → both gates run on PR.
-4. Green on both → candidate for `master`.
+3. Push → repository and portable runtime gates run on PR.
+4. Green baseline gates → candidate for `master`; device-certified publication also requires Gate 3.
 
 Do **not** treat `master` as the integration point for large TER-*
 branches.

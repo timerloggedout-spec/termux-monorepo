@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-11T20:56:34.845193Z`
+Observed: `2026-12-12T19:43:20.382299Z`
 
 ## Navigation
 
@@ -16,9 +16,9 @@ Observed: `2026-12-11T20:56:34.845193Z`
 
 ## Changes since previous snapshot
 
-- **Added (6):** `Thorium-Sim/thorium-classic`, `newfound-labs/agent-command-atlas`, `nexu-io/looper`, `nexu-io/openmotion`, `timerloggedout-spec/looper_fork`, `timerloggedout-spec/openmotion_fork`
-- **Removed (2):** `Thorium-Sim/thorium`, `frontsteplabs/agent-command-atlas`
-- **Provenance changed (3):** `frappe/gantt` (starred → issue, starred), `gravitee-io/gravitee-api-management` (starred → issue, starred), `timerloggedout-spec/termux-monorepo` (owned, starred, watching → issue, owned, starred, watching)
+- **Added (4):** `DouglasFreshHabian/OsintWorkshop`, `majidmanzarpour/threejs-game-skills`, `timerloggedout-spec/OsintWorkshop_fork`, `timerloggedout-spec/threejs-game-skills_fork`
+- **Removed (0):** —
+- **Provenance changed (0):** —
 
 ## Owned
 
@@ -134,6 +134,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/stack-internal-plugin_fork](https://github.com/timerloggedout-spec/stack-internal-plugin_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/stellar-agent-wallet](https://github.com/timerloggedout-spec/stellar-agent-wallet) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/temporal-ai-agent_fork](https://github.com/timerloggedout-spec/temporal-ai-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/threejs-game-skills_fork](https://github.com/timerloggedout-spec/threejs-game-skills_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/tool-definition-quality-score_fork](https://github.com/timerloggedout-spec/tool-definition-quality-score_fork) | owned | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/vscode-agent-bell](https://github.com/timerloggedout-spec/vscode-agent-bell) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/Wingman_fork](https://github.com/timerloggedout-spec/Wingman_fork) | owned, starred | agent, ai | medium | upstream-comparison |
@@ -503,6 +504,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
+| [timerloggedout-spec/OsintWorkshop_fork](https://github.com/timerloggedout-spec/OsintWorkshop_fork) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/Acode2_fork](https://github.com/timerloggedout-spec/Acode2_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/Aegis_fork](https://github.com/timerloggedout-spec/Aegis_fork) | owned, starred | termux | medium | upstream-comparison |
@@ -1074,6 +1076,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [gepa-ai/gepa](https://github.com/gepa-ai/gepa) | starred | agent, ai | medium | — |
 | [github/gh-aw](https://github.com/github/gh-aw) | starred | agent, ai | medium | workflow-candidate |
 | [glama-ai/tool-definition-quality-score](https://github.com/glama-ai/tool-definition-quality-score) | starred | agent, ai | medium | dependency-candidate |
+| [gmickel/flow-next](https://github.com/gmickel/flow-next) | starred | agent, ai | medium | workflow-candidate |
 | [harrylabsj/skillopt](https://github.com/harrylabsj/skillopt) | starred | agent, ai | medium | — |
 | [henryalps/OpenManus](https://github.com/henryalps/OpenManus) | starred | agent, ai | medium | — |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | starred | agent, ai | medium | workflow-candidate |
@@ -1104,6 +1107,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [liquidos-ai/AutoAgents](https://github.com/liquidos-ai/AutoAgents) | starred | agent, ai | medium | dependency-candidate |
 | [logancyang/obsidian-copilot](https://github.com/logancyang/obsidian-copilot) | starred | agent, ai | medium | — |
 | [m1guelpf/browser-agent](https://github.com/m1guelpf/browser-agent) | starred | agent, ai | medium | — |
+| [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | starred | agent, ai | medium | — |
 | [Manitchahar/ADK-Agents](https://github.com/Manitchahar/ADK-Agents) | starred | agent, ai | medium | — |
 | [Manitchahar/RocketGuard-1b](https://github.com/Manitchahar/RocketGuard-1b) | starred | agent, ai | medium | — |
 | [MartianInGreen/OpenWebUI-Tools](https://github.com/MartianInGreen/OpenWebUI-Tools) | starred | agent, ai | medium | — |
@@ -1372,7 +1376,6 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) | starred | agent, ai, developer-tools | medium | dependency-candidate |
 | [Gentleman-Programming/engram](https://github.com/Gentleman-Programming/engram) | starred | agent, ai, developer-tools | medium | — |
 | [GlassOnTin/memory-skills](https://github.com/GlassOnTin/memory-skills) | starred | agent, ai, developer-tools | medium | — |
-| [gmickel/flow-next](https://github.com/gmickel/flow-next) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | starred | agent, ai, developer-tools | medium | — |
 | [googleworkspace/cli](https://github.com/googleworkspace/cli) | starred | agent, ai, developer-tools | medium | — |
 | [GreenSheep01201/claw-empire](https://github.com/GreenSheep01201/claw-empire) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -2765,6 +2768,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [alechilczenko/kimi](https://github.com/alechilczenko/kimi) | starred | security | medium | — |
 | [bee-san/RustScan](https://github.com/bee-san/RustScan) | starred | security | medium | — |
 | [DosX-dev/obfus.h](https://github.com/DosX-dev/obfus.h) | starred | security | medium | — |
+| [DouglasFreshHabian/OsintWorkshop](https://github.com/DouglasFreshHabian/OsintWorkshop) | starred | security | medium | — |
 | [getsops/sops](https://github.com/getsops/sops) | starred | security | medium | — |
 | [gravitee-io/gravitee-docker](https://github.com/gravitee-io/gravitee-docker) | starred | security | medium | — |
 | [gravitee-io/gravitee-docs](https://github.com/gravitee-io/gravitee-docs) | starred | security | medium | — |
@@ -4664,6 +4668,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/stack-internal-plugin_fork](https://github.com/timerloggedout-spec/stack-internal-plugin_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/stellar-agent-wallet](https://github.com/timerloggedout-spec/stellar-agent-wallet) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/temporal-ai-agent_fork](https://github.com/timerloggedout-spec/temporal-ai-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/threejs-game-skills_fork](https://github.com/timerloggedout-spec/threejs-game-skills_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/tool-definition-quality-score_fork](https://github.com/timerloggedout-spec/tool-definition-quality-score_fork) | owned | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/vscode-agent-bell](https://github.com/timerloggedout-spec/vscode-agent-bell) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/Wingman_fork](https://github.com/timerloggedout-spec/Wingman_fork) | owned, starred | agent, ai | medium | upstream-comparison |
@@ -5015,6 +5020,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
+| [timerloggedout-spec/OsintWorkshop_fork](https://github.com/timerloggedout-spec/OsintWorkshop_fork) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/Acode2_fork](https://github.com/timerloggedout-spec/Acode2_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/Aegis_fork](https://github.com/timerloggedout-spec/Aegis_fork) | owned, starred | termux | medium | upstream-comparison |
@@ -6128,6 +6134,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [Dicklesworthstone/agentic_coding_flywheel_setup](https://github.com/Dicklesworthstone/agentic_coding_flywheel_setup) | starred | agent, ai | medium | workflow-candidate |
 | [github/gh-aw](https://github.com/github/gh-aw) | starred | agent, ai | medium | workflow-candidate |
 | [glama-ai/tool-definition-quality-score](https://github.com/glama-ai/tool-definition-quality-score) | starred | agent, ai | medium | dependency-candidate |
+| [gmickel/flow-next](https://github.com/gmickel/flow-next) | starred | agent, ai | medium | workflow-candidate |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | starred | agent, ai | medium | workflow-candidate |
 | [Intelligent-Internet/ii-agent](https://github.com/Intelligent-Internet/ii-agent) | starred | agent, ai | medium | dependency-candidate |
 | [kaiban-ai/KaibanJS](https://github.com/kaiban-ai/KaibanJS) | starred | agent, ai | medium | dependency-candidate |
@@ -6189,6 +6196,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/stack-internal-plugin_fork](https://github.com/timerloggedout-spec/stack-internal-plugin_fork) | owned, starred | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/stellar-agent-wallet](https://github.com/timerloggedout-spec/stellar-agent-wallet) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/temporal-ai-agent_fork](https://github.com/timerloggedout-spec/temporal-ai-agent_fork) | owned, starred | agent, ai | medium | upstream-comparison, workflow-candidate |
+| [timerloggedout-spec/threejs-game-skills_fork](https://github.com/timerloggedout-spec/threejs-game-skills_fork) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/tool-definition-quality-score_fork](https://github.com/timerloggedout-spec/tool-definition-quality-score_fork) | owned | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/vscode-agent-bell](https://github.com/timerloggedout-spec/vscode-agent-bell) | owned | agent, ai | medium | upstream-comparison |
 | [timerloggedout-spec/Wingman_fork](https://github.com/timerloggedout-spec/Wingman_fork) | owned, starred | agent, ai | medium | upstream-comparison |
@@ -6248,7 +6256,6 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [1jehuang/jcode](https://github.com/1jehuang/jcode) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [daytonaio/daytona](https://github.com/daytonaio/daytona) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) | starred | agent, ai, developer-tools | medium | dependency-candidate |
-| [gmickel/flow-next](https://github.com/gmickel/flow-next) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [GreenSheep01201/claw-empire](https://github.com/GreenSheep01201/claw-empire) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [Laurenfeminine36/google-jules-skill](https://github.com/Laurenfeminine36/google-jules-skill) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [leileqiTHU/reverse-cli-anything](https://github.com/leileqiTHU/reverse-cli-anything) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -6843,6 +6850,7 @@ Observed: `2026-12-11T20:56:34.845193Z`
 | [timerloggedout-spec/awesome-github-actions-security_fork](https://github.com/timerloggedout-spec/awesome-github-actions-security_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/awesome-workflows_fork](https://github.com/timerloggedout-spec/awesome-workflows_fork) | owned | security | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/cloudgoat_fork](https://github.com/timerloggedout-spec/cloudgoat_fork) | owned, starred | security | medium | upstream-comparison |
+| [timerloggedout-spec/OsintWorkshop_fork](https://github.com/timerloggedout-spec/OsintWorkshop_fork) | owned | security | medium | upstream-comparison |
 | [timerloggedout-spec/soroban-security-scanner](https://github.com/timerloggedout-spec/soroban-security-scanner) | owned | security | medium | upstream-comparison |
 | [Vishisht16/awesome-workflows](https://github.com/Vishisht16/awesome-workflows) | starred | security | medium | workflow-candidate |
 | [google-github-actions/auth](https://github.com/google-github-actions/auth) | starred | security, platform | high | workflow-candidate |

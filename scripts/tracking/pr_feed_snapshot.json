@@ -1,8 +1,21 @@
 {
  "schema": "tracking-pr-feed-snapshot/v1",
- "read_at": "2026-12-12T22:43:44Z",
+ "read_at": "2026-12-12T23:01:06Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "merged": [
+  {
+   "number": 6114,
+   "title": "chore(ops): regenerate operator matrix",
+   "merged_at": "2026-12-12T22:47:12Z",
+   "updated_at": "2026-12-12T22:47:41Z",
+   "created_at": "2026-12-12T22:47:07Z",
+   "merge_commit_sha": "7e118f3233d78431080fdb645e20fb49b95d431f",
+   "head_ref": "operator-matrix/auto",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6114",
+   "merged": true
+  },
   {
    "number": 6113,
    "title": "chore(ops): regenerate operator matrix",
@@ -1939,19 +1952,6 @@
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5348",
    "merged": true
-  },
-  {
-   "number": 5347,
-   "title": "Bootstrap repository-wide DO-statement CI",
-   "merged_at": "2026-11-13T15:55:14Z",
-   "updated_at": "2026-11-13T15:58:33Z",
-   "created_at": "2026-11-13T15:54:50Z",
-   "merge_commit_sha": "3cdf8a1dae6243acae2c0f8075af7b4dda1e12d2",
-   "head_ref": "chore/bootstrap-do-statement-ci",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5347",
-   "merged": true
   }
  ],
  "open": [
@@ -1959,9 +1959,9 @@
    "number": 3916,
    "title": "chore(reviewer-metrics): regenerate provider x context map",
    "merged_at": null,
-   "updated_at": "2026-12-12T22:42:25Z",
+   "updated_at": "2026-12-12T22:59:43Z",
    "created_at": "2026-11-02T13:54:36Z",
-   "merge_commit_sha": "bbe29adc17fd534839b763a8aac65baf2fa89801",
+   "merge_commit_sha": "8c6debc0cb7dc31037b347449bec678f64f408ba",
    "head_ref": "reviewer-metrics/refresh",
    "author": "termux-fleet-swarm[bot]",
    "labels": [],
@@ -1969,12 +1969,38 @@
    "merged": false
   },
   {
+   "number": 2310,
+   "title": "chore(delphi): refresh delphi-rfp-feed.json",
+   "merged_at": null,
+   "updated_at": "2026-12-12T22:57:53Z",
+   "created_at": "2026-10-29T05:02:25Z",
+   "merge_commit_sha": "ef45ffc3035bd85f9bcc3e9ed860e5f37a7cd752",
+   "head_ref": "delphi-rfp-feed/refresh",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2310",
+   "merged": false
+  },
+  {
+   "number": 2263,
+   "title": "chore(delphi): refresh delphi-ledger-feed.json",
+   "merged_at": null,
+   "updated_at": "2026-12-12T22:54:43Z",
+   "created_at": "2026-10-28T22:37:18Z",
+   "merge_commit_sha": "400d0fb66807793519f1b085dfddea4ff802118d",
+   "head_ref": "delphi-ledger-feed/refresh",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
+   "merged": false
+  },
+  {
    "number": 3890,
    "title": "chore(telemetry): refresh HindSight+Provenance ingest",
    "merged_at": null,
-   "updated_at": "2026-12-12T22:38:37Z",
+   "updated_at": "2026-12-12T22:47:47Z",
    "created_at": "2026-11-02T13:39:06Z",
-   "merge_commit_sha": "d509ad50900f0819e8e2d8c71c671755397ac895",
+   "merge_commit_sha": "f66eb33ae53bf0c6a475f165ef927fad3f2b9511",
    "head_ref": "telemetry-ingest/refresh",
    "author": "github-actions[bot]",
    "labels": [],
@@ -1992,32 +2018,6 @@
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/4069",
-   "merged": false
-  },
-  {
-   "number": 2310,
-   "title": "chore(delphi): refresh delphi-rfp-feed.json",
-   "merged_at": null,
-   "updated_at": "2026-12-12T18:11:14Z",
-   "created_at": "2026-10-29T05:02:25Z",
-   "merge_commit_sha": "b9f8f353b5be87425c8493038572ecbd41e6c0c1",
-   "head_ref": "delphi-rfp-feed/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2310",
-   "merged": false
-  },
-  {
-   "number": 2263,
-   "title": "chore(delphi): refresh delphi-ledger-feed.json",
-   "merged_at": null,
-   "updated_at": "2026-12-12T18:07:45Z",
-   "created_at": "2026-10-28T22:37:18Z",
-   "merge_commit_sha": "4dd6c8464afcd822ddababe874fe675b4a065fd6",
-   "head_ref": "delphi-ledger-feed/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
    "merged": false
   },
   {

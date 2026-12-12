@@ -1,7 +1,7 @@
 {
  "schema": "dispatch-tree-feed/v1",
  "surface": "dispatch-tree",
- "generated_at": "2026-11-02T11:07:27Z",
+ "generated_at": "2026-12-12T00:24:44Z",
  "sources": [
   ".github/workflows/quota-dispatch-tree.yml (rules + matrix, parsed at collection time)",
   "scripts/dashboards/dispatch_tree_observation.json (stamped Actions API read)",
@@ -18,56 +18,48 @@
  "data": {
   "admission": {
    "node": "A",
-   "guard_threshold": 6,
+   "guard_threshold": null,
    "guard_expression": "paused = busy >= threshold && !force",
    "comment_says": "when too many lane runs are already live",
    "code_counts": "ALL repo workflow runs with status queued or in_progress (listWorkflowRunsForRepo, no workflow filter) \u2014 dominated in practice by PR check fan-outs, not tree lanes",
    "now": {
-    "read_at": "2026-11-02T11:07:27Z",
-    "queued": 126,
-    "in_progress": 36,
-    "busy": 162,
-    "guard_threshold": 6,
+    "read_at": "2026-12-12T00:24:44Z",
+    "queued": 29,
+    "in_progress": 23,
+    "busy": 52,
+    "guard_threshold": null,
     "guard_would_pause": true
    },
    "by_workflow_at_read": {
-    "lane events recorder": 50,
-    "Context Relationship + Lead/Lag Audit": 6,
-    "Agent Throughput Evidence": 5,
-    "PR production ledger": 4,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 4,
+    "termux smoke": 4,
+    "hitl-control-plane-verify": 3,
     "PR scope guard": 3,
-    "Peer review orchestrator": 3,
-    "Action Effectiveness Ledger": 3,
-    "Issue Comment Router \u2014 modular fan-out reduction": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "RECON INTEL discovery": 2,
+    "n8n SHE bridge": 2,
+    "Agent Throughput Evidence": 2,
+    "Quota Dispatch Tree": 2,
+    "repo-tracking-collect": 2,
+    "telemetry-ingest": 2,
     "Sweep Accountability": 2,
-    "Repository development evaluation": 2,
-    "PR evidence evaluation": 2,
-    "ECC Tools comment-command ops": 2,
-    "CellCog review": 2,
-    "repo gate": 1,
-    "termux smoke": 1,
-    "\ud83d\udd00 Gemini Dispatch (free-tier agentic)": 1,
-    "Lane matrix recursive sweep": 1,
-    "delphi-rfp-feed-collect": 1,
-    "Agent review \u2192 auto Jules": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "Workflow Surface Policy": 1,
-    "quota-analysis": 1,
+    "repo gate": 2,
+    "PR Change Effectiveness Ledger": 2,
+    "DO Statement Style": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
     "tribute-dashboard-deploy": 1,
-    "quota-allocation-planner": 1,
-    "pages build and deployment": 1,
-    "hark enqueue on failure": 1,
-    "delphi-signal-bridge": 1,
-    "Fix-on-Failure Agent": 1,
-    "tribute-status-refresh": 1,
+    "CellCog review": 1,
+    "quota-served-probe": 1,
+    "Agent PR Jules Handoff": 1,
+    "Advisory GitHub Actions lint": 1,
+    "Merge Promotion Queue": 1,
+    "PR production ledger": 1,
+    "Peer review orchestrator": 1,
     "dispatch-tree-feed-collect": 1,
+    "quota-analysis": 1,
+    "graph-matrix-probe": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "RECON INTEL discovery": 1,
     "Reviewer metrics collect": 1,
-    "telemetry-ingest": 1,
-    "graph-matrix-census": 1,
-    "cert-coderoad-image": 1,
+    "fly-hark-runner": 1,
+    "PR evidence evaluation": 1,
     "help-wanted-dashboard-deploy": 1
    },
    "samples": [
@@ -110,6 +102,14 @@
      "busy": 162,
      "guard_threshold": 6,
      "guard_would_pause": true
+    },
+    {
+     "read_at": "2026-12-12T00:24:44Z",
+     "queued": 29,
+     "in_progress": 23,
+     "busy": 52,
+     "guard_threshold": null,
+     "guard_would_pause": true
     }
    ],
    "samples_note": "Series begins at first collection (see samples[0].read_at). No earlier busy history exists in any record this collector can read; none is backfilled."
@@ -119,23 +119,41 @@
     "lane": "agent-runtime-stall-watch",
     "workflow_file": "agent-runtime-stall-watch.yml",
     "output": "dispatch_stall_watch",
-    "rule_expression": "(busy > 0 || force) ? 'true' : 'false'",
+    "rule_expression": null,
     "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41425941976,
-     "created_at": "2026-11-02T10:05:31Z",
-     "updated_at": "2026-11-02T10:15:54Z",
+     "id": 41566294902,
+     "created_at": "2026-11-03T02:28:04Z",
+     "updated_at": "2026-11-03T02:29:37Z",
      "status": "completed",
      "conclusion": "success",
      "event": "workflow_dispatch",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41425941976"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41566294902"
     },
-    "age_min_at_read": 61.9,
+    "age_min_at_read": 56036.7,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
+     {
+      "id": 41566294902,
+      "created_at": "2026-11-03T02:28:04Z",
+      "updated_at": "2026-11-03T02:29:37Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41566294902"
+     },
+     {
+      "id": 41517072472,
+      "created_at": "2026-11-02T20:12:25Z",
+      "updated_at": "2026-11-02T20:12:47Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41517072472"
+     },
      {
       "id": 41425941976,
       "created_at": "2026-11-02T10:05:31Z",
@@ -162,24 +180,6 @@
       "conclusion": "success",
       "event": "workflow_dispatch",
       "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41360637367"
-     },
-     {
-      "id": 41343053140,
-      "created_at": "2026-11-01T19:42:06Z",
-      "updated_at": "2026-11-01T19:42:26Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41343053140"
-     },
-     {
-      "id": 41319736286,
-      "created_at": "2026-11-01T15:09:03Z",
-      "updated_at": "2026-11-01T15:09:25Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41319736286"
      }
     ]
    },
@@ -187,13 +187,10 @@
     "lane": "tunnel-canary",
     "workflow_file": "tunnel-canary.yml",
     "output": "dispatch_bridge",
-    "rule_expression": "((bridgeStaleMin > 30 && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
-    "manifest_staleness": {
-     "variable": "bridgeStaleMin",
-     "threshold_min": 30
-    },
+    "manifest_staleness": null,
     "latest_run": {
      "id": 39962092978,
      "created_at": "2026-10-23T13:32:42Z",
@@ -203,7 +200,7 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39962092978"
     },
-    "age_min_at_read": 14254.8,
+    "age_min_at_read": 71212.0,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -258,70 +255,67 @@
     "lane": "deepcli-agent-bridge",
     "workflow_file": "deepcli-agent-bridge.yml",
     "output": "dispatch_bridge",
-    "rule_expression": "((bridgeStaleMin > 30 && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
-    "manifest_staleness": {
-     "variable": "bridgeStaleMin",
-     "threshold_min": 30
-    },
+    "manifest_staleness": null,
     "latest_run": {
-     "id": 41432954003,
-     "created_at": "2026-11-02T10:57:56Z",
-     "updated_at": "2026-11-02T10:59:51Z",
+     "id": 48738271127,
+     "created_at": "2026-12-11T07:40:32Z",
+     "updated_at": "2026-12-11T07:41:53Z",
      "status": "completed",
      "conclusion": "success",
-     "event": "push",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954003"
+     "event": "pull_request",
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48738271127"
     },
-    "age_min_at_read": 9.5,
+    "age_min_at_read": 1004.2,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41432954003,
-      "created_at": "2026-11-02T10:57:56Z",
-      "updated_at": "2026-11-02T10:59:51Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954003"
-     },
-     {
-      "id": 41432166093,
-      "created_at": "2026-11-02T10:51:46Z",
-      "updated_at": "2026-11-02T10:54:46Z",
+      "id": 48738271127,
+      "created_at": "2026-12-11T07:40:32Z",
+      "updated_at": "2026-12-11T07:41:53Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432166093"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48738271127"
      },
      {
-      "id": 41431813100,
-      "created_at": "2026-11-02T10:49:03Z",
-      "updated_at": "2026-11-02T10:51:48Z",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41431813100"
-     },
-     {
-      "id": 41429684423,
-      "created_at": "2026-11-02T10:32:57Z",
-      "updated_at": "2026-11-02T10:43:20Z",
+      "id": 48736625863,
+      "created_at": "2026-12-11T07:28:38Z",
+      "updated_at": "2026-12-11T07:34:07Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41429684423"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48736625863"
      },
      {
-      "id": 41426706759,
-      "created_at": "2026-11-02T10:10:59Z",
-      "updated_at": "2026-11-02T10:25:08Z",
+      "id": 48735510157,
+      "created_at": "2026-12-11T07:20:27Z",
+      "updated_at": "2026-12-11T07:21:48Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41426706759"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48735510157"
+     },
+     {
+      "id": 48731334294,
+      "created_at": "2026-12-11T06:49:29Z",
+      "updated_at": "2026-12-11T06:49:56Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48731334294"
+     },
+     {
+      "id": 48729781468,
+      "created_at": "2026-12-11T06:37:37Z",
+      "updated_at": "2026-12-11T06:40:20Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48729781468"
      }
     ]
    },
@@ -329,13 +323,10 @@
     "lane": "tailscale-bridge-probe",
     "workflow_file": "tailscale-bridge-probe.yml",
     "output": "dispatch_probe",
-    "rule_expression": "(((probeStaleMin > 45 || bridgeStaleMin > 45) && slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
-    "manifest_staleness": {
-     "variable": "probeStaleMin",
-     "threshold_min": 45
-    },
+    "manifest_staleness": null,
     "latest_run": {
      "id": 39956654545,
      "created_at": "2026-10-23T12:52:37Z",
@@ -345,7 +336,7 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39956654545"
     },
-    "age_min_at_read": 14294.8,
+    "age_min_at_read": 71252.1,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -400,8 +391,8 @@
     "lane": "continuous-evaluation",
     "workflow_file": "continuous-evaluation.yml",
     "output": "dispatch_eval",
-    "rule_expression": "((repoChanged && slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -413,7 +404,7 @@
      "event": "push",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41007371473"
     },
-    "age_min_at_read": 4672.4,
+    "age_min_at_read": 61629.7,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -468,67 +459,67 @@
     "lane": "team-mvt",
     "workflow_file": "team-mvt.yml",
     "output": "dispatch_eval",
-    "rule_expression": "((repoChanged && slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41354542553,
-     "created_at": "2026-11-01T21:56:26Z",
-     "updated_at": "2026-11-01T21:56:36Z",
+     "id": 48771512861,
+     "created_at": "2026-12-11T11:16:22Z",
+     "updated_at": "2026-12-11T11:17:15Z",
      "status": "completed",
      "conclusion": "failure",
      "event": "issues",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41354542553"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771512861"
     },
-    "age_min_at_read": 791.0,
+    "age_min_at_read": 788.4,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41354542553,
-      "created_at": "2026-11-01T21:56:26Z",
-      "updated_at": "2026-11-01T21:56:36Z",
+      "id": 48771512861,
+      "created_at": "2026-12-11T11:16:22Z",
+      "updated_at": "2026-12-11T11:17:15Z",
       "status": "completed",
       "conclusion": "failure",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41354542553"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771512861"
      },
      {
-      "id": 41296277909,
-      "created_at": "2026-11-01T10:10:09Z",
-      "updated_at": "2026-11-01T10:10:23Z",
+      "id": 48771510354,
+      "created_at": "2026-12-11T11:16:21Z",
+      "updated_at": "2026-12-11T11:16:23Z",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41296277909"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771510354"
      },
      {
-      "id": 41271163197,
-      "created_at": "2026-11-01T03:57:21Z",
-      "updated_at": "2026-11-01T03:57:28Z",
+      "id": 48771503470,
+      "created_at": "2026-12-11T11:16:18Z",
+      "updated_at": "2026-12-11T11:16:22Z",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41271163197"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771503470"
      },
      {
-      "id": 41271146358,
-      "created_at": "2026-11-01T03:57:04Z",
-      "updated_at": "2026-11-01T03:57:16Z",
+      "id": 48771499805,
+      "created_at": "2026-12-11T11:16:16Z",
+      "updated_at": "2026-12-11T11:16:19Z",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41271146358"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771499805"
      },
      {
-      "id": 41270972954,
-      "created_at": "2026-11-01T03:54:11Z",
-      "updated_at": "2026-11-01T03:54:18Z",
+      "id": 48771496236,
+      "created_at": "2026-12-11T11:16:15Z",
+      "updated_at": "2026-12-11T11:16:18Z",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41270972954"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771496236"
      }
     ]
    },
@@ -536,67 +527,67 @@
     "lane": "recon-intel-discovery",
     "workflow_file": "recon-intel-discovery.yml",
     "output": "dispatch_recon",
-    "rule_expression": "((slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41434087438,
-     "created_at": "2026-11-02T11:06:19Z",
-     "updated_at": "2026-11-02T11:06:21Z",
-     "status": "queued",
-     "conclusion": null,
+     "id": 48905354114,
+     "created_at": "2026-12-12T00:23:14Z",
+     "updated_at": "2026-12-12T00:23:14Z",
+     "status": "completed",
+     "conclusion": "action_required",
      "event": "pull_request",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434087438"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905354114"
     },
-    "age_min_at_read": 1.1,
+    "age_min_at_read": 1.5,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41434087438,
-      "created_at": "2026-11-02T11:06:19Z",
-      "updated_at": "2026-11-02T11:06:21Z",
-      "status": "queued",
-      "conclusion": null,
-      "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434087438"
-     },
-     {
-      "id": 41434083286,
-      "created_at": "2026-11-02T11:06:17Z",
-      "updated_at": "2026-11-02T11:06:21Z",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "pull_request_target",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434083286"
-     },
-     {
-      "id": 41433997826,
-      "created_at": "2026-11-02T11:05:40Z",
-      "updated_at": "2026-11-02T11:05:40Z",
+      "id": 48905354114,
+      "created_at": "2026-12-12T00:23:14Z",
+      "updated_at": "2026-12-12T00:23:14Z",
       "status": "completed",
       "conclusion": "action_required",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433997826"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905354114"
      },
      {
-      "id": 41433899788,
-      "created_at": "2026-11-02T11:04:59Z",
-      "updated_at": "2026-11-02T11:05:00Z",
-      "status": "queued",
+      "id": 48905256376,
+      "created_at": "2026-12-12T00:22:26Z",
+      "updated_at": "2026-12-12T00:24:03Z",
+      "status": "in_progress",
       "conclusion": null,
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433899788"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905256376"
      },
      {
-      "id": 41433898029,
-      "created_at": "2026-11-02T11:04:58Z",
-      "updated_at": "2026-11-02T11:05:00Z",
+      "id": 48905253369,
+      "created_at": "2026-12-12T00:22:25Z",
+      "updated_at": "2026-12-12T00:22:28Z",
       "status": "completed",
       "conclusion": "cancelled",
       "event": "pull_request_target",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433898029"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905253369"
+     },
+     {
+      "id": 48905162155,
+      "created_at": "2026-12-12T00:21:42Z",
+      "updated_at": "2026-12-12T00:21:42Z",
+      "status": "completed",
+      "conclusion": "action_required",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905162155"
+     },
+     {
+      "id": 48904899284,
+      "created_at": "2026-12-12T00:19:41Z",
+      "updated_at": "2026-12-12T00:19:41Z",
+      "status": "completed",
+      "conclusion": "action_required",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904899284"
      }
     ]
    },
@@ -604,73 +595,67 @@
     "lane": "tribute-status-refresh",
     "workflow_file": "tribute-status-refresh.yml",
     "output": "dispatch_hw_refresh",
-    "rule_expression": "(firstCycle || hwRefreshStaleMin > 75 || force) ? 'true' : 'false'",
+    "rule_expression": null,
     "admission_gated": false,
-    "staleness": {
-     "variable": "hwRefreshStaleMin",
-     "threshold_min": 75,
-     "measured_workflows": [
-      "tribute-status-refresh.yml"
-     ]
-    },
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41434044173,
-     "created_at": "2026-11-02T11:06:01Z",
-     "updated_at": "2026-11-02T11:06:16Z",
-     "status": "in_progress",
-     "conclusion": null,
+     "id": 48903885725,
+     "created_at": "2026-12-12T00:11:39Z",
+     "updated_at": "2026-12-12T00:12:54Z",
+     "status": "completed",
+     "conclusion": "success",
      "event": "workflow_dispatch",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434044173"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48903885725"
     },
-    "age_min_at_read": 1.4,
-    "measured_age_min_at_read": 1.4,
-    "due_at_read": false,
+    "age_min_at_read": 13.1,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41434044173,
-      "created_at": "2026-11-02T11:06:01Z",
-      "updated_at": "2026-11-02T11:06:16Z",
-      "status": "in_progress",
-      "conclusion": null,
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434044173"
-     },
-     {
-      "id": 41429059028,
-      "created_at": "2026-11-02T10:28:16Z",
-      "updated_at": "2026-11-02T10:39:33Z",
+      "id": 48903885725,
+      "created_at": "2026-12-12T00:11:39Z",
+      "updated_at": "2026-12-12T00:12:54Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41429059028"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48903885725"
      },
      {
-      "id": 41417114746,
-      "created_at": "2026-11-02T08:59:51Z",
-      "updated_at": "2026-11-02T09:02:14Z",
+      "id": 48890484589,
+      "created_at": "2026-12-11T22:36:02Z",
+      "updated_at": "2026-12-11T22:37:28Z",
       "status": "completed",
       "conclusion": "success",
-      "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41417114746"
-     },
-     {
-      "id": 41413402037,
-      "created_at": "2026-11-02T08:29:06Z",
-      "updated_at": "2026-11-02T08:30:31Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41413402037"
-     },
-     {
-      "id": 41413382485,
-      "created_at": "2026-11-02T08:28:56Z",
-      "updated_at": "2026-11-02T08:29:07Z",
-      "status": "completed",
-      "conclusion": "cancelled",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41413382485"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48890484589"
+     },
+     {
+      "id": 48874361588,
+      "created_at": "2026-12-11T20:58:33Z",
+      "updated_at": "2026-12-11T21:00:05Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48874361588"
+     },
+     {
+      "id": 48861047508,
+      "created_at": "2026-12-11T19:42:28Z",
+      "updated_at": "2026-12-11T19:43:55Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48861047508"
+     },
+     {
+      "id": 48841755473,
+      "created_at": "2026-12-11T17:56:17Z",
+      "updated_at": "2026-12-11T17:57:37Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48841755473"
      }
     ]
    },
@@ -678,16 +663,9 @@
     "lane": "tribute-followup",
     "workflow_file": "tribute-followup.yml",
     "output": "dispatch_hw_pair",
-    "rule_expression": "((((firstCycle && hour % 2 === 1) || hwPairStaleMin > 150) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "hwPairStaleMin",
-     "threshold_min": 150,
-     "measured_workflows": [
-      "tribute-followup.yml",
-      "tribute-scout.yml"
-     ]
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
      "id": 41413297080,
@@ -698,9 +676,9 @@
      "event": "repository_dispatch",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41413297080"
     },
-    "age_min_at_read": 159.2,
-    "measured_age_min_at_read": 159.2,
-    "due_at_read": true,
+    "age_min_at_read": 57116.5,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
       "id": 41413297080,
@@ -717,16 +695,9 @@
     "lane": "tribute-scout",
     "workflow_file": "tribute-scout.yml",
     "output": "dispatch_hw_pair",
-    "rule_expression": "((((firstCycle && hour % 2 === 1) || hwPairStaleMin > 150) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "hwPairStaleMin",
-     "threshold_min": 150,
-     "measured_workflows": [
-      "tribute-followup.yml",
-      "tribute-scout.yml"
-     ]
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
      "id": 41417047595,
@@ -737,9 +708,9 @@
      "event": "workflow_dispatch",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41417047595"
     },
-    "age_min_at_read": 128.2,
-    "measured_age_min_at_read": 159.2,
-    "due_at_read": true,
+    "age_min_at_read": 57085.4,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
       "id": 41417047595,
@@ -756,15 +727,9 @@
     "lane": "tribute-execute",
     "workflow_file": "tribute-execute.yml",
     "output": "dispatch_hw_execute",
-    "rule_expression": "((((firstCycle && hour % 4 === 3) || hwExecuteStaleMin > 300) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "hwExecuteStaleMin",
-     "threshold_min": 300,
-     "measured_workflows": [
-      "tribute-execute.yml"
-     ]
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": null,
     "age_min_at_read": null,
@@ -776,15 +741,9 @@
     "lane": "tribute-llm-assist",
     "workflow_file": "tribute-llm-assist.yml",
     "output": "dispatch_hw_assist",
-    "rule_expression": "((((firstCycle && hour % 6 === 5) || hwAssistStaleMin > 450) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "hwAssistStaleMin",
-     "threshold_min": 450,
-     "measured_workflows": [
-      "tribute-llm-assist.yml"
-     ]
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": null,
     "age_min_at_read": null,
@@ -796,67 +755,67 @@
     "lane": "merge-promotion-queue-v3",
     "workflow_file": "merge-promotion-queue-v3.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41434098231,
-     "created_at": "2026-11-02T11:06:24Z",
-     "updated_at": "2026-11-02T11:06:25Z",
+     "id": 48905263436,
+     "created_at": "2026-12-12T00:22:30Z",
+     "updated_at": "2026-12-12T00:22:31Z",
      "status": "completed",
      "conclusion": "skipped",
      "event": "workflow_run",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434098231"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905263436"
     },
-    "age_min_at_read": 1.1,
+    "age_min_at_read": 2.2,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41434098231,
-      "created_at": "2026-11-02T11:06:24Z",
-      "updated_at": "2026-11-02T11:06:25Z",
+      "id": 48905263436,
+      "created_at": "2026-12-12T00:22:30Z",
+      "updated_at": "2026-12-12T00:22:31Z",
       "status": "completed",
       "conclusion": "skipped",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434098231"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905263436"
      },
      {
-      "id": 41434095930,
-      "created_at": "2026-11-02T11:06:23Z",
-      "updated_at": "2026-11-02T11:06:24Z",
+      "id": 48905040157,
+      "created_at": "2026-12-12T00:20:45Z",
+      "updated_at": "2026-12-12T00:20:47Z",
       "status": "completed",
       "conclusion": "skipped",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434095930"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905040157"
      },
      {
-      "id": 41433909155,
-      "created_at": "2026-11-02T11:05:03Z",
-      "updated_at": "2026-11-02T11:05:04Z",
+      "id": 48904729947,
+      "created_at": "2026-12-12T00:18:16Z",
+      "updated_at": "2026-12-12T00:18:18Z",
       "status": "completed",
       "conclusion": "skipped",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433909155"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904729947"
      },
      {
-      "id": 41433812979,
-      "created_at": "2026-11-02T11:04:20Z",
-      "updated_at": "2026-11-02T11:04:21Z",
+      "id": 48904444539,
+      "created_at": "2026-12-12T00:16:00Z",
+      "updated_at": "2026-12-12T00:16:01Z",
       "status": "completed",
       "conclusion": "skipped",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433812979"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904444539"
      },
      {
-      "id": 41433801464,
-      "created_at": "2026-11-02T11:04:15Z",
-      "updated_at": "2026-11-02T11:04:16Z",
+      "id": 48904117328,
+      "created_at": "2026-12-12T00:13:29Z",
+      "updated_at": "2026-12-12T00:13:30Z",
       "status": "completed",
       "conclusion": "skipped",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433801464"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904117328"
      }
     ]
    },
@@ -864,8 +823,8 @@
     "lane": "agent-continuous-ops",
     "workflow_file": "agent-continuous-ops.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -877,7 +836,7 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39962151128"
     },
-    "age_min_at_read": 14254.3,
+    "age_min_at_read": 71211.6,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -932,8 +891,8 @@
     "lane": "cellcog-engineering-health",
     "workflow_file": "cellcog-engineering-health.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -945,7 +904,7 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39961272440"
     },
-    "age_min_at_read": 14260.6,
+    "age_min_at_read": 71217.9,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -1000,67 +959,67 @@
     "lane": "issue-observatory",
     "workflow_file": "issue-observatory.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41426265952,
-     "created_at": "2026-11-02T10:07:51Z",
-     "updated_at": "2026-11-02T10:25:11Z",
+     "id": 48771513719,
+     "created_at": "2026-12-11T11:16:22Z",
+     "updated_at": "2026-12-11T11:18:32Z",
      "status": "completed",
      "conclusion": "success",
      "event": "issues",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41426265952"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771513719"
     },
-    "age_min_at_read": 59.6,
+    "age_min_at_read": 788.4,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41426265952,
-      "created_at": "2026-11-02T10:07:51Z",
-      "updated_at": "2026-11-02T10:25:11Z",
+      "id": 48771513719,
+      "created_at": "2026-12-11T11:16:22Z",
+      "updated_at": "2026-12-11T11:18:32Z",
       "status": "completed",
       "conclusion": "success",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41426265952"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771513719"
      },
      {
-      "id": 41425804946,
-      "created_at": "2026-11-02T10:04:34Z",
-      "updated_at": "2026-11-02T10:11:38Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41425804946"
-     },
-     {
-      "id": 41424914897,
-      "created_at": "2026-11-02T09:57:59Z",
-      "updated_at": "2026-11-02T10:04:42Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424914897"
-     },
-     {
-      "id": 41424701596,
-      "created_at": "2026-11-02T09:56:21Z",
-      "updated_at": "2026-11-02T09:58:00Z",
+      "id": 48771512877,
+      "created_at": "2026-12-11T11:16:22Z",
+      "updated_at": "2026-12-11T11:16:23Z",
       "status": "completed",
       "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424701596"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771512877"
      },
      {
-      "id": 41423775176,
-      "created_at": "2026-11-02T09:49:25Z",
-      "updated_at": "2026-11-02T10:00:11Z",
+      "id": 48771511464,
+      "created_at": "2026-12-11T11:16:21Z",
+      "updated_at": "2026-12-11T11:16:23Z",
       "status": "completed",
-      "conclusion": "success",
+      "conclusion": "cancelled",
       "event": "issues",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41423775176"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771511464"
+     },
+     {
+      "id": 48771511028,
+      "created_at": "2026-12-11T11:16:21Z",
+      "updated_at": "2026-12-11T11:16:22Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "issues",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771511028"
+     },
+     {
+      "id": 48771510566,
+      "created_at": "2026-12-11T11:16:21Z",
+      "updated_at": "2026-12-11T11:16:22Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "issues",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48771510566"
      }
     ]
    },
@@ -1068,8 +1027,8 @@
     "lane": "reconciliation-engine",
     "workflow_file": "reconciliation-engine.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -1081,7 +1040,7 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39975266732"
     },
-    "age_min_at_read": 14161.9,
+    "age_min_at_read": 71119.2,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -1136,67 +1095,67 @@
     "lane": "historical-evaluation-correlation",
     "workflow_file": "historical-evaluation-correlation.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41433324287,
-     "created_at": "2026-11-02T11:00:46Z",
-     "updated_at": "2026-11-02T11:04:07Z",
+     "id": 48854866588,
+     "created_at": "2026-12-11T19:07:52Z",
+     "updated_at": "2026-12-11T19:11:37Z",
      "status": "completed",
      "conclusion": "failure",
      "event": "push",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433324287"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48854866588"
     },
-    "age_min_at_read": 6.7,
+    "age_min_at_read": 316.9,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41433324287,
-      "created_at": "2026-11-02T11:00:46Z",
-      "updated_at": "2026-11-02T11:04:07Z",
+      "id": 48854866588,
+      "created_at": "2026-12-11T19:07:52Z",
+      "updated_at": "2026-12-11T19:11:37Z",
       "status": "completed",
       "conclusion": "failure",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433324287"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48854866588"
      },
      {
-      "id": 41433156012,
-      "created_at": "2026-11-02T10:59:32Z",
-      "updated_at": "2026-11-02T11:01:10Z",
+      "id": 48854787004,
+      "created_at": "2026-12-11T19:07:26Z",
+      "updated_at": "2026-12-11T19:09:21Z",
       "status": "completed",
       "conclusion": "failure",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433156012"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48854787004"
      },
      {
-      "id": 41432954277,
-      "created_at": "2026-11-02T10:57:56Z",
-      "updated_at": "2026-11-02T11:00:03Z",
+      "id": 48854408177,
+      "created_at": "2026-12-11T19:05:22Z",
+      "updated_at": "2026-12-11T19:07:36Z",
       "status": "completed",
       "conclusion": "failure",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954277"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48854408177"
      },
      {
-      "id": 41432835807,
-      "created_at": "2026-11-02T10:57:00Z",
-      "updated_at": "2026-11-02T10:58:16Z",
+      "id": 48850881351,
+      "created_at": "2026-12-11T18:45:54Z",
+      "updated_at": "2026-12-11T18:50:19Z",
       "status": "completed",
-      "conclusion": "success",
+      "conclusion": "failure",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432835807"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48850881351"
      },
      {
-      "id": 41432298517,
-      "created_at": "2026-11-02T10:52:47Z",
-      "updated_at": "2026-11-02T10:56:57Z",
+      "id": 48850845763,
+      "created_at": "2026-12-11T18:45:43Z",
+      "updated_at": "2026-12-11T18:47:39Z",
       "status": "completed",
-      "conclusion": "success",
+      "conclusion": "failure",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432298517"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48850845763"
      }
     ]
    },
@@ -1204,8 +1163,8 @@
     "lane": "vercel-batch-deploy",
     "workflow_file": "vercel-batch-deploy.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -1217,7 +1176,7 @@
      "event": "workflow_dispatch",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41331988095"
     },
-    "age_min_at_read": 1055.0,
+    "age_min_at_read": 58012.3,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -1272,67 +1231,67 @@
     "lane": "automation-docs-continuous-refresh",
     "workflow_file": "automation-docs-continuous-refresh.yml",
     "output": "dispatch_repochange",
-    "rule_expression": "((repoChanged && slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41433155808,
-     "created_at": "2026-11-02T10:59:32Z",
-     "updated_at": "2026-11-02T11:02:40Z",
+     "id": 48846111652,
+     "created_at": "2026-12-11T18:20:04Z",
+     "updated_at": "2026-12-11T18:22:50Z",
      "status": "completed",
      "conclusion": "success",
      "event": "push",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433155808"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48846111652"
     },
-    "age_min_at_read": 7.9,
+    "age_min_at_read": 364.7,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41433155808,
-      "created_at": "2026-11-02T10:59:32Z",
-      "updated_at": "2026-11-02T11:02:40Z",
+      "id": 48846111652,
+      "created_at": "2026-12-11T18:20:04Z",
+      "updated_at": "2026-12-11T18:22:50Z",
       "status": "completed",
       "conclusion": "success",
       "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41433155808"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48846111652"
      },
      {
-      "id": 41432954102,
-      "created_at": "2026-11-02T10:57:56Z",
-      "updated_at": "2026-11-02T11:00:48Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432954102"
-     },
-     {
-      "id": 41432298587,
-      "created_at": "2026-11-02T10:52:47Z",
-      "updated_at": "2026-11-02T10:57:01Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432298587"
-     },
-     {
-      "id": 41432166185,
-      "created_at": "2026-11-02T10:51:46Z",
-      "updated_at": "2026-11-02T10:58:10Z",
+      "id": 48738271093,
+      "created_at": "2026-12-11T07:40:32Z",
+      "updated_at": "2026-12-11T07:43:06Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41432166185"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48738271093"
      },
      {
-      "id": 41431813380,
-      "created_at": "2026-11-02T10:49:03Z",
-      "updated_at": "2026-11-02T10:53:49Z",
+      "id": 48736626038,
+      "created_at": "2026-12-11T07:28:38Z",
+      "updated_at": "2026-12-11T07:31:48Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41431813380"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48736626038"
+     },
+     {
+      "id": 48735509915,
+      "created_at": "2026-12-11T07:20:27Z",
+      "updated_at": "2026-12-11T07:22:11Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48735509915"
+     },
+     {
+      "id": 48731334373,
+      "created_at": "2026-12-11T06:49:29Z",
+      "updated_at": "2026-12-11T06:52:11Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48731334373"
      }
     ]
    },
@@ -1340,67 +1299,67 @@
     "lane": "context-relationship-audit",
     "workflow_file": "context-relationship-audit.yml",
     "output": "dispatch_repochange",
-    "rule_expression": "((repoChanged && slow && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41434148130,
-     "created_at": "2026-11-02T11:06:46Z",
-     "updated_at": "2026-11-02T11:06:47Z",
+     "id": 48905449367,
+     "created_at": "2026-12-12T00:24:01Z",
+     "updated_at": "2026-12-12T00:24:02Z",
      "status": "pending",
      "conclusion": null,
      "event": "workflow_run",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434148130"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905449367"
     },
     "age_min_at_read": 0.7,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41434148130,
-      "created_at": "2026-11-02T11:06:46Z",
-      "updated_at": "2026-11-02T11:06:47Z",
+      "id": 48905449367,
+      "created_at": "2026-12-12T00:24:01Z",
+      "updated_at": "2026-12-12T00:24:02Z",
       "status": "pending",
       "conclusion": null,
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434148130"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905449367"
      },
      {
-      "id": 41434146487,
-      "created_at": "2026-11-02T11:06:45Z",
-      "updated_at": "2026-11-02T11:06:46Z",
-      "status": "pending",
-      "conclusion": null,
-      "event": "issue_comment",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434146487"
-     },
-     {
-      "id": 41434134562,
-      "created_at": "2026-11-02T11:06:40Z",
-      "updated_at": "2026-11-02T11:06:47Z",
+      "id": 48905424920,
+      "created_at": "2026-12-12T00:23:49Z",
+      "updated_at": "2026-12-12T00:24:02Z",
       "status": "completed",
       "conclusion": "cancelled",
       "event": "workflow_run",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434134562"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905424920"
      },
      {
-      "id": 41434123957,
-      "created_at": "2026-11-02T11:06:35Z",
-      "updated_at": "2026-11-02T11:06:46Z",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "issue_comment",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434123957"
+      "id": 48905358538,
+      "created_at": "2026-12-12T00:23:16Z",
+      "updated_at": "2026-12-12T00:24:21Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905358538"
      },
      {
-      "id": 41434102577,
-      "created_at": "2026-11-02T11:06:25Z",
-      "updated_at": "2026-11-02T11:06:36Z",
+      "id": 48905354196,
+      "created_at": "2026-12-12T00:23:14Z",
+      "updated_at": "2026-12-12T00:23:14Z",
+      "status": "completed",
+      "conclusion": "action_required",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905354196"
+     },
+     {
+      "id": 48905264123,
+      "created_at": "2026-12-12T00:22:30Z",
+      "updated_at": "2026-12-12T00:23:18Z",
       "status": "completed",
       "conclusion": "cancelled",
-      "event": "issue_comment",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434102577"
+      "event": "push",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905264123"
      }
     ]
    },
@@ -1408,23 +1367,50 @@
     "lane": "context-relationship-backfill",
     "workflow_file": "context-relationship-backfill.yml",
     "output": "dispatch_hourly",
-    "rule_expression": "((firstCycle && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 40058473861,
-     "created_at": "2026-10-24T03:28:59Z",
-     "updated_at": "2026-10-24T03:32:28Z",
+     "id": 45154260702,
+     "created_at": "2026-11-23T10:14:28Z",
+     "updated_at": "2026-11-23T10:22:50Z",
      "status": "completed",
      "conclusion": "failure",
      "event": "push",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40058473861"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45154260702"
     },
-    "age_min_at_read": 13418.5,
+    "age_min_at_read": 26770.3,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
+     {
+      "id": 45154260702,
+      "created_at": "2026-11-23T10:14:28Z",
+      "updated_at": "2026-11-23T10:22:50Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45154260702"
+     },
+     {
+      "id": 45151975058,
+      "created_at": "2026-11-23T09:59:32Z",
+      "updated_at": "2026-11-23T10:07:45Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45151975058"
+     },
+     {
+      "id": 41444784474,
+      "created_at": "2026-11-02T12:27:00Z",
+      "updated_at": "2026-11-02T12:30:45Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41444784474"
+     },
      {
       "id": 40058473861,
       "created_at": "2026-10-24T03:28:59Z",
@@ -1442,33 +1428,6 @@
       "conclusion": "success",
       "event": "schedule",
       "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39962654795"
-     },
-     {
-      "id": 39919627953,
-      "created_at": "2026-10-23T07:42:58Z",
-      "updated_at": "2026-10-23T07:43:18Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39919627953"
-     },
-     {
-      "id": 39885212422,
-      "created_at": "2026-10-23T01:39:16Z",
-      "updated_at": "2026-10-23T01:39:36Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39885212422"
-     },
-     {
-      "id": 39865360257,
-      "created_at": "2026-10-22T22:29:40Z",
-      "updated_at": "2026-10-22T22:29:59Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39865360257"
      }
     ]
    },
@@ -1476,67 +1435,67 @@
     "lane": "tribute-system1",
     "workflow_file": "tribute-system1.yml",
     "output": "dispatch_q3",
-    "rule_expression": "(((firstCycle && hour % 3 === 1) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41424797888,
-     "created_at": "2026-11-02T09:57:05Z",
-     "updated_at": "2026-11-02T10:02:55Z",
+     "id": 48601185948,
+     "created_at": "2026-12-10T17:09:44Z",
+     "updated_at": "2026-12-10T17:17:40Z",
      "status": "completed",
      "conclusion": "success",
-     "event": "push",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424797888"
+     "event": "pull_request",
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48601185948"
     },
-    "age_min_at_read": 70.4,
+    "age_min_at_read": 1875.0,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41424797888,
-      "created_at": "2026-11-02T09:57:05Z",
-      "updated_at": "2026-11-02T10:02:55Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424797888"
-     },
-     {
-      "id": 41424061778,
-      "created_at": "2026-11-02T09:51:33Z",
-      "updated_at": "2026-11-02T09:55:16Z",
+      "id": 48601185948,
+      "created_at": "2026-12-10T17:09:44Z",
+      "updated_at": "2026-12-10T17:17:40Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424061778"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48601185948"
      },
      {
-      "id": 41419063570,
-      "created_at": "2026-11-02T09:14:49Z",
-      "updated_at": "2026-11-02T09:19:07Z",
+      "id": 48599157052,
+      "created_at": "2026-12-10T16:57:11Z",
+      "updated_at": "2026-12-10T17:02:35Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41419063570"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48599157052"
      },
      {
-      "id": 41416968164,
-      "created_at": "2026-11-02T08:58:37Z",
-      "updated_at": "2026-11-02T08:59:22Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41416968164"
-     },
-     {
-      "id": 41416321383,
-      "created_at": "2026-11-02T08:53:18Z",
-      "updated_at": "2026-11-02T08:54:56Z",
+      "id": 48596059307,
+      "created_at": "2026-12-10T16:42:18Z",
+      "updated_at": "2026-12-10T16:44:12Z",
       "status": "completed",
       "conclusion": "success",
       "event": "pull_request",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41416321383"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48596059307"
+     },
+     {
+      "id": 43195816413,
+      "created_at": "2026-11-12T09:55:56Z",
+      "updated_at": "2026-11-12T10:09:33Z",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43195816413"
+     },
+     {
+      "id": 43193448108,
+      "created_at": "2026-11-12T09:39:52Z",
+      "updated_at": "2026-11-12T09:52:18Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/43193448108"
      }
     ]
    },
@@ -1544,8 +1503,8 @@
     "lane": "cadence-lead-lag",
     "workflow_file": "cadence-lead-lag.yml",
     "output": "dispatch_q4",
-    "rule_expression": "(((firstCycle && hour % 4 === 1) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -1557,7 +1516,7 @@
      "event": "push",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39994020491"
     },
-    "age_min_at_read": 14028.6,
+    "age_min_at_read": 70985.9,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -1612,8 +1571,8 @@
     "lane": "self-integrate",
     "workflow_file": "self-integrate.yml",
     "output": "dispatch_q4",
-    "rule_expression": "(((firstCycle && hour % 4 === 1) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -1625,7 +1584,7 @@
      "event": "push",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39994021816"
     },
-    "age_min_at_read": 14028.6,
+    "age_min_at_read": 70985.9,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -1680,17 +1639,9 @@
     "lane": "ci-sweep",
     "workflow_file": "ci-sweep.yml",
     "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
      "id": 39984328790,
@@ -1701,9 +1652,9 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39984328790"
     },
-    "age_min_at_read": 14098.5,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
+    "age_min_at_read": 71055.8,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
       "id": 39984328790,
@@ -1756,17 +1707,9 @@
     "lane": "hygiene-sweep",
     "workflow_file": "hygiene-sweep.yml",
     "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
      "id": 39994023166,
@@ -1777,9 +1720,9 @@
      "event": "push",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39994023166"
     },
-    "age_min_at_read": 14028.6,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
+    "age_min_at_read": 70985.9,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
       "id": 39994023166,
@@ -1829,154 +1772,70 @@
     ]
    },
    {
-    "lane": "ops-lane-matrix-sweep",
-    "workflow_file": "ops-lane-matrix-sweep.yml",
-    "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
-    "manifest_staleness": null,
-    "latest_run": {
-     "id": 41434047817,
-     "created_at": "2026-11-02T11:06:02Z",
-     "updated_at": "2026-11-02T11:06:02Z",
-     "status": "queued",
-     "conclusion": null,
-     "event": "workflow_dispatch",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434047817"
-    },
-    "age_min_at_read": 1.4,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
-    "recent_runs": [
-     {
-      "id": 41434047817,
-      "created_at": "2026-11-02T11:06:02Z",
-      "updated_at": "2026-11-02T11:06:02Z",
-      "status": "queued",
-      "conclusion": null,
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41434047817"
-     },
-     {
-      "id": 40804753112,
-      "created_at": "2026-10-29T02:10:14Z",
-      "updated_at": "2026-10-29T02:10:39Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40804753112"
-     },
-     {
-      "id": 40410207914,
-      "created_at": "2026-10-26T22:09:18Z",
-      "updated_at": "2026-10-26T22:09:48Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40410207914"
-     },
-     {
-      "id": 39991672150,
-      "created_at": "2026-10-23T17:01:42Z",
-      "updated_at": "2026-10-23T17:02:05Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39991672150"
-     },
-     {
-      "id": 39946730745,
-      "created_at": "2026-10-23T11:31:57Z",
-      "updated_at": "2026-10-23T11:32:19Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39946730745"
-     }
-    ]
-   },
-   {
     "lane": "provider-availability",
     "workflow_file": "provider-availability.yml",
     "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 41308757523,
-     "created_at": "2026-11-01T12:55:22Z",
-     "updated_at": "2026-11-01T12:55:47Z",
+     "id": 47156282463,
+     "created_at": "2026-12-03T16:55:01Z",
+     "updated_at": "2026-12-03T16:58:40Z",
      "status": "completed",
      "conclusion": "success",
      "event": "workflow_dispatch",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41308757523"
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47156282463"
     },
-    "age_min_at_read": 1332.1,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
+    "age_min_at_read": 11969.7,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
-      "id": 41308757523,
-      "created_at": "2026-11-01T12:55:22Z",
-      "updated_at": "2026-11-01T12:55:47Z",
+      "id": 47156282463,
+      "created_at": "2026-12-03T16:55:01Z",
+      "updated_at": "2026-12-03T16:58:40Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41308757523"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47156282463"
      },
      {
-      "id": 40704824602,
-      "created_at": "2026-10-28T14:19:41Z",
-      "updated_at": "2026-10-28T14:20:08Z",
+      "id": 45865488917,
+      "created_at": "2026-11-26T17:10:53Z",
+      "updated_at": "2026-11-26T17:14:39Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40704824602"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45865488917"
      },
      {
-      "id": 40696710767,
-      "created_at": "2026-10-28T13:28:17Z",
-      "updated_at": "2026-10-28T13:28:47Z",
+      "id": 45151547061,
+      "created_at": "2026-11-23T09:56:38Z",
+      "updated_at": "2026-11-23T10:00:32Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40696710767"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45151547061"
      },
      {
-      "id": 40609560325,
-      "created_at": "2026-10-28T00:33:55Z",
-      "updated_at": "2026-10-28T00:34:21Z",
+      "id": 44779206364,
+      "created_at": "2026-11-20T17:01:35Z",
+      "updated_at": "2026-11-20T17:07:41Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40609560325"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44779206364"
      },
      {
-      "id": 40608555014,
-      "created_at": "2026-10-28T00:24:24Z",
-      "updated_at": "2026-10-28T00:24:49Z",
+      "id": 41657432247,
+      "created_at": "2026-11-03T14:49:04Z",
+      "updated_at": "2026-11-03T14:52:49Z",
       "status": "completed",
       "conclusion": "success",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40608555014"
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41657432247"
      }
     ]
    },
@@ -1984,31 +1843,32 @@
     "lane": "actions-queue-reaper",
     "workflow_file": "actions-queue-reaper.yml",
     "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
-     "id": 39993549917,
-     "created_at": "2026-10-23T17:15:15Z",
-     "updated_at": "2026-10-23T17:15:33Z",
+     "id": 44344039542,
+     "created_at": "2026-11-18T16:10:08Z",
+     "updated_at": "2026-11-18T16:15:20Z",
      "status": "completed",
-     "conclusion": "success",
-     "event": "schedule",
-     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39993549917"
+     "conclusion": "failure",
+     "event": "workflow_dispatch",
+     "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44344039542"
     },
-    "age_min_at_read": 14032.2,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
+    "age_min_at_read": 33614.6,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
+     {
+      "id": 44344039542,
+      "created_at": "2026-11-18T16:10:08Z",
+      "updated_at": "2026-11-18T16:15:20Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "workflow_dispatch",
+      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44344039542"
+     },
      {
       "id": 39993549917,
       "created_at": "2026-10-23T17:15:15Z",
@@ -2044,15 +1904,6 @@
       "conclusion": "success",
       "event": "schedule",
       "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39859530158"
-     },
-     {
-      "id": 39821338720,
-      "created_at": "2026-10-22T17:17:34Z",
-      "updated_at": "2026-10-22T17:17:50Z",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "schedule",
-      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39821338720"
      }
     ]
    },
@@ -2060,17 +1911,9 @@
     "lane": "gitlab-governed-reconciliation",
     "workflow_file": "gitlab-governed-reconciliation.yml",
     "output": "dispatch_q6",
-    "rule_expression": "((((firstCycle && hour % 6 === 1) || paStaleMin > paThresholdMin) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
-    "staleness": {
-     "variable": "paStaleMin",
-     "threshold_min": 720,
-     "threshold_rule": "1.5x median gap between the lane's 5 most recent runs, clamped to [120, 720] min; fallback 360 with too little history (derived by the tree itself each run)",
-     "measured_workflows": [
-      "provider-availability.yml"
-     ],
-     "threshold_derived_from": "median of 4 gaps in snapshot"
-    },
+    "rule_expression": null,
+    "admission_gated": false,
+    "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
      "id": 39993761708,
@@ -2081,9 +1924,9 @@
      "event": "schedule",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/39993761708"
     },
-    "age_min_at_read": 14030.7,
-    "measured_age_min_at_read": 1332.1,
-    "due_at_read": true,
+    "age_min_at_read": 70988.0,
+    "measured_age_min_at_read": null,
+    "due_at_read": null,
     "recent_runs": [
      {
       "id": 39993761708,
@@ -2136,8 +1979,8 @@
     "lane": "vantage-cost-report",
     "workflow_file": "vantage-cost-report.yml",
     "output": "dispatch_vantage",
-    "rule_expression": "(((firstCycle && hour % 12 === 1) && !paused) || force) ? 'true' : 'false'",
-    "admission_gated": true,
+    "rule_expression": null,
+    "admission_gated": false,
     "staleness": null,
     "manifest_staleness": null,
     "latest_run": {
@@ -2149,7 +1992,7 @@
      "event": "workflow_dispatch",
      "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40010762500"
     },
-    "age_min_at_read": 13906.0,
+    "age_min_at_read": 70863.3,
     "measured_age_min_at_read": null,
     "due_at_read": null,
     "recent_runs": [
@@ -2165,535 +2008,265 @@
     ]
    }
   ],
-  "lane_count": 32,
+  "lane_count": 31,
   "tree_runs": [
    {
-    "id": 41424680864,
-    "created_at": "2026-11-02T09:56:12Z",
-    "updated_at": "2026-11-02T11:02:57Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41424680864",
+    "id": 48905377778,
+    "created_at": "2026-12-12T00:23:26Z",
+    "updated_at": "2026-12-12T00:24:24Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905377778",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "tribute-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-execute",
-     "tribute-followup",
-     "tribute-llm-assist",
-     "tribute-scout",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": null
    },
    {
-    "id": 41378172790,
-    "created_at": "2026-11-02T02:31:17Z",
-    "updated_at": "2026-11-02T02:33:46Z",
+    "id": 48905355002,
+    "created_at": "2026-12-12T00:23:14Z",
+    "updated_at": "2026-12-12T00:23:28Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41378172790",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905355002",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": null
    },
    {
-    "id": 41360610551,
-    "created_at": "2026-11-01T23:08:25Z",
-    "updated_at": "2026-11-01T23:09:43Z",
+    "id": 48905253431,
+    "created_at": "2026-12-12T00:22:25Z",
+    "updated_at": "2026-12-12T00:23:16Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41360610551",
+    "conclusion": "cancelled",
+    "event": "pull_request_target",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905253431",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": null
    },
    {
-    "id": 41343032909,
-    "created_at": "2026-11-01T19:41:51Z",
-    "updated_at": "2026-11-01T19:43:00Z",
+    "id": 48905197548,
+    "created_at": "2026-12-12T00:21:59Z",
+    "updated_at": "2026-12-12T00:22:29Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41343032909",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905197548",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
+    "woken_lanes": [],
     "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
-   },
-   {
-    "id": 41319707796,
-    "created_at": "2026-11-01T15:08:44Z",
-    "updated_at": "2026-11-01T15:10:07Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41319707796",
-    "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
-   },
-   {
-    "id": 41302266076,
-    "created_at": "2026-11-01T11:31:35Z",
-    "updated_at": "2026-11-01T11:38:37Z",
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41302266076",
-    "jobs_observed": true,
-    "woken_lanes": [
      "agent-runtime-stall-watch"
     ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "help-wanted-status-refresh",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
     "supabase_step_conclusion": "success"
    },
    {
-    "id": 41302083313,
-    "created_at": "2026-11-01T11:29:11Z",
-    "updated_at": "2026-11-01T11:35:57Z",
+    "id": 48905169097,
+    "created_at": "2026-12-12T00:21:45Z",
+    "updated_at": "2026-12-12T00:22:04Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41302083313",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905169097",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": "skipped"
    },
    {
-    "id": 41287565039,
-    "created_at": "2026-11-01T09:08:16Z",
-    "updated_at": "2026-11-01T09:16:24Z",
+    "id": 48905127937,
+    "created_at": "2026-12-12T00:21:26Z",
+    "updated_at": "2026-12-12T00:21:50Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41287565039",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905127937",
     "jobs_observed": true,
-    "woken_lanes": [
-     "agent-runtime-stall-watch",
-     "help-wanted-status-refresh"
-    ],
-    "not_woken_lanes": [
-     "actions-queue-reaper",
-     "agent-continuous-ops",
-     "automation-docs-continuous-refresh",
-     "cadence-lead-lag",
-     "cellcog-engineering-health",
-     "ci-sweep",
-     "context-relationship-audit",
-     "context-relationship-backfill",
-     "continuous-evaluation",
-     "deepcli-agent-bridge",
-     "gitlab-governed-reconciliation",
-     "help-wanted-execute",
-     "help-wanted-followup",
-     "help-wanted-llm-assist",
-     "help-wanted-scout",
-     "historical-evaluation-correlation",
-     "hygiene-sweep",
-     "issue-observatory",
-     "merge-promotion-queue-v3",
-     "ops-lane-matrix-sweep",
-     "provider-availability",
-     "recon-intel-discovery",
-     "reconciliation-engine",
-     "self-integrate",
-     "tailscale-bridge-probe",
-     "team-mvt",
-     "tribute-system1",
-     "tunnel-canary",
-     "vantage-cost-report",
-     "vercel-batch-deploy"
-    ],
-    "supabase_step_conclusion": "success"
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": "skipped"
    },
    {
-    "id": 41261443398,
-    "created_at": "2026-11-01T01:31:32Z",
-    "updated_at": "2026-11-01T01:44:30Z",
+    "id": 48905127121,
+    "created_at": "2026-12-12T00:21:26Z",
+    "updated_at": "2026-12-12T00:21:27Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41261443398",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905127121",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41249437352,
-    "created_at": "2026-10-31T22:43:16Z",
-    "updated_at": "2026-10-31T22:44:37Z",
+    "id": 48905113951,
+    "created_at": "2026-12-12T00:21:19Z",
+    "updated_at": "2026-12-12T00:21:40Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41249437352",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905113951",
+    "jobs_observed": true,
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": "skipped"
+   },
+   {
+    "id": 48905047526,
+    "created_at": "2026-12-12T00:20:48Z",
+    "updated_at": "2026-12-12T00:21:22Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905047526",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41233898773,
-    "created_at": "2026-10-31T19:22:15Z",
-    "updated_at": "2026-10-31T19:23:36Z",
+    "id": 48905045783,
+    "created_at": "2026-12-12T00:20:48Z",
+    "updated_at": "2026-12-12T00:20:50Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41233898773",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905045783",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41213732727,
-    "created_at": "2026-10-31T15:12:18Z",
-    "updated_at": "2026-10-31T15:13:34Z",
+    "id": 48905045188,
+    "created_at": "2026-12-12T00:20:47Z",
+    "updated_at": "2026-12-12T00:20:49Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41213732727",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905045188",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41186343344,
-    "created_at": "2026-10-31T08:52:13Z",
-    "updated_at": "2026-10-31T08:53:36Z",
+    "id": 48905043599,
+    "created_at": "2026-12-12T00:20:47Z",
+    "updated_at": "2026-12-12T00:20:49Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41186343344",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48905043599",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41160385182,
-    "created_at": "2026-10-31T02:31:23Z",
-    "updated_at": "2026-10-31T02:32:41Z",
+    "id": 48904956570,
+    "created_at": "2026-12-12T00:20:07Z",
+    "updated_at": "2026-12-12T00:20:53Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41160385182",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904956570",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41143255944,
-    "created_at": "2026-10-30T23:14:27Z",
-    "updated_at": "2026-10-30T23:15:49Z",
+    "id": 48904956354,
+    "created_at": "2026-12-12T00:20:07Z",
+    "updated_at": "2026-12-12T00:20:09Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41143255944",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904956354",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41116739305,
-    "created_at": "2026-10-30T19:37:17Z",
-    "updated_at": "2026-10-30T19:38:30Z",
+    "id": 48904794707,
+    "created_at": "2026-12-12T00:18:50Z",
+    "updated_at": "2026-12-12T00:20:10Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41116739305",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904794707",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41071192823,
-    "created_at": "2026-10-30T14:22:29Z",
-    "updated_at": "2026-10-30T14:25:12Z",
+    "id": 48904743385,
+    "created_at": "2026-12-12T00:18:23Z",
+    "updated_at": "2026-12-12T00:18:52Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41071192823",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904743385",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 41019247250,
-    "created_at": "2026-10-30T07:18:07Z",
-    "updated_at": "2026-10-30T07:19:20Z",
+    "id": 48904719319,
+    "created_at": "2026-12-12T00:18:11Z",
+    "updated_at": "2026-12-12T00:18:25Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/41019247250",
+    "conclusion": "cancelled",
+    "event": "pull_request_target",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904719319",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 40984871815,
-    "created_at": "2026-10-30T01:16:42Z",
-    "updated_at": "2026-10-30T01:17:54Z",
+    "id": 48904700225,
+    "created_at": "2026-12-12T00:18:02Z",
+    "updated_at": "2026-12-12T00:18:16Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40984871815",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904700225",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],
     "supabase_step_conclusion": null
    },
    {
-    "id": 40957143234,
-    "created_at": "2026-10-29T21:21:46Z",
-    "updated_at": "2026-10-29T21:23:03Z",
+    "id": 48904690460,
+    "created_at": "2026-12-12T00:17:58Z",
+    "updated_at": "2026-12-12T00:18:04Z",
     "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40957143234",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904690460",
+    "jobs_observed": false,
+    "woken_lanes": [],
+    "not_woken_lanes": [],
+    "supabase_step_conclusion": null
+   },
+   {
+    "id": 48904660100,
+    "created_at": "2026-12-12T00:17:42Z",
+    "updated_at": "2026-12-12T00:18:02Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "workflow_run",
+    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/48904660100",
     "jobs_observed": false,
     "woken_lanes": [],
     "not_woken_lanes": [],

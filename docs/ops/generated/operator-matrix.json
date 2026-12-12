@@ -4,8 +4,8 @@
     "open_prs": 651,
     "pr_classes": {
       "CANDIDATE": 305,
-      "EXTRACT": 19,
-      "NEED_EVIDENCE": 327,
+      "EXTRACT": 18,
+      "NEED_EVIDENCE": 328,
       "SUPERSEDE": 0
     }
   },
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-11T23:59:46Z",
+  "generated_at": "2026-12-12T22:46:58Z",
   "issues_unlabelled": [
     308,
     388,
@@ -248,7 +248,7 @@
       "hygiene": "not_reported",
       "smoke": "not_reported"
     },
-    "sha": "ca445487af"
+    "sha": "30c3c47a1e"
   },
   "prs": [
     {
@@ -292,20 +292,6 @@
       "number": 1569,
       "title": "docs(agy): establish MVT-DoE V0 validation and telemetry protocol",
       "updated_at": "2026-10-24T04:02:40Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "bade2182d2",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 3916,
-      "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-11T23:56:42Z"
     },
     {
       "class": "EXTRACT",
@@ -1271,12 +1257,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "9feff0d76e",
+      "head_sha": "2424b409cb",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-11T21:00:42Z"
+      "updated_at": "2026-12-12T18:07:45Z"
     },
     {
       "class": "CANDIDATE",
@@ -1299,12 +1285,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "a6ed10eee8",
+      "head_sha": "82168534e4",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-11T21:02:58Z"
+      "updated_at": "2026-12-12T18:11:14Z"
     },
     {
       "class": "CANDIDATE",
@@ -1845,12 +1831,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "fb55fdaa58",
+      "head_sha": "ef9dd83ec4",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-10T19:28:56Z"
+      "updated_at": "2026-12-12T18:13:06Z"
     },
     {
       "class": "CANDIDATE",
@@ -2503,12 +2489,12 @@
         "hygiene": "success",
         "smoke": "success"
       },
-      "head_sha": "95afb09865",
+      "head_sha": "ada2075a82",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-11T00:05:17Z"
+      "updated_at": "2026-12-12T00:33:11Z"
     },
     {
       "class": "CANDIDATE",
@@ -4781,7 +4767,7 @@
       },
       "head_sha": "05d32fc775",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6082,
       "title": "Regenerate root Claude projection and clear Pages gate failures",
       "updated_at": "2026-12-09T03:52:55Z"
@@ -5171,12 +5157,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "fb985d9d76",
+      "head_sha": "8baa2529e5",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-11T00:34:37Z"
+      "updated_at": "2026-12-12T00:49:47Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5969,12 +5955,26 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "b63992d754",
+      "head_sha": "4b52e3b0de",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-11T23:56:48Z"
+      "updated_at": "2026-12-12T22:44:16Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "queued",
+        "smoke": "in_progress"
+      },
+      "head_sha": "b5ab47bd7a",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 3916,
+      "title": "chore(reviewer-metrics): regenerate provider x context map",
+      "updated_at": "2026-12-12T22:44:34Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -8449,7 +8449,7 @@
       },
       "head_sha": "e49d0d441d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5919,
       "title": "fix(mvt): add admission validation and performance index",
       "updated_at": "2026-12-10T11:19:16Z"
@@ -9247,7 +9247,7 @@
       },
       "head_sha": "f72d99a0b6",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6078,
       "title": "docs: PROCESS.md \u2014 branch off master, PR to master (master-staging regression fix)",
       "updated_at": "2026-12-09T00:50:56Z"
@@ -9261,7 +9261,7 @@
       },
       "head_sha": "e9e54f5b3d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6079,
       "title": "docs(ops): QDesk self-merge P0 remediation packet",
       "updated_at": "2026-12-09T01:17:38Z"
@@ -9275,7 +9275,7 @@
       },
       "head_sha": "f62eb5d1d8",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6080,
       "title": "docs(ops): land post-merge session correlation follow-up",
       "updated_at": "2026-12-09T13:26:03Z"
@@ -9289,7 +9289,7 @@
       },
       "head_sha": "3737d3da15",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6081,
       "title": "FLY-020: register Connector Specialist onboarding",
       "updated_at": "2026-12-09T03:21:51Z"
@@ -9303,7 +9303,7 @@
       },
       "head_sha": "6bed01e9a7",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6086,
       "title": "Declare UTC for the shared first-ACK poll",
       "updated_at": "2026-12-09T18:03:57Z"
@@ -9317,7 +9317,7 @@
       },
       "head_sha": "5df4f21ded",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6089,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-09T17:55:36Z"
@@ -9345,7 +9345,7 @@
       },
       "head_sha": "a60c938681",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6101,
       "title": "fix: verify steward head and required gates",
       "updated_at": "2026-12-11T17:05:06Z"
@@ -9373,7 +9373,7 @@
       },
       "head_sha": "df7670146b",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6105,
       "title": "docs(ops): record ChatGPT steering evidence",
       "updated_at": "2026-12-11T04:47:57Z"

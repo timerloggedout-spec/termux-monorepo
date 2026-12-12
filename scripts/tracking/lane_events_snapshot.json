@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-12T01:29:41Z",
+ "read_at": "2026-12-12T01:31:38Z",
  "status": "ok",
- "count": 154441,
+ "count": 154443,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "2d2e27e0dff7d6308c9f6e8b352e2d672fc15056",
+   "occurred_at": "2026-12-12 01:30:55+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "2d2e27e0dff7d6308c9f6e8b352e2d672fc15056",
+   "occurred_at": "2026-12-12 01:30:22+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -1576,7 +1594,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
+   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -1585,7 +1603,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
+   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "0b95d4a79c7ac0553d2ff14c12ee64e2d5a5f9e1",
    "occurred_at": "2026-12-12 00:05:59+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "62ecbd54d1eae468ef8f52e75fd7a4f5a1535ba8",
-   "occurred_at": "2026-12-12 00:05:58+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "0b95d4a79c7ac0553d2ff14c12ee64e2d5a5f9e1",
-   "occurred_at": "2026-12-12 00:05:54+00"
   }
  ]
 }

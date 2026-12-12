@@ -133,6 +133,13 @@
       "url": "https://github.com/timerloggedout-spec/termux-monorepo",
       "source_type": "owner_doctrine",
       "authority": "fleet owner (via FLY-n Manager)"
+    },
+    {
+      "source_id": "asd-ste100-issue9",
+      "title": "ASD-STE100 Simplified Technical English, Issue 9",
+      "url": "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf",
+      "source_type": "controlled_vocabulary",
+      "authority": "AeroSpace and Defence Industries Association of Europe (ASD)"
     }
   ],
   "concepts": [
@@ -1672,6 +1679,17 @@
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03",
         "issue-320"
+      ]
+    },
+    {
+      "concept_id": "technical_communication.simplified_technical_english",
+      "domain_id": "technical_communication",
+      "preferred_label": "Simplified Technical English (ASD-STE100)",
+      "definition": "A controlled-language standard for technical documentation, represented in this Matrice as an externally sourced vocabulary with approved and unapproved lexical entries.",
+      "status": "candidate",
+      "version": 1,
+      "source_ids": [
+        "asd-ste100-issue9"
       ]
     }
   ],
@@ -4120,6 +4138,19 @@
       "status": "candidate",
       "source_ids": [
         "owner-order-siglary-upgrade-2026-12-03"
+      ]
+    },
+    {
+      "label_id": "lbl-asd-ste100-formal",
+      "concept_id": "technical_communication.simplified_technical_english",
+      "text": "ASD-STE100",
+      "label_type": "preferred_formal",
+      "language": "en",
+      "audience": "technical-writers",
+      "register": "standard",
+      "status": "candidate",
+      "source_ids": [
+        "asd-ste100-issue9"
       ]
     }
   ],

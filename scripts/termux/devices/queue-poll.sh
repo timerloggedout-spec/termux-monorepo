@@ -28,14 +28,36 @@ fi
 log() { printf '[queue-poll %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG_FILE"; }
 
 ROLE="${DEVICE_QUEUE_ROLE:-engineer}"
-REPO_ROOT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+REPO_ROOT_INPUT="${TERMUX_MONOREPO_ROOT:-$HOME}"
+# Mirror and task scratch live under Termux PREFIX, outside the tracked checkout.
+SYNC_ROOT="${TMX_SYNC_ROOT:-${PREFIX:-/tmp}/var/lib/tmx-device-sync}"
+WORK_ROOT="${TMX_WORK_ROOT:-$SYNC_ROOT/tmp}"
 ALLOWLIST="${TMX_QUEUE_ALLOWLIST:-$TMX_CONFIG_DIR/queue-allowlist.txt}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -r "$ALLOWLIST" ] || ALLOWLIST="$SCRIPT_DIR/queue-allowlist.default.txt"
-SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
-DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
 RETRY_DELAY="${TMX_POLL_RETRY_DELAY:-30}"
 AUTH=(-H "Authorization: Bearer $DEVICE_QUEUE_DEVICE_TOKEN")
+
+if ! REPO_ROOT="$(git -C "$REPO_ROOT_INPUT" rev-parse --show-toplevel 2>/dev/null)"; then
+  log "repository root unavailable; task claim deferred"
+  exit 0
+fi
+python3 - "$REPO_ROOT" "$SYNC_ROOT" "$WORK_ROOT" <<'PY' || { log "sync/work roots must remain outside the tracked checkout"; exit 0; }
+from pathlib import Path
+import sys
+repo = Path(sys.argv[1]).resolve()
+sync = Path(sys.argv[2]).resolve()
+work = Path(sys.argv[3]).resolve()
+for label, path in (("sync", sync), ("work", work)):
+    if path == repo or repo in path.parents:
+        raise SystemExit(f"{label} root overlaps tracked checkout")
+if sync != work and sync not in work.parents:
+    raise SystemExit("work root must remain under sync root")
+PY
+mkdir -p "$SYNC_ROOT" "$WORK_ROOT" || { log "sync/work roots unavailable; task claim deferred"; exit 0; }
+
+SNAPSHOT="${TMX_RESOURCE_SNAPSHOT:-$REPO_ROOT/scripts/termux-resource-snapshot.sh}"
+DEEPAGENT_RUNNER="${TMX_DEEPAGENT_RUNNER:-$REPO_ROOT/scripts/termux/run-deepagent-task.sh}"
 
 # Expected on-device footprint per kind (MB). The pre-claim floor is
 # max(500, 2 x footprint); the heaviest kind (deepagent-run, 250) sets it: 500.
@@ -84,7 +106,8 @@ if [ "$FREE_MB" -lt "$FLOOR_MB" ]; then
 fi
 
 # Step 3: claim one task (20 s timeout, one retry after a pause).
-WORK="$(mktemp -d "$TMX_STATE_DIR/qp.XXXXXX")"; trap 'rm -rf "$WORK"' EXIT
+WORK="$(mktemp -d "$WORK_ROOT/qp.XXXXXX")" || { log "task scratch unavailable; task claim deferred"; exit 0; }
+trap 'rm -rf "$WORK"' EXIT
 claim_once() {
   curl -s -o "$WORK/claim.json" -w '%{http_code}' --max-time 20 \
     "$DEVICE_QUEUE_URL/tasks/next?role=$ROLE" "${AUTH[@]}" 2>/dev/null
@@ -189,7 +212,48 @@ case "$KIND" in
       make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json"
     fi ;;
   git-sync)
-    set +e; ( cd "$REPO_ROOT" && git pull --ff-only ) >"$WORK/git.out" 2>&1; RC=$?; set -e
+    # Refresh a bare sidecar mirror; keep the active device checkout untouched.
+    set +e
+    REMOTE_URL="${TMX_SYNC_REMOTE:-$(git -C "$REPO_ROOT" remote get-url origin 2>/dev/null)}"
+    MIRROR="$SYNC_ROOT/termux-monorepo.git"
+    if [ -z "$REMOTE_URL" ]; then
+      RC=1
+      echo "origin remote unavailable" >"$WORK/git.out"
+    elif [ -z "${TMX_SYNC_REMOTE:-}" ] && [[ "$REMOTE_URL" != "https://github.com/timerloggedout-spec/termux-monorepo.git" && "$REMOTE_URL" != "https://github.com/timerloggedout-spec/termux-monorepo" && "$REMOTE_URL" != "git@github.com:timerloggedout-spec/termux-monorepo.git" && "$REMOTE_URL" != "ssh://git@github.com/timerloggedout-spec/termux-monorepo.git" ]]; then
+      RC=1
+      echo "origin remote outside approved repository" >"$WORK/git.out"
+    elif [ -L "$MIRROR" ]; then
+      RC=1
+      echo "sidecar mirror symlink rejected" >"$WORK/git.out"
+    elif [ -d "$MIRROR" ]; then
+      MIRROR_REMOTE="$(git --git-dir="$MIRROR" remote get-url origin 2>/dev/null)"
+      if [ "$MIRROR_REMOTE" != "$REMOTE_URL" ]; then
+        RC=1
+        echo "sidecar mirror origin mismatch" >"$WORK/git.out"
+      else
+        git --git-dir="$MIRROR" remote update --prune >"$WORK/git.out" 2>&1
+        RC=$?
+      fi
+    else
+      if TMP_PARENT="$(mktemp -d "$SYNC_ROOT/mirror.XXXXXX")"; then
+        if git clone --mirror "$REMOTE_URL" "$TMP_PARENT/repo.git" >"$WORK/git.out" 2>&1; then
+          if mv "$TMP_PARENT/repo.git" "$MIRROR"; then
+            rmdir "$TMP_PARENT" 2>/dev/null || true
+            RC=0
+          else
+            RC=1
+            rm -rf "$TMP_PARENT"
+          fi
+        else
+          RC=$?
+          rm -rf "$TMP_PARENT"
+        fi
+      else
+        RC=1
+        echo "sidecar scratch unavailable" >"$WORK/git.out"
+      fi
+    fi
+    set -e
     make_receipt "$RC" "$([ "$RC" -eq 0 ] && echo completed || echo failed)" "$STARTED" "$WORK/inner.json" ;;
   git-commit-push)
     MSG="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("message",""))' "$WORK/payload.json")"

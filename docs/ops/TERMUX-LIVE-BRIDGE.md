@@ -26,6 +26,9 @@ after every tunnel reconnect. The supplied installer schedules an idempotent fiv
 
 `scripts/termux/install-pinggy-publisher-job.sh`
 
+The publisher sources `scripts/termux/devices/lib.sh`, requires the provisioned identity, and checks the Origin device ID plus `bridge` role before publishing. The collaborator connector checks the same public identity, validates the endpoint fields and `expires_at` TTL, then connects with strict host-key verification.
+
+
 ## Collaborator connection
 
 From a trusted workstation with the authorized SSH key:

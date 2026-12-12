@@ -10,9 +10,10 @@ reviewers:
   - id: user
     role: operator+approver
     status: accepted
-related_prs: [221]
+related_prs: [221, 6042]
 related_branches:
   - feature/termux-agentic-hub
+  - feat/termux-steward-resource-templates-20261203
 gates_required: [repo-gate, termux-smoke]
 ---
 
@@ -55,6 +56,7 @@ Establish a Termux-first Agentic Hub for the BLU B160V by adding the approved us
 
 - [x] Registered in `docs/proposals/registry.yaml`
 - [x] ITEMS.md itemized
+- [x] THUB-018 steward restoration scope registered and linked to PR #6042
 - [x] Operator approval recorded
 - [x] Execution branch created from `master-staging`
 - [x] PR cites `Implements: THUB-001` through `THUB-006`
@@ -102,3 +104,12 @@ Establish a Termux-first Agentic Hub for the BLU B160V by adding the approved us
 - Kye Python Swarms is canonical parity origin; Rust remains a separate primary/parallel test candidate. Termux controls remote Linux WorkSpaces/Codespaces/Actions. Merge and deployment authorization status: EXCLUDED from this continuation.
 - Register AdvancedResearch as the likely research-system source; tie wallet/bidding/wagering research to existing MSM-005 observational contracts. Keep the existing ledger; exclude secret custody, mainnet calls, signing, real-money wagers, provider inference, and upstream research-runtime activation.
 - Run remote CI as fixed-fixture offline validation with read-only permissions; keep secrets out. Treat dependency downloads separately from service entitlement; free entitlement status: UNVERIFIED.
+
+
+### 2026-12-04 — THUB-018 project steward skill restoration
+
+- Scope: restore the repository-native Termux MCP Project Steward skill and its two companion templates from the supplied source package.
+- Provenance: source package hashes and adoption/reconciliation decisions are recorded in `docs/ops/SKILL-DISCOVERY-MATRIX.md`.
+- Repository surfaces: canonical skill path, companion templates, `docs/ops/SKILLS-INVENTORY.md`, and the discovery matrix.
+- Execution boundary: metadata and repository stewardship only; device commands, credential operations, and provider sessions remain separate authorized actions.
+- Validation: exact-head skill-quality, repository-gate, and Termux-smoke evidence remains pending on PR #6042.

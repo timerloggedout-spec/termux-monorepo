@@ -360,9 +360,12 @@ proposals:
       - id: Manus
         role: author+executor
         status: executing
-    related_prs: []
+    related_prs:
+      - 221
+      - 6042
     related_branches:
       - feature/termux-agentic-hub
+      - feat/termux-steward-resource-templates-20261203
     gates_required:
       - repo-gate
       - termux-smoke

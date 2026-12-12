@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-12T23:18:36Z",
+ "read_at": "2026-12-12T23:20:46Z",
  "status": "ok",
- "count": 157300,
+ "count": 157302,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "d528c40c2a6c4038dc5abb722bee16dc2a64eb8d",
+   "occurred_at": "2026-12-12 23:20:23+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "d528c40c2a6c4038dc5abb722bee16dc2a64eb8d",
+   "occurred_at": "2026-12-12 23:19:50+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -33,7 +51,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -42,7 +60,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -163,7 +181,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "43dfea633a4e5a5643cd622a6fa2311c5979175a",
+   "head_sha": "db083a695d4a17a29c7c41c8b52d201efc57575a",
    "occurred_at": "2026-12-12 23:12:08+00"
   },
   {
@@ -172,7 +190,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "db083a695d4a17a29c7c41c8b52d201efc57575a",
+   "head_sha": "43dfea633a4e5a5643cd622a6fa2311c5979175a",
    "occurred_at": "2026-12-12 23:12:08+00"
   },
   {
@@ -213,20 +231,20 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "c0313fd48c0703dc25dc05a005ed9a83f0110372",
-   "occurred_at": "2026-12-12 23:11:30+00"
-  },
-  {
-   "lane": "she",
    "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "21357cb0960e475bb4c781436c98174c2aae6c28",
+   "occurred_at": "2026-12-12 23:11:30+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "c0313fd48c0703dc25dc05a005ed9a83f0110372",
    "occurred_at": "2026-12-12 23:11:30+00"
   },
   {
@@ -420,20 +438,20 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "6f9fd25e8b76a043eb6362ba867c6742836544b4",
-   "occurred_at": "2026-12-12 23:03:41+00"
-  },
-  {
-   "lane": "she",
    "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "4a504205491d55459f3b0b35a1afc46196868dda",
+   "occurred_at": "2026-12-12 23:03:41+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "6f9fd25e8b76a043eb6362ba867c6742836544b4",
    "occurred_at": "2026-12-12 23:03:41+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "f4f1d1872f37b8a9353bca081d209d398ab10df7",
    "occurred_at": "2026-12-12 22:01:50+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "ea2feb8d4ffa95f874a0427c56e44fda919aa664",
-   "occurred_at": "2026-12-12 22:01:45+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "ea2feb8d4ffa95f874a0427c56e44fda919aa664",
-   "occurred_at": "2026-12-12 22:01:32+00"
   }
  ]
 }

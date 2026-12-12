@@ -1,0 +1,404 @@
+name: Blacksmith free-trial matched runner benchmark
+
+on:
+  push:
+    branches:
+      - benchmark/blacksmith-free-trial
+    paths:
+      - .github/workflows/runner-plane-benchmark.yml
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full 40-character source commit SHA
+        required: true
+        default: 10736564fbdedd98e52c571e93bbbe835494d351
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runner-plane-benchmark-${{ github.repository }}-${{ inputs.source_sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ inputs.source_sha || '10736564fbdedd98e52c571e93bbbe835494d351' }}
+
+jobs:
+  cold:
+    name: Cold cache / ${{ matrix.lane.label }}
+    runs-on: ${{ matrix.lane.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - id: github
+            label: GitHub-hosted 4-vCPU
+            runner: ubuntu-latest
+          - id: blacksmith
+            label: Blacksmith 4-vCPU
+            runner: blacksmith-4vcpu-ubuntu-2604
+    steps:
+      - name: Record job start
+        id: job_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate immutable source SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "source_sha must be a full 40-character lowercase commit SHA" >&2
+            exit 1
+          }
+
+      - name: Start cache timer
+        id: cache_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore lane-isolated source Git cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/termux-monorepo/.git
+          key: termux-source-git-${{ matrix.lane.id }}-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Measure cache restore
+        id: cache_metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.cache_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Start checkout timer
+        id: checkout_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout complete source history
+        id: checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: timerloggedout-spec/termux-monorepo
+          ref: ${{ env.SOURCE_SHA }}
+          path: .cache/termux-monorepo
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+
+      - name: Measure checkout
+        id: checkout_metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.checkout_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Capture runner and source provenance
+        if: steps.checkout.outcome == 'success'
+        shell: bash
+        working-directory: .cache/termux-monorepo
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/benchmark"
+          {
+            echo "runner_name=$RUNNER_NAME"
+            echo "runner_os=$RUNNER_OS"
+            echo "runner_arch=$RUNNER_ARCH"
+            echo "image_os=${ImageOS:-unknown}"
+            echo "image_version=${ImageVersion:-unknown}"
+            echo "python=$(python3 --version 2>&1)"
+            echo "source_sha=$(git rev-parse HEAD)"
+            echo "source_commit_count=$(git rev-list --count HEAD)"
+          } > "$GITHUB_WORKSPACE/benchmark/provenance.txt"
+          nproc > "$GITHUB_WORKSPACE/benchmark/vcpu.txt"
+          free -b > "$GITHUB_WORKSPACE/benchmark/memory.txt"
+          df -B1 "$GITHUB_WORKSPACE" > "$GITHUB_WORKSPACE/benchmark/disk.txt"
+          lscpu > "$GITHUB_WORKSPACE/benchmark/lscpu.txt"
+          git count-objects -v > "$GITHUB_WORKSPACE/benchmark/git-objects.txt"
+
+      - name: Run the same Termux smoke suite
+        id: smoke
+        if: steps.checkout.outcome == 'success'
+        shell: bash
+        working-directory: .cache/termux-monorepo
+        run: |
+          set -uo pipefail
+          start_ms=$(date +%s%3N)
+          set +e
+          python3 scripts/ci/termux_smoke.py --json > "$GITHUB_WORKSPACE/benchmark/smoke.json"
+          exit_code=$?
+          set -e
+          elapsed_ms=$(( $(date +%s%3N) - start_ms ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          if [[ "$exit_code" -ne 0 ]]; then
+            cat "$GITHUB_WORKSPACE/benchmark/smoke.json"
+            exit "$exit_code"
+          fi
+
+      - name: Save cold source Git cache
+        if: always() && steps.checkout.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/termux-monorepo/.git
+          key: termux-source-git-${{ matrix.lane.id }}-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Measure job duration
+        id: job_metrics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.job_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Write benchmark receipt
+        if: always()
+        shell: bash
+        env:
+          LANE_ID: ${{ matrix.lane.id }}
+          LANE_LABEL: ${{ matrix.lane.label }}
+          COHORT: cold
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+          CACHE_ELAPSED_MS: ${{ steps.cache_metrics.outputs.elapsed_ms }}
+          CHECKOUT_ELAPSED_MS: ${{ steps.checkout_metrics.outputs.elapsed_ms }}
+          SMOKE_ELAPSED_MS: ${{ steps.smoke.outputs.elapsed_ms }}
+          SMOKE_EXIT_CODE: ${{ steps.smoke.outputs.exit_code }}
+          JOB_ELAPSED_MS: ${{ steps.job_metrics.outputs.elapsed_ms }}
+        run: |
+          set -euo pipefail
+          mkdir -p benchmark
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          from pathlib import Path
+
+          lane = os.environ["LANE_ID"]
+          job_ms = int(os.environ.get("JOB_ELAPSED_MS") or "-1")
+          multiplier = 2 if lane == "blacksmith" else 0
+          receipt = {
+              "schema_version": "1.0",
+              "tournament_id": "blacksmith-free-trial-2026-12",
+              "source_repository": "timerloggedout-spec/termux-monorepo",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "workflow_repository": os.environ["GITHUB_REPOSITORY"],
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "runner_lane": lane,
+              "runner_label": os.environ["LANE_LABEL"],
+              "runner_name": os.environ.get("RUNNER_NAME"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_arch": os.environ.get("RUNNER_ARCH"),
+              "image_os": os.environ.get("ImageOS"),
+              "image_version": os.environ.get("ImageVersion"),
+              "cohort": os.environ["COHORT"],
+              "cache_hit": os.environ.get("CACHE_HIT") or "miss",
+              "cache_elapsed_ms": int(os.environ.get("CACHE_ELAPSED_MS") or "-1"),
+              "checkout_elapsed_ms": int(os.environ.get("CHECKOUT_ELAPSED_MS") or "-1"),
+              "smoke_elapsed_ms": int(os.environ.get("SMOKE_ELAPSED_MS") or "-1"),
+              "smoke_exit_code": int(os.environ.get("SMOKE_EXIT_CODE") or "-1"),
+              "job_elapsed_ms": job_ms,
+              "estimated_blacksmith_2vcpu_credit_minutes": round(job_ms / 60000 * multiplier, 3) if job_ms >= 0 else None,
+              "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          }
+          Path("benchmark/receipt.json").write_text(json.dumps(receipt, indent=2) + chr(10))
+          print(json.dumps(receipt, indent=2))
+          PY
+          echo "| $LANE_LABEL | $COHORT | ${CACHE_HIT:-miss} | ${CACHE_ELAPSED_MS:--1} | ${CHECKOUT_ELAPSED_MS:--1} | ${SMOKE_ELAPSED_MS:--1} | ${JOB_ELAPSED_MS:--1} |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload cold benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runner-benchmark-cold-${{ matrix.lane.id }}-${{ github.run_id }}
+          path: benchmark/
+          if-no-files-found: warn
+          retention-days: 30
+
+  warm:
+    name: Warm cache / ${{ matrix.lane.label }}
+    needs: cold
+    if: needs.cold.result == 'success'
+    runs-on: ${{ matrix.lane.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - id: github
+            label: GitHub-hosted 4-vCPU
+            runner: ubuntu-latest
+          - id: blacksmith
+            label: Blacksmith 4-vCPU
+            runner: blacksmith-4vcpu-ubuntu-2604
+    steps:
+      - name: Record job start
+        id: job_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Start cache timer
+        id: cache_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore lane-isolated source Git cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/termux-monorepo/.git
+          key: termux-source-git-${{ matrix.lane.id }}-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Measure cache restore
+        id: cache_metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.cache_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Start checkout timer
+        id: checkout_start
+        shell: bash
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout complete source history
+        id: checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: timerloggedout-spec/termux-monorepo
+          ref: ${{ env.SOURCE_SHA }}
+          path: .cache/termux-monorepo
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+
+      - name: Measure checkout
+        id: checkout_metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.checkout_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Capture runner and source provenance
+        if: steps.checkout.outcome == 'success'
+        shell: bash
+        working-directory: .cache/termux-monorepo
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/benchmark"
+          {
+            echo "runner_name=$RUNNER_NAME"
+            echo "runner_os=$RUNNER_OS"
+            echo "runner_arch=$RUNNER_ARCH"
+            echo "image_os=${ImageOS:-unknown}"
+            echo "image_version=${ImageVersion:-unknown}"
+            echo "python=$(python3 --version 2>&1)"
+            echo "source_sha=$(git rev-parse HEAD)"
+            echo "source_commit_count=$(git rev-list --count HEAD)"
+          } > "$GITHUB_WORKSPACE/benchmark/provenance.txt"
+          nproc > "$GITHUB_WORKSPACE/benchmark/vcpu.txt"
+          free -b > "$GITHUB_WORKSPACE/benchmark/memory.txt"
+          df -B1 "$GITHUB_WORKSPACE" > "$GITHUB_WORKSPACE/benchmark/disk.txt"
+          lscpu > "$GITHUB_WORKSPACE/benchmark/lscpu.txt"
+          git count-objects -v > "$GITHUB_WORKSPACE/benchmark/git-objects.txt"
+
+      - name: Run the same Termux smoke suite
+        id: smoke
+        if: steps.checkout.outcome == 'success'
+        shell: bash
+        working-directory: .cache/termux-monorepo
+        run: |
+          set -uo pipefail
+          start_ms=$(date +%s%3N)
+          set +e
+          python3 scripts/ci/termux_smoke.py --json > "$GITHUB_WORKSPACE/benchmark/smoke.json"
+          exit_code=$?
+          set -e
+          elapsed_ms=$(( $(date +%s%3N) - start_ms ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          if [[ "$exit_code" -ne 0 ]]; then
+            cat "$GITHUB_WORKSPACE/benchmark/smoke.json"
+            exit "$exit_code"
+          fi
+
+      - name: Measure job duration
+        id: job_metrics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed_ms=$(( $(date +%s%3N) - ${{ steps.job_start.outputs.started_ms }} ))
+          echo "elapsed_ms=$elapsed_ms" >> "$GITHUB_OUTPUT"
+
+      - name: Write benchmark receipt
+        if: always()
+        shell: bash
+        env:
+          LANE_ID: ${{ matrix.lane.id }}
+          LANE_LABEL: ${{ matrix.lane.label }}
+          COHORT: warm
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+          CACHE_ELAPSED_MS: ${{ steps.cache_metrics.outputs.elapsed_ms }}
+          CHECKOUT_ELAPSED_MS: ${{ steps.checkout_metrics.outputs.elapsed_ms }}
+          SMOKE_ELAPSED_MS: ${{ steps.smoke.outputs.elapsed_ms }}
+          SMOKE_EXIT_CODE: ${{ steps.smoke.outputs.exit_code }}
+          JOB_ELAPSED_MS: ${{ steps.job_metrics.outputs.elapsed_ms }}
+        run: |
+          set -euo pipefail
+          mkdir -p benchmark
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          from pathlib import Path
+
+          lane = os.environ["LANE_ID"]
+          job_ms = int(os.environ.get("JOB_ELAPSED_MS") or "-1")
+          multiplier = 2 if lane == "blacksmith" else 0
+          receipt = {
+              "schema_version": "1.0",
+              "tournament_id": "blacksmith-free-trial-2026-12",
+              "source_repository": "timerloggedout-spec/termux-monorepo",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "workflow_repository": os.environ["GITHUB_REPOSITORY"],
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "runner_lane": lane,
+              "runner_label": os.environ["LANE_LABEL"],
+              "runner_name": os.environ.get("RUNNER_NAME"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_arch": os.environ.get("RUNNER_ARCH"),
+              "image_os": os.environ.get("ImageOS"),
+              "image_version": os.environ.get("ImageVersion"),
+              "cohort": os.environ["COHORT"],
+              "cache_hit": os.environ.get("CACHE_HIT") or "miss",
+              "cache_elapsed_ms": int(os.environ.get("CACHE_ELAPSED_MS") or "-1"),
+              "checkout_elapsed_ms": int(os.environ.get("CHECKOUT_ELAPSED_MS") or "-1"),
+              "smoke_elapsed_ms": int(os.environ.get("SMOKE_ELAPSED_MS") or "-1"),
+              "smoke_exit_code": int(os.environ.get("SMOKE_EXIT_CODE") or "-1"),
+              "job_elapsed_ms": job_ms,
+              "estimated_blacksmith_2vcpu_credit_minutes": round(job_ms / 60000 * multiplier, 3) if job_ms >= 0 else None,
+              "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          }
+          Path("benchmark/receipt.json").write_text(json.dumps(receipt, indent=2) + chr(10))
+          print(json.dumps(receipt, indent=2))
+          PY
+          echo "| $LANE_LABEL | $COHORT | ${CACHE_HIT:-miss} | ${CACHE_ELAPSED_MS:--1} | ${CHECKOUT_ELAPSED_MS:--1} | ${SMOKE_ELAPSED_MS:--1} | ${JOB_ELAPSED_MS:--1} |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload warm benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runner-benchmark-warm-${{ matrix.lane.id }}-${{ github.run_id }}
+          path: benchmark/
+          if-no-files-found: warn
+          retention-days: 30

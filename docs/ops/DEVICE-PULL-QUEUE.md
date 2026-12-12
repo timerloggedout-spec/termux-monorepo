@@ -31,6 +31,8 @@ Key invariants:
   live in the repo or R2 and are referenced by path/URL.
 - Task kinds are an allowlist: `deepagent-run`, `git-commit-push`, `git-sync`,
   `shell-allowlisted`, `heartbeat-only`. No free-form remote shell in v1.
+
+- `git-sync` refreshes a bare sidecar mirror outside the live checkout. The task workspace shares that isolated root, and the preflight checks resolved paths before claiming work. The active checkout remains unchanged by mirror synchronization.
 - Claims carry a 45-minute lease. A reaper inside every claim request returns
   expired leases to `queued` (or `dead` at `max_attempts`) and marks
   TTL-expired queued tasks `expired`. No cron is required.

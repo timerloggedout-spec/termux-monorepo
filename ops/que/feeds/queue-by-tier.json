@@ -1,25 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-12T05:42:45Z",
+ "generated_at": "2026-12-12T05:55:06Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 2,
    "in_progress": 1,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
-    "dispatch-watchdog": 1,
     "repo gate": 1,
     "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-12T05:42:32Z",
+   "oldest_queued_at": "2026-12-12T05:54:28Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -32,25 +32,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 10,
-   "in_progress": 18,
+   "queued": 12,
+   "in_progress": 20,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "quota-served-probe": 2,
+    "Quota Dispatch Tree": 2,
+    "repo-tracking-collect": 2,
+    "DO Statement Style": 1,
     "telemetry-ingest": 1,
     "termux smoke": 1,
     "Sweep Accountability": 1,
     "CellCog review": 1,
     "hitl-control-plane-verify": 1,
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "repo-tracking-collect": 1
+    "quota-served-probe": 1,
+    "n8n SHE bridge": 1
    }
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 20
+  "queued": 16,
+  "in_progress": 22
  },
  "wedged_ancient": [
   {
@@ -118,13 +119,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 2,
+   "1": 3,
+   "2": 3,
    "3": 0,
    "4": 0
   },
   "explicit_total": 6,
-  "default_t4": 28,
+  "default_t4": 32,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-12T00:40:14Z",
+ "read_at": "2026-12-12T00:41:42Z",
  "status": "ok",
- "count": 154340,
+ "count": 154341,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "f8d359967038631c720394c403e69b09f7abe6fe",
+   "occurred_at": "2026-12-12 00:40:12+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -667,7 +676,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
+   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -676,7 +685,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
+   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -1770,15 +1779,6 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "8aec1a509c905f93388749f555c5414b565b30d1",
-   "occurred_at": "2026-12-11 23:22:49+00"
-  },
-  {
-   "lane": "she",
    "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
@@ -1793,7 +1793,7 @@
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "8aec1a509c905f93388749f555c5414b565b30d1",
-   "occurred_at": "2026-12-11 23:22:41+00"
+   "occurred_at": "2026-12-11 23:22:49+00"
   },
   {
    "lane": "she",
@@ -1801,8 +1801,8 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "6014946cc5b36b55b4d2b1b30a49407011d2f516",
-   "occurred_at": "2026-12-11 23:21:32+00"
+   "head_sha": "8aec1a509c905f93388749f555c5414b565b30d1",
+   "occurred_at": "2026-12-11 23:22:41+00"
   }
  ]
 }

@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-12T00:35:29Z",
+ "read_at": "2026-12-12T00:38:09Z",
  "status": "ok",
- "count": 154330,
+ "count": 154331,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "3e4a9b0ff92303497d5b37b965a6d7111a88a3d6",
+   "occurred_at": "2026-12-12 00:35:31+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -577,7 +586,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
+   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -586,7 +595,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "6170957f07f31e1fbd248f96ca7500ec1bda7378",
+   "head_sha": "505c6d36e2e12172a9719a88bb574f3df3211bd5",
    "occurred_at": "2026-12-12 00:10:41+00"
   },
   {
@@ -1495,7 +1504,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "4f11f63a8967899a569bb6f5f7811ab8505e9331",
+   "head_sha": "956dbf49c92337627b37f872d8eb939ba3f68750",
    "occurred_at": "2026-12-11 23:31:27+00"
   },
   {
@@ -1504,7 +1513,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "956dbf49c92337627b37f872d8eb939ba3f68750",
+   "head_sha": "4f11f63a8967899a569bb6f5f7811ab8505e9331",
    "occurred_at": "2026-12-11 23:31:27+00"
   },
   {
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "1b18881be60fb085dab733ccbb7859381a853887",
    "occurred_at": "2026-12-11 23:18:02+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "7593ef09afd3ec4150b60836bd64bc40d8af6f2d",
-   "occurred_at": "2026-12-11 23:17:42+00"
   }
  ]
 }

@@ -1,0 +1,97 @@
+{
+  "collected_at": "2026-12-12T18:02:14.737554+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49007312424,
+    "endpoint": ".../runs/49007312424/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 150738008704,
+        "run_id": 49007312424,
+        "workflow_name": "termux smoke",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49007312424",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjGK96gA",
+        "head_sha": "b71a3078e3a05160d01548f0cad8997b7661f18b",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/150738008704",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49007312424/job/150738008704",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-12T18:01:46Z",
+        "started_at": "2026-12-12T18:01:58Z",
+        "completed_at": null,
+        "name": "agentic termux smoke",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-12T18:01:59Z",
+            "completed_at": "2026-12-12T18:01:59Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-12T18:01:59Z",
+            "completed_at": "2026-12-12T18:02:10Z"
+          },
+          {
+            "name": "Smoke gate regression tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-12T18:02:10Z",
+            "completed_at": "2026-12-12T18:02:11Z"
+          },
+          {
+            "name": "Bucket headroom unit and workflow-contract tests",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 4,
+            "started_at": "2026-12-12T18:02:11Z",
+            "completed_at": null
+          },
+          {
+            "name": "Core smoke (required)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Optional agent-surface probes",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/150738008704",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003141728,
+        "runner_name": "GitHub Actions 1003141728",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "collected_at": "2026-12-12T18:02:15.302631+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49007312401,
+    "endpoint": ".../runs/49007312401/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 150737819624,
+        "run_id": 49007312401,
+        "workflow_name": "Agent Readability Source Contract",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49007312401",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjGKyX6A",
+        "head_sha": "b71a3078e3a05160d01548f0cad8997b7661f18b",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/150737819624",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49007312401/job/150737819624",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-12T18:01:13Z",
+        "started_at": "2026-12-12T18:01:27Z",
+        "completed_at": "2026-12-12T18:01:41Z",
+        "name": "Validate published HTML and Markdown sources",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-12T18:01:27Z",
+            "completed_at": "2026-12-12T18:01:28Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-12T18:01:28Z",
+            "completed_at": "2026-12-12T18:01:38Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-12T18:01:38Z",
+            "completed_at": "2026-12-12T18:01:38Z"
+          },
+          {
+            "name": "Validate HTML, Markdown, and deployment copy contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-12T18:01:38Z",
+            "completed_at": "2026-12-12T18:01:39Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-12T18:01:39Z",
+            "completed_at": "2026-12-12T18:01:39Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-12T18:01:39Z",
+            "completed_at": "2026-12-12T18:01:39Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-12T18:01:39Z",
+            "completed_at": "2026-12-12T18:01:39Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/150737819624",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003141707,
+        "runner_name": "GitHub Actions 1003141707",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

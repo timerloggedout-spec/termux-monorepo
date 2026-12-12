@@ -1,0 +1,105 @@
+{
+  "collected_at": "2026-12-12T18:02:13.291286+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49007312503,
+    "endpoint": ".../runs/49007312503/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 150737820377,
+        "run_id": 49007312503,
+        "workflow_name": "Foresight Evidence Spine",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49007312503",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjGKya2Q",
+        "head_sha": "b71a3078e3a05160d01548f0cad8997b7661f18b",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/150737820377",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49007312503/job/150737820377",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-12T18:01:13Z",
+        "started_at": "2026-12-12T18:01:41Z",
+        "completed_at": "2026-12-12T18:01:56Z",
+        "name": "foresight registry tests",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-12T18:01:42Z",
+            "completed_at": "2026-12-12T18:01:43Z"
+          },
+          {
+            "name": "Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-12T18:01:43Z",
+            "completed_at": "2026-12-12T18:01:52Z"
+          },
+          {
+            "name": "Run actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-12T18:01:52Z",
+            "completed_at": "2026-12-12T18:01:52Z"
+          },
+          {
+            "name": "Unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-12T18:01:52Z",
+            "completed_at": "2026-12-12T18:01:53Z"
+          },
+          {
+            "name": "Registry validation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-12T18:01:53Z",
+            "completed_at": "2026-12-12T18:01:53Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-12T18:01:53Z",
+            "completed_at": "2026-12-12T18:01:53Z"
+          },
+          {
+            "name": "Post Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-12T18:01:53Z",
+            "completed_at": "2026-12-12T18:01:53Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-12T18:01:53Z",
+            "completed_at": "2026-12-12T18:01:53Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/150737820377",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003141714,
+        "runner_name": "GitHub Actions 1003141714",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

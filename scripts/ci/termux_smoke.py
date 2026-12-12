@@ -84,11 +84,18 @@ def detect_environment() -> dict:
         or "TERMUX_VERSION" in os.environ
         or os.environ.get("TERMUX", "") == "1"
     )
+    execution_plane = (
+        "termux_device" if is_termux
+        else "hosted_ci" if os.environ.get("GITHUB_ACTIONS") == "true"
+        else "host"
+    )
     return {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "machine": platform.machine(),
         "is_termux": is_termux,
+        "execution_plane": execution_plane,
+        "device_release_validation": "unperformed_by_portable_smoke",
         "prefix": prefix or None,
         "home": str(Path.home()),
         "cwd": str(Path.cwd()),
@@ -361,7 +368,7 @@ def check_termux_api_hint(report: SmokeReport) -> None:
 
 def print_human(report: SmokeReport) -> None:
     env = report.environment
-    print(f"{BOLD}termux smoke{RESET} — python {env.get('python')} — termux={env.get('is_termux')}")
+    print(f"{BOLD}termux smoke{RESET} — python {env.get('python')} — plane={env.get('execution_plane')} — termux={env.get('is_termux')}")
     print(f"  {DIM}platform{RESET} {env.get('platform')}")
     print(f"  {DIM}repo{RESET}     {env.get('repo_root')}")
     print()

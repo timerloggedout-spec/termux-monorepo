@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-12T08:21:14Z",
+ "generated_at": "2026-12-12T08:35:27Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 2,
+   "queued": 3,
+   "in_progress": 0,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1,
     "PR scope guard": 1
    }
   },
@@ -28,12 +30,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 18,
+   "queued": 18,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 2,
+    "Agent Throughput Evidence": 1,
     "lane events recorder": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "que-cadence-kick": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
+    "DO Statement Style": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
     "telemetry-ingest": 1,
     "termux smoke": 1,
     "Sweep Accountability": 1,
@@ -47,8 +56,8 @@
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 21
+  "queued": 21,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -122,7 +131,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 30,
+  "default_t4": 34,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

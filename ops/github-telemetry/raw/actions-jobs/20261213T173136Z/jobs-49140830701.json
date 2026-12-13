@@ -1,0 +1,124 @@
+{
+  "collected_at": "2026-12-13T17:31:44.221422+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140830701,
+    "endpoint": ".../runs/49140830701/jobs"
+  },
+  "data": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 151165124620,
+        "run_id": 49140830701,
+        "workflow_name": "Lane matrix event-driven inventory",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830701",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiTADA",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165124620",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830701/job/151165124620",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:30:20Z",
+        "started_at": "2026-12-13T17:30:49Z",
+        "completed_at": "2026-12-13T17:31:06Z",
+        "name": "validate event-driven classifier",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:30:50Z",
+            "completed_at": "2026-12-13T17:30:51Z"
+          },
+          {
+            "name": "Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:30:51Z",
+            "completed_at": "2026-12-13T17:31:03Z"
+          },
+          {
+            "name": "Run actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:31:03Z",
+            "completed_at": "2026-12-13T17:31:03Z"
+          },
+          {
+            "name": "Validate classifier and cadence admission contract",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-13T17:31:03Z",
+            "completed_at": "2026-12-13T17:31:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-13T17:31:03Z",
+            "completed_at": "2026-12-13T17:31:04Z"
+          },
+          {
+            "name": "Post Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-13T17:31:04Z",
+            "completed_at": "2026-12-13T17:31:04Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-13T17:31:04Z",
+            "completed_at": "2026-12-13T17:31:04Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165124620",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189048,
+        "runner_name": "GitHub Actions 1003189048",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 151165126075,
+        "run_id": 49140830701,
+        "workflow_name": "Lane matrix event-driven inventory",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830701",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiTFuw",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165126075",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830701/job/151165126075",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-13T17:30:20Z",
+        "started_at": "2026-12-13T17:30:20Z",
+        "completed_at": "2026-12-13T17:30:20Z",
+        "name": "event-driven PR disposition materialization",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165126075",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+}

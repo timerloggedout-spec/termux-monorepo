@@ -1,0 +1,105 @@
+{
+  "collected_at": "2026-12-13T17:31:42.951963+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140868028,
+    "endpoint": ".../runs/49140868028/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 151165235338,
+        "run_id": 49140868028,
+        "workflow_name": "lane events recorder",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140868028",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiZwig",
+        "head_sha": "300f99b6fe9bac64bebb358d8bf18574ff2f77c0",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165235338",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140868028/job/151165235338",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:30:38Z",
+        "started_at": "2026-12-13T17:31:04Z",
+        "completed_at": "2026-12-13T17:31:19Z",
+        "name": "record",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:31:04Z",
+            "completed_at": "2026-12-13T17:31:07Z"
+          },
+          {
+            "name": "Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:31:07Z",
+            "completed_at": "2026-12-13T17:31:12Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:31:12Z",
+            "completed_at": "2026-12-13T17:31:14Z"
+          },
+          {
+            "name": "build events",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-13T17:31:14Z",
+            "completed_at": "2026-12-13T17:31:14Z"
+          },
+          {
+            "name": "write to ledger",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-13T17:31:14Z",
+            "completed_at": "2026-12-13T17:31:16Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-13T17:31:16Z",
+            "completed_at": "2026-12-13T17:31:16Z"
+          },
+          {
+            "name": "Post Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-13T17:31:16Z",
+            "completed_at": "2026-12-13T17:31:16Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-13T17:31:16Z",
+            "completed_at": "2026-12-13T17:31:16Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165235338",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189052,
+        "runner_name": "GitHub Actions 1003189052",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

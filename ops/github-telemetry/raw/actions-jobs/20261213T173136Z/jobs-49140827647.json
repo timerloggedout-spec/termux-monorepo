@@ -1,0 +1,97 @@
+{
+  "collected_at": "2026-12-13T17:31:52.816993+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140827647,
+    "endpoint": ".../runs/49140827647/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 151165113703,
+        "run_id": 49140827647,
+        "workflow_name": "Action Effectiveness Ledger",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140827647",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiSVZw",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165113703",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140827647/job/151165113703",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-13T17:30:18Z",
+        "started_at": "2026-12-13T17:30:21Z",
+        "completed_at": null,
+        "name": "ledger",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:30:22Z",
+            "completed_at": "2026-12-13T17:30:25Z"
+          },
+          {
+            "name": "Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:30:25Z",
+            "completed_at": "2026-12-13T17:30:27Z"
+          },
+          {
+            "name": "Checkout trusted control-plane",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:30:27Z",
+            "completed_at": "2026-12-13T17:31:33Z"
+          },
+          {
+            "name": "Measure action-effect events and longitudinal delta",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 4,
+            "started_at": "2026-12-13T17:31:33Z",
+            "completed_at": null
+          },
+          {
+            "name": "Publish idempotent longitudinal ledger",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout trusted control-plane",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165113703",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189031,
+        "runner_name": "GitHub Actions 1003189031",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

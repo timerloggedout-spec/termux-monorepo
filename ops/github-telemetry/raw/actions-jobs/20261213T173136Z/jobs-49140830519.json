@@ -1,0 +1,184 @@
+{
+  "collected_at": "2026-12-13T17:31:47.749847+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140830519,
+    "endpoint": ".../runs/49140830519/jobs"
+  },
+  "data": {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 151165123258,
+        "run_id": 49140830519,
+        "workflow_name": "Workflow Surface Policy",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830519",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiS6ug",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165123258",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830519/job/151165123258",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:30:20Z",
+        "started_at": "2026-12-13T17:30:28Z",
+        "completed_at": "2026-12-13T17:30:46Z",
+        "name": "route",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:30:28Z",
+            "completed_at": "2026-12-13T17:30:30Z"
+          },
+          {
+            "name": "Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:30:30Z",
+            "completed_at": "2026-12-13T17:30:43Z"
+          },
+          {
+            "name": "Classify changed surfaces",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:30:43Z",
+            "completed_at": "2026-12-13T17:30:44Z"
+          },
+          {
+            "name": "Post Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-13T17:30:44Z",
+            "completed_at": "2026-12-13T17:30:44Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-13T17:30:44Z",
+            "completed_at": "2026-12-13T17:30:44Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165123258",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189040,
+        "runner_name": "GitHub Actions 1003189040",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 151165278612,
+        "run_id": 49140830519,
+        "workflow_name": "Workflow Surface Policy",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830519",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMicZlA",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165278612",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830519/job/151165278612",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:30:46Z",
+        "started_at": "2026-12-13T17:31:22Z",
+        "completed_at": "2026-12-13T17:31:43Z",
+        "name": "verify",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:31:23Z",
+            "completed_at": "2026-12-13T17:31:23Z"
+          },
+          {
+            "name": "Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:31:23Z",
+            "completed_at": "2026-12-13T17:31:40Z"
+          },
+          {
+            "name": "Run workflow-surface policy tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:31:40Z",
+            "completed_at": "2026-12-13T17:31:40Z"
+          },
+          {
+            "name": "Record boolean routing result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-13T17:31:40Z",
+            "completed_at": "2026-12-13T17:31:40Z"
+          },
+          {
+            "name": "Post Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-13T17:31:40Z",
+            "completed_at": "2026-12-13T17:31:40Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-13T17:31:40Z",
+            "completed_at": "2026-12-13T17:31:40Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165278612",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189060,
+        "runner_name": "GitHub Actions 1003189060",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 151165280164,
+        "run_id": 49140830519,
+        "workflow_name": "Workflow Surface Policy",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830519",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMicfpA",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165280164",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830519/job/151165280164",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-13T17:30:46Z",
+        "started_at": "2026-12-13T17:30:46Z",
+        "completed_at": "2026-12-13T17:30:46Z",
+        "name": "automation-documentation",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165280164",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+}

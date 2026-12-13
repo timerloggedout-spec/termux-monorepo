@@ -1,0 +1,129 @@
+{
+  "collected_at": "2026-12-13T17:31:42.250045+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140929542,
+    "endpoint": ".../runs/49140929542/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 151165427214,
+        "run_id": 49140929542,
+        "workflow_name": "Gemini review after peers",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140929542",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMileDg",
+        "head_sha": "300f99b6fe9bac64bebb358d8bf18574ff2f77c0",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165427214",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140929542/job/151165427214",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:31:11Z",
+        "started_at": "2026-12-13T17:31:24Z",
+        "completed_at": "2026-12-13T17:31:38Z",
+        "name": "second-pass",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:31:24Z",
+            "completed_at": "2026-12-13T17:31:27Z"
+          },
+          {
+            "name": "Resolve PR number from workflow_run",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:31:27Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Model router (second-pass review)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Record capability-spine observe decision",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Build second-pass prompt (API diff)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "OmniRoute second-pass (peer)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "OpenRouter second-pass (peer)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Gemini second-pass (residual)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Skip note if model budget exhausted",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-13T17:31:37Z",
+            "completed_at": "2026-12-13T17:31:37Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165427214",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189062,
+        "runner_name": "GitHub Actions 1003189062",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

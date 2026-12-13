@@ -1,0 +1,149 @@
+{
+  "collected_at": "2026-12-13T17:31:46.537117+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49140830559,
+    "endpoint": ".../runs/49140830559/jobs"
+  },
+  "data": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 151165127463,
+        "run_id": 49140830559,
+        "workflow_name": "RECON INTEL discovery",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830559",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMiTLJw",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165127463",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830559/job/151165127463",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-13T17:30:20Z",
+        "started_at": "2026-12-13T17:31:12Z",
+        "completed_at": "2026-12-13T17:31:16Z",
+        "name": "select-targets",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:31:13Z",
+            "completed_at": "2026-12-13T17:31:13Z"
+          },
+          {
+            "name": "Select bounded trusted-repository targets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-13T17:31:13Z",
+            "completed_at": "2026-12-13T17:31:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-13T17:31:14Z",
+            "completed_at": "2026-12-13T17:31:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165127463",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189055,
+        "runner_name": "GitHub Actions 1003189055",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 151165452355,
+        "run_id": 49140830559,
+        "workflow_name": "RECON INTEL discovery",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49140830559",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjMinAQw",
+        "head_sha": "843891ae9530c2bb72c6798254425ccfc603a2ba",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/151165452355",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49140830559/job/151165452355",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-13T17:31:16Z",
+        "started_at": "2026-12-13T17:31:35Z",
+        "completed_at": null,
+        "name": "discover (3916, 843891ae9530c2bb72c6798254425ccfc603a2ba)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-13T17:31:36Z",
+            "completed_at": "2026-12-13T17:31:39Z"
+          },
+          {
+            "name": "Check out trusted default-branch control plane",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-13T17:31:39Z",
+            "completed_at": null
+          },
+          {
+            "name": "Resolve selected GitHub revision through the GitHub API",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Classify GitHub\u2013GitLab ancestry",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Record SHA-bound RECON INTEL lease check",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Publish bounded metadata-only summary",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Check out trusted default-branch control plane",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/151165452355",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003189064,
+        "runner_name": "GitHub Actions 1003189064",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

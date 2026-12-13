@@ -1,10 +1,10 @@
 {
  "schema": "quota.usage-series/v1",
  "generated_by": "scripts/quota_usage_series.py",
- "generated_at": "2026-12-13T17:28:42Z",
+ "generated_at": "2026-12-13T17:33:07Z",
  "inputs_generated_at": {
-  "ops/quota/quota-usage.json": "2026-12-12T18:04:29Z",
-  "ops/tracking/nested-family.json": "2026-12-13T17:28:18Z"
+  "ops/quota/quota-usage.json": "2026-12-13T17:33:07Z",
+  "ops/tracking/nested-family.json": "2026-12-13T17:32:43Z"
  },
  "sources": [
   "ops/quota/quota-usage.json",
@@ -1383,10 +1383,14 @@
      {
       "t": "2026-12-12",
       "v": 40
+     },
+     {
+      "t": "2026-12-13",
+      "v": 40
      }
     ],
     "provenance": "ops/quota/quota-usage.json series3_actions (Actions run volume \u2014 reconstructed corpus (daily increments))",
-    "last_point_at": "2026-12-12"
+    "last_point_at": "2026-12-13"
    },
    {
     "key": "github.actions",
@@ -1594,10 +1598,14 @@
      {
       "t": "2026-12-12",
       "v": 8
+     },
+     {
+      "t": "2026-12-13",
+      "v": 13
      }
     ],
     "provenance": "ops/quota/quota-usage.json series3_actions (Actions run volume \u2014 reconstructed corpus (daily increments))",
-    "last_point_at": "2026-12-12"
+    "last_point_at": "2026-12-13"
    },
    {
     "key": "vultr.instances",

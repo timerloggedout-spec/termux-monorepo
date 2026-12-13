@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-13T12:50:13Z",
+ "read_at": "2026-12-13T12:52:35Z",
  "status": "ok",
- "count": 159016,
+ "count": 159018,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "9b20bd7a606e067530ae155eb50138f11cf315ad",
+   "occurred_at": "2026-12-13 12:51:31+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "7248f8b3854cb1f38c03b47143215ea027230cd5",
+   "occurred_at": "2026-12-13 12:50:54+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -1171,7 +1189,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "57304fb9184ab1aff35a43ab58b19f75d7177b04",
+   "head_sha": "8d1687c0754272633008db7610b4dd27ca11026e",
    "occurred_at": "2026-12-13 11:51:13+00"
   },
   {
@@ -1180,7 +1198,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "8d1687c0754272633008db7610b4dd27ca11026e",
+   "head_sha": "57304fb9184ab1aff35a43ab58b19f75d7177b04",
    "occurred_at": "2026-12-13 11:51:13+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "375185b941ad36f770da61bf455b5e4e92632a17",
    "occurred_at": "2026-12-13 11:14:19+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "375185b941ad36f770da61bf455b5e4e92632a17",
-   "occurred_at": "2026-12-13 11:14:17+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "47b9b0f4f852dee56025fdc785c68fa5beaeecf1",
-   "occurred_at": "2026-12-13 11:14:00+00"
   }
  ]
 }

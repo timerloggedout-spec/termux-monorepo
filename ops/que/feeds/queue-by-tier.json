@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-13T16:03:14Z",
+ "generated_at": "2026-12-13T16:17:44Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -16,7 +16,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-13T16:03:10Z",
+   "oldest_queued_at": "2026-12-13T16:17:00Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -31,15 +31,16 @@
   "4": {
    "tier": 4,
    "queued": 10,
-   "in_progress": 11,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 2,
+    "lane events recorder": 1,
     "telemetry-ingest": 1,
     "termux smoke": 1,
     "Sweep Accountability": 1,
     "CellCog review": 1,
     "hitl-control-plane-verify": 1,
+    "Quota Dispatch Tree": 1,
     "quota-served-probe": 1,
     "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
@@ -48,7 +49,7 @@
  },
  "totals": {
   "queued": 12,
-  "in_progress": 13
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -122,7 +123,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 21,
+  "default_t4": 25,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

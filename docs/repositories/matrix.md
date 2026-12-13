@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-12T19:43:20.382299Z`
+Observed: `2026-12-13T19:07:53.342127Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-12T19:43:20.382299Z`
 
 ## Changes since previous snapshot
 
-- **Added (4):** `DouglasFreshHabian/OsintWorkshop`, `majidmanzarpour/threejs-game-skills`, `timerloggedout-spec/OsintWorkshop_fork`, `timerloggedout-spec/threejs-game-skills_fork`
-- **Removed (0):** —
+- **Added (4):** `VoltAgent/claude-code-skills`, `hanzoai/cli`, `sno-ai/agent-skills`, `timerloggedout-spec/cli_fork-hanzo`
+- **Removed (2):** `VoltAgent/awesome-agent-skills`, `sno-ai/sno-station-skills`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -154,6 +154,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [timerloggedout-spec/accessibility-agents_fork](https://github.com/timerloggedout-spec/accessibility-agents_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/AgentincOS-Native_fork](https://github.com/timerloggedout-spec/AgentincOS-Native_fork) | owned | agent, ai, developer-tools | medium | — |
 | [timerloggedout-spec/claude-brain_fork](https://github.com/timerloggedout-spec/claude-brain_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
+| [timerloggedout-spec/cli_fork-hanzo](https://github.com/timerloggedout-spec/cli_fork-hanzo) | owned | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/deepcode-cli_fork](https://github.com/timerloggedout-spec/deepcode-cli_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/google-jules-skill_fork](https://github.com/timerloggedout-spec/google-jules-skill_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/inference-optimisation-skill_fork](https://github.com/timerloggedout-spec/inference-optimisation-skill_fork) | owned | agent, ai, developer-tools | medium | upstream-comparison |
@@ -1094,6 +1095,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | starred | agent, ai | medium | — |
 | [JulyBluesGitHub/hermes-skillopt](https://github.com/JulyBluesGitHub/hermes-skillopt) | starred | agent, ai | medium | — |
 | [kaiban-ai/KaibanJS](https://github.com/kaiban-ai/KaibanJS) | starred | agent, ai | medium | dependency-candidate |
+| [KaijuEngine/kaiju](https://github.com/KaijuEngine/kaiju) | starred | agent, ai | medium | — |
 | [Kchu/LLM-MAP](https://github.com/Kchu/LLM-MAP) | starred | agent, ai | medium | — |
 | [Kilo-Org/agentic-path](https://github.com/Kilo-Org/agentic-path) | starred | agent, ai | medium | — |
 | [Kromtec/Vivarium](https://github.com/Kromtec/Vivarium) | starred | agent, ai | medium | — |
@@ -1381,6 +1383,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [GreenSheep01201/claw-empire](https://github.com/GreenSheep01201/claw-empire) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [GreyC/jules-skill](https://github.com/GreyC/jules-skill) | starred | agent, ai, developer-tools | medium | — |
 | [gubidonius/peekme](https://github.com/gubidonius/peekme) | starred | agent, ai, developer-tools | medium | — |
+| [hanzoai/cli](https://github.com/hanzoai/cli) | starred | agent, ai, developer-tools | medium | — |
 | [HarjjotSinghh/helicon](https://github.com/HarjjotSinghh/helicon) | starred | agent, ai, developer-tools | medium | — |
 | [herdrdev/herdr](https://github.com/herdrdev/herdr) | starred | agent, ai, developer-tools | medium | — |
 | [iOfficeAI/AionUi](https://github.com/iOfficeAI/AionUi) | starred | agent, ai, developer-tools | medium | — |
@@ -1412,8 +1415,8 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | starred | agent, ai, developer-tools | medium | dependency-candidate, workflow-candidate |
 | [slopus/happy](https://github.com/slopus/happy) | starred | agent, ai, developer-tools | medium | — |
 | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | starred | agent, ai, developer-tools | medium | — |
+| [sno-ai/agent-skills](https://github.com/sno-ai/agent-skills) | starred | agent, ai, developer-tools | medium | — |
 | [sno-ai/sno-station](https://github.com/sno-ai/sno-station) | starred | agent, ai, developer-tools | medium | — |
-| [sno-ai/sno-station-skills](https://github.com/sno-ai/sno-station-skills) | starred | agent, ai, developer-tools | medium | — |
 | [subinium/agf](https://github.com/subinium/agf) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [superagent-ai/grok-cli](https://github.com/superagent-ai/grok-cli) | starred | agent, ai, developer-tools | medium | — |
 | [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | starred | agent, ai, developer-tools | medium | — |
@@ -1430,7 +1433,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [twinnydotdev/twinny](https://github.com/twinnydotdev/twinny) | starred | agent, ai, developer-tools | medium | — |
 | [vedantnimbarte/Wingman](https://github.com/vedantnimbarte/Wingman) | starred | agent, ai, developer-tools | medium | — |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | starred | agent, ai, developer-tools | medium | — |
-| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | starred | agent, ai, developer-tools | medium | — |
+| [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | starred | agent, ai, developer-tools | medium | — |
 | [voocel/ainovel-cli](https://github.com/voocel/ainovel-cli) | starred | agent, ai, developer-tools | medium | — |
 | [Wbaker7702/cli](https://github.com/Wbaker7702/cli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [withoneai/cli](https://github.com/withoneai/cli) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -1793,7 +1796,6 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [JuliaPlanners/PDDL.jl](https://github.com/JuliaPlanners/PDDL.jl) | starred | ai | medium | — |
 | [JuliusBrussee/cavegemma](https://github.com/JuliusBrussee/cavegemma) | starred | ai | medium | — |
 | [JzJoker/Forecast-Arena](https://github.com/JzJoker/Forecast-Arena) | starred | ai | medium | — |
-| [KaijuEngine/kaiju](https://github.com/KaijuEngine/kaiju) | starred | ai | medium | dependency-candidate |
 | [kairosdb/kairosdb](https://github.com/kairosdb/kairosdb) | starred | ai | medium | — |
 | [kalintsenkov/BettingSystem](https://github.com/kalintsenkov/BettingSystem) | starred | ai | medium | — |
 | [kanghanqiu/ml_training](https://github.com/kanghanqiu/ml_training) | starred | ai | medium | — |
@@ -4687,6 +4689,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [timerloggedout-spec/pyrite](https://github.com/timerloggedout-spec/pyrite) | owned | agent, ai, context, developer-tools | high | upstream-comparison |
 | [timerloggedout-spec/accessibility-agents_fork](https://github.com/timerloggedout-spec/accessibility-agents_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/claude-brain_fork](https://github.com/timerloggedout-spec/claude-brain_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
+| [timerloggedout-spec/cli_fork-hanzo](https://github.com/timerloggedout-spec/cli_fork-hanzo) | owned | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/deepcode-cli_fork](https://github.com/timerloggedout-spec/deepcode-cli_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/google-jules-skill_fork](https://github.com/timerloggedout-spec/google-jules-skill_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/inference-optimisation-skill_fork](https://github.com/timerloggedout-spec/inference-optimisation-skill_fork) | owned | agent, ai, developer-tools | medium | upstream-comparison |
@@ -6270,6 +6273,7 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [subinium/agf](https://github.com/subinium/agf) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [timerloggedout-spec/accessibility-agents_fork](https://github.com/timerloggedout-spec/accessibility-agents_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/claude-brain_fork](https://github.com/timerloggedout-spec/claude-brain_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
+| [timerloggedout-spec/cli_fork-hanzo](https://github.com/timerloggedout-spec/cli_fork-hanzo) | owned | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/deepcode-cli_fork](https://github.com/timerloggedout-spec/deepcode-cli_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/google-jules-skill_fork](https://github.com/timerloggedout-spec/google-jules-skill_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/inference-optimisation-skill_fork](https://github.com/timerloggedout-spec/inference-optimisation-skill_fork) | owned | agent, ai, developer-tools | medium | upstream-comparison |
@@ -6402,7 +6406,6 @@ Observed: `2026-12-12T19:43:20.382299Z`
 | [irgolic/AutoPR](https://github.com/irgolic/AutoPR) | starred | ai | medium | workflow-candidate |
 | [JasonSteving99/Natty](https://github.com/JasonSteving99/Natty) | starred | ai | medium | dependency-candidate |
 | [Joud158/MistralAI_With_FastAPI_Integration](https://github.com/Joud158/MistralAI_With_FastAPI_Integration) | starred | ai | medium | dependency-candidate |
-| [KaijuEngine/kaiju](https://github.com/KaijuEngine/kaiju) | starred | ai | medium | dependency-candidate |
 | [logdyhq/logdy-core](https://github.com/logdyhq/logdy-core) | starred | ai | medium | dependency-candidate |
 | [lucapuddu/php-provably-fair](https://github.com/lucapuddu/php-provably-fair) | starred | ai | medium | dependency-candidate |
 | [Manitchahar/llmops-chatgpt-huggingface](https://github.com/Manitchahar/llmops-chatgpt-huggingface) | starred | ai | medium | upstream-comparison |

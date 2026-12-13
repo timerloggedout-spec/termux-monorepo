@@ -1,23 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-13T20:02:29Z",
+ "generated_at": "2026-12-13T20:14:59Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 1,
+   "queued": 5,
+   "in_progress": 0,
    "oldest_queued_at": "2026-12-07T19:16:48Z",
    "by_workflow_queued": {
-    "PR scope guard": 1
+    "Orchestration Regression Guard": 1,
+    "repo gate": 2,
+    "PR scope guard": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-13T20:02:10Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-13T20:14:07Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -30,18 +33,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 17,
+   "queued": 27,
+   "in_progress": 18,
    "oldest_queued_at": "2026-12-07T11:15:05Z",
    "by_workflow_queued": {
     "Quota Dispatch Tree": 2,
-    "lane events recorder": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 2,
     "quota-allocation-planner": 1,
+    "Foresight Evidence Spine": 2,
+    "DO Statement Style": 2,
+    "graph-matrix-probe": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Sweep Accountability": 2,
+    "termux smoke": 3,
+    "RECON INTEL discovery": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
     "telemetry-ingest": 1,
-    "termux smoke": 1,
-    "Sweep Accountability": 1,
     "CellCog review": 1,
-    "hitl-control-plane-verify": 1,
     "quota-served-probe": 1,
     "n8n SHE bridge": 1,
     "repo-tracking-collect": 1
@@ -49,8 +61,8 @@
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 20
+  "queued": 34,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -118,13 +130,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 5,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 29,
+  "explicit_total": 8,
+  "default_t4": 45,
   "unmatched": 0,
   "ancient_excluded": 10,
   "operator_excluded": 1

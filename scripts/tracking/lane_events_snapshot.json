@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-13T03:20:37Z",
+ "read_at": "2026-12-13T03:21:13Z",
  "status": "ok",
- "count": 157808,
+ "count": 157809,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "9317c164f447b17c0982fbef113cf9dcd529f900",
+   "occurred_at": "2026-12-13 03:20:26+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "3b10c5389b3e4f695f0d86f978ce4fa2b47c0098",
    "occurred_at": "2026-12-13 01:45:32+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "4b9557fbe86f3ef6aa8cbba061910c8109012367",
-   "occurred_at": "2026-12-13 01:45:31+00"
   }
  ]
 }

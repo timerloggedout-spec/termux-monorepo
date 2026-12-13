@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-13T21:56:03Z",
+ "read_at": "2026-12-13T21:57:30Z",
  "status": "ok",
- "count": 160146,
+ "count": 160147,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "4bd471585021566b9d6657965b4f599f96f37bb3",
+   "occurred_at": "2026-12-13 21:56:46+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -618,6 +627,15 @@
   },
   {
    "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "af6db70967682a8900f1865a48e8e0b91c1deca8",
+   "occurred_at": "2026-12-13 21:22:44+00"
+  },
+  {
+   "lane": "she",
    "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
@@ -627,16 +645,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "af6db70967682a8900f1865a48e8e0b91c1deca8",
-   "occurred_at": "2026-12-13 21:22:44+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -645,7 +654,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "191bf4315aaacb0b8cb8511695c49a218b83b334",
    "occurred_at": "2026-12-13 20:22:44+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "191bf4315aaacb0b8cb8511695c49a218b83b334",
-   "occurred_at": "2026-12-13 20:22:41+00"
   }
  ]
 }

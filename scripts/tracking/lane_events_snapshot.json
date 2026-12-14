@@ -1,8 +1,8 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-14T08:00:21Z",
+ "read_at": "2026-12-14T08:03:42Z",
  "status": "ok",
- "count": 161452,
+ "count": 161454,
  "events": [
   {
    "lane": "she",
@@ -12,6 +12,24 @@
    "subject_url": null,
    "head_sha": "04773f944b0c4405eee125aa1a6b29e6c2c9b4c3",
    "occurred_at": "2026-12-14 08:00:13+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "d0580f1ff9793dc569ff0ca99a260befcc3c5fcd",
+   "occurred_at": "2026-12-14 08:00:11+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "d0580f1ff9793dc569ff0ca99a260befcc3c5fcd",
+   "occurred_at": "2026-12-14 08:00:10+00"
   },
   {
    "lane": "she",
@@ -303,7 +321,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -312,7 +330,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "e21930961e10e12cdf0a68eff96cd2da41f09b49",
    "occurred_at": "2026-12-14 06:22:34+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "6241c163c7fb73cb03bed93d5426b6e0a2344be4",
-   "occurred_at": "2026-12-14 06:22:13+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "6241c163c7fb73cb03bed93d5426b6e0a2344be4",
-   "occurred_at": "2026-12-14 06:21:57+00"
   }
  ]
 }

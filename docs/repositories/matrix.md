@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-13T19:07:53.342127Z`
+Observed: `2026-12-14T20:57:12.203680Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-13T19:07:53.342127Z`
 
 ## Changes since previous snapshot
 
-- **Added (4):** `VoltAgent/claude-code-skills`, `hanzoai/cli`, `sno-ai/agent-skills`, `timerloggedout-spec/cli_fork-hanzo`
-- **Removed (2):** `VoltAgent/awesome-agent-skills`, `sno-ai/sno-station-skills`
+- **Added (2):** `gtbuchanan/claude-code-termux`, `timerloggedout-spec/claude-code-termux_fork`
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -512,6 +512,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [timerloggedout-spec/AnkiconnectAndroid_fork](https://github.com/timerloggedout-spec/AnkiconnectAndroid_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/astro-loop_fork](https://github.com/timerloggedout-spec/astro-loop_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/awesome-shizuku_fork](https://github.com/timerloggedout-spec/awesome-shizuku_fork) | owned | termux | medium | upstream-comparison |
+| [timerloggedout-spec/claude-code-termux_fork](https://github.com/timerloggedout-spec/claude-code-termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/clf-lab-bf-1-backfill-methods](https://github.com/timerloggedout-spec/clf-lab-bf-1-backfill-methods) | owned, starred | termux | medium | — |
 | [timerloggedout-spec/clf-lab-live-2-prlane-tuning](https://github.com/timerloggedout-spec/clf-lab-live-2-prlane-tuning) | owned, starred | termux | medium | — |
 | [timerloggedout-spec/clf-lab-nc-1-notation-compliance](https://github.com/timerloggedout-spec/clf-lab-nc-1-notation-compliance) | owned, starred | termux | medium | — |
@@ -1615,6 +1616,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [Wbaker7702/harden-runner](https://github.com/Wbaker7702/harden-runner) | starred | agent, security | medium | upstream-comparison |
 | [timerloggedout-spec/termux-mcp](https://github.com/timerloggedout-spec/termux-mcp) | owned, starred | agent, termux | medium | — |
 | [0x676e67/ninja](https://github.com/0x676e67/ninja) | starred | ai | medium | — |
+| [0xkaka/homeport](https://github.com/0xkaka/homeport) | starred | ai | medium | — |
 | [14790897/skillopt-demo](https://github.com/14790897/skillopt-demo) | starred, watching | ai | medium | — |
 | [aafulei/cpp-parallel-bellman-ford](https://github.com/aafulei/cpp-parallel-bellman-ford) | starred | ai | medium | — |
 | [adifyr/shadow-code](https://github.com/adifyr/shadow-code) | starred | ai | medium | — |
@@ -2814,6 +2816,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [Flaque/quirk](https://github.com/Flaque/quirk) | starred | termux | medium | — |
 | [FossifyOrg/Keyboard](https://github.com/FossifyOrg/Keyboard) | starred | termux | medium | — |
 | [Fuzion24/AndroidObfuscation-NDK](https://github.com/Fuzion24/AndroidObfuscation-NDK) | starred | termux | medium | — |
+| [gtbuchanan/claude-code-termux](https://github.com/gtbuchanan/claude-code-termux) | starred | termux | medium | — |
 | [Guardsquare/proguard](https://github.com/Guardsquare/proguard) | starred | termux | medium | — |
 | [Hope2333/opencode-plugins-termux](https://github.com/Hope2333/opencode-plugins-termux) | starred | termux | medium | — |
 | [InfinityLoop1308/PipePipe](https://github.com/InfinityLoop1308/PipePipe) | starred | termux | medium | — |
@@ -2856,6 +2859,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [thejaustin/ShizukuPlus](https://github.com/thejaustin/ShizukuPlus) | starred | termux | medium | — |
 | [timerloggedout-spec/Aegis_fork](https://github.com/timerloggedout-spec/Aegis_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/astro-loop_fork](https://github.com/timerloggedout-spec/astro-loop_fork) | owned, starred | termux | medium | upstream-comparison |
+| [timerloggedout-spec/claude-code-termux_fork](https://github.com/timerloggedout-spec/claude-code-termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/clf-lab-bf-1-backfill-methods](https://github.com/timerloggedout-spec/clf-lab-bf-1-backfill-methods) | owned, starred | termux | medium | — |
 | [timerloggedout-spec/clf-lab-live-2-prlane-tuning](https://github.com/timerloggedout-spec/clf-lab-live-2-prlane-tuning) | owned, starred | termux | medium | — |
 | [timerloggedout-spec/clf-lab-nc-1-notation-compliance](https://github.com/timerloggedout-spec/clf-lab-nc-1-notation-compliance) | owned, starred | termux | medium | — |
@@ -2893,7 +2897,6 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [xiaoshihou514/jiyi](https://github.com/xiaoshihou514/jiyi) | starred | termux, platform | high | — |
 | [zakirullin/android-rssreader](https://github.com/zakirullin/android-rssreader) | starred | termux, platform | high | — |
 | [0xelion/crypto-gource](https://github.com/0xelion/crypto-gource) | starred | unclassified | medium | — |
-| [0xkaka/homeport](https://github.com/0xkaka/homeport) | starred | unclassified | medium | — |
 | [0Zad/Elopy](https://github.com/0Zad/Elopy) | starred | unclassified | medium | — |
 | [13bm/GhidraMCP](https://github.com/13bm/GhidraMCP) | starred | unclassified | medium | — |
 | [14790897/my-strategies](https://github.com/14790897/my-strategies) | starred, watching | unclassified | medium | — |
@@ -5030,6 +5033,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [timerloggedout-spec/AnkiconnectAndroid_fork](https://github.com/timerloggedout-spec/AnkiconnectAndroid_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/astro-loop_fork](https://github.com/timerloggedout-spec/astro-loop_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/awesome-shizuku_fork](https://github.com/timerloggedout-spec/awesome-shizuku_fork) | owned | termux | medium | upstream-comparison |
+| [timerloggedout-spec/claude-code-termux_fork](https://github.com/timerloggedout-spec/claude-code-termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/iOS-Termux_fork](https://github.com/timerloggedout-spec/iOS-Termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/MAD_fork](https://github.com/timerloggedout-spec/MAD_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/mcp-android-ssh_fork](https://github.com/timerloggedout-spec/mcp-android-ssh_fork) | owned, starred | termux | medium | upstream-comparison |
@@ -6869,6 +6873,7 @@ Observed: `2026-12-13T19:07:53.342127Z`
 | [timerloggedout-spec/AnkiconnectAndroid_fork](https://github.com/timerloggedout-spec/AnkiconnectAndroid_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/astro-loop_fork](https://github.com/timerloggedout-spec/astro-loop_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/awesome-shizuku_fork](https://github.com/timerloggedout-spec/awesome-shizuku_fork) | owned | termux | medium | upstream-comparison |
+| [timerloggedout-spec/claude-code-termux_fork](https://github.com/timerloggedout-spec/claude-code-termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/iOS-Termux_fork](https://github.com/timerloggedout-spec/iOS-Termux_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/MAD_fork](https://github.com/timerloggedout-spec/MAD_fork) | owned | termux | medium | upstream-comparison |
 | [timerloggedout-spec/mcp-android-ssh_fork](https://github.com/timerloggedout-spec/mcp-android-ssh_fork) | owned, starred | termux | medium | upstream-comparison |

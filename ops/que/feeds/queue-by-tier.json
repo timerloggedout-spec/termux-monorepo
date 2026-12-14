@@ -1,25 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-14T22:48:18Z",
+ "generated_at": "2026-12-14T23:01:18Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-14T22:48:11Z",
+   "oldest_queued_at": "2026-12-14T22:59:34Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-14T22:47:39Z",
+   "oldest_queued_at": "2026-12-14T23:00:00Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -31,19 +30,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 4,
+   "queued": 6,
    "in_progress": 15,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "termux smoke": 1,
-    "quota-served-probe": 1,
-    "que-cadence-kick": 1,
+    "n8n SHE bridge": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Workflow Surface Policy": 1,
+    "RECON INTEL discovery": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
+  "queued": 9,
   "in_progress": 17
  },
  "wedged_ancient": [
@@ -166,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 19,
+  "default_t4": 21,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

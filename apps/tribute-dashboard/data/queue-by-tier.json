@@ -1,21 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-15T21:17:15Z",
+ "generated_at": "2026-12-15T21:33:18Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 1,
    "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-15T21:33:12Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-15T21:16:06Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-15T21:32:41Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -29,19 +32,19 @@
   "4": {
    "tier": 4,
    "queued": 4,
-   "in_progress": 9,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "termux smoke": 1,
-    "quota-served-probe": 1,
-    "Sweep Accountability": 1,
+    "n8n SHE bridge": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "que-cadence-kick": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 5,
-  "in_progress": 11
+  "queued": 7,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -163,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 13,
+  "explicit_total": 4,
+  "default_t4": 17,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

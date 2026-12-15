@@ -14,7 +14,7 @@
 ## ⌖record
 
 - JSONL append-only `{ts, actor, to, channel_id, event, request_id, tags, body}`; one recipient/event; Siglary CAVEMAN-6.
-- Post classes={onboarding ∧ storage_state ∧ worktree_state ∧ export_recovery_evidence ∧ mesh_status}.
+- Post classes={onboarding ∧ storage_state ∧ worktree_state ∧ export_recovery_evidence ∧ mesh_status ∧ trigger_gap_assessed ∧ storage_policy_correction ∧ automation_configured ∧ worktree_inventory_summary}.
 - Onboarding uses tags `onboarding` + `first_ack` + `request|ack`; request IDs remain stable per invite.
 - Public records carry safe evidence references; credentials and private contact details stay in approved private stores.
 

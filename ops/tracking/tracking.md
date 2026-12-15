@@ -1,8 +1,8 @@
 # Repo tracking — lane × project × state × last-merge × next
 
-Generated: `2026-12-15T13:19:56Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
+Generated: `2026-12-15T13:22:02Z` · schema `repo-tracking/v1` · single-writer: `repo-tracking-collect.yml` — **do not hand-edit** (contract: [REPO-TRACKING.md](../../docs/ops/REPO-TRACKING.md))
 
-Sources: PR feed read_at=`2026-12-15T13:19:55Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`164777` read_at=`2026-12-15T13:19:55Z`
+Sources: PR feed read_at=`2026-12-15T13:22:01Z` (merged 150 · open 200) · lane-events(Neon) status=`ok` count=`164781` read_at=`2026-12-15T13:22:01Z`
 
 Rows: 22 · by_state: closed=1 · in-flight=9 · landed=1 · quiet=1 · unknown=10
 

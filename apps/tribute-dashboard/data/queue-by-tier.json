@@ -1,22 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-15T18:31:10Z",
+ "generated_at": "2026-12-15T18:44:18Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-15T18:30:52Z",
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-15T18:43:48Z",
    "by_workflow_queued": {
     "Orchestration Regression Guard": 1,
-    "PR scope guard": 2
+    "swarm-admission": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 3,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -29,34 +29,31 @@
   },
   "4": {
    "tier": 4,
-   "queued": 20,
-   "in_progress": 15,
+   "queued": 25,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
+    "Agent Throughput Evidence": 8,
     "que-cadence-kick": 1,
+    "quota-analysis": 1,
+    "lane events recorder": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
     "quota-served-probe": 1,
     "Foresight Evidence Spine": 1,
-    "termux smoke": 2,
-    "quota-analysis": 1,
-    "n8n SHE bridge": 1,
-    "Action Effectiveness Ledger": 2,
-    "PR production ledger": 1,
-    "DO Statement Style": 1,
-    "RECON INTEL discovery": 1,
-    "Agent PR Jules Handoff": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Repository development evaluation": 1,
-    "Workflow Surface Policy": 1,
-    "Lane matrix event-driven inventory": 1,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 1,
+    "termux smoke": 1,
+    "hitl-control-plane-verify": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "n8n SHE bridge": 2,
+    "Issue Comment Router \u2014 modular fan-out reduction": 2,
+    "project-task-dispatch": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 23,
-  "in_progress": 19
+  "queued": 27,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -178,13 +175,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
-   "2": 2,
+   "1": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 35,
+  "explicit_total": 5,
+  "default_t4": 42,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

@@ -1,40 +1,54 @@
 {
- "watermark": "2026-12-15T00:06:37Z",
+ "watermark": "2026-12-15T00:20:12Z",
  "active": {
-  "49425908287": {
-   "status": "queued",
-   "workflow": "Quota Dispatch Tree",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:30Z",
-   "run_started_at": "2026-12-15T00:06:30Z"
-  },
-  "49425864730": {
-   "status": "queued",
-   "workflow": "quota-allocation-planner",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864985": {
+  "49428053417": {
    "status": "queued",
    "workflow": "Agent Readability Source Contract",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425864771": {
+  "49428053403": {
    "status": "queued",
-   "workflow": "Context Relationship + Lead/Lag Audit",
+   "workflow": "quota-usage-series-refresh",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425788267": {
+  "49428053425": {
    "status": "queued",
-   "workflow": "tribute-dashboard-deploy",
-   "tier": 2,
-   "created_at": "2026-12-15T00:05:48Z",
-   "run_started_at": "2026-12-15T00:05:48Z"
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
+  },
+  "49428053446": {
+   "status": "queued",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
+  },
+  "49428053447": {
+   "status": "queued",
+   "workflow": "quota-served-probe",
+   "tier": 4,
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
+  },
+  "49428043032": {
+   "status": "queued",
+   "workflow": "quota-analysis",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
+  },
+  "49428043064": {
+   "status": "queued",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
   },
   "48799821552": {
    "status": "queued",
@@ -176,124 +190,145 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "49425908328": {
+  "49428071546": {
    "status": "in_progress",
-   "workflow": "repo-tracking-collect",
+   "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:30Z",
-   "run_started_at": "2026-12-15T00:06:30Z"
+   "created_at": "2026-12-15T00:20:07Z",
+   "run_started_at": "2026-12-15T00:20:07Z"
   },
-  "49425871004": {
+  "49428055580": {
    "status": "in_progress",
-   "workflow": "que-feed-collect",
+   "workflow": "Quota Dispatch Tree",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:17Z",
-   "run_started_at": "2026-12-15T00:06:17Z"
+   "created_at": "2026-12-15T00:20:01Z",
+   "run_started_at": "2026-12-15T00:20:01Z"
   },
-  "49425864793": {
+  "49428053587": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
+  },
+  "49428053378": {
    "status": "in_progress",
    "workflow": "graph-matrix-probe",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425864662": {
-   "status": "in_progress",
-   "workflow": "Orchestration Regression Guard",
-   "tier": 1,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864830": {
-   "status": "in_progress",
-   "workflow": "termux smoke",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864632": {
-   "status": "in_progress",
-   "workflow": "Foresight Evidence Spine",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864772": {
+  "49428053557": {
    "status": "in_progress",
    "workflow": "hitl-control-plane-verify",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425864783": {
-   "status": "in_progress",
-   "workflow": "repo gate",
-   "tier": 1,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864689": {
-   "status": "in_progress",
-   "workflow": "quota-served-probe",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864816": {
-   "status": "in_progress",
-   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
-  },
-  "49425864753": {
+  "49428053598": {
    "status": "in_progress",
    "workflow": "que-cadence-kick",
    "tier": 4,
-   "created_at": "2026-12-15T00:06:15Z",
-   "run_started_at": "2026-12-15T00:06:15Z"
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425828152": {
+  "49428053432": {
    "status": "in_progress",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2026-12-15T00:06:02Z",
-   "run_started_at": "2026-12-15T00:06:02Z"
+   "workflow": "Orchestration Regression Guard",
+   "tier": 1,
+   "created_at": "2026-12-15T00:20:00Z",
+   "run_started_at": "2026-12-15T00:20:00Z"
   },
-  "49425788296": {
+  "49428043414": {
    "status": "in_progress",
-   "workflow": "Sweep Accountability",
+   "workflow": "Agent Readability Source Contract",
    "tier": 4,
-   "created_at": "2026-12-15T00:05:48Z",
-   "run_started_at": "2026-12-15T00:05:48Z"
+   "created_at": "2026-12-15T00:19:57Z",
+   "run_started_at": "2026-12-15T00:19:57Z"
   },
-  "49425788104": {
+  "49428042958": {
+   "status": "in_progress",
+   "workflow": "hitl-control-plane-verify",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
+  },
+  "49428043059": {
+   "status": "in_progress",
+   "workflow": "quota-allocation-planner",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
+  },
+  "49428043018": {
+   "status": "in_progress",
+   "workflow": "Orchestration Regression Guard",
+   "tier": 1,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
+  },
+  "49428043104": {
+   "status": "in_progress",
+   "workflow": "Foresight Evidence Spine",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:56Z",
+   "run_started_at": "2026-12-15T00:19:56Z"
+  },
+  "49427999854": {
+   "status": "in_progress",
+   "workflow": "que-feed-collect",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:40Z",
+   "run_started_at": "2026-12-15T00:19:40Z"
+  },
+  "49427930462": {
    "status": "in_progress",
    "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
    "tier": 4,
-   "created_at": "2026-12-15T00:05:48Z",
-   "run_started_at": "2026-12-15T00:05:48Z"
+   "created_at": "2026-12-15T00:19:12Z",
+   "run_started_at": "2026-12-15T00:19:12Z"
   },
-  "49425787828": {
+  "49427930304": {
+   "status": "in_progress",
+   "workflow": "termux smoke",
+   "tier": 4,
+   "created_at": "2026-12-15T00:19:12Z",
+   "run_started_at": "2026-12-15T00:19:12Z"
+  },
+  "49427752160": {
+   "status": "in_progress",
+   "workflow": "dispatch-watchdog",
+   "tier": 1,
+   "created_at": "2026-12-15T00:18:02Z",
+   "run_started_at": "2026-12-15T00:18:02Z"
+  },
+  "49427659469": {
+   "status": "in_progress",
+   "workflow": "Sweep Accountability",
+   "tier": 4,
+   "created_at": "2026-12-15T00:17:26Z",
+   "run_started_at": "2026-12-15T00:17:26Z"
+  },
+  "49427659392": {
    "status": "in_progress",
    "workflow": "telemetry-ingest",
    "tier": 4,
-   "created_at": "2026-12-15T00:05:47Z",
-   "run_started_at": "2026-12-15T00:05:47Z"
+   "created_at": "2026-12-15T00:17:26Z",
+   "run_started_at": "2026-12-15T00:17:26Z"
   },
-  "49425776400": {
+  "49427614042": {
    "status": "in_progress",
    "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
    "tier": 4,
-   "created_at": "2026-12-15T00:05:43Z",
-   "run_started_at": "2026-12-15T00:05:43Z"
+   "created_at": "2026-12-15T00:17:09Z",
+   "run_started_at": "2026-12-15T00:17:09Z"
   },
-  "49424754919": {
+  "49426934440": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-14T23:59:28Z",
-   "run_started_at": "2026-12-14T23:59:28Z"
+   "created_at": "2026-12-15T00:12:53Z",
+   "run_started_at": "2026-12-15T00:12:53Z"
   },
   "49375509246": {
    "status": "in_progress",

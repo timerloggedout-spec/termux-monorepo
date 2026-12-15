@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-15T02:36:49Z",
+ "read_at": "2026-12-15T02:38:56Z",
  "status": "ok",
- "count": 163589,
+ "count": 163590,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "5ff1579dce4827a140d001014c6e4955dd5aa357",
+   "occurred_at": "2026-12-15 02:36:42+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "76746432b276211ede928aa0b82f7e3455e462b8",
    "occurred_at": "2026-12-15 00:49:32+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "d5a6a7578378be47cb39dc76d8bdc7edc751e885",
-   "occurred_at": "2026-12-15 00:48:58+00"
   }
  ]
 }

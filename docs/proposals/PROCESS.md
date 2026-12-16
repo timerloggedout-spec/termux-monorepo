@@ -40,18 +40,19 @@ All ITEMS terminal + Review log outcome + move active/ → closed/ + registry up
 
 ## Gate coupling
 
-1. repo-gate green
-2. termux-smoke green
+1. repo-gate plus Siglary validation green on the exact candidate SHA
+2. Task-specific acceptance checks verified
 3. Item IDs cited
 4. No unresolved critical PR threads
+5. Termux smoke required only when the proposal targets Termux release/runtime behavior
 
 ## Agent entrypoint
 
 ```text
 1. Read the applicable Agent-specific machine surface from ../../CLAUDE.md, then registry.yaml
 2. Pick highest-priority accepted/executing todo item
-3. Branch off master-staging
-4. PR → master-staging with Implements: <ITEM-ID>
+3. Branch from current master; use a lane branch only after fresh ancestry verification
+4. PR → master with Implements: <ITEM-ID>
 5. Update ITEMS.md + registry when possible
 6. Never close P0 security without Operator evidence
 ```

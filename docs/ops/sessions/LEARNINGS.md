@@ -36,3 +36,5 @@
 - Historical regression evidence: PR #5865 focused BRR 6/6, legacy BRR 5/5, QUE intake 3/3, repo gate/DO style/portable smoke passed; fresh rerun pending.
 - 24-hour BRR × repo-export parity, separate per-lane run/skip receipts, and live scheduler read-back remain pending.
 - Dynamic is the target cadence policy; the configured schedules above are baselines. Unified acceptance remains #5628; scheduler implementation lane FLY-045; channel evidence lane FLY-050.
+
+- Dedicated collaborator skill: `.agents/skills/adaptive-dynamic-awareness/SKILL.md`; indexed for Termux stewardship and cadence-related collaborator work.

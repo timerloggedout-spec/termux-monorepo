@@ -49,7 +49,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 The live [Flywheel Registry](docs/ops/flywheel-comms/REGISTRY.json) is the source of record. Treat this file, the [COMMS Index](docs/ops/flywheel-comms/COMMS-INDEX.md), cached channel counts, and copied cadence summaries as discovery aids that can drift. Re-read the live Registry before issuing an ID, changing a peer/channel association, posting, or describing status/cadence.
 
-- Read [`docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md`](docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md) before changing recurring VM/workflow cadence; distinguish schedule, timeout, timing-window metadata, and live scheduler read-back.
+- Read [`docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md`](docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md) and [the adaptive-dynamic-awareness skill](.agents/skills/adaptive-dynamic-awareness/SKILL.md) before changing recurring VM/workflow cadence; distinguish schedule, timeout, timing-window metadata, and live scheduler read-back.
 
 - New channels use the next unused `FLY-NNN` and land as one direct commit to `master`: Registry row + protocol + append-only genesis store + announcement + COMMS Index + peer channel associations.
 - Keep Registry status and protocol status synchronized in the same commit (POLICY Rule 14). A new channel remains `proposed` until peer ACK/round-trip and actual reader-cadence evidence satisfy POLICY; a shared watcher or chat notification alone is insufficient.

@@ -81,7 +81,7 @@ For OffSec certification exams, follow the current official exam guide. The OSCP
 
 - Primary entry: `CLAUDE.md`.
 - Skill index: `docs/ops/SKILLS-INVENTORY.md`.
-- Execution behavior: `.agents/skills/adaptive-wait/SKILL.md` and `.agents/skills/adaptive-feedback-cycle/SKILL.md`.
+- Execution behavior: `.agents/skills/adaptive-wait/SKILL.md`, `.agents/skills/adaptive-feedback-cycle/SKILL.md`, and `.agents/skills/adaptive-dynamic-awareness/SKILL.md`.
 - Team/security cohort context: `docs/architecture/AGENT-TEAM-CONTROL-PLANE.md`.
 - Session learning log: `docs/ops/sessions/LEARNINGS.md`.
 

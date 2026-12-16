@@ -44,17 +44,27 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 - Route browser-extension ∧ `userScript` UI/UX development-lane evidence through proposed [FLY-048 — UI Surface Browser Add-ons](docs/ops/flywheel-comms/channels/ui-surface-browser-addons.md). Keep browser-extension surfaces separate from userscript manager/page-context injection; mark support/compatibility UNKNOWN until code ∨ runtime evidence verifies each claim. Keep FLY-046 for general architecture ∧ documented user-interaction lanes.
 
+## Fleet execution and availability
+
+- Repository fleet identity: Termux Fleet Swarm GitHub App ID `5560920`, principal `termux-fleet-swarm[bot]`. This is the monorepo-native execution plane; the separate Agent Swarm connector/service is a distinct product surface.
+- App authorization names: `vars.TERMUX_FLEET_SWARM_APP_ID` plus `secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY`. [Issue #184](https://github.com/timerloggedout-spec/termux-monorepo/issues/184) is the names-only credential inventory; `docs/ops/secrets-and-variables-registry.md` is the repository registry. Keep secret values in approved GitHub secret storage.
+- Control planes: QUE owns admission; QDesk owns oversight and priority. Use the registered task route: `SWARM-DISPATCH` → `swarm-admission` → `dispatch-executor` → `build-dispatch`.
+- Available wake surfaces: `workflow_dispatch` (`gh workflow run <workflow.yml> --ref <ref> -f name=value`), declared `repository_dispatch` event types, issue-template/label admission, trusted Issue comments (including `/quota force all` on its owning Issue), `pull_request`, `workflow_run`, `push`, plus scheduled cadence. Read each workflow's declared inputs, authorization, and guards before invocation.
+- Termux MCP is device-side only. The owner reports it offline as of 2026-12-16; that state does not block GitHub-native repository work. Use Termux MCP only for actual device operations.
+- Jules availability: the owner reports Jules offline for more than 30 days as of 2026-12-16. Treat `agent-jules-on-issues.yml`, `agent-pr-jules-handoff.yml`, `agent-review-auto-jules.yml`, plus `JULES_API_KEY` in #184 as configured/historical surfaces, not live execution capacity. Route work through an observed available builder; restore Jules only after a fresh successful run plus verified repository mutation.
+- Termux smoke is release/runtime validation, not an ordinary repository promotion gate. Hosted Ubuntu workflow results validate the harness; they do not prove Android/Termux device readiness.
+
 ## Execution contract
 
-- Target `master` for integration work; use `master-staging` when the active lane names it.
-- Run `python3 scripts/ci/repo_gate.py`, `python3 scripts/ci/validate_siglary_mandate.py --base origin/master`, and `python3 scripts/ci/termux_smoke.py` before promotion.
+- Default integration base: `master`. Use `master-staging` only when an active lane names it and a fresh ancestry check confirms it is current; the observed `master-staging` / `termux-smoke` branches are diverged from `master` (2026-12-16).
+- Run `python3 scripts/ci/repo_gate.py` plus `python3 scripts/ci/validate_siglary_mandate.py --base origin/master` before ordinary repository promotion. Use `python3 scripts/ci/termux_smoke.py` only for Termux release/runtime validation.
 - Register implementation scope in `docs/proposals/active/<id>/ITEMS.md` before execution.
 - Cite `Implements: <ITEM-ID>` in commits ∧ pull requests.
 - Extract independently reviewable work from mega-PRs #2 ∧ #6 when their status is `GO=FALSE`.
 - Route credentials, history rewrites, and Class 3/4 material through the human-only permissions in `docs/proposals/AGENTIC-PERMISSIONS.md`.
 - Record credential names in issue #184; retain secret values in approved secret storage.
 - Record consensus through a Review log ∨ `DEBATE.md`.
-- Apply Fully Automated Agentic Development (FA-ADE): auto-promote when the dual gates (`repo_gate.py` ∧ `termux_smoke.py`) ∧ the Siglary validator (`scripts/ci/validate_siglary_mandate.py`) pass on the exact candidate SHA ∧ the task outcome is verified.
+- Apply Fully Automated Agentic Development (FA-ADE): promote only after the hygiene/portability gate, Siglary validation, exact-candidate-SHA evidence, plus verified task outcome.
 
 ## Operating motion
 

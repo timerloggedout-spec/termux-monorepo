@@ -1,23 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-16T22:27:27Z",
+ "generated_at": "2026-12-16T22:40:05Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-16T22:27:13Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 4,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-16T22:24:51Z",
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-16T22:39:22Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -31,28 +28,23 @@
   },
   "4": {
    "tier": 4,
-   "queued": 12,
-   "in_progress": 16,
+   "queued": 7,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "termux smoke": 1,
-    "hitl-control-plane-verify": 1,
-    "que-cadence-kick": 1,
-    "graph-matrix-probe": 1,
-    "Foresight Evidence Spine": 1,
-    "Agent Readability Source Contract": 1,
-    "DO Statement Style": 1,
-    "Sweep Accountability": 1,
     "lane events recorder": 1,
-    "Agent Throughput Evidence": 1,
+    "DO Statement Style": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-allocation-planner": 1,
     "Quota Dispatch Tree": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 17
+  "queued": 8,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -174,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 2,
+   "1": 4,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 28,
+  "explicit_total": 7,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

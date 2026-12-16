@@ -1,20 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-16T21:05:55Z",
+ "generated_at": "2026-12-16T21:21:00Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 7,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-16T21:19:07Z",
+   "by_workflow_queued": {
+    "dispatch-watchdog": 1,
+    "repo gate": 2,
+    "Orchestration Regression Guard": 1,
+    "PR scope guard": 3
+   }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-16T21:04:29Z",
+   "oldest_queued_at": "2026-12-16T21:14:33Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,19 +33,46 @@
   },
   "4": {
    "tier": 4,
-   "queued": 14,
-   "in_progress": 13,
+   "queued": 77,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "lane events recorder": 12,
-    "telemetry-ingest": 1
+    "lane events recorder": 8,
+    "n8n SHE bridge": 4,
+    "Foresight Evidence Spine": 1,
+    "que-cadence-kick": 1,
+    "quota-served-probe": 1,
+    "quota-usage-series-refresh": 1,
+    "DO Statement Style": 2,
+    "hitl-control-plane-verify": 1,
+    "Agent Readability Source Contract": 2,
+    "termux smoke": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Agent Throughput Evidence": 20,
+    "Sweep Accountability": 4,
+    "PR production ledger": 2,
+    "archwiz dangle check": 1,
+    "Agent PR Jules Handoff": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "RECON INTEL discovery": 3,
+    "Repository development evaluation": 1,
+    "Action Effectiveness Ledger": 4,
+    "Peer review orchestrator": 3,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "Gemini review after peers": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Workflow Surface Policy": 1,
+    "hark enqueue on failure": 1,
+    "quota-analysis": 1,
+    "telemetry-ingest": 2,
+    "PR evidence evaluation": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 14
+  "queued": 85,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -126,58 +158,22 @@
    "workflow": "PR scope guard",
    "created_at": "2026-11-21T07:17:51Z",
    "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580877"
-  },
-  {
-   "id": 44879580844,
-   "workflow": "Advisory GitHub Actions lint",
-   "created_at": "2026-11-21T07:17:51Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44879580844"
-  },
-  {
-   "id": 44697056321,
-   "workflow": "DO Statement Style",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056321"
-  },
-  {
-   "id": 44697056380,
-   "workflow": "PR scope guard",
-   "created_at": "2026-11-20T07:43:25Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/44697056380"
-  },
-  {
-   "id": 36803855107,
-   "workflow": "PR production ledger",
-   "created_at": "2026-10-01T02:01:22Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803855107"
-  },
-  {
-   "id": 36803852632,
-   "workflow": "Peer review orchestrator",
-   "created_at": "2026-10-01T02:01:19Z",
-   "url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/36803852632"
   }
  ],
  "wedged_excluded_from_counts": true,
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
+   "1": 8,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 2,
-  "default_t4": 27,
+  "explicit_total": 10,
+  "default_t4": 94,
   "unmatched": 0,
-  "ancient_excluded": 19,
-  "operator_excluded": 1
+  "ancient_excluded": 14,
+  "operator_excluded": 0
  },
- "operator_excluded": [
-  {
-   "id": 37655538554,
-   "workflow": "Merge Promotion Queue",
-   "class": "ghost-never-queued"
-  }
- ]
+ "operator_excluded": []
 }

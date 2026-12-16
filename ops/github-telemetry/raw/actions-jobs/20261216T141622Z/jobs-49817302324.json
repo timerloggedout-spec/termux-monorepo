@@ -1,0 +1,185 @@
+{
+  "collected_at": "2026-12-16T14:16:32.201409+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49817302324,
+    "endpoint": ".../runs/49817302324/jobs"
+  },
+  "data": {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 153489913669,
+        "run_id": 49817302324,
+        "workflow_name": "pages build and deployment",
+        "head_branch": "gh-pages",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49817302324",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjvLY3RQ",
+        "head_sha": "8cbed82566b070f8744dff512dfc42c17267fedb",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/153489913669",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49817302324/job/153489913669",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T14:15:51Z",
+        "started_at": "2026-12-16T14:15:54Z",
+        "completed_at": "2026-12-16T14:16:00Z",
+        "name": "build",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-16T14:15:54Z",
+            "completed_at": "2026-12-16T14:15:55Z"
+          },
+          {
+            "name": "Checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-16T14:15:55Z",
+            "completed_at": "2026-12-16T14:15:57Z"
+          },
+          {
+            "name": "Upload artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-16T14:15:57Z",
+            "completed_at": "2026-12-16T14:15:58Z"
+          },
+          {
+            "name": "Post Checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-16T14:15:58Z",
+            "completed_at": "2026-12-16T14:15:58Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-16T14:15:58Z",
+            "completed_at": "2026-12-16T14:15:59Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/153489913669",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003321300,
+        "runner_name": "GitHub Actions 1003321300",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 153490035745,
+        "run_id": 49817302324,
+        "workflow_name": "pages build and deployment",
+        "head_branch": "gh-pages",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49817302324",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjvLgUIQ",
+        "head_sha": "8cbed82566b070f8744dff512dfc42c17267fedb",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/153490035745",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49817302324/job/153490035745",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T14:16:01Z",
+        "started_at": "2026-12-16T14:16:06Z",
+        "completed_at": "2026-12-16T14:16:16Z",
+        "name": "deploy",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-16T14:16:06Z",
+            "completed_at": "2026-12-16T14:16:07Z"
+          },
+          {
+            "name": "Deploy to GitHub Pages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-16T14:16:07Z",
+            "completed_at": "2026-12-16T14:16:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-16T14:16:14Z",
+            "completed_at": "2026-12-16T14:16:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/153490035745",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003321307,
+        "runner_name": "GitHub Actions 1003321307",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 153490035892,
+        "run_id": 49817302324,
+        "workflow_name": "pages build and deployment",
+        "head_branch": "gh-pages",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49817302324",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjvLgUtA",
+        "head_sha": "8cbed82566b070f8744dff512dfc42c17267fedb",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/153490035892",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49817302324/job/153490035892",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T14:16:01Z",
+        "started_at": "2026-12-16T14:16:03Z",
+        "completed_at": "2026-12-16T14:16:07Z",
+        "name": "report-build-status",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-16T14:16:04Z",
+            "completed_at": "2026-12-16T14:16:04Z"
+          },
+          {
+            "name": "Report Build Status",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-16T14:16:05Z",
+            "completed_at": "2026-12-16T14:16:05Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-16T14:16:05Z",
+            "completed_at": "2026-12-16T14:16:05Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/153490035892",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003321306,
+        "runner_name": "GitHub Actions 1003321306",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

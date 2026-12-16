@@ -1,0 +1,161 @@
+{
+  "collected_at": "2026-12-16T14:16:29.973942+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 49817348749,
+    "endpoint": ".../runs/49817348749/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 153490068963,
+        "run_id": 49817348749,
+        "workflow_name": "Agent Throughput Evidence",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/49817348749",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAjvLiV4w",
+        "head_sha": "ac6869120d2e8e1ccbba5dddac78292a71965adb",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/153490068963",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/49817348749/job/153490068963",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-16T14:16:03Z",
+        "started_at": "2026-12-16T14:16:06Z",
+        "completed_at": null,
+        "name": "emit",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-16T14:16:07Z",
+            "completed_at": "2026-12-16T14:16:12Z"
+          },
+          {
+            "name": "Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-16T14:16:12Z",
+            "completed_at": "2026-12-16T14:16:13Z"
+          },
+          {
+            "name": "Checkout observer implementation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-16T14:16:13Z",
+            "completed_at": "2026-12-16T14:16:27Z"
+          },
+          {
+            "name": "Download ATES task-boundary evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-16T14:16:27Z",
+            "completed_at": "2026-12-16T14:16:28Z"
+          },
+          {
+            "name": "Collect trusted workflow metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-16T14:16:28Z",
+            "completed_at": "2026-12-16T14:16:29Z"
+          },
+          {
+            "name": "Emit explicit ATES outcome receipt",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-16T14:16:29Z",
+            "completed_at": "2026-12-16T14:16:29Z"
+          },
+          {
+            "name": "Upload ATES outcome receipt",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-16T14:16:29Z",
+            "completed_at": "2026-12-16T14:16:29Z"
+          },
+          {
+            "name": "Move metadata into workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-16T14:16:29Z",
+            "completed_at": "2026-12-16T14:16:29Z"
+          },
+          {
+            "name": "Emit sanitized ATES JSONL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-16T14:16:29Z",
+            "completed_at": "2026-12-16T14:16:29Z"
+          },
+          {
+            "name": "Validate provenance and citation curation",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 10,
+            "started_at": "2026-12-16T14:16:29Z",
+            "completed_at": null
+          },
+          {
+            "name": "Reduce observed ATES metrics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Build evidence receipt",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload ATES evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout observer implementation",
+            "status": "pending",
+            "conclusion": null,
+            "number": 25,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 26,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/153490068963",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003321308,
+        "runner_name": "GitHub Actions 1003321308",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

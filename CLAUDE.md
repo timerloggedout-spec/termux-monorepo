@@ -44,7 +44,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 - Route browser-extension ∧ `userScript` UI/UX development-lane evidence through proposed [FLY-048 — UI Surface Browser Add-ons](docs/ops/flywheel-comms/channels/ui-surface-browser-addons.md). Keep browser-extension surfaces separate from userscript manager/page-context injection; mark support/compatibility UNKNOWN until code ∨ runtime evidence verifies each claim. Keep FLY-046 for general architecture ∧ documented user-interaction lanes.
 
-## Fleet execution and availability
+## Fleet execution ∧ availability
 
 - Repository fleet identity: Termux Fleet Swarm GitHub App ID `5560920`, principal `termux-fleet-swarm[bot]`. This is the monorepo-native execution plane; the separate Agent Swarm connector/service is a distinct product surface.
 - App authorization names: `vars.TERMUX_FLEET_SWARM_APP_ID` plus `secrets.TERMUX_FLEET_SWARM_PRIVATE_KEY`. [Issue #184](https://github.com/timerloggedout-spec/termux-monorepo/issues/184) is the names-only credential inventory; `docs/ops/secrets-and-variables-registry.md` is the repository registry. Keep secret values in approved GitHub secret storage.

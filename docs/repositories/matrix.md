@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-14T20:57:12.203680Z`
+Observed: `2026-12-16T15:26:44.870213Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-14T20:57:12.203680Z`
 
 ## Changes since previous snapshot
 
-- **Added (2):** `gtbuchanan/claude-code-termux`, `timerloggedout-spec/claude-code-termux_fork`
-- **Removed (0):** —
+- **Added (10):** `MisaZhu/ewokos`, `NebulaSS13/Nebula`, `RMC-14/RMC-14`, `SciML/SciMLSensitivity.jl`, `cypress-io/cypress`, `gofiber/fiber`, `makura-games/sunrise-station`, `msys2/MINGW-packages`, `pytorch/pytorch`, `testomatio/reporter`
+- **Removed (2):** `JuliaCollections/DataStructures.jl`, `ankitects/anki`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -990,7 +990,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [UmbertoGostoli/Lone-Parents-Model](https://github.com/UmbertoGostoli/Lone-Parents-Model) | starred | agent | medium | — |
 | [uofs-simlab/flood_abm](https://github.com/uofs-simlab/flood_abm) | starred | agent | medium | — |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | starred | agent | medium | — |
-| [vercel-labs/zerolang](https://github.com/vercel-labs/zerolang) | starred | agent | medium | — |
 | [vicdevman/agent-web-extension](https://github.com/vicdevman/agent-web-extension) | starred | agent | medium | — |
 | [VoltAgent/awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills) | starred | agent | medium | — |
 | [warpdotdev/oz-dev-environments](https://github.com/warpdotdev/oz-dev-environments) | starred | agent | medium | — |
@@ -1210,6 +1209,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [tw93/Waza](https://github.com/tw93/Waza) | starred, watching | agent, ai | medium | — |
 | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | starred | agent, ai | medium | — |
 | [upperspacecase/agentcostcalc](https://github.com/upperspacecase/agentcostcalc) | starred | agent, ai | medium | — |
+| [vercel-labs/zerolang](https://github.com/vercel-labs/zerolang) | starred | agent, ai | medium | — |
 | [vicdevman/shipstory](https://github.com/vicdevman/shipstory) | starred | agent, ai | medium | dependency-candidate |
 | [vicdevman/Should-AI-Buy](https://github.com/vicdevman/Should-AI-Buy) | starred | agent, ai | medium | upstream-comparison |
 | [vonzosten/awesome-LangGraph](https://github.com/vonzosten/awesome-LangGraph) | starred | agent, ai | medium | — |
@@ -1317,7 +1317,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [Dicklesworthstone/storage_ballast_helper](https://github.com/Dicklesworthstone/storage_ballast_helper) | starred | agent, ai, context, developer-tools, platform | high | — |
 | [LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat) | starred | agent, ai, context, developer-tools, platform | high | — |
 | [wheattoast11/openrouter-deep-research-mcp](https://github.com/wheattoast11/openrouter-deep-research-mcp) | starred, watching | agent, ai, context, developer-tools, research | high | — |
-| [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, developer-tools, research, security | high | — |
 | [OthmaneBlial/term_mcp_deepseek](https://github.com/OthmaneBlial/term_mcp_deepseek) | starred | agent, ai, context, developer-tools, security | high | workflow-candidate |
 | [samvallad33/vestige](https://github.com/samvallad33/vestige) | starred | agent, ai, context, developer-tools, security | high | — |
 | [metorial/metorial](https://github.com/metorial/metorial) | starred | agent, ai, context, developer-tools, security, kubernetes | high | workflow-candidate |
@@ -1327,6 +1326,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [vanillaflava/llm-wiki-skills](https://github.com/vanillaflava/llm-wiki-skills) | starred | agent, ai, context, platform | high | — |
 | [blazickjp/arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) | starred | agent, ai, context, research | high | — |
 | [samugit83/AutoCodeAgent2.0](https://github.com/samugit83/AutoCodeAgent2.0) | starred, watching | agent, ai, context, research | high | — |
+| [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, research, security | high | — |
 | [PNWcoastie/REA-Argonaut](https://github.com/PNWcoastie/REA-Argonaut) | starred | agent, ai, context, security | high | — |
 | [phone-harness/mcp](https://github.com/phone-harness/mcp) | starred | agent, ai, context, termux | high | — |
 | [1jehuang/jcode](https://github.com/1jehuang/jcode) | starred | agent, ai, developer-tools | medium | workflow-candidate |
@@ -1913,6 +1913,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [provably-fair/provably-fair-app](https://github.com/provably-fair/provably-fair-app) | starred | ai | medium | — |
 | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | starred | ai | medium | — |
 | [pytorch/audio](https://github.com/pytorch/audio) | starred | ai | medium | — |
+| [pytorch/pytorch](https://github.com/pytorch/pytorch) | starred | ai | medium | — |
 | [Q1CHENL/chAIt](https://github.com/Q1CHENL/chAIt) | starred | ai | medium | — |
 | [qiansunn/BellmanFord](https://github.com/qiansunn/BellmanFord) | starred | ai | medium | — |
 | [qnnrb/March-Madness-Bracket-Sim](https://github.com/qnnrb/March-Madness-Bracket-Sim) | starred | ai | medium | — |
@@ -1945,6 +1946,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [sau412/provably_fair](https://github.com/sau412/provably_fair) | starred | ai | medium | — |
 | [Scale3-Labs/dspy-examples](https://github.com/Scale3-Labs/dspy-examples) | starred | ai | medium | — |
 | [SciML/ComponentArrays.jl](https://github.com/SciML/ComponentArrays.jl) | starred | ai | medium | — |
+| [SciML/SciMLSensitivity.jl](https://github.com/SciML/SciMLSensitivity.jl) | starred | ai | medium | — |
 | [seanchatmangpt/dspygen](https://github.com/seanchatmangpt/dspygen) | starred | ai | medium | dependency-candidate |
 | [sedemmler/WagerBrain](https://github.com/sedemmler/WagerBrain) | starred | ai | medium | — |
 | [shah-deep/Graph-Theory-Algos](https://github.com/shah-deep/Graph-Theory-Algos) | starred | ai | medium | — |
@@ -2036,6 +2038,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [TOPDEV99999/ai-vibecoder-frontend](https://github.com/TOPDEV99999/ai-vibecoder-frontend) | starred | ai | medium | — |
 | [TOPDEV99999/SmartRecruit-AI](https://github.com/TOPDEV99999/SmartRecruit-AI) | starred | ai | medium | — |
 | [travnie/twojstar](https://github.com/travnie/twojstar) | starred | ai | medium | — |
+| [treylom/prompt-engineering-skills](https://github.com/treylom/prompt-engineering-skills) | starred | ai | medium | — |
 | [TuringLang/Bijectors.jl](https://github.com/TuringLang/Bijectors.jl) | starred | ai | medium | — |
 | [tylerpearson/california-laws-api](https://github.com/tylerpearson/california-laws-api) | starred | ai | medium | — |
 | [Tyranitar-design/logistics-route-planning](https://github.com/Tyranitar-design/logistics-route-planning) | starred | ai | medium | — |
@@ -2108,6 +2111,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [OWASP/Nest](https://github.com/OWASP/Nest) | starred | ai, api-management | high | — |
 | [nutcas3/lets-bet](https://github.com/nutcas3/lets-bet) | starred | ai, api-management, platform | high | — |
 | [CJackHwang/AIstudioProxyAPI](https://github.com/CJackHwang/AIstudioProxyAPI) | starred | ai, browser | medium | — |
+| [cypress-io/cypress](https://github.com/cypress-io/cypress) | starred | ai, browser | medium | dependency-candidate |
 | [Kr1s77/awesome-python-login-model](https://github.com/Kr1s77/awesome-python-login-model) | starred | ai, browser | medium | — |
 | [lightpanda-io/browser](https://github.com/lightpanda-io/browser) | starred | ai, browser | medium | — |
 | [Mag1cFall/AIStudio2API](https://github.com/Mag1cFall/AIStudio2API) | starred | ai, browser | medium | — |
@@ -2228,7 +2232,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [timerloggedout-spec/neonclipping_fork](https://github.com/timerloggedout-spec/neonclipping_fork) | owned, starred | ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/rust-anything_fork](https://github.com/timerloggedout-spec/rust-anything_fork) | owned, starred | ai, developer-tools | medium | upstream-comparison |
 | [treksavvysky/gemini-jules](https://github.com/treksavvysky/gemini-jules) | starred | ai, developer-tools | medium | — |
-| [treylom/prompt-engineering-skills](https://github.com/treylom/prompt-engineering-skills) | starred | ai, developer-tools | medium | — |
 | [utensils/Envisaged](https://github.com/utensils/Envisaged) | starred | ai, developer-tools | medium | — |
 | [Wbaker7702/cloud-sdk-docker](https://github.com/Wbaker7702/cloud-sdk-docker) | starred | ai, developer-tools | medium | dependency-candidate, upstream-comparison |
 | [wildrift19999-crypto/geminicli2api-render](https://github.com/wildrift19999-crypto/geminicli2api-render) | starred | ai, developer-tools | medium | — |
@@ -2278,6 +2281,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [kfrural/smart_academic_monitoring](https://github.com/kfrural/smart_academic_monitoring) | starred | ai, platform | high | — |
 | [LaChance-Lab/solana-casino-games-evm-web3](https://github.com/LaChance-Lab/solana-casino-games-evm-web3) | starred | ai, platform | high | — |
 | [localsend/localsend](https://github.com/localsend/localsend) | starred | ai, platform | high | — |
+| [MisaZhu/ewokos](https://github.com/MisaZhu/ewokos) | starred | ai, platform | high | — |
 | [modular/modular](https://github.com/modular/modular) | starred | ai, platform | high | — |
 | [Nebulyn-Labs/MediFlow](https://github.com/Nebulyn-Labs/MediFlow) | starred | ai, platform | high | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | starred | ai, platform | high | — |
@@ -2616,6 +2620,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [AboveColin/tuya-mobile](https://github.com/AboveColin/tuya-mobile) | starred | developer-tools, security | medium | — |
 | [codebutler/android-websockets](https://github.com/codebutler/android-websockets) | starred | developer-tools, termux | medium | — |
 | [GlassHaven/Haven](https://github.com/GlassHaven/Haven) | starred | developer-tools, termux | medium | — |
+| [InfinityLoop1308/PipePipe](https://github.com/InfinityLoop1308/PipePipe) | starred | developer-tools, termux | medium | — |
 | [k3b/intent-intercept](https://github.com/k3b/intent-intercept) | starred | developer-tools, termux | medium | upstream-comparison |
 | [linkalls/jules-mobile-client](https://github.com/linkalls/jules-mobile-client) | starred | developer-tools, termux | medium | — |
 | [microsoft/Cognitive-Face-Android](https://github.com/microsoft/Cognitive-Face-Android) | starred | developer-tools, termux | medium | dependency-candidate |
@@ -2819,7 +2824,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [gtbuchanan/claude-code-termux](https://github.com/gtbuchanan/claude-code-termux) | starred | termux | medium | — |
 | [Guardsquare/proguard](https://github.com/Guardsquare/proguard) | starred | termux | medium | — |
 | [Hope2333/opencode-plugins-termux](https://github.com/Hope2333/opencode-plugins-termux) | starred | termux | medium | — |
-| [InfinityLoop1308/PipePipe](https://github.com/InfinityLoop1308/PipePipe) | starred | termux | medium | — |
 | [intrications/intent-intercept](https://github.com/intrications/intent-intercept) | starred | termux | medium | — |
 | [JayeshB92/Gantt_Chart_Library](https://github.com/JayeshB92/Gantt_Chart_Library) | starred | termux | medium | dependency-candidate |
 | [KamWithK/AnkiconnectAndroid](https://github.com/KamWithK/AnkiconnectAndroid) | starred | termux | medium | — |
@@ -2970,7 +2974,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [andrivet/ADVobfuscator](https://github.com/andrivet/ADVobfuscator) | starred | unclassified | medium | dependency-candidate |
 | [android/skills](https://github.com/android/skills) | starred | unclassified | medium | — |
 | [anki/cozmo-python-sdk](https://github.com/anki/cozmo-python-sdk) | starred | unclassified | medium | dependency-candidate |
-| [ankitects/anki](https://github.com/ankitects/anki) | starred | unclassified | medium | — |
 | [ankitects/anki-manual](https://github.com/ankitects/anki-manual) | starred | unclassified | medium | — |
 | [Anmol-Baranwal/Anmol-Baranwal](https://github.com/Anmol-Baranwal/Anmol-Baranwal) | starred | unclassified | medium | workflow-candidate |
 | [anomalyco/opentui](https://github.com/anomalyco/opentui) | starred | unclassified | medium | dependency-candidate |
@@ -3322,6 +3325,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [GlassOnTin/z7020](https://github.com/GlassOnTin/z7020) | starred | unclassified | medium | — |
 | [Gnorn/score](https://github.com/Gnorn/score) | starred | unclassified | medium | — |
 | [goabstract/Awesome-Design-Tools](https://github.com/goabstract/Awesome-Design-Tools) | starred | unclassified | medium | — |
+| [gofiber/fiber](https://github.com/gofiber/fiber) | starred | unclassified | medium | dependency-candidate |
 | [google-labs-code/jules-skills](https://github.com/google-labs-code/jules-skills) | starred | unclassified | medium | — |
 | [google/MOE](https://github.com/google/MOE) | starred | unclassified | medium | — |
 | [google/mono_repo.dart](https://github.com/google/mono_repo.dart) | starred | unclassified | medium | — |
@@ -3470,7 +3474,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [jqlang/jq](https://github.com/jqlang/jq) | starred | unclassified | medium | — |
 | [jsbuissnet/icm-architect-plugin](https://github.com/jsbuissnet/icm-architect-plugin) | starred | unclassified | medium | — |
 | [jshint/jshint](https://github.com/jshint/jshint) | starred | unclassified | medium | — |
-| [JuliaCollections/DataStructures.jl](https://github.com/JuliaCollections/DataStructures.jl) | starred | unclassified | medium | — |
 | [JuliaControl/ControlSystems.jl](https://github.com/JuliaControl/ControlSystems.jl) | starred | unclassified | medium | — |
 | [JuliaDiff/FiniteDiff.jl](https://github.com/JuliaDiff/FiniteDiff.jl) | starred | unclassified | medium | — |
 | [JuliaDiff/ReverseDiff.jl](https://github.com/JuliaDiff/ReverseDiff.jl) | starred | unclassified | medium | — |
@@ -3577,6 +3580,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [maenlong/GanttMel](https://github.com/maenlong/GanttMel) | starred | unclassified | medium | — |
 | [magenta/ddsp](https://github.com/magenta/ddsp) | starred | unclassified | medium | — |
 | [MaidOfFire/etterna-elo-ranking](https://github.com/MaidOfFire/etterna-elo-ranking) | starred | unclassified | medium | — |
+| [makura-games/sunrise-station](https://github.com/makura-games/sunrise-station) | starred | unclassified | medium | — |
 | [mandiant/flare-floss](https://github.com/mandiant/flare-floss) | starred | unclassified | medium | — |
 | [ManifestGamesInc/TCGArena-Archwizard](https://github.com/ManifestGamesInc/TCGArena-Archwizard) | starred | unclassified | medium | — |
 | [mannaandpoem/OpenManus](https://github.com/mannaandpoem/OpenManus) | starred | unclassified | medium | — |
@@ -3656,6 +3660,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [mrphrazer/obfuscation_analysis](https://github.com/mrphrazer/obfuscation_analysis) | starred | unclassified | medium | — |
 | [mrphrazer/obfuscation_detection](https://github.com/mrphrazer/obfuscation_detection) | starred | unclassified | medium | — |
 | [MSNightmare/FastUnlock](https://github.com/MSNightmare/FastUnlock) | starred | unclassified | medium | — |
+| [msys2/MINGW-packages](https://github.com/msys2/MINGW-packages) | starred | unclassified | medium | — |
 | [mudkipme/MoeMemos](https://github.com/mudkipme/MoeMemos) | starred | unclassified | medium | — |
 | [murwansiddig/msp_models_for_adaptive_disaster_relief_logistics_planning](https://github.com/murwansiddig/msp_models_for_adaptive_disaster_relief_logistics_planning) | starred | unclassified | medium | — |
 | [musikalkemist/AudioSignalProcessingForML](https://github.com/musikalkemist/AudioSignalProcessingForML) | starred | unclassified | medium | — |
@@ -3673,6 +3678,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [naveen497/write-docker-actions](https://github.com/naveen497/write-docker-actions) | starred | unclassified | medium | — |
 | [navikt/github-app-token-generator](https://github.com/navikt/github-app-token-generator) | starred | unclassified | medium | — |
 | [naxlang/nax](https://github.com/naxlang/nax) | starred | unclassified | medium | — |
+| [NebulaSS13/Nebula](https://github.com/NebulaSS13/Nebula) | starred | unclassified | medium | — |
 | [NeiH4207/evrp-python](https://github.com/NeiH4207/evrp-python) | starred | unclassified | medium | — |
 | [nestjs/nest](https://github.com/nestjs/nest) | starred | unclassified | medium | dependency-candidate |
 | [neurobionics/onshape-robotics-toolkit](https://github.com/neurobionics/onshape-robotics-toolkit) | starred | unclassified | medium | dependency-candidate |
@@ -3865,6 +3871,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [Riwei-HEU/MRL](https://github.com/Riwei-HEU/MRL) | starred | unclassified | medium | — |
 | [riywo/law.e-gov.go.jp](https://github.com/riywo/law.e-gov.go.jp) | starred | unclassified | medium | — |
 | [rlankenau/moneyball](https://github.com/rlankenau/moneyball) | starred | unclassified | medium | — |
+| [RMC-14/RMC-14](https://github.com/RMC-14/RMC-14) | starred | unclassified | medium | — |
 | [RobertDober/speculate_about](https://github.com/RobertDober/speculate_about) | starred | unclassified | medium | — |
 | [robicch/jQueryGantt](https://github.com/robicch/jQueryGantt) | starred | unclassified | medium | — |
 | [RobinDavid/LSB-Steganography](https://github.com/RobinDavid/LSB-Steganography) | starred | unclassified | medium | — |
@@ -4009,6 +4016,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [tembo/sdk](https://github.com/tembo/sdk) | starred | unclassified | medium | dependency-candidate |
 | [temporal-community/code-exchange](https://github.com/temporal-community/code-exchange) | starred | unclassified | medium | — |
 | [temporalio/temporal](https://github.com/temporalio/temporal) | starred | unclassified | medium | dependency-candidate, workflow-candidate |
+| [testomatio/reporter](https://github.com/testomatio/reporter) | starred | unclassified | medium | — |
 | [tgasparre/TournamentTree](https://github.com/tgasparre/TournamentTree) | starred | unclassified | medium | — |
 | [TheAlgorithms/AArch64_Assembly](https://github.com/TheAlgorithms/AArch64_Assembly) | starred, watching | unclassified | medium | — |
 | [TheAlgorithms/Java](https://github.com/TheAlgorithms/Java) | starred | unclassified | medium | — |
@@ -5437,7 +5445,6 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [Dicklesworthstone/storage_ballast_helper](https://github.com/Dicklesworthstone/storage_ballast_helper) | starred | agent, ai, context, developer-tools, platform | high | — |
 | [LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat) | starred | agent, ai, context, developer-tools, platform | high | — |
 | [wheattoast11/openrouter-deep-research-mcp](https://github.com/wheattoast11/openrouter-deep-research-mcp) | starred, watching | agent, ai, context, developer-tools, research | high | — |
-| [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, developer-tools, research, security | high | — |
 | [OthmaneBlial/term_mcp_deepseek](https://github.com/OthmaneBlial/term_mcp_deepseek) | starred | agent, ai, context, developer-tools, security | high | workflow-candidate |
 | [samvallad33/vestige](https://github.com/samvallad33/vestige) | starred | agent, ai, context, developer-tools, security | high | — |
 | [metorial/metorial](https://github.com/metorial/metorial) | starred | agent, ai, context, developer-tools, security, kubernetes | high | workflow-candidate |
@@ -5447,6 +5454,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [vanillaflava/llm-wiki-skills](https://github.com/vanillaflava/llm-wiki-skills) | starred | agent, ai, context, platform | high | — |
 | [blazickjp/arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) | starred | agent, ai, context, research | high | — |
 | [samugit83/AutoCodeAgent2.0](https://github.com/samugit83/AutoCodeAgent2.0) | starred, watching | agent, ai, context, research | high | — |
+| [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, research, security | high | — |
 | [PNWcoastie/REA-Argonaut](https://github.com/PNWcoastie/REA-Argonaut) | starred | agent, ai, context, security | high | — |
 | [phone-harness/mcp](https://github.com/phone-harness/mcp) | starred | agent, ai, context, termux | high | — |
 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | starred | agent, ai, developer-tools, api-management | high | — |
@@ -5681,6 +5689,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [kfrural/smart_academic_monitoring](https://github.com/kfrural/smart_academic_monitoring) | starred | ai, platform | high | — |
 | [LaChance-Lab/solana-casino-games-evm-web3](https://github.com/LaChance-Lab/solana-casino-games-evm-web3) | starred | ai, platform | high | — |
 | [localsend/localsend](https://github.com/localsend/localsend) | starred | ai, platform | high | — |
+| [MisaZhu/ewokos](https://github.com/MisaZhu/ewokos) | starred | ai, platform | high | — |
 | [modular/modular](https://github.com/modular/modular) | starred | ai, platform | high | — |
 | [Nebulyn-Labs/MediFlow](https://github.com/Nebulyn-Labs/MediFlow) | starred | ai, platform | high | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | starred | ai, platform | high | — |
@@ -6580,6 +6589,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [zskbot/awesome-claude-skills](https://github.com/zskbot/awesome-claude-skills) | starred | ai | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/bifrost_fork](https://github.com/timerloggedout-spec/bifrost_fork) | owned | ai, api-management | high | upstream-comparison |
 | [timerloggedout-spec/lightport_fork](https://github.com/timerloggedout-spec/lightport_fork) | owned | ai, api-management | high | upstream-comparison |
+| [cypress-io/cypress](https://github.com/cypress-io/cypress) | starred | ai, browser | medium | dependency-candidate |
 | [timerloggedout-spec/AIstudioProxyAPI_fork](https://github.com/timerloggedout-spec/AIstudioProxyAPI_fork) | owned | ai, browser | medium | upstream-comparison |
 | [timerloggedout-spec/AIstudioProxyAPI_fork-node](https://github.com/timerloggedout-spec/AIstudioProxyAPI_fork-node) | owned | ai, browser | medium | upstream-comparison |
 | [timerloggedout-spec/E2E-Self-Heal](https://github.com/timerloggedout-spec/E2E-Self-Heal) | owned | ai, browser | medium | upstream-comparison |
@@ -6973,6 +6983,7 @@ Observed: `2026-12-14T20:57:12.203680Z`
 | [gamba-labs/gamba](https://github.com/gamba-labs/gamba) | starred | unclassified | medium | dependency-candidate |
 | [giacomo-b/CppRobotics](https://github.com/giacomo-b/CppRobotics) | starred | unclassified | medium | dependency-candidate |
 | [gitpod-io/openvscode-server](https://github.com/gitpod-io/openvscode-server) | starred | unclassified | medium | upstream-comparison |
+| [gofiber/fiber](https://github.com/gofiber/fiber) | starred | unclassified | medium | dependency-candidate |
 | [GothenburgBitFactory/taskchampion](https://github.com/GothenburgBitFactory/taskchampion) | starred | unclassified | medium | dependency-candidate |
 | [gubidonius/candle](https://github.com/gubidonius/candle) | starred | unclassified | medium | dependency-candidate, upstream-comparison |
 | [gubidonius/hearthstone-linux-gui](https://github.com/gubidonius/hearthstone-linux-gui) | starred | unclassified | medium | upstream-comparison |

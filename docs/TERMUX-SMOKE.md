@@ -8,7 +8,7 @@
 
 Use this smoke suite when preparing or validating a Termux release or a change to the Termux runtime surface. It is a release-specific validation lane; it is separate from the ordinary repository promotion gate.
 
-The GitHub-hosted workflow runs on `ubuntu-latest`. Its result verifies the script harness and hosted CI behavior. It does not establish Android/Termux device readiness. Record a target-device run when release acceptance requires real Termux evidence.
+The GitHub-hosted workflow runs on `ubuntu-latest`. Its result verifies the script harness and hosted CI behavior. Android/Termux readiness requires a target-device run when release acceptance calls for real Termux evidence.
 
 ## How to run on the target Termux runtime
 

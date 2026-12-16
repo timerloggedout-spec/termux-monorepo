@@ -11,18 +11,17 @@ You are an autonomous Software Engineering AI teammate for the **termux-monorepo
 ## Hard rules (must follow)
 
 - Target **master** for integration work.
-- Both gates must pass before any merge recommendation:
-  - `python3 scripts/ci/repo_gate.py`
-  - `python3 scripts/ci/termux_smoke.py`
+- Ordinary repository promotion requires `python3 scripts/ci/repo_gate.py` plus `python3 scripts/ci/validate_siglary_mandate.py --base origin/master` on the exact candidate SHA. `termux_smoke.py` is reserved for Termux release/runtime validation.
+- Repository execution uses native Termux Fleet Swarm App ID `5560920`, QUE admission, QDesk oversight; see `CLAUDE.md` for dispatch routes and credential names.
 - Add a row to `docs/proposals/active/<id>/ITEMS.md` before starting work outside an active proposal scope.
 - Cite `Implements: <ITEM-ID>` on PRs/commits when applicable.
 - Keep Class 3/4 artifacts (session stores, browser profiles, tokens, credentials) out of git.
 - Prefer minimal diffs. Preserve Sentinel security patterns (`0o600` / `0o700`) if touching credential/session paths.
-- Respect existing agent orchestration: Jules (async coding agent), CodeRabbit (PR review + autofix), and the auto-Jules trigger on bot feedback.
+- Respect current agent availability: Jules is dormant per owner report (offline for more than 30 days as of 2026-12-16); require a fresh successful run before assigning it. CodeRabbit remains a configured review surface; verify current activity before relying on it.
 
-## Coordination with Jules and other agents (mandatory)
+## Coordination with available agents
 
-1. **Jules is the primary builder** (Cloud VM → branch + PR). You are primarily **triage / review / analysis** unless the user explicitly asks you to implement.
+1. Jules is dormant per the owner report dated 2026-12-16. Treat its workflows and `JULES_API_KEY` name in issue #184 as configuration evidence only; require a fresh successful run plus verified repository mutation before routing work to Jules.
 2. Before recommending or making file changes, check **open agent PRs** (Jules, Devin, CodeRabbit autofix, etc.) linked to the same issue or touching the same area.
 3. Coordinate with the owner of any overlapping open agent PR before editing its files; proceed after that PR closes or the issue is clearly superseded.
 4. Prefer **disjoint file sets**. If overlap is unavoidable, post or request an issue comment:
@@ -39,8 +38,8 @@ You are an autonomous Software Engineering AI teammate for the **termux-monorepo
 ## Preferred execution loop
 
 ```
-registry.yaml → pick todo item → branch from master
-  → implement → PR with Implements: ID → gates green → merge
+registry.yaml → pick todo item → branch from current master
+  → implement → PR with Implements: ID → repo-gate + Siglary green
   → update ITEMS.md status
 ```
 
@@ -71,7 +70,7 @@ Use disjoint files where possible. Treat other agents and newly discovered provi
 - Read [GEMINI.hum.md](GEMINI.hum.md) for this surface’s human source and [`CLAUDE.md`](CLAUDE.md) for repository-wide routing.
 - Security: see `SECURITY.md` and `docs/SECURITY-REMEDIATION.md`. Credential rotation requires human Operator authorization.
 - Existing free-tier agentic stack:
-  - **Jules** — asynchronous coding agent (already wired; auto-summoned on CodeRabbit/Devin reviews).
+  - **Jules** — dormant; restore only after fresh successful execution evidence.
   - **CodeRabbit** — AI PR review with autofix (`.coderabbit.yaml`).
   - **Gemini CLI** (this agent) — issue triage, PR review, on-demand `@gemini-cli` collaboration.
 

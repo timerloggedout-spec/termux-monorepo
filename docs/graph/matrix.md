@@ -2,15 +2,15 @@
 
 > Canonical data: `workspace/llm_map/graph/edges.jsonl` + `graph-index.json`, derived by `scripts/graph/cross_plane_link.py` from the plane indexes. This is a view over existing planes, never a source of truth; signals are research signals, never adoption orders.
 
-Observed (repository index): `2026-12-09T17:59:45.174711Z` · Edges: **27551**
+Observed (repository index): `2026-12-16T15:26:44.870213Z` · Edges: **27765**
 
 ## Edges by type
 
-- **about_topic:** 13207
-- **in_domain:** 5695
-- **authored_by:** 4083
-- **starred:** 3563
-- **owned:** 823
+- **about_topic:** 13345
+- **in_domain:** 5728
+- **authored_by:** 4104
+- **starred:** 3578
+- **owned:** 830
 - **watching:** 129
 - **mentions_repo:** 20
 - **submitted_to:** 15

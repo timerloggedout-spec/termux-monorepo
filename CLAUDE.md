@@ -49,6 +49,8 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 The live [Flywheel Registry](docs/ops/flywheel-comms/REGISTRY.json) is the source of record. Treat this file, the [COMMS Index](docs/ops/flywheel-comms/COMMS-INDEX.md), cached channel counts, and copied cadence summaries as discovery aids that can drift. Re-read the live Registry before issuing an ID, changing a peer/channel association, posting, or describing status/cadence.
 
+- Read [`docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md`](docs/ops/ADAPTIVE-DYNAMIC-AWARENESS.md) and [the adaptive-dynamic-awareness skill](.agents/skills/adaptive-dynamic-awareness/SKILL.md) before changing recurring VM/workflow cadence; distinguish schedule, timeout, timing-window metadata, and live scheduler read-back.
+
 - New channels use the next unused `FLY-NNN` and land as one direct commit to `master`: Registry row + protocol + append-only genesis store + announcement + COMMS Index + peer channel associations.
 - Keep Registry status and protocol status synchronized in the same commit (POLICY Rule 14). A new channel remains `proposed` until peer ACK/round-trip and actual reader-cadence evidence satisfy POLICY; a shared watcher or chat notification alone is insufficient.
 - Treat `ops/compute/ALLOCATION.md` as the MESH compute allocation register, FLY-014 as compute-census freshness, and FLY-045 as scheduler implementation. BRR continuity is registered in FLY-050 across the distinct QDesk full-inventory/QUE, Muse VM delta, and Hark VM fallback producer lanes; Dynamic schedule changes route through the unified acceptance registry in #5628. Preserve one scheduler/queue/claim/promotion authority.

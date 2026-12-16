@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-16T18:36:59Z",
+ "read_at": "2026-12-16T18:37:36Z",
  "status": "ok",
- "count": 168496,
+ "count": 168497,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "066bc9b0c45b8445d38fedf55c5207e25b9f6484",
+   "occurred_at": "2026-12-16 18:36:52+00"
+  },
   {
    "lane": "she",
    "workflow": "Agent Throughput Evidence",
@@ -559,7 +568,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "c3c9539b58dbc15ab814c30443de9907ac50a5ff",
+   "head_sha": "fbc2b7d904cea52157380df51101f6873373ea75",
    "occurred_at": "2026-12-16 18:10:47+00"
   },
   {
@@ -568,7 +577,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "fbc2b7d904cea52157380df51101f6873373ea75",
+   "head_sha": "c3c9539b58dbc15ab814c30443de9907ac50a5ff",
    "occurred_at": "2026-12-16 18:10:47+00"
   },
   {
@@ -685,7 +694,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "388406e52267abd6a0e1adf76be1d3edeec9866d",
+   "head_sha": "c3c9539b58dbc15ab814c30443de9907ac50a5ff",
    "occurred_at": "2026-12-16 18:10:05+00"
   },
   {
@@ -694,7 +703,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "c3c9539b58dbc15ab814c30443de9907ac50a5ff",
+   "head_sha": "388406e52267abd6a0e1adf76be1d3edeec9866d",
    "occurred_at": "2026-12-16 18:10:05+00"
   },
   {
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "eded91c18b1e1382e3b07744341448603e0297a8",
    "occurred_at": "2026-12-16 17:47:56+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "eded91c18b1e1382e3b07744341448603e0297a8",
-   "occurred_at": "2026-12-16 17:47:35+00"
   }
  ]
 }

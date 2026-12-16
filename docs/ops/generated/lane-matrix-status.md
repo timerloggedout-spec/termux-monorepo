@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-16T11:58:36Z)
+# Lane matrix status (2026-12-16T12:00:16Z)
 
-- Master: `77ffbcf6a295c35a0b7cc32f245dbda51ce0be89`
+- Master: `d23eeaf4f0628d29c74805620cf39d88ef567d07`
 - Open PRs: **652**
 - Oldest: #47 (132.84d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -39,19 +39,19 @@
 | #684 | 86.73 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 84.18 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
 | #969 | 76.09 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
-| #990 | 75.22 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
+| #990 | 75.23 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 73.96 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 58.11 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
-| #1441 | 56.17 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
+| #1441 | 56.18 | CANDIDATE | state:unknown | feat(triage): reconcile official quota before disp |
 | #1469 | 55.95 | CANDIDATE | state:unknown | test(observatory): restore upstream provenance PR  |
 | #1495 | 55.4 | CANDIDATE | state:unknown | feat(quota): full mappings, GitHub safeguards and  |
-| #1513 | 55.15 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
+| #1513 | 55.16 | CANDIDATE | state:unknown | test(observatory): verify Gravitee fork upstream i |
 | #1515 | 55.15 | CANDIDATE | state:unknown | feat(ates): correlate Phase C run and event eviden |
 | #1516 | 55.15 | CANDIDATE | state:unknown | feat(orchestration): add deterministic DAG referen |
 | #1531 | 55.14 | CANDIDATE | state:unknown | docs: propose Research integration and paper-walle |
 | #1537 | 55.12 | CANDIDATE | state:unknown | docs(ops): direct CLI Termux SSH via self-healing  |
 | #1541 | 55.01 | CANDIDATE | state:unknown | feat: implement THUB-017 Research and existing MSM |
-| #1557 | 54.45 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
+| #1557 | 54.46 | CANDIDATE | state:unknown | ops(actions): hybrid lag-as-notice Tailscale + con |
 | #1614 | 53.37 | CANDIDATE | state:unknown | ops(actions): matrix continuation + plan scheduled |
 | #1616 | 53.37 | CANDIDATE | state:unknown | docs(flywheel): add capability overlap audit |
 | #1617 | 53.36 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |

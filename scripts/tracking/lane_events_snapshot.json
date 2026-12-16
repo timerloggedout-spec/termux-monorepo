@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-16T00:24:38Z",
+ "read_at": "2026-12-16T00:25:20Z",
  "status": "ok",
- "count": 166063,
+ "count": 166065,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "44402b5d0ee2a127981144ae6a5ad4ef889aca0b",
+   "occurred_at": "2026-12-16 00:24:40+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "44402b5d0ee2a127981144ae6a5ad4ef889aca0b",
+   "occurred_at": "2026-12-16 00:24:15+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -168,7 +186,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -177,7 +195,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -820,7 +838,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "dabddf0a83659676db94d59381ad71c4362fbabc",
+   "head_sha": "c84fe85e3a53d1538d39f5e2912d8efb5f394bd9",
    "occurred_at": "2026-12-15 23:39:31+00"
   },
   {
@@ -829,7 +847,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "c84fe85e3a53d1538d39f5e2912d8efb5f394bd9",
+   "head_sha": "dabddf0a83659676db94d59381ad71c4362fbabc",
    "occurred_at": "2026-12-15 23:39:31+00"
   },
   {
@@ -1072,6 +1090,15 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
+   "head_sha": "f03af6176d92daba2a3df070d897110d4ea4e0f8",
+   "occurred_at": "2026-12-15 23:30:41+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
    "head_sha": "cb261a339f451ab2be4cb729411cc2af669dd675",
    "occurred_at": "2026-12-15 23:30:41+00"
   },
@@ -1082,7 +1109,7 @@
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "f03af6176d92daba2a3df070d897110d4ea4e0f8",
-   "occurred_at": "2026-12-15 23:30:41+00"
+   "occurred_at": "2026-12-15 23:30:22+00"
   },
   {
    "lane": "she",
@@ -1091,15 +1118,6 @@
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "7b7f95ca56e732219449b9e279fdc5c411a04ff6",
-   "occurred_at": "2026-12-15 23:30:22+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "f03af6176d92daba2a3df070d897110d4ea4e0f8",
    "occurred_at": "2026-12-15 23:30:22+00"
   },
   {
@@ -1536,7 +1554,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1545,7 +1563,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "dd820b967e0b184adc8d543b60e740e529893aa6",
    "occurred_at": "2026-12-15 22:51:19+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "5effdcd47643325fee1fd67120740ab1761b69b2",
-   "occurred_at": "2026-12-15 22:50:38+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "d9c0488551dbcc7d68a4a3bf0c6b598073be098b",
-   "occurred_at": "2026-12-15 22:50:32+00"
   }
  ]
 }

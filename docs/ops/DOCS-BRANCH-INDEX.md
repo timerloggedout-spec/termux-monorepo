@@ -2,10 +2,10 @@
 
 Automated inventory of remote `docs/*` (and `docs-lane-*`) branches for navigation and amendment tracking. Policy: debate lanes stay until promoted; master holds pointers — see `docs/CONSENSUS.md` §10 and #175.
 
-**Generated:** `2026-12-13T21:35:02Z` UTC  
+**Generated:** `2026-12-16T17:15:02Z` UTC  
 **Generator:** `scripts/ops/generate_docs_branch_index.py`  
 **Repo:** `timerloggedout-spec/termux-monorepo`  
-**Count:** 349 docs-lane branch(es)
+**Count:** 351 docs-lane branch(es)
 
 Do **not** hand-edit the generated table below. Amend via PR or registry.
 
@@ -18,7 +18,7 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/4n0n-branding-perception-2026-10-28`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/4n0n-branding-perception-2026-10-28) | `f0a35f40d104` | — | — | orphan lane |
 | [`docs/ace-gcp-item-correction`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ace-gcp-item-correction) | `b3f81aab6832` | — | — | orphan lane |
 | [`docs/actions-architecture-evolution-20261122`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/actions-architecture-evolution-20261122) | `a524f6b21e76` | [#5776](https://github.com/timerloggedout-spec/termux-monorepo/pull/5776)→`master` (draft) | — | PR without registry link |
-| [`docs/adaptive-dynamic-awareness-ctf-learnings`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-dynamic-awareness-ctf-learnings) | `0381a7d26691` | [#6076](https://github.com/timerloggedout-spec/termux-monorepo/pull/6076)→`master` | — | PR without registry link |
+| [`docs/adaptive-dynamic-awareness-ctf-learnings`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-dynamic-awareness-ctf-learnings) | `0fd3d04bd591` | [#6076](https://github.com/timerloggedout-spec/termux-monorepo/pull/6076)→`master` | — | PR without registry link |
 | [`docs/adaptive-wait-session-2026-11-06`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/adaptive-wait-session-2026-11-06) | `6ece95a1c3bd` | — | — | orphan lane |
 | [`docs/admin-internal-metrics-amendment`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/admin-internal-metrics-amendment) | `abf025d26fb5` | — | — | orphan lane |
 | [`docs/admin-internal-metrics-amendment-2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/admin-internal-metrics-amendment-2) | `6f79f417de98` | — | — | orphan lane |
@@ -134,6 +134,8 @@ Do **not** hand-edit the generated table below. Amend via PR or registry.
 | [`docs/dup-crossrefs-deployment-ctxindex`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/dup-crossrefs-deployment-ctxindex) | `b37f02ca672e` | — | — | orphan lane |
 | [`docs/dup-stub-foresight-foss`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/dup-stub-foresight-foss) | `33d9ac8a1a28` | — | — | orphan lane |
 | [`docs/ereader-scoping-spec`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/ereader-scoping-spec) | `fd129f73596c` | — | — | orphan lane |
+| [`docs/execution-contract-realignment-20261216`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/execution-contract-realignment-20261216) | `1ecac18c4be7` | — | — | orphan lane |
+| [`docs/execution-contract-realignment-20261216-v2`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/execution-contract-realignment-20261216-v2) | `ab3c860d2574` | [#6125](https://github.com/timerloggedout-spec/termux-monorepo/pull/6125)→`master` | — | PR without registry link |
 | [`docs/fail-closed-image-pipeline-rebased`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/fail-closed-image-pipeline-rebased) | `738974c47a22` | — | — | orphan lane |
 | [`docs/findings-register-20261103`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/findings-register-20261103) | `f689161c3791` | — | — | orphan lane |
 | [`docs/flywheel-access-amendment`](https://github.com/timerloggedout-spec/termux-monorepo/tree/docs/flywheel-access-amendment) | `90b153adfa48` | [#5878](https://github.com/timerloggedout-spec/termux-monorepo/pull/5878)→`master` | — | PR without registry link |

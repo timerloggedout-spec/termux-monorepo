@@ -16,7 +16,7 @@ python3 scripts/ci/validate_siglary_mandate.py --base origin/master
 Workflow: `.github/workflows/repo-gate.yml`
 Required check: `hygiene + portability gate`
 
-The repository gate includes the Siglary mandate tests, paired-agent document parity, index-scope checks, syntax/security checks, and the repository's ratchet contracts. Promotion evidence binds to the immutable candidate SHA. A green aggregate rollup or a check from another SHA does not substitute for this evidence.
+The repository gate includes the Siglary mandate tests, paired-agent document parity, index-scope checks, syntax/security checks, and the repository's ratchet contracts. Promotion evidence binds to the immutable candidate SHA. Promotion evidence binds to the immutable candidate SHA; aggregate rollups and checks from other SHAs remain supplemental.
 
 ## Termux release/runtime validation
 

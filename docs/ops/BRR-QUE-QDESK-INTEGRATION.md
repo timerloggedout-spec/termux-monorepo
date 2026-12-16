@@ -6,6 +6,15 @@ Branch Reconciliation Registry (BRR) is an observer and intake producer inside t
 
 The existing \`.github/workflows/qdesk-self-repair.yml\` three-hour cycle is the sole recurring execution owner. It builds the complete BRR inventory, passes the JSON snapshot to QUE intake, and retains the report as a 90-day Actions artifact. The standalone BRR workflow is CI-only: it validates code on relevant pushes and pull requests, with no schedule or manual dispatch.
 
+
+## MESH compute allocation + adaptive continuity
+
+BRR is registered in the MESH compute allocation at `ops/compute/ALLOCATION.md`: Muse VM is the primary producer host and Hark VM is the secondary continuity host. The current VM producer is API-compare-delta; the local-clone/local-Git and branch-range split route was retired by the 2026-11-26 owner order.
+
+The existing `.github/workflows/qdesk-self-repair.yml` remains the sole recurring BRR invocation (current schedule: `41 */3 * * *`, every three hours). This is the configured baseline, not proof that the Dynamic scheduler is live. Dynamic decisions use source SHA/watermark freshness, queue depth, prior outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Any cadence mutation is accepted through the unified registry in #5628 and the named scheduler design lane FLY-045; BRR owns no second cron or scheduler.
+
+FLY-050 `brr-adaptive-continuity` is the append-only coordination surface. Emit separate `run_receipt` and `skip_receipt` events per producer lane. Acceptance requires scheduler/workflow read-back, current source SHA and watermark, regression evidence, and a comparable 24-hour BRR × repo-export parity window. Effective Dynamic mode, live scheduler revision, last/next run, per-lane receipts, and parity remain pending evidence.
+
 ## Siglary DO Statements
 
 ### DO-01 — Observe all branches

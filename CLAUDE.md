@@ -44,6 +44,16 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 - Route browser-extension ∧ `userScript` UI/UX development-lane evidence through proposed [FLY-048 — UI Surface Browser Add-ons](docs/ops/flywheel-comms/channels/ui-surface-browser-addons.md). Keep browser-extension surfaces separate from userscript manager/page-context injection; mark support/compatibility UNKNOWN until code ∨ runtime evidence verifies each claim. Keep FLY-046 for general architecture ∧ documented user-interaction lanes.
 
+
+## Flywheel Registry — caution of drift
+
+The live [Flywheel Registry](docs/ops/flywheel-comms/REGISTRY.json) is the source of record. Treat this file, the [COMMS Index](docs/ops/flywheel-comms/COMMS-INDEX.md), cached channel counts, and copied cadence summaries as discovery aids that can drift. Re-read the live Registry before issuing an ID, changing a peer/channel association, posting, or describing status/cadence.
+
+- New channels use the next unused `FLY-NNN` and land as one direct commit to `master`: Registry row + protocol + append-only genesis store + announcement + COMMS Index + peer channel associations.
+- Keep Registry status and protocol status synchronized in the same commit (POLICY Rule 14). A new channel remains `proposed` until peer ACK/round-trip and actual reader-cadence evidence satisfy POLICY; a shared watcher or chat notification alone is insufficient.
+- Treat `ops/compute/ALLOCATION.md` as the MESH compute allocation register, FLY-014 as compute-census freshness, and FLY-045 as scheduler implementation. BRR continuity is registered in FLY-050 and remains inside the existing QDesk self-repair execution owner; Dynamic schedule changes route through the unified acceptance registry in #5628. Preserve one scheduler/queue/claim/promotion authority.
+- Current BRR route: Muse VM primary, Hark VM continuity host; API-compare-delta is the current producer. Keep local-Git validation, live Dynamic read-back, and 24-hour parity as separate evidence states.
+
 ## Execution contract
 
 - Target `master` for integration work; use `master-staging` when the active lane names it.

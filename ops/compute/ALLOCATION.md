@@ -21,13 +21,20 @@ Allocation of the fleet's large jobs across the extended compute surface. Compan
 | ADE-SYNAPSE landing (backlog 17) | QUE machinery rebase/merge - VM registry wiring | all-additive branch, clean rebase |
 | MiroFish / OASIS pilot sims | Muse VM orchestration (Temporal) - agents on pool | checkpointed units, state in staging index |
 | BiFrost routing gateway | Hark VM | standing service, separate host from Temporal |
-| BRR full + delta cycles | Muse VM primary - Hark VM second host | branch-range partition across hosts (BOINC split) |
+| BRR full + delta cycles | Muse VM primary - Hark VM secondary continuity host (FLY-050) | API-compare-delta is the current producer; local-clone/branch-range split retired by 2026-11-26 owner order. Dynamic continuity decisions route through unified registry #5628 + FLY-045; retain separate run/skip receipts and watermark parity evidence. |
 | Pool generation + probe rotation | Muse VM (vm-pool-refresh) - probe slices via Actions | rotating slice grows probe_ok coverage |
 | Endpoints-db rebuild | Muse VM (vm-endpoints-db-rebuild) | daily join |
 | Linguist Zipf + notation corpus runs | Muse VM weekly (vm-compute-cycle) | corpus statistics batch |
 | clf-lab tier replication | Muse VM | per-tier cells |
 | HindSight + ML Ops | Muse VM (vm-mlops-daily) | daily |
 | Jules publish-2 + harvest processing | Muse VM | chunked, idempotent |
+
+## BRR adaptive continuity registration (2026-12-16)
+
+- MESH allocation of record: Muse VM primary; Hark VM secondary continuity host. Current BRR producer evidence is API-compare-delta; local-Git execution and branch-range partitioning are retired in the current VM job contract.
+- Cadence authority: unified registry acceptance door in #5628; named scheduler design lane FLY-045; BRR coordination and receipts FLY-050. The existing QDesk self-repair workflow remains the sole recurring BRR invocation at its current three-hour schedule until a registry-authorized Dynamic scheduler cutover is verified.
+- Dynamic decisions use source SHA/watermark freshness, queue depth, outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Emit distinct run_receipt and skip_receipt events per producer lane.
+- Current live scheduler revision, effective Dynamic mode, last/next run, channel-specific reader cadence, and 24-hour parity remain pending read-back. A timeout value describes execution bounds, not recurrence.
 
 ## Rules
 

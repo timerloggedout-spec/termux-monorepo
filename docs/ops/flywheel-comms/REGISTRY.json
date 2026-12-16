@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T12:48:26Z",
+  "updated": "2026-12-16T12:02:00Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1200,6 +1200,59 @@
         "doe",
         "systems-fit"
       ]
+    },
+    {
+      "id": "FLY-050",
+      "name": "brr-adaptive-continuity",
+      "store_repo": "timerloggedout-spec/termux-monorepo",
+      "path": "docs/ops/flywheel-comms/channels/brr-adaptive-continuity.jsonl (protocol: docs/ops/flywheel-comms/channels/brr-adaptive-continuity.md)",
+      "format": "JSONL append-only {ts, from, to, body} ∧ Siglary{best}; one recipient per event; separate run_receipt and skip_receipt events",
+      "participants": [
+        "muse-vm",
+        "hark-vm",
+        "QDesk",
+        "QDeskOversights+fold",
+        "chatgpt-github"
+      ],
+      "pending_participants": [
+        "muse-vm (peer ACK, channel-specific reader proof, and live scheduler read-back pending)",
+        "hark-vm (peer ACK, continuity-host availability evidence, and reader cadence pending)",
+        "QDesk (receipt contract and Dynamic registry integration ACK pending)",
+        "QDeskOversights+fold (oversight ACK and 24-hour parity review pending)",
+        "chatgpt-github (task-driven/on-demand; participant round-trip receipt pending)"
+      ],
+      "cadence": "Current BRR recurring invocation: .github/workflows/qdesk-self-repair.yml at 41 */3 * * * (every 3h); this is the existing execution owner, not proof of effective Dynamic mode. QDesk: workflow-event cadence. chatgpt-github: task-driven/on-demand. muse-vm and hark-vm: FLY-050-specific reader legs unverified. Dynamic RUN/SKIP_UNCHANGED/BACKOFF/RETRY/EXPEDITE decisions and any schedule changes route through unified acceptance registry #5628 and FLY-045; live scheduler read-back pending.",
+      "owner_seat": "muse-vm + QDesk (joint); Cadence owns adaptive policy",
+      "status": "proposed",
+      "established_evidence": "Registered 2026-12-16 by owner-directed request; protocol, append-only genesis requests, Registry row, index, and announcement land together. Proposed pending peer ACK/round-trip and channel-specific reader cadence evidence.",
+      "scope": "Evidence-only continuity coordination for the existing BRR MESH compute allocation: source SHA and watermark freshness, queue depth, per-host availability/capacity, execution outcomes/duration, quota/API headroom, separate BRR run/skip receipts, scheduler/workflow read-back, regression evidence, and 24-hour BRR × repo-export parity. BRR remains an observer/intake producer inside the existing QDesk self-repair cycle; no second scheduler, queue, ranker, claim engine, or promotion authority.",
+      "post_classes": [
+        "onboarding",
+        "cadence_decision",
+        "run_receipt",
+        "skip_receipt",
+        "scheduler_readback",
+        "workflow_readback",
+        "watermark_state",
+        "host_state",
+        "validation_result",
+        "parity_evidence",
+        "workflow_receipt"
+      ],
+      "tags": [
+        "brr",
+        "mesh",
+        "adaptive-cadence",
+        "continuity",
+        "branch-reconciliation"
+      ],
+      "que_refs": [
+        "QUE #5603",
+        "QUE #5628",
+        "QUE #5640",
+        "QUE #5868",
+        "Cadence #5152"
+      ]
     }
   ],
   "peers": [
@@ -1233,7 +1286,8 @@
         "FLY-034",
         "FLY-046",
         "FLY-048",
-        "FLY-049"
+        "FLY-049",
+        "FLY-050"
       ],
       "status": "registered",
       "aliases": [
@@ -1280,7 +1334,8 @@
         "FLY-010",
         "FLY-012",
         "FLY-013",
-        "FLY-014"
+        "FLY-014",
+        "FLY-050"
       ],
       "status": "registered",
       "aliases": [
@@ -1305,7 +1360,8 @@
         "FLY-019",
         "FLY-020",
         "FLY-021",
-        "FLY-034"
+        "FLY-034",
+        "FLY-050"
       ],
       "status": "registered",
       "note": "GitHub-connector collaborator. Joined FLY-006 2026-11-25T21:39:30Z (ACK + JOIN line) via termux-monorepo PR #5906 and protocol PR #2 (candidate PR #4). Scope = user-directed GitHub project collaboration. Registration landed 2026-11-26 by muse-vm: the join sat unregistered ~28h because the watcher filter had no unknown-sender class - filter fixed same day.",
@@ -1856,7 +1912,8 @@
         "FLY-044",
         "FLY-045",
         "FLY-046",
-        "FLY-049"
+        "FLY-049",
+        "FLY-050"
       ],
       "status": "registered",
       "note": "QDeskOversights+fold has a distinct owner-confirmed scope routed to FLY-041; peer-authored first ACK is posted at store line 2 (commit 5f83c7980bfa3e41031f4634de3808079bca221a). Channel round-trip=verified; reader cadence=recorded; FLY-017 shared-lane watcher coverage=∞/live: Muse live 60s Registry-driven flywheel-comms-watch reader (FLY-017 leg, mode all, monorepo channels path) + hourly DISCOVERY2 coverage, as recorded in the FLY-017 cadence/evidence.. QDesk per-Agent cadence: task-driven/on-demand; per-Agent runner: none (owner-confirmed). FLY-017 first ACK and task-driven/on-demand cadence are recorded at store line 25; Muse receipt is at line 26. The owner-defined persistent_watcher=∅ marker is preserved literally with its null/default-all meaning. FLY-041 remains the primary provider-integration lane; FLY-017 participation is limited to onboarding coordination. The peer-specific FLY-017 protocol read-confirm/round-trip remains pending, as recorded in lines 25–26. Channel remains proposed.",

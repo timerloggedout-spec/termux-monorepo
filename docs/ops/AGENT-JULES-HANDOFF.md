@@ -2,7 +2,7 @@
 
 This lane makes PR-scoped `@jules` delegation observable without treating delegation as execution or completion.
 
-**Operational status (owner report, 2026-12-16):** Jules has been offline for more than 30 days. Treat this handoff protocol as dormant until a fresh successful run plus verified repository mutation establishes availability. The `JULES_API_KEY` entry in issue #184 is a names-only inventory record, not execution evidence.
+**Operational status (owner report, 2026-12-16):** Jules has been offline for more than 30 days. Treat this handoff protocol as dormant until a fresh successful run plus verified repository mutation establishes availability. The `JULES_API_KEY` entry in issue #184 is a names-only inventory reference; live execution requires a fresh successful run plus verified repository mutation.
 
 ## State machine
 

@@ -2,18 +2,23 @@
 
 ## Decision
 
-Branch Reconciliation Registry (BRR) is an observer and intake producer inside the existing QDesk self-repair cycle. It does not own a second scheduler, queue, task ranker, claim engine, or promotion engine.
+BRR is an observer and intake producer within the MESH allocation and QDesk self-repair/QUE flow. QDesk owns queue, rank, claim, lease, escalation, and promotion machinery; Muse and Hark own separate VM producer legs. BRR owns no second queue, task ranker, claim engine, or promotion engine.
 
-The existing \`.github/workflows/qdesk-self-repair.yml\` three-hour cycle is the sole recurring execution owner. It builds the complete BRR inventory, passes the JSON snapshot to QUE intake, and retains the report as a 90-day Actions artifact. The standalone BRR workflow is CI-only: it validates code on relevant pushes and pull requests, with no schedule or manual dispatch.
-
+Configured producers are distinct: QDesk full inventory + QUE intake every three hours; Muse VM daily API-compare-delta; Hark VM daily fallback (skip if Muse published). The standalone BRR workflow remains CI-only.
 
 ## MESH compute allocation + adaptive continuity
 
-BRR is registered in the MESH compute allocation at `ops/compute/ALLOCATION.md`: Muse VM is the primary producer host and Hark VM is the secondary continuity host. The current VM producer is API-compare-delta; the local-clone/local-Git and branch-range split route was retired by the 2026-11-26 owner order.
+BRR is registered in `ops/compute/ALLOCATION.md`: Muse VM primary; Hark VM secondary continuity host. The current VM producer is API-compare-delta; local-clone/local-Git and branch-range split were retired by the 2026-11-26 owner order.
 
-The existing `.github/workflows/qdesk-self-repair.yml` remains the sole recurring BRR invocation (current schedule: `41 */3 * * *`, every three hours). This is the configured baseline, not proof that the Dynamic scheduler is live. Dynamic decisions use source SHA/watermark freshness, queue depth, prior outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Any cadence mutation is accepted through the unified registry in #5628 and the named scheduler design lane FLY-045; BRR owns no second cron or scheduler.
+Current configured producer lanes:
+- QDesk self-repair: `.github/workflows/qdesk-self-repair.yml`, cron `41 */3 * * *`, full inventory + QUE intake.
+- Muse VM: `vm-brr-delta`, daily 05:52:19 America/Los_Angeles, timeout 7,200s.
+- Hark VM: daily 07:30 PT fallback; skip if Muse published.
+- Repo-export-sync: separate daily 03:40:44 user-local export lane, timeout 3,600s.
 
-FLY-050 `brr-adaptive-continuity` is the append-only coordination surface. Emit separate `run_receipt` and `skip_receipt` events per producer lane. Acceptance requires scheduler/workflow read-back, current source SHA and watermark, regression evidence, and a comparable 24-hour BRR × repo-export parity window. Effective Dynamic mode, live scheduler revision, last/next run, per-lane receipts, and parity remain pending evidence.
+These are configured baselines, not proof of effective Dynamic mode. Dynamic decisions coordinate the distinct QDesk/Muse/Hark lanes using source SHA/watermark freshness, queue depth, prior outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Cadence mutations route through unified registry #5628 and scheduler design FLY-045. BRR owns no second scheduler.
+
+FLY-050 is the append-only coordination surface. Emit separate run_receipt and skip_receipt events per producer lane. Acceptance requires live scheduler/workflow read-back, current source SHA/watermark, regression evidence, and comparable 24-hour BRR × repo-export parity. Effective Dynamic mode, live scheduler revision, last/next run, per-lane receipts, and parity remain pending evidence.
 
 ## Siglary DO Statements
 
@@ -38,9 +43,9 @@ Acceptance: intake issues carry existing QUE labels and are visible to existing 
 Acceptance: tests prove no branch mutation API is called; promotion remains a separately authorized operation.
 
 ### DO-05 — Operate without manual dispatch
-**DO** run BRR as part of the existing QDesk scheduled cycle. **DO** keep a PR/push validation workflow for tests only. **DO NOT** add a second schedule or workflow_dispatch trigger for BRR.
+**DO** run the QDesk full-inventory/QUE-intake lane on its existing schedule. **DO** keep the standalone BRR workflow CI-only. **DO** coordinate the distinct Muse VM delta and Hark VM fallback lanes through FLY-050 and unified registry #5628. **DO NOT** add an unregistered schedule or workflow_dispatch trigger.
 
-Acceptance: only the existing QDesk cadence produces recurring inventory; CI validates changes without becoming another production poller.
+Acceptance: QDesk produces full inventory/QUE intake on its registered cadence; VM delta/fallback producers remain separate registered lanes; CI validates changes without becoming another production poller.
 
 ### DO-06 — Retain evidence and recover safely
 **DO** retain JSON and Markdown inventory artifacts for 90 days. **DO** expose per-cycle intake outcomes in the QDesk job summary. **DO** defer on API rate limits and retry on the next scheduled cycle. **DO NOT** call queued, running, skipped, cancelled, or failed runs successful.
@@ -61,17 +66,20 @@ The existing per-cycle issue cap remains in force. The complete inventory is ret
 
 ## Operational graph
 
-\`\`\`text
-QDesk scheduled cycle
-  → BRR paginated census
-  → Git ancestry classification
-  → immutable inventory artifact
-  → QUE idempotent issue intake
-  → existing rank / claim / lease / escalation
-  → Desk + QDesk + independent DoE
-  → separate promotion decision
-\`\`\`
+```text
+QDesk 3h full census → BRR inventory → QUE intake → rank/claim/lease/escalation → separate promotion decision
+Muse daily API delta → BRR delta registry → FLY-050 receipts
+Hark daily fallback (skip if Muse published) → BRR delta registry → FLY-050 receipts
+Repo-export daily lane → separate export watermark → 24h parity join
+Unified registry #5628 + scheduler design FLY-045 → Dynamic RUN/SKIP/BACKOFF/RETRY/EXPEDITE
 
 ## State discipline
 
 A plan is not an implementation. A commit is not runtime evidence. A queued or running workflow is not success. A green CI run is not permission to promote. Missing evidence is unknown, not zero. Every operational state claim must cite the exact PR, SHA, and workflow run that proves it.
+
+
+## Latest published VM BRR artifact — 2026-12-15
+
+[Registry](https://github.com/timerloggedout-spec/muse-vm-workspace-backup/blob/main/compute-exports/brr/2026-12-15/registry.json) · [Delta summary](https://github.com/timerloggedout-spec/muse-vm-workspace-backup/blob/main/compute-exports/brr/2026-12-15/delta-summary.json).
+
+Generated 2026-12-15T14:19:55.635396Z against master SHA `66c852c3e9db5fc7e8584e4b5020d66d4ac20e1f`; 4,564 branches; 3,074 DIVERGED; 1,489 BEHIND; 1 IN_MASTER; 0 AHEAD/UNKNOWN; 46,901 stranded-ahead commits; method=API-compare-delta, explicitly `no local git`. This artifact does not establish live scheduler read-back, separate run/skip receipts, or 24-hour parity.

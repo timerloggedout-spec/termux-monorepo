@@ -27,3 +27,10 @@ Register BRR continuity scheduling in the MESH compute allocation and provide on
 Separate `run_receipt` and `skip_receipt` for BRR and repo-export lanes; scheduler IDs/revision/effective mode; last/next run and timezone; workflow/config read-back; source SHA/watermark; host state; regression results; and a comparable 24-hour parity window.
 
 **Protocol:** [FLY-050](../channels/brr-adaptive-continuity.md) · **Store:** [append-only JSONL](../channels/brr-adaptive-continuity.jsonl) · **Issues:** [#5603](https://github.com/timerloggedout-spec/termux-monorepo/issues/5603) · [#5628](https://github.com/timerloggedout-spec/termux-monorepo/issues/5628) · [#5640](https://github.com/timerloggedout-spec/termux-monorepo/issues/5640) · [#5868](https://github.com/timerloggedout-spec/termux-monorepo/issues/5868) · **Cadence ledger:** [#5152](https://github.com/timerloggedout-spec/termux-monorepo/issues/5152)
+
+
+## Evidence addendum — 2026-12-16
+
+Configured BRR producers: QDesk self-repair every three hours (full inventory + QUE intake), Muse VM daily 05:52:19 PT (API delta), and Hark VM daily 07:30 PT fallback (skip if Muse published). Repo-export-sync is a separate daily export lane. Effective Dynamic mode and live scheduler read-back remain pending.
+
+Latest published BRR snapshot: [2026-12-15 registry](https://github.com/timerloggedout-spec/muse-vm-workspace-backup/blob/main/compute-exports/brr/2026-12-15/registry.json) · [delta summary](https://github.com/timerloggedout-spec/muse-vm-workspace-backup/blob/main/compute-exports/brr/2026-12-15/delta-summary.json). Generated 2026-12-15T14:19:55.635396Z against master SHA `66c852c3e9db5fc7e8584e4b5020d66d4ac20e1f`; 4,564 branches; 3,074 DIVERGED; 1,489 BEHIND; 1 IN_MASTER; 0 AHEAD/UNKNOWN; 46,901 stranded-ahead commits; method=API-compare-delta, explicitly `no local git`.

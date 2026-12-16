@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T12:02:00Z",
+  "updated": "2026-12-16T12:10:00Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -1221,10 +1221,10 @@
         "QDeskOversights+fold (oversight ACK and 24-hour parity review pending)",
         "chatgpt-github (task-driven/on-demand; participant round-trip receipt pending)"
       ],
-      "cadence": "Current BRR recurring invocation: .github/workflows/qdesk-self-repair.yml at 41 */3 * * * (every 3h); this is the existing execution owner, not proof of effective Dynamic mode. QDesk: workflow-event cadence. chatgpt-github: task-driven/on-demand. muse-vm and hark-vm: FLY-050-specific reader legs unverified. Dynamic RUN/SKIP_UNCHANGED/BACKOFF/RETRY/EXPEDITE decisions and any schedule changes route through unified acceptance registry #5628 and FLY-045; live scheduler read-back pending.",
+      "cadence": "Current distinct BRR producers: QDesk self-repair every 3h (full inventory + QUE intake); Muse VM `vm-brr-delta` daily 05:52:19 America/Los_Angeles (timeout 7,200s; API-compare-delta); Hark VM fallback daily 07:30 PT (skip if Muse published); repo-export-sync separate daily 03:40:44 user-local (timeout 3,600s). These are configured baselines, not proof of effective Dynamic mode. chatgpt-github and QDeskOversights+fold are task-driven/on-demand; FLY-050-specific watcher legs remain unverified. Dynamic decisions and schedule changes route through unified registry #5628 + FLY-045; live scheduler read-back pending.",
       "owner_seat": "muse-vm + QDesk (joint); Cadence owns adaptive policy",
       "status": "proposed",
-      "established_evidence": "Registered 2026-12-16 by owner-directed request; protocol, append-only genesis requests, Registry row, index, and announcement land together. Proposed pending peer ACK/round-trip and channel-specific reader cadence evidence.",
+      "established_evidence": "Registered 2026-12-16 by owner-directed request; protocol, append-only genesis requests, Registry row, index, and announcement landed together. Proposed pending peer ACK/round-trip and channel-specific reader cadence evidence. Evidence addendum records 2026-12-15 API-compare-delta snapshot and configured QDesk/Muse/Hark producer lanes.",
       "scope": "Evidence-only continuity coordination for the existing BRR MESH compute allocation: source SHA and watermark freshness, queue depth, per-host availability/capacity, execution outcomes/duration, quota/API headroom, separate BRR run/skip receipts, scheduler/workflow read-back, regression evidence, and 24-hour BRR × repo-export parity. BRR remains an observer/intake producer inside the existing QDesk self-repair cycle; no second scheduler, queue, ranker, claim engine, or promotion authority.",
       "post_classes": [
         "onboarding",

@@ -15,16 +15,17 @@
 
 BRR continuity coordination across the existing MESH allocation: source SHA and watermark freshness, queue depth, host availability/capacity, execution outcome/duration, quota/API headroom, separate run/skip receipts, scheduler/workflow read-back, regression evidence, and 24-hour BRR × repo-export parity.
 
-BRR remains an observer and intake producer inside the existing QDesk self-repair cycle. The channel adds coordination and evidence; it adds no scheduler, queue, ranker, claim engine, or promotion authority.
+BRR remains an observer and intake producer across the existing QDesk, Muse VM, and Hark VM lanes. The channel adds coordination and evidence; it adds no scheduler, queue, ranker, claim engine, or promotion authority.
 
 ## Compute and cadence authority
 
-- MESH allocation of record: `ops/compute/ALLOCATION.md` — Muse VM primary; Hark VM secondary continuity host.
-- Current BRR producer: API-compare-delta. The local-clone/local-Git and branch-range split route was retired by the 2026-11-26 VM owner order.
-- Current recurring invocation: `.github/workflows/qdesk-self-repair.yml`, cron `41 */3 * * *` (every three hours). This remains the sole recurring BRR invocation and is a configured baseline, not evidence of effective Dynamic mode.
-- Unified cadence acceptance: QUE #5628. Scheduler design/cutover: FLY-045. Compute freshness census: FLY-014. BRR continuity receipts and coordination: FLY-050.
-- Dynamic decisions use source SHA/watermark freshness, queue depth, prior outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Decision vocabulary: `RUN`, `SKIP_UNCHANGED`, `BACKOFF`, `RETRY`, `EXPEDITE`.
-- Any recurrence or schedule change is accepted only through the unified registry and the named scheduler implementation path. Preserve the existing QDesk execution owner; do not create a second BRR cron.
+- MESH allocation: `ops/compute/ALLOCATION.md` — Muse VM primary; Hark VM secondary continuity host.
+- Configured BRR producers: QDesk self-repair every 3h (full inventory + QUE intake); Muse VM `vm-brr-delta` daily 05:52:19 America/Los_Angeles (timeout 7,200s; API-compare-delta); Hark VM daily fallback 07:30 PT (skip if Muse published).
+- Repo-export-sync is a separate daily 03:40:44 user-local export lane (timeout 3,600s).
+- These are configured baselines, not proof of effective Dynamic mode. Current VM BRR method is API-compare-delta; local-Git/branch-range route retired by 2026-11-26 owner order.
+- Unified cadence acceptance: QUE #5628. Scheduler design: FLY-045. Compute freshness census: FLY-014. BRR coordination: FLY-050.
+- Dynamic decisions coordinate distinct QDesk/Muse/Hark lanes using source SHA/watermark freshness, queue depth, outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Vocabulary: RUN, SKIP_UNCHANGED, BACKOFF, RETRY, EXPEDITE.
+- Any recurrence or schedule change routes through the unified registry and named scheduler implementation path. Preserve existing producer ownership; add no duplicate scheduler.
 
 ## Receipt contract
 
@@ -40,9 +41,10 @@ Timeouts describe execution bounds; they do not describe recurrence. A chat stat
 ## Cadence and reader evidence
 
 - QDesk reads through the existing three-hour self-repair workflow cycle.
-- chatgpt-github reads task-driven/on-demand.
-- FLY-050-specific Muse VM and Hark VM reader legs remain unverified until their actual watcher/read receipts are recorded.
-- QDeskOversights+fold reads task-driven/on-demand; its FLY-050 ACK and parity review remain pending.
+- Muse VM runs the daily API-delta producer at 05:52:19 America/Los_Angeles.
+- Hark VM retains the daily 07:30 PT fallback; descriptor says skip if Muse published.
+- chatgpt-github and QDeskOversights+fold read task-driven/on-demand.
+- FLY-050-specific Muse VM and Hark VM channel-reader legs remain unverified until actual watcher/read receipts are recorded.
 
 ## Completion gates
 
@@ -52,7 +54,7 @@ Timeouts describe execution bounds; they do not describe recurrence. A chat stat
 4. Separate run/skip receipts for BRR and repo-export producer lanes.
 5. Fresh BRR regression evidence and a comparable 24-hour parity window.
 
-Until each gate has source evidence, preserve its state as pending. The latest BRR API-compare artifact does not establish local-Git validation or 24-hour parity.
+Until each gate has source evidence, preserve its state as pending. The latest BRR API-compare artifact (2026-12-15) reports 4,564 branches, 3,074 DIVERGED, 1,489 BEHIND, and 46,901 stranded-ahead commits, explicitly `no local git`; it does not establish local-Git validation or 24-hour parity.
 
 ## Enrollment
 

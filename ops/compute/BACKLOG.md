@@ -8,8 +8,8 @@ One registry for the fleet's compute backlog, gathered from the scattered surfac
 | 2 | Brain 21-family wiring + E2E receipt | QUE #5588 | Kernel landed (PR #5525) - wiring claimed, build failed on dead arms | QUE machinery + VM host |
 | 3 | Rate-limit consolidation build | QUE #5309 | Claimed + escalated - 4 build attempts failed - route = pool selection | DoE pool selection pipeline |
 | 4 | Pool alias reconciliation (3,443 unmapped endpoints-db rows) | ops/quota/endpoints-db.csv | Measured 2026-11-18 | vm-pool-refresh + vm-endpoints-db-rebuild crons |
-| 5 | BRR x commits x regressions x comment-graph join | QUE #5640 | Filed 2026-11-18; MESH continuity registered FLY-050; current producer API-compare-delta; local-Git path retired per 2026-11-26 owner order | QDesk self-repair sole recurring invocation; Dynamic decisions via unified registry #5628 / FLY-045 |
-| 6 | BRR delta cycles | BRR v2 registry + MESH allocation | v2 landed 2026-11-17; FLY-050 records Dynamic continuity, separate run/skip receipts, and 24h parity acceptance (evidence pending) | Muse VM primary / Hark VM continuity host; QDesk self-repair current 3h trigger; registry-governed Dynamic cutover pending |
+| 5 | BRR x commits x regressions x comment-graph join | QUE #5640 | MESH continuity registered FLY-050; latest VM snapshot 2026-12-15; API-compare-delta; local-Git path retired | QDesk 3h full inventory/QUE + Muse daily delta + Hark daily fallback; Dynamic via #5628 / FLY-045 |
+| 6 | BRR delta cycles | BRR v2 registry + MESH allocation | 2026-12-15 snapshot: 4,564 branches; 3,074 DIVERGED; 1,489 BEHIND; 46,901 stranded; API-only, no local Git; parity pending | Muse VM daily delta; Hark daily fallback; QDesk 3h full inventory/QUE; unified-registry Dynamic cutover pending |
 | 7 | DreamBeans mapping fold-in | QUE #5588 input | Map complete (200) at compute-jobs/2026-11-17-dreambeans-map | VM read + register |
 | 8 | Jules harvest publish-2 verification | compute-jobs/2026-11-17-jules-harvest | Collection 417/417 - publish unverified | VM |
 | 9 | PR #5518 AWS Emulator pull-forward | QUE #5639 | Filed - admitted - queued | QUE machinery |
@@ -30,4 +30,8 @@ Rules: a backlog item leaves this registry only with done-evidence (receipt + la
 
 ## 2026-12-16 — BRR adaptive continuity
 
-BRR is explicitly wired into the MESH compute allocation through `ops/compute/ALLOCATION.md` and FLY-050. The existing QDesk self-repair workflow remains the single recurring invocation; its current three-hour schedule is the observed configuration baseline. Dynamic RUN/SKIP_UNCHANGED/BACKOFF/RETRY/EXPEDITE decisions and any cadence mutation route through the unified acceptance registry in #5628 and scheduler implementation lane FLY-045. FLY-050 carries distinct per-lane run/skip receipts, source watermarks, host health, scheduler read-back, regression evidence, and the 24-hour parity gate. Live Dynamic scheduler state and parity evidence remain pending.
+BRR is wired into the MESH allocation through `ops/compute/ALLOCATION.md` and FLY-050. Current configured producers: QDesk self-repair every 3h (full inventory + QUE intake); Muse VM `vm-brr-delta` daily 05:52:19 America/Los_Angeles (timeout 7,200s; API-compare-delta); Hark VM fallback daily 07:30 PT (skip if Muse published); repo-export-sync separate daily 03:40:44 user-local (timeout 3,600s). These are configured baselines, not proof of effective Dynamic mode. Dynamic RUN/SKIP_UNCHANGED/BACKOFF/RETRY/EXPEDITE decisions and cadence changes route through unified registry #5628 and scheduler design FLY-045. FLY-050 records distinct per-lane receipts, source watermarks, host health, scheduler read-back, regression evidence, and 24-hour parity. Live Dynamic state and parity remain pending.
+
+### Latest published VM BRR evidence — 2026-12-15
+
+Generated 2026-12-15T14:19:55.635396Z against master SHA `66c852c3e9db5fc7e8584e4b5020d66d4ac20e1f`; 4,564 branches; 3,074 DIVERGED; 1,489 BEHIND; 1 IN_MASTER; 0 AHEAD/UNKNOWN; 46,901 stranded-ahead commits; method=API-compare-delta, explicitly `no local git`.

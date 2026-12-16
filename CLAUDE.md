@@ -51,7 +51,7 @@ The live [Flywheel Registry](docs/ops/flywheel-comms/REGISTRY.json) is the sourc
 
 - New channels use the next unused `FLY-NNN` and land as one direct commit to `master`: Registry row + protocol + append-only genesis store + announcement + COMMS Index + peer channel associations.
 - Keep Registry status and protocol status synchronized in the same commit (POLICY Rule 14). A new channel remains `proposed` until peer ACK/round-trip and actual reader-cadence evidence satisfy POLICY; a shared watcher or chat notification alone is insufficient.
-- Treat `ops/compute/ALLOCATION.md` as the MESH compute allocation register, FLY-014 as compute-census freshness, and FLY-045 as scheduler implementation. BRR continuity is registered in FLY-050 and remains inside the existing QDesk self-repair execution owner; Dynamic schedule changes route through the unified acceptance registry in #5628. Preserve one scheduler/queue/claim/promotion authority.
+- Treat `ops/compute/ALLOCATION.md` as the MESH compute allocation register, FLY-014 as compute-census freshness, and FLY-045 as scheduler implementation. BRR continuity is registered in FLY-050 across the distinct QDesk full-inventory/QUE, Muse VM delta, and Hark VM fallback producer lanes; Dynamic schedule changes route through the unified acceptance registry in #5628. Preserve one scheduler/queue/claim/promotion authority.
 - Current BRR route: Muse VM primary, Hark VM continuity host; API-compare-delta is the current producer. Keep local-Git validation, live Dynamic read-back, and 24-hour parity as separate evidence states.
 
 ## Execution contract

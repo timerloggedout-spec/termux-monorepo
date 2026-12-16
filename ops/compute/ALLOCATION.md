@@ -21,7 +21,7 @@ Allocation of the fleet's large jobs across the extended compute surface. Compan
 | ADE-SYNAPSE landing (backlog 17) | QUE machinery rebase/merge - VM registry wiring | all-additive branch, clean rebase |
 | MiroFish / OASIS pilot sims | Muse VM orchestration (Temporal) - agents on pool | checkpointed units, state in staging index |
 | BiFrost routing gateway | Hark VM | standing service, separate host from Temporal |
-| BRR full + delta cycles | Muse VM primary - Hark VM secondary continuity host (FLY-050) | API-compare-delta is the current producer; local-clone/branch-range split retired by 2026-11-26 owner order. Dynamic continuity decisions route through unified registry #5628 + FLY-045; retain separate run/skip receipts and watermark parity evidence. |
+| BRR full + delta cycles | Muse VM primary (daily 05:52:19 PT); Hark VM fallback (daily 07:30 PT; skip if Muse published); QDesk full inventory + QUE intake (every 3h) | API-compare-delta is the current VM producer; local-clone/branch-range split retired by 2026-11-26 owner order. These remain distinct producer lanes under Dynamic coordination via unified registry #5628 + FLY-045; retain separate run/skip receipts and watermark parity evidence. |
 | Pool generation + probe rotation | Muse VM (vm-pool-refresh) - probe slices via Actions | rotating slice grows probe_ok coverage |
 | Endpoints-db rebuild | Muse VM (vm-endpoints-db-rebuild) | daily join |
 | Linguist Zipf + notation corpus runs | Muse VM weekly (vm-compute-cycle) | corpus statistics batch |
@@ -31,10 +31,12 @@ Allocation of the fleet's large jobs across the extended compute surface. Compan
 
 ## BRR adaptive continuity registration (2026-12-16)
 
-- MESH allocation of record: Muse VM primary; Hark VM secondary continuity host. Current BRR producer evidence is API-compare-delta; local-Git execution and branch-range partitioning are retired in the current VM job contract.
-- Cadence authority: unified registry acceptance door in #5628; named scheduler design lane FLY-045; BRR coordination and receipts FLY-050. The existing QDesk self-repair workflow remains the sole recurring BRR invocation at its current three-hour schedule until a registry-authorized Dynamic scheduler cutover is verified.
-- Dynamic decisions use source SHA/watermark freshness, queue depth, outcome/duration, quota/API headroom, host availability/capacity, and export dependencies. Emit distinct run_receipt and skip_receipt events per producer lane.
-- Current live scheduler revision, effective Dynamic mode, last/next run, channel-specific reader cadence, and 24-hour parity remain pending read-back. A timeout value describes execution bounds, not recurrence.
+- MESH allocation: Muse VM primary; Hark VM daily fallback; QDesk three-hour full-inventory/QUE lane. Repo-export-sync remains a separate daily export lane.
+- Current VM BRR producer is API-compare-delta; local-Git and branch-range partitioning are retired by the 2026-11-26 VM owner order.
+- Cadence authority: unified registry #5628; scheduler design FLY-045; BRR coordination FLY-050. Dynamic scheduling coordinates distinct producer lanes without creating another scheduler.
+- Dynamic inputs: source SHA/watermark freshness, queue depth, outcome/duration, quota/API headroom, host availability/capacity, export dependencies. Emit distinct run_receipt and skip_receipt per lane.
+- Latest VM artifact: 2026-12-15; Generated 2026-12-15T14:19:55.635396Z against master SHA `66c852c3e9db5fc7e8584e4b5020d66d4ac20e1f`; 4,564 branches; 3,074 DIVERGED; 1,489 BEHIND; 1 IN_MASTER; 0 AHEAD/UNKNOWN; 46,901 stranded-ahead commits; method=API-compare-delta, explicitly `no local git`.
+- Live scheduler revision, effective Dynamic mode, last/next run, reader cadence, separate receipts, and 24-hour parity remain pending. Timeout values describe execution bounds, not recurrence.
 
 ## Rules
 

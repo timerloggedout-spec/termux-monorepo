@@ -56,7 +56,7 @@ For each nontrivial change, begin with [context-relationship reconnaissance](doc
 
 ## Execution contract
 
-- Default integration base: `master`. Use `master-staging` only when an active lane names it and a fresh ancestry check confirms it is current; the observed `master-staging` / `termux-smoke` branches are diverged from `master` (2026-12-16).
+- Default integration base: `master`. Use `master-staging` only when an active lane names it; require a fresh ancestry check to confirm currency. The observed `master-staging` / `termux-smoke` branches are diverged from `master` (2026-12-16).
 - Run `python3 scripts/ci/repo_gate.py` plus `python3 scripts/ci/validate_siglary_mandate.py --base origin/master` before ordinary repository promotion. Use `python3 scripts/ci/termux_smoke.py` only for Termux release/runtime validation.
 - Register implementation scope in `docs/proposals/active/<id>/ITEMS.md` before execution.
 - Cite `Implements: <ITEM-ID>` in commits and pull requests.

@@ -1,25 +1,12 @@
 # ArchW1z Gate Spine
 
 > **Status:** LIVE
-> **Branches:** `master-staging` (hygiene) · `termux-smoke` (runtime surface)
+> **Repository promotion authority:** `repo-gate` plus Siglary validation
+> **Release validation:** Termux runtime smoke
 
-## Two gates, one constitution
+## Repository promotion gate
 
-```
-repo-gate          hygiene / portability / secrets / ratchet
-       ↓
-termux-smoke       agent runtime surface is alive
-       ↓
-language / provider gates (later)
-       ↓
-master
-```
-
-Every change that wants to reach `master` should survive both gates.
-
----
-
-## Gate 1 — repo-gate + Siglary (on `master-staging`)
+Run against the exact candidate checkout:
 
 ```bash
 python3 scripts/ci/repo_gate.py
@@ -27,94 +14,42 @@ python3 scripts/ci/validate_siglary_mandate.py --base origin/master
 ```
 
 Workflow: `.github/workflows/repo-gate.yml`
-Docs: this file + original Critical-Eval recommendation
+Required check: `hygiene + portability gate`
 
-### Design rules (non-negotiable)
+The repository gate includes the Siglary mandate tests, paired-agent document parity, index-scope checks, syntax/security checks, and the repository's ratchet contracts. Promotion evidence binds to the immutable candidate SHA. A green aggregate rollup or a check from another SHA does not substitute for this evidence.
 
-- **stdlib only** — no pip, no cargo, no node, no network
-- **index-based** — reads `git ls-files`, never the working tree
-- **device-friendly** — same command works on Termux and in CI
-- **HARD checks** scoped to *changed* files
-- **RATCHET** on whole-repo debt counters (debt may only shrink)
-
-### What it enforces
-
-| Check | Scope | Failure mode |
-|-------|-------|--------------|
-| Python / shell / JSON syntax | changed files | HARD |
-| Portable symlinks | changed symlinks | HARD |
-| No new session artifacts | changed paths | HARD |
-| No browser credential stores | changed paths | HARD |
-| No committed backups | changed paths | HARD |
-| High-confidence secrets | changed content | HARD |
-| Debt counters | whole index | RATCHET |
-
-Baseline: `scripts/ci/baseline.json`
-Lower debt with: `python3 scripts/ci/repo_gate.py --write-baseline`
-
----
-
-## Gate 2 — termux-smoke (on `termux-smoke`)
+## Termux release/runtime validation
 
 ```bash
 python3 scripts/ci/termux_smoke.py
-python3 scripts/ci/termux_smoke.py --with-optional   # agent surfaces
-python3 scripts/ci/termux_smoke.py --json            # for agents
+python3 scripts/ci/termux_smoke.py --with-optional
+python3 scripts/ci/termux_smoke.py --json
 ```
 
 Workflow: `.github/workflows/termux-smoke.yml`
-Full docs: [`docs/TERMUX-SMOKE.md`](TERMUX-SMOKE.md)
+Full guide: [`docs/TERMUX-SMOKE.md`](TERMUX-SMOKE.md)
 
-### What it enforces (required)
+This lane validates the Termux runtime surface for Termux release work. Its hosted Ubuntu run validates the harness and its CI behavior; actual Android/Termux readiness requires execution on the target Termux runtime. The Termux smoke result is separate from ordinary repository promotion authority.
 
-- Python ≥ 3.9
-- Gate scripts present and compile
-- git on PATH
-- bash on Termux (soft elsewhere)
-- writable TMPDIR
+## Branch selection
 
-### Optional probes (`--with-optional`)
+- Default integration target: `master`.
+- Use `master-staging` only when an active work item explicitly names it and a fresh ancestry comparison confirms currency.
+- The observed `master-staging` / `termux-smoke` branches were diverged from `master` on 2026-12-16. Re-fetch branch tips before selecting either lane.
+- Keep release/runtime validation evidence separate from repository hygiene evidence.
 
-- deepcli / multi-ai launcher compile (no network)
-- archwiz sample modules compile
-- termux-api presence note
+## Promotion sequence
 
----
+1. Establish the candidate SHA from current `master`.
+2. Run `repo-gate` plus Siglary validation on that exact SHA.
+3. Run task-specific tests and acceptance checks.
+4. Record review disposition, workflow URLs, and candidate SHA.
+5. Promote only after every required repository gate and task acceptance criterion is verified.
 
-## Integration order (ArchW1z)
+## Design rules
 
-```
-P0  credential / session-store containment
-    repo-gate
-    termux-smoke          ← now live
-    deterministic configuration
-    session SSOT schema
-
-P1  dispatch event boundary
-    DeepForge launcher resolver
-    provider capability contract
-    content-addressed index correctness
-
-P2  DeepForge ↔ Rust protocol
-    MCP
-    harvesting / search expansion
-    multi-provider parity
-```
-
-## How to land work
-
-1. Branch off `master-staging` or `termux-smoke`.
-2. Smallest atomic change that preserves invariants.
-3. Push → both gates run on PR.
-4. Green on both → candidate for `master`.
-
-Do **not** treat `master` as the integration point for large TER-*
-branches.
-
-## Next ratchet targets
-
-- `tracked_session_artifacts` → 0
-- `tracked_browser_credential_stores` → 0
-- `tracked_browser_profile_files` → 0
-- `tracked_backup_files` → 0
-- Reduce `device_absolute_symlinks`
+- **stdlib only** for the core repository gate.
+- **index-based** checks read `git ls-files`, not the working tree.
+- **changed-file scope** applies to hard hygiene checks.
+- **whole-repository ratchets** may only improve.
+- **device claims** require actual target-device evidence.

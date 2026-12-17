@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-17T06:07:21Z",
+ "generated_at": "2026-12-17T06:22:43Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-17T06:06:52Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1,
-    "PR scope guard": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-17T06:06:22Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,39 +26,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 23,
-   "in_progress": 19,
+   "queued": 2,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "Agent Readability Source Contract": 1,
-    "graph-matrix-probe": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "hitl-control-plane-verify": 1,
-    "quota-served-probe": 1,
-    "quota-allocation-planner": 1,
-    "quota-analysis": 1,
-    "Foresight Evidence Spine": 1,
-    "Quota Dispatch Tree": 1,
-    "lane events recorder": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
     "termux smoke": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Agent PR Jules Handoff": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "RECON INTEL discovery": 1,
-    "PR production ledger": 1,
-    "Action Effectiveness Ledger": 1,
-    "Peer review orchestrator": 1,
-    "Reviewer metrics collect": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 27,
-  "in_progress": 21
+  "queued": 2,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -186,13 +159,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 2,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 42,
+  "explicit_total": 4,
+  "default_t4": 18,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

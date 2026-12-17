@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-16T15:26:44.870213Z`
+Observed: `2026-12-17T11:00:34.323228Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-16T15:26:44.870213Z`
 
 ## Changes since previous snapshot
 
-- **Added (10):** `MisaZhu/ewokos`, `NebulaSS13/Nebula`, `RMC-14/RMC-14`, `SciML/SciMLSensitivity.jl`, `cypress-io/cypress`, `gofiber/fiber`, `makura-games/sunrise-station`, `msys2/MINGW-packages`, `pytorch/pytorch`, `testomatio/reporter`
-- **Removed (2):** `JuliaCollections/DataStructures.jl`, `ankitects/anki`
+- **Added (4):** `JuliaCollections/DataStructures.jl`, `ankitects/anki`, `timerloggedout-spec/sculta_fork`, `wrong-nebula/sculta`
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -165,6 +165,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [timerloggedout-spec/Orkas_fork](https://github.com/timerloggedout-spec/Orkas_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/agent-browser_fork](https://github.com/timerloggedout-spec/agent-browser_fork) | owned, starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/antigravity_cli_sdk_fork](https://github.com/timerloggedout-spec/antigravity_cli_sdk_fork) | owned, starred | agent, ai, developer-tools, browser | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/sculta_fork](https://github.com/timerloggedout-spec/sculta_fork) | owned | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/Agora_fork](https://github.com/timerloggedout-spec/Agora_fork) | owned, starred | agent, ai, developer-tools, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/conduit_fork](https://github.com/timerloggedout-spec/conduit_fork) | owned | agent, ai, developer-tools, termux | medium | upstream-comparison |
 | [timerloggedout-spec/dockashell_fork](https://github.com/timerloggedout-spec/dockashell_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
@@ -1455,6 +1456,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [timerloggedout-spec/antigravity_cli_sdk_fork](https://github.com/timerloggedout-spec/antigravity_cli_sdk_fork) | owned, starred | agent, ai, developer-tools, browser | medium | dependency-candidate, upstream-comparison |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | starred | agent, ai, developer-tools, browser | medium | — |
 | [wanikua/become-ceo](https://github.com/wanikua/become-ceo) | starred | agent, ai, developer-tools, browser | medium | workflow-candidate |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | starred | agent, ai, developer-tools, browser | medium | — |
 | [zskbot/agent-browser](https://github.com/zskbot/agent-browser) | starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [kubewall/kubewall](https://github.com/kubewall/kubewall) | starred | agent, ai, developer-tools, kubernetes | high | — |
 | [Manitchahar/gemini-claw](https://github.com/Manitchahar/gemini-claw) | starred | agent, ai, developer-tools, kubernetes | high | — |
@@ -2974,6 +2976,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [andrivet/ADVobfuscator](https://github.com/andrivet/ADVobfuscator) | starred | unclassified | medium | dependency-candidate |
 | [android/skills](https://github.com/android/skills) | starred | unclassified | medium | — |
 | [anki/cozmo-python-sdk](https://github.com/anki/cozmo-python-sdk) | starred | unclassified | medium | dependency-candidate |
+| [ankitects/anki](https://github.com/ankitects/anki) | starred | unclassified | medium | — |
 | [ankitects/anki-manual](https://github.com/ankitects/anki-manual) | starred | unclassified | medium | — |
 | [Anmol-Baranwal/Anmol-Baranwal](https://github.com/Anmol-Baranwal/Anmol-Baranwal) | starred | unclassified | medium | workflow-candidate |
 | [anomalyco/opentui](https://github.com/anomalyco/opentui) | starred | unclassified | medium | dependency-candidate |
@@ -3474,6 +3477,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [jqlang/jq](https://github.com/jqlang/jq) | starred | unclassified | medium | — |
 | [jsbuissnet/icm-architect-plugin](https://github.com/jsbuissnet/icm-architect-plugin) | starred | unclassified | medium | — |
 | [jshint/jshint](https://github.com/jshint/jshint) | starred | unclassified | medium | — |
+| [JuliaCollections/DataStructures.jl](https://github.com/JuliaCollections/DataStructures.jl) | starred | unclassified | medium | — |
 | [JuliaControl/ControlSystems.jl](https://github.com/JuliaControl/ControlSystems.jl) | starred | unclassified | medium | — |
 | [JuliaDiff/FiniteDiff.jl](https://github.com/JuliaDiff/FiniteDiff.jl) | starred | unclassified | medium | — |
 | [JuliaDiff/ReverseDiff.jl](https://github.com/JuliaDiff/ReverseDiff.jl) | starred | unclassified | medium | — |
@@ -4711,6 +4715,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [timerloggedout-spec/Orkas_fork](https://github.com/timerloggedout-spec/Orkas_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/agent-browser_fork](https://github.com/timerloggedout-spec/agent-browser_fork) | owned, starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/antigravity_cli_sdk_fork](https://github.com/timerloggedout-spec/antigravity_cli_sdk_fork) | owned, starred | agent, ai, developer-tools, browser | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/sculta_fork](https://github.com/timerloggedout-spec/sculta_fork) | owned | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/Agora_fork](https://github.com/timerloggedout-spec/Agora_fork) | owned, starred | agent, ai, developer-tools, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/conduit_fork](https://github.com/timerloggedout-spec/conduit_fork) | owned | agent, ai, developer-tools, termux | medium | upstream-comparison |
 | [timerloggedout-spec/dockashell_fork](https://github.com/timerloggedout-spec/dockashell_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
@@ -6303,6 +6308,7 @@ Observed: `2026-12-16T15:26:44.870213Z`
 | [nshkrdotcom/antigravity_cli_sdk](https://github.com/nshkrdotcom/antigravity_cli_sdk) | starred | agent, ai, developer-tools, browser | medium | dependency-candidate |
 | [timerloggedout-spec/agent-browser_fork](https://github.com/timerloggedout-spec/agent-browser_fork) | owned, starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/antigravity_cli_sdk_fork](https://github.com/timerloggedout-spec/antigravity_cli_sdk_fork) | owned, starred | agent, ai, developer-tools, browser | medium | dependency-candidate, upstream-comparison |
+| [timerloggedout-spec/sculta_fork](https://github.com/timerloggedout-spec/sculta_fork) | owned | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [wanikua/become-ceo](https://github.com/wanikua/become-ceo) | starred | agent, ai, developer-tools, browser | medium | workflow-candidate |
 | [zskbot/agent-browser](https://github.com/zskbot/agent-browser) | starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | starred | agent, ai, developer-tools, research | high | dependency-candidate |

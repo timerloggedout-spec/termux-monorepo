@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T12:10:00Z",
+  "updated": "2026-12-17T09:17:02Z",
   "policy": "docs/ops/flywheel-comms/POLICY.md",
   "channels": [
     {
@@ -46,7 +46,8 @@
       "post_classes": [
         "request",
         "ack",
-        "receipt"
+        "receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -67,7 +68,8 @@
       "post_classes": [
         "export_receipt",
         "relay_state",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -87,7 +89,8 @@
       "scope": "Mesh probe state: availability readings and probe-cycle state for the compute mesh. Probe data only.",
       "post_classes": [
         "probe_state",
-        "availability_reading"
+        "availability_reading",
+        "defect_stamp"
       ]
     },
     {
@@ -109,7 +112,8 @@
       "scope": "Exports only: export receipts and mirror state exchanged with Cue. Non-export pair work rides Registry + A2A routes, never this channel (owner correction 2026-12-03). Pointed out (Rule 12, 2026-12-03): doctrine, notation, and #5840 broadcast classes home = A2A routes. Posts of those classes on this channel are defects.",
       "post_classes": [
         "export_receipt",
-        "mirror_state"
+        "mirror_state",
+        "defect_stamp"
       ]
     },
     {
@@ -159,7 +163,7 @@
       "status": "reserved",
       "established_evidence": "QUE #5905 (filed 2026-11-25) named this channel 'FLY-007 class' without a registry row - reservation registered 2026-11-25 by direct commit after the gap was caught (owner). No exception existed; the filing alone never reserved the number.",
       "scope": "MistralAI peer comms: liveness/quota readings, onboarding coordination, later fleet work with the MistralAI surface. Reserved only - no traffic until activation.",
-      "post_classes": []
+      "post_classes": ["defect_stamp"]
     },
     {
       "id": "FLY-008",
@@ -178,7 +182,8 @@
       "established_evidence": "Protocol doc status: established 2026-11-25; two-party round-trip complete (trace 7 lines); muse-vm assent FLY-005 21:58:58Z + reader loop verified (flywheel-comms-watch, 300s). Registry row caught up 2026-11-25 - it lagged the protocol (stale = fail). Rescope 2026-12-03 (›01 baseline census borderline pass): rename-tournament #5584 class (3 lines) POINTED to FLY-019; post_classes unchanged.",
       "post_classes": [
         "trace_entry",
-        "evidence_receipt"
+        "evidence_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -196,7 +201,8 @@
       "post_classes": [
         "coordination",
         "export_receipt",
-        "recon_finding"
+        "recon_finding",
+        "defect_stamp"
       ]
     },
     {
@@ -219,7 +225,8 @@
         "ack",
         "incident",
         "review",
-        "handoff"
+        "handoff",
+        "defect_stamp"
       ]
     },
     {
@@ -241,7 +248,8 @@
       "post_classes": [
         "recon_finding",
         "oversight",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -262,7 +270,8 @@
       "scope": "QUE operational performance efficacy: per-epoch conversion counters {claims → attempts → activations}, sweep effectiveness, claim-order state. Program of record: QUE #5646.",
       "post_classes": [
         "efficacy_counter",
-        "sweep_state"
+        "sweep_state",
+        "defect_stamp"
       ]
     },
     {
@@ -287,7 +296,8 @@
         "verdict",
         "failure_class",
         "participation_state",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "pending_participants": [],
       "tags": [
@@ -315,7 +325,8 @@
       "scope": "Compute census freshness: pool registry generations, probe age, endpoints-db join state, provider/participant counts by channel. STALE = FAIL applies (POLICY Rule 11): repeat-identical generations self-stamp SUSPECT.",
       "post_classes": [
         "census_state",
-        "freshness_state"
+        "freshness_state",
+        "defect_stamp"
       ],
       "tags": [
         "compute",
@@ -340,7 +351,8 @@
       "post_classes": [
         "comparison_evidence",
         "work_request",
-        "reply"
+        "reply",
+        "defect_stamp"
       ]
     },
     {
@@ -359,7 +371,8 @@
       "scope": "Evidence-led recovery coordination for three failed VM backup staging exports; preserve all local payloads, append-only history, and the existing pressure guard; retention remains owner-reviewed.",
       "post_classes": [
         "recovery_evidence",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -385,7 +398,8 @@
       "post_classes": [
         "review_finding",
         "promotion_evidence",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ],
       "pending_participants": [
         "RECON (provider/quota review only; first ACK requested at store line 21; peer reader cadence pending)",
@@ -416,7 +430,8 @@
       "established_evidence": "Registered 2026-12-01 by muse-vm on owner order (register + complete); genesis line is the channel's first line.",
       "post_classes": [
         "design_state",
-        "wiring_state"
+        "wiring_state",
+        "defect_stamp"
       ]
     },
     {
@@ -438,7 +453,8 @@
       "post_classes": [
         "tournament_receipt",
         "issuance",
-        "migration_receipt"
+        "migration_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -460,7 +476,8 @@
       "post_classes": [
         "operation_census",
         "action_receipt",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ],
       "pending_participants": []
     },
@@ -483,7 +500,8 @@
       "post_classes": [
         "experiment_state",
         "verification",
-        "design_proposal"
+        "design_proposal",
+        "defect_stamp"
       ]
     },
     {
@@ -507,7 +525,8 @@
         "verdict",
         "merge_receipt",
         "close_receipt",
-        "blocker_change"
+        "blocker_change",
+        "defect_stamp"
       ]
     },
     {
@@ -529,7 +548,8 @@
       "post_classes": [
         "ack",
         "cadence_proof",
-        "promotion_state"
+        "promotion_state",
+        "defect_stamp"
       ]
     },
     {
@@ -550,7 +570,8 @@
       "post_classes": [
         "group_state",
         "member_state_change",
-        "completion_receipt"
+        "completion_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -571,7 +592,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -592,7 +614,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -613,7 +636,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -634,7 +658,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -655,7 +680,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -676,7 +702,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -697,7 +724,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -718,7 +746,8 @@
       "post_classes": [
         "pr_state_change",
         "ack",
-        "coordination"
+        "coordination",
+        "defect_stamp"
       ]
     },
     {
@@ -739,7 +768,8 @@
       "post_classes": [
         "census_state",
         "group_state",
-        "member_state_change"
+        "member_state_change",
+        "defect_stamp"
       ]
     },
     {
@@ -764,7 +794,8 @@
         "adapter_state",
         "evaluation_receipt",
         "coordination",
-        "ack"
+        "ack",
+        "defect_stamp"
       ]
     },
     {
@@ -785,7 +816,8 @@
       "post_classes": [
         "onboarding",
         "provisioning_state",
-        "maintenance_evidence"
+        "maintenance_evidence",
+        "defect_stamp"
       ],
       "established_evidence": " First ACK at store line 2, source commit ebdc9a3819163b83ee96c5c8596838c6cb4a05c5; request line 1 + ACK line 2 form the participant round-trip. antigravity-scout independent reader cadence=∅; channel remains proposed pending actual reader-loop evidence."
     },
@@ -808,7 +840,8 @@
         "onboarding",
         "review_finding",
         "performance_evidence",
-        "promotion_evidence"
+        "promotion_evidence",
+        "defect_stamp"
       ],
       "established_evidence": "Protocol live; peer-authored event=onboarding first ACK at store line 3, commit fa964a9e924b00229180dde323706e9907b39785; request line 1 + compliant ACK line 3 form the participant round-trip. Off-class line 2 remains immutable. RegressionDiagnostic reader cadence=∅ (no actual recurring loop), so FLY-036 remains proposed under POLICY Rule 6."
     },
@@ -837,7 +870,8 @@
         "trigger_gap_assessed",
         "storage_policy_correction",
         "automation_configured",
-        "worktree_inventory_summary"
+        "worktree_inventory_summary",
+        "defect_stamp"
       ]
     },
     {
@@ -861,7 +895,8 @@
         "backup_state",
         "export_evidence",
         "recovery_evidence",
-        "restoreability_evidence"
+        "restoreability_evidence",
+        "defect_stamp"
       ]
     },
     {
@@ -885,7 +920,8 @@
         "engineering_review",
         "workflow_state",
         "test_evidence",
-        "delivery_receipt"
+        "delivery_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -909,7 +945,8 @@
         "work_request",
         "task_state",
         "test_evidence",
-        "completion_receipt"
+        "completion_receipt",
+        "defect_stamp"
       ]
     },
     {
@@ -933,7 +970,8 @@
         "provider_census",
         "quota_evidence",
         "routing_evidence",
-        "activation_state"
+        "activation_state",
+        "defect_stamp"
       ],
       "tags": [
         "providers",
@@ -962,7 +1000,8 @@
         "growth_state",
         "enrollment_receipt",
         "activation_receipt",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "established_evidence": "Enrolled 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (priority package item 5). Status proposed at birth per POLICY (established requires protocol + one round-trip receipt). Protocol + genesis in channel at enrollment. Watcher leg live since 2026-12-09 ~14:33Z (flywheel-comms-watch.sh line 158, field `from`); first growth figure posted at store line 2. Established 2026-12-09 on first round-trip receipt: QDesk growth_state L2 (2026-12-09T19:22:04Z) receipted by muse-vm at L3 (2026-12-09T19:29:19Z); watcher leg live since 2026-12-09 ~14:33Z.",
       "tags": [
@@ -995,7 +1034,8 @@
         "tournament_state",
         "arm_receipt",
         "scoring_state",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
@@ -1028,7 +1068,8 @@
         "reveng_state",
         "probe_receipt",
         "census_state",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
@@ -1059,7 +1100,8 @@
       "post_classes": [
         "design_state",
         "implementation_state",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "established_evidence": "Enrolled + established 2026-12-09 by FLYⁿ Manager ›02 Registry & Activation on owner order 2026-12-09 (via FLYⁿ Manager, Focus session). Established at birth by owner order; round-trip receipt pending. Protocol + genesis in channel at enrollment.",
       "tags": [
@@ -1090,7 +1132,8 @@
         "interaction_lane_change",
         "validation_result",
         "approval_decision",
-        "automation_state"
+        "automation_state",
+        "defect_stamp"
       ],
       "tags": [
         "architecture",
@@ -1118,7 +1161,8 @@
         "alignment_ack",
         "registry_state",
         "watcher_evidence",
-        "cadence_evidence"
+        "cadence_evidence",
+        "defect_stamp"
       ],
       "tags": [
         "cue-manager",
@@ -1147,7 +1191,8 @@
         "lane_ack",
         "lane_evidence",
         "support_matrix_update",
-        "validation_result"
+        "validation_result",
+        "defect_stamp"
       ],
       "tags": [
         "ui-ux",
@@ -1190,7 +1235,8 @@
         "trigger_review",
         "routing_comparison",
         "validation_result",
-        "cadence_proof"
+        "cadence_proof",
+        "defect_stamp"
       ],
       "tags": [
         "looper",
@@ -1237,7 +1283,8 @@
         "host_state",
         "validation_result",
         "parity_evidence",
-        "workflow_receipt"
+        "workflow_receipt",
+        "defect_stamp"
       ],
       "tags": [
         "brr",

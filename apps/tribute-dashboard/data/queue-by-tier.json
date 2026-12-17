@@ -1,24 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-17T01:11:22Z",
+ "generated_at": "2026-12-17T01:26:36Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 4,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-17T01:11:09Z",
+   "oldest_queued_at": "2026-12-17T01:24:58Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "PR scope guard": 1,
+    "repo gate": 2,
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-17T01:10:39Z",
+   "oldest_queued_at": "2026-12-17T01:25:16Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,22 +32,44 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 18,
+   "queued": 44,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "tribute-status-refresh": 1,
+    "n8n SHE bridge": 2,
+    "repo-tracking-collect": 1,
+    "Agent Throughput Evidence": 2,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "PR production ledger": 2,
+    "Lane matrix event-driven inventory": 1,
+    "Agent Readability Source Contract": 3,
+    "archwiz dangle check": 1,
+    "RECON INTEL discovery": 1,
+    "DO Statement Style": 3,
+    "Sweep Accountability": 4,
+    "quota-served-probe": 1,
+    "que-cadence-kick": 1,
+    "quota-analysis": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 1,
+    "lane events recorder": 5,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Action Effectiveness Ledger": 3,
+    "Observer Poller Scheduled": 1,
+    "PR Change Effectiveness Ledger": 1,
     "termux smoke": 1,
-    "DO Statement Style": 1,
-    "graph-matrix-probe": 1,
-    "Quota Dispatch Tree": 1,
+    "Repository development evaluation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Peer review orchestrator": 1,
+    "delphi-rfp-feed-collect": 1,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 20
+  "queued": 49,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -168,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 5,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 24,
+  "explicit_total": 7,
+  "default_t4": 61,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

@@ -1,8 +1,21 @@
 {
  "schema": "tracking-pr-feed-snapshot/v1",
- "read_at": "2026-12-18T13:29:15Z",
+ "read_at": "2026-12-18T13:31:40Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "merged": [
+  {
+   "number": 6130,
+   "title": "chore(ops): regenerate operator matrix",
+   "merged_at": "2026-12-18T13:29:18Z",
+   "updated_at": "2026-12-18T13:29:54Z",
+   "created_at": "2026-12-18T13:29:13Z",
+   "merge_commit_sha": "1d2b2dac55d55c436346634533b7346dcd193da8",
+   "head_ref": "operator-matrix/auto",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6130",
+   "merged": true
+  },
   {
    "number": 6127,
    "title": "chore(ops): regenerate operator matrix",
@@ -1939,40 +1952,40 @@
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5356",
    "merged": true
-  },
-  {
-   "number": 1540,
-   "title": "feat(msm): implement MSM-005 paper-point accounting and rebuildable CSV",
-   "merged_at": "2026-11-13T16:57:36Z",
-   "updated_at": "2026-11-13T16:57:37Z",
-   "created_at": "2026-10-22T11:36:17Z",
-   "merge_commit_sha": "2791d2aacddd01d253e772715a1b07aeebdee351",
-   "head_ref": "cue/msm005-paper-accounting-20261022",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/1540",
-   "merged": true
   }
  ],
  "open": [
   {
-   "number": 6130,
-   "title": "chore(ops): regenerate operator matrix",
+   "number": 2310,
+   "title": "chore(delphi): refresh delphi-rfp-feed.json",
    "merged_at": null,
-   "updated_at": "2026-12-18T13:29:13Z",
-   "created_at": "2026-12-18T13:29:13Z",
-   "merge_commit_sha": null,
-   "head_ref": "operator-matrix/auto",
+   "updated_at": "2026-12-18T13:30:40Z",
+   "created_at": "2026-10-29T05:02:25Z",
+   "merge_commit_sha": "f98168ad560756a79398778f2b0db0fc57105144",
+   "head_ref": "delphi-rfp-feed/refresh",
    "author": "github-actions[bot]",
    "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6130",
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2310",
+   "merged": false
+  },
+  {
+   "number": 2263,
+   "title": "chore(delphi): refresh delphi-ledger-feed.json",
+   "merged_at": null,
+   "updated_at": "2026-12-18T13:30:35Z",
+   "created_at": "2026-10-28T22:37:18Z",
+   "merge_commit_sha": "2acd90e75c70c477bdcffb3b4f24b0191b6fc52b",
+   "head_ref": "delphi-ledger-feed/refresh",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
    "merged": false
   },
   {
    "number": 3916,
    "title": "chore(reviewer-metrics): regenerate provider x context map",
    "merged_at": null,
-   "updated_at": "2026-12-18T13:27:56Z",
+   "updated_at": "2026-12-18T13:30:28Z",
    "created_at": "2026-11-02T13:54:36Z",
    "merge_commit_sha": "ffecfa148098f9e9564b46891bfcfd5eaa402156",
    "head_ref": "reviewer-metrics/refresh",
@@ -1985,39 +1998,13 @@
    "number": 3890,
    "title": "chore(telemetry): refresh HindSight+Provenance ingest",
    "merged_at": null,
-   "updated_at": "2026-12-18T13:27:33Z",
+   "updated_at": "2026-12-18T13:29:15Z",
    "created_at": "2026-11-02T13:39:06Z",
-   "merge_commit_sha": "ff93f0bd1e418ba4e9adb736325c1e397f409521",
+   "merge_commit_sha": "63c86f164b3c88be556e002e09384774e7973ba2",
    "head_ref": "telemetry-ingest/refresh",
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
-   "merged": false
-  },
-  {
-   "number": 2310,
-   "title": "chore(delphi): refresh delphi-rfp-feed.json",
-   "merged_at": null,
-   "updated_at": "2026-12-18T12:13:33Z",
-   "created_at": "2026-10-29T05:02:25Z",
-   "merge_commit_sha": "bfa3b31c623bf23ddb3d97b1d5e58c8ea8156707",
-   "head_ref": "delphi-rfp-feed/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2310",
-   "merged": false
-  },
-  {
-   "number": 2263,
-   "title": "chore(delphi): refresh delphi-ledger-feed.json",
-   "merged_at": null,
-   "updated_at": "2026-12-18T12:07:50Z",
-   "created_at": "2026-10-28T22:37:18Z",
-   "merge_commit_sha": "4328d4bb89cbf52a067e9a6d1a93354ab78b2aa4",
-   "head_ref": "delphi-ledger-feed/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
    "merged": false
   },
   {
@@ -4553,6 +4540,19 @@
    "author": "timerloggedout-spec",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5725",
+   "merged": false
+  },
+  {
+   "number": 5724,
+   "title": "fix(jules): replace hosted PR handoff with receipts",
+   "merged_at": null,
+   "updated_at": "2026-11-20T17:31:49Z",
+   "created_at": "2026-11-20T17:13:32Z",
+   "merge_commit_sha": null,
+   "head_ref": "fix/jules-pr-handoff-retirement-clean-20261120",
+   "author": "timerloggedout-spec",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5724",
    "merged": false
   }
  ],

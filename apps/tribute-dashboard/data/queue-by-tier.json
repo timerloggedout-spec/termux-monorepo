@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-18T19:22:12Z",
+ "generated_at": "2026-12-18T19:35:03Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-18T19:21:58Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-18T19:21:27Z",
+   "oldest_queued_at": "2026-12-18T19:33:43Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,20 +28,29 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 16,
+   "queued": 16,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "quota-analysis": 1,
-    "hitl-control-plane-verify": 1,
-    "graph-matrix-probe": 1,
+    "repo-tracking-collect": 1,
+    "n8n SHE bridge": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "DO Statement Style": 1,
+    "Workflow Surface Policy": 1,
+    "Sweep Accountability": 2,
+    "PR production ledger": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Peer review orchestrator": 1,
+    "PR evidence evaluation": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
+  "queued": 17,
   "in_progress": 19
  },
  "wedged_ancient": [
@@ -178,7 +185,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 21,
+  "default_t4": 31,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-17T11:00:34.323228Z`
+Observed: `2026-12-18T10:36:34.346271Z`
 
 ## Navigation
 
@@ -16,7 +16,7 @@ Observed: `2026-12-17T11:00:34.323228Z`
 
 ## Changes since previous snapshot
 
-- **Added (4):** `JuliaCollections/DataStructures.jl`, `ankitects/anki`, `timerloggedout-spec/sculta_fork`, `wrong-nebula/sculta`
+- **Added (0):** —
 - **Removed (0):** —
 - **Provenance changed (0):** —
 
@@ -1038,6 +1038,7 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [BoundaryML/baml](https://github.com/BoundaryML/baml) | starred, watching | agent, ai | medium | — |
 | [bravenewxyz/agent-c](https://github.com/bravenewxyz/agent-c) | starred, watching | agent, ai | medium | — |
 | [BraxisAI/braxis-blueprint](https://github.com/BraxisAI/braxis-blueprint) | starred | agent, ai | medium | — |
+| [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) | starred | agent, ai | medium | — |
 | [BuilderIO/agent-native](https://github.com/BuilderIO/agent-native) | starred | agent, ai | medium | dependency-candidate |
 | [camel-ai/camel](https://github.com/camel-ai/camel) | starred | agent, ai | medium | dependency-candidate |
 | [camel-ai/crab](https://github.com/camel-ai/crab) | starred | agent, ai | medium | — |
@@ -1252,7 +1253,6 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | starred | agent, ai, context | high | — |
 | [ANative-Lab/EvoAgentX](https://github.com/ANative-Lab/EvoAgentX) | starred | agent, ai, context | high | — |
 | [beltromatti/get-it](https://github.com/beltromatti/get-it) | starred | agent, ai, context | high | — |
-| [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) | starred | agent, ai, context | high | dependency-candidate |
 | [chainbase-labs/manuscript-core](https://github.com/chainbase-labs/manuscript-core) | starred | agent, ai, context | high | dependency-candidate |
 | [chengsshi/game](https://github.com/chengsshi/game) | starred | agent, ai, context | high | — |
 | [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | starred | agent, ai, context | high | dependency-candidate |
@@ -1283,7 +1283,6 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [samugit83/ai-superagent](https://github.com/samugit83/ai-superagent) | starred | agent, ai, context | high | — |
 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | starred | agent, ai, context | high | — |
 | [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan) | starred | agent, ai, context | high | — |
-| [stabgan/openrouter-mcp-multimodal](https://github.com/stabgan/openrouter-mcp-multimodal) | starred | agent, ai, context | high | — |
 | [syncable-dev/memtrace-public](https://github.com/syncable-dev/memtrace-public) | starred | agent, ai, context | high | — |
 | [TeleAI-UAGI/Awesome-Agent-Memory](https://github.com/TeleAI-UAGI/Awesome-Agent-Memory) | starred | agent, ai, context | high | — |
 | [The-Swarm-Corporation/automated-crypto-fund](https://github.com/The-Swarm-Corporation/automated-crypto-fund) | starred | agent, ai, context | high | — |
@@ -1329,6 +1328,7 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [samugit83/AutoCodeAgent2.0](https://github.com/samugit83/AutoCodeAgent2.0) | starred, watching | agent, ai, context, research | high | — |
 | [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, research, security | high | — |
 | [PNWcoastie/REA-Argonaut](https://github.com/PNWcoastie/REA-Argonaut) | starred | agent, ai, context, security | high | — |
+| [stabgan/openrouter-mcp-multimodal](https://github.com/stabgan/openrouter-mcp-multimodal) | starred | agent, ai, context, security | high | — |
 | [phone-harness/mcp](https://github.com/phone-harness/mcp) | starred | agent, ai, context, termux | high | — |
 | [1jehuang/jcode](https://github.com/1jehuang/jcode) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | starred | agent, ai, developer-tools | medium | — |
@@ -5378,7 +5378,6 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | starred | agent, ai, context | high | — |
 | [ANative-Lab/EvoAgentX](https://github.com/ANative-Lab/EvoAgentX) | starred | agent, ai, context | high | — |
 | [beltromatti/get-it](https://github.com/beltromatti/get-it) | starred | agent, ai, context | high | — |
-| [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) | starred | agent, ai, context | high | dependency-candidate |
 | [chainbase-labs/manuscript-core](https://github.com/chainbase-labs/manuscript-core) | starred | agent, ai, context | high | dependency-candidate |
 | [chengsshi/game](https://github.com/chengsshi/game) | starred | agent, ai, context | high | — |
 | [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | starred | agent, ai, context | high | dependency-candidate |
@@ -5409,7 +5408,6 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [samugit83/ai-superagent](https://github.com/samugit83/ai-superagent) | starred | agent, ai, context | high | — |
 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | starred | agent, ai, context | high | — |
 | [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan) | starred | agent, ai, context | high | — |
-| [stabgan/openrouter-mcp-multimodal](https://github.com/stabgan/openrouter-mcp-multimodal) | starred | agent, ai, context | high | — |
 | [syncable-dev/memtrace-public](https://github.com/syncable-dev/memtrace-public) | starred | agent, ai, context | high | — |
 | [TeleAI-UAGI/Awesome-Agent-Memory](https://github.com/TeleAI-UAGI/Awesome-Agent-Memory) | starred | agent, ai, context | high | — |
 | [The-Swarm-Corporation/automated-crypto-fund](https://github.com/The-Swarm-Corporation/automated-crypto-fund) | starred | agent, ai, context | high | — |
@@ -5461,6 +5459,7 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [samugit83/AutoCodeAgent2.0](https://github.com/samugit83/AutoCodeAgent2.0) | starred, watching | agent, ai, context, research | high | — |
 | [tomkabel/google-botguard-security-research](https://github.com/tomkabel/google-botguard-security-research) | starred | agent, ai, context, research, security | high | — |
 | [PNWcoastie/REA-Argonaut](https://github.com/PNWcoastie/REA-Argonaut) | starred | agent, ai, context, security | high | — |
+| [stabgan/openrouter-mcp-multimodal](https://github.com/stabgan/openrouter-mcp-multimodal) | starred | agent, ai, context, security | high | — |
 | [phone-harness/mcp](https://github.com/phone-harness/mcp) | starred | agent, ai, context, termux | high | — |
 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | starred | agent, ai, developer-tools, api-management | high | — |
 | [LiteLLM-Labs/litellm-agent-control-plane](https://github.com/LiteLLM-Labs/litellm-agent-control-plane) | starred | agent, ai, developer-tools, api-management, platform | high | — |
@@ -6242,7 +6241,6 @@ Observed: `2026-12-17T11:00:34.323228Z`
 | [Wbaker7702/agentgateway](https://github.com/Wbaker7702/agentgateway) | starred | agent, ai, api-management | high | upstream-comparison |
 | [shiwenwen/hope-agent](https://github.com/shiwenwen/hope-agent) | starred | agent, ai, browser | medium | workflow-candidate |
 | [timerloggedout-spec/obscura_fork](https://github.com/timerloggedout-spec/obscura_fork) | owned, starred | agent, ai, browser | medium | upstream-comparison |
-| [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) | starred | agent, ai, context | high | dependency-candidate |
 | [chainbase-labs/manuscript-core](https://github.com/chainbase-labs/manuscript-core) | starred | agent, ai, context | high | dependency-candidate |
 | [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler) | starred | agent, ai, context | high | dependency-candidate |
 | [emarco177/langgraph-course](https://github.com/emarco177/langgraph-course) | starred | agent, ai, context | high | workflow-candidate |

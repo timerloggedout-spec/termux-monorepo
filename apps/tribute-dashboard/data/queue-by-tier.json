@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-18T09:22:12Z",
+ "generated_at": "2026-12-18T09:44:53Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-18T09:22:06Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-18T09:21:26Z",
+   "oldest_queued_at": "2026-12-18T09:38:23Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,26 +28,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 11,
+   "queued": 17,
+   "in_progress": 14,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "hitl-control-plane-verify": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-allocation-planner": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
-    "termux smoke": 1,
-    "telemetry-ingest": 2,
-    "lane events recorder": 1,
-    "hark enqueue on failure": 1
+    "lane events recorder": 10,
+    "Agent Throughput Evidence": 4,
+    "RECON INTEL discovery": 1,
+    "hark enqueue on failure": 1,
+    "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 13
+  "queued": 18,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -171,13 +164,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 22,
+  "explicit_total": 3,
+  "default_t4": 31,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

@@ -1,6 +1,6 @@
 {
  "schema": "que-queue-feed/v1",
- "generated_at": "2026-12-18T09:22:12Z",
+ "generated_at": "2026-12-18T09:44:53Z",
  "provenance": {
   "producer": "optimizations-assurance (QUE lead) via que-feed-collect",
   "design_input": "Stagefoil \u2014 the desk-flow template brand (Registry issuance PR #4817) \u2014 agent-browser-clerk pattern (D2 candidate B learnings); the Desk as interactive-flow + routing template, agent-operated",
@@ -10,18 +10,16 @@
   "tiers": {
    "1": {
     "tier": 1,
-    "queued": 1,
+    "queued": 0,
     "in_progress": 1,
-    "oldest_queued_at": "2026-12-18T09:22:06Z",
-    "by_workflow_queued": {
-     "Orchestration Regression Guard": 1
-    }
+    "oldest_queued_at": null,
+    "by_workflow_queued": {}
    },
    "2": {
     "tier": 2,
     "queued": 1,
     "in_progress": 1,
-    "oldest_queued_at": "2026-12-18T09:21:26Z",
+    "oldest_queued_at": "2026-12-18T09:38:23Z",
     "by_workflow_queued": {
      "tribute-dashboard-deploy": 1
     }
@@ -35,26 +33,21 @@
    },
    "4": {
     "tier": 4,
-    "queued": 11,
-    "in_progress": 11,
+    "queued": 17,
+    "in_progress": 14,
     "oldest_queued_at": "2026-12-11T14:12:15Z",
     "by_workflow_queued": {
-     "hitl-control-plane-verify": 1,
-     "Agent Readability Source Contract": 1,
-     "quota-allocation-planner": 1,
-     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-     "Foresight Evidence Spine": 1,
-     "quota-analysis": 1,
-     "termux smoke": 1,
-     "telemetry-ingest": 2,
-     "lane events recorder": 1,
-     "hark enqueue on failure": 1
+     "lane events recorder": 10,
+     "Agent Throughput Evidence": 4,
+     "RECON INTEL discovery": 1,
+     "hark enqueue on failure": 1,
+     "telemetry-ingest": 1
     }
    }
   },
   "totals": {
-   "queued": 13,
-   "in_progress": 13
+   "queued": 18,
+   "in_progress": 16
   },
   "wedged_ancient": [
    {
@@ -175,13 +168,13 @@
   "tier_basis": {
    "population": "actions-runs (queued \u2227 in_progress)",
    "explicit": {
-    "1": 2,
+    "1": 1,
     "2": 2,
     "3": 0,
     "4": 0
    },
-   "explicit_total": 4,
-   "default_t4": 22,
+   "explicit_total": 3,
+   "default_t4": 31,
    "unmatched": 0,
    "ancient_excluded": 19,
    "operator_excluded": 1
@@ -197,7 +190,7 @@
  "dispatch_claims": {
   "source": "ops/challenge/dispatch-state-feed.json",
   "source_schema": "dispatch-state-feed/v1",
-  "source_generated_at": "2026-12-18T09:06:41Z",
+  "source_generated_at": "2026-12-18T09:20:54Z",
   "counts": {
    "claimed": 44,
    "escalated": 66,
@@ -209,12 +202,12 @@
     "entry": "D1",
     "title": "[task] RFP-D1-7 award batch \u2014 13 verified findings, one build item",
     "state": "claimed",
-    "score": 2211.628,
+    "score": 2211.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 2081.628
+     "wall": 2081.865
     },
     "rank": 2,
     "rank_method": "que-task-rank/v1",
@@ -234,12 +227,12 @@
     "entry": "D1",
     "title": "[task] RFP-D1-8 set 2 \u2014 scheduler integrity + web contract fixes (6 findings)",
     "state": "claimed",
-    "score": 2211.628,
+    "score": 2211.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 2081.628
+     "wall": 2081.865
     },
     "rank": 3,
     "rank_method": "que-task-rank/v1",
@@ -259,12 +252,12 @@
     "entry": "D1",
     "title": "[task] D1 host-B endpoint contract alignment \u2014 /model retired \u2192 /health + /plan + always-receipt",
     "state": "claimed",
-    "score": 2211.628,
+    "score": 2211.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 2081.628
+     "wall": 2081.865
     },
     "rank": 4,
     "rank_method": "que-task-rank/v1",
@@ -284,12 +277,12 @@
     "entry": "D1",
     "title": "[task] D1 FIT SLICE (FIRED) \u2014 next_order / typed check-in in core / phase-by-session-count / A2 constants as DATA",
     "state": "claimed",
-    "score": 2211.628,
+    "score": 2211.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 2081.628
+     "wall": 2081.865
     },
     "rank": 5,
     "rank_method": "que-task-rank/v1",
@@ -434,12 +427,12 @@
     "entry": "D3 ListingLens \u2014 L3 demo render (Clips upload leg; gate D3-CLIPS-STORAGE satisfied 2026-11-10)",
     "title": "[task] QUE: D3 L3 \u2014 ListingLens demo render (video-render machinery)",
     "state": "claimed",
-    "score": 2091.628,
+    "score": 2091.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 1961.628
+     "wall": 1961.865
     },
     "rank": 6,
     "rank_method": "que-task-rank/v1",
@@ -509,12 +502,12 @@
     "entry": "D3 ListingLens \u2014 L3 demo render machinery build (for QUE entry #5124)",
     "title": "[task] D3 video-render machinery \u2014 ListingLens demo MP4 from real run (#5124)",
     "state": "claimed",
-    "score": 2091.628,
+    "score": 2091.865,
     "score_components": {
      "age": 50.0,
      "state": 0.0,
      "tier": 80.0,
-     "wall": 1961.628
+     "wall": 1961.865
     },
     "rank": 7,
     "rank_method": "que-task-rank/v1",
@@ -884,9 +877,9 @@
     "entry": "PR #5518 (AWS Emulator adoption + agent-built fidelity loop, draft since 2026-11-16) - owner order 2026-11-18 08:45 PT: pull it forward NOW.",
     "title": "[task] Pull forward PR #5518 - AWS Emulator adoption (rebase + fix + merge)",
     "state": "claimed",
-    "score": 49.465,
+    "score": 49.482,
     "score_components": {
-     "age": 49.465,
+     "age": 49.482,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -909,9 +902,9 @@
     "entry": "Owner order 2026-11-18 08:47 PT: BRR + commits exports + the Regression suite (#5552) wired in immediately, joined with the graph surfaces that already started (context-relationship-graph family + cross-plane graph + graph-studio #5007). Wire into the existing starts - do not fork new surfaces.",
     "title": "[task] Wire BRR + commits + Regressions + comment/context graph (existing starts)",
     "state": "claimed",
-    "score": 49.462,
+    "score": 49.479,
     "score_components": {
-     "age": 49.462,
+     "age": 49.479,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -934,9 +927,9 @@
     "entry": "QUE self-optimization loop \u2014 QDesk filing 2026-11-18; System 1 / System 2 split stamped by the owner 2026-11-18 on this issue. Intake format corrected 2026-11-24 (parser reads ### headings).",
     "title": "QUE: queue self-optimization loop - measure, tune, score its own parameters",
     "state": "claimed",
-    "score": 39.432,
+    "score": 39.448,
     "score_components": {
-     "age": 39.432,
+     "age": 39.448,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -959,9 +952,9 @@
     "entry": "que-executor-conversion-repair",
     "title": "[task] QUE conversion-leg repair \u2014 claims that never convert, placement silence, stale-claim holds",
     "state": "claimed",
-    "score": 49.018,
+    "score": 49.034,
     "score_components": {
-     "age": 49.018,
+     "age": 49.034,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -984,9 +977,9 @@
     "entry": "Workflow optimization across runner planes. Owner directive 2026-11-25 (\"Better GET optimized\"), following the Blacksmith org deployment for workflow optimization and the fleet self-host option. Cross-refs: #5868 (compute census \u2014 runner planes stamped c.7167937011) \u00b7 #5603 (mesh-native execution for Actions-starved lanes) \u00b7 #5219/#5309 (Actions saturation).",
     "title": "QUE: workflow optimization across runner planes (Blacksmith / self-host / GitHub-hosted)",
     "state": "claimed",
-    "score": 37.823,
+    "score": 37.84,
     "score_components": {
-     "age": 37.823,
+     "age": 37.84,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1009,9 +1002,9 @@
     "entry": "ChatGPT Web2API completion \u2014 the section 7b wrapped session, executed. Owner order 2026-11-25: \"Get the ChatGPT completed. Use the Google login. We want a listener running + syncing on it.\" Prior state of record: #5136 section 7b designed + filed + stamped, NEVER executed {wrapped ChatGPT session for AMD/Nvidia account creation/logins + skills sync}; consumers of record #5302 / #5303 / #5333 / #5555. Route class: Web2API (route order API > MCP > Web2API > CLI/stdin > browser, #5333). Account: the shared fleet Google identity (names only in all records).",
     "title": "QUE: ChatGPT Web2API completion \u2014 wrapped session (Google login) + listener/sync + mapping sheet",
     "state": "claimed",
-    "score": 37.771,
+    "score": 37.787,
     "score_components": {
-     "age": 37.771,
+     "age": 37.787,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1034,9 +1027,9 @@
     "entry": "Web interface mappings \u2014 organized, documented, in directories in this repo. Owner order 2026-11-25. Current state (verified firsthand 2026-11-25): mappings exist but scattered - Gmail map in a lane record (sheet filing still owed), Claude.ai map in a side-chat record, AI Studio mapping implicit in the #5302 wrapper, Hark + SnapDeploy maps as loose docs/ops files, search-surface wrappers as experiments/doe/ww-1/2/3; the unified route-map diagram was never pushed (campaign doc carries no Mermaid; the route ladder appears nowhere on master). This item subsumes the route-map-diagram leg offered against #5880 on 2026-11-25.",
     "title": "QUE: web interface mappings \u2014 directory organization in docs/ops/web-mappings/ (+ route-map diagram)",
     "state": "claimed",
-    "score": 37.769,
+    "score": 37.785,
     "score_components": {
-     "age": 37.769,
+     "age": 37.785,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1059,9 +1052,9 @@
     "entry": "Other",
     "title": "[task] Teammate Portal (hackathon-desk) \u2014 build HD-002..HD-011 + workflow publish",
     "state": "claimed",
-    "score": 36.091,
+    "score": 36.107,
     "score_components": {
-     "age": 36.091,
+     "age": 36.107,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1084,9 +1077,9 @@
     "entry": "flywheel-comms-pages-feed",
     "title": "[task] Flywheel comms Pages feed \u2014 registry + channels, published live (PERFORMANCE TEST)",
     "state": "claimed",
-    "score": 24.487,
+    "score": 24.503,
     "score_components": {
-     "age": 24.487,
+     "age": 24.503,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1109,9 +1102,9 @@
     "entry": "execution-route-schema-doe-providers",
     "title": "[task] Execution-route schema \u2014 provider x Actions execution, instance stamps as completion gate (DoE + Provenance)",
     "state": "claimed",
-    "score": 24.44,
+    "score": 24.457,
     "score_components": {
-     "age": 24.44,
+     "age": 24.457,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1134,9 +1127,9 @@
     "entry": "pages-ux-availability-operated",
     "title": "[task] Pages UX availability \u2014 verify + repair via provider x Actions (operated by QDesk)",
     "state": "claimed",
-    "score": 24.438,
+    "score": 24.454,
     "score_components": {
-     "age": 24.438,
+     "age": 24.454,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1159,9 +1152,9 @@
     "entry": null,
     "title": "[task] fleetSwarm Actions build: environment-stats Page (mesh availability charts) + dispatch-time Provenance Telemetry",
     "state": "claimed",
-    "score": 24.411,
+    "score": 24.427,
     "score_components": {
-     "age": 24.411,
+     "age": 24.427,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1184,9 +1177,9 @@
     "entry": null,
     "title": "[task] workflow_run\u2192channel receipt poster: Actions workflows post workflow_receipt lines to owning FLY channels",
     "state": "claimed",
-    "score": 24.33,
+    "score": 24.347,
     "score_components": {
-     "age": 24.33,
+     "age": 24.347,
      "state": 0.0,
      "tier": 0.0,
      "wall": 0.0
@@ -1253,8 +1246,8 @@
     5586,
     5589,
     5590,
-    5613,
     5612,
+    5613,
     5614,
     5628,
     5615,
@@ -1321,8 +1314,8 @@
     5586,
     5589,
     5590,
-    5613,
     5612,
+    5613,
     5614,
     5628,
     5615,
@@ -1581,66 +1574,67 @@
  },
  "source_freshness": {
   "schema": "que.source-freshness/v1",
-  "generated_at": "2026-12-18T09:22:12Z",
+  "generated_at": "2026-12-18T09:44:53Z",
   "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
   "counts": {
-   "FRESH": 4,
+   "STALE": 1,
+   "FRESH": 3,
    "UNVERIFIABLE": 1
   },
   "sources": {
    "que-feed-collect": {
     "source_ref": "ops/que/feeds/que-queue-feed.json",
-    "generated_at": "2026-12-18T09:22:12Z",
-    "observed_at": "2026-12-18T09:22:12Z",
+    "generated_at": "2026-12-18T09:44:53Z",
+    "observed_at": "2026-12-18T09:44:53Z",
     "expected_cadence_min": 10,
     "tolerance_min": 5,
-    "previous_cycle_at": "2026-12-18T09:09:12Z",
-    "cycle_gap_min": 13.0,
-    "health": "FRESH",
+    "previous_cycle_at": "2026-12-18T09:22:12Z",
+    "cycle_gap_min": 22.7,
+    "health": "STALE",
     "health_basis": "gap since previous cycle watermark",
-    "sha": "a9a95e815ed289ef4872d73b2562c0494313c233",
-    "run_id": "50265406980"
+    "sha": "d52976a1518f5a1e52986813218d97e8441112c2",
+    "run_id": "50268607206"
    },
    "dispatch-state-feed": {
     "source_ref": "ops/challenge/dispatch-state-feed.json",
-    "observed_at": "2026-12-18T09:22:12Z",
+    "observed_at": "2026-12-18T09:44:53Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "a9a95e815ed289ef4872d73b2562c0494313c233",
-    "generated_at": "2026-12-18T09:06:41Z",
-    "age_min": 15.5,
+    "sha": "d52976a1518f5a1e52986813218d97e8441112c2",
+    "generated_at": "2026-12-18T09:20:54Z",
+    "age_min": 24.0,
     "health": "FRESH"
    },
    "stall-gap-feed": {
     "source_ref": "ops/que/feeds/stall-gap-feed.json",
-    "observed_at": "2026-12-18T09:22:12Z",
+    "observed_at": "2026-12-18T09:44:53Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "a9a95e815ed289ef4872d73b2562c0494313c233",
-    "generated_at": "2026-12-18T09:06:41Z",
-    "age_min": 15.5,
+    "sha": "d52976a1518f5a1e52986813218d97e8441112c2",
+    "generated_at": "2026-12-18T09:20:54Z",
+    "age_min": 24.0,
     "health": "FRESH"
    },
    "opportunity-priority": {
     "source_ref": "ops/que/feeds/opportunity-priority.json",
-    "observed_at": "2026-12-18T09:22:12Z",
+    "observed_at": "2026-12-18T09:44:53Z",
     "expected_cadence_min": 720,
     "tolerance_min": 0,
-    "sha": "a9a95e815ed289ef4872d73b2562c0494313c233",
+    "sha": "d52976a1518f5a1e52986813218d97e8441112c2",
     "generated_at": "2026-12-18T06:38:58Z",
-    "age_min": 163.2,
+    "age_min": 185.9,
     "health": "FRESH"
    },
    "governor-events": {
     "source_ref": "ops/que/events/governor-events-*.jsonl",
-    "observed_at": "2026-12-18T09:22:12Z",
+    "observed_at": "2026-12-18T09:44:53Z",
     "generated_at": "2026-12-11T03:56:22Z",
-    "age_min": 10405.8,
+    "age_min": 10428.5,
     "expected_cadence_min": null,
     "tolerance_min": null,
     "health": "UNVERIFIABLE",
     "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-    "sha": "a9a95e815ed289ef4872d73b2562c0494313c233"
+    "sha": "d52976a1518f5a1e52986813218d97e8441112c2"
    }
   }
  }

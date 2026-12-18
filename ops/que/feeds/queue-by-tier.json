@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-18T12:30:58Z",
+ "generated_at": "2026-12-18T12:44:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-18T12:30:54Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-18T12:30:22Z",
+   "oldest_queued_at": "2026-12-18T12:43:17Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -30,28 +28,30 @@
   },
   "4": {
    "tier": 4,
-   "queued": 14,
-   "in_progress": 7,
+   "queued": 17,
+   "in_progress": 11,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
+    "lane events recorder": 1,
     "quota-served-probe": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "que-cadence-kick": 1,
     "hitl-control-plane-verify": 1,
     "Foresight Evidence Spine": 1,
-    "graph-matrix-probe": 1,
-    "Agent Readability Source Contract": 1,
-    "termux smoke": 1,
-    "quota-usage-series-refresh": 1,
-    "lane events recorder": 2,
-    "telemetry-ingest": 2,
-    "hark enqueue on failure": 1
+    "quota-allocation-planner": 1,
+    "que-cadence-kick": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "quota-analysis": 1,
+    "Agent Throughput Evidence": 3,
+    "n8n SHE bridge": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "flywheel-comms-feed": 1,
+    "hark enqueue on failure": 1,
+    "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 16,
-  "in_progress": 9
+  "queued": 18,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -179,7 +179,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 21,
+  "default_t4": 28,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

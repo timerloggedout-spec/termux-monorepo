@@ -1,11 +1,11 @@
 {
   "counts": {
-    "open_issues": 839,
-    "open_prs": 652,
+    "open_issues": 840,
+    "open_prs": 653,
     "pr_classes": {
-      "CANDIDATE": 304,
-      "EXTRACT": 15,
-      "NEED_EVIDENCE": 333,
+      "CANDIDATE": 301,
+      "EXTRACT": 18,
+      "NEED_EVIDENCE": 334,
       "SUPERSEDE": 0
     }
   },
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 551,
+      "issues": 552,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -54,7 +54,7 @@
     },
     "unlabelled": {
       "issues": 90,
-      "prs": 646,
+      "prs": 647,
       "unlabelled_numbers": [
         308,
         388,
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-17T13:49:10Z",
+  "generated_at": "2026-12-18T13:29:07Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "queued",
-      "smoke": "not_reported"
+      "hygiene": "failure",
+      "smoke": "success"
     },
-    "sha": "37cfe6826d"
+    "sha": "5e991ca87f"
   },
   "prs": [
     {
@@ -462,6 +462,48 @@
       "updated_at": "2026-11-27T13:22:01Z"
     },
     {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "6f83910b31",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6094,
+      "title": "Add evidence-bound adaptive coverage integration",
+      "updated_at": "2026-12-10T18:36:09Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "7cc033d1c2",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6104,
+      "title": "fix(cloudflare): require Bearer auth for events",
+      "updated_at": "2026-12-10T18:49:05Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "1328cf82ac",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6106,
+      "title": "feat(temporal): add gated GitHub continuity export path",
+      "updated_at": "2026-12-10T18:57:25Z"
+    },
+    {
       "class": "CANDIDATE",
       "family": "unlabelled",
       "gates": {
@@ -640,7 +682,7 @@
       },
       "head_sha": "e17f7db4a0",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 1441,
       "title": "feat(triage): reconcile official quota before dispatch",
       "updated_at": "2026-11-02T09:40:15Z"
@@ -4689,48 +4731,6 @@
       "updated_at": "2026-12-10T00:18:53Z"
     },
     {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "6f83910b31",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 6094,
-      "title": "Add evidence-bound adaptive coverage integration",
-      "updated_at": "2026-12-10T18:36:09Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "7cc033d1c2",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 6104,
-      "title": "fix(cloudflare): require Bearer auth for events",
-      "updated_at": "2026-12-10T18:49:05Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "1328cf82ac",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 6106,
-      "title": "feat(temporal): add gated GitHub continuity export path",
-      "updated_at": "2026-12-10T18:57:25Z"
-    },
-    {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
@@ -5101,12 +5101,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "6851f1460a",
+      "head_sha": "3ec29de505",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-16T18:21:11Z"
+      "updated_at": "2026-12-17T14:44:24Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "919c4f4e9e",
+      "head_sha": "bfe992227c",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-17T12:22:48Z"
+      "updated_at": "2026-12-18T12:07:50Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5269,12 +5269,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "aea7d0319a",
+      "head_sha": "157a003192",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-17T12:25:26Z"
+      "updated_at": "2026-12-18T12:13:33Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "b2ad4f2bee",
+      "head_sha": "decf38856c",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-17T13:46:07Z"
+      "updated_at": "2026-12-18T13:27:33Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5941,12 +5941,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "9abf47ab20",
+      "head_sha": "255178020f",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-17T13:46:04Z"
+      "updated_at": "2026-12-18T13:26:26Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6025,12 +6025,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "721b590eff",
+      "head_sha": "b1bcecb825",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-16T17:49:04Z"
+      "updated_at": "2026-12-18T09:40:17Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6475,7 +6475,7 @@
       },
       "head_sha": "cabc734ace",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 4646,
       "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
       "updated_at": "2026-12-08T19:41:10Z"
@@ -6865,12 +6865,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "0da13b28ab",
+      "head_sha": "59ae9862fc",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-16T18:06:46Z"
+      "updated_at": "2026-12-17T14:22:38Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -9233,7 +9233,7 @@
       },
       "head_sha": "0fd3d04bd5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6076,
       "title": "docs: publish adaptive dynamic awareness and CTF learnings",
       "updated_at": "2026-12-16T12:22:16Z"
@@ -9331,7 +9331,7 @@
       },
       "head_sha": "5d17086026",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6095,
       "title": "feat(linear): add durable feedback intake and rollup rotation",
       "updated_at": "2026-12-10T17:00:12Z"
@@ -9345,7 +9345,7 @@
       },
       "head_sha": "a60c938681",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6101,
       "title": "fix: verify steward head and required gates",
       "updated_at": "2026-12-11T17:05:06Z"
@@ -9359,7 +9359,7 @@
       },
       "head_sha": "40dc038143",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6102,
       "title": "quota: require scoped proof before provider execution",
       "updated_at": "2026-12-10T18:04:35Z"
@@ -9373,7 +9373,7 @@
       },
       "head_sha": "df7670146b",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6105,
       "title": "docs(ops): record ChatGPT steering evidence",
       "updated_at": "2026-12-11T04:47:57Z"
@@ -9387,10 +9387,24 @@
       },
       "head_sha": "ab3c860d25",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6125,
       "title": "docs: realign collaborator instructions with current execution plane",
       "updated_at": "2026-12-16T12:11:00Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "cancelled",
+        "smoke": "success"
+      },
+      "head_sha": "24826ceb09",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6129,
+      "title": "fix(proposals): register looper-monorepo-fit-20261211 (orphan active dir) [skip render]",
+      "updated_at": "2026-12-18T11:01:20Z"
     }
   ],
   "schema": "operator-matrix/v1",

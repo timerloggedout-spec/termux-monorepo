@@ -1,24 +1,28 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-18T10:40:53Z",
+ "generated_at": "2026-12-18T10:58:28Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-18T10:40:34Z",
+   "queued": 9,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-18T10:56:09Z",
    "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 1
+    "repo gate": 2,
+    "PR scope guard": 6,
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-18T10:53:56Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -29,34 +33,42 @@
   },
   "4": {
    "tier": 4,
-   "queued": 23,
-   "in_progress": 13,
+   "queued": 67,
+   "in_progress": 19,
    "oldest_queued_at": "2026-12-11T14:12:15Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "lane events recorder": 2,
-    "Peer review orchestrator": 1,
-    "Action Effectiveness Ledger": 2,
-    "Sweep Accountability": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Workflow Surface Policy": 1,
-    "Repository development evaluation": 1,
-    "PR evidence evaluation": 1,
-    "PR production ledger": 2,
+    "repo-tracking-collect": 1,
+    "n8n SHE bridge": 6,
+    "Agent Throughput Evidence": 13,
+    "lane events recorder": 3,
     "termux smoke": 1,
-    "DO Statement Style": 3,
-    "Agent PR Jules Handoff": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Lane matrix event-driven inventory": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 3,
+    "PR production ledger": 3,
+    "DO Statement Style": 4,
+    "archwiz dangle check": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 4,
     "Agent Readability Source Contract": 1,
-    "hark enqueue on failure": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Action Effectiveness Ledger": 3,
+    "Lane matrix event-driven inventory": 2,
+    "Repository development evaluation": 2,
+    "Sweep Accountability": 3,
+    "RECON INTEL discovery": 3,
+    "PR evidence evaluation": 1,
+    "Peer review orchestrator": 2,
+    "Gemini review after peers": 1,
+    "Workflow Surface Policy": 1,
+    "Agent PR Jules Handoff": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "que-cadence-kick": 1,
+    "hark enqueue on failure": 2,
     "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 25,
-  "in_progress": 16
+  "queued": 78,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -178,13 +190,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 2,
+   "1": 9,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 36,
+  "explicit_total": 12,
+  "default_t4": 86,
   "unmatched": 0,
   "ancient_excluded": 19,
   "operator_excluded": 1

@@ -1,0 +1,105 @@
+{
+  "collected_at": "2026-12-18T09:29:21.273585+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50266502411,
+    "endpoint": ".../runs/50266502411/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 155037770827,
+        "run_id": 50266502411,
+        "workflow_name": "Repository development evaluation",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266502411",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPikSw",
+        "head_sha": "0ad244f05844e179dd566f4402033fca9d066b64",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037770827",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266502411/job/155037770827",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-18T09:28:28Z",
+        "started_at": "2026-12-18T09:28:42Z",
+        "completed_at": null,
+        "name": "collect redacted PR evidence",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-18T09:28:43Z",
+            "completed_at": "2026-12-18T09:28:45Z"
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-18T09:28:45Z",
+            "completed_at": "2026-12-18T09:28:57Z"
+          },
+          {
+            "name": "Collect lifecycle and automation metrics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-18T09:28:57Z",
+            "completed_at": "2026-12-18T09:29:18Z"
+          },
+          {
+            "name": "Build and audit canonical manifest",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-18T09:29:18Z",
+            "completed_at": "2026-12-18T09:29:19Z"
+          },
+          {
+            "name": "Publish advisory evaluation summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-18T09:29:19Z",
+            "completed_at": "2026-12-18T09:29:19Z"
+          },
+          {
+            "name": "Record deferred evaluation",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-18T09:29:19Z",
+            "completed_at": "2026-12-18T09:29:19Z"
+          },
+          {
+            "name": "Upload redacted evaluation evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-18T09:29:19Z",
+            "completed_at": "2026-12-18T09:29:20Z"
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 14,
+            "started_at": "2026-12-18T09:29:20Z",
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037770827",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003398368,
+        "runner_name": "GitHub Actions 1003398368",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

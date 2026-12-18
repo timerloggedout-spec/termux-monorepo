@@ -1,0 +1,121 @@
+{
+  "collected_at": "2026-12-18T09:29:27.019511+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50266500428,
+    "endpoint": ".../runs/50266500428/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 155037761940,
+        "run_id": 50266500428,
+        "workflow_name": "Peer review orchestrator",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266500428",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPiBlA",
+        "head_sha": "0ad244f05844e179dd566f4402033fca9d066b64",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037761940",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266500428/job/155037761940",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T09:28:27Z",
+        "started_at": "2026-12-18T09:28:30Z",
+        "completed_at": "2026-12-18T09:29:23Z",
+        "name": "collect-peer-responses",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-18T09:28:30Z",
+            "completed_at": "2026-12-18T09:28:31Z"
+          },
+          {
+            "name": "Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-18T09:28:31Z",
+            "completed_at": "2026-12-18T09:28:32Z"
+          },
+          {
+            "name": "Collect controls and provider response evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-18T09:28:32Z",
+            "completed_at": "2026-12-18T09:29:09Z"
+          },
+          {
+            "name": "Resolve authorized state publisher",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-18T09:29:09Z",
+            "completed_at": "2026-12-18T09:29:09Z"
+          },
+          {
+            "name": "Publish SHA-bound peer response state",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-18T09:29:09Z",
+            "completed_at": "2026-12-18T09:29:20Z"
+          },
+          {
+            "name": "Dispatch verified second pass",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-18T09:29:20Z",
+            "completed_at": "2026-12-18T09:29:21Z"
+          },
+          {
+            "name": "Request supported provider reviews through OPERATOR",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-18T09:29:21Z",
+            "completed_at": "2026-12-18T09:29:21Z"
+          },
+          {
+            "name": "Record pending provider review policy",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-18T09:29:21Z",
+            "completed_at": "2026-12-18T09:29:21Z"
+          },
+          {
+            "name": "Post Mint Termux Fleet Swarm token (own rate bucket)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-18T09:29:21Z",
+            "completed_at": "2026-12-18T09:29:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-18T09:29:21Z",
+            "completed_at": "2026-12-18T09:29:21Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037761940",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003398364,
+        "runner_name": "GitHub Actions 1003398364",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "collected_at": "2026-12-18T09:29:29.263030+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50266459419,
+    "endpoint": ".../runs/50266459419/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 155037620368,
+        "run_id": 50266459419,
+        "workflow_name": "Context Relationship + Lead/Lag Audit",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266459419",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPZYkA",
+        "head_sha": "1f95ed783d6c141444ae65d6683c423570b63e83",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037620368",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266459419/job/155037620368",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-18T09:28:11Z",
+        "started_at": "2026-12-18T09:28:18Z",
+        "completed_at": null,
+        "name": "Build append-only temporal evidence",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-18T09:28:19Z",
+            "completed_at": "2026-12-18T09:28:20Z"
+          },
+          {
+            "name": "Checkout SSOT source",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-18T09:28:20Z",
+            "completed_at": null
+          },
+          {
+            "name": "Build context relationship and lead/lag index",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Validate index structure",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Publish audit summary",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Upload immutable evidence artifact",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout SSOT source",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037620368",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003398350,
+        "runner_name": "GitHub Actions 1003398350",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

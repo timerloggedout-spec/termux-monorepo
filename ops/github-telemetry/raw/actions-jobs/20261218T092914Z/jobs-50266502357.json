@@ -1,0 +1,89 @@
+{
+  "collected_at": "2026-12-18T09:29:23.061754+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50266502357,
+    "endpoint": ".../runs/50266502357/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 155037769272,
+        "run_id": 50266502357,
+        "workflow_name": "Sweep Accountability",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266502357",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPieOA",
+        "head_sha": "0ad244f05844e179dd566f4402033fca9d066b64",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037769272",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266502357/job/155037769272",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-18T09:28:28Z",
+        "started_at": "2026-12-18T09:28:33Z",
+        "completed_at": null,
+        "name": "sweep",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-18T09:28:34Z",
+            "completed_at": "2026-12-18T09:28:34Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-18T09:28:34Z",
+            "completed_at": null
+          },
+          {
+            "name": "Validate receipt contract",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Historical source census",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Record sweep observation",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037769272",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003398365,
+        "runner_name": "GitHub Actions 1003398365",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

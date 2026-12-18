@@ -1,0 +1,92 @@
+{
+  "collected_at": "2026-12-18T09:29:23.886021+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50266502325,
+    "endpoint": ".../runs/50266502325/jobs"
+  },
+  "data": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 155037769327,
+        "run_id": 50266502325,
+        "workflow_name": "Agent PR Jules Handoff",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266502325",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPiebw",
+        "head_sha": "0ad244f05844e179dd566f4402033fca9d066b64",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037769327",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266502325/job/155037769327",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T09:28:28Z",
+        "started_at": "2026-12-18T09:28:35Z",
+        "completed_at": "2026-12-18T09:28:50Z",
+        "name": "mutation",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-18T09:28:36Z",
+            "completed_at": "2026-12-18T09:28:37Z"
+          },
+          {
+            "name": "Run actions/github-script@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-18T09:28:37Z",
+            "completed_at": "2026-12-18T09:28:48Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-18T09:28:48Z",
+            "completed_at": "2026-12-18T09:28:48Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037769327",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003398366,
+        "runner_name": "GitHub Actions 1003398366",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 155037771405,
+        "run_id": 50266502325,
+        "workflow_name": "Agent PR Jules Handoff",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50266502325",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkGPimjQ",
+        "head_sha": "0ad244f05844e179dd566f4402033fca9d066b64",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/155037771405",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50266502325/job/155037771405",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-18T09:28:28Z",
+        "started_at": "2026-12-18T09:28:28Z",
+        "completed_at": "2026-12-18T09:28:28Z",
+        "name": "handoff",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/155037771405",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+}

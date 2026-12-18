@@ -1,9 +1,27 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2026-12-18T10:32:09Z",
+ "read_at": "2026-12-18T10:32:54Z",
  "status": "ok",
- "count": 173355,
+ "count": 173357,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "52c6c8ad5460be110bcdcd07092047cdb48a3216",
+   "occurred_at": "2026-12-18 10:31:43+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "52c6c8ad5460be110bcdcd07092047cdb48a3216",
+   "occurred_at": "2026-12-18 10:31:39+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -1086,7 +1104,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1095,7 +1113,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1167,20 +1185,20 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "c15a9acec71d9da4e0c0a3bee1dd259fd7a1931e",
-   "occurred_at": "2026-12-18 09:26:33+00"
-  },
-  {
-   "lane": "she",
    "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "7f44759496a908bcd44e997632ece72448b5e5ed",
+   "occurred_at": "2026-12-18 09:26:33+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "c15a9acec71d9da4e0c0a3bee1dd259fd7a1931e",
    "occurred_at": "2026-12-18 09:26:33+00"
   },
   {
@@ -1785,24 +1803,6 @@
    "subject_url": null,
    "head_sha": "9e8626de19a94db4c6bfc897867395c9742292ca",
    "occurred_at": "2026-12-18 08:47:56+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "a2d22746f8c2f9f36e47016a985a3de59498243e",
-   "occurred_at": "2026-12-18 08:45:45+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "35fd0ae6bdb1611bfd2203e302a57f30fdc0fe7b",
-   "occurred_at": "2026-12-18 08:45:04+00"
   }
  ]
 }

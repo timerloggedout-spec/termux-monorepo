@@ -1,20 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T01:36:24Z",
+ "generated_at": "2026-12-19T01:49:50Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 1,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-19T01:49:31Z",
+   "by_workflow_queued": {
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T01:33:33Z",
+   "oldest_queued_at": "2026-12-19T01:47:02Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -29,21 +31,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 16,
+   "queued": 10,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
     "Quota Dispatch Tree": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
     "Sweep Accountability": 1,
     "DO Statement Style": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-allocation-planner": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 1,
+    "que-cadence-kick": 1,
+    "Reviewer metrics collect": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
-  "in_progress": 19
+  "queued": 13,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -177,7 +184,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 21,
+  "default_t4": 23,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

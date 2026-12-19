@@ -85,6 +85,7 @@ The monorepo is an Android/Termux-first execution environment, agent-development
 - Performance intelligence: Moneyball / 3L0 and evidence-backed provider / agent evaluation.
 - Context intelligence: ICM cards, CRG, ArchWiz indexes, and bounded context deltas.
 - Learning loop: verified outcomes inform reviewed policy, skills, and future task selection.
+- Adaptive workflow evolution: [S.I.E. → CEEL → CNS → `brain.*` design](docs/ops/ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) and [editable flow](docs/ops/diagrams/adaptive-validated-coverage.mmd); adaptive scoring is exploratory evidence, with a separate full-cohort audit and existing promotion gates.
 - Sources: [Agent Evaluation Framework](docs/architecture/AGENT-EVALUATION-FRAMEWORK.md), [ATES metrics](docs/ops/AGENT-THROUGHPUT-METRICS.md), and [DoE registry](docs/ops/DOE-COMPONENT-REGISTRY.md).
 
 ### 2.6 User surfaces and projections
@@ -207,6 +208,7 @@ This is a navigation taxonomy of major ownership zones, not a recursive inventor
 | Agent team control plane | [AGENT-TEAM-CONTROL-PLANE.md](docs/architecture/AGENT-TEAM-CONTROL-PLANE.md) |
 | Termux Agentic Hub | [termux-agentic-hub.md](docs/architecture/termux-agentic-hub.md) |
 | Agent evaluation | [AGENT-EVALUATION-FRAMEWORK.md](docs/architecture/AGENT-EVALUATION-FRAMEWORK.md) |
+| Adaptive validated coverage (S.I.E. → CEEL → CNS → `brain.*`) | [ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md](docs/ops/ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) · [Mermaid source](docs/ops/diagrams/adaptive-validated-coverage.mmd) |
 | Routing and orchestration | [ROUTING-ORCHESTRATION-MAP.md](docs/ops/ROUTING-ORCHESTRATION-MAP.md) |
 | Evidence projection | [EVIDENCE-PROJECTION-SURFACE.md](docs/ops/EVIDENCE-PROJECTION-SURFACE.md) |
 | Evidence substrate | [AGENT-EVIDENCE-SUBSTRATE.md](docs/ops/AGENT-EVIDENCE-SUBSTRATE.md) |

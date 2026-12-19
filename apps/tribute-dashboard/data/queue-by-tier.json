@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T12:06:49Z",
+ "generated_at": "2026-12-19T12:20:41Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -26,18 +26,16 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
+   "queued": 1,
    "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "hark enqueue on failure": 2
+    "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 5,
+  "queued": 1,
   "in_progress": 18
  },
  "wedged_ancient": [
@@ -172,7 +170,7 @@
    "4": 0
   },
   "explicit_total": 3,
-  "default_t4": 20,
+  "default_t4": 16,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

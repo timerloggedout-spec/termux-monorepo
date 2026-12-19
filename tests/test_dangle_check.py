@@ -11,6 +11,8 @@ import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "ci"))
@@ -134,6 +136,48 @@ class BaselineRatchet(unittest.TestCase):
                      "--report-only"])
             rc2 = dc.main(["--root", str(root), "--baseline", str(base)])
             self.assertEqual(rc2, 0)
+
+
+class ChangedPathGate(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.baseline = self.root / "baseline.json"
+        self.baseline.write_text(json.dumps({"findings": []}))
+        write(self.root, ".github/workflows/changed.yml",
+              "name: changed\non: push\njobs:\n  run:\n"
+              "    steps:\n      - run: python3 scripts/missing-from-source.py\n")
+        write(self.root, ".github/workflows/untouched.yml",
+              "name: untouched\non: push\njobs:\n  run:\n"
+              "    steps:\n"
+              "      - run: python3 scripts/missing-from-deleted-target.py\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def census(self, changed_paths):
+        output = StringIO()
+        with redirect_stdout(output):
+            rc = dc.main([
+                "--root", str(self.root), "--baseline", str(self.baseline),
+                "--scope", ".github/", "--changed-paths-json",
+                json.dumps(changed_paths),
+            ])
+        return rc, json.loads(output.getvalue())
+
+    def test_only_changed_source_findings_gate(self):
+        rc, report = self.census([".github/workflows/changed.yml"])
+        self.assertEqual(rc, 1)
+        self.assertEqual(report["counts"]["new"], 1)
+        self.assertEqual([f["path"] for f in report["findings"]],
+                         [".github/workflows/changed.yml"])
+
+    def test_changed_target_finding_gates_even_when_source_is_untouched(self):
+        rc, report = self.census(["scripts/missing-from-deleted-target.py"])
+        self.assertEqual(rc, 1)
+        self.assertEqual(report["counts"]["new"], 1)
+        self.assertEqual([f["path"] for f in report["findings"]],
+                         [".github/workflows/untouched.yml"])
 
 
 if __name__ == "__main__":

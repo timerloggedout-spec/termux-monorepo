@@ -1,26 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T19:38:26Z",
+ "generated_at": "2026-12-19T19:51:55Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 3,
-   "oldest_queued_at": "2026-12-19T19:37:04Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-19T19:51:50Z",
    "by_workflow_queued": {
     "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T19:36:26Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,32 +28,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 17,
-   "in_progress": 15,
+   "queued": 11,
+   "in_progress": 11,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "Quota Dispatch Tree": 1,
-    "que-cadence-kick": 1,
-    "hitl-control-plane-verify": 1,
-    "Foresight Evidence Spine": 1,
+    "quota-allocation-planner": 1,
     "graph-matrix-probe": 1,
-    "termux smoke": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-served-probe": 1,
     "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
     "quota-analysis": 1,
-    "DO Statement Style": 1,
-    "Sweep Accountability": 2,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "PR evidence evaluation": 1,
-    "Workflow Surface Policy": 1,
-    "RECON INTEL discovery": 1,
+    "termux smoke": 1,
+    "que-cadence-kick": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 20,
-  "in_progress": 19
+  "queued": 12,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -184,13 +176,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 32,
+  "explicit_total": 4,
+  "default_t4": 22,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

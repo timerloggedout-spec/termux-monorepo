@@ -1576,3 +1576,14 @@ The four initial platform factors are Langfuse, PromptLayer, PostHog and Braintr
 CoreWeave Forge adds three separately registered product states: W&B Models (experiment/artifact lineage), W&B Weave (compatibility/transition trace path), and CoreWeave Agent Lens (successor candidate for production trace analysis and failure-to-evaluation curation). Current Weave docs identify Agent Lens as successor and say both services receive trace data in parallel, preserving continuity for existing integrations; the Agent Lens page describes the relationship as complementary and advertises zero-incremental-cost use alongside Weave (≟). Compare Agent Lens with the native JSONL/OpenTelemetry baseline, Weave compatibility, Langfuse, and Phoenix; run a dual-ingestion continuity check; keep a combined Weave + Agent Lens treatment outside the design until the product relationship is resolved. The original 2^4 design remains frozen. W&B Models supplies supporting experiment lineage and remains separately measured.
 
 Every dispatched run continues to emit exactly one canonical experiment record under docs/ops/corpus/EXPERIMENT.schema.json. Candidate status, proposal status, execution state, outcome validation and promotion remain distinct. Delphi/EGM and repository dual gates retain their existing authority.
+
+
+## RFP pipeline competitor admission and lane mixing
+
+The RFP pipeline remains an internal mandate. DoE admits and compares extensible pipeline versions and competitor methods, and treats lane composition as a first-class experimental treatment. The canonical 13-phase option retains its phase sequence while allowing asynchronous workstreams to overlap. Verified external due dates constrain only affected opportunities and workstreams.
+
+- Contract: `docs/ops/RFP-COMPETITOR-ADMISSIONS-AND-LANE-MIXING.md`
+- Canonical phase map: `docs/ops/ACTIONS-MATRIX-UPGRADE-PLAN.md` and Issue #631
+- Discovery and capability graph: CEEL design and `docs/integrations/capability-opportunity-graph.json`
+
+The contract reuses the family experiment schema, configured-instance identity, CEEL discovery, Delphi proposal/evaluation lifecycle, and existing lane registries. Candidate admission, experiment admission, execution, validation, and production promotion remain separate states. Mixed lanes receive explicit compatibility checks, hand-off stamps, and interaction-effect evaluation. This section is the family index; the linked contract owns the detailed admission and composition rules.

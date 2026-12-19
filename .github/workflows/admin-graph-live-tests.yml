@@ -1,0 +1,25 @@
+name: admin-graph-live Worker tests
+
+on:
+  pull_request:
+    paths:
+      - "ops/cloudflare/admin-graph-live/**"
+      - ".github/workflows/admin-graph-live-tests.yml"
+  push:
+    branches: [master]
+    paths:
+      - "ops/cloudflare/admin-graph-live/**"
+      - ".github/workflows/admin-graph-live-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  worker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Test the Worker auth contract
+        run: node --test ops/cloudflare/admin-graph-live/worker.test.mjs

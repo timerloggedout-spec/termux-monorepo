@@ -32,3 +32,9 @@ python3 scripts/ci/termux_smoke.py --json --with-optional
 | deepcli / multi-ai / archwiz compile | optional |
 
 Full detail: see `master-staging` copy if this summary is abbreviated.
+
+## Execution-plane semantics
+
+The report records `execution_plane` as `hosted_ci`, `host`, or `termux_device`. The `device_release_validation` field is `unperformed_by_portable_smoke`.
+
+This gate validates the portable runtime surface. Device install, launch, health, and recovery acceptance uses the separate [device-targeted release evidence gate](ops/DEVICE-RELEASE-GATE.md), bound to the exact source SHA, artifact digest, and opaque device ID.

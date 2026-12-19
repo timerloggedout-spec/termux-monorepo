@@ -10,7 +10,7 @@ reviewers:
   - id: user
     role: operator+approver
     status: accepted
-related_prs: [221]
+related_prs: [221, 6024]
 related_branches:
   - feature/termux-agentic-hub
 gates_required: [repo-gate, termux-smoke]
@@ -102,3 +102,12 @@ Establish a Termux-first Agentic Hub for the BLU B160V by adding the approved us
 - Kye Python Swarms is canonical parity origin; Rust remains a separate primary/parallel test candidate. Termux controls remote Linux WorkSpaces/Codespaces/Actions. Merge and deployment authorization status: EXCLUDED from this continuation.
 - Register AdvancedResearch as the likely research-system source; tie wallet/bidding/wagering research to existing MSM-005 observational contracts. Keep the existing ledger; exclude secret custody, mainnet calls, signing, real-money wagers, provider inference, and upstream research-runtime activation.
 - Run remote CI as fixed-fixture offline validation with read-only permissions; keep secrets out. Treat dependency downloads separately from service entitlement; free entitlement status: UNVERIFIED.
+
+
+## 2026-12-03 execution record — THUB-018
+
+- Disposition: device-release evidence gate and APK promotion workflow submitted in PR #6024.
+- Implementation: portable smoke reports its execution plane; a deterministic stdlib validator binds an active opaque device ID, source SHA, APK SHA-256, evidence ZIP digest, freshness, and install/launch/health/recovery checks.
+- Release path: manual prerelease build → physical-device evidence ZIP → receipt validation → production-signing and tag verification → promotion.
+- Verification: 14 validator tests passed in the initial CI run; workflow-contract tests use the standard-library runner. Three existing DoE workflow script references remain in the repository-wide dangle census and are outside this item.
+- Device evidence: PENDING fresh target-device receipt. Production keystore secret provisioning remains owner-controlled.

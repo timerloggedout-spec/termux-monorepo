@@ -1,0 +1,113 @@
+name: APK device-certified release promotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing prerelease tag, for example apk-v0.1.0
+        type: string
+        required: true
+      source_sha:
+        description: Exact source commit used to build the APK
+        type: string
+        required: true
+      target_device_id:
+        description: Active opaque device ID from ops/devices/registry.json
+        type: string
+        required: true
+      receipt_json:
+        description: Public-safe device release evidence JSON
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-device-release-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: validate target device and promote APK release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.OPERATOR_GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      TARGET_DEVICE_ID: ${{ inputs.target_device_id }}
+      RECEIPT_JSON: ${{ inputs.receipt_json }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Verify prerelease and production signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "::error::OPERATOR_GITHUB_TOKEN is unavailable"; exit 1; }
+          META="$(gh release view "$TAG" --json tagName,isDraft,isPrerelease,body,assets)"
+          printf '%s' "$META" | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)
+          if d.get("tagName") != __import__("os").environ["TAG"]:
+              raise SystemExit("release tag identity mismatch")
+          if d.get("isDraft") or not d.get("isPrerelease"):
+              raise SystemExit("target must be a published prerelease")
+          if "SIGNING_MODE: release-keystore" not in (d.get("body") or ""):
+              raise SystemExit("production promotion requires release-keystore signing")
+          apks=[a for a in d.get("assets",[]) if a.get("name","").endswith(".apk") and a.get("name","").startswith("fleet-")]
+          bundles=[a for a in d.get("assets",[]) if a.get("name","").startswith("device-evidence-") and a.get("name","").endswith(".zip")]
+          if len(apks) != 1 or len(bundles) != 1:
+              raise SystemExit("target release must contain one fleet APK and one device evidence ZIP")
+          print("release candidate: prerelease + release-keystore + APK + evidence ZIP")
+          '
+
+      - name: Bind tag to exact source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
+          ACTUAL_SOURCE="$(git rev-parse "$TAG^{commit}")"
+          test "$ACTUAL_SOURCE" = "$SOURCE_SHA" || {
+            echo "::error::tag source SHA mismatch: $ACTUAL_SOURCE"
+            exit 1
+          }
+          echo "source SHA verified: $ACTUAL_SOURCE"
+
+      - name: Download exact prerelease asset and validate device receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          ASSET_DIR="$RUNNER_TEMP/release-assets"
+          mkdir -p "$ASSET_DIR"
+          gh release download "$TAG" --pattern 'fleet-*.apk' --pattern 'device-evidence-*.zip' --dir "$ASSET_DIR"
+          mapfile -t APK_FILES < <(find "$ASSET_DIR" -maxdepth 1 -type f -name 'fleet-*.apk' -print)
+          mapfile -t EVIDENCE_FILES < <(find "$ASSET_DIR" -maxdepth 1 -type f -name 'device-evidence-*.zip' -print)
+          test "${#APK_FILES[@]}" -eq 1 && test "${#EVIDENCE_FILES[@]}" -eq 1 || {
+            echo "::error::expected one fleet APK and one device evidence ZIP"
+            exit 1
+          }
+          ARTIFACT_SHA="$(sha256sum "${APK_FILES[0]}" | awk '{print $1}')"
+          printf '%s' "$RECEIPT_JSON" > "$RUNNER_TEMP/device-release-evidence.json"
+          python3 -B -m unittest discover -s tests -p 'test_device_release_gate.py' -v
+          python3 scripts/ci/device_release_gate.py \
+            --receipt "$RUNNER_TEMP/device-release-evidence.json" \
+            --evidence-bundle "${EVIDENCE_FILES[0]}" \
+            --device-registry ops/devices/registry.json \
+            --target-device-id "$TARGET_DEVICE_ID" \
+            --artifact-sha256 "$ARTIFACT_SHA" \
+            --source-sha "$SOURCE_SHA" \
+            --environment-class physical_device \
+            --json | tee "$RUNNER_TEMP/device-release-verdict.json"
+          echo "artifact SHA-256 verified: $ARTIFACT_SHA"
+
+      - name: Promote device-certified prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --prerelease=false
+          gh release view "$TAG" --json tagName,isDraft,isPrerelease,assets \
+            --jq '{tagName,isDraft,isPrerelease,assets:[.assets[].name]}'

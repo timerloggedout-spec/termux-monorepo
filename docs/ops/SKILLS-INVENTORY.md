@@ -20,9 +20,9 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 | Role | Load first | Then |
 |------|------------|------|
 | **Admin / Grok Administrator** | `superpowers` · `evidence-led-monorepo-ops` + `adaptive-wait` + **`stepie-stepwise-ops`** + `ml-pipeline-ops` | `review-loop` · `tribute-lane` · `github-pages-operator` · `icm-cctv-ops` |
-| **Admin / Termux stewardship** | `termux-mcp-project-steward` + `adaptive-wait` | `github-enterprise-org-preservation` · `context-relationship-graph` · `wingman-project-integration` |
+| **Admin / Termux stewardship** | `termux-mcp-project-steward` + `adaptive-wait` + `adaptive-dynamic-awareness` | `github-enterprise-org-preservation` · `context-relationship-graph` · `wingman-project-integration` |
 | **Wingman adaptation** | `wingman-project-integration` | `adaptive-wait` · `context-relationship-graph` | `review-loop` · `tribute-lane` · `github-pages-operator` · `approxination-lane` |
-| **Collaborator** | `superpowers` · `adaptive-feedback-cycle` | dual-gate · `find-skills` |
+| **Collaborator** | `superpowers` · `adaptive-feedback-cycle` | `adaptive-dynamic-awareness` for cadence work · dual-gate · `find-skills` |
 | **Oversight / external contrib** | `tribute-lane` | evidence-led + adaptive-wait · living status board |
 | **Dashboard / Pages** | `github-pages-operator` | tribute-lane · deploy workflow |
 | **Evaluation / DOE** | `multivariate-doe` + `blind-agent-evaluation` | `approxination-lane` · `mvt-experiment` |
@@ -34,6 +34,7 @@ Local agent mirrors (e.g. `.grok/skills/`) are convenience only — **not** a se
 |-------|------|
 | adaptive-feedback-cycle | `.agents/skills/adaptive-feedback-cycle/SKILL.md` |
 | adaptive-wait | `.agents/skills/adaptive-wait/SKILL.md` |
+| adaptive-dynamic-awareness | `.agents/skills/adaptive-dynamic-awareness/SKILL.md` |
 | approxination-lane | `.agents/skills/approxination-lane/SKILL.md` |
 | blind-agent-evaluation | `.agents/skills/blind-agent-evaluation/SKILL.md` |
 | context-relationship-graph | `.agents/skills/context-relationship-graph/SKILL.md` |

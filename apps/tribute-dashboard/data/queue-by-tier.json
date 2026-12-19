@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T10:01:52Z",
+ "generated_at": "2026-12-19T10:14:16Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T10:00:55Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T10:00:24Z",
+   "oldest_queued_at": "2026-12-19T10:13:28Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,35 +28,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 21,
-   "in_progress": 19,
+   "queued": 4,
+   "in_progress": 11,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
     "n8n SHE bridge": 1,
-    "lane events recorder": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "repo-tracking-collect": 1,
-    "Quota Dispatch Tree": 1,
-    "quota-allocation-planner": 1,
-    "que-cadence-kick": 1,
-    "hitl-control-plane-verify": 1,
-    "quota-analysis": 1,
-    "graph-matrix-probe": 1,
-    "Agent Throughput Evidence": 1,
-    "PR evidence evaluation": 1,
-    "Repository development evaluation": 1,
-    "termux smoke": 1,
-    "Peer review orchestrator": 1,
-    "Workflow Surface Policy": 1,
-    "PR production ledger": 1,
-    "Action Effectiveness Ledger": 1,
+    "lane events recorder": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 23,
-  "in_progress": 21
+  "queued": 5,
+  "in_progress": 13
  },
  "wedged_ancient": [
   {
@@ -186,13 +169,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 40,
+  "explicit_total": 3,
+  "default_t4": 15,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

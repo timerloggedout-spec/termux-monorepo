@@ -1,17 +1,14 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T06:25:12Z",
+ "generated_at": "2026-12-19T06:39:16Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T06:25:05Z",
-   "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 2
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
@@ -29,32 +26,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 18,
-   "in_progress": 14,
+   "queued": 3,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Agent PR Jules Handoff": 1,
-    "PR production ledger": 2,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
-    "Action Effectiveness Ledger": 2,
-    "Repository development evaluation": 1,
-    "termux smoke": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Lane matrix event-driven inventory": 1,
-    "DO Statement Style": 1,
-    "PR evidence evaluation": 1,
-    "n8n SHE bridge": 1,
-    "Peer review orchestrator": 1,
     "Quota Dispatch Tree": 1,
+    "repo-tracking-collect": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 21,
-  "in_progress": 17
+  "queued": 3,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -182,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 32,
+  "explicit_total": 3,
+  "default_t4": 16,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

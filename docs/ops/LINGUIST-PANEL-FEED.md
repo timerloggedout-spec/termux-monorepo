@@ -44,6 +44,7 @@ structured record wins over a proposal document.
 | `nomenclature-mappings` | concept-map | same | definitional |
 | `routing-notation` | vocabulary | `docs/schemas/routing-notation.yaml` | definitional |
 | `archwiz-pointer-index` | hash-pointer | `archwiz/pointer_index.json` | decode-only, **count-only** |
+| `asd-ste100-vocabulary` | controlled-vocabulary | ASD-STE100 Issue 9 (authorized local import; manifest: `docs/proposals/active/notation-sets/ASD-STE100-INGESTION.md`) | definitional |
 
 Real names found in-repo (the literal `CompressionMapping` occurs
 nowhere): `SYMBOL_MAP`, `MAPPINGS`, `STOPWORDS`, `LEET_MAP`,
@@ -60,7 +61,7 @@ tables and the nomenclature `seed.json`/`schema.sql` vocabularies.
   "contract": "docs/ops/LINGUIST-PANEL-FEED.md",
   "sources": { "<key>": "<repo path>", "...": "..." },
   "counts": {
-    "families": 15,
+    "families": 16,
     "entries_total": 7575,        // includes count-only families
     "entries_included": 288,      // entries actually enumerated
     "per_family": { "<family id>": 0 }
@@ -153,3 +154,17 @@ remain. Panel consumers should key on these:
   mapping entries, no family emitted.
 - PR #154's encrypted pointer store / Actions obfuscation hooks remain
   proposed, not verified deployed.
+
+
+## ASD-STE100 controlled vocabulary
+
+The `asd-ste100-vocabulary` family is populated by
+`scripts/linguist/import_asd_ste100.py` from an authorized local CSV,
+TSV, JSON, or JSONL export. Its normalized corpus is ignored by Git at
+`data/private/asd-ste100-issue9.json`. The feed emits family metadata with
+zero enumerated entries until that local import exists. When present, entries
+preserve approved/unapproved status, part of speech, approved meaning,
+approved alternatives, examples, and source page locators. The corpus remains
+local-only under the ASD Issue 9 reproduction notice; the feed generator and
+tests are repository artifacts. Linguist review controls all crosswalks into
+repo concepts and Siglary classes.

@@ -5,12 +5,22 @@ on:
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/**'
       - 'scripts/ci/validate_nomenclature_matrix.py'
       - 'tests/test_nomenclature_matrix.py'
+      - 'scripts/linguist/import_asd_ste100.py'
+      - 'scripts/linguist/build_asd_ste100_matrix.py'
+      - 'scripts/linguist/linguist_panel_feed.py'
+      - 'tests/test_asd_ste100_import.py'
+      - 'tests/test_asd_ste100_matrix_builder.py'
       - '.github/workflows/nomenclature-matrix.yml'
   pull_request:
     paths:
       - 'docs/proposals/active/notation-sets/nomenclature-matrix/**'
       - 'scripts/ci/validate_nomenclature_matrix.py'
       - 'tests/test_nomenclature_matrix.py'
+      - 'scripts/linguist/import_asd_ste100.py'
+      - 'scripts/linguist/build_asd_ste100_matrix.py'
+      - 'scripts/linguist/linguist_panel_feed.py'
+      - 'tests/test_asd_ste100_import.py'
+      - 'tests/test_asd_ste100_matrix_builder.py'
       - '.github/workflows/nomenclature-matrix.yml'
   workflow_dispatch:
 permissions:
@@ -31,3 +41,5 @@ jobs:
           python-version: '3.12'
       - run: python scripts/ci/validate_nomenclature_matrix.py
       - run: python -m unittest tests/test_nomenclature_matrix.py
+      - run: python -m unittest tests/test_asd_ste100_import.py
+      - run: python -m unittest tests/test_asd_ste100_matrix_builder.py

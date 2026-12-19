@@ -13,6 +13,8 @@ on:
       - "**/*.skill"
       - "scripts/ci/evaluate_skills.py"
       - "tests/test_skill_evaluation.py"
+      - "tests/test_cmp1_census.py"
+      - "experiments/doe/cmp-register/**"
       - "docs/ops/SKILL-EVALUATION.md"
       - "docs/ops/SKILL-EVALUATION-EVIDENCE.schema.json"
       - "docs/ops/SKILLS-INVENTORY.md"
@@ -56,6 +58,15 @@ jobs:
 
       - name: Run focused evaluator tests
         run: python -m unittest tests.test_skill_evaluation -v
+
+      - name: Validate CMP-1 observation schema
+        run: python -m json.tool experiments/doe/cmp-register/CMP1-PAIRED-OBSERVATION.schema.json >/dev/null
+
+      - name: Compile CMP-1 census and tests
+        run: python -m py_compile experiments/doe/cmp-register/scripts/cmp1_census.py tests/test_cmp1_census.py
+
+      - name: Run CMP-1 census tests
+        run: python -m unittest tests.test_cmp1_census -v
 
       - name: Check source diff whitespace hygiene
         if: github.event_name == 'pull_request'

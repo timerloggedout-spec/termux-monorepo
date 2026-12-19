@@ -32,7 +32,35 @@
    ],
    "review_point": "first 10 scored observations across arms, or a *.skill adoption proposal \u2014 whichever first",
    "status": "open_ongoing_test",
-   "owner_note": "Owner 2026-11-01: CMP-1 is an ONGOING TEST, and it was his illustrative example of a KIND \u2014 rival formats/approaches evaluated continuously on live evidence. This register is that kind's home; CMP-3.. open the next instances. CMP-1 evidence = monthly census (adoption curve) + incident log (clobber/load/portability events) + any designed sub-study spun out by amendment."
+   "owner_note": "Owner 2026-11-01: CMP-1 is an ONGOING TEST, and it was his illustrative example of a KIND \u2014 rival formats/approaches evaluated continuously on live evidence. This register is that kind's home; CMP-3.. open the next instances. CMP-1 evidence = monthly census (adoption curve) + incident log (clobber/load/portability events) + any designed sub-study spun out by amendment.",
+   "measurement_protocol": {
+    "registered": "2026-12-03",
+    "status": "protocol_registered_pending_observations",
+    "paired_observation_schema": "experiments/doe/cmp-register/CMP1-PAIRED-OBSERVATION.schema.json",
+    "protocol_document": "experiments/doe/cmp-register/CMP1-PAIRED-STUDY.md",
+    "unit": "paired execution of one task using identical skill bytes and assets in both packaging arms",
+    "controls": [
+     "same SKILL.md SHA-256 and asset-set identity",
+     "same task class, host surface/version, model, permissions, and environment within each pair",
+     "randomized arm order",
+     "blind outcome review where practical",
+     "record failures, blocked runs, repair effort, and confounders"
+    ],
+    "responses": [
+     "discovery success",
+     "task success",
+     "discovery latency",
+     "activation latency",
+     "authoring effort",
+     "repair effort",
+     "archive integrity",
+     "asset carriage",
+     "cross-surface portability"
+    ],
+    "analysis": "paired deltas, stratified by host surface and asset profile; report sample counts, missingness, and confounders",
+    "decision_rule": "preserve task success and integrity; require repeated paired evidence; no_selection remains valid",
+    "census_boundary": "monthly inventory census measures adoption and package structure; paired observations measure execution performance and task effectiveness"
+   }
   },
   {
    "id": "CMP-2",

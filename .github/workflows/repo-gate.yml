@@ -68,6 +68,13 @@ jobs:
           python3 -B -m unittest discover -s tests -p 'test_doe_settings_register.py' -v
           python3 -B -m unittest discover -s tests -p 'test_tribute_family_integrity.py' -v
 
+      - name: CMP-1 census contracts
+        if: hashFiles('experiments/doe/cmp-register/CMP1-PAIRED-OBSERVATION.schema.json') != ''
+        run: |
+          python3 -m json.tool experiments/doe/cmp-register/CMP1-PAIRED-OBSERVATION.schema.json >/dev/null
+          python3 -B -m py_compile experiments/doe/cmp-register/scripts/cmp1_census.py tests/test_cmp1_census.py
+          python3 -B -m unittest tests.test_cmp1_census -v
+
       - name: Run gate
         run: python3 scripts/ci/repo_gate.py --base "${{ steps.base.outputs.ref }}"
 

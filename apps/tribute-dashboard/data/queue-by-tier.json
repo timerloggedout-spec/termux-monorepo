@@ -1,24 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T01:18:54Z",
+ "generated_at": "2026-12-19T01:36:24Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T01:18:45Z",
-   "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 2
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T01:17:29Z",
+   "oldest_queued_at": "2026-12-19T01:33:33Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,32 +29,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 17,
-   "in_progress": 14,
+   "queued": 5,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "PR Change Effectiveness Ledger": 1,
-    "repo-tracking-collect": 1,
-    "PR production ledger": 2,
-    "Sweep Accountability": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
+    "Quota Dispatch Tree": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Workflow Surface Policy": 1,
-    "Agent PR Jules Handoff": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "termux smoke": 1,
+    "Sweep Accountability": 1,
     "DO Statement Style": 1,
-    "Repository development evaluation": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Action Effectiveness Ledger": 1,
-    "PR evidence evaluation": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 21,
-  "in_progress": 16
+  "queued": 7,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -184,13 +171,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 2,
+   "1": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 31,
+  "explicit_total": 5,
+  "default_t4": 21,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

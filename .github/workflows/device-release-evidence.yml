@@ -1,0 +1,129 @@
+name: device release evidence
+
+on:
+  workflow_call:
+    inputs:
+      receipt_json:
+        description: Device release evidence JSON
+        type: string
+        required: true
+      target_device_id:
+        description: Opaque registered device ID
+        type: string
+        required: true
+      evidence_bundle_url:
+        description: HTTPS GitHub release-asset URL for the device evidence ZIP
+        type: string
+        required: true
+      artifact_sha256:
+        description: Exact release artifact SHA-256
+        type: string
+        required: true
+      source_sha:
+        description: Exact source commit SHA
+        type: string
+        required: true
+      environment_class:
+        description: Target execution class
+        type: string
+        required: false
+        default: physical_device
+  workflow_dispatch:
+    inputs:
+      receipt_json:
+        description: Device release evidence JSON
+        type: string
+        required: true
+      target_device_id:
+        description: Opaque registered device ID
+        type: string
+        required: true
+      evidence_bundle_url:
+        description: HTTPS GitHub release-asset URL for the device evidence ZIP
+        type: string
+        required: true
+      artifact_sha256:
+        description: Exact release artifact SHA-256
+        type: string
+        required: true
+      source_sha:
+        description: Exact source commit SHA
+        type: string
+        required: true
+      environment_class:
+        description: Target execution class
+        type: choice
+        required: true
+        default: physical_device
+        options:
+          - physical_device
+          - emulator
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate exact device release evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RECEIPT_JSON: ${{ inputs.receipt_json }}
+      TARGET_DEVICE_ID: ${{ inputs.target_device_id }}
+      EVIDENCE_BUNDLE_URL: ${{ inputs.evidence_bundle_url }}
+      ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      ENVIRONMENT_CLASS: ${{ inputs.environment_class }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Run offline contract tests
+        run: python3 -B -m unittest discover -s tests -p 'test_device_release_gate.py' -v
+
+      - name: Download public evidence bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          url = urlparse(os.environ["EVIDENCE_BUNDLE_URL"])
+          allowed = {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}
+          if url.scheme != "https" or url.hostname not in allowed:
+              raise SystemExit("evidence bundle URL must use an approved GitHub HTTPS host")
+          PY
+          curl --fail --location --silent --show-error --max-time 120 \
+            "$EVIDENCE_BUNDLE_URL" -o "$RUNNER_TEMP/device-evidence.zip"
+
+      - name: Validate receipt binding and device checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          receipt = os.environ["RECEIPT_JSON"]
+          if not receipt.strip():
+              raise SystemExit("device receipt input is empty")
+          path = Path(os.environ["RUNNER_TEMP"]) / "device-release-evidence.json"
+          path.write_text(receipt, encoding="utf-8")
+          print(f"receipt materialized: {path.name} ({path.stat().st_size} bytes)")
+          PY
+          python3 scripts/ci/device_release_gate.py \
+            --receipt "$RUNNER_TEMP/device-release-evidence.json" \
+            --evidence-bundle "$RUNNER_TEMP/device-evidence.zip" \
+            --target-device-id "$TARGET_DEVICE_ID" \
+            --artifact-sha256 "$ARTIFACT_SHA256" \
+            --source-sha "$SOURCE_SHA" \
+            --environment-class "$ENVIRONMENT_CLASS" \
+            --json | tee "$RUNNER_TEMP/device-release-verdict.json"
+
+      - name: Retain sanitized gate verdict
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: device-release-evidence-verdict
+          path: ${{ runner.temp }}/device-release-verdict.json
+          if-no-files-found: error
+          retention-days: 14

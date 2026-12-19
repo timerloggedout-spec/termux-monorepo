@@ -43,3 +43,7 @@ Pins intentional; no auto-advance without dual-gate green. New live pins require
 | Slot | Preferred SOURCE | Disposition |
 |------|------------------|-------------|
 | osx-forge | https://github.com/credkellar/OSx | Pattern candidate; Docker Hub overview reviewed, upstream source inspection pending |
+
+## Infrastructure references
+
+- [Blacksmith DoE replication](../10_Infrastructure/blacksmith-doe-replication/README.md) — organization runner setup, complete source-history cloning, selective submodule hydration, and versioned comparison evidence.

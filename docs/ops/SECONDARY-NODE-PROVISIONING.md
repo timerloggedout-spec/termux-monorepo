@@ -2,7 +2,7 @@
 
 Brings a second B160V online as an **observer** node `tmx-node-55619bd5`: its own Termux, boot scripts, git guard and a live status notification about the origin (`tmx-node-primary`, broken screen, ADB-only).
 
-Additive lane. Nothing here edits existing files, the origin's jobs 43107–43109, or `ops/termux-bridge/current.json`. **Never run `publish-pinggy-endpoint.sh` on the secondary**: it would overwrite the origin's bridge manifest.
+Additive observer lane. The bridge publisher loads the provisioned device identity and accepts only `tmx-node-primary` with role `bridge`. The secondary remains observer/controller and publishes its own heartbeat.
 
 ## What gets installed
 

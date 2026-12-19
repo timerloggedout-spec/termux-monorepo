@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T14:01:22Z",
+ "generated_at": "2026-12-19T14:13:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 0,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T14:00:41Z",
+   "oldest_queued_at": "2026-12-19T14:10:35Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -29,27 +29,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 7,
+   "queued": 5,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "que-cadence-kick": 1,
-    "Foresight Evidence Spine": 1,
-    "hitl-control-plane-verify": 1,
-    "graph-matrix-probe": 1,
     "lane events recorder": 1,
-    "DO Statement Style": 1,
-    "Sweep Accountability": 1,
-    "Quota Dispatch Tree": 1,
-    "hark enqueue on failure": 1
+    "hark enqueue on failure": 2,
+    "Agent Throughput Evidence": 1,
+    "Context Relationship + Lead/Lag Audit": 1
    }
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 9
+  "queued": 7,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -177,13 +170,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 0,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 18,
+  "explicit_total": 3,
+  "default_t4": 22,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

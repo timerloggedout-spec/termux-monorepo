@@ -57,6 +57,8 @@ Design choices, decided here so the builder doesn't have to:
   posture (`termux-bridge-connect.yml` refuses arbitrary commands; so do we):
   `deepagent-run`, `git-commit-push`, `git-sync`, `shell-allowlisted`
   (params must match an on-device allowlist file), `heartbeat-only`.
+
+- `git-sync` refreshes a bare sidecar mirror at `$PREFIX/var/lib/tmx-device-sync/termux-monorepo.git`. Task scratch lives under the same sidecar root. The preflight resolves real paths, keeps both roots outside the active checkout, and keeps the work root beneath the sync root. Mirror fetch updates remote refs while the active device checkout stays unchanged. `git-commit-push` remains a separate queue kind with its existing admission and receipt contract.
   **No free-form remote shell in v1.** The Hark remote-exec lane keeps that
   job, with its owner-only dispatch guard.
 - **Receipts reuse the existing format.** `scripts/termux/run-deepagent-task.sh`
@@ -217,11 +219,11 @@ family), and must:
    `completion_status: "failed"`, `note: "rejected:<reason>"`.
 5. Execute by kind: `deepagent-run` → `scripts/termux/run-deepagent-task.sh`
    with `DEEPCLI_TASK_ID` = queue id (receipt format already matches);
-   `git-commit-push` / `git-sync` → the repo's existing on-device scripts in
-   `$HOME` (the real checkout — **no `~/termux-monorepo` assumption anywhere**;
-   `TERMUX_MONOREPO_ROOT` honored, per the SPOF-2 lesson);
-   `shell-allowlisted` → exact-match lookup in the allowlist file, no shell
-   interpolation of payload strings.
+   `git-commit-push` → the active checkout resolved from
+   `TERMUX_MONOREPO_ROOT`; `git-sync` → the bare sidecar mirror under
+   `TMX_SYNC_ROOT`, with task scratch beneath that root and the active
+   checkout unchanged; `shell-allowlisted` → exact-match lookup in the
+   allowlist file, with payload values passed as discrete arguments.
 6. Post the receipt (§5) with `storage_free_mb` from step 2's snapshot.
    Receipt post failure → keep the receipt file under
    `~/.local/state/tmx-device/receipts/` and retry posting next cycle before

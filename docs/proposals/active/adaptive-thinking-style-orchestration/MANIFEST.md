@@ -14,8 +14,8 @@ reviewers:
     role: author+executor
     status: complete
 related_issues: [5584]
-related_prs: [6033]
-related_branches: [feat/adaptive-thinking-style-orchestration-20261203]
+related_prs: [6033, 6037, 6039]
+related_branches: [feat/adaptive-thinking-style-orchestration-20261203-r3, feat/tso002-brain-strategy-adapter-20261203]
 gates_required: [proposal-lifecycle, repo-gate, termux-smoke]
 ---
 
@@ -49,6 +49,14 @@ Define a repository-native, evidence-backed reasoning-strategy layer. Thinking s
 - Production commit: `97be5ffcb023146b46cd63f47e188b046ea34f2b`
 - Evidence: exact-head repo gate, DO-statement style, proposal-lifecycle, Flywheel adapter validation, Termux smoke, repository development evaluation, orchestration regression guard, PR scope guard, PR production ledger, and sweep accountability completed successfully.
 - Scope: TSO-001 documentation/schema increment merged to `master`; TSO-002 through TSO-004 remain proposed.
+
+### 2026-12-03 — TSO-002 adapter candidate
+
+- Disposition: submitted for owner review through PR #6039; TSO-002 remains proposed.
+- Implementation: pure Strategy-stage profile resolver, exact profile-version matching, task-class validation, bounded composition, deterministic baseline fallback, and typed metadata.
+- Evidence: `https://github.com/timerloggedout-spec/termux-monorepo/pull/6039` at head `f6786089347a35b0f5180b0e4f6331494851ba76`.
+- Required review: Brain, QUE/QDesk, DoE, Routing, and Linguist owners.
+- Device availability: independent gate for device-bound work; pure Brain crate checks remain device-independent.
 
 ## Canonical dependencies
 

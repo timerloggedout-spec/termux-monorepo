@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-19T23:04:06Z",
+ "generated_at": "2026-12-19T23:18:19Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T23:03:07Z",
-   "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 1,
-    "Orchestration Regression Guard": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-19T23:03:07Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,29 +26,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 16,
-   "in_progress": 17,
+   "queued": 2,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "RECON INTEL discovery": 1,
-    "PR production ledger": 2,
-    "Agent PR Jules Handoff": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Workflow Surface Policy": 1,
-    "Peer review orchestrator": 1,
-    "Sweep Accountability": 1,
-    "Agent Readability Source Contract": 1,
-    "telemetry-ingest": 1,
+    "Quota Dispatch Tree": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 20,
-  "in_progress": 19
+  "queued": 2,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -182,13 +165,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 33,
+  "explicit_total": 3,
+  "default_t4": 15,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

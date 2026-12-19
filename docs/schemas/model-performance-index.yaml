@@ -24,9 +24,15 @@ required_observation_fields:
   - latency_ms
   - requests_used
 
+conditional_observation_requirements:
+  - when: "task_outcome is PASS or FAIL"
+    required_fields: [task_outcome_notes]
+    evidence_requirement: "A non-empty string identifying the observed result and a concrete evidence source, such as test output, an artifact, or a review record."
+    missing_evidence_behavior: "Normalize task_outcome to UNKNOWN; exclude it from PASS/FAIL and rankability counts."
+
 outcome_fields:
   task_outcome: "PASS | FAIL | UNKNOWN"
-  task_outcome_notes: "short evidence-backed explanation"
+  task_outcome_notes: "required for PASS/FAIL; non-empty evidence-backed explanation naming the result and concrete evidence source"
   correctness: "0..1 | unknown"
   integration_success: "0..1 | unknown"
   reviewer_acceptance: "0..1 | unknown"
@@ -57,11 +63,11 @@ rules:
   - id: latency-is-diagnostic
     description: "Latency is primarily a diagnostic signal for loops, stalls, retries, provider degradation, and operational efficiency; it is a low-weight tiebreaker."
   - id: pass-fail-required-for-rank
-    description: "A rankable task needs an evidence-backed PASS/FAIL outcome; UNKNOWN remains provisional."
+    description: "Rankability requires at least five successful invocations with evidence-backed PASS/FAIL outcomes; task_outcome_notes must be non-empty and identify the result plus evidence source. Missing evidence becomes UNKNOWN; UNKNOWN remains provisional and failed/skipped invocations do not count as quality outcomes."
   - id: skipped-is-not-model-failure
     description: "Capacity, policy, duplicate, credential, and admission skips are dispatch/capacity observations, not model-quality failures."
   - id: provider-failure-distinct
-    description: "Transport, auth, rate-limit, and provider errors are distinct from correctness or task-quality failures."
+    description: "Quota, transport, auth, rate-limit, and provider errors are distinct from correctness or task-quality failures."
   - id: manager-failure-distinct
     description: "Bad decomposition, duplicate work, stale context, conflicting writes, or bad prompt design are orchestration findings and must not be charged blindly to the model."
   - id: complexity-is-task-dependent
@@ -83,7 +89,8 @@ score:
     latency: 0.05
   latency_role: "low-weight tiebreaker/diagnostic; never allowed to compensate for correctness failure"
   minimum_attempts: 5
-  note: "Scores below minimum sample size are provisional. Missing quality evidence is UNKNOWN, not zero."
+  minimum_rankable_outcomes: 5
+  note: "Scores below minimum sample size are provisional. Rankability requires five successful evidence-backed PASS/FAIL outcomes. Provider/quota failures are reported separately and do not count as model-quality outcomes; missing quality evidence is UNKNOWN, not zero."
 
 experiment_design:
   lanes:

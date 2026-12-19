@@ -57,14 +57,14 @@ jobs:
           d=json.load(open('/tmp/model-catalog.json', encoding='utf-8'))
           print(f"Observed: `{d['observed_at']}`")
           for r in d['models']:
-              eligible=(r['pricing_classification']=='free_zero_price' or r['free_suffix'] or r['access_classification']=='free_trial')
-              if eligible:
-                  print(f"- 🔬 {r['provider']}/{r['id']} [price={r['pricing_classification']}; access={r['access_classification']}; source={r.get('access_source') or r['raw_source']}]")
+              catalog_candidate=(r['pricing_classification']=='free_zero_price' or r['free_suffix'] or r['access_classification']=='free_trial')
+              if catalog_candidate:
+                  print(f"- catalog candidate {r['provider']}/{r['id']} [price={r['pricing_classification']}; access={r['access_classification']}; source={r.get('access_source') or r['raw_source']}]; account quota not asserted by catalog")
           for e in d['errors']:
               print(f"- ⚠️ {e['provider']}: {e['error']}")
           PY
 
-      - name: Build dynamic MVT matrix from current eligible library
+      - name: Build dynamic MVT matrix from catalog candidates for gated audit
         id: matrix
         run: |
           set -euo pipefail
@@ -74,8 +74,8 @@ jobs:
           rows=[]
           seen=set()
           for r in d['models']:
-              eligible=(r['pricing_classification']=='free_zero_price' or r['free_suffix'] or r['access_classification']=='free_trial')
-              if not eligible:
+              catalog_candidate=(r['pricing_classification']=='free_zero_price' or r['free_suffix'] or r['access_classification']=='free_trial')
+              if not catalog_candidate:
                   continue
               provider=r['provider']; model=r['id']
               key=(provider,model)
@@ -103,7 +103,7 @@ jobs:
           print(f'matrix_count={len(rows)}')
           PY
           COUNT=$(grep '^matrix_count=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
-          echo "Dynamic candidates: ${COUNT}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Catalog candidates retained for audit (exact account entitlement rechecked before invocation): ${COUNT}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload catalog snapshot
         uses: actions/upload-artifact@v4
@@ -150,7 +150,7 @@ jobs:
           set -euo pipefail
           python3 scripts/provider_model_catalog.py --providers "${{ matrix.provider }}" --output /tmp/model-catalog.json
 
-      - name: Verify dynamic candidate is still eligible
+      - name: Verify dynamic candidate has current exact-model entitlement
         id: candidate
         env:
           PROVIDER: ${{ matrix.provider }}
@@ -159,23 +159,25 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import json, os
+          from scripts.mvt_admission import is_mvt_model_admitted
           d=json.load(open('/tmp/model-catalog.json', encoding='utf-8'))
           p=os.environ['PROVIDER']; m=os.environ['MODEL']
           rows=[r for r in d['models'] if r['provider']==p and r['id']==m]
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
-              if not rows:
-                  reason='stale-or-unavailable'
-                  print(f'::notice::{p}/{m} disappeared from live catalog; recording candidate skip ({reason})')
+              if len(rows) != 1:
+                  reason='stale-or-ambiguous-catalog'
+                  print(f'::notice::{p}/{m} is missing or ambiguous in live catalog; recording candidate skip ({reason})')
                   output.write(f'eligible=false\nskip_reason={reason}\n')
                   raise SystemExit(0)
               r=rows[0]
-              eligible=(r['pricing_classification']=='free_zero_price' or r['free_suffix'] or r['access_classification']=='free_trial')
-              reason='eligible' if eligible else 'catalog-no-longer-eligible'
+              eligible=is_mvt_model_admitted(r, expected_provider=p, expected_model=m)
+              reason='current-exact-model-zero-cost-entitlement' if eligible else 'no-current-exact-model-zero-cost-entitlement'
+              print(f"{p}/{m}: admitted={eligible} pricing={r['pricing_classification']} access={r['access_classification']} reason={reason}")
               context=int(r.get('context_length') or 131072)
               provider_max=int(r.get('max_output_tokens') or 131072)
               safety_margin=2048
               request_max=max(1, min(131072, provider_max, max(1, context-safety_margin)))
-              print(f"{p}/{m}: eligible={eligible} pricing={r['pricing_classification']} access={r['access_classification']} reason={reason} context={context} provider_max_output={provider_max} request_max_tokens={request_max}")
+              print(f"{p}/{m}: context={context} provider_max_output={provider_max} request_max_tokens={request_max}")
               output.write(f'eligible={str(eligible).lower()}\nskip_reason={reason}\nrequest_max_tokens={request_max}\ncontext_length={context}\nprovider_max_output_tokens={provider_max}\n')
           PY
 
@@ -235,9 +237,30 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 
+      - name: Re-check exact-model entitlement immediately before invocation
+        id: invoke_admission
+        if: steps.candidate.outputs.eligible == 'true'
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from scripts.mvt_admission import is_mvt_model_admitted
+          d=json.load(open('/tmp/model-catalog.json', encoding='utf-8'))
+          p=os.environ['PROVIDER']; m=os.environ['MODEL']
+          rows=[r for r in d['models'] if r['provider']==p and r['id']==m]
+          admitted=(len(rows) == 1 and is_mvt_model_admitted(rows[0], expected_provider=p, expected_model=m))
+          reason='current-exact-model-zero-cost-entitlement' if admitted else 'entitlement-expired-or-stale-before-invocation'
+          print(f'{p}/{m}: invocation_admitted={admitted} reason={reason}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f'eligible={str(admitted).lower()}\nskip_reason={reason}\n')
+          PY
+
       - name: Invoke live candidate with context-safe provider/model response capability
         id: invoke
-        if: steps.candidate.outputs.eligible == 'true'
+        if: steps.candidate.outputs.eligible == 'true' && steps.invoke_admission.outputs.eligible == 'true'
         continue-on-error: true
         uses: ./.github/actions/http-llm-invoke
         with:
@@ -299,4 +322,3 @@ jobs:
             /tmp/evaluation
             /tmp/model-performance/observations.ndjson
           if-no-files-found: ignore
-

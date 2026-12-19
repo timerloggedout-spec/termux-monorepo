@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-18T10:36:34.346271Z`
+Observed: `2026-12-19T10:05:19.122105Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-18T10:36:34.346271Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (0):** —
+- **Added (1):** `meta/muse-gadget-sdk`
+- **Removed (1):** `facebookincubator/muse-gadget-sdk`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1002,6 +1002,7 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [Wbaker7702/vox](https://github.com/Wbaker7702/vox) | starred | agent | medium | upstream-comparison |
 | [wordstodata/words-to-data](https://github.com/wordstodata/words-to-data) | starred | agent | medium | — |
 | [XandlerQ/Aviary](https://github.com/XandlerQ/Aviary) | starred | agent | medium | — |
+| [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent | medium | — |
 | [zijunwa/swarm-control](https://github.com/zijunwa/swarm-control) | starred | agent | medium | — |
 | [zskbot/agent-skills](https://github.com/zskbot/agent-skills) | starred | agent | medium | upstream-comparison |
 | [zskbot/agentskills](https://github.com/zskbot/agentskills) | starred | agent | medium | upstream-comparison |
@@ -1233,7 +1234,6 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [zerx-lab/zap-warp](https://github.com/zerx-lab/zap-warp) | starred | agent, ai | medium | upstream-comparison |
 | [ZhangHanDong/mempal](https://github.com/ZhangHanDong/mempal) | starred | agent, ai | medium | — |
 | [zhound420/swarm-trader](https://github.com/zhound420/swarm-trader) | starred | agent, ai | medium | — |
-| [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | starred | agent, ai | medium | — |
 | [zskbot/agent-zero](https://github.com/zskbot/agent-zero) | starred | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [abhi1693/openclaw-mission-control](https://github.com/abhi1693/openclaw-mission-control) | starred | agent, ai, api-management | high | — |
 | [timerloggedout-spec/LibreChat_fork](https://github.com/timerloggedout-spec/LibreChat_fork) | owned, starred | agent, ai, api-management | high | upstream-comparison |
@@ -1524,6 +1524,7 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [Tencent/CognitiveKernel-Pro](https://github.com/Tencent/CognitiveKernel-Pro) | starred | agent, ai, research | high | — |
 | [timerloggedout-spec/zipf_fork](https://github.com/timerloggedout-spec/zipf_fork) | owned, starred | agent, ai, research | high | upstream-comparison |
 | [weill-labs/hgm](https://github.com/weill-labs/hgm) | starred | agent, ai, research | high | — |
+| [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | starred | agent, ai, research | high | — |
 | [duongnguyen321/manus-js](https://github.com/duongnguyen321/manus-js) | starred | agent, ai, research, browser | high | — |
 | [AbuZar-Ansarii/PocketStrike-AI](https://github.com/AbuZar-Ansarii/PocketStrike-AI) | starred | agent, ai, research, security, termux | high | dependency-candidate |
 | [astrid-runtime/astrid](https://github.com/astrid-runtime/astrid) | starred | agent, ai, security | medium | — |
@@ -1556,7 +1557,6 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [timerloggedout-spec/dsh-superagent-prototype_fork](https://github.com/timerloggedout-spec/dsh-superagent-prototype_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/HyperAgent_fork](https://github.com/timerloggedout-spec/HyperAgent_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/metatron_fork](https://github.com/timerloggedout-spec/metatron_fork) | owned, starred | agent, context | high | upstream-comparison |
-| [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent, context | high | — |
 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | starred | agent, context, developer-tools | high | — |
 | [Wbaker7702/ReAgent](https://github.com/Wbaker7702/ReAgent) | starred | agent, context, platform | high | upstream-comparison |
 | [timerloggedout-spec/interpretable-context-methodology_fork](https://github.com/timerloggedout-spec/interpretable-context-methodology_fork) | owned, starred | agent, context, research | high | dependency-candidate, upstream-comparison |
@@ -3236,7 +3236,6 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [eza-community/eza](https://github.com/eza-community/eza) | starred | unclassified | medium | — |
 | [F1LT3R/monorepo-react](https://github.com/F1LT3R/monorepo-react) | starred | unclassified | medium | — |
 | [fabioz/mu-repo](https://github.com/fabioz/mu-repo) | starred | unclassified | medium | — |
-| [facebookincubator/muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk) | starred | unclassified | medium | dependency-candidate |
 | [faceplate-kleo/brackish](https://github.com/faceplate-kleo/brackish) | starred | unclassified | medium | — |
 | [Farfetch/garment](https://github.com/Farfetch/garment) | starred | unclassified | medium | — |
 | [farid023/flutter_tournament_bracket](https://github.com/farid023/flutter_tournament_bracket) | starred | unclassified | medium | — |
@@ -3618,6 +3617,7 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [mdaines/viz-js](https://github.com/mdaines/viz-js) | starred | unclassified | medium | — |
 | [Menkos/inventory-forge](https://github.com/Menkos/inventory-forge) | starred | unclassified | medium | — |
 | [meta-models/muse-code-sdk](https://github.com/meta-models/muse-code-sdk) | starred | unclassified | medium | dependency-candidate |
+| [meta/muse-gadget-sdk](https://github.com/meta/muse-gadget-sdk) | starred | unclassified | medium | dependency-candidate |
 | [meta/zstd](https://github.com/meta/zstd) | starred | unclassified | medium | — |
 | [Metaculus/metac-bot-template](https://github.com/Metaculus/metac-bot-template) | starred | unclassified | medium | — |
 | [methusalah/OpenRTS](https://github.com/methusalah/OpenRTS) | starred | unclassified | medium | — |
@@ -5522,6 +5522,7 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [timerloggedout-spec/zipf_fork](https://github.com/timerloggedout-spec/zipf_fork) | owned, starred | agent, ai, research | high | upstream-comparison |
 | [timerloggedout-spec/zipfs-law_fork](https://github.com/timerloggedout-spec/zipfs-law_fork) | owned | agent, ai, research | high | upstream-comparison |
 | [weill-labs/hgm](https://github.com/weill-labs/hgm) | starred | agent, ai, research | high | — |
+| [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | starred | agent, ai, research | high | — |
 | [duongnguyen321/manus-js](https://github.com/duongnguyen321/manus-js) | starred | agent, ai, research, browser | high | — |
 | [AbuZar-Ansarii/PocketStrike-AI](https://github.com/AbuZar-Ansarii/PocketStrike-AI) | starred | agent, ai, research, security, termux | high | dependency-candidate |
 | [JasonSteving99/nanoclaw](https://github.com/JasonSteving99/nanoclaw) | starred | agent, ai, security, kubernetes | high | dependency-candidate, upstream-comparison |
@@ -5541,7 +5542,6 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [timerloggedout-spec/HyperAgent_fork](https://github.com/timerloggedout-spec/HyperAgent_fork) | owned, starred | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/icm-cctv_fork](https://github.com/timerloggedout-spec/icm-cctv_fork) | owned | agent, context | high | upstream-comparison |
 | [timerloggedout-spec/metatron_fork](https://github.com/timerloggedout-spec/metatron_fork) | owned, starred | agent, context | high | upstream-comparison |
-| [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent, context | high | — |
 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | starred | agent, context, developer-tools | high | — |
 | [Wbaker7702/ReAgent](https://github.com/Wbaker7702/ReAgent) | starred | agent, context, platform | high | upstream-comparison |
 | [timerloggedout-spec/interpretable-context-methodology_fork](https://github.com/timerloggedout-spec/interpretable-context-methodology_fork) | owned, starred | agent, context, research | high | dependency-candidate, upstream-comparison |
@@ -6965,7 +6965,6 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [ethz-adrl/control-toolbox](https://github.com/ethz-adrl/control-toolbox) | starred | unclassified | medium | dependency-candidate |
 | [evaristocuesta/evaristocuesta](https://github.com/evaristocuesta/evaristocuesta) | starred | unclassified | medium | workflow-candidate |
 | [Eyevinn/channel-engine](https://github.com/Eyevinn/channel-engine) | starred | unclassified | medium | dependency-candidate |
-| [facebookincubator/muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk) | starred | unclassified | medium | dependency-candidate |
 | [fezcode/go-tournament-brackets](https://github.com/fezcode/go-tournament-brackets) | starred | unclassified | medium | dependency-candidate |
 | [fffaraz/awesome-cpp](https://github.com/fffaraz/awesome-cpp) | starred | unclassified | medium | dependency-candidate |
 | [fishaudio/fish-audio-python](https://github.com/fishaudio/fish-audio-python) | starred | unclassified | medium | dependency-candidate |
@@ -7019,6 +7018,7 @@ Observed: `2026-12-18T10:36:34.346271Z`
 | [mcneel/rhino3dm](https://github.com/mcneel/rhino3dm) | starred | unclassified | medium | dependency-candidate |
 | [md-abu-kayser/js-solution-vault](https://github.com/md-abu-kayser/js-solution-vault) | starred | unclassified | medium | dependency-candidate |
 | [meta-models/muse-code-sdk](https://github.com/meta-models/muse-code-sdk) | starred | unclassified | medium | dependency-candidate |
+| [meta/muse-gadget-sdk](https://github.com/meta/muse-gadget-sdk) | starred | unclassified | medium | dependency-candidate |
 | [Michael4d45/tourney](https://github.com/Michael4d45/tourney) | starred | unclassified | medium | dependency-candidate |
 | [microsoft/Cognitive-LUIS-Windows](https://github.com/microsoft/Cognitive-LUIS-Windows) | starred | unclassified | medium | dependency-candidate |
 | [microsoft/Cognitive-Samples-IntelligentKiosk](https://github.com/microsoft/Cognitive-Samples-IntelligentKiosk) | starred | unclassified | medium | workflow-candidate |

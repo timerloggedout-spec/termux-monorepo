@@ -56,3 +56,30 @@ The current `master-staging` surface was rechecked before implementation. Syntax
 The repair branch contains no conflict markers in the AR-01 surface. `python3 scripts/ci/repo_gate.py --base origin/master-staging` and `python3 scripts/ci/termux_smoke.py` passed. The proposal registry validator remains blocked by the pre-existing unregistered `docs/proposals/active/manus-critical-eval` directory; no unrelated proposal repair was made.
 
 The implementation branch `fix/ar01-automation-baseline` was pushed. GitHub temporarily rejected pull-request creation first through GraphQL as submitted too quickly and then through REST with a secondary content-creation limit at `2026-08-19 05:18:39 UTC` (request ID `A1BA:3AC918:2402CE4:76F458A:6A853CAF`). No pull request was created in that rate-limited interval.
+
+
+## AR-32 source evidence — 2026-12-06
+
+- Queue task: https://github.com/timerloggedout-spec/termux-monorepo/issues/5882
+- Benchmark design and workflow template: https://github.com/timerloggedout-spec/termux-monorepo/pull/5798
+- Blacksmith organization installation observation: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/45582407792
+- Research Staging target: https://github.com/Research-Astute/glowing-rotary-phone
+- Current Blacksmith public terms: https://docs.blacksmith.sh/blacksmith-runners/overview and https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions
+- Current access observation: repository metadata is readable through the connected GitHub integration; branch creation returns HTTP 403 integration access denial. Record this as an external deployment gate until Contents: write is granted.
+
+
+## AR-32 fleet self-host and schedule-delivery evidence — 2026-12-06
+
+- Owner definition: fleet self-host means service surfaces reachable through GitHub Workflows and owner accounts; VM-native hosting is outside scope. Reference: docs/ops/GRAVITEE-SELFHOST.md.
+- Gravitee reference workflow: .github/workflows/gravitee-selfhost.yml, workflow ID 399829663, physical runner ubuntu-latest, schedule 17 5 * * 1 plus workflow_dispatch. Successful reference run: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/40757552515.
+- Gravitee service shape: ephemeral APIM stack, dual-gateway verification, image cache, mesh-state cache/artifact handoff; the instance ends with the job.
+- Dispatch executor (workflow 416155269): 20 latest schedule events, 20 success, median inter-event gap 8.38 h, p90 20.75 h; declared cadence */15 * * * *; latest 2026-12-06T18:58:39Z.
+- Dispatch watchdog (workflow 405572638): 20 latest schedule events, 18 success / 2 failure, median inter-event gap 8.51 h, p90 18.90 h; declared cadence */15 * * * *; latest 2026-12-06T21:22:13Z.
+- Mesh-tailnet-probe (workflow 422441966): 20 latest schedule events, 19 success / 1 failure, median inter-event gap 9.76 h, p90 22.91 h; declared cadence 17 */2 * * *; latest 2026-12-06T21:53:48Z.
+- Schedule verdict: re-registration restored schedule-event activity but observed delivery remains far below declared cadence. The 15-minute que-drain-drive remains the mechanism of record/prosthesis until sustained Actions schedule delivery meets the declared cadence. Source pointers: docs/ops/context-continuity/POINTERS.md and docs/ops/flywheel-comms/REGISTRY.json.
+
+- Implementation PR: https://github.com/timerloggedout-spec/termux-monorepo/pull/6060
+
+- Schedule-run job-level queue/start latency (latest 20 per workflow): executor queue p50/p90 8/77 s and job duration 19/24 s; watchdog 7/178 s and 238/276 s; mesh probe 7/139 s and 22/25 s. Queue is workflow created_at to first job started_at; duration is first job start to last job completion.
+
+- Fresh fleet self-host repeat: https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/47713658606 — success on ubuntu-latest; queue 393s, job duration 154s; image and mesh-state cache hits; management API healthy; dual gateways served /mesh-echo; 2,894-byte state export.

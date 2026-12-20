@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T20:01:09Z",
+ "generated_at": "2026-12-20T20:05:06Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T20:00:56Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T20:00:28Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,25 +26,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 9,
-   "in_progress": 20,
+   "queued": 4,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "DO Statement Style": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
     "Sweep Accountability": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-allocation-planner": 1,
-    "Foresight Evidence Spine": 1,
-    "termux smoke": 1,
-    "Reviewer metrics collect": 1,
     "Gemini review after peers": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 22
+  "queued": 4,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -177,13 +167,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 29,
+  "explicit_total": 4,
+  "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

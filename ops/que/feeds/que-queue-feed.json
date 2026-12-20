@@ -1,6 +1,6 @@
 {
  "schema": "que-queue-feed/v1",
- "generated_at": "2026-12-20T19:31:49Z",
+ "generated_at": "2026-12-20T19:47:18Z",
  "provenance": {
   "producer": "optimizations-assurance (QUE lead) via que-feed-collect",
   "design_input": "Stagefoil \u2014 the desk-flow template brand (Registry issuance PR #4817) \u2014 agent-browser-clerk pattern (D2 candidate B learnings); the Desk as interactive-flow + routing template, agent-operated",
@@ -10,21 +10,22 @@
   "tiers": {
    "1": {
     "tier": 1,
-    "queued": 2,
+    "queued": 5,
     "in_progress": 1,
     "oldest_queued_at": "2026-12-20T19:20:44Z",
     "by_workflow_queued": {
+     "PR scope guard": 2,
      "repo gate": 1,
+     "Orchestration Regression Guard": 1,
      "dispatch-watchdog": 1
     }
    },
    "2": {
     "tier": 2,
-    "queued": 2,
+    "queued": 1,
     "in_progress": 1,
-    "oldest_queued_at": "2026-12-20T19:30:52Z",
+    "oldest_queued_at": "2026-12-20T19:46:34Z",
     "by_workflow_queued": {
-     "pages build and deployment": 1,
      "tribute-dashboard-deploy": 1
     }
    },
@@ -37,24 +38,37 @@
    },
    "4": {
     "tier": 4,
-    "queued": 8,
-    "in_progress": 17,
+    "queued": 31,
+    "in_progress": 15,
     "oldest_queued_at": "2026-12-17T21:17:16Z",
     "by_workflow_queued": {
-     "DO Statement Style": 1,
-     "Sweep Accountability": 1,
+     "PR production ledger": 1,
+     "Sweep Accountability": 2,
+     "DO Statement Style": 2,
+     "Agent Throughput Evidence": 4,
+     "quota-allocation-planner": 1,
+     "que-cadence-kick": 1,
      "graph-matrix-probe": 1,
+     "Agent Readability Source Contract": 1,
+     "hitl-control-plane-verify": 1,
      "quota-served-probe": 1,
-     "termux smoke": 1,
-     "repo-tracking-collect": 1,
-     "Reviewer metrics collect": 1,
+     "quota-analysis": 1,
+     "lane events recorder": 3,
+     "PR Change Effectiveness Ledger": 1,
+     "RECON INTEL discovery": 2,
+     "Peer review orchestrator": 3,
+     "Action Effectiveness Ledger": 1,
+     "PR evidence evaluation": 1,
+     "Context Relationship + Lead/Lag Audit": 1,
+     "Workflow Surface Policy": 1,
+     "Issue Observatory \u2014 similarity, refinement, lifecycle evidence": 1,
      "hark enqueue on failure": 1
     }
    }
   },
   "totals": {
-   "queued": 12,
-   "in_progress": 19
+   "queued": 37,
+   "in_progress": 17
   },
   "wedged_ancient": [
    {
@@ -181,13 +195,13 @@
   "tier_basis": {
    "population": "actions-runs (queued \u2227 in_progress)",
    "explicit": {
-    "1": 3,
-    "2": 3,
+    "1": 6,
+    "2": 2,
     "3": 0,
     "4": 0
    },
-   "explicit_total": 6,
-   "default_t4": 25,
+   "explicit_total": 8,
+   "default_t4": 46,
    "unmatched": 0,
    "ancient_excluded": 20,
    "operator_excluded": 1
@@ -1677,67 +1691,67 @@
  },
  "source_freshness": {
   "schema": "que.source-freshness/v1",
-  "generated_at": "2026-12-20T19:31:49Z",
+  "generated_at": "2026-12-20T19:47:18Z",
   "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
   "counts": {
-   "STALE": 1,
-   "FRESH": 3,
+   "STALE": 3,
+   "FRESH": 1,
    "UNVERIFIABLE": 1
   },
   "sources": {
    "que-feed-collect": {
     "source_ref": "ops/que/feeds/que-queue-feed.json",
-    "generated_at": "2026-12-20T19:31:49Z",
-    "observed_at": "2026-12-20T19:31:49Z",
+    "generated_at": "2026-12-20T19:47:18Z",
+    "observed_at": "2026-12-20T19:47:18Z",
     "expected_cadence_min": 10,
     "tolerance_min": 5,
-    "previous_cycle_at": "2026-12-20T19:15:05Z",
-    "cycle_gap_min": 16.7,
+    "previous_cycle_at": "2026-12-20T19:31:49Z",
+    "cycle_gap_min": 15.5,
     "health": "STALE",
     "health_basis": "gap since previous cycle watermark",
-    "sha": "63cdee31a99a93ef4f4d42b67a55ef7526b07f4f",
-    "run_id": "50669972240"
+    "sha": "0ac909d11ac1eb0c892493edcfe6e9e47f99db0b",
+    "run_id": "50671537862"
    },
    "dispatch-state-feed": {
     "source_ref": "ops/challenge/dispatch-state-feed.json",
-    "observed_at": "2026-12-20T19:31:49Z",
+    "observed_at": "2026-12-20T19:47:18Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "63cdee31a99a93ef4f4d42b67a55ef7526b07f4f",
+    "sha": "0ac909d11ac1eb0c892493edcfe6e9e47f99db0b",
     "generated_at": "2026-12-20T19:05:53Z",
-    "age_min": 25.9,
-    "health": "FRESH"
+    "age_min": 41.4,
+    "health": "STALE"
    },
    "stall-gap-feed": {
     "source_ref": "ops/que/feeds/stall-gap-feed.json",
-    "observed_at": "2026-12-20T19:31:49Z",
+    "observed_at": "2026-12-20T19:47:18Z",
     "expected_cadence_min": 15,
     "tolerance_min": 15,
-    "sha": "63cdee31a99a93ef4f4d42b67a55ef7526b07f4f",
+    "sha": "0ac909d11ac1eb0c892493edcfe6e9e47f99db0b",
     "generated_at": "2026-12-20T19:05:53Z",
-    "age_min": 25.9,
-    "health": "FRESH"
+    "age_min": 41.4,
+    "health": "STALE"
    },
    "opportunity-priority": {
     "source_ref": "ops/que/feeds/opportunity-priority.json",
-    "observed_at": "2026-12-20T19:31:49Z",
+    "observed_at": "2026-12-20T19:47:18Z",
     "expected_cadence_min": 720,
     "tolerance_min": 0,
-    "sha": "63cdee31a99a93ef4f4d42b67a55ef7526b07f4f",
+    "sha": "0ac909d11ac1eb0c892493edcfe6e9e47f99db0b",
     "generated_at": "2026-12-20T13:24:36Z",
-    "age_min": 367.2,
+    "age_min": 382.7,
     "health": "FRESH"
    },
    "governor-events": {
     "source_ref": "ops/que/events/governor-events-*.jsonl",
-    "observed_at": "2026-12-20T19:31:49Z",
+    "observed_at": "2026-12-20T19:47:18Z",
     "generated_at": "2026-12-11T03:56:22Z",
-    "age_min": 13895.5,
+    "age_min": 13910.9,
     "expected_cadence_min": null,
     "tolerance_min": null,
     "health": "UNVERIFIABLE",
     "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-    "sha": "63cdee31a99a93ef4f4d42b67a55ef7526b07f4f"
+    "sha": "0ac909d11ac1eb0c892493edcfe6e9e47f99db0b"
    }
   }
  }

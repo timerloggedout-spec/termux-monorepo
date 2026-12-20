@@ -1,24 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T08:25:47Z",
+ "generated_at": "2026-12-20T08:37:35Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 7,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-20T08:23:35Z",
+   "queued": 4,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-20T08:36:24Z",
    "by_workflow_queued": {
-    "PR scope guard": 4,
-    "repo gate": 3
+    "Orchestration Regression Guard": 1,
+    "repo gate": 2,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T08:22:30Z",
+   "oldest_queued_at": "2026-12-20T08:36:07Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,38 +33,37 @@
   },
   "4": {
    "tier": 4,
-   "queued": 41,
-   "in_progress": 20,
+   "queued": 21,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "n8n SHE bridge": 3,
-    "hark enqueue on failure": 2,
-    "repo-tracking-collect": 1,
+    "n8n SHE bridge": 1,
+    "Agent Throughput Evidence": 1,
     "Quota Dispatch Tree": 1,
-    "Context Relationship + Lead/Lag Audit": 3,
-    "termux smoke": 2,
-    "RECON INTEL discovery": 3,
-    "Sweep Accountability": 3,
-    "Workflow Surface Policy": 1,
-    "PR production ledger": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "DO Statement Style": 2,
-    "Lane matrix event-driven inventory": 1,
-    "Peer review orchestrator": 2,
-    "PR evidence evaluation": 2,
-    "Action Effectiveness Ledger": 3,
-    "Repository development evaluation": 2,
-    "archwiz dangle check": 1,
-    "Agent PR Jules Handoff": 1,
+    "que-cadence-kick": 1,
+    "quota-analysis": 1,
+    "hitl-control-plane-verify": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "DO Statement Style": 1,
+    "graph-matrix-probe": 1,
+    "Sweep Accountability": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "termux smoke": 1,
+    "Repository development evaluation": 1,
+    "PR production ledger": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "PR Change Effectiveness Ledger": 1
+    "Workflow Surface Policy": 1,
+    "PR evidence evaluation": 1,
+    "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 49,
-  "in_progress": 21
+  "queued": 27,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -190,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 7,
-   "2": 2,
+   "1": 5,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 9,
-  "default_t4": 61,
+  "explicit_total": 8,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

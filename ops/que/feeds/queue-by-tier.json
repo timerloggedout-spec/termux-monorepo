@@ -1,24 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T05:37:58Z",
+ "generated_at": "2026-12-20T05:57:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 3,
-   "oldest_queued_at": "2026-12-20T05:37:37Z",
+   "queued": 1,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-20T05:53:52Z",
    "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 2
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T05:37:36Z",
+   "oldest_queued_at": "2026-12-20T05:52:34Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,36 +31,34 @@
   },
   "4": {
    "tier": 4,
-   "queued": 22,
-   "in_progress": 17,
+   "queued": 55,
+   "in_progress": 18,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
     "repo-tracking-collect": 1,
     "Quota Dispatch Tree": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "DO Statement Style": 1,
-    "Repository development evaluation": 1,
-    "Workflow Surface Policy": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Agent PR Jules Handoff": 1,
-    "Sweep Accountability": 2,
+    "Agent Throughput Evidence": 13,
+    "lane events recorder": 13,
+    "Gemini review after peers": 3,
+    "n8n SHE bridge": 2,
+    "hark enqueue on failure": 2,
     "termux smoke": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "PR production ledger": 2,
-    "Action Effectiveness Ledger": 1,
-    "Peer review orchestrator": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Workflow Surface Policy": 1,
+    "RECON INTEL discovery": 2,
     "PR evidence evaluation": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-served-probe": 1,
+    "Sweep Accountability": 2,
     "quota-usage-series-refresh": 1,
-    "hark enqueue on failure": 1
+    "DO Statement Style": 7,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Action Effectiveness Ledger": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2
    }
   }
  },
  "totals": {
-  "queued": 26,
-  "in_progress": 21
+  "queued": 58,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -188,13 +186,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
-   "2": 2,
+   "1": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 39,
+  "explicit_total": 5,
+  "default_t4": 73,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

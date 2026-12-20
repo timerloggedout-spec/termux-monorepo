@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-19T10:05:19.122105Z`
+Observed: `2026-12-20T10:12:02.071084Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-19T10:05:19.122105Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `meta/muse-gadget-sdk`
-- **Removed (1):** `facebookincubator/muse-gadget-sdk`
+- **Added (0):** —
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -930,7 +930,6 @@ Observed: `2026-12-19T10:05:19.122105Z`
 | [naipi11/Agent-SkillOpt](https://github.com/naipi11/Agent-SkillOpt) | starred | agent | medium | — |
 | [nhcarter/tiger_abm](https://github.com/nhcarter/tiger_abm) | starred | agent | medium | — |
 | [nixedge/agentix](https://github.com/nixedge/agentix) | starred | agent | medium | — |
-| [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | starred, watching | agent | medium | — |
 | [oathe-ai/oathfish](https://github.com/oathe-ai/oathfish) | starred | agent | medium | — |
 | [oldwinter/obsidian-skills](https://github.com/oldwinter/obsidian-skills) | starred | agent | medium | upstream-comparison |
 | [openai/codex](https://github.com/openai/codex) | starred | agent | medium | — |
@@ -1517,6 +1516,7 @@ Observed: `2026-12-19T10:05:19.122105Z`
 | [nesquena/hermes-webui](https://github.com/nesquena/hermes-webui) | starred | agent, ai, research | high | — |
 | [norhayat1509/skillopt-qa](https://github.com/norhayat1509/skillopt-qa) | starred | agent, ai, research | high | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | starred | agent, ai, research | high | — |
+| [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | starred, watching | agent, ai, research | high | — |
 | [OpenSciFlow/awesome-ai4s-workflows](https://github.com/OpenSciFlow/awesome-ai4s-workflows) | starred | agent, ai, research | high | workflow-candidate |
 | [Peilin-FF/Awesome-Deep-Research](https://github.com/Peilin-FF/Awesome-Deep-Research) | starred | agent, ai, research | high | — |
 | [TauricResearch/Trading-R1](https://github.com/TauricResearch/Trading-R1) | starred | agent, ai, research | high | — |
@@ -4448,7 +4448,6 @@ Observed: `2026-12-19T10:05:19.122105Z`
 |---|---|---|---|---|
 | [baresip/baresip](https://github.com/baresip/baresip) | starred, watching | agent | medium | — |
 | [johannesngo/kubrick-video-agent](https://github.com/johannesngo/kubrick-video-agent) | starred, watching | agent | medium | — |
-| [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | starred, watching | agent | medium | — |
 | [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban) | starred, watching | agent, ai | medium | — |
 | [BoundaryML/baml](https://github.com/BoundaryML/baml) | starred, watching | agent, ai | medium | — |
 | [bravenewxyz/agent-c](https://github.com/bravenewxyz/agent-c) | starred, watching | agent, ai | medium | — |
@@ -4474,6 +4473,7 @@ Observed: `2026-12-19T10:05:19.122105Z`
 | [Dicklesworthstone/rano](https://github.com/Dicklesworthstone/rano) | starred, watching | agent, ai, developer-tools | medium | — |
 | [Yeachan-Heo/My-Jogyo](https://github.com/Yeachan-Heo/My-Jogyo) | starred, watching | agent, ai, developer-tools, research | high | — |
 | [cogwheel0/conduit](https://github.com/cogwheel0/conduit) | starred, watching | agent, ai, developer-tools, termux, platform | high | — |
+| [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | starred, watching | agent, ai, research | high | — |
 | [PacktPublishing/Agentic-AI-for-Offensive-Cybersecurity](https://github.com/PacktPublishing/Agentic-AI-for-Offensive-Cybersecurity) | starred, watching | agent, ai, security | medium | — |
 | [PentesterFlow/agent](https://github.com/PentesterFlow/agent) | starred, watching | agent, ai, security | medium | — |
 | [samugit83/redamon](https://github.com/samugit83/redamon) | starred, watching | agent, ai, security | medium | dependency-candidate |
@@ -5512,6 +5512,7 @@ Observed: `2026-12-19T10:05:19.122105Z`
 | [nesquena/hermes-webui](https://github.com/nesquena/hermes-webui) | starred | agent, ai, research | high | — |
 | [norhayat1509/skillopt-qa](https://github.com/norhayat1509/skillopt-qa) | starred | agent, ai, research | high | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | starred | agent, ai, research | high | — |
+| [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | starred, watching | agent, ai, research | high | — |
 | [OpenSciFlow/awesome-ai4s-workflows](https://github.com/OpenSciFlow/awesome-ai4s-workflows) | starred | agent, ai, research | high | workflow-candidate |
 | [Peilin-FF/Awesome-Deep-Research](https://github.com/Peilin-FF/Awesome-Deep-Research) | starred | agent, ai, research | high | — |
 | [TauricResearch/Trading-R1](https://github.com/TauricResearch/Trading-R1) | starred | agent, ai, research | high | — |

@@ -3,8 +3,8 @@
     "open_issues": 841,
     "open_prs": 652,
     "pr_classes": {
-      "CANDIDATE": 303,
-      "EXTRACT": 15,
+      "CANDIDATE": 302,
+      "EXTRACT": 16,
       "NEED_EVIDENCE": 334,
       "SUPERSEDE": 0
     }
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-19T12:49:33Z",
+  "generated_at": "2026-12-20T12:55:54Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "in_progress",
-      "smoke": "success"
+      "hygiene": "not_reported",
+      "smoke": "not_reported"
     },
-    "sha": "d7fbd3ef3a"
+    "sha": "ee2e92273d"
   },
   "prs": [
     {
@@ -278,6 +278,20 @@
       "number": 1514,
       "title": "feat(antigravity): isolated secondary operational pilot (#1497)",
       "updated_at": "2026-11-06T23:17:51Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "42fa18f0d1",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 1541,
+      "title": "feat: implement THUB-017 Research and existing MSM-005 paper accounting",
+      "updated_at": "2026-12-03T22:43:06Z"
     },
     {
       "class": "EXTRACT",
@@ -773,20 +787,6 @@
       "number": 1538,
       "title": "feat(tribute): GitLab-native discovery and bounded integration options",
       "updated_at": "2026-10-22T09:07:25Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "42fa18f0d1",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 1541,
-      "title": "feat: implement THUB-017 Research and existing MSM-005 paper accounting",
-      "updated_at": "2026-12-03T22:43:06Z"
     },
     {
       "class": "CANDIDATE",
@@ -4599,7 +4599,7 @@
       },
       "head_sha": "e48e8b86cc",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6032,
       "title": "feat(que): enforce execution-route completion evidence",
       "updated_at": "2026-12-03T22:19:58Z"
@@ -4613,7 +4613,7 @@
       },
       "head_sha": "b19f483b16",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6038,
       "title": "Add paired evidence protocol for CMP-1 skill packaging",
       "updated_at": "2026-12-04T10:29:48Z"
@@ -4627,7 +4627,7 @@
       },
       "head_sha": "2dbe222fe5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6042,
       "title": "Restore Termux steward companion templates and provenance",
       "updated_at": "2026-12-04T10:18:42Z"
@@ -4641,7 +4641,7 @@
       },
       "head_sha": "6cad01ba12",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6046,
       "title": "docs(research): plan Automata LINQ integration for Research and CELL",
       "updated_at": "2026-12-05T07:51:29Z"
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "ef30dbda1b",
+      "head_sha": "9a9a8b72e7",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-18T14:19:17Z"
+      "updated_at": "2026-12-19T13:36:08Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5215,7 +5215,7 @@
       },
       "head_sha": "2f5b0fd6c2",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 2235,
       "title": "chore(osint): refresh coverage + page snapshots",
       "updated_at": "2026-12-16T19:10:26Z"
@@ -5241,12 +5241,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "82d3200937",
+      "head_sha": "aff5f9713d",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-19T12:22:10Z"
+      "updated_at": "2026-12-20T12:24:07Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "1138e629e0",
+      "head_sha": "3aec1f546f",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-19T12:26:57Z"
+      "updated_at": "2026-12-20T12:25:56Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5747,7 +5747,7 @@
       },
       "head_sha": "4482c72b43",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 2978,
       "title": "docs(ops): map UI surfaces and version lanes",
       "updated_at": "2026-12-11T17:27:20Z"
@@ -5845,7 +5845,7 @@
       },
       "head_sha": "c8c0dfb9bf",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3209,
       "title": "chore(cadence): auto-register providers from surface drift",
       "updated_at": "2026-12-16T17:32:27Z"
@@ -5913,12 +5913,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "68d067811e",
+      "head_sha": "8a805eb6b5",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-19T12:47:21Z"
+      "updated_at": "2026-12-20T12:52:11Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "0e78ca382f",
+      "head_sha": "d99de5ef85",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-19T12:46:16Z"
+      "updated_at": "2026-12-20T12:52:26Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6011,12 +6011,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "b1bcecb825",
+      "head_sha": "ca4bd7e976",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-18T09:40:17Z"
+      "updated_at": "2026-12-20T09:27:52Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6461,7 +6461,7 @@
       },
       "head_sha": "cabc734ace",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4646,
       "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
       "updated_at": "2026-12-08T19:41:10Z"
@@ -6671,7 +6671,7 @@
       },
       "head_sha": "c52ee30bf9",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4930,
       "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
       "updated_at": "2026-12-16T17:33:41Z"
@@ -6741,7 +6741,7 @@
       },
       "head_sha": "9e6f07cee7",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4990,
       "title": "chore(linguist): refresh linguist-panel-feed.json",
       "updated_at": "2026-12-08T19:13:55Z"
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "193a7ff8ba",
+      "head_sha": "56eede28e8",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-18T13:54:16Z"
+      "updated_at": "2026-12-19T13:13:47Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7175,7 +7175,7 @@
       },
       "head_sha": "f4702c840a",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5171,
       "title": "fix(secrets): phantom-secret remediation (dead-branch)",
       "updated_at": "2026-12-16T17:38:48Z"
@@ -7945,7 +7945,7 @@
       },
       "head_sha": "6d4561244a",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5759,
       "title": "feat(catalog): seed full provider model tournament pool",
       "updated_at": "2026-12-03T22:20:41Z"
@@ -8071,7 +8071,7 @@
       },
       "head_sha": "50e9a8a01c",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5790,
       "title": "Build classifier graph tournament and SIE operating system",
       "updated_at": "2026-12-04T00:12:05Z"
@@ -8099,7 +8099,7 @@
       },
       "head_sha": "abf4ef3959",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5798,
       "title": "Benchmark Blacksmith free-trial runners against incumbent GitHub Actions",
       "updated_at": "2026-12-06T23:18:18Z"
@@ -8365,7 +8365,7 @@
       },
       "head_sha": "6951379e10",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5872,
       "title": "feat(research-astute): create verified organization collection bootstrap",
       "updated_at": "2026-12-04T10:21:04Z"
@@ -8449,7 +8449,7 @@
       },
       "head_sha": "e49d0d441d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5919,
       "title": "fix(mvt): add admission validation and performance index",
       "updated_at": "2026-12-10T11:19:16Z"
@@ -8883,7 +8883,7 @@
       },
       "head_sha": "134ff87990",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6004,
       "title": "fix(mvt): gate dispatch and ranking on fresh evidence",
       "updated_at": "2026-12-08T06:33:38Z"
@@ -8939,7 +8939,7 @@
       },
       "head_sha": "9ce2869d8e",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6018,
       "title": "docs: specify evidence-gated provider compounding waves",
       "updated_at": "2026-12-03T22:23:22Z"
@@ -8981,7 +8981,7 @@
       },
       "head_sha": "8e251df87c",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6022,
       "title": "POC: evaluate KrakenD CE 3.0.6 as an API gateway",
       "updated_at": "2026-12-09T00:16:42Z"
@@ -9023,7 +9023,7 @@
       },
       "head_sha": "0beac00f7e",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6026,
       "title": "QUE #5987: stamp source wagering feeds and sync pools mirrors",
       "updated_at": "2026-12-03T22:23:16Z"
@@ -9037,7 +9037,7 @@
       },
       "head_sha": "759d8c91c6",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6027,
       "title": "QUE #6014: workflow completion receipt poster",
       "updated_at": "2026-12-03T22:11:19Z"
@@ -9051,7 +9051,7 @@
       },
       "head_sha": "f2e56e3e4b",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6029,
       "title": "feat(ops): Environment Stats + dispatch provenance (QUE #6012)",
       "updated_at": "2026-12-03T21:22:42Z"
@@ -9065,7 +9065,7 @@
       },
       "head_sha": "14e025a2e1",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6034,
       "title": "docs(ops): document 16M web server architecture lessons",
       "updated_at": "2026-12-03T23:44:37Z"
@@ -9079,7 +9079,7 @@
       },
       "head_sha": "af74a20484",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6039,
       "title": "feat(brain): add TSO-002 strategy profile adapter",
       "updated_at": "2026-12-04T10:22:47Z"
@@ -9093,7 +9093,7 @@
       },
       "head_sha": "f6911f1bfb",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6045,
       "title": "docs(workflows): add cross-lane visual artifact production skill",
       "updated_at": "2026-12-04T19:46:20Z"
@@ -9107,7 +9107,7 @@
       },
       "head_sha": "4973c4a8a5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6047,
       "title": "feat(temporal): bridge provider observations to execution evidence",
       "updated_at": "2026-12-05T09:04:05Z"
@@ -9121,7 +9121,7 @@
       },
       "head_sha": "fa270b5b1c",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6054,
       "title": "[NA] [DOCS] docs: add Opik FOSS evaluation and observability reference",
       "updated_at": "2026-12-05T10:43:13Z"
@@ -9135,7 +9135,7 @@
       },
       "head_sha": "c0591dcecd",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6055,
       "title": "chore(recon): refresh pinned free-provider research",
       "updated_at": "2026-12-05T20:38:37Z"
@@ -9149,7 +9149,7 @@
       },
       "head_sha": "896437794a",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6056,
       "title": "Integrate ASD-STE100 into the Linguist Notation Matrice",
       "updated_at": "2026-12-06T22:45:50Z"
@@ -9163,7 +9163,7 @@
       },
       "head_sha": "5d8a884030",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6057,
       "title": "feat(linguist): ingest LEAN, Batteries and Mathlib dictionaries into Siglary Matrice",
       "updated_at": "2026-12-06T18:12:39Z"
@@ -9177,7 +9177,7 @@
       },
       "head_sha": "33ca2c7141",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6058,
       "title": "chore(recon): refresh pinned free-provider research",
       "updated_at": "2026-12-06T20:39:42Z"
@@ -9191,7 +9191,7 @@
       },
       "head_sha": "41c59313f5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6059,
       "title": "Integrate ASD-STE100 into the Linguist Matrice and Termux pipeline",
       "updated_at": "2026-12-06T23:12:29Z"
@@ -9205,7 +9205,7 @@
       },
       "head_sha": "cd7c7f6572",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6060,
       "title": "Implement AR-32 runner-plane census and three-plane assignment",
       "updated_at": "2026-12-06T23:37:23Z"
@@ -9219,7 +9219,7 @@
       },
       "head_sha": "43c561ddc1",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6061,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-08T04:56:02Z"
@@ -9233,7 +9233,7 @@
       },
       "head_sha": "0fd3d04bd5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6076,
       "title": "docs: publish adaptive dynamic awareness and CTF learnings",
       "updated_at": "2026-12-16T12:22:16Z"
@@ -9247,7 +9247,7 @@
       },
       "head_sha": "f72d99a0b6",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6078,
       "title": "docs: PROCESS.md \u2014 branch off master, PR to master (master-staging regression fix)",
       "updated_at": "2026-12-09T00:50:56Z"
@@ -9261,7 +9261,7 @@
       },
       "head_sha": "e9e54f5b3d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6079,
       "title": "docs(ops): QDesk self-merge P0 remediation packet",
       "updated_at": "2026-12-09T01:17:38Z"
@@ -9275,7 +9275,7 @@
       },
       "head_sha": "f62eb5d1d8",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6080,
       "title": "docs(ops): land post-merge session correlation follow-up",
       "updated_at": "2026-12-09T13:26:03Z"
@@ -9289,7 +9289,7 @@
       },
       "head_sha": "3737d3da15",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6081,
       "title": "FLY-020: register Connector Specialist onboarding",
       "updated_at": "2026-12-09T03:21:51Z"

@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T16:09:26Z",
+ "generated_at": "2026-12-20T16:22:52Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 4,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T16:09:24Z",
+   "oldest_queued_at": "2026-12-20T16:22:33Z",
    "by_workflow_queued": {
+    "PR scope guard": 1,
+    "repo gate": 2,
     "Orchestration Regression Guard": 1
    }
   },
@@ -16,7 +18,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T16:08:15Z",
+   "oldest_queued_at": "2026-12-20T16:21:37Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,37 +32,37 @@
   },
   "4": {
    "tier": 4,
-   "queued": 21,
-   "in_progress": 14,
+   "queued": 22,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "Agent Readability Source Contract": 1,
-    "que-cadence-kick": 1,
-    "hitl-control-plane-verify": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-served-probe": 1,
-    "graph-matrix-probe": 1,
-    "DO Statement Style": 1,
-    "quota-analysis": 1,
-    "quota-allocation-planner": 1,
-    "Foresight Evidence Spine": 1,
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 1,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 1,
-    "termux smoke": 1,
-    "telemetry-ingest": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
     "DeepSeek CI \u2013 Agentic Automation": 1,
+    "PR production ledger": 1,
+    "Agent PR Jules Handoff": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "DO Statement Style": 2,
     "Workflow Surface Policy": 1,
-    "que-feed-collect": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Sweep Accountability": 1,
+    "Repository development evaluation": 1,
+    "Lane matrix event-driven inventory": 1,
+    "RECON INTEL discovery": 1,
+    "que-cadence-kick": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-usage-series-refresh": 1,
+    "telemetry-ingest": 1,
+    "termux smoke": 1,
+    "Peer review orchestrator": 1,
+    "Action Effectiveness Ledger": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 23,
-  "in_progress": 16
+  "queued": 27,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -188,13 +190,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 5,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 35,
+  "explicit_total": 7,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

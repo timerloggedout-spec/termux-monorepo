@@ -1,23 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T14:08:35Z",
+ "generated_at": "2026-12-20T14:23:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 6,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-20T14:08:11Z",
+   "oldest_queued_at": "2026-12-20T14:22:42Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "PR scope guard": 4,
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-20T14:07:51Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-20T14:21:56Z",
    "by_workflow_queued": {
+    "tribute-dashboard-deploy": 1,
     "pages build and deployment": 1
    }
   },
@@ -30,22 +32,38 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 13,
+   "queued": 45,
+   "in_progress": 17,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "DO Statement Style": 1,
-    "Agent Readability Source Contract": 1,
-    "hitl-control-plane-verify": 1,
     "lane events recorder": 1,
+    "repo-tracking-collect": 1,
+    "Quota Dispatch Tree": 1,
+    "PR Change Effectiveness Ledger": 2,
+    "termux smoke": 2,
+    "Agent PR Jules Handoff": 2,
+    "DeepSeek CI \u2013 Agentic Automation": 2,
+    "Agent Readability Source Contract": 2,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "archwiz dangle check": 2,
+    "DO Statement Style": 4,
+    "Lane matrix event-driven inventory": 2,
+    "PR production ledger": 4,
+    "Repository development evaluation": 2,
+    "Sweep Accountability": 5,
+    "Action Effectiveness Ledger": 3,
+    "PR evidence evaluation": 1,
+    "Peer review orchestrator": 2,
+    "RECON INTEL discovery": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "n8n SHE bridge": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 8,
-  "in_progress": 17
+  "queued": 53,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -173,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
+   "1": 8,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 19,
+  "explicit_total": 11,
+  "default_t4": 62,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

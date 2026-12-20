@@ -1,0 +1,81 @@
+{
+  "collected_at": "2026-12-20T09:17:08.568003+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50606358813,
+    "endpoint": ".../runs/50606358813/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 156152447144,
+        "run_id": 50606358813,
+        "workflow_name": "DO Statement Style",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50606358813",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkW2lAqA",
+        "head_sha": "64af6f746ae1dd8370a3d983787637f23cda7c9d",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156152447144",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50606358813/job/156152447144",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-20T09:15:10Z",
+        "started_at": "2026-12-20T09:16:10Z",
+        "completed_at": null,
+        "name": "action-first-language",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-20T09:16:11Z",
+            "completed_at": "2026-12-20T09:16:11Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-20T09:16:11Z",
+            "completed_at": null
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Check DO statements, PR text, comments, and commit subjects",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156152447144",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003475360,
+        "runner_name": "GitHub Actions 1003475360",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

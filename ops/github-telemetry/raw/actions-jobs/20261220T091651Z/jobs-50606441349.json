@@ -1,0 +1,73 @@
+{
+  "collected_at": "2026-12-20T09:17:05.810562+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50606441349,
+    "endpoint": ".../runs/50606441349/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 156152701334,
+        "run_id": 50606441349,
+        "workflow_name": "n8n SHE bridge",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50606441349",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkW20hlg",
+        "head_sha": "80b9c1bcc10c2c9039a00be5585b1ceabc6a1377",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156152701334",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50606441349/job/156152701334",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-20T09:15:59Z",
+        "started_at": "2026-12-20T09:16:46Z",
+        "completed_at": "2026-12-20T09:16:49Z",
+        "name": "Emit sanitized workflow evidence to optional n8n",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-20T09:16:47Z",
+            "completed_at": "2026-12-20T09:16:47Z"
+          },
+          {
+            "name": "Check n8n bridge configuration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-20T09:16:47Z",
+            "completed_at": "2026-12-20T09:16:47Z"
+          },
+          {
+            "name": "Emit sanitized workflow_run receipt",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3,
+            "started_at": "2026-12-20T09:16:47Z",
+            "completed_at": "2026-12-20T09:16:47Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-20T09:16:47Z",
+            "completed_at": "2026-12-20T09:16:47Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156152701334",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003475372,
+        "runner_name": "GitHub Actions 1003475372",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

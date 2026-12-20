@@ -1,23 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-20T15:41:43Z",
+ "generated_at": "2026-12-20T15:54:52Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-20T15:41:21Z",
-   "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 2
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-20T15:41:02Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-20T15:53:53Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -31,30 +28,21 @@
   },
   "4": {
    "tier": 4,
-   "queued": 15,
-   "in_progress": 18,
+   "queued": 5,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
     "n8n SHE bridge": 1,
-    "PR production ledger": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Action Effectiveness Ledger": 2,
-    "Agent PR Jules Handoff": 1,
-    "Sweep Accountability": 1,
-    "termux smoke": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Workflow Surface Policy": 1,
-    "DO Statement Style": 1,
-    "Repository development evaluation": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "PR evidence evaluation": 1,
+    "Quota Dispatch Tree": 1,
+    "repo-tracking-collect": 1,
+    "lane events recorder": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 19,
-  "in_progress": 21
+  "queued": 6,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -182,13 +170,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 33,
+  "explicit_total": 3,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

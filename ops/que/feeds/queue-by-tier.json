@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-21T09:04:28Z",
+ "generated_at": "2026-12-21T09:16:41Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-21T09:01:52Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "delphi-gate": 1,
-    "PR scope guard": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-21T09:02:23Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,29 +26,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 16,
-   "in_progress": 15,
+   "queued": 3,
+   "in_progress": 12,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 2,
     "n8n SHE bridge": 1,
-    "lane events recorder": 2,
-    "quota-usage-series-refresh": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 2,
-    "graph-matrix-probe": 1,
-    "quota-served-probe": 1,
-    "DO Statement Style": 1,
-    "telemetry-ingest": 1,
-    "Gemini review after peers": 1,
+    "Quota Dispatch Tree": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 20,
-  "in_progress": 18
+  "queued": 3,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -182,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 31,
+  "explicit_total": 4,
+  "default_t4": 15,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

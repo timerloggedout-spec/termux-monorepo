@@ -1,14 +1,15 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-21T02:46:42Z",
+ "generated_at": "2026-12-21T03:01:14Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 0,
-   "oldest_queued_at": "2026-12-21T02:46:14Z",
+   "oldest_queued_at": "2026-12-21T03:01:04Z",
    "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
     "repo gate": 1
    }
   },
@@ -16,7 +17,7 @@
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-21T02:45:41Z",
+   "oldest_queued_at": "2026-12-21T03:00:33Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -31,21 +32,25 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 13,
+   "queued": 9,
+   "in_progress": 14,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
+    "quota-allocation-planner": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-analysis": 1,
     "graph-matrix-probe": 1,
+    "Foresight Evidence Spine": 1,
+    "DO Statement Style": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "tribute-status-refresh": 1,
+    "Quota Dispatch Tree": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 8,
-  "in_progress": 14
+  "queued": 13,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -173,13 +178,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 2,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 18,
+  "explicit_total": 5,
+  "default_t4": 23,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

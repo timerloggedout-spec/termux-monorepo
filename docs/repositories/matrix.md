@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-20T10:12:02.071084Z`
+Observed: `2026-12-21T11:52:54.794667Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-20T10:12:02.071084Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (0):** —
+- **Added (1):** `The-Rustceeans/WinRust`
+- **Removed (2):** `Lemxy/WinRust`, `raman-gatech/MoE_Router`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1001,7 +1001,6 @@ Observed: `2026-12-20T10:12:02.071084Z`
 | [Wbaker7702/vox](https://github.com/Wbaker7702/vox) | starred | agent | medium | upstream-comparison |
 | [wordstodata/words-to-data](https://github.com/wordstodata/words-to-data) | starred | agent | medium | — |
 | [XandlerQ/Aviary](https://github.com/XandlerQ/Aviary) | starred | agent | medium | — |
-| [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | agent | medium | — |
 | [zijunwa/swarm-control](https://github.com/zijunwa/swarm-control) | starred | agent | medium | — |
 | [zskbot/agent-skills](https://github.com/zskbot/agent-skills) | starred | agent | medium | upstream-comparison |
 | [zskbot/agentskills](https://github.com/zskbot/agentskills) | starred | agent | medium | upstream-comparison |
@@ -1921,7 +1920,6 @@ Observed: `2026-12-20T10:12:02.071084Z`
 | [qnnrb/March-Madness-Bracket-Sim](https://github.com/qnnrb/March-Madness-Bracket-Sim) | starred | ai | medium | — |
 | [RafaOnPC/MistralChatTM](https://github.com/RafaOnPC/MistralChatTM) | starred | ai | medium | — |
 | [rainbow-me/react-native-animated-charts](https://github.com/rainbow-me/react-native-animated-charts) | starred | ai | medium | — |
-| [raman-gatech/MoE_Router](https://github.com/raman-gatech/MoE_Router) | starred | ai | medium | — |
 | [RamseyvanderMeer/rankingElo](https://github.com/RamseyvanderMeer/rankingElo) | starred | ai | medium | — |
 | [retkowsky/Azure-AIGEN-demos](https://github.com/retkowsky/Azure-AIGEN-demos) | starred | ai | medium | — |
 | [rhenretta/ai-hivemind](https://github.com/rhenretta/ai-hivemind) | starred | ai | medium | — |
@@ -3551,7 +3549,6 @@ Observed: `2026-12-20T10:12:02.071084Z`
 | [leanprover-community/physlib](https://github.com/leanprover-community/physlib) | starred | unclassified | medium | — |
 | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | starred | unclassified | medium | — |
 | [LeftySolara/GanttCal](https://github.com/LeftySolara/GanttCal) | starred | unclassified | medium | — |
-| [Lemxy/WinRust](https://github.com/Lemxy/WinRust) | starred | unclassified | medium | — |
 | [leonjza/py2gource](https://github.com/leonjza/py2gource) | starred | unclassified | medium | — |
 | [leozide/leocad](https://github.com/leozide/leocad) | starred | unclassified | medium | — |
 | [lerna-lite/lerna-lite](https://github.com/lerna-lite/lerna-lite) | starred | unclassified | medium | — |
@@ -4022,6 +4019,7 @@ Observed: `2026-12-20T10:12:02.071084Z`
 | [temporalio/temporal](https://github.com/temporalio/temporal) | starred | unclassified | medium | dependency-candidate, workflow-candidate |
 | [testomatio/reporter](https://github.com/testomatio/reporter) | starred | unclassified | medium | — |
 | [tgasparre/TournamentTree](https://github.com/tgasparre/TournamentTree) | starred | unclassified | medium | — |
+| [The-Rustceeans/WinRust](https://github.com/The-Rustceeans/WinRust) | starred | unclassified | medium | — |
 | [TheAlgorithms/AArch64_Assembly](https://github.com/TheAlgorithms/AArch64_Assembly) | starred, watching | unclassified | medium | — |
 | [TheAlgorithms/Java](https://github.com/TheAlgorithms/Java) | starred | unclassified | medium | — |
 | [TheAlgorithms/JavaScript](https://github.com/TheAlgorithms/JavaScript) | starred, watching | unclassified | medium | — |
@@ -4387,6 +4385,7 @@ Observed: `2026-12-20T10:12:02.071084Z`
 | [xephonhq/awesome-time-series-database](https://github.com/xephonhq/awesome-time-series-database) | starred | unclassified | medium | — |
 | [xjunz/AutoSkip](https://github.com/xjunz/AutoSkip) | starred | unclassified | medium | — |
 | [xjunz/AutoTask](https://github.com/xjunz/AutoTask) | starred | unclassified | medium | — |
+| [xorq-labs/xorq](https://github.com/xorq-labs/xorq) | starred | unclassified | medium | — |
 | [xtermjs/xterm.js](https://github.com/xtermjs/xterm.js) | starred | unclassified | medium | — |
 | [xtrn143/hyper-gantt](https://github.com/xtrn143/hyper-gantt) | starred | unclassified | medium | — |
 | [XueFuzhao/awesome-mixture-of-experts](https://github.com/XueFuzhao/awesome-mixture-of-experts) | starred | unclassified | medium | — |

@@ -1,23 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-21T12:57:47Z",
+ "generated_at": "2026-12-21T13:10:55Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
+   "queued": 0,
    "in_progress": 0,
-   "oldest_queued_at": "2026-12-21T12:57:34Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-21T12:57:05Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-21T13:10:45Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -31,25 +28,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 10,
-   "in_progress": 14,
+   "queued": 4,
+   "in_progress": 9,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "RinDig Source Inventory": 1,
-    "Foresight Evidence Spine": 1,
-    "Agent Readability Source Contract": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "graph-matrix-probe": 1,
+    "quota-allocation-planner": 1,
     "DO Statement Style": 1,
-    "hark enqueue on failure": 2,
-    "Quota Dispatch Tree": 1
+    "Agent Readability Source Contract": 1,
+    "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 13,
-  "in_progress": 16
+  "queued": 5,
+  "in_progress": 10
  },
  "wedged_ancient": [
   {
@@ -177,13 +169,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 0,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 24,
+  "explicit_total": 2,
+  "default_t4": 13,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

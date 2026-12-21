@@ -1,0 +1,145 @@
+{
+  "collected_at": "2026-12-21T10:27:32.111697+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50780034908,
+    "endpoint": ".../runs/50780034908/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 156704234916,
+        "run_id": 50780034908,
+        "workflow_name": "telemetry-ingest",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50780034908",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkfEzdpA",
+        "head_sha": "9ba8c7807e3681db183a933329ab24597d2ce079",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156704234916",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50780034908/job/156704234916",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-21T10:26:28Z",
+        "started_at": "2026-12-21T10:26:36Z",
+        "completed_at": null,
+        "name": "ingest",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-21T10:26:37Z",
+            "completed_at": "2026-12-21T10:26:37Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-21T10:26:37Z",
+            "completed_at": "2026-12-21T10:26:48Z"
+          },
+          {
+            "name": "Tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-21T10:26:48Z",
+            "completed_at": "2026-12-21T10:26:52Z"
+          },
+          {
+            "name": "Ingest (Provenance + HindSight payloads, separate sinks)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-21T10:26:52Z",
+            "completed_at": "2026-12-21T10:26:52Z"
+          },
+          {
+            "name": "Density association stats (Provenance table + HindSight payloads)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-21T10:26:52Z",
+            "completed_at": "2026-12-21T10:27:22Z"
+          },
+          {
+            "name": "All-4 results index (Viz aggregation)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-21T10:27:22Z",
+            "completed_at": "2026-12-21T10:27:23Z"
+          },
+          {
+            "name": "Session pointers (validation-lane correlation shape)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-21T10:27:23Z",
+            "completed_at": "2026-12-21T10:27:23Z"
+          },
+          {
+            "name": "Backup events -> measurement records (Tracking feed intake)",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 8,
+            "started_at": "2026-12-21T10:27:23Z",
+            "completed_at": null
+          },
+          {
+            "name": "HindSight retain PROOF (3 units; state-gated, first spend = tested spend)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "HindSight verify (stats + recall probe; no burn)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "HindSight FULL populate (gated)",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Propose the refresh as a PR",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156704234916",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003516392,
+        "runner_name": "GitHub Actions 1003516392",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

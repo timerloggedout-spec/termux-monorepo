@@ -1,0 +1,151 @@
+{
+  "collected_at": "2026-12-21T10:27:25.610800+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 50780183647,
+    "endpoint": ".../runs/50780183647/jobs"
+  },
+  "data": {
+    "total_count": 3,
+    "jobs": [
+      {
+        "id": 156704294087,
+        "run_id": 50780183647,
+        "workflow_name": "Quota Dispatch Tree",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50780183647",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkfE3Exw",
+        "head_sha": "9ba8c7807e3681db183a933329ab24597d2ce079",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156704294087",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50780183647/job/156704294087",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-21T10:26:34Z",
+        "started_at": "2026-12-21T10:26:52Z",
+        "completed_at": "2026-12-21T10:26:59Z",
+        "name": "decide",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-21T10:26:52Z",
+            "completed_at": "2026-12-21T10:26:54Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "number": 2,
+            "started_at": "2026-12-21T10:26:54Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          },
+          {
+            "name": "Decision tree \u2014 one cheap call per concern",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3,
+            "started_at": "2026-12-21T10:26:57Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          },
+          {
+            "name": "Persist verdicts to Supabase lane-state (optional)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-21T10:26:57Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          },
+          {
+            "name": "Upload dispatch admission report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-21T10:26:57Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-21T10:26:57Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-21T10:26:57Z",
+            "completed_at": "2026-12-21T10:26:57Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156704294087",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003516394,
+        "runner_name": "GitHub Actions 1003516394",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 156704536663,
+        "run_id": 50780183647,
+        "workflow_name": "Quota Dispatch Tree",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50780183647",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkfFF4Vw",
+        "head_sha": "9ba8c7807e3681db183a933329ab24597d2ce079",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156704536663",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50780183647/job/156704536663",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-21T10:27:00Z",
+        "started_at": "2026-12-21T10:27:00Z",
+        "completed_at": "2026-12-21T10:26:59Z",
+        "name": "dispatch",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156704536663",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 156704536911,
+        "run_id": 50780183647,
+        "workflow_name": "Quota Dispatch Tree",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/50780183647",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAkfFF5Tw",
+        "head_sha": "9ba8c7807e3681db183a933329ab24597d2ce079",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/156704536911",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/50780183647/job/156704536911",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-21T10:27:00Z",
+        "started_at": "2026-12-21T10:27:00Z",
+        "completed_at": "2026-12-21T10:26:59Z",
+        "name": "complete-force-request",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/156704536911",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+}

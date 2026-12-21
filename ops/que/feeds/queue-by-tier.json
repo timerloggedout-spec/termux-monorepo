@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-21T22:57:48Z",
+ "generated_at": "2026-12-21T23:10:22Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-21T22:56:58Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1,
-    "dispatch-watchdog": 1
-   }
+   "queued": 0,
+   "in_progress": 0,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-21T22:55:48Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,33 +26,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 30,
-   "in_progress": 13,
+   "queued": 11,
+   "in_progress": 7,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "n8n SHE bridge": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Foresight Evidence Spine": 1,
-    "Sweep Accountability": 1,
-    "quota-served-probe": 1,
-    "que-cadence-kick": 1,
-    "graph-matrix-probe": 1,
-    "hitl-control-plane-verify": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-usage-series-refresh": 1,
-    "DO Statement Style": 1,
     "Quota Dispatch Tree": 1,
-    "Agent Throughput Evidence": 13,
-    "Context Relationship + Lead/Lag Audit": 1,
+    "Foresight Evidence Spine": 1,
+    "Agent Readability Source Contract": 1,
+    "que-cadence-kick": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "termux smoke": 1,
+    "quota-allocation-planner": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-analysis": 1,
+    "DO Statement Style": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 34,
-  "in_progress": 15
+  "queued": 11,
+  "in_progress": 9
  },
  "wedged_ancient": [
   {
@@ -186,13 +174,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 0,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 43,
+  "explicit_total": 2,
+  "default_t4": 18,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

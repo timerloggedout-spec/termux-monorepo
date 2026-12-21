@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-21T01:14:41Z",
+ "generated_at": "2026-12-21T01:28:02Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-21T01:14:16Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-21T01:13:27Z",
+   "oldest_queued_at": "2026-12-21T01:27:19Z",
    "by_workflow_queued": {
     "pages build and deployment": 1
    }
@@ -31,26 +29,26 @@
   "4": {
    "tier": 4,
    "queued": 12,
-   "in_progress": 14,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
+    "repo-tracking-collect": 1,
     "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "termux smoke": 1,
+    "DO Statement Style": 1,
     "Sweep Accountability": 1,
-    "que-cadence-kick": 1,
+    "lane events recorder": 1,
     "hitl-control-plane-verify": 1,
-    "Agent Readability Source Contract": 1,
     "Foresight Evidence Spine": 1,
-    "quota-allocation-planner": 1,
-    "Gemini review after peers": 2,
-    "hark enqueue on failure": 1
+    "termux smoke": 1,
+    "hark enqueue on failure": 2,
+    "Reviewer metrics collect": 1,
+    "Gemini review after peers": 1
    }
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 17
+  "queued": 13,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -178,13 +176,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 26,
+  "explicit_total": 4,
+  "default_t4": 27,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

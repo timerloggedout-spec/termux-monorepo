@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-21T11:52:54.794667Z`
+Observed: `2026-12-22T11:40:53.982029Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-21T11:52:54.794667Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `The-Rustceeans/WinRust`
-- **Removed (2):** `Lemxy/WinRust`, `raman-gatech/MoE_Router`
+- **Added (1):** `HuhDept/WinRust`
+- **Removed (2):** `The-Rustceeans/WinRust`, `kfrural/order-management-challenge`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -3391,6 +3391,7 @@ Observed: `2026-12-21T11:52:54.794667Z`
 | [HotCakeX/Official-IANA-IP-blocks](https://github.com/HotCakeX/Official-IANA-IP-blocks) | starred | unclassified | medium | — |
 | [hsiangfeng/awesome-gemini-gems](https://github.com/hsiangfeng/awesome-gemini-gems) | starred | unclassified | medium | — |
 | [HughParsonage/waterfalls](https://github.com/HughParsonage/waterfalls) | starred | unclassified | medium | — |
+| [HuhDept/WinRust](https://github.com/HuhDept/WinRust) | starred | unclassified | medium | — |
 | [huhj225131/skillopt_custom](https://github.com/huhj225131/skillopt_custom) | starred | unclassified | medium | — |
 | [hunshcn/gh-proxy](https://github.com/hunshcn/gh-proxy) | starred | unclassified | medium | — |
 | [hurryman2212/Newelle-Gemini-Webapi](https://github.com/hurryman2212/Newelle-Gemini-Webapi) | starred | unclassified | medium | — |
@@ -3496,7 +3497,6 @@ Observed: `2026-12-21T11:52:54.794667Z`
 | [kerrickstaley/genanki](https://github.com/kerrickstaley/genanki) | starred | unclassified | medium | dependency-candidate |
 | [kfrural/api-test-framework](https://github.com/kfrural/api-test-framework) | starred | unclassified | medium | dependency-candidate |
 | [kfrural/detector_ia](https://github.com/kfrural/detector_ia) | starred | unclassified | medium | upstream-comparison |
-| [kfrural/order-management-challenge](https://github.com/kfrural/order-management-challenge) | starred | unclassified | medium | upstream-comparison |
 | [kfrural/sql-simulator](https://github.com/kfrural/sql-simulator) | starred | unclassified | medium | upstream-comparison |
 | [kfrural/YOLO-Object-Detection](https://github.com/kfrural/YOLO-Object-Detection) | starred | unclassified | medium | — |
 | [KimberlyMunoz/empathy-in-engineering](https://github.com/KimberlyMunoz/empathy-in-engineering) | starred, watching | unclassified | medium | — |
@@ -4019,7 +4019,6 @@ Observed: `2026-12-21T11:52:54.794667Z`
 | [temporalio/temporal](https://github.com/temporalio/temporal) | starred | unclassified | medium | dependency-candidate, workflow-candidate |
 | [testomatio/reporter](https://github.com/testomatio/reporter) | starred | unclassified | medium | — |
 | [tgasparre/TournamentTree](https://github.com/tgasparre/TournamentTree) | starred | unclassified | medium | — |
-| [The-Rustceeans/WinRust](https://github.com/The-Rustceeans/WinRust) | starred | unclassified | medium | — |
 | [TheAlgorithms/AArch64_Assembly](https://github.com/TheAlgorithms/AArch64_Assembly) | starred, watching | unclassified | medium | — |
 | [TheAlgorithms/Java](https://github.com/TheAlgorithms/Java) | starred | unclassified | medium | — |
 | [TheAlgorithms/JavaScript](https://github.com/TheAlgorithms/JavaScript) | starred, watching | unclassified | medium | — |
@@ -7006,7 +7005,6 @@ Observed: `2026-12-21T11:52:54.794667Z`
 | [kerrickstaley/genanki](https://github.com/kerrickstaley/genanki) | starred | unclassified | medium | dependency-candidate |
 | [kfrural/api-test-framework](https://github.com/kfrural/api-test-framework) | starred | unclassified | medium | dependency-candidate |
 | [kfrural/detector_ia](https://github.com/kfrural/detector_ia) | starred | unclassified | medium | upstream-comparison |
-| [kfrural/order-management-challenge](https://github.com/kfrural/order-management-challenge) | starred | unclassified | medium | upstream-comparison |
 | [kfrural/sql-simulator](https://github.com/kfrural/sql-simulator) | starred | unclassified | medium | upstream-comparison |
 | [klinares/Moneyball_FC](https://github.com/klinares/Moneyball_FC) | starred | unclassified | medium | dependency-candidate |
 | [leanprover-community/batteries](https://github.com/leanprover-community/batteries) | starred | unclassified | medium | dependency-candidate |

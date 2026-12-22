@@ -1,6 +1,6 @@
 {
  "schema": "bucket-headroom/v1",
- "generated_at": "2026-12-22T04:12:52Z",
+ "generated_at": "2026-12-22T11:41:37Z",
  "poll_interval_min": 10,
  "buckets": [
   {
@@ -14,7 +14,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -31,28 +31,28 @@
     "kind": "github_token",
     "source": "workflow-github-token",
     "limit": 5000,
-    "used": 1861,
-    "remaining": 3139,
-    "reset": 1797913997,
-    "read_ts": 1797912770,
-    "read_at": "2026-12-22T04:12:50Z",
+    "used": 281,
+    "remaining": 4719,
+    "reset": 1797942871,
+    "read_ts": 1797939695,
+    "read_at": "2026-12-22T11:41:35Z",
     "rate_limit_headers": {
      "limit": 5000,
      "resource": "core",
-     "remaining": 3139,
-     "reset": 1797913997
+     "remaining": 4719,
+     "reset": 1797942871
     }
    },
    "projection": null,
    "headroom": {
     "kind": "exact",
-    "value": 3139,
+    "value": 4719,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:50Z",
-    "valid_until": "2026-12-22T04:33:17Z"
+    "as_of": "2026-12-22T11:41:35Z",
+    "valid_until": "2026-12-22T12:34:31Z"
    },
    "probe_episode": {
-    "episode_id": "github-token@2026-12-22T04:12:50Z",
+    "episode_id": "github-token@2026-12-22T11:41:35Z",
     "probed": false
    }
   },
@@ -67,28 +67,28 @@
     "kind": "app_installation",
     "source": "sec03-mint",
     "limit": 5000,
-    "used": 430,
-    "remaining": 4570,
-    "reset": 1797915058,
-    "read_ts": 1797912770,
-    "read_at": "2026-12-22T04:12:50Z",
+    "used": 760,
+    "remaining": 4240,
+    "reset": 1797940631,
+    "read_ts": 1797939695,
+    "read_at": "2026-12-22T11:41:35Z",
     "rate_limit_headers": {
      "limit": 5000,
      "resource": "core",
-     "remaining": 4570,
-     "reset": 1797915058
+     "remaining": 4240,
+     "reset": 1797940631
     }
    },
    "projection": null,
    "headroom": {
     "kind": "exact",
-    "value": 4570,
+    "value": 4240,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:50Z",
-    "valid_until": "2026-12-22T04:50:58Z"
+    "as_of": "2026-12-22T11:41:35Z",
+    "valid_until": "2026-12-22T11:57:11Z"
    },
    "probe_episode": {
-    "episode_id": "app-termux-fleet-collector@2026-12-22T04:12:50Z",
+    "episode_id": "app-termux-fleet-collector@2026-12-22T11:41:35Z",
     "probed": false
    }
   },
@@ -105,7 +105,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -126,7 +126,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -147,7 +147,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -168,7 +168,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -187,28 +187,28 @@
     "kind": "app_installation",
     "source": "swarm-mint",
     "limit": 12500,
-    "used": 35,
-    "remaining": 12465,
-    "reset": 1797916198,
-    "read_ts": 1797912770,
-    "read_at": "2026-12-22T04:12:50Z",
+    "used": 277,
+    "remaining": 12223,
+    "reset": 1797941479,
+    "read_ts": 1797939695,
+    "read_at": "2026-12-22T11:41:35Z",
     "rate_limit_headers": {
      "limit": 12500,
      "resource": "core",
-     "remaining": 12465,
-     "reset": 1797916198
+     "remaining": 12223,
+     "reset": 1797941479
     }
    },
    "projection": null,
    "headroom": {
     "kind": "exact",
-    "value": 12465,
+    "value": 12223,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:50Z",
-    "valid_until": "2026-12-22T05:09:58Z"
+    "as_of": "2026-12-22T11:41:35Z",
+    "valid_until": "2026-12-22T12:11:19Z"
    },
    "probe_episode": {
-    "episode_id": "app-termux-fleet-swarm@2026-12-22T04:12:50Z",
+    "episode_id": "app-termux-fleet-swarm@2026-12-22T11:41:35Z",
     "probed": false
    }
   },
@@ -225,14 +225,14 @@
     "limit": 5000,
     "used": 0,
     "remaining": 5000,
-    "reset": 1797916372,
-    "read_ts": 1797912770,
-    "read_at": "2026-12-22T04:12:50Z",
+    "reset": 1797943296,
+    "read_ts": 1797939695,
+    "read_at": "2026-12-22T11:41:35Z",
     "rate_limit_headers": {
      "limit": 5000,
      "resource": "core",
      "remaining": 5000,
-     "reset": 1797916372
+     "reset": 1797943296
     }
    },
    "projection": null,
@@ -240,11 +240,11 @@
     "kind": "exact",
     "value": 5000,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:50Z",
-    "valid_until": "2026-12-22T05:12:52Z"
+    "as_of": "2026-12-22T11:41:35Z",
+    "valid_until": "2026-12-22T12:41:36Z"
    },
    "probe_episode": {
-    "episode_id": "app-termux-fleet-crossreference@2026-12-22T04:12:50Z",
+    "episode_id": "app-termux-fleet-crossreference@2026-12-22T11:41:35Z",
     "probed": false
    }
   },
@@ -261,7 +261,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -282,7 +282,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -303,7 +303,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {
@@ -324,7 +324,7 @@
     "kind": "unknown",
     "value": null,
     "unit": "requests",
-    "as_of": "2026-12-22T04:12:52Z",
+    "as_of": "2026-12-22T11:41:37Z",
     "valid_until": null
    },
    "probe_episode": {

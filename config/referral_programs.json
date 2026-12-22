@@ -178,7 +178,7 @@
       "id": "cue",
       "mechanic": "invite_code",
       "name": "Cue (by Manus)",
-      "notes": "Both owner-supplied codes are DEPLOYED (live + live_cell_b in the MVT cells); reserve pool = 0 (pool-watch alerts on this state). No replenishment route exists except access holders receiving extra codes in-app - sensor = owner in-app invite screen. Public state re-verified 2026-11-03: Cue still free early access with an invite code, access holders receive extra codes to share (Manus launch terms, corroborated in current coverage).",
+      "notes": "Both owner-supplied codes are DEPLOYED (live + live_cell_b in the MVT cells); reserve pool = 0 (pool-watch alerts on this state). No replenishment route exists except access holders receiving extra codes in-app - sensor = owner in-app invite screen. Public state re-verified 2026-11-03: Cue still free early access with an invite code, access holders receive extra codes to share (Manus launch terms, corroborated in current coverage). Sensor 2026-12-01 (owner firsthand, live Cue surface): 5 codes available; registry holds 2 code values (2026-10-27 vintage), 3 extra codes owner-held, values not yet supplied.",
       "priority": 3,
       "rotation": {
         "detection_source": "in-app invite screen — no API/webhook (audited 2026-10-27)",
@@ -249,7 +249,7 @@
       "notes": "RESOLUTION PROPOSED 2026-11-03 for main's stamp: pending_identity resolves as - public product = Hark Pro by Hark Labs, Inc. (launched 2026-10-06), a DIFFERENT surface from the fleet-internal Hark agent surface, which has no public programme by construction. Neither surface offers a referral/affiliate programme as of 2026-11-03, so there is nothing to enrol in and nothing to list. Maximizing Hark benefits = the free tier + the launch cohort offer (first 100,000 sign-ups got a paid plan free, per launch coverage) only. Re-check cadence: monthly or on Hark product announcements.",
       "priority": 6,
       "status": "no_public_programme",
-      "terms_source": "Verified firsthand 2026-11-03: hark.com homepage + /pricing + /privacy-policy + /terms (Terms of Service, Hark Labs, Inc.) crawled; site: search for referral/affiliate/invite/partner returned no programme page; the word 'referral' occurs 0 times in the Terms and 'affiliate' only in the corporate-affiliates sense. The only referral mechanic on hark.com runs merchant->Hark (Privacy Policy: 'Some merchants pay us a referral fee when Hark buys something from them for you') - it is not a programme users can join to refer Hark. Pricing: free tier + $20/mo + $100/mo, all features all plans. No referral/affiliate/partner programme, no attribution window, no payout, no enrolment gate exists to evaluate. Monthly re-check 2026-11-09 (first Monday): Terms 'referral' x2, both merchant->Hark fees (section 4.8, same direction as 2026-11-03); homepage now a sign-in page (Hark Pro); pricing unchanged (free + $20/mo + $100/mo). No public user referral programme - verdict stands.",
+      "terms_source": "Verified firsthand 2026-11-03: hark.com homepage + /pricing + /privacy-policy + /terms (Terms of Service, Hark Labs, Inc.) crawled; site: search for referral/affiliate/invite/partner returned no programme page; the word 'referral' occurs 0 times in the Terms and 'affiliate' only in the corporate-affiliates sense. The only referral mechanic on hark.com runs merchant->Hark (Privacy Policy: 'Some merchants pay us a referral fee when Hark buys something from them for you') - it is not a programme users can join to refer Hark. Pricing: free tier + $20/mo + $100/mo, all features all plans. No referral/affiliate/partner programme, no attribution window, no payout, no enrolment gate exists to evaluate. Monthly re-check 2026-11-09 (first Monday): Terms 'referral' x2, both merchant->Hark fees (section 4.8, same direction as 2026-11-03); homepage now a sign-in page (Hark Pro); pricing unchanged (free + $20/mo + $100/mo). No public user referral programme - verdict stands. Re-checked firsthand 2026-12-15 (hark.com/terms): 'referral' mentions are merchant/travel-provider fees paid to Hark only; no public user referral/affiliate programme, verdict stands.",
       "visitor_reward": null
     },
     {
@@ -437,5 +437,5 @@
     "Unknown values stay unknown (never zero, never invented): reward amounts without a firsthand source are marked NOT ESTABLISHED."
   ],
   "schema": "referral-programs/1",
-  "updated_at": "2026-11-23"
+  "updated_at": "2026-12-22"
 }

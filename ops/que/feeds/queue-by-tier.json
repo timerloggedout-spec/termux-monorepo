@@ -1,27 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-22T22:20:50Z",
+ "generated_at": "2026-12-22T22:31:25Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 3,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-22T22:20:09Z",
+   "oldest_queued_at": "2026-12-22T22:31:12Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1,
-    "dispatch-watchdog": 1
+    "PR scope guard": 2,
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-22T22:18:21Z",
+   "oldest_queued_at": "2026-12-22T22:29:10Z",
    "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1,
-    "pages build and deployment": 1
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
    }
   },
   "3": {
@@ -33,39 +32,32 @@
   },
   "4": {
    "tier": 4,
-   "queued": 48,
-   "in_progress": 12,
+   "queued": 17,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "lane events recorder": 14,
-    "Agent Throughput Evidence": 13,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
-    "hitl-control-plane-verify": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
-    "DO Statement Style": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
-    "Quota Dispatch Tree": 1,
-    "Gemini review after peers": 1,
-    "n8n SHE bridge": 1,
-    "quota-allocation-planner": 1,
-    "Sweep Accountability": 1,
-    "telemetry-ingest": 1,
-    "Action Effectiveness Ledger": 1,
-    "Workflow Surface Policy": 1,
+    "repo-tracking-collect": 1,
+    "Action Effectiveness Ledger": 2,
     "Agent PR Jules Handoff": 1,
-    "RECON INTEL discovery": 1,
+    "DO Statement Style": 1,
+    "Workflow Surface Policy": 1,
+    "Lane matrix event-driven inventory": 1,
     "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "termux smoke": 1,
+    "Repository development evaluation": 1,
+    "Sweep Accountability": 1,
+    "RECON INTEL discovery": 1,
+    "PR evidence evaluation": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 53,
-  "in_progress": 14
+  "queued": 22,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -199,7 +191,7 @@
    "4": 0
   },
   "explicit_total": 7,
-  "default_t4": 60,
+  "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

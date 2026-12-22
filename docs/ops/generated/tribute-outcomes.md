@@ -12,4 +12,4 @@ System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merge
 | 7d | 0 | 0 | 0 | 0 | None |
 | 14d | 0 | 0 | 0 | 0 | None |
 | 30d | 0 | 0 | 0 | 0 | None |
-| 90d | 2 | 12 | 0 | 88 | 0.0196 |
+| 90d | 2 | 12 | 0 | 86 | 0.02 |

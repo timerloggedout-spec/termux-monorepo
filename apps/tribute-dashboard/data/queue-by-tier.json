@@ -1,27 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-22T22:58:31Z",
+ "generated_at": "2026-12-22T23:10:33Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-22T22:58:01Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-22T23:10:20Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "PR scope guard": 1,
-    "repo gate": 1
+    "repo gate": 1,
+    "PR scope guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-22T22:57:44Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,32 +29,33 @@
   },
   "4": {
    "tier": 4,
-   "queued": 17,
-   "in_progress": 19,
+   "queued": 18,
+   "in_progress": 14,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "DO Statement Style": 1,
-    "quota-served-probe": 1,
-    "quota-allocation-planner": 1,
-    "hitl-control-plane-verify": 1,
-    "Foresight Evidence Spine": 1,
-    "Agent Readability Source Contract": 1,
-    "que-cadence-kick": 1,
-    "termux smoke": 2,
+    "lane events recorder": 1,
+    "PR production ledger": 1,
+    "Repository development evaluation": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
     "Sweep Accountability": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "DO Statement Style": 1,
     "Agent PR Jules Handoff": 1,
     "Workflow Surface Policy": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "RECON INTEL discovery": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Lane matrix event-driven inventory": 1,
+    "termux smoke": 2,
+    "Peer review orchestrator": 1,
     "Action Effectiveness Ledger": 1,
+    "Quota Dispatch Tree": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 21,
-  "in_progress": 20
+  "queued": 20,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -191,7 +189,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 36,
+  "default_t4": 32,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

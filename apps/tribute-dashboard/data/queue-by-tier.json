@@ -1,28 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-22T12:38:27Z",
+ "generated_at": "2026-12-22T12:51:32Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 9,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-22T12:37:45Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 2,
-    "repo gate": 3,
-    "PR scope guard": 4
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-22T12:36:22Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -33,45 +26,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 50,
-   "in_progress": 14,
+   "queued": 3,
+   "in_progress": 13,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "quota-allocation-planner": 1,
-    "graph-matrix-probe": 1,
-    "hitl-control-plane-verify": 1,
-    "que-cadence-kick": 1,
-    "quota-analysis": 1,
-    "Foresight Evidence Spine": 1,
-    "termux smoke": 3,
-    "Agent Readability Source Contract": 3,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "n8n SHE bridge": 1,
-    "mesh-tailnet-probe": 1,
-    "DO Statement Style": 4,
-    "Sweep Accountability": 3,
-    "Repository development evaluation": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "archwiz dangle check": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "RECON INTEL discovery": 2,
-    "Agent PR Jules Handoff": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Action Effectiveness Ledger": 4,
-    "Lane matrix event-driven inventory": 2,
-    "PR production ledger": 3,
-    "Quota Dispatch Tree": 1,
-    "Peer review orchestrator": 2,
-    "PR Change Effectiveness Ledger": 1,
-    "telemetry-ingest": 1,
-    "Reviewer metrics collect": 1,
+    "repo-tracking-collect": 1,
+    "DO Statement Style": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 61,
-  "in_progress": 15
+  "queued": 3,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -199,13 +166,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 9,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 12,
-  "default_t4": 64,
+  "explicit_total": 4,
+  "default_t4": 16,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

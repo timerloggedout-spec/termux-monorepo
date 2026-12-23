@@ -1,16 +1,14 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-23T02:58:55Z",
+ "generated_at": "2026-12-23T03:09:43Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 5,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-23T02:53:40Z",
+   "queued": 1,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-23T03:09:10Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 2,
-    "PR scope guard": 2,
     "repo gate": 1
    }
   },
@@ -18,7 +16,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-23T02:53:22Z",
+   "oldest_queued_at": "2026-12-23T03:08:12Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -32,34 +30,30 @@
   },
   "4": {
    "tier": 4,
-   "queued": 39,
-   "in_progress": 13,
+   "queued": 16,
+   "in_progress": 14,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 6,
-    "n8n SHE bridge": 3,
-    "Foresight Evidence Spine": 4,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 3,
-    "Agent Readability Source Contract": 5,
+    "Quota Dispatch Tree": 1,
+    "n8n SHE bridge": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "hitl-control-plane-verify": 1,
-    "quota-served-probe": 1,
-    "Gemini review after peers": 1,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Lane matrix event-driven inventory": 1,
+    "que-cadence-kick": 1,
+    "Agent Readability Source Contract": 1,
+    "graph-matrix-probe": 1,
+    "quota-allocation-planner": 1,
+    "Foresight Evidence Spine": 1,
     "termux smoke": 1,
-    "Repository development evaluation": 2,
-    "PR production ledger": 2,
-    "DO Statement Style": 1,
-    "Action Effectiveness Ledger": 1,
-    "PR evidence evaluation": 2,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Agent Throughput Evidence": 1,
+    "Lane matrix event-driven inventory": 1,
     "RECON INTEL discovery": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 45,
+  "queued": 18,
   "in_progress": 15
  },
  "wedged_ancient": [
@@ -188,13 +182,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 52,
+  "explicit_total": 3,
+  "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

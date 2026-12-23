@@ -1,6 +1,6 @@
 # Help-Wanted Living Status · with Tribute
 
-_Generated 2026-12-23T18:59:59Z UTC · receipts=3962 · foreign_open=7 · tributes=130_
+_Generated 2026-12-23T21:00:46Z UTC · receipts=3962 · foreign_open=7 · tributes=130_
 
 ## Tributes (contributor ledger)
 
@@ -73,4 +73,4 @@ System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merge
 | 7d | 0 | 0 | 0 | 0 | None |
 | 14d | 0 | 0 | 0 | 0 | None |
 | 30d | 0 | 0 | 0 | 0 | None |
-| 90d | 2 | 12 | 0 | 85 | 0.0202 |
+| 90d | 2 | 12 | 0 | 84 | 0.0204 |

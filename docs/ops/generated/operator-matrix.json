@@ -3,8 +3,8 @@
     "open_issues": 841,
     "open_prs": 653,
     "pr_classes": {
-      "CANDIDATE": 300,
-      "EXTRACT": 18,
+      "CANDIDATE": 302,
+      "EXTRACT": 16,
       "NEED_EVIDENCE": 335,
       "SUPERSEDE": 0
     }
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-22T14:41:49Z",
+  "generated_at": "2026-12-23T14:29:15Z",
   "issues_unlabelled": [
     308,
     388,
@@ -248,7 +248,7 @@
       "hygiene": "not_reported",
       "smoke": "not_reported"
     },
-    "sha": "1ea766fca2"
+    "sha": "90ecb50527"
   },
   "prs": [
     {
@@ -278,6 +278,20 @@
       "number": 1514,
       "title": "feat(antigravity): isolated secondary operational pilot (#1497)",
       "updated_at": "2026-11-06T23:17:51Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "42fa18f0d1",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 1541,
+      "title": "feat: implement THUB-017 Research and existing MSM-005 paper accounting",
+      "updated_at": "2026-12-03T22:43:06Z"
     },
     {
       "class": "EXTRACT",
@@ -460,48 +474,6 @@
       "number": 5938,
       "title": "feat(refTemplates): FOSS observability and research comparators",
       "updated_at": "2026-11-27T13:22:01Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "6f83910b31",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 6094,
-      "title": "Add evidence-bound adaptive coverage integration",
-      "updated_at": "2026-12-10T18:36:09Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "7cc033d1c2",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 6104,
-      "title": "fix(cloudflare): require Bearer auth for events",
-      "updated_at": "2026-12-10T18:49:05Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "1328cf82ac",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 6106,
-      "title": "feat(temporal): add gated GitHub continuity export path",
-      "updated_at": "2026-12-10T18:57:25Z"
     },
     {
       "class": "CANDIDATE",
@@ -815,20 +787,6 @@
       "number": 1538,
       "title": "feat(tribute): GitLab-native discovery and bounded integration options",
       "updated_at": "2026-10-22T09:07:25Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "42fa18f0d1",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 1541,
-      "title": "feat: implement THUB-017 Research and existing MSM-005 paper accounting",
-      "updated_at": "2026-12-03T22:43:06Z"
     },
     {
       "class": "CANDIDATE",
@@ -4697,7 +4655,7 @@
       },
       "head_sha": "05d32fc775",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6082,
       "title": "Regenerate root Claude projection and clear Pages gate failures",
       "updated_at": "2026-12-09T03:52:55Z"
@@ -4711,10 +4669,52 @@
       },
       "head_sha": "7f8b8cb433",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6093,
       "title": "docs(msm): register privacy and diffusion references",
       "updated_at": "2026-12-10T00:18:53Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "6f83910b31",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6094,
+      "title": "Add evidence-bound adaptive coverage integration",
+      "updated_at": "2026-12-10T18:36:09Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "7cc033d1c2",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6104,
+      "title": "fix(cloudflare): require Bearer auth for events",
+      "updated_at": "2026-12-10T18:49:05Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "1328cf82ac",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 6106,
+      "title": "feat(temporal): add gated GitHub continuity export path",
+      "updated_at": "2026-12-10T18:57:25Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "21af6f61f9",
+      "head_sha": "a4cc8be6c5",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-21T17:11:11Z"
+      "updated_at": "2026-12-22T15:15:05Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5238,29 +5238,29 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "in_progress",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "queued"
       },
-      "head_sha": "2cf49865ac",
+      "head_sha": "43d6cefded",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-22T14:38:25Z"
+      "updated_at": "2026-12-23T14:24:15Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "not_reported"
       },
-      "head_sha": "db8dfa7136",
+      "head_sha": "87b435ffee",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-22T14:34:29Z"
+      "updated_at": "2026-12-23T14:26:09Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5843,12 +5843,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "c8c0dfb9bf",
+      "head_sha": "6b74603306",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 3209,
       "title": "chore(cadence): auto-register providers from surface drift",
-      "updated_at": "2026-12-16T17:32:27Z"
+      "updated_at": "2026-12-23T14:07:36Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,26 +5913,26 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "90f3a8c610",
+      "head_sha": "3aa4ebd43e",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-22T14:38:56Z"
+      "updated_at": "2026-12-23T14:26:19Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "queued",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "d2ab99900c",
+      "head_sha": "a89d8e187b",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-22T14:39:02Z"
+      "updated_at": "2026-12-23T14:24:07Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6008,15 +6008,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "queued"
       },
-      "head_sha": "accfb59b9e",
+      "head_sha": "e999923f0f",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-21T10:39:39Z"
+      "updated_at": "2026-12-23T14:27:18Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6459,12 +6459,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "cabc734ace",
+      "head_sha": "1922571e81",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4646,
       "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
-      "updated_at": "2026-12-08T19:41:10Z"
+      "updated_at": "2026-12-22T15:15:58Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6669,12 +6669,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "c52ee30bf9",
+      "head_sha": "572ed6425d",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4930,
       "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
-      "updated_at": "2026-12-16T17:33:41Z"
+      "updated_at": "2026-12-23T14:11:23Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6739,12 +6739,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "9e6f07cee7",
+      "head_sha": "3fe44ab66c",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4990,
       "title": "chore(linguist): refresh linguist-panel-feed.json",
-      "updated_at": "2026-12-08T19:13:55Z"
+      "updated_at": "2026-12-22T14:46:38Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "8b8c40ba2c",
+      "head_sha": "c88e1474cb",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-21T16:55:08Z"
+      "updated_at": "2026-12-22T15:03:26Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7173,12 +7173,12 @@
         "hygiene": "cancelled",
         "smoke": "success"
       },
-      "head_sha": "f4702c840a",
+      "head_sha": "fdbff6ffae",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 5171,
       "title": "fix(secrets): phantom-secret remediation (dead-branch)",
-      "updated_at": "2026-12-16T17:38:48Z"
+      "updated_at": "2026-12-23T14:20:42Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7231,7 +7231,7 @@
       },
       "head_sha": "a20ed10b49",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5274,
       "title": "chore(delphi): refresh oracle-panel-feed.json",
       "updated_at": "2026-12-22T14:23:53Z"
@@ -8449,7 +8449,7 @@
       },
       "head_sha": "e49d0d441d",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 5919,
       "title": "fix(mvt): add admission validation and performance index",
       "updated_at": "2026-12-10T11:19:16Z"
@@ -9261,7 +9261,7 @@
       },
       "head_sha": "e9e54f5b3d",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6079,
       "title": "docs(ops): QDesk self-merge P0 remediation packet",
       "updated_at": "2026-12-09T01:17:38Z"
@@ -9275,7 +9275,7 @@
       },
       "head_sha": "f62eb5d1d8",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6080,
       "title": "docs(ops): land post-merge session correlation follow-up",
       "updated_at": "2026-12-09T13:26:03Z"
@@ -9289,7 +9289,7 @@
       },
       "head_sha": "3737d3da15",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6081,
       "title": "FLY-020: register Connector Specialist onboarding",
       "updated_at": "2026-12-09T03:21:51Z"
@@ -9303,7 +9303,7 @@
       },
       "head_sha": "6bed01e9a7",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6086,
       "title": "Declare UTC for the shared first-ACK poll",
       "updated_at": "2026-12-09T18:03:57Z"
@@ -9317,7 +9317,7 @@
       },
       "head_sha": "5df4f21ded",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6089,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-09T17:55:36Z"
@@ -9331,7 +9331,7 @@
       },
       "head_sha": "5d17086026",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6095,
       "title": "feat(linear): add durable feedback intake and rollup rotation",
       "updated_at": "2026-12-10T17:00:12Z"
@@ -9345,7 +9345,7 @@
       },
       "head_sha": "a60c938681",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6101,
       "title": "fix: verify steward head and required gates",
       "updated_at": "2026-12-11T17:05:06Z"
@@ -9359,7 +9359,7 @@
       },
       "head_sha": "40dc038143",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6102,
       "title": "quota: require scoped proof before provider execution",
       "updated_at": "2026-12-10T18:04:35Z"
@@ -9373,7 +9373,7 @@
       },
       "head_sha": "df7670146b",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6105,
       "title": "docs(ops): record ChatGPT steering evidence",
       "updated_at": "2026-12-11T04:47:57Z"

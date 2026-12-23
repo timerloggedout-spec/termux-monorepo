@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-22T11:40:53.982029Z`
+Observed: `2026-12-23T11:32:02.876891Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-22T11:40:53.982029Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `HuhDept/WinRust`
-- **Removed (2):** `The-Rustceeans/WinRust`, `kfrural/order-management-challenge`
+- **Added (0):** —
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1475,6 +1475,7 @@ Observed: `2026-12-22T11:40:53.982029Z`
 | [greekr4/rever-browser](https://github.com/greekr4/rever-browser) | starred | agent, ai, developer-tools, security, browser | medium | — |
 | [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) | starred | agent, ai, developer-tools, security, kubernetes | high | — |
 | [VibePod/vibepod-cli](https://github.com/VibePod/vibepod-cli) | starred | agent, ai, developer-tools, security, kubernetes | high | — |
+| [BleakNarratives/crown-jules](https://github.com/BleakNarratives/crown-jules) | starred | agent, ai, developer-tools, security, termux | medium | — |
 | [morluto/rea](https://github.com/morluto/rea) | starred | agent, ai, developer-tools, security, termux | medium | — |
 | [26zl/cybersec-toolkit](https://github.com/26zl/cybersec-toolkit) | starred | agent, ai, developer-tools, security, termux, kubernetes | high | — |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | starred | agent, ai, developer-tools, termux | medium | — |
@@ -2483,7 +2484,6 @@ Observed: `2026-12-22T11:40:53.982029Z`
 | [biplobsd/OneClickRun](https://github.com/biplobsd/OneClickRun) | starred | developer-tools | medium | — |
 | [blacktop/jules-cli](https://github.com/blacktop/jules-cli) | starred | developer-tools | medium | — |
 | [bladexp210/maker-framework-extension](https://github.com/bladexp210/maker-framework-extension) | starred | developer-tools | medium | dependency-candidate |
-| [BleakNarratives/crown-jules](https://github.com/BleakNarratives/crown-jules) | starred | developer-tools | medium | — |
 | [Bnaya/typescript-monorepo-toolkit](https://github.com/Bnaya/typescript-monorepo-toolkit) | starred | developer-tools | medium | — |
 | [bodhi-sys/julezz](https://github.com/bodhi-sys/julezz) | starred | developer-tools | medium | — |
 | [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) | starred | developer-tools | medium | — |

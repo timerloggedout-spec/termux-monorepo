@@ -1,22 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-24T13:53:14Z",
+ "generated_at": "2026-12-24T14:07:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-24T14:06:29Z",
+   "by_workflow_queued": {
+    "dispatch-watchdog": 1,
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-24T13:52:07Z",
+   "oldest_queued_at": "2026-12-24T14:05:00Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1
+    "tribute-dashboard-deploy": 1
    }
   },
   "3": {
@@ -28,19 +32,31 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 14,
+   "queued": 16,
+   "in_progress": 18,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
+    "delphi-ledger-feed-collect": 1,
+    "delphi-rfp-feed-collect": 1,
+    "Team MVT \u2014 simultaneous provider lanes": 1,
+    "DO Statement Style": 1,
     "lane events recorder": 1,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Agent Throughput Evidence": 1,
+    "Gemini review after peers": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "hitl-control-plane-verify": 1,
+    "Foresight Evidence Spine": 1,
+    "quota-usage-series-refresh": 1,
+    "graph-matrix-probe": 1,
+    "termux smoke": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 4,
-  "in_progress": 17
+  "queued": 20,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -168,13 +184,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 4,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 17,
+  "explicit_total": 6,
+  "default_t4": 34,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-24T22:29:31Z",
+ "generated_at": "2026-12-24T22:42:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-24T22:27:22Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 1,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-24T22:21:57Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,25 +26,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 18,
-   "in_progress": 12,
-   "oldest_queued_at": "2026-12-24T22:26:50Z",
+   "queued": 1,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-24T22:42:06Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 3,
-    "lane events recorder": 5,
-    "Agent Throughput Evidence": 3,
-    "Gemini review after peers": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
-    "Agent Readability Source Contract": 1,
-    "Sweep Accountability": 1,
-    "RECON INTEL discovery": 1,
-    "PR evidence evaluation": 1
+    "n8n SHE bridge": 1
    }
   }
  },
  "totals": {
-  "queued": 22,
-  "in_progress": 13
+  "queued": 1,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -184,13 +170,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 30,
+  "explicit_total": 4,
+  "default_t4": 15,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

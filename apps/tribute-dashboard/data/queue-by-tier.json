@@ -1,17 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-24T00:36:20Z",
+ "generated_at": "2026-12-24T00:50:00Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-24T00:36:11Z",
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-24T00:49:26Z",
    "by_workflow_queued": {
-    "dispatch-watchdog": 1,
     "repo gate": 1,
-    "PR scope guard": 1
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
@@ -30,34 +29,23 @@
   },
   "4": {
    "tier": 4,
-   "queued": 20,
-   "in_progress": 14,
+   "queued": 8,
+   "in_progress": 18,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "lane events recorder": 2,
     "Quota Dispatch Tree": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
-    "DO Statement Style": 1,
-    "termux smoke": 1,
-    "PR production ledger": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "n8n SHE bridge": 1,
+    "quota-served-probe": 1,
     "Context Relationship + Lead/Lag Audit": 1,
-    "Repository development evaluation": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Action Effectiveness Ledger": 2,
-    "Agent PR Jules Handoff": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "PR evidence evaluation": 1,
-    "Peer review orchestrator": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 23,
-  "in_progress": 19
+  "queued": 10,
+  "in_progress": 21
  },
  "wedged_ancient": [
   {
@@ -185,13 +173,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
+   "1": 2,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 34,
+  "explicit_total": 5,
+  "default_t4": 26,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

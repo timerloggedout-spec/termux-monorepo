@@ -1,82 +1,12 @@
 {
- "watermark": "2026-12-24T17:34:31Z",
+ "watermark": "2026-12-24T17:46:41Z",
  "active": {
-  "51635514687": {
+  "51637419721": {
    "status": "queued",
-   "workflow": "graph-matrix-probe",
+   "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514692": {
-   "status": "queued",
-   "workflow": "que-cadence-kick",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514705": {
-   "status": "queued",
-   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514887": {
-   "status": "queued",
-   "workflow": "hitl-control-plane-verify",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514875": {
-   "status": "queued",
-   "workflow": "quota-served-probe",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514888": {
-   "status": "queued",
-   "workflow": "Orchestration Regression Guard",
-   "tier": 1,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514722": {
-   "status": "queued",
-   "workflow": "Context Relationship + Lead/Lag Audit",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514726": {
-   "status": "queued",
-   "workflow": "Foresight Evidence Spine",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514881": {
-   "status": "queued",
-   "workflow": "quota-usage-series-refresh",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635514891": {
-   "status": "queued",
-   "workflow": "Agent Readability Source Contract",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:25Z",
-   "run_started_at": "2026-12-24T17:34:25Z"
-  },
-  "51635425233": {
-   "status": "queued",
-   "workflow": "pages build and deployment",
-   "tier": 2,
-   "created_at": "2026-12-24T17:33:52Z",
-   "run_started_at": "2026-12-24T17:33:52Z"
+   "created_at": "2026-12-24T17:46:38Z",
+   "run_started_at": "2026-12-24T17:46:38Z"
   },
   "50159767686": {
    "status": "queued",
@@ -225,61 +155,82 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "51635454035": {
-   "status": "in_progress",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2026-12-24T17:34:02Z",
-   "run_started_at": "2026-12-24T17:34:02Z"
-  },
-  "51635446101": {
+  "51637353005": {
    "status": "in_progress",
    "workflow": "que-feed-collect",
    "tier": 4,
-   "created_at": "2026-12-24T17:33:59Z",
-   "run_started_at": "2026-12-24T17:33:59Z"
+   "created_at": "2026-12-24T17:46:11Z",
+   "run_started_at": "2026-12-24T17:46:11Z"
   },
-  "51635387889": {
+  "51637352938": {
+   "status": "in_progress",
+   "workflow": "repo-tracking-collect",
+   "tier": 4,
+   "created_at": "2026-12-24T17:46:11Z",
+   "run_started_at": "2026-12-24T17:46:11Z"
+  },
+  "51637320632": {
+   "status": "in_progress",
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2026-12-24T17:45:59Z",
+   "run_started_at": "2026-12-24T17:45:59Z"
+  },
+  "51637320614": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-24T17:45:59Z",
+   "run_started_at": "2026-12-24T17:45:59Z"
+  },
+  "51637320619": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-24T17:45:59Z",
+   "run_started_at": "2026-12-24T17:45:59Z"
+  },
+  "51637320610": {
+   "status": "in_progress",
+   "workflow": "termux smoke",
+   "tier": 4,
+   "created_at": "2026-12-24T17:45:59Z",
+   "run_started_at": "2026-12-24T17:45:59Z"
+  },
+  "51637239816": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-24T17:45:28Z",
+   "run_started_at": "2026-12-24T17:45:28Z"
+  },
+  "51637239951": {
    "status": "in_progress",
    "workflow": "telemetry-ingest",
    "tier": 4,
-   "created_at": "2026-12-24T17:33:38Z",
-   "run_started_at": "2026-12-24T17:33:38Z"
+   "created_at": "2026-12-24T17:45:28Z",
+   "run_started_at": "2026-12-24T17:45:28Z"
   },
-  "51635387897": {
+  "51637239793": {
    "status": "in_progress",
-   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "workflow": "Context Relationship + Lead/Lag Audit",
    "tier": 4,
-   "created_at": "2026-12-24T17:33:38Z",
-   "run_started_at": "2026-12-24T17:33:38Z"
+   "created_at": "2026-12-24T17:45:28Z",
+   "run_started_at": "2026-12-24T17:45:28Z"
   },
-  "51635376515": {
+  "51637239757": {
    "status": "in_progress",
-   "workflow": "Quota Dispatch Tree",
+   "workflow": "Sweep Accountability",
    "tier": 4,
-   "created_at": "2026-12-24T17:33:34Z",
-   "run_started_at": "2026-12-24T17:33:34Z"
+   "created_at": "2026-12-24T17:45:28Z",
+   "run_started_at": "2026-12-24T17:45:28Z"
   },
-  "51635297216": {
-   "status": "in_progress",
-   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
-   "tier": 4,
-   "created_at": "2026-12-24T17:33:04Z",
-   "run_started_at": "2026-12-24T17:33:04Z"
-  },
-  "51635060191": {
-   "status": "in_progress",
-   "workflow": "tribute-dashboard-deploy",
-   "tier": 2,
-   "created_at": "2026-12-24T17:31:35Z",
-   "run_started_at": "2026-12-24T17:31:35Z"
-  },
-  "51634039359": {
+  "51635901115": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-24T17:25:07Z",
-   "run_started_at": "2026-12-24T17:25:07Z"
+   "created_at": "2026-12-24T17:36:51Z",
+   "run_started_at": "2026-12-24T17:36:51Z"
   },
   "51622070691": {
    "status": "in_progress",

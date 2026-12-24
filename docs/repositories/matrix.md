@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-23T11:32:02.876891Z`
+Observed: `2026-12-24T11:32:37.542641Z`
 
 ## Navigation
 
@@ -17,7 +17,7 @@ Observed: `2026-12-23T11:32:02.876891Z`
 ## Changes since previous snapshot
 
 - **Added (0):** —
-- **Removed (0):** —
+- **Removed (1):** `trinadhthatakula/Thor`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -2188,6 +2188,7 @@ Observed: `2026-12-23T11:32:02.876891Z`
 | [shuymn/gh-mcp](https://github.com/shuymn/gh-mcp) | starred | ai, context, developer-tools | high | — |
 | [yigitkonur/cli-continues](https://github.com/yigitkonur/cli-continues) | starred | ai, context, developer-tools | high | — |
 | [shuyu-labs/WebCode](https://github.com/shuyu-labs/WebCode) | starred | ai, context, developer-tools, research, platform | high | — |
+| [kahz12/DroidMCP](https://github.com/kahz12/DroidMCP) | starred | ai, context, developer-tools, termux | high | — |
 | [TwgInternational/International-Logistics](https://github.com/TwgInternational/International-Logistics) | starred | ai, context, kubernetes | high | dependency-candidate |
 | [chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | starred | ai, context, research | high | — |
 | [hudson-and-thames/mlfinlab](https://github.com/hudson-and-thames/mlfinlab) | starred | ai, context, research | high | — |
@@ -2461,7 +2462,6 @@ Observed: `2026-12-23T11:32:02.876891Z`
 | [timerloggedout-spec/kalamarnica_fork](https://github.com/timerloggedout-spec/kalamarnica_fork) | owned, starred | context, developer-tools | high | upstream-comparison |
 | [zaryo/kalamarnica](https://github.com/zaryo/kalamarnica) | starred, watching | context, developer-tools | high | — |
 | [trimstray/the-book-of-secret-knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) | starred | context, developer-tools, research, security | high | — |
-| [kahz12/DroidMCP](https://github.com/kahz12/DroidMCP) | starred | context, developer-tools, termux | high | — |
 | [seaweedfs/seaweedfs](https://github.com/seaweedfs/seaweedfs) | starred | context, kubernetes | high | — |
 | [bigmacman1129/solana-trading-platform](https://github.com/bigmacman1129/solana-trading-platform) | starred | context, platform | high | — |
 | [google-github-actions/upload-cloud-storage](https://github.com/google-github-actions/upload-cloud-storage) | starred | context, platform | high | workflow-candidate |
@@ -2879,7 +2879,6 @@ Observed: `2026-12-23T11:32:02.876891Z`
 | [timerloggedout-spec/Thor_fork](https://github.com/timerloggedout-spec/Thor_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timerloggedout-spec/web-to-app_fork](https://github.com/timerloggedout-spec/web-to-app_fork) | owned, starred | termux | medium | upstream-comparison |
 | [timschneeb/awesome-shizuku](https://github.com/timschneeb/awesome-shizuku) | starred | termux | medium | — |
-| [trinadhthatakula/Thor](https://github.com/trinadhthatakula/Thor) | starred | termux | medium | — |
 | [usamaiqb/network-scanner](https://github.com/usamaiqb/network-scanner) | starred | termux | medium | — |
 | [vaknin/mcp-android-ssh](https://github.com/vaknin/mcp-android-ssh) | starred | termux | medium | — |
 | [vishaltelangre/NerdCalci](https://github.com/vishaltelangre/NerdCalci) | starred | termux | medium | — |
@@ -5646,6 +5645,7 @@ Observed: `2026-12-23T11:32:02.876891Z`
 | [timerloggedout-spec/Chat2API](https://github.com/timerloggedout-spec/Chat2API) | owned | ai, context, developer-tools | high | upstream-comparison |
 | [yigitkonur/cli-continues](https://github.com/yigitkonur/cli-continues) | starred | ai, context, developer-tools | high | — |
 | [shuyu-labs/WebCode](https://github.com/shuyu-labs/WebCode) | starred | ai, context, developer-tools, research, platform | high | — |
+| [kahz12/DroidMCP](https://github.com/kahz12/DroidMCP) | starred | ai, context, developer-tools, termux | high | — |
 | [TwgInternational/International-Logistics](https://github.com/TwgInternational/International-Logistics) | starred | ai, context, kubernetes | high | dependency-candidate |
 | [chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | starred | ai, context, research | high | — |
 | [hudson-and-thames/mlfinlab](https://github.com/hudson-and-thames/mlfinlab) | starred | ai, context, research | high | — |
@@ -5854,7 +5854,6 @@ Observed: `2026-12-23T11:32:02.876891Z`
 | [timerloggedout-spec/OpenRouter-Client_fork](https://github.com/timerloggedout-spec/OpenRouter-Client_fork) | owned | context, developer-tools | high | upstream-comparison |
 | [zaryo/kalamarnica](https://github.com/zaryo/kalamarnica) | starred, watching | context, developer-tools | high | — |
 | [trimstray/the-book-of-secret-knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) | starred | context, developer-tools, research, security | high | — |
-| [kahz12/DroidMCP](https://github.com/kahz12/DroidMCP) | starred | context, developer-tools, termux | high | — |
 | [seaweedfs/seaweedfs](https://github.com/seaweedfs/seaweedfs) | starred | context, kubernetes | high | — |
 | [bigmacman1129/solana-trading-platform](https://github.com/bigmacman1129/solana-trading-platform) | starred | context, platform | high | — |
 | [google-github-actions/upload-cloud-storage](https://github.com/google-github-actions/upload-cloud-storage) | starred | context, platform | high | workflow-candidate |

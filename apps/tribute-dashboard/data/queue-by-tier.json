@@ -1,25 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-24T13:13:58Z",
+ "generated_at": "2026-12-24T13:27:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-24T13:13:08Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-24T13:26:53Z",
    "by_workflow_queued": {
     "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-24T13:12:25Z",
+   "queued": 1,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-24T13:27:02Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -31,20 +30,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 16,
+   "queued": 3,
+   "in_progress": 15,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 3,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 1,
+    "Sweep Accountability": 1,
+    "graph-matrix-probe": 1,
     "hark enqueue on failure": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 17
+  "queued": 5,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -172,13 +170,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 2,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 22,
+  "explicit_total": 5,
+  "default_t4": 18,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

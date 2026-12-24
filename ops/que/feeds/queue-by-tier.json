@@ -1,23 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-24T19:59:53Z",
+ "generated_at": "2026-12-24T20:13:02Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-24T19:59:28Z",
+   "queued": 2,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-24T20:12:44Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
+    "PR scope guard": 2
    }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-24T20:05:22Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1,
+    "tribute-dashboard-deploy": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -28,23 +31,39 @@
   },
   "4": {
    "tier": 4,
-   "queued": 9,
-   "in_progress": 12,
+   "queued": 35,
+   "in_progress": 16,
    "oldest_queued_at": "2026-12-17T21:17:16Z",
    "by_workflow_queued": {
     "lane events recorder": 2,
-    "graph-matrix-probe": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
-    "DO Statement Style": 1,
-    "hark enqueue on failure": 1
+    "Workflow Surface Policy": 1,
+    "Lane matrix event-driven inventory": 1,
+    "termux smoke": 1,
+    "Action Effectiveness Ledger": 2,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Agent PR Jules Handoff": 1,
+    "PR production ledger": 2,
+    "Repository development evaluation": 1,
+    "Context Relationship + Lead/Lag Audit": 2,
+    "Sweep Accountability": 2,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "DO Statement Style": 2,
+    "PR Change Effectiveness Ledger": 1,
+    "Peer review orchestrator": 1,
+    "PR evidence evaluation": 1,
+    "n8n SHE bridge": 3,
+    "Agent Throughput Evidence": 3,
+    "Reviewer metrics collect": 1,
+    "Gemini review after peers": 1,
+    "hark enqueue on failure": 2,
+    "archwiz dangle check": 1,
+    "RECON INTEL discovery": 1
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 14
+  "queued": 39,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -172,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
-   "2": 2,
+   "1": 4,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 21,
+  "explicit_total": 7,
+  "default_t4": 51,
   "unmatched": 0,
   "ancient_excluded": 20,
   "operator_excluded": 1

@@ -1,15 +1,13 @@
-## Tribute outcome SLO: **FAIL** (30d window)
+## Tribute outcome SLO: **OK** (30d window)
 
-real merges **0** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **n/a** · open now **7** · days since real merge **66.0**
+real merges **1** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **1.0** · open now **6** · days since real merge **0.1**
 
-- FAIL `zero_real_merges`: 0 real foreign merges in the last 30d
-- FAIL `real_merge_drought`: last real merge 66.0d ago (> 21d)
 
 System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merges 0
 
 | window | real | stake (w0) | self (excl) | closed-unmerged | rate |
 |---|---|---|---|---|---|
-| 7d | 0 | 0 | 0 | 0 | None |
-| 14d | 0 | 0 | 0 | 0 | None |
-| 30d | 0 | 0 | 0 | 0 | None |
-| 90d | 2 | 12 | 0 | 84 | 0.0204 |
+| 7d | 1 | 0 | 0 | 0 | 1.0 |
+| 14d | 1 | 0 | 0 | 0 | 1.0 |
+| 30d | 1 | 0 | 0 | 0 | 1.0 |
+| 90d | 3 | 12 | 0 | 82 | 0.0309 |

@@ -1,6 +1,6 @@
 # Help-Wanted Living Status · with Tribute
 
-_Generated 2026-12-24T16:45:09Z UTC · receipts=3962 · foreign_open=7 · tributes=130_
+_Generated 2026-12-24T19:53:19Z UTC · receipts=3962 · foreign_open=6 · tributes=130_
 
 ## Tributes (contributor ledger)
 
@@ -24,7 +24,7 @@ _Generated 2026-12-24T16:45:09Z UTC · receipts=3962 · foreign_open=7 · tribut
 - [ROCm/rocm-libraries#13152](https://github.com/ROCm/rocm-libraries/pull/13152) · state=closed · help-wanted: stake + contribute for #10586
 - [topoteretes/cognee#5439](https://github.com/topoteretes/cognee/pull/5439) · state=closed · help-wanted: stake + contribute for #4757
 - [Suhas29wasnotavailable/blroad#12](https://github.com/Suhas29wasnotavailable/blroad/pull/12) · state=closed · help-wanted: stake + contribute for #7
-- [MMALI3287/vibewatt#100](https://github.com/MMALI3287/vibewatt/pull/100) · state=open · docs: complete the fork-PR CI approval guidance for #95
+- [MMALI3287/vibewatt#100](https://github.com/MMALI3287/vibewatt/pull/100) · state=closed · docs: complete the fork-PR CI approval guidance for #95
 - [apache/hugegraph-computer#365](https://github.com/apache/hugegraph-computer/pull/365) · state=closed · help-wanted: stake + contribute for #325
 - [ciaren-labs/Ciaren#234](https://github.com/ciaren-labs/Ciaren/pull/234) · state=closed · help-wanted: stake + contribute for #96
 - [finos/fluxnova-bpm-platform#352](https://github.com/finos/fluxnova-bpm-platform/pull/352) · state=closed · help-wanted: stake + contribute for #152
@@ -53,24 +53,21 @@ _Generated 2026-12-24T16:45:09Z UTC · receipts=3962 · foreign_open=7 · tribut
 - [Vasudev-ai/Focusflow#15](https://github.com/Vasudev-ai/Focusflow/pull/15) — help-wanted: stake + contribute for #2
 - [Saidur-droid/MergeEarn#76](https://github.com/Saidur-droid/MergeEarn/pull/76) — help-wanted: stake + contribute for #69
 - [fsr5-fhaachen/portals#948](https://github.com/fsr5-fhaachen/portals/pull/948) — help-wanted: stake + contribute for #928
-- [MMALI3287/vibewatt#100](https://github.com/MMALI3287/vibewatt/pull/100) — docs: complete the fork-PR CI approval guidance for #95
 
 ## Operational outcomes · actioned=221 skipped=3741 failed=0 kinds=`{'upstream_pr': 12, 'claim_skipped_closed': 1, 'followup_skip_idempotent': 35, 'followup_skip_cooldown': 3675, 'followup_reengage': 51, 'followup_stale_nudge': 138, 'followup_changes': 2, 'followup_lesson': 18, 'followup_skip_system1': 30}`
 
 See docs/ops/TRIBUTE-TRIBUTE.md
 
-## Tribute outcome SLO: **FAIL** (30d window)
+## Tribute outcome SLO: **OK** (30d window)
 
-real merges **0** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **n/a** · open now **7** · days since real merge **66.0**
+real merges **1** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **1.0** · open now **6** · days since real merge **0.1**
 
-- FAIL `zero_real_merges`: 0 real foreign merges in the last 30d
-- FAIL `real_merge_drought`: last real merge 66.0d ago (> 21d)
 
 System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merges 0
 
 | window | real | stake (w0) | self (excl) | closed-unmerged | rate |
 |---|---|---|---|---|---|
-| 7d | 0 | 0 | 0 | 0 | None |
-| 14d | 0 | 0 | 0 | 0 | None |
-| 30d | 0 | 0 | 0 | 0 | None |
-| 90d | 2 | 12 | 0 | 84 | 0.0204 |
+| 7d | 1 | 0 | 0 | 0 | 1.0 |
+| 14d | 1 | 0 | 0 | 0 | 1.0 |
+| 30d | 1 | 0 | 0 | 0 | 1.0 |
+| 90d | 3 | 12 | 0 | 82 | 0.0309 |

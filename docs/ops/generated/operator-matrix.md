@@ -1,11 +1,11 @@
 # Operator Matrix (generated)
 
-Schema `operator-matrix/v1` · generated 2026-12-24T14:25:44Z · derived from the live inventory by `scripts/issue_lifecycle/operator_matrix.py`.
+Schema `operator-matrix/v1` · generated 2026-12-25T14:20:53Z · derived from the live inventory by `scripts/issue_lifecycle/operator_matrix.py`.
 Method: docs/ops/ISSUE-LIFECYCLE.md (Operator Matrix method). Vocabulary: issue #175 (EXTRACT | CANDIDATE | NEED_EVIDENCE | SUPERSEDE).
 
-**Master functional gate:** NOT ESTABLISHED on `ce83476439` (hygiene: not_reported, smoke: not_reported). A tip is evidence for itself only; promotion rules live on #175.
+**Master functional gate:** NOT ESTABLISHED on `536584aab1` (hygiene: not_reported, smoke: not_reported). A tip is evidence for itself only; promotion rules live on #175.
 
-**Open inventory:** 841 issues, 653 PRs. PR classes: EXTRACT 18 / CANDIDATE 300 / NEED_EVIDENCE 335 / SUPERSEDE 0.
+**Open inventory:** 841 issues, 654 PRs. PR classes: EXTRACT 15 / CANDIDATE 303 / NEED_EVIDENCE 336 / SUPERSEDE 0.
 
 _SUPERSEDE is never auto-emitted: supersession is an operator judgment about duplicate or stale work, not a signal the API carries._
 
@@ -28,9 +28,6 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5683 | EXTRACT | unlabelled | `8eadabd85b` | success | success | unstable | feat(accessibility): integrate pinned agents and reconcile drift |
 | #5841 | EXTRACT | unlabelled | `17e9583684` | success | success | unstable | chore(docs): remove AGENTS entrypoint and projections |
 | #5938 | EXTRACT | unlabelled | `f5e6ee9758` | success | success | unstable | feat(refTemplates): FOSS observability and research comparators |
-| #6094 | EXTRACT | unlabelled | `6f83910b31` | success | success | unstable | Add evidence-bound adaptive coverage integration |
-| #6104 | EXTRACT | unlabelled | `7cc033d1c2` | success | success | unstable | fix(cloudflare): require Bearer auth for events |
-| #6106 | EXTRACT | unlabelled | `1328cf82ac` | success | success | unstable | feat(temporal): add gated GitHub continuity export path |
 | #286 | CANDIDATE | unlabelled | `ec9fc82c61` | success | success | dirty | feat(ops): evidence-gated autonomous staging progression |
 | #386 | CANDIDATE | other | `3c2511dbab` | success | success | unknown | feat(ops): DeepSeek/OX Alpha evidence-first canary on current master |
 | #407 | CANDIDATE | unlabelled | `53b1319d97` | success | success | unknown | ⚡ Bolt: optimize Bellman-Ford graph search in arbitrage engine |
@@ -329,8 +326,11 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #6038 | CANDIDATE | unlabelled | `b19f483b16` | success | success | unknown | Add paired evidence protocol for CMP-1 skill packaging |
 | #6042 | CANDIDATE | unlabelled | `2dbe222fe5` | success | success | unknown | Restore Termux steward companion templates and provenance |
 | #6046 | CANDIDATE | unlabelled | `6cad01ba12` | success | success | unknown | docs(research): plan Automata LINQ integration for Research and CELL |
-| #6082 | CANDIDATE | unlabelled | `05d32fc775` | success | success | dirty | Regenerate root Claude projection and clear Pages gate failures |
-| #6093 | CANDIDATE | unlabelled | `7f8b8cb433` | success | success | dirty | docs(msm): register privacy and diffusion references |
+| #6082 | CANDIDATE | unlabelled | `05d32fc775` | success | success | unknown | Regenerate root Claude projection and clear Pages gate failures |
+| #6093 | CANDIDATE | unlabelled | `7f8b8cb433` | success | success | unknown | docs(msm): register privacy and diffusion references |
+| #6094 | CANDIDATE | unlabelled | `6f83910b31` | success | success | unknown | Add evidence-bound adaptive coverage integration |
+| #6104 | CANDIDATE | unlabelled | `7cc033d1c2` | success | success | unknown | fix(cloudflare): require Bearer auth for events |
+| #6106 | CANDIDATE | unlabelled | `1328cf82ac` | success | success | unknown | feat(temporal): add gated GitHub continuity export path |
 | #47 | NEED_EVIDENCE | unlabelled | `11b61f8139` | not_reported | not_reported | unknown | feat(refTemplates): restore metadata-only skeleton (Option B recovery) |
 | #48 | NEED_EVIDENCE | unlabelled | `7839eeb7da` | not_reported | not_reported | dirty | feat(llm-api-hub): OpenAI hub + standalone server + ADE/kai9000 split (TER-71) |
 | #81 | NEED_EVIDENCE | unlabelled | `f1d2eef16b` | not_reported | not_reported | unknown | ci: promote Gemini quota-gate + agent workflows to master (event triggers) |
@@ -357,7 +357,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #1617 | NEED_EVIDENCE | unlabelled | `35c1f2bd5b` | not_reported | not_reported | unknown | docs: improve Mintlify agent discoverability and record integration recon |
 | #1626 | NEED_EVIDENCE | unlabelled | `7288447213` | not_reported | not_reported | unknown | docs(rfp): add first source-backed mesh provider evidence |
 | #1645 | NEED_EVIDENCE | unlabelled | `2dab66b406` | not_reported | not_reported | unknown | fix: harden Help-Wanted telemetry and evidence audits |
-| #1760 | NEED_EVIDENCE | unlabelled | `61c52f28ca` | not_reported | not_reported | unknown | ops(tribute): participation refresh |
+| #1760 | NEED_EVIDENCE | unlabelled | `be1bc92c7e` | not_reported | not_reported | unknown | ops(tribute): participation refresh |
 | #1852 | NEED_EVIDENCE | unlabelled | `358f8f7ea6` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #1966 | NEED_EVIDENCE | unlabelled | `b5951e754e` | not_reported | not_reported | unknown | ops(matrix): delphi 403 resilience + live Actions matrix refresh (2026-10-28) |
 | #2175 | NEED_EVIDENCE | unlabelled | `71856c6976` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -366,10 +366,10 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #2186 | NEED_EVIDENCE | unlabelled | `52de1f57a1` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2187 | NEED_EVIDENCE | unlabelled | `e97d22fe58` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2190 | NEED_EVIDENCE | unlabelled | `be30d8c241` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #2235 | NEED_EVIDENCE | unlabelled | `b722c4368f` | not_reported | not_reported | unstable | chore(osint): refresh coverage + page snapshots |
+| #2235 | NEED_EVIDENCE | unlabelled | `b722c4368f` | not_reported | not_reported | unknown | chore(osint): refresh coverage + page snapshots |
 | #2252 | NEED_EVIDENCE | unlabelled | `77f6526342` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #2263 | NEED_EVIDENCE | unlabelled | `1da096b10d` | failure | success | unstable | chore(delphi): refresh delphi-ledger-feed.json |
-| #2310 | NEED_EVIDENCE | unlabelled | `72f4fd1bc1` | failure | success | unknown | chore(delphi): refresh delphi-rfp-feed.json |
+| #2263 | NEED_EVIDENCE | unlabelled | `03de79d646` | failure | success | unknown | chore(delphi): refresh delphi-ledger-feed.json |
+| #2310 | NEED_EVIDENCE | unlabelled | `3d2e50da32` | failure | success | unknown | chore(delphi): refresh delphi-rfp-feed.json |
 | #2348 | NEED_EVIDENCE | unlabelled | `1007521382` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2349 | NEED_EVIDENCE | unlabelled | `a09b5f22a6` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2377 | NEED_EVIDENCE | unlabelled | `529ec2dc60` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -416,14 +416,14 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #3500 | NEED_EVIDENCE | unlabelled | `13e71a6d8f` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #3501 | NEED_EVIDENCE | unlabelled | `b5b3e980c5` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #3502 | NEED_EVIDENCE | unlabelled | `0b7cf2ad96` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #3890 | NEED_EVIDENCE | unlabelled | `5a1b4b4612` | not_reported | not_reported | unknown | chore(telemetry): refresh HindSight+Provenance ingest |
-| #3916 | NEED_EVIDENCE | unlabelled | `784daedaac` | in_progress | queued | unstable | chore(reviewer-metrics): regenerate provider x context map |
+| #3890 | NEED_EVIDENCE | unlabelled | `b133cf17b2` | not_reported | not_reported | unknown | chore(telemetry): refresh HindSight+Provenance ingest |
+| #3916 | NEED_EVIDENCE | unlabelled | `f34143d993` | failure | success | unknown | chore(reviewer-metrics): regenerate provider x context map |
 | #3991 | NEED_EVIDENCE | unlabelled | `8294936e68` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #4005 | NEED_EVIDENCE | unlabelled | `896275319a` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4016 | NEED_EVIDENCE | unlabelled | `2ae19e9721` | not_reported | not_reported | unknown | security(issues): gate advisory triage through deterministic intake firewall |
 | #4023 | NEED_EVIDENCE | unlabelled | `57669a24ed` | not_reported | not_reported | unknown | docs: integrate competitive opportunities and quota reconciliation |
 | #4048 | NEED_EVIDENCE | unlabelled | `87c1d03307` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #4069 | NEED_EVIDENCE | unlabelled | `e999923f0f` | failure | success | unstable | chore(dashboards): refresh surface feeds |
+| #4069 | NEED_EVIDENCE | unlabelled | `e999923f0f` | failure | success | unknown | chore(dashboards): refresh surface feeds |
 | #4086 | NEED_EVIDENCE | unlabelled | `cc9bf99810` | not_reported | not_reported | unstable | feat(integrations): add read-only provider evidence adapters |
 | #4390 | NEED_EVIDENCE | unlabelled | `740942b930` | not_reported | not_reported | unknown | docs(ops): swarm research template — issue → SOFA → FIX (+ #4283 worked example) |
 | #4493 | NEED_EVIDENCE | unlabelled | `427d9493ec` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -455,7 +455,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #4635 | NEED_EVIDENCE | unlabelled | `2f3e775337` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4637 | NEED_EVIDENCE | unlabelled | `945a6b13de` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4644 | NEED_EVIDENCE | unlabelled | `6f0388f6a2` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #4646 | NEED_EVIDENCE | unlabelled | `1922571e81` | failure | success | unstable | chore(countdowns): refresh challenge-countdowns-feed.json |
+| #4646 | NEED_EVIDENCE | unlabelled | `1922571e81` | failure | success | unknown | chore(countdowns): refresh challenge-countdowns-feed.json |
 | #4663 | NEED_EVIDENCE | unlabelled | `ed7de200b9` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4664 | NEED_EVIDENCE | unlabelled | `d7c97fb814` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4670 | NEED_EVIDENCE | unlabelled | `fed92480f8` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -470,12 +470,12 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #4821 | NEED_EVIDENCE | unlabelled | `187e7302a2` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4827 | NEED_EVIDENCE | unlabelled | `e3a2b171a0` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4852 | NEED_EVIDENCE | unlabelled | `5431d67fff` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #4930 | NEED_EVIDENCE | unlabelled | `572ed6425d` | failure | success | unstable | docs(secrets): phantom-secret remediation map + provisioning checklist |
+| #4930 | NEED_EVIDENCE | unlabelled | `572ed6425d` | failure | success | unknown | docs(secrets): phantom-secret remediation map + provisioning checklist |
 | #4931 | NEED_EVIDENCE | unlabelled | `8d0236b472` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4936 | NEED_EVIDENCE | unlabelled | `154aa5a024` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4954 | NEED_EVIDENCE | unlabelled | `5738fefc29` | not_reported | not_reported | unknown | feat(ci): add merged branch review audit and quota engine |
 | #4964 | NEED_EVIDENCE | unlabelled | `442d5864f4` | not_reported | not_reported | unknown | QUE governor rule QUE-GOV-MEDIA-001: media-generation admission (PR #1967 as mac |
-| #4990 | NEED_EVIDENCE | unlabelled | `3fe44ab66c` | failure | success | unstable | chore(linguist): refresh linguist-panel-feed.json |
+| #4990 | NEED_EVIDENCE | unlabelled | `3fe44ab66c` | failure | success | unknown | chore(linguist): refresh linguist-panel-feed.json |
 | #5010 | NEED_EVIDENCE | unlabelled | `0eabbd6cf2` | not_reported | not_reported | unknown | feat: add AgentRouter catalog and unified observability index |
 | #5014 | NEED_EVIDENCE | unlabelled | `516de243e0` | not_reported | not_reported | unknown | perf(observer): bound scheduled and shared poller scans |
 | #5016 | NEED_EVIDENCE | unlabelled | `cc7a4e3078` | not_reported | not_reported | unknown | feat: AgentRouter catalog and unified provider observability index |
@@ -483,7 +483,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5018 | NEED_EVIDENCE | unlabelled | `17493652ab` | not_reported | not_reported | unknown | feat: AgentRouter catalog and unified provider observability index |
 | #5019 | NEED_EVIDENCE | unlabelled | `9774346d69` | not_reported | not_reported | unknown | feat: AgentRouter catalog and unified provider observability index |
 | #5021 | NEED_EVIDENCE | unlabelled | `0085be0406` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
-| #5034 | NEED_EVIDENCE | unlabelled | `83da0f70ba` | failure | success | unstable | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | NEED_EVIDENCE | unlabelled | `cc3c7a0a02` | failure | success | unknown | chore(dashboards): refresh dispatch-tree feed |
 | #5036 | NEED_EVIDENCE | unlabelled | `6b243b40c0` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5037 | NEED_EVIDENCE | unlabelled | `9d5fb441f7` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5038 | NEED_EVIDENCE | unlabelled | `362bc4a000` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -506,11 +506,11 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5128 | NEED_EVIDENCE | unlabelled | `c2257d1d26` | failure | success | unknown | feat(vercel): read-only admin-desk host identification probe |
 | #5143 | NEED_EVIDENCE | unlabelled | `1148a37aac` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #5147 | NEED_EVIDENCE | unlabelled | `150bf2d8b4` | failure | success | unknown | docs(quota): define API admission + resilient compute mesh contract |
-| #5171 | NEED_EVIDENCE | unlabelled | `fdbff6ffae` | cancelled | success | unstable | fix(secrets): phantom-secret remediation (dead-branch) |
+| #5171 | NEED_EVIDENCE | unlabelled | `fdbff6ffae` | cancelled | success | unknown | fix(secrets): phantom-secret remediation (dead-branch) |
 | #5173 | NEED_EVIDENCE | unlabelled | `c28841fa92` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5186 | NEED_EVIDENCE | unlabelled | `ab9edf94f0` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #5253 | NEED_EVIDENCE | unlabelled | `470791e6c6` | not_reported | not_reported | unknown | fix(rate-limit): #5219 verify script — page list endpoints explicitly |
-| #5274 | NEED_EVIDENCE | unlabelled | `a20ed10b49` | failure | success | unstable | chore(delphi): refresh oracle-panel-feed.json |
+| #5274 | NEED_EVIDENCE | unlabelled | `a20ed10b49` | failure | success | unknown | chore(delphi): refresh oracle-panel-feed.json |
 | #5337 | NEED_EVIDENCE | unlabelled | `609ccbf2d8` | not_reported | not_reported | unknown | Trigger Pages deployment after merged dashboard-source PRs |
 | #5349 | NEED_EVIDENCE | unlabelled | `f8c3b15605` | not_reported | not_reported | unknown | Enforce DO-statement language and publish agent-readability skills |
 | #5375 | NEED_EVIDENCE | unlabelled | `d87967d4df` | not_reported | not_reported | unknown | Fix DO-statement merge history filtering |
@@ -525,7 +525,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5473 | NEED_EVIDENCE | unlabelled | `dc5c0e39ee` | success | not_reported | unknown | feat(tribute): build owner records metadata explorer |
 | #5476 | NEED_EVIDENCE | unlabelled | `25393b308d` | not_reported | not_reported | unknown | fix(ci): accept generated backup export commit subjects |
 | #5480 | NEED_EVIDENCE | unlabelled | `07625d731f` | not_reported | not_reported | unknown | docs(proposal): register evidence-first workflow self-repair |
-| #5486 | NEED_EVIDENCE | unlabelled | `44dd3a60d6` | not_reported | not_reported | unstable | chore(proposals): refresh proposals-feed.json |
+| #5486 | NEED_EVIDENCE | unlabelled | `44dd3a60d6` | not_reported | not_reported | unknown | chore(proposals): refresh proposals-feed.json |
 | #5487 | NEED_EVIDENCE | unlabelled | `6a7143b29c` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #5496 | NEED_EVIDENCE | unlabelled | `99334c4817` | not_reported | not_reported | unknown | fix(ci): correct residual YAML scalar heuristics after #1347 |
 | #5500 | NEED_EVIDENCE | unlabelled | `ebb4832736` | cancelled | cancelled | unknown | legacy branch pointer: Software Recipe Intelligence — see PR #5519 |
@@ -597,7 +597,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5908 | NEED_EVIDENCE | unlabelled | `a943a61b4b` | cancelled | not_reported | unknown | feat(ceel): category-aware concept adaptation and competition |
 | #5909 | NEED_EVIDENCE | unlabelled | `7739da7c2b` | cancelled | not_reported | unknown | Swarms: add evidence-linked pre-pool adapter and catalog diagnostics |
 | #5915 | NEED_EVIDENCE | unlabelled | `4b56fa8a08` | cancelled | not_reported | unknown | flywheel: reconcile Lab-Spec FLY-006 participant state |
-| #5919 | NEED_EVIDENCE | unlabelled | `e49d0d441d` | not_reported | not_reported | dirty | fix(mvt): add admission validation and performance index |
+| #5919 | NEED_EVIDENCE | unlabelled | `e49d0d441d` | not_reported | not_reported | unknown | fix(mvt): add admission validation and performance index |
 | #5926 | NEED_EVIDENCE | unlabelled | `d9909ffa69` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5931 | NEED_EVIDENCE | unlabelled | `cc324ab8b8` | failure | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #5939 | NEED_EVIDENCE | unlabelled | `eb238a9745` | failure | success | unknown | feat(rhythms): add Temporal Intelligence, Ballet, and Brain/CNS Composer |
@@ -653,19 +653,20 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #6059 | NEED_EVIDENCE | unlabelled | `41c59313f5` | failure | success | unknown | Integrate ASD-STE100 into the Linguist Matrice and Termux pipeline |
 | #6060 | NEED_EVIDENCE | unlabelled | `cd7c7f6572` | failure | not_reported | unknown | Implement AR-32 runner-plane census and three-plane assignment |
 | #6061 | NEED_EVIDENCE | unlabelled | `43c561ddc1` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #6076 | NEED_EVIDENCE | unlabelled | `0fd3d04bd5` | cancelled | success | unstable | docs: publish adaptive dynamic awareness and CTF learnings |
-| #6078 | NEED_EVIDENCE | unlabelled | `f72d99a0b6` | failure | success | unstable | docs: PROCESS.md — branch off master, PR to master (master-staging regression fi |
-| #6079 | NEED_EVIDENCE | unlabelled | `e9e54f5b3d` | failure | success | unstable | docs(ops): QDesk self-merge P0 remediation packet |
-| #6080 | NEED_EVIDENCE | unlabelled | `f62eb5d1d8` | failure | success | unstable | docs(ops): land post-merge session correlation follow-up |
-| #6081 | NEED_EVIDENCE | unlabelled | `3737d3da15` | failure | success | dirty | FLY-020: register Connector Specialist onboarding |
-| #6086 | NEED_EVIDENCE | unlabelled | `6bed01e9a7` | cancelled | success | dirty | Declare UTC for the shared first-ACK poll |
-| #6089 | NEED_EVIDENCE | unlabelled | `5df4f21ded` | not_reported | not_reported | dirty | chore(ops): refresh computed countdown lines |
-| #6095 | NEED_EVIDENCE | unlabelled | `5d17086026` | failure | success | unstable | feat(linear): add durable feedback intake and rollup rotation |
-| #6101 | NEED_EVIDENCE | unlabelled | `a60c938681` | success | not_reported | dirty | fix: verify steward head and required gates |
-| #6102 | NEED_EVIDENCE | unlabelled | `40dc038143` | not_reported | not_reported | dirty | quota: require scoped proof before provider execution |
-| #6105 | NEED_EVIDENCE | unlabelled | `df7670146b` | failure | success | unstable | docs(ops): record ChatGPT steering evidence |
-| #6125 | NEED_EVIDENCE | unlabelled | `ab3c860d25` | cancelled | success | dirty | docs: realign collaborator instructions with current execution plane |
-| #6136 | NEED_EVIDENCE | unlabelled | `a109452356` | not_reported | not_reported | unstable | chore(ops): refresh computed countdown lines |
+| #6076 | NEED_EVIDENCE | unlabelled | `0fd3d04bd5` | cancelled | success | unknown | docs: publish adaptive dynamic awareness and CTF learnings |
+| #6078 | NEED_EVIDENCE | unlabelled | `f72d99a0b6` | failure | success | unknown | docs: PROCESS.md — branch off master, PR to master (master-staging regression fi |
+| #6079 | NEED_EVIDENCE | unlabelled | `e9e54f5b3d` | failure | success | unknown | docs(ops): QDesk self-merge P0 remediation packet |
+| #6080 | NEED_EVIDENCE | unlabelled | `f62eb5d1d8` | failure | success | unknown | docs(ops): land post-merge session correlation follow-up |
+| #6081 | NEED_EVIDENCE | unlabelled | `3737d3da15` | failure | success | unknown | FLY-020: register Connector Specialist onboarding |
+| #6086 | NEED_EVIDENCE | unlabelled | `6bed01e9a7` | cancelled | success | unknown | Declare UTC for the shared first-ACK poll |
+| #6089 | NEED_EVIDENCE | unlabelled | `5df4f21ded` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
+| #6095 | NEED_EVIDENCE | unlabelled | `5d17086026` | failure | success | unknown | feat(linear): add durable feedback intake and rollup rotation |
+| #6101 | NEED_EVIDENCE | unlabelled | `a60c938681` | success | not_reported | unknown | fix: verify steward head and required gates |
+| #6102 | NEED_EVIDENCE | unlabelled | `40dc038143` | not_reported | not_reported | unknown | quota: require scoped proof before provider execution |
+| #6105 | NEED_EVIDENCE | unlabelled | `df7670146b` | failure | success | unknown | docs(ops): record ChatGPT steering evidence |
+| #6125 | NEED_EVIDENCE | unlabelled | `ab3c860d25` | cancelled | success | unknown | docs: realign collaborator instructions with current execution plane |
+| #6136 | NEED_EVIDENCE | unlabelled | `a109452356` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
+| #6140 | NEED_EVIDENCE | unlabelled | `49c3ca6a6f` | cancelled | success | unknown | feat(qdesk): publish self-repair metrics (ops/que/self-repair/metrics.json) [ski |
 
 ## Families (open)
 
@@ -681,6 +682,6 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | research | 14 | 0 |
 | security | 12 | 0 |
 | temporal | 2 | 0 |
-| unlabelled | 90 | 647 |
+| unlabelled | 90 | 648 |
 
 **Unlabelled open issues (90):** #308, #388, #389, #1226, #2185, #2571, #2830, #3018, #3665, #3666, #3668, #3669, #3670, #3673, #3752, #4008, #4052, #4212, #4214, #4215, #4216, #4217, #4218, #4219, #4220, #4221, #4222, #4223, #4224, #4225, #4226, #4227, #4228, #4229, #4230, #4231, #4232, #4233, #4234, #4235, #4236, #4237, #4524, #4547, #4718, #4721, #4873, #4963, #4977, #4979, #4994, #5032, #5050, #5071, #5114, #5152, #5157, #5189, #5196, #5223, #5346, #5482, #5497, #5498, #5510, #5514, #5528, #5546, #5603, #5657, #5688, #5689, #5691, #5692, #5693, #5694, #5695, #5696, #5697, #5698, #5699, #5700, #5701, #5702, #5703, #5907, #5912, #5920, #5987, #6044 — worked oldest-first by the issue-lifecycle lane pass.

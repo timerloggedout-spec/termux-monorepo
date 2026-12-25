@@ -1,20 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T20:01:04Z",
+ "generated_at": "2026-12-25T20:16:37Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-25T20:16:27Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-25T19:58:34Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-25T20:15:55Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,23 +31,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
+   "queued": 13,
    "in_progress": 13,
-   "oldest_queued_at": "2026-12-25T19:58:34Z",
+   "oldest_queued_at": "2026-12-25T20:15:58Z",
    "by_workflow_queued": {
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "que-cadence-kick": 1,
+    "quota-allocation-planner": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 1,
+    "hitl-control-plane-verify": 1,
+    "DO Statement Style": 1,
     "Agent Throughput Evidence": 1,
-    "hark enqueue on failure": 1,
-    "n8n SHE bridge": 2,
-    "Workflow Surface Policy": 1,
-    "Action Effectiveness Ledger": 1,
-    "RECON INTEL discovery": 1,
-    "Sweep Accountability": 1
+    "lane events recorder": 3,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 16
+  "queued": 16,
+  "in_progress": 14
  },
  "wedged_ancient": [
   {
@@ -178,13 +185,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 21,
+  "default_t4": 26,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

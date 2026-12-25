@@ -1,27 +1,24 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T04:53:45Z",
+ "generated_at": "2026-12-25T05:07:53Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-25T04:53:40Z",
+   "queued": 2,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-25T05:07:44Z",
    "by_workflow_queued": {
     "Orchestration Regression Guard": 1,
-    "PR scope guard": 2,
     "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-25T04:52:59Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,41 +29,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 28,
-   "in_progress": 12,
-   "oldest_queued_at": "2026-12-25T04:53:40Z",
+   "queued": 11,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-25T05:07:38Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "quota-allocation-planner": 1,
-    "hitl-control-plane-verify": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
-    "termux smoke": 2,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "graph-matrix-probe": 1,
-    "Agent PR Jules Handoff": 1,
-    "que-cadence-kick": 1,
-    "Repository development evaluation": 1,
-    "quota-served-probe": 1,
-    "Action Effectiveness Ledger": 2,
-    "PR production ledger": 2,
-    "Lane matrix event-driven inventory": 1,
-    "Sweep Accountability": 1,
-    "Workflow Surface Policy": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Foresight Evidence Spine": 2,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "DO Statement Style": 1,
+    "hitl-control-plane-verify": 1,
     "Agent Readability Source Contract": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "RECON INTEL discovery": 1,
-    "PR evidence evaluation": 1,
-    "Peer review orchestrator": 1
+    "que-cadence-kick": 1,
+    "graph-matrix-probe": 1,
+    "termux smoke": 1,
+    "quota-analysis": 1,
+    "lane events recorder": 1
    }
   }
  },
  "totals": {
-  "queued": 33,
-  "in_progress": 14
+  "queued": 13,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -201,12 +183,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 4,
-   "2": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 40,
+  "explicit_total": 6,
+  "default_t4": 22,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

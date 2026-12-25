@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-24T11:32:37.542641Z`
+Observed: `2026-12-25T11:34:26.314466Z`
 
 ## Navigation
 
@@ -17,7 +17,7 @@ Observed: `2026-12-24T11:32:37.542641Z`
 ## Changes since previous snapshot
 
 - **Added (0):** —
-- **Removed (1):** `trinadhthatakula/Thor`
+- **Removed (1):** `Manitchahar/copilot`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1431,6 +1431,7 @@ Observed: `2026-12-24T11:32:37.542641Z`
 | [tryatlas/atlas](https://github.com/tryatlas/atlas) | starred | agent, ai, developer-tools | medium | — |
 | [ttxs69/coding-agent-eval](https://github.com/ttxs69/coding-agent-eval) | starred | agent, ai, developer-tools | medium | — |
 | [twinnydotdev/twinny](https://github.com/twinnydotdev/twinny) | starred | agent, ai, developer-tools | medium | — |
+| [vbgate/learn-opencode](https://github.com/vbgate/learn-opencode) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [vedantnimbarte/Wingman](https://github.com/vedantnimbarte/Wingman) | starred | agent, ai, developer-tools | medium | — |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | starred | agent, ai, developer-tools | medium | — |
 | [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | starred | agent, ai, developer-tools | medium | — |
@@ -1838,7 +1839,6 @@ Observed: `2026-12-24T11:32:37.542641Z`
 | [maastrichtlawtech/awesome-legal-nlp](https://github.com/maastrichtlawtech/awesome-legal-nlp) | starred | ai | medium | — |
 | [Mambo-Token/MILO](https://github.com/Mambo-Token/MILO) | starred | ai | medium | — |
 | [Manitchahar/bloom](https://github.com/Manitchahar/bloom) | starred | ai | medium | — |
-| [Manitchahar/copilot](https://github.com/Manitchahar/copilot) | starred | ai | medium | — |
 | [Manitchahar/llmops-chatgpt-huggingface](https://github.com/Manitchahar/llmops-chatgpt-huggingface) | starred | ai | medium | upstream-comparison |
 | [matthewlilley/provably-fair-framework](https://github.com/matthewlilley/provably-fair-framework) | starred | ai | medium | dependency-candidate |
 | [mattpocock/dictionary-of-ai-coding](https://github.com/mattpocock/dictionary-of-ai-coding) | starred | ai | medium | — |
@@ -2048,7 +2048,6 @@ Observed: `2026-12-24T11:32:37.542641Z`
 | [v-amorim/alpha-desafio-machine-learning](https://github.com/v-amorim/alpha-desafio-machine-learning) | starred | ai | medium | — |
 | [v-amorim/PanelCleaner](https://github.com/v-amorim/PanelCleaner) | starred | ai | medium | upstream-comparison |
 | [valtinho/COTtoMetastockConverter](https://github.com/valtinho/COTtoMetastockConverter) | starred | ai | medium | — |
-| [vbgate/learn-opencode](https://github.com/vbgate/learn-opencode) | starred | ai | medium | — |
 | [vedantnimbarte/zero](https://github.com/vedantnimbarte/zero) | starred | ai | medium | — |
 | [vicdevman/unslop](https://github.com/vicdevman/unslop) | starred | ai | medium | upstream-comparison |
 | [victorhsieh/tw-law-corpus](https://github.com/victorhsieh/tw-law-corpus) | starred | ai | medium | — |
@@ -6297,6 +6296,7 @@ Observed: `2026-12-24T11:32:37.542641Z`
 | [timerloggedout-spec/opencli_fork](https://github.com/timerloggedout-spec/opencli_fork) | owned | agent, ai, developer-tools | medium | upstream-comparison |
 | [timerloggedout-spec/Orkas_fork](https://github.com/timerloggedout-spec/Orkas_fork) | owned, starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [tom-nwachuku/tgl](https://github.com/tom-nwachuku/tgl) | starred | agent, ai, developer-tools | medium | workflow-candidate |
+| [vbgate/learn-opencode](https://github.com/vbgate/learn-opencode) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [Wbaker7702/cli](https://github.com/Wbaker7702/cli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [withoneai/cli](https://github.com/withoneai/cli) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [zhu1090093659/spec_driven_develop](https://github.com/zhu1090093659/spec_driven_develop) | starred | agent, ai, developer-tools | medium | workflow-candidate |

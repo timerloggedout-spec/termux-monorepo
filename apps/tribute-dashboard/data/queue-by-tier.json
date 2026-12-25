@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T03:14:18Z",
+ "generated_at": "2026-12-25T03:28:29Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 4,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-25T03:13:39Z",
-   "by_workflow_queued": {
-    "repo gate": 1,
-    "PR scope guard": 3
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-25T03:13:51Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,35 +26,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 36,
-   "in_progress": 13,
-   "oldest_queued_at": "2026-12-25T03:13:38Z",
+   "queued": 2,
+   "in_progress": 9,
+   "oldest_queued_at": "2026-12-25T03:27:52Z",
    "by_workflow_queued": {
-    "Audit Cycle \u2014 Single PR Feed-Forward": 3,
-    "Repository development evaluation": 1,
-    "Action Effectiveness Ledger": 3,
-    "PR production ledger": 2,
-    "Agent PR Jules Handoff": 1,
-    "archwiz dangle check": 2,
-    "termux smoke": 1,
-    "DO Statement Style": 3,
-    "DeepSeek CI \u2013 Agentic Automation": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "Agent Readability Source Contract": 2,
-    "Sweep Accountability": 3,
-    "Lane matrix event-driven inventory": 2,
-    "RECON INTEL discovery": 2,
-    "PR Change Effectiveness Ledger": 2,
-    "Peer review orchestrator": 2,
-    "PR evidence evaluation": 1,
-    "lane events recorder": 1,
-    "hark enqueue on failure": 1
+    "repo-tracking-collect": 1,
+    "Sweep Accountability": 1
    }
   }
  },
  "totals": {
-  "queued": 41,
-  "in_progress": 16
+  "queued": 2,
+  "in_progress": 12
  },
  "wedged_ancient": [
   {
@@ -193,13 +171,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 49,
+  "explicit_total": 3,
+  "default_t4": 11,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

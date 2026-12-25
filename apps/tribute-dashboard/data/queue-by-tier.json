@@ -1,22 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T03:43:06Z",
+ "generated_at": "2026-12-25T03:57:39Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-25T03:42:52Z",
+   "oldest_queued_at": "2026-12-25T03:57:11Z",
    "by_workflow_queued": {
-    "repo gate": 1
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-25T03:42:16Z",
+   "oldest_queued_at": "2026-12-25T03:56:33Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,22 +30,23 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
-   "in_progress": 13,
-   "oldest_queued_at": "2026-12-25T03:39:34Z",
+   "queued": 9,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-25T03:57:02Z",
    "by_workflow_queued": {
-    "DO Statement Style": 2,
-    "Sweep Accountability": 1,
-    "Foresight Evidence Spine": 1,
-    "hitl-control-plane-verify": 1,
+    "n8n SHE bridge": 1,
+    "quota-served-probe": 1,
+    "hitl-control-plane-verify": 2,
+    "DO Statement Style": 1,
     "que-cadence-kick": 1,
-    "Reviewer metrics collect": 1
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "Foresight Evidence Spine": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 15
+  "queued": 11,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -185,7 +186,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 20,
+  "default_t4": 24,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

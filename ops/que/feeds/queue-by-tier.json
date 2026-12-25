@@ -1,21 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T01:44:47Z",
+ "generated_at": "2026-12-25T01:58:54Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 8,
    "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-25T01:56:41Z",
+   "by_workflow_queued": {
+    "repo gate": 3,
+    "Orchestration Regression Guard": 1,
+    "PR scope guard": 4
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-25T01:44:10Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-25T01:56:30Z",
    "by_workflow_queued": {
+    "tribute-dashboard-deploy": 1,
     "pages build and deployment": 1
    }
   },
@@ -28,25 +33,44 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-25T01:43:44Z",
+   "queued": 59,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-25T01:56:33Z",
    "by_workflow_queued": {
     "Agent Throughput Evidence": 1,
-    "lane events recorder": 1,
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 2,
-    "quota-allocation-planner": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "n8n SHE bridge": 1,
+    "DO Statement Style": 5,
+    "termux smoke": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "que-cadence-kick": 1,
+    "hitl-control-plane-verify": 1,
+    "graph-matrix-probe": 1,
     "Foresight Evidence Spine": 1,
-    "termux smoke": 1,
-    "DO Statement Style": 1
+    "Agent Readability Source Contract": 2,
+    "quota-analysis": 1,
+    "Context Relationship + Lead/Lag Audit": 3,
+    "Workflow Surface Policy": 1,
+    "Sweep Accountability": 5,
+    "Action Effectiveness Ledger": 5,
+    "PR Change Effectiveness Ledger": 1,
+    "Lane matrix event-driven inventory": 2,
+    "Repository development evaluation": 3,
+    "Agent PR Jules Handoff": 2,
+    "PR production ledger": 3,
+    "DeepSeek CI \u2013 Agentic Automation": 3,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "PR evidence evaluation": 3,
+    "Peer review orchestrator": 2,
+    "RECON INTEL discovery": 2,
+    "archwiz dangle check": 2,
+    "lane events recorder": 2,
+    "telemetry-ingest": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 18
+  "queued": 69,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -180,13 +204,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
+   "1": 8,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 27,
+  "explicit_total": 11,
+  "default_t4": 73,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

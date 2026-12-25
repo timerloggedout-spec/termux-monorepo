@@ -1,20 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-25T21:56:27Z",
+ "generated_at": "2026-12-25T22:11:17Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-25T22:11:04Z",
+   "by_workflow_queued": {
+    "repo gate": 1,
+    "Orchestration Regression Guard": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-25T21:55:19Z",
+   "oldest_queued_at": "2026-12-25T22:10:36Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -29,16 +32,19 @@
   },
   "4": {
    "tier": 4,
-   "queued": 2,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-25T21:56:11Z",
+   "queued": 4,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-25T22:11:04Z",
    "by_workflow_queued": {
-    "lane events recorder": 2
+    "DO Statement Style": 1,
+    "que-cadence-kick": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-analysis": 1
    }
   }
  },
  "totals": {
-  "queued": 4,
+  "queued": 8,
   "in_progress": 17
  },
  "wedged_ancient": [
@@ -179,7 +185,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 16,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

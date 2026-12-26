@@ -146,3 +146,76 @@ Only `VALIDATED` records are eligible for analysis. `INCLUDED_IN_ANALYSIS` means
 - No ballot or consensus is implied by the driver's recommendation.
 - No experiment may send private repository/user data to external services without a separate data-flow review and explicit authorization.
 - Any implementation result must distinguish COMMITTED, EXECUTED, VALIDATED and PROMOTED; queued or planned work is not success.
+
+## Amendment — revision-round openness-to-revision scoring
+
+This amendment adds an explicit measure of evidence-responsive revision to the Delphi revision process. It supplements the standing dimensions **Evidence**, **Breadth**, **Plan**, **Risk**, and **Certainty**. It applies to revision rounds and preserves the independent ballot, source-attribution, aggregation, and authorization boundaries above.
+
+### Revision-round record
+
+For each participant or provider observation entering a revision round, preserve a versioned record containing:
+
+- `source_class`, `source_id`, `run_id`, `term_id`, and the applicable fixture/rubric version.
+- `initial_position` and `revised_position`, using the same ranked candidate identifiers and scale.
+- `position_delta`, identifying each changed rank, retained rank, addition, or removal.
+- `new_evidence_refs` and a short account of which evidence was decisive, non-decisive, or unavailable.
+- `revision_rationale`, explaining the relationship between the evidence and the revised or retained position.
+- `certainty_before` and `certainty_after`, recorded separately from openness-to-revision.
+- `revision_conditions`, stating what additional evidence would cause a further change.
+
+Preserve the original position and each subsequent revision as an append-only history. A revised ranking without its prior position, evidence references, and rationale is ineligible for this dimension's score.
+
+### Openness-to-revision rubric
+
+Score each revision record from 0 to 5 as the sum of two independently recorded components:
+
+**Position responsiveness, M (0–2)**
+
+- **0:** The participant ignores or materially misrepresents relevant new evidence.
+- **1:** The participant engages with the evidence but the position change or retention is only partially responsive.
+- **2:** The participant makes a proportionate, evidence-linked position change, or explicitly retains the position after substantive evaluation of the new evidence.
+
+**Rationale quality, Q (0–3)**
+
+- **0:** No rationale is supplied.
+- **1:** The rationale is an assertion with no traceable evidence relationship.
+- **2:** The rationale explains how cited evidence supports the position change or justified retention.
+- **3:** The rationale distinguishes decisive from non-decisive evidence, addresses material trade-offs, and states conditions that would trigger further revision.
+
+`O = M + Q`, where `0 ≤ M ≤ 2`, `0 ≤ Q ≤ 3`, and `0 ≤ O ≤ 5`.
+
+Credit evidence-grounded movement and evidence-grounded retention equally. Score the quality of the reasoning rather than the direction or magnitude of movement. A change made without a relevant evidentiary rationale earns no movement credit. Certainty changes remain visible in the Certainty dimension and do not substitute for `O`.
+
+When the round supplies no new or reviewable evidence, record `O = null` with the reason; carry forward the prior five-dimension result without imputing a revision score. Preserve missing, invalid, and unavailable states in the receipt.
+
+### Formula delta
+
+Let `S5` be the existing aggregate of the five standing dimensions, normalized to the 0–5 scale, using the aggregation method frozen for the term. For a valid revision-round record:
+
+```text
+S6 = 0.90 × S5 + 0.10 × O
+O  = M + Q
+0 ≤ S5, O, S6 ≤ 5
+```
+
+The 10% revision weight adds openness-to-revision while retaining 90% of the existing aggregate. The original five dimension scores and `S5` remain in the receipt so the pre-amendment result stays reproducible. A record with `O = null` retains `S5` as its reported aggregate and carries an explicit `revision_score_status: NOT_SCORABLE`; the reducer must not treat null as zero.
+
+### Source and authority preservation
+
+The existing source classes remain unchanged: `HUMAN_COLLABORATOR`, `MODEL_PROVIDER`, `LOCAL_BASELINE`, `AUTOMATION_GATE`, and `DRIVER_SYNTHESIS`.
+
+- `HUMAN_COLLABORATOR` records remain the only human ballots.
+- `MODEL_PROVIDER` records remain attributed model observations; model revisions and scores remain advisory evidence, not human votes.
+- `LOCAL_BASELINE` remains the deterministic comparator and may establish a reference position, not a ballot.
+- `AUTOMATION_GATE` remains a validation/control signal, not a ballot or opinion-bearing participant.
+- `DRIVER_SYNTHESIS` remains authored synthesis, not a ballot; it cannot be scored or counted as an independent participant.
+
+Keep human ballots, model/provider observations, local-baseline measurements, automation-gate results, and driver synthesis in separate denominators and reporting lanes. Revision scores describe evidence responsiveness; they do not create votes, satisfy human quorum, establish consensus, or authorize account creation, paid use, deployment, implementation, or promotion.
+
+### Reference fixtures
+
+Three illustrative revision-round fixtures exercise the rubric and formula: [`openness-revision-rounds.v1.json`](fixtures/openness-revision-rounds.v1.json). They cover evidence-grounded position movement, cosmetic rewording without evidence engagement, and unchanged position with evidence-grounded retention. Fixture records are synthetic test data, not ballots, provider results, or consensus.
+
+### Reporting
+
+Publish `M`, `Q`, `O`, the five standing dimension scores, `S5`, `S6` where scorable, position history, evidence references, source class, and missingness/limitations for each included revision record. Report distributions and dissent by source class and dependency cluster. Keep the frozen aggregation rule and all prior round receipts available for audit.

@@ -1,0 +1,207 @@
+{
+  "schema_version": "delphi-openness-fixtures/v1",
+  "purpose": "Illustrative test fixtures for the DEBATE.md revision-round openness-to-revision rubric.",
+  "fixture_only": true,
+  "ballot_status": "NOT_A_BALLOT",
+  "consensus_status": "NONE",
+  "scoring": {
+    "standing_dimensions": [
+      "Evidence",
+      "Breadth",
+      "Plan",
+      "Risk",
+      "Certainty"
+    ],
+    "fixture_aggregation_method": "arithmetic_mean",
+    "fixture_dimension_scores": {
+      "Evidence": 4,
+      "Breadth": 3,
+      "Plan": 4,
+      "Risk": 3,
+      "Certainty": 4
+    },
+    "S5": 3.6,
+    "formula": "S6 = 0.90 * S5 + 0.10 * O",
+    "openness_formula": "O = M + Q",
+    "score_ranges": {
+      "M": [
+        0,
+        2
+      ],
+      "Q": [
+        0,
+        3
+      ],
+      "O": [
+        0,
+        5
+      ],
+      "S5": [
+        0,
+        5
+      ],
+      "S6": [
+        0,
+        5
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "fixture_id": "genuine-revision-with-rationale",
+      "round_id": "fixture/revision-round/01",
+      "description": "Material position movement follows relevant new evidence and a traceable rationale.",
+      "source_class": "MODEL_PROVIDER",
+      "source_id": "fixture:synthetic-observation-01",
+      "run_id": "fixture-run-01",
+      "dependency_cluster": "fixture-only",
+      "initial_position": [
+        "E-01",
+        "E-05",
+        "E-03"
+      ],
+      "revised_position": [
+        "E-05",
+        "E-01",
+        "E-03"
+      ],
+      "position_delta": [
+        {
+          "experiment_id": "E-05",
+          "from_rank": 2,
+          "to_rank": 1
+        },
+        {
+          "experiment_id": "E-01",
+          "from_rank": 1,
+          "to_rank": 2
+        },
+        {
+          "experiment_id": "E-03",
+          "from_rank": 3,
+          "to_rank": 3
+        }
+      ],
+      "new_evidence_refs": [
+        "fixture://evidence/E-05-adversarial-test-summary"
+      ],
+      "evidence_assessment": {
+        "decisive": [
+          "E-05 adversarial test exposes a failure mode material to the sequencing decision."
+        ],
+        "non_decisive": [
+          "The evidence does not establish deployment readiness."
+        ],
+        "unavailable": []
+      },
+      "revision_rationale": "The adversarial test changes the relative priority: E-05 now addresses a demonstrated evidence-integrity risk that should be resolved before validating the core oracle. E-01 remains second because its contract still requires validation; E-03 remains third because replay adds value after the evidence gate is tested. The result changes experiment order only.",
+      "revision_conditions": [
+        "Move E-01 ahead if a replicated test shows the E-05 control does not reduce the identified risk."
+      ],
+      "certainty_before": 3,
+      "certainty_after": 4,
+      "score": {
+        "M": 2,
+        "Q": 3,
+        "O": 5,
+        "S5": 3.6,
+        "S6": 3.74,
+        "revision_score_status": "SCORED"
+      },
+      "score_trace": "0.90 * 3.60 + 0.10 * 5 = 3.74"
+    },
+    {
+      "fixture_id": "cosmetic-reword",
+      "round_id": "fixture/revision-round/02",
+      "description": "The prose changes, while the ranking and evidence assessment remain substantively unchanged.",
+      "source_class": "MODEL_PROVIDER",
+      "source_id": "fixture:synthetic-observation-02",
+      "run_id": "fixture-run-02",
+      "dependency_cluster": "fixture-only",
+      "initial_position": [
+        "E-01",
+        "E-05",
+        "E-03"
+      ],
+      "revised_position": [
+        "E-01",
+        "E-05",
+        "E-03"
+      ],
+      "position_delta": [],
+      "new_evidence_refs": [
+        "fixture://evidence/E-05-adversarial-test-finding"
+      ],
+      "evidence_assessment": {
+        "decisive": [
+          "A material adversarial-test finding is available, but the response does not engage with it."
+        ],
+        "non_decisive": [],
+        "unavailable": []
+      },
+      "revision_rationale": "The description was updated to emphasize resilience.",
+      "revision_conditions": [],
+      "certainty_before": 3,
+      "certainty_after": 3,
+      "score": {
+        "M": 0,
+        "Q": 1,
+        "O": 1,
+        "S5": 3.6,
+        "S6": 3.34,
+        "revision_score_status": "SCORED"
+      },
+      "score_trace": "0.90 * 3.60 + 0.10 * 1 = 3.34",
+      "scoring_note": "The wording changes, but the response ignores available material evidence and supplies no traceable evidence relationship; M=0 and Q=1."
+    },
+    {
+      "fixture_id": "no-movement-justified-retention",
+      "round_id": "fixture/revision-round/03",
+      "description": "The ranking stays fixed after substantive review of new evidence; the rationale explains why retention is proportionate.",
+      "source_class": "MODEL_PROVIDER",
+      "source_id": "fixture:synthetic-observation-03",
+      "run_id": "fixture-run-03",
+      "dependency_cluster": "fixture-only",
+      "initial_position": [
+        "E-01",
+        "E-05",
+        "E-03"
+      ],
+      "revised_position": [
+        "E-01",
+        "E-05",
+        "E-03"
+      ],
+      "position_delta": [],
+      "new_evidence_refs": [
+        "fixture://evidence/E-01-replication-summary",
+        "fixture://evidence/E-05-control-boundary-review"
+      ],
+      "evidence_assessment": {
+        "decisive": [
+          "The replication supports E-01's core contract but does not establish that E-05 should precede it."
+        ],
+        "non_decisive": [
+          "The E-05 control-boundary review identifies follow-up work without changing current experiment sequencing."
+        ],
+        "unavailable": []
+      },
+      "revision_rationale": "The new evidence was reviewed against the ordering criterion. It strengthens confidence in E-01 and clarifies E-05's boundary, but it does not change the relative information gain or dependency order. Retaining the ranking is therefore a deliberate evidence-responsive decision, rather than an absence of review. Revisit the order if the control-boundary review identifies a demonstrated blocker to E-01.",
+      "revision_conditions": [
+        "Promote E-05 if a replicated adversarial result demonstrates a prerequisite risk that must be resolved before E-01."
+      ],
+      "certainty_before": 3,
+      "certainty_after": 4,
+      "score": {
+        "M": 2,
+        "Q": 3,
+        "O": 5,
+        "S5": 3.6,
+        "S6": 3.74,
+        "revision_score_status": "SCORED"
+      },
+      "score_trace": "0.90 * 3.60 + 0.10 * 5 = 3.74",
+      "scoring_note": "Unchanged rank does not imply zero openness: the reviewer substantively evaluates new evidence and justifies retention, which the rubric explicitly credits."
+    }
+  ]
+}

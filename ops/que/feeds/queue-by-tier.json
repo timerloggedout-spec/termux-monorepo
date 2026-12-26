@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-26T21:21:27Z",
+ "generated_at": "2026-12-26T21:37:23Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-26T21:21:00Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "dispatch-watchdog": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-26T21:20:24Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1,
-    "pages build and deployment": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,38 +26,22 @@
   },
   "4": {
    "tier": 4,
-   "queued": 24,
-   "in_progress": 18,
-   "oldest_queued_at": "2026-12-26T21:20:20Z",
+   "queued": 6,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-26T21:37:10Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
-    "DO Statement Style": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
-    "que-cadence-kick": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "Foresight Evidence Spine": 1,
     "graph-matrix-probe": 1,
-    "hitl-control-plane-verify": 1,
+    "quota-served-probe": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "quota-allocation-planner": 1,
-    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
-    "Sweep Accountability": 2,
-    "termux smoke": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Action Effectiveness Ledger": 2,
-    "PR production ledger": 1,
-    "Workflow Surface Policy": 1,
-    "RECON INTEL discovery": 1,
-    "Peer review orchestrator": 1,
-    "hark enqueue on failure": 1
+    "que-cadence-kick": 1
    }
   }
  },
  "totals": {
-  "queued": 28,
-  "in_progress": 20
+  "queued": 6,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -197,13 +175,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 42,
+  "explicit_total": 3,
+  "default_t4": 21,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

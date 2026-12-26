@@ -241,4 +241,4 @@ def test_four_counts_render_and_coverage_embedding():
     assert result["four_counts"]["schema"] == "provider-four-counts/v1"
     md = coverage.render_four_counts_md(result["four_counts"])
     assert "| wired |" in md and "| callable |" in md and "| provisioned |" in md
-    assert "never blended" in md
+    assert "keep the four counts independent" in md

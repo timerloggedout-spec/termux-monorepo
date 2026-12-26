@@ -17,6 +17,7 @@ available from this directory::
 # Termux launchers, not only through a package import.
 import hmac
 import json
+import logging
 import os
 import sys
 import time
@@ -25,19 +26,22 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 from urllib.error import HTTPError, URLError
 from urllib.request import Request as UrlRequest
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, build_opener
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
-
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 try:
     from llm_api_hub.server import research_providers
+    from llm_api_hub.server.admission import admission, AdmissionDenied
 except ImportError:  # direct ``uvicorn app:app`` launch from server directory
     import research_providers  # type: ignore
+    from admission import admission, AdmissionDenied  # type: ignore
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 MULTI_AI_CLI = REPO_ROOT / "multi-ai-cli"
 DEFAULT_HOST = os.environ.get("LLM_API_HUB_HOST", "127.0.0.1")
 DEFAULT_PORT = int(os.environ.get("LLM_API_HUB_PORT", "8787"))
@@ -111,6 +115,21 @@ class HubRuntime:
                 ) from exc
         return self._dispatcher
 
+    def preflight_wrapper(self) -> None:
+        """Raise HubError ahead of quota reservation when the wrapper runtime fails to load."""
+        self._get_dispatcher()
+
+    @staticmethod
+    def preflight_upstream(provider: str) -> None:
+        key_names = {
+            "openrouter": "OPENROUTER_API_KEY",
+            "openai": "OPENAI_API_KEY",
+            "anthropic": "ANTHROPIC_API_KEY",
+        }
+        key_name = key_names.get(provider)
+        if key_name and not os.environ.get(key_name):
+            raise HubError(503, f"{provider} is not configured; set {key_name}", code="provider_unconfigured")
+
     def complete_wrapper(self, provider: str, request: ChatCompletionRequest) -> str:
         if request.session_id:
             sid = str(request.session_id)
@@ -141,11 +160,12 @@ class HubRuntime:
                                headers={"Retry-After": _safe_retry_after(headers)}) from None
             raise HubError(
                 503,
-                f"wrapper backend '{provider}' failed: {exc}",
+                f"wrapper backend '{provider}' failed",
                 code="provider_unavailable",
-            ) from exc
+            ) from None
 
     def complete_upstream(self, provider: str, request: ChatCompletionRequest) -> Dict[str, Any]:
+        self.preflight_upstream(provider)
         if provider == "anthropic":
             return self._complete_anthropic(request)
 
@@ -191,8 +211,7 @@ class HubRuntime:
 
     def _complete_anthropic(self, request: ChatCompletionRequest) -> Dict[str, Any]:
         api_key = os.environ.get("ANTHROPIC_API_KEY")
-        if not api_key:
-            raise HubError(503, "anthropic is not configured; set ANTHROPIC_API_KEY", code="provider_unconfigured")
+        self.preflight_upstream("anthropic")
 
         model = request.model.split("/", 1)[1] if "/" in request.model else request.model
         system_parts = [content_to_text(message.content) for message in request.messages if message.role == "system"]
@@ -264,6 +283,57 @@ def message_to_dict(message: ChatMessage) -> Dict[str, Any]:
     return result
 
 
+def quota_token_budget(request: ChatCompletionRequest) -> int:
+    """Bound token use conservatively using UTF-8 JSON bytes plus framing.
+
+    Byte-fallback tokenizers cannot emit more tokens than input bytes; reserving
+    all serialized message bytes also covers structured text parts and metadata.
+    """
+    serialized = json.dumps(
+        [message_to_dict(message) for message in request.messages],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    prompt_bound = len(serialized) + 128 * len(request.messages)
+    output_bound = request.max_tokens if request.max_tokens is not None else 2048
+    return prompt_bound + output_bound
+
+
+MAX_REPORTED_TOKEN_COUNT = 2**31 - 1
+
+
+def reported_actual_tokens(response: Any) -> Optional[int]:
+    """Return only a bounded, exact integer usage report; otherwise keep it unknown."""
+    if not isinstance(response, dict):
+        return None
+    usage = response.get("usage")
+    if not isinstance(usage, dict):
+        return None
+    total = usage.get("total_tokens")
+    input_tokens, output_tokens = usage.get("input_tokens"), usage.get("output_tokens")
+    components_reported = "input_tokens" in usage or "output_tokens" in usage
+    if components_reported:
+        if (type(input_tokens) is not int or type(output_tokens) is not int
+                or not 0 <= input_tokens <= MAX_REPORTED_TOKEN_COUNT
+                or not 0 <= output_tokens <= MAX_REPORTED_TOKEN_COUNT):
+            return None
+        combined = input_tokens + output_tokens
+        if combined > MAX_REPORTED_TOKEN_COUNT:
+            return None
+        if "total_tokens" in usage:
+            return total if type(total) is int and total == combined else None
+        return combined
+    if type(total) is int and 0 <= total <= MAX_REPORTED_TOKEN_COUNT:
+        return total
+    if (type(input_tokens) is int and type(output_tokens) is int
+            and 0 <= input_tokens <= MAX_REPORTED_TOKEN_COUNT
+            and 0 <= output_tokens <= MAX_REPORTED_TOKEN_COUNT):
+        combined = input_tokens + output_tokens
+        if combined <= MAX_REPORTED_TOKEN_COUNT:
+            return combined
+    return None
+
+
 def messages_to_prompt(messages: Iterable[ChatMessage]) -> str:
     """Render a multi-turn OpenAI conversation for legacy wrapper backends."""
     rendered: List[str] = []
@@ -277,6 +347,11 @@ def messages_to_prompt(messages: Iterable[ChatMessage]) -> str:
     return "\n\n".join(rendered) + "\n\n[assistant]"
 
 
+class _NoUpstreamRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def http_json(url: str, payload: Dict[str, Any], *, headers: Dict[str, str], timeout: float) -> Dict[str, Any]:
     body = json.dumps(payload).encode("utf-8")
     request = UrlRequest(
@@ -286,14 +361,19 @@ def http_json(url: str, payload: Dict[str, Any], *, headers: Dict[str, str], tim
         method="POST",
     )
     try:
-        with urlopen(request, timeout=timeout) as response:
-            decoded = json.loads(response.read().decode("utf-8"))
+        with build_opener(_NoUpstreamRedirect).open(request, timeout=timeout) as response:
+            raw = response.read(2 * 1024 * 1024 + 1)
+            if len(raw) > 2 * 1024 * 1024:
+                raise HubError(502, "upstream response is too large", code="upstream_invalid_response")
+            decoded = json.loads(raw.decode("utf-8"))
     except HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:4000]
-        raise HubError(502, f"upstream returned HTTP {exc.code}: {detail}", code="upstream_error") from exc
+        retry = _safe_retry_after(exc.headers)
+        raise HubError(429 if exc.code == 429 else 502,
+                       f"upstream returned HTTP {exc.code}", code="upstream_error",
+                       headers={"Retry-After": retry} if exc.code == 429 else None) from None
     except (URLError, TimeoutError) as exc:
-        raise HubError(502, f"upstream is unreachable: {exc}", code="upstream_unreachable") from exc
-    except json.JSONDecodeError as exc:
+        raise HubError(502, "upstream is unreachable", code="upstream_unreachable") from None
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise HubError(502, "upstream returned invalid JSON", code="upstream_invalid_json") from exc
     if not isinstance(decoded, dict):
         raise HubError(502, "upstream returned a non-object response", code="upstream_invalid_response")
@@ -399,19 +479,51 @@ def models(request: Request) -> Dict[str, Any]:
 @app.post("/v1/chat/completions")
 def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> Any:
     validate_auth(raw_request)
+    if request.max_tokens is None:
+        request = request.model_copy(update={"max_tokens": 2048})
     model = request.model.strip()
+    if not model:
+        raise HubError(400, "model must not be empty", code="invalid_model")
+    request = request.model_copy(update={"model": model})
+    if model.startswith("wrapper/") and request.session_id:
+        sid = str(request.session_id)
+        if ".." in sid or "/" in sid or "\\" in sid or os.path.isabs(sid):
+            raise HubError(400, "invalid session_id: path traversal forbidden", code="invalid_session_id")
+    provider = model.split("/", 1)[0] if "/" in model else "openrouter"
+    extra = getattr(request, "model_extra", {}) or {}
+    correlation = {}
+    for key in ("run_id", "job_id", "request_id", "attempt_id", "parent_id", "adapter", "source_revision"):
+        value = extra.get(key)
+        header = raw_request.headers.get("x-termux-" + key.replace("_", "-"))
+        if value is not None and header is not None and value != header:
+            raise HubError(400, "conflicting correlation identifiers", code="invalid_correlation")
+        value = value if value is not None else header
+        if value is not None:
+            if (not isinstance(value, str) or not 1 <= len(value) <= 160
+                    or any(not (c.isascii() and (c.isalnum() or c in "_.:-")) for c in value)):
+                raise HubError(400, "invalid correlation identifier", code="invalid_correlation")
+            correlation[key] = value
+    correlation.setdefault("request_id", uuid.uuid4().hex)
+    correlation.setdefault("attempt_id", uuid.uuid4().hex)
+    correlation.setdefault("run_id", correlation["request_id"])
+    correlation.setdefault("job_id", correlation["run_id"])
+    correlation.setdefault("adapter", "hub-direct")
+    correlation.update(model=model, provider=provider)
+
+    # Validate and authorize before reserving; this phase cannot make inference.
+    # Each request has exactly one selected route. Fallback and retries are disabled.
     if model.startswith("wrapper/"):
-        provider = model.split("/", 1)[1]
-        if provider not in {"deepseek", "mistral", "claude", "gemini", "colab"}:
+        wrapper = model.split("/", 1)[1]
+        if wrapper not in {"deepseek", "mistral", "claude", "gemini", "colab"}:
             raise HubError(400, f"unknown wrapper model '{model}'", code="unknown_model")
-        text = runtime.complete_wrapper(provider, request)
-        response = completion_response(model, text)
-    elif model.startswith("openrouter/"):
-        response = runtime.complete_upstream("openrouter", request)
-    elif model.startswith("openai/"):
-        response = runtime.complete_upstream("openai", request)
-    elif model.startswith("anthropic/"):
-        response = runtime.complete_upstream("anthropic", request)
+        messages_to_prompt(request.messages)
+        def dispatch():
+            return completion_response(model, runtime.complete_wrapper(wrapper, request))
+    elif provider in {"openrouter", "openai", "anthropic"} and "/" in model:
+        if any(not isinstance(message.content, str) for message in request.messages):
+            raise HubError(400, "upstream routes accept text-only messages until image token costs are bounded", code="invalid_messages")
+        def dispatch():
+            return runtime.complete_upstream(provider, request)
     elif model.partition("/")[0] in research_providers.ENDPOINTS and "/" in model:
         provider, exact_model = model.split("/", 1)
         if any(not isinstance(message.content, str) for message in request.messages) or any(
@@ -419,6 +531,7 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             for key in ("tools", "tool_choice", "functions", "function_call", "modalities", "audio", "image", "video")
         ):
             raise HubError(400, "native research providers accept text-only messages without multimodal or tool inputs", code="invalid_messages")
+        research_providers.authorize(provider, exact_model)
         upstream_payload: Dict[str, Any] = {
             "model": exact_model,
             "messages": [message_to_dict(message) for message in request.messages],
@@ -428,9 +541,13 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             value = getattr(request, key)
             if value is not None:
                 upstream_payload[key] = value
-        response = research_providers.complete(provider, exact_model, upstream_payload, REQUEST_TIMEOUT)
+        def dispatch():
+            return research_providers.complete(provider, exact_model, upstream_payload, REQUEST_TIMEOUT)
     elif "/" not in model and os.environ.get("OPENROUTER_API_KEY"):
-        response = runtime.complete_upstream("openrouter", request)
+        if any(not isinstance(message.content, str) for message in request.messages):
+            raise HubError(400, "upstream routes accept text-only messages until image token costs are bounded", code="invalid_messages")
+        def dispatch():
+            return runtime.complete_upstream("openrouter", request)
     else:
         raise HubError(
             400,
@@ -438,6 +555,81 @@ def chat_completions(request: ChatCompletionRequest, raw_request: Request) -> An
             code="unknown_model",
         )
 
+    if provider in {"openrouter", "openai", "anthropic"}:
+        runtime.preflight_upstream(provider)
+    elif model.startswith("wrapper/"):
+        runtime.preflight_wrapper()
+
+    def emit(event: str, outcome: str = "UNKNOWN", *, denial_reason=None) -> None:
+        try:
+            from src.telemetry import TermuxTelemetryLogger
+            context = {**correlation, "event": event, "outcome": outcome}
+            if denial_reason is not None:
+                context["denial_reason"] = denial_reason
+            TermuxTelemetryLogger.notify("INFO", "llm_api_hub", "bounded hub execution event",
+                                         context=context)
+        except Exception:
+            logging.getLogger(__name__).warning("hub telemetry emission failed", exc_info=True)
+
+    try:
+        reservation = admission.reserve(provider, model, attempt_id=correlation["attempt_id"],
+                                        token_budget=quota_token_budget(request),
+                                        token_output_bound=not model.startswith("wrapper/"))
+    except AdmissionDenied as exc:
+        emit("admission_denied", "DENIED", denial_reason=str(exc))
+        raise HubError(429, "provider quota admission denied", code="quota_denied") from None
+    emit("admission_reserved")
+    sent = False
+    try:
+        # Durable send intent precedes inference. A crash/timeout after this point
+        # is ambiguous; retain quota and prevent dispatch of the same attempt.
+        admission.mark_sent(reservation)
+        sent = True
+        response = dispatch()
+        if not isinstance(response, dict):
+            raise HubError(502, "upstream returned a non-object response", code="upstream_invalid_response")
+        actual_tokens = reported_actual_tokens(response)
+    except BaseException as exc:
+        if isinstance(exc, AdmissionDenied) and not sent:
+            try:
+                admission.reconcile(reservation, actual=0, ambiguous=False)
+            except Exception:
+                logging.getLogger(__name__).warning("quota reservation release after send denial failed", exc_info=True)
+                emit("admission_denied", "UNKNOWN")
+                raise HubError(503, "quota bookkeeping unavailable; reservation release is uncertain",
+                               code="quota_state_unavailable") from None
+            emit("admission_denied", "DENIED", denial_reason=str(exc))
+            raise HubError(429, "provider quota admission denied", code="quota_denied") from None
+        status = getattr(exc, "status", getattr(exc, "status_code", None))
+        bookkeeping_failed = False
+        try:
+            if status == 429:
+                retry = getattr(exc, "retry_after", None) or (getattr(exc, "headers", {}) or {}).get("Retry-After")
+                seconds = int(_safe_retry_after({"Retry-After": retry}))
+                admission.add_cooldown(reservation, min(max(seconds, 1), 86400))
+        except Exception:
+            bookkeeping_failed = True
+        try:
+            admission.reconcile(reservation, actual=0 if not sent else None, ambiguous=sent)
+        except Exception:
+            # The durable send intent remains reserved; retain it after errors.
+            bookkeeping_failed = True
+        cancelled = isinstance(exc, (InterruptedError, KeyboardInterrupt))
+        emit("execution_cancelled" if cancelled else "execution_failed", "CANCELLED" if cancelled else "UNKNOWN")
+        if bookkeeping_failed:
+            raise HubError(503, "quota bookkeeping unavailable; execution remains ambiguous", code="quota_state_unavailable") from None
+        raise
+    try:
+        admission.reconcile(reservation, actual=1, actual_tokens=actual_tokens)
+    except Exception:
+        # Send intent is durable; retain quota conservatively while returning the completed response.
+        logging.getLogger(__name__).warning("successful dispatch quota reconciliation failed", exc_info=True)
+        try:
+            admission.reconcile(reservation, actual=None, ambiguous=True)
+        except Exception:
+            logging.getLogger(__name__).warning("ambiguous quota reconciliation also failed", exc_info=True)
+        emit("quota_reconcile_failed", "UNKNOWN")
+    emit("execution_complete")
     if not request.stream:
         return response
     return StreamingResponse(sse_events(response), media_type="text/event-stream")

@@ -1,6 +1,55 @@
 {
- "watermark": "2026-12-26T03:19:45Z",
+ "watermark": "2026-12-26T03:33:56Z",
  "active": {
+  "51891058135": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2026-12-26T03:33:53Z",
+   "run_started_at": "2026-12-26T03:33:53Z"
+  },
+  "51891011189": {
+   "status": "queued",
+   "workflow": "n8n SHE bridge",
+   "tier": 4,
+   "created_at": "2026-12-26T03:33:26Z",
+   "run_started_at": "2026-12-26T03:33:26Z"
+  },
+  "51890992895": {
+   "status": "queued",
+   "workflow": "Quota Dispatch Tree",
+   "tier": 4,
+   "created_at": "2026-12-26T03:33:16Z",
+   "run_started_at": "2026-12-26T03:33:16Z"
+  },
+  "51890912457": {
+   "status": "queued",
+   "workflow": "Gemini review after peers",
+   "tier": 4,
+   "created_at": "2026-12-26T03:32:32Z",
+   "run_started_at": "2026-12-26T03:32:32Z"
+  },
+  "51890844291": {
+   "status": "queued",
+   "workflow": "quota-usage-series-refresh",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:55Z",
+   "run_started_at": "2026-12-26T03:31:55Z"
+  },
+  "51890844180": {
+   "status": "queued",
+   "workflow": "tribute-dashboard-deploy",
+   "tier": 2,
+   "created_at": "2026-12-26T03:31:54Z",
+   "run_started_at": "2026-12-26T03:31:54Z"
+  },
+  "51890775281": {
+   "status": "queued",
+   "workflow": "pages build and deployment",
+   "tier": 2,
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
+  },
   "50159767686": {
    "status": "queued",
    "workflow": "hark enqueue on failure",
@@ -148,33 +197,96 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "51889488639": {
-   "status": "in_progress",
-   "workflow": "que-feed-collect",
-   "tier": 4,
-   "created_at": "2026-12-26T03:19:23Z",
-   "run_started_at": "2026-12-26T03:19:23Z"
-  },
-  "51889475240": {
+  "51890992878": {
    "status": "in_progress",
    "workflow": "repo-tracking-collect",
    "tier": 4,
-   "created_at": "2026-12-26T03:19:15Z",
-   "run_started_at": "2026-12-26T03:19:15Z"
+   "created_at": "2026-12-26T03:33:16Z",
+   "run_started_at": "2026-12-26T03:33:16Z"
   },
-  "51889173629": {
+  "51890960108": {
+   "status": "in_progress",
+   "workflow": "que-feed-collect",
+   "tier": 4,
+   "created_at": "2026-12-26T03:32:58Z",
+   "run_started_at": "2026-12-26T03:32:58Z"
+  },
+  "51890844246": {
+   "status": "in_progress",
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2026-12-26T03:31:55Z",
+   "run_started_at": "2026-12-26T03:31:55Z"
+  },
+  "51890844293": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:55Z",
+   "run_started_at": "2026-12-26T03:31:55Z"
+  },
+  "51890844330": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:55Z",
+   "run_started_at": "2026-12-26T03:31:55Z"
+  },
+  "51890844184": {
+   "status": "in_progress",
+   "workflow": "telemetry-ingest",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:54Z",
+   "run_started_at": "2026-12-26T03:31:54Z"
+  },
+  "51890775155": {
+   "status": "in_progress",
+   "workflow": "Action Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
+  },
+  "51890775100": {
+   "status": "in_progress",
+   "workflow": "PR Change Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
+  },
+  "51890774987": {
+   "status": "in_progress",
+   "workflow": "RECON INTEL discovery",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
+  },
+  "51890775205": {
    "status": "in_progress",
    "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
    "tier": 4,
-   "created_at": "2026-12-26T03:16:27Z",
-   "run_started_at": "2026-12-26T03:16:27Z"
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
   },
-  "51888975177": {
+  "51890775007": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:16Z",
+   "run_started_at": "2026-12-26T03:31:16Z"
+  },
+  "51890771789": {
+   "status": "in_progress",
+   "workflow": "Action Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2026-12-26T03:31:14Z",
+   "run_started_at": "2026-12-26T03:31:14Z"
+  },
+  "51890335645": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-26T03:14:42Z",
-   "run_started_at": "2026-12-26T03:14:42Z"
+   "created_at": "2026-12-26T03:27:07Z",
+   "run_started_at": "2026-12-26T03:27:07Z"
   },
   "51873204157": {
    "status": "in_progress",

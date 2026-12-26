@@ -17,4 +17,4 @@
 
 ## Disposition
 
-TSO-001 is the current documentation/schema increment. TSO-002 through TSO-004 remain proposed pending DoE, Routing, Linguist, and relevant Brain/QUE owner review and scope acceptance. Runtime route state and live tournament dispatch remain unchanged under this proposal.
+TSO-001 is complete. TSO-002 has a pure adapter implementation candidate in draft PR #6039; its status remains proposed pending Brain/QUE and DoE/Routing/Linguist review and scope acceptance. TSO-003 and TSO-004 remain proposed. Runtime route state and live tournament dispatch remain unchanged under this proposal.

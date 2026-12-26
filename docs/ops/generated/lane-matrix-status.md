@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-26T10:56:33Z)
+# Lane matrix status (2026-12-26T10:58:45Z)
 
-- Master: `539066c5dfd537ab9f919b9cb42e9c899882bbc9`
+- Master: `009bcb799728654106ea73a8138e7943dbe28e45`
 - Open PRs: **653**
 - Oldest: #47 (142.8d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -32,13 +32,13 @@
 | #5723 | 35.74 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 35.74 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
 | #47 | 142.8 | CANDIDATE | state:unknown | feat(refTemplates): restore metadata-only skeleton |
-| #81 | 140.54 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
+| #81 | 140.55 | CANDIDATE | state:unknown | ci: promote Gemini quota-gate + agent workflows to |
 | #103 | 139.41 | CANDIDATE | state:unknown | feat(comms): CAVEMAN-micro seed + success matrix + |
 | #527 | 102.13 | CANDIDATE | state:unknown | ops: close admission and pagination stall evidence |
 | #605 | 98.71 | CANDIDATE | state:unknown | feat(ar-18): extend dynamic capability spine with  |
 | #684 | 96.69 | CANDIDATE | state:unknown | ops: unify GitHub Actions operations cadence |
 | #769 | 94.14 | CANDIDATE | state:unknown | feat(tagging): cron multi-category GitHub tagging  |
-| #969 | 86.04 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
+| #969 | 86.05 | CANDIDATE | state:unknown | feat(experiment): Delphic Bayesian Oracle × Observ |
 | #990 | 85.18 | CANDIDATE | state:unknown | feat(foresight): wire agent safety, orchestration, |
 | #1020 | 83.92 | CANDIDATE | state:unknown | feat: close provider continuity and executable rou |
 | #1274 | 68.07 | CANDIDATE | state:unknown | [draft reference] planning-queue: Platform201 queu |
@@ -57,8 +57,8 @@
 | #1617 | 63.32 | CANDIDATE | state:unknown | docs: improve Mintlify agent discoverability and r |
 | #1626 | 63.2 | CANDIDATE | state:unknown | docs(rfp): add first source-backed mesh provider e |
 | #1645 | 62.44 | CANDIDATE | state:unknown | fix: harden Help-Wanted telemetry and evidence aud |
-| #1650 | 62.36 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
-| #1694 | 60.39 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
+| #1650 | 62.37 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
+| #1694 | 60.4 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 59.99 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
 | #1735 | 59.98 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 59.25 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |

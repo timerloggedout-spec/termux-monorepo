@@ -1,3 +1,5 @@
 .github/workflows/*.lock.yml linguist-generated=true
+# Byte-for-byte pinned upstream source: hashes are verified before execution.
+integrations/swarms/advanced-research/** whitespace=-blank-at-eol,-blank-at-eof
 # Encrypted vault ciphertext via Git LFS
 vault/**/*.age filter=lfs diff=lfs merge=lfs -text

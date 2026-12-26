@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-25T11:34:26.314466Z`
+Observed: `2026-12-26T11:01:30.044744Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-25T11:34:26.314466Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (1):** `Manitchahar/copilot`
+- **Added (1):** `denji/awesome-perf-testing`
+- **Removed (2):** `denji/awesome-http-benchmark`, `m8dhouse/gemini-gem-manager`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1835,7 +1835,6 @@ Observed: `2026-12-25T11:34:26.314466Z`
 | [lucapuddu/php-provably-fair](https://github.com/lucapuddu/php-provably-fair) | starred | ai | medium | dependency-candidate |
 | [lumorsunil/runic](https://github.com/lumorsunil/runic) | starred | ai | medium | — |
 | [lvwzhen/law-cn-ai](https://github.com/lvwzhen/law-cn-ai) | starred | ai | medium | — |
-| [m8dhouse/gemini-gem-manager](https://github.com/m8dhouse/gemini-gem-manager) | starred | ai | medium | — |
 | [maastrichtlawtech/awesome-legal-nlp](https://github.com/maastrichtlawtech/awesome-legal-nlp) | starred | ai | medium | — |
 | [Mambo-Token/MILO](https://github.com/Mambo-Token/MILO) | starred | ai | medium | — |
 | [Manitchahar/bloom](https://github.com/Manitchahar/bloom) | starred | ai | medium | — |
@@ -2414,6 +2413,7 @@ Observed: `2026-12-25T11:34:26.314466Z`
 | [CraigComeOnThisNameCantBeTaken/knowledge_session_1](https://github.com/CraigComeOnThisNameCantBeTaken/knowledge_session_1) | starred | context | high | — |
 | [daankoning/ArbitrageFinder](https://github.com/daankoning/ArbitrageFinder) | starred | context | high | — |
 | [DEEP-PolyU/Awesome-GraphRAG](https://github.com/DEEP-PolyU/Awesome-GraphRAG) | starred | context | high | — |
+| [denji/awesome-perf-testing](https://github.com/denji/awesome-perf-testing) | starred | context | high | — |
 | [diicellman/dspy-gradio-rag](https://github.com/diicellman/dspy-gradio-rag) | starred | context | high | — |
 | [diicellman/dspy-rag-fastapi](https://github.com/diicellman/dspy-rag-fastapi) | starred | context | high | — |
 | [elyousfired/arbitrage-triangular-hft](https://github.com/elyousfired/arbitrage-triangular-hft) | starred | context | high | — |
@@ -3164,7 +3164,6 @@ Observed: `2026-12-25T11:34:26.314466Z`
 | [deforum/sd-webui-deforum](https://github.com/deforum/sd-webui-deforum) | starred | unclassified | medium | — |
 | [dendec/speculator](https://github.com/dendec/speculator) | starred | unclassified | medium | — |
 | [DengZuoheng/bull](https://github.com/DengZuoheng/bull) | starred | unclassified | medium | — |
-| [denji/awesome-http-benchmark](https://github.com/denji/awesome-http-benchmark) | starred | unclassified | medium | — |
 | [derekvincent/action-awesome-list-updater](https://github.com/derekvincent/action-awesome-list-updater) | starred | unclassified | medium | workflow-candidate |
 | [dhadka/DGantt](https://github.com/dhadka/DGantt) | starred | unclassified | medium | dependency-candidate |
 | [Dicklesworthstone/franken_numpy](https://github.com/Dicklesworthstone/franken_numpy) | starred | unclassified | medium | — |
@@ -5796,6 +5795,7 @@ Observed: `2026-12-25T11:34:26.314466Z`
 | [CraigComeOnThisNameCantBeTaken/knowledge_session_1](https://github.com/CraigComeOnThisNameCantBeTaken/knowledge_session_1) | starred | context | high | — |
 | [daankoning/ArbitrageFinder](https://github.com/daankoning/ArbitrageFinder) | starred | context | high | — |
 | [DEEP-PolyU/Awesome-GraphRAG](https://github.com/DEEP-PolyU/Awesome-GraphRAG) | starred | context | high | — |
+| [denji/awesome-perf-testing](https://github.com/denji/awesome-perf-testing) | starred | context | high | — |
 | [diicellman/dspy-gradio-rag](https://github.com/diicellman/dspy-gradio-rag) | starred | context | high | — |
 | [diicellman/dspy-rag-fastapi](https://github.com/diicellman/dspy-rag-fastapi) | starred | context | high | — |
 | [elyousfired/arbitrage-triangular-hft](https://github.com/elyousfired/arbitrage-triangular-hft) | starred | context | high | — |

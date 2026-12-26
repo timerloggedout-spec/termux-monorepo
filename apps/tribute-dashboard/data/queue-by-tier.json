@@ -1,20 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-26T21:49:34Z",
+ "generated_at": "2026-12-26T22:02:10Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 3,
    "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-26T22:01:51Z",
+   "by_workflow_queued": {
+    "PR scope guard": 2,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-26T21:49:17Z",
+   "oldest_queued_at": "2026-12-26T22:00:45Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,22 +31,28 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-26T21:48:42Z",
+   "queued": 12,
+   "in_progress": 19,
+   "oldest_queued_at": "2026-12-26T22:01:51Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
-    "quota-served-probe": 1,
-    "Agent Readability Source Contract": 1,
-    "telemetry-ingest": 1,
-    "hitl-control-plane-verify": 1,
-    "Quota Dispatch Tree": 1
+    "repo-tracking-collect": 1,
+    "Workflow Surface Policy": 1,
+    "Action Effectiveness Ledger": 1,
+    "DO Statement Style": 1,
+    "termux smoke": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Sweep Accountability": 1,
+    "Agent PR Jules Handoff": 1,
+    "RECON INTEL discovery": 1,
+    "Repository development evaluation": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "PR evidence evaluation": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
-  "in_progress": 17
+  "queued": 16,
+  "in_progress": 21
  },
  "wedged_ancient": [
   {
@@ -177,13 +186,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 4,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 21,
+  "explicit_total": 6,
+  "default_t4": 31,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

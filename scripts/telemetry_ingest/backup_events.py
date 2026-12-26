@@ -66,51 +66,93 @@ def _api(path: str, token: str):
         return json.loads(resp.read())
 
 
+def parse_added_line_map(patch_text: str) -> dict:
+    """Map exact added file lines to their first introducing commit SHA."""
+    added = {}
+    current_sha = None
+    for line in patch_text.splitlines():
+        if line.startswith("__COMMIT__:"):
+            current_sha = line.split(":", 1)[1]
+        elif current_sha and line.startswith("+") and not line.startswith("+++"):
+            added.setdefault(line[1:], current_sha)
+    return added
+
+
+def _git_added_line_map(path: str) -> dict:
+    """Resolve exact line provenance from the complete local Git history."""
+    import subprocess
+    proc = subprocess.run(
+        ["git", "log", "-p", "--reverse", "--full-history",
+         "--format=__COMMIT__:%H", "--no-ext-diff", "--unified=0",
+         "--", path],
+        capture_output=True, text=True, timeout=180)
+    if proc.returncode != 0:
+        raise RuntimeError(f"git history lookup failed for {path}: {proc.stderr[:160]}")
+    return parse_added_line_map(proc.stdout)
+
+
+def _api_added_line_map(token: str, path: str) -> dict:
+    """Rate-limit-aware fallback that inspects actual commit patches."""
+    commits = []
+    page = 1
+    while True:
+        batch = _api(
+            f"/repos/{REPO}/commits?path={path}&per_page=100&page={page}",
+            token)
+        if not batch:
+            break
+        commits.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    added = {}
+    for c in reversed(commits):
+        full = _api(f"/repos/{REPO}/commits/{c['sha']}", token)
+        for file in full.get("files", []):
+            if file.get("filename") != path:
+                continue
+            patch = file.get("patch") or ""
+            for line in patch.splitlines():
+                if line.startswith("+") and not line.startswith("+++"):
+                    added.setdefault(line[1:], c["sha"])
+    return added
+
+
+def _added_line_map(token: str, path: str) -> dict:
+    try:
+        local = _git_added_line_map(path)
+        if local:
+            return local
+    except (OSError, RuntimeError):
+        pass
+    remote = _api_added_line_map(token, path)
+    if not remote:
+        raise RuntimeError(f"no verified append history available for {path}")
+    return remote
+
+
 def resolve_relay_map(token: str) -> dict:
-    """{line_index: relay_commit_sha} from the commits that touched the
-    relays file, oldest first (each append commit adds its line)."""
-    commits = _api(f"/repos/{REPO}/commits?path={RELAYS_PATH}&per_page=100",
-                   token)
-    out = {}
-    for i, c in enumerate(reversed(commits)):
-        out[i] = c["sha"]
-    return out
+    """Return {line_index: SHA} using exact added-line provenance."""
+    with open(RELAYS_PATH, encoding="utf-8") as fh:
+        lines = [line for line in fh.read().splitlines() if line.strip()]
+    added = _added_line_map(token, RELAYS_PATH)
+    return {i: added[line] for i, line in enumerate(lines) if line in added}
 
 
 def resolve_line_relays(token: str, intake_path: str, lines: list,
                         passthrough_lines: list) -> dict:
-    """v1.1 per-LINE relay resolution for the unified events intake:
-    passthrough lines (byte-identical to relays lines) inherit the
-    relays append-commit map by line identity; native lines resolve by
-    patch-match - the commit whose diff on the intake path adds that
-    exact line. Returns {line_index_in_intake: relay_sha}."""
+    """Resolve passthrough and native events by exact added-line identity."""
+    relay_added = _added_line_map(token, RELAYS_PATH)
+    passthrough = {
+        line: relay_added[line] for line in passthrough_lines
+        if line in relay_added
+    }
+    native_added = _added_line_map(token, intake_path)
     out = {}
-    by_text = {}
-    idx_map = resolve_relay_map(token)
-    for i, text in enumerate(passthrough_lines):
-        if i in idx_map:
-            by_text[text] = idx_map[i]
-    native = []
     for i, line in enumerate(lines):
-        if line in by_text:
-            out[i] = by_text[line]
-        else:
-            native.append(i)
-    if native:
-        commits = _api(
-            f"/repos/{REPO}/commits?path={intake_path}&per_page=100", token)
-        added = {}  # line text -> sha (first/oldest introducing commit)
-        for c in reversed(commits):
-            full = _api(f"/repos/{REPO}/commits/{c['sha']}", token)
-            for f in full.get("files", []):
-                if f["filename"] != intake_path:
-                    continue
-                for pl in (f.get("patch") or "").splitlines():
-                    if pl.startswith("+") and not pl.startswith("+++"):
-                        added.setdefault(pl[1:], c["sha"])
-        for i in native:
-            if lines[i] in added:
-                out[i] = added[lines[i]]
+        sha = passthrough.get(line) or native_added.get(line)
+        if sha:
+            out[i] = sha
     return out
 
 
@@ -210,7 +252,15 @@ def main() -> int:
         # relay_commit for EVERY record in --out at build time, including
         # records emitted earlier with relay_resolved=false. Records
         # themselves stay immutable; consumers join via evidence_hash.
-        join = {}
+        # Preserve previously verified correlations across transient API
+        # failures. Fresh exact-line provenance supersedes older mappings.
+        prior = {}
+        if os.path.exists(args.join_out):
+            try:
+                prior = json.load(open(args.join_out, encoding="utf-8")).get("join", {})
+            except (OSError, ValueError, TypeError):
+                prior = {}
+        join = dict(prior)
         src_lines = [l for l in open(args.relays, encoding="utf-8")
                      .read().splitlines() if l.strip()]
         by_hash = {}
@@ -219,9 +269,10 @@ def main() -> int:
             if sha:
                 by_hash[evidence_hash(l)] = sha
         for r in total:
-            sha = r.get("relay_commit") or by_hash.get(r["evidence_hash"])
+            eh = r["evidence_hash"]
+            sha = r.get("relay_commit") or by_hash.get(eh)
             if sha:
-                join[r["evidence_hash"]] = {
+                join[eh] = {
                     "relay_commit": sha, "at": r["at"], "kind": r["kind"]}
         with open(args.join_out, "w", encoding="utf-8") as fh:
             json.dump({"schema": "backup-measurements-join/v1",

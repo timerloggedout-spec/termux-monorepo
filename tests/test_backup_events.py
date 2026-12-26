@@ -63,6 +63,14 @@ class TestJoinSidecar(unittest.TestCase):
             join = td / "join.json"
             empty_map = td / "empty-map.json"
             empty_map.write_text("{}")
+            prior_hash = be.evidence_hash(relays.read_text().strip())
+            join.write_text(json.dumps({
+                "schema": "backup-measurements-join/v1",
+                "records_joined": 1,
+                "join": {prior_hash: {
+                    "relay_commit": "verified-prior-sha",
+                    "at": "2026-11-02T06:24:53Z",
+                    "kind": "export"}}}))
             argv = ["--relays", str(relays), "--out", str(out),
                     "--receipt", str(rec), "--relay-map", str(empty_map),
                     "--mode", "backfill", "--join-out", str(join)]
@@ -71,9 +79,50 @@ class TestJoinSidecar(unittest.TestCase):
                     be.main()
             r = json.loads(rec.read_text())
             self.assertIn("resolution_error", r)
-            self.assertEqual(r["join_sidecar_records"], 0)  # no relay map
+            self.assertEqual(r["join_sidecar_records"], 1)  # preserve known join
             j = json.loads(join.read_text())
             self.assertEqual(j["schema"], "backup-measurements-join/v1")
+            self.assertEqual(j["join"][prior_hash]["relay_commit"],
+                             "verified-prior-sha")
+
+    def test_api_fallback_paginates_and_inspects_exact_patches(self):
+        from unittest.mock import patch
+
+        first_page = [{"sha": f"c{i}"} for i in range(100)]
+        second_page = [{"sha": "c100"}]
+
+        def fake_api(path, token):
+            if "?path=" in path:
+                return first_page if "page=1" in path else second_page
+            sha = path.rsplit("/", 1)[-1]
+            return {"files": [{
+                "filename": be.RELAYS_PATH,
+                "patch": f'@@ -0,0 +1 @@\n+{{"event":"{sha}"}}',
+            }]}
+
+        with patch.object(be, "_api", side_effect=fake_api):
+            mapped = be._api_added_line_map(
+                "test-token", be.RELAYS_PATH)
+
+        self.assertEqual(len(mapped), 101)
+        self.assertEqual(mapped['{"event":"c0"}'], "c0")
+        self.assertEqual(mapped['{"event":"c100"}'], "c100")
+
+    def test_added_line_map_uses_commit_markers_and_exact_lines(self):
+        patch = (
+            "__COMMIT__:oldest\n"
+            "@@ -0,0 +1 @@\n"
+            '+{"id":"first"}\n'
+            "__COMMIT__:newer\n"
+            "@@ -1 +1,2 @@\n"
+            '+{"id":"first"}\n'
+            '+{"id":"second"}\n'
+        )
+        mapped = be.parse_added_line_map(patch)
+        self.assertEqual(mapped, {
+            '{"id":"first"}': "oldest",
+            '{"id":"second"}': "newer",
+        })
 
 
 if __name__ == "__main__":

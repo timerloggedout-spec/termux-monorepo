@@ -42,6 +42,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Tests
         run: |
           pip install pytest
@@ -92,16 +94,6 @@ jobs:
             --files-dir density-files \
             --rfp-feed apps/tribute-dashboard/data/delphi-rfp-feed.json \
             --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-      - name: All-4 results index (Viz aggregation)
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-        run: |
-          python3 -B scripts/telemetry_ingest/results_index.py \
-            --root . \
-            --out ops/telemetry/results-index.json \
-            --viz-out apps/tribute-dashboard/data/results-index-feed.json \
-            --mirror-out apps/tribute-dashboard/data/results-index.json
-
       - name: Session pointers (validation-lane correlation shape)
         run: |
           python3 -B scripts/telemetry_ingest/session_pointers.py \
@@ -164,6 +156,16 @@ jobs:
             --max-items 37 \
             --state ops/telemetry/hindsight-retain-state.json \
             --receipt-out ops/telemetry/hindsight-retain-full.json
+      - name: All-4 results index (Viz aggregation)
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+        run: |
+          python3 -B scripts/telemetry_ingest/results_index.py \
+            --root . \
+            --out ops/telemetry/results-index.json \
+            --viz-out apps/tribute-dashboard/data/results-index-feed.json \
+            --mirror-out apps/tribute-dashboard/data/results-index.json
+
       - name: Propose the refresh as a PR
         run: |
           set -euo pipefail
@@ -175,7 +177,7 @@ jobs:
           git config user.name "telemetry-ingest"
           git config user.email "actions@github.com"
           git checkout -B "$branch"
-          git add ops/telemetry
+          git add ops/telemetry apps/tribute-dashboard/data/results-index-feed.json apps/tribute-dashboard/data/results-index.json
           git commit -m "chore(telemetry): refresh HindSight+Provenance ingest"
           git push -f origin "$branch"
           gh pr create --base master --head "$branch" \

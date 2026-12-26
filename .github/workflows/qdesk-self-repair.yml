@@ -59,11 +59,16 @@ jobs:
           path: artifacts/branch-reconciliation/
           if-no-files-found: error
           retention-days: 90
+      - name: Publish self-repair metrics
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+        run: python3 scripts/que/self_repair_metrics.py
       - name: Commit learned weights (only on change)
         run: |
           git config user.name "termux-fleet-swarm[bot]"
           git config user.email "termux-fleet-swarm[bot]@users.noreply.github.com"
-          git add ops/que/self-repair/weights.json
-          if git diff --cached --quiet; then echo "no weight change"; exit 0; fi
+          git add ops/que/self-repair/weights.json ops/que/self-repair/metrics.json
+          if git diff --cached --quiet; then echo "no weight or metrics change"; exit 0; fi
           git commit -m "que(self-repair): learn role weights [skip render]"
           for attempt in 1 2 3; do git push && break; git pull --rebase origin master; done

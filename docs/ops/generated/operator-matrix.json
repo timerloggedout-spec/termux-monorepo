@@ -3,8 +3,8 @@
     "open_issues": 841,
     "open_prs": 653,
     "pr_classes": {
-      "CANDIDATE": 302,
-      "EXTRACT": 16,
+      "CANDIDATE": 303,
+      "EXTRACT": 15,
       "NEED_EVIDENCE": 335,
       "SUPERSEDE": 0
     }
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-26T10:58:48Z",
+  "generated_at": "2026-12-26T13:46:30Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "in_progress",
-      "smoke": "not_reported"
+      "hygiene": "failure",
+      "smoke": "success"
     },
-    "sha": "009bcb7997"
+    "sha": "bcaa00e28c"
   },
   "prs": [
     {
@@ -376,20 +376,6 @@
       "number": 5009,
       "title": "fix(graph-studio): independent review and GitHub Pages release",
       "updated_at": "2026-11-05T11:14:32Z"
-    },
-    {
-      "class": "EXTRACT",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "accb23365c",
-      "labels": [],
-      "mergeable_state": "unstable",
-      "number": 5145,
-      "title": "docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline",
-      "updated_at": "2026-11-11T04:31:50Z"
     },
     {
       "class": "EXTRACT",
@@ -2593,6 +2579,20 @@
       "number": 5144,
       "title": "feat(ci): implement merged branch review audit and deployment quota engine",
       "updated_at": "2026-11-10T23:54:24Z"
+    },
+    {
+      "class": "CANDIDATE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "accb23365c",
+      "labels": [],
+      "mergeable_state": "unknown",
+      "number": 5145,
+      "title": "docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline",
+      "updated_at": "2026-11-11T04:31:50Z"
     },
     {
       "class": "CANDIDATE",
@@ -5238,15 +5238,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "queued",
-        "smoke": "not_reported"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "ac8cdd177d",
+      "head_sha": "0a9c8fcadd",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-26T10:56:53Z"
+      "updated_at": "2026-12-26T11:05:26Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "91a38cc370",
+      "head_sha": "da9ce506b9",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-26T10:18:30Z"
+      "updated_at": "2026-12-26T11:10:20Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,12 +5913,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "ee7c68952a",
+      "head_sha": "c1637efc06",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-26T10:53:25Z"
+      "updated_at": "2026-12-26T13:44:01Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "6262ad3bdf",
+      "head_sha": "aa5719978e",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-26T10:55:03Z"
+      "updated_at": "2026-12-26T13:40:29Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7229,12 +7229,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "a20ed10b49",
+      "head_sha": "42d2e42219",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5274,
       "title": "chore(delphi): refresh oracle-panel-feed.json",
-      "updated_at": "2026-12-22T14:23:53Z"
+      "updated_at": "2026-12-26T11:08:02Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7444,7 +7444,7 @@
       "mergeable_state": "unknown",
       "number": 5486,
       "title": "chore(proposals): refresh proposals-feed.json",
-      "updated_at": "2026-12-26T10:57:59Z"
+      "updated_at": "2026-12-26T11:05:06Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -9387,7 +9387,7 @@
       },
       "head_sha": "ab3c860d25",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6125,
       "title": "docs: realign collaborator instructions with current execution plane",
       "updated_at": "2026-12-16T12:11:00Z"
@@ -9401,7 +9401,7 @@
       },
       "head_sha": "a109452356",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6136,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-21T22:56:58Z"

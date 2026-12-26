@@ -160,3 +160,13 @@ Session-local tool availability is not proof of repository adapter implementatio
 - `github-enterprise-org-preservation` — preserve organization assets during Enterprise trial expiry; capture a metadata baseline, select direct detachment or Free-org repository transfer, reconcile organization-level resources, and prove the result through the adaptive WAIT/WATCH loop.
 - Runbook: `docs/ops/ENTERPRISE-TRIAL-PRESERVATION.md`.
 - Automation: `.github/workflows/enterprise-org-detachment-verify.yml` and `.github/workflows/enterprise-org-repository-transfer.yml`.
+
+
+## Termux steward companion resources
+
+The `termux-mcp-project-steward` skill includes two restored companion templates:
+
+- [Daily stewardship report](../../.agents/skills/termux-mcp-project-steward/templates/daily-stewardship-report.md) — structured read-only device, repository, and GitHub status.
+- [Local resource sentinel](../../.agents/skills/termux-mcp-project-steward/templates/local-resource-sentinel.sh) — deterministic Termux notification wrapper around `scripts/termux-resource-snapshot.sh`.
+
+The canonical on-device implementation remains `scripts/termux-resource-sentinel.sh`; the skill template provides a project-root-configurable companion payload.

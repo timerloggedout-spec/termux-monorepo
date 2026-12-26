@@ -1,11 +1,11 @@
 {
   "counts": {
     "open_issues": 841,
-    "open_prs": 654,
+    "open_prs": 653,
     "pr_classes": {
-      "CANDIDATE": 303,
-      "EXTRACT": 15,
-      "NEED_EVIDENCE": 336,
+      "CANDIDATE": 302,
+      "EXTRACT": 16,
+      "NEED_EVIDENCE": 335,
       "SUPERSEDE": 0
     }
   },
@@ -54,7 +54,7 @@
     },
     "unlabelled": {
       "issues": 90,
-      "prs": 648,
+      "prs": 647,
       "unlabelled_numbers": [
         308,
         388,
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-25T14:20:53Z",
+  "generated_at": "2026-12-26T10:58:48Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "not_reported",
+      "hygiene": "in_progress",
       "smoke": "not_reported"
     },
-    "sha": "536584aab1"
+    "sha": "009bcb7997"
   },
   "prs": [
     {
@@ -376,6 +376,20 @@
       "number": 5009,
       "title": "fix(graph-studio): independent review and GitHub Pages release",
       "updated_at": "2026-11-05T11:14:32Z"
+    },
+    {
+      "class": "EXTRACT",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "success",
+        "smoke": "success"
+      },
+      "head_sha": "accb23365c",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 5145,
+      "title": "docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline",
+      "updated_at": "2026-11-11T04:31:50Z"
     },
     {
       "class": "EXTRACT",
@@ -2579,20 +2593,6 @@
       "number": 5144,
       "title": "feat(ci): implement merged branch review audit and deployment quota engine",
       "updated_at": "2026-11-10T23:54:24Z"
-    },
-    {
-      "class": "CANDIDATE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "success",
-        "smoke": "success"
-      },
-      "head_sha": "accb23365c",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 5145,
-      "title": "docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline",
-      "updated_at": "2026-11-11T04:31:50Z"
     },
     {
       "class": "CANDIDATE",
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "be1bc92c7e",
+      "head_sha": "6117472e5c",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-24T15:10:45Z"
+      "updated_at": "2026-12-25T15:07:25Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5238,15 +5238,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "not_reported"
       },
-      "head_sha": "03de79d646",
+      "head_sha": "ac8cdd177d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-25T12:07:59Z"
+      "updated_at": "2026-12-26T10:56:53Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "3d2e50da32",
+      "head_sha": "91a38cc370",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-25T12:10:31Z"
+      "updated_at": "2026-12-26T10:18:30Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,12 +5913,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "b133cf17b2",
+      "head_sha": "ee7c68952a",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-25T14:18:48Z"
+      "updated_at": "2026-12-26T10:53:25Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "f34143d993",
+      "head_sha": "6262ad3bdf",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-25T14:16:32Z"
+      "updated_at": "2026-12-26T10:55:03Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "cc3c7a0a02",
+      "head_sha": "2751149a3c",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-24T14:54:14Z"
+      "updated_at": "2026-12-25T14:50:02Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7439,12 +7439,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "44dd3a60d6",
+      "head_sha": "a70ecfe8c6",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5486,
       "title": "chore(proposals): refresh proposals-feed.json",
-      "updated_at": "2026-12-19T11:03:48Z"
+      "updated_at": "2026-12-26T10:57:59Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -9405,20 +9405,6 @@
       "number": 6136,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-21T22:56:58Z"
-    },
-    {
-      "class": "NEED_EVIDENCE",
-      "family": "unlabelled",
-      "gates": {
-        "hygiene": "cancelled",
-        "smoke": "success"
-      },
-      "head_sha": "49c3ca6a6f",
-      "labels": [],
-      "mergeable_state": "unknown",
-      "number": 6140,
-      "title": "feat(qdesk): publish self-repair metrics (ops/que/self-repair/metrics.json) [skip render]",
-      "updated_at": "2026-12-25T11:13:39Z"
     }
   ],
   "schema": "operator-matrix/v1",

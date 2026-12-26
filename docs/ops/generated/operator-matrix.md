@@ -1,11 +1,11 @@
 # Operator Matrix (generated)
 
-Schema `operator-matrix/v1` · generated 2026-12-25T14:20:53Z · derived from the live inventory by `scripts/issue_lifecycle/operator_matrix.py`.
+Schema `operator-matrix/v1` · generated 2026-12-26T10:58:48Z · derived from the live inventory by `scripts/issue_lifecycle/operator_matrix.py`.
 Method: docs/ops/ISSUE-LIFECYCLE.md (Operator Matrix method). Vocabulary: issue #175 (EXTRACT | CANDIDATE | NEED_EVIDENCE | SUPERSEDE).
 
-**Master functional gate:** NOT ESTABLISHED on `536584aab1` (hygiene: not_reported, smoke: not_reported). A tip is evidence for itself only; promotion rules live on #175.
+**Master functional gate:** NOT ESTABLISHED on `009bcb7997` (hygiene: in_progress, smoke: not_reported). A tip is evidence for itself only; promotion rules live on #175.
 
-**Open inventory:** 841 issues, 654 PRs. PR classes: EXTRACT 15 / CANDIDATE 303 / NEED_EVIDENCE 336 / SUPERSEDE 0.
+**Open inventory:** 841 issues, 653 PRs. PR classes: EXTRACT 16 / CANDIDATE 302 / NEED_EVIDENCE 335 / SUPERSEDE 0.
 
 _SUPERSEDE is never auto-emitted: supersession is an operator judgment about duplicate or stale work, not a signal the API carries._
 
@@ -22,6 +22,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #4516 | EXTRACT | unlabelled | `80756f2385` | success | success | unstable | feat(schema): integration 5 — schema_version discipline, state stamped end-to-en |
 | #4521 | EXTRACT | unlabelled | `b7306c42b9` | success | success | unstable | feat(ereader): EPUB reader-edition export — generator · TUI · evidence workflow  |
 | #5009 | EXTRACT | unlabelled | `c7bd349123` | success | success | unstable | fix(graph-studio): independent review and GitHub Pages release |
+| #5145 | EXTRACT | unlabelled | `accb23365c` | success | success | unstable | docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline |
 | #5335 | EXTRACT | unlabelled | `6206d2d60f` | success | success | unstable | feat(observatory): migrate Delphic to Vercel + live GitHub feeds |
 | #5381 | EXTRACT | unlabelled | `c2f20cf815` | success | success | unstable | feat(msm): add paired policy comparisons to economy backtests |
 | #5447 | EXTRACT | unlabelled | `628667e37d` | success | success | unstable | feat(msm): add origin-attributed residual royalty journal |
@@ -179,7 +180,6 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5093 | CANDIDATE | unlabelled | `a570e84ab0` | success | success | unknown | feat(ci): implement merged branch review audit and deployment quota engine |
 | #5134 | CANDIDATE | unlabelled | `def6a7dfcc` | success | success | unknown | feat(provider-index): reconcile provider participation and dispatch pool |
 | #5144 | CANDIDATE | unlabelled | `a65ada737a` | success | success | unknown | feat(ci): implement merged branch review audit and deployment quota engine |
-| #5145 | CANDIDATE | unlabelled | `accb23365c` | success | success | unknown | docs(qdesk): propose Observatory + Delphi DoE self-implementation pipeline |
 | #5150 | CANDIDATE | unlabelled | `e8c48037d4` | success | success | unknown | test(ci): cover shell-quoted colon in YAML plain scalar |
 | #5155 | CANDIDATE | unlabelled | `9424810725` | success | success | unknown | fix(delphi): paginate complete RFP issue census |
 | #5159 | CANDIDATE | unlabelled | `ccac63c43c` | success | success | unknown | test(quota): cover partial service-state snapshots |
@@ -357,7 +357,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #1617 | NEED_EVIDENCE | unlabelled | `35c1f2bd5b` | not_reported | not_reported | unknown | docs: improve Mintlify agent discoverability and record integration recon |
 | #1626 | NEED_EVIDENCE | unlabelled | `7288447213` | not_reported | not_reported | unknown | docs(rfp): add first source-backed mesh provider evidence |
 | #1645 | NEED_EVIDENCE | unlabelled | `2dab66b406` | not_reported | not_reported | unknown | fix: harden Help-Wanted telemetry and evidence audits |
-| #1760 | NEED_EVIDENCE | unlabelled | `be1bc92c7e` | not_reported | not_reported | unknown | ops(tribute): participation refresh |
+| #1760 | NEED_EVIDENCE | unlabelled | `6117472e5c` | not_reported | not_reported | unknown | ops(tribute): participation refresh |
 | #1852 | NEED_EVIDENCE | unlabelled | `358f8f7ea6` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #1966 | NEED_EVIDENCE | unlabelled | `b5951e754e` | not_reported | not_reported | unknown | ops(matrix): delphi 403 resilience + live Actions matrix refresh (2026-10-28) |
 | #2175 | NEED_EVIDENCE | unlabelled | `71856c6976` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -368,8 +368,8 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #2190 | NEED_EVIDENCE | unlabelled | `be30d8c241` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2235 | NEED_EVIDENCE | unlabelled | `b722c4368f` | not_reported | not_reported | unknown | chore(osint): refresh coverage + page snapshots |
 | #2252 | NEED_EVIDENCE | unlabelled | `77f6526342` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #2263 | NEED_EVIDENCE | unlabelled | `03de79d646` | failure | success | unknown | chore(delphi): refresh delphi-ledger-feed.json |
-| #2310 | NEED_EVIDENCE | unlabelled | `3d2e50da32` | failure | success | unknown | chore(delphi): refresh delphi-rfp-feed.json |
+| #2263 | NEED_EVIDENCE | unlabelled | `ac8cdd177d` | queued | not_reported | unstable | chore(delphi): refresh delphi-ledger-feed.json |
+| #2310 | NEED_EVIDENCE | unlabelled | `91a38cc370` | failure | success | unknown | chore(delphi): refresh delphi-rfp-feed.json |
 | #2348 | NEED_EVIDENCE | unlabelled | `1007521382` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2349 | NEED_EVIDENCE | unlabelled | `a09b5f22a6` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #2377 | NEED_EVIDENCE | unlabelled | `529ec2dc60` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -416,8 +416,8 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #3500 | NEED_EVIDENCE | unlabelled | `13e71a6d8f` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #3501 | NEED_EVIDENCE | unlabelled | `b5b3e980c5` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #3502 | NEED_EVIDENCE | unlabelled | `0b7cf2ad96` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #3890 | NEED_EVIDENCE | unlabelled | `b133cf17b2` | not_reported | not_reported | unknown | chore(telemetry): refresh HindSight+Provenance ingest |
-| #3916 | NEED_EVIDENCE | unlabelled | `f34143d993` | failure | success | unknown | chore(reviewer-metrics): regenerate provider x context map |
+| #3890 | NEED_EVIDENCE | unlabelled | `ee7c68952a` | not_reported | not_reported | unknown | chore(telemetry): refresh HindSight+Provenance ingest |
+| #3916 | NEED_EVIDENCE | unlabelled | `6262ad3bdf` | failure | success | unstable | chore(reviewer-metrics): regenerate provider x context map |
 | #3991 | NEED_EVIDENCE | unlabelled | `8294936e68` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #4005 | NEED_EVIDENCE | unlabelled | `896275319a` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #4016 | NEED_EVIDENCE | unlabelled | `2ae19e9721` | not_reported | not_reported | unknown | security(issues): gate advisory triage through deterministic intake firewall |
@@ -483,7 +483,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5018 | NEED_EVIDENCE | unlabelled | `17493652ab` | not_reported | not_reported | unknown | feat: AgentRouter catalog and unified provider observability index |
 | #5019 | NEED_EVIDENCE | unlabelled | `9774346d69` | not_reported | not_reported | unknown | feat: AgentRouter catalog and unified provider observability index |
 | #5021 | NEED_EVIDENCE | unlabelled | `0085be0406` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
-| #5034 | NEED_EVIDENCE | unlabelled | `cc3c7a0a02` | failure | success | unknown | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | NEED_EVIDENCE | unlabelled | `2751149a3c` | failure | success | unknown | chore(dashboards): refresh dispatch-tree feed |
 | #5036 | NEED_EVIDENCE | unlabelled | `6b243b40c0` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5037 | NEED_EVIDENCE | unlabelled | `9d5fb441f7` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
 | #5038 | NEED_EVIDENCE | unlabelled | `362bc4a000` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
@@ -525,7 +525,7 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #5473 | NEED_EVIDENCE | unlabelled | `dc5c0e39ee` | success | not_reported | unknown | feat(tribute): build owner records metadata explorer |
 | #5476 | NEED_EVIDENCE | unlabelled | `25393b308d` | not_reported | not_reported | unknown | fix(ci): accept generated backup export commit subjects |
 | #5480 | NEED_EVIDENCE | unlabelled | `07625d731f` | not_reported | not_reported | unknown | docs(proposal): register evidence-first workflow self-repair |
-| #5486 | NEED_EVIDENCE | unlabelled | `44dd3a60d6` | not_reported | not_reported | unknown | chore(proposals): refresh proposals-feed.json |
+| #5486 | NEED_EVIDENCE | unlabelled | `a70ecfe8c6` | not_reported | not_reported | unknown | chore(proposals): refresh proposals-feed.json |
 | #5487 | NEED_EVIDENCE | unlabelled | `6a7143b29c` | not_reported | not_reported | unknown | chore(recon): refresh pinned free-provider research |
 | #5496 | NEED_EVIDENCE | unlabelled | `99334c4817` | not_reported | not_reported | unknown | fix(ci): correct residual YAML scalar heuristics after #1347 |
 | #5500 | NEED_EVIDENCE | unlabelled | `ebb4832736` | cancelled | cancelled | unknown | legacy branch pointer: Software Recipe Intelligence — see PR #5519 |
@@ -666,7 +666,6 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | #6105 | NEED_EVIDENCE | unlabelled | `df7670146b` | failure | success | unknown | docs(ops): record ChatGPT steering evidence |
 | #6125 | NEED_EVIDENCE | unlabelled | `ab3c860d25` | cancelled | success | unknown | docs: realign collaborator instructions with current execution plane |
 | #6136 | NEED_EVIDENCE | unlabelled | `a109452356` | not_reported | not_reported | unknown | chore(ops): refresh computed countdown lines |
-| #6140 | NEED_EVIDENCE | unlabelled | `49c3ca6a6f` | cancelled | success | unknown | feat(qdesk): publish self-repair metrics (ops/que/self-repair/metrics.json) [ski |
 
 ## Families (open)
 
@@ -682,6 +681,6 @@ _SUPERSEDE is never auto-emitted: supersession is an operator judgment about dup
 | research | 14 | 0 |
 | security | 12 | 0 |
 | temporal | 2 | 0 |
-| unlabelled | 90 | 648 |
+| unlabelled | 90 | 647 |
 
 **Unlabelled open issues (90):** #308, #388, #389, #1226, #2185, #2571, #2830, #3018, #3665, #3666, #3668, #3669, #3670, #3673, #3752, #4008, #4052, #4212, #4214, #4215, #4216, #4217, #4218, #4219, #4220, #4221, #4222, #4223, #4224, #4225, #4226, #4227, #4228, #4229, #4230, #4231, #4232, #4233, #4234, #4235, #4236, #4237, #4524, #4547, #4718, #4721, #4873, #4963, #4977, #4979, #4994, #5032, #5050, #5071, #5114, #5152, #5157, #5189, #5196, #5223, #5346, #5482, #5497, #5498, #5510, #5514, #5528, #5546, #5603, #5657, #5688, #5689, #5691, #5692, #5693, #5694, #5695, #5696, #5697, #5698, #5699, #5700, #5701, #5702, #5703, #5907, #5912, #5920, #5987, #6044 — worked oldest-first by the issue-lifecycle lane pass.

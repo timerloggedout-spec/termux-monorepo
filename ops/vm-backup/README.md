@@ -10,9 +10,20 @@ platform home-volume; this backup is the off-VM copy.
 
 | Script | Job |
 |---|---|
-| `export_vm_workspace.py` | Build the inventory, stage T0, run the scrub gates, publish one commit per export via the Git Data API. |
-| `state_hash.py` | Stat-only T0 fingerprint vs the last-export marker. Exit 0 = unchanged, exit 3 = changed. |
+| `export_vm_workspace.py` | Cue backup exporter; builds local staging and publishes through its dedicated Cue cache using bounded content-addressed transport. |
+| `export_muse_vm_workspace.py` | Preserved Muse exporter: build the inventory, stage T0, run scrub gates, and publish via the Git Data API. |
+| `state_hash.py` | Muse stat-only T0 fingerprint vs the last-export marker. Exit 0 = unchanged, exit 3 = changed. |
 | `restore_vm_workspace.py` | Restore drill: restore T0, verify hashes, assert excluded paths absent, check T1 manifest consistency. Emits `DRILL.json`. |
+
+## Repository boundaries
+
+The Cue exporter writes only to its separately configured Cue repository and
+dedicated cache. Muse and Hark backups remain separate: the Cue snapshot records
+their repository pointers and worktree metadata, never their repository or
+worktree file payloads. Cue publishing fails closed if its configured target
+matches the Muse or Hark repository. `cue_backup_maintenance.py` is read-only;
+it audits staging and workspace metadata but does not delete, move, or apply
+retention to any data.
 
 Runtime copies live in `~/workspace/vm-backup/bin/` (the lane-state dir,
 excluded from the backup itself); this repo directory is the source of

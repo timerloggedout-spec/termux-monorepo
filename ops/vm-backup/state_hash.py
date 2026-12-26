@@ -14,7 +14,7 @@ import argparse, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from export_vm_workspace import t0_state_hash  # noqa: E402
+from export_muse_vm_workspace import t0_state_hash  # noqa: E402
 
 
 def main(argv=None):

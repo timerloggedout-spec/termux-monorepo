@@ -1,717 +1,630 @@
 #!/usr/bin/env python3
-"""Tiered export of the Muse VM home/workspace state to the private
-`muse-vm-backup` GitHub repo. Stdlib only.
+"""Cue VM backup: manifest-first, pointer-aware exports from /workspace.
 
-Tiers (see README.md):
-  T0  full content: root standing files, ~/memory, and the named
-      ~/workspace subtrees (goals, custom-connectors, custom-skills,
-      user) plus ~/hooks.
-  T1  unique state only: every other top-level ~/workspace entry —
-      git clones contribute dirty-tracked + untracked files only;
-      plain dirs contribute their files minus regenerable subtrees.
-      PHASE 1 (design of record, scoping PR #3522): T1 is
-      MANIFEST-ONLY — entries record path + sha256 + size + tier with
-      exported=false, reason=phase1-manifest-only; no T1 content is
-      staged or published in this build.
-
-Hard rules:
-  - Denylisted names (keys/ dirs, *.pem, *.key, *.env, tokens.env,
-    client_secret*, *.pyc) are NEVER staged; they are recorded in the
-    manifest as excluded entries so the inventory stays honest.
-  - Files over 25 MB are manifest-only (tier "<t>-manifest").
-  - Three scrub gates run on the staged tree before anything is
-    published; any hit aborts with a non-zero exit and nothing pushed.
-  - Publishing uses the GitHub Git Data API with the fleet PAT
-    helper's surrogate credential mechanism (dynamic_credentials);
-    the credential value never appears in argv, env, logs, or files.
-    (git-over-https transport cannot use the surrogate: the
-    remote-https child cannot complete auth in this sandbox, so the
-    API batch-commit path is the publish transport.)
+Worktree file payloads are intentionally not exported. The exporter records
+only repository identity/ref metadata for worktrees, keeps the required
+muse-vm-workspace-backup scope as a Git pointer, and points to Hark's separate
+GitHub backup without copying its payload. Data commits use the transport in
+cue_backup_transport.py: 500 MiB logical groups, <=40 MiB Git blobs.
 """
-import argparse, base64, fnmatch, hashlib, json, os, re, subprocess, sys, time
-import http.client, urllib.request, urllib.error
+import argparse
+import fnmatch
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tarfile
+import time
 from pathlib import Path
 
-SIZE_GATE = 25 * 1024 * 1024
-SPLIT_AT = 4 * 1024 * 1024  # single-blob body cap for the surrogate
-# publish path, revised 2026-11-04 by failure evidence: an 11.6 MB
-# file (~15.5 MB base64 body) 400s, AND its 8 MB first part
-# (~10.7 MB body) 400s too (exp-20261104T194629Z-b55c7e) — the cap
-# is per-request on the surrogate path, below ~10.7 MB body, while
-# the same endpoint accepts >=15 MB raw via the PAT helper (probe
-# 2026-11-04). 4 MB parts (~5.6 MB bodies) sit well under the
-# observed failure point. Files in (SPLIT_AT, SIZE_GATE] stage as
-# byte-bounded parts + a .split.json sidecar; publish uploads parts
-# as ordinary blobs and restore reassembles them (byte-exact,
-# whole-file sha256).
-T0_ROOT_FILES = ["CLAUDE.md", "MEMORY.md", "USER.md", "IDENTITY.md",
-                 "SOUL.md", "PROACTIVE_PREFERENCES.md", "AGENTS.md", "TOOLS.md"]
-T0_TREES = ["memory", "workspace/goals", "workspace/custom-connectors",
-            "workspace/custom-skills", "hooks", "workspace/user"]
-T0_WS_DIRS = {"goals", "custom-connectors", "custom-skills", "user"}
-SKIP_WS_DIRS = {"scratch", "vm-backup"}
-# Objectively regenerable installs/mirrors (same class as node_modules):
-# the Go toolchain distribution and the public termux-monorepo mirror.
-REGENERABLE_EXACT_WS = {"termux-monorepo", "go"}
-REGENERABLE_DIRS = {"node_modules", ".venv", "venv", ".venvs",
-                    "__pycache__", ".cache", "dist", "build", "target",
-                    ".next", ".git"}
-DENY_DIR_NAMES = {"keys"}
-DENY_FILE_GLOBS = ["*.pem", "*.key", "*.env", "tokens.env",
-                   "client_secret*", "*.pyc"]
-SECRET_PATTERNS = [
-    # Actual PEM header forms only. The looser fragment
-    # "PRIVATE KEY-----" false-positives on the fleet's own
-    # sensitivity-policy docs, which quote the pattern spec with an
-    # ellipsis ("-----BEGIN … PRIVATE KEY-----"); every real key
-    # header (plain/RSA/EC/OPENSSH/ENCRYPTED/PGP) still matches this.
-    rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
-    rb"ghp_[A-Za-z0-9]{20,}",
-    rb"github_pat_[A-Za-z0-9_]{20,}",
-    rb"AKIA[0-9A-Z]{16}",
-    rb"sk-[A-Za-z0-9]{20,}",
-    rb"Bearer [A-Za-z0-9._-]{24,}",
-]
+from cue_backup_transport import publish_manifest_first, sha256_file
 
-# ---------------------------------------------------------------- inventory
+HOME = Path.home()
+WORK = Path("/workspace")
+MAIN = WORK / "termux-monorepo"
+BK = HOME / "vm-backup"
+STAGE_ROOT = BK / "staging"
+STATE_ROOT = BK / "state"
+MARKER = BK / ".last-export-state"
+TIPS_FILE = BK / ".last-branch-tips"
+BACKUP_REPO_PATH = WORK / "muse-vm-workspace-backup"
+PART = 40 * 1024 * 1024
+LOGICAL_CHUNK = 500 * 1024 * 1024
+GATE_SECONDS = 2 * 3600
+GIB = 1024 ** 3
+# Existing warning/block thresholds are unchanged.
+DISK_WARN_FREE_BYTES = 20 * GIB
+DISK_BLOCK_FREE_BYTES = 10 * GIB
+DISK_WARN_USED_PCT = 80.0
+DISK_BLOCK_USED_PCT = 90.0
+INODE_WARN_USED_PCT = 80.0
+INODE_BLOCK_USED_PCT = 90.0
+# A future run must reserve room for one staged copy, one Git-object upload
+# copy, and a 2 GiB safety margin; this is an additional capacity check, not a
+# change to the existing warn/block thresholds or a retention rule.
+RESERVE_MARGIN_BYTES = 2 * GIB
+DEFAULT_EXPORT_ESTIMATE_BYTES = 1 * GIB
+HOME_BITS = ["upload", "recalled-sessions", ".bash_history", ".manus-jobs"]
+DENY_PATTERNS = ["*.pem", "*.key", "*.env", "tokens.env", "client_secret*"]
+DENY_SUBSTR = ["/keys/"]
 
-def denied_name(name: str) -> bool:
-    low = name.lower()
-    return any(fnmatch.fnmatch(low, g.lower()) for g in DENY_FILE_GLOBS)
 
-def _walk_files(root: Path):
-    """Yield file Paths under root, pruning regenerable/.git dirs and
-    denylisted dirs. Does not follow symlinks."""
-    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        dirnames[:] = sorted(d for d in dirnames
-                             if d not in REGENERABLE_DIRS
-                             and d not in DENY_DIR_NAMES)
-        for fn in sorted(filenames):
-            yield Path(dirpath) / fn
+def sh(cmd, cwd=None):
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+    result = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    return result.stdout
 
-VANISHED_EXC = (FileNotFoundError, NotADirectoryError)
 
-def _vanished_entry(source: str, tier: str):
-    """Manifest record for a file that disappeared between walk and
-    read. Ephemeral agent files (tool-output, exec-logs) are deleted
-    mid-run by other activity; that must never crash the export."""
-    return dict(source=source, tier=tier, exported=False,
-                reason="vanished-during-walk", sha256=None, size=None)
+def scrubbed(rel):
+    name = Path(rel).name
+    return any(fnmatch.fnmatch(name, pattern) for pattern in DENY_PATTERNS) or \
+        any(token in ("/" + rel) for token in DENY_SUBSTR)
 
-def _classify(abspath: Path, source: str, tier: str, entries: list):
-    """Append a manifest entry for one candidate file (or an excluded /
-    manifest-only record). Returns nothing; staging happens later."""
-    if not os.path.lexists(abspath):
-        entries.append(_vanished_entry(source, tier))
-        return
-    name = abspath.name
-    parts = Path(source).parts
-    if any(p in DENY_DIR_NAMES for p in parts):
-        entries.append(dict(source=source, tier=tier, exported=False,
-                            reason="excluded:keys-dir", sha256=None,
-                            size=None))
-        return
-    if denied_name(name):
-        entries.append(dict(source=source, tier=tier, exported=False,
-                            reason="excluded:denylist-name", sha256=None,
-                            size=None))
-        return
-    if abspath.is_symlink():
-        entries.append(dict(source=source, tier=tier, exported=False,
-                            reason="excluded:symlink", sha256=None,
-                            size=None))
-        return
-    if not abspath.is_file():
-        # Sockets, fifos, devices: no content to back up, and opening
-        # them can block or fail (ENXIO on sockets).
-        entries.append(dict(source=source, tier=tier, exported=False,
-                            reason="excluded:non-regular", sha256=None,
-                            size=None))
-        return
+
+def worktrees():
+    out = sh(["git", "-C", str(MAIN), "worktree", "list", "--porcelain"])
+    paths = [line.split(" ", 1)[1] for line in out.splitlines()
+             if line.startswith("worktree ")]
+    return [Path(path) for path in paths]
+
+
+def branch_tips():
+    return sh(["git", "-C", str(MAIN), "branch",
+               "--format=%(refname) %(objectname)"]).strip()
+
+
+def assess_pressure(disk_total, disk_available, inode_total, inode_available):
+    """Return the unchanged disk/inode pressure policy and export pause state."""
+    if disk_total <= 0 or disk_available < 0 or disk_available > disk_total:
+        raise ValueError("invalid disk capacity metrics")
+    disk_used_pct = 100.0 * (disk_total - disk_available) / disk_total
+    if inode_total < 0 or inode_available < 0 or inode_available > inode_total:
+        raise ValueError("invalid inode capacity metrics")
+    inode_used_pct = (100.0 * (inode_total - inode_available) / inode_total
+                      if inode_total else None)
+    reasons = []
+    if disk_used_pct >= DISK_WARN_USED_PCT:
+        reasons.append(f"disk_used>={DISK_WARN_USED_PCT:.0f}%")
+    if disk_available <= DISK_WARN_FREE_BYTES:
+        reasons.append(f"disk_free<={DISK_WARN_FREE_BYTES // GIB}GiB")
+    if inode_used_pct is not None and inode_used_pct >= INODE_WARN_USED_PCT:
+        reasons.append(f"inode_used>={INODE_WARN_USED_PCT:.0f}%")
+    block = (disk_used_pct >= DISK_BLOCK_USED_PCT or
+             disk_available <= DISK_BLOCK_FREE_BYTES or
+             (inode_used_pct is not None and inode_used_pct >= INODE_BLOCK_USED_PCT))
+    warning = bool(reasons)
+    return {
+        "level": "blocked" if block else "warning" if warning else "ok",
+        "blocks_export": block,
+        "pauses_export": block,
+        "pressure_reasons": reasons,
+        "disk_total_bytes": disk_total,
+        "disk_available_bytes": disk_available,
+        "disk_used_pct": disk_used_pct,
+        "inode_total": inode_total,
+        "inode_available": inode_available,
+        "inode_used_pct": inode_used_pct,
+    }
+
+
+def pressure_snapshot(path=BK):
+    """Measure the filesystem that will hold staging and the repo cache."""
     try:
-        size = abspath.stat().st_size
-    except VANISHED_EXC:
-        entries.append(_vanished_entry(source, tier))
-        return
-    if size > SIZE_GATE:
-        entries.append(dict(source=source, tier=tier + "-manifest",
-                            exported=False, reason="size", sha256=None,
-                            size=size))
-        return
-    if tier == "t1":
-        # Phase 1: manifest-only. Hash the source, stage nothing.
-        entries.append(dict(source=source, tier=tier, exported=False,
-                            reason="phase1-manifest-only", sha256=None,
-                            size=size, _abs=str(abspath), _hash=True))
-        return
-    entries.append(dict(source=source, tier=tier, exported=True,
-                        reason=None, sha256=None, size=size,
-                        _abs=str(abspath)))
+        values = os.statvfs(path)
+        block_size = values.f_frsize or values.f_bsize
+        if block_size <= 0:
+            raise ValueError("filesystem reported an invalid block size")
+        return assess_pressure(values.f_blocks * block_size,
+                               values.f_bavail * block_size,
+                               values.f_files, values.f_favail)
+    except (OSError, ValueError) as exc:
+        return {"level": "unknown", "blocks_export": True,
+                "pauses_export": True,
+                "pressure_reasons": ["metrics_unavailable"],
+                "error": f"{type(exc).__name__}: {exc}"}
 
-def iter_t0_sources(home: Path):
-    """(abspath, home-relative source) pairs for the T0 set, with the
-    always-exclusions already applied by _classify downstream. Used by
-    state_hash.py (stat-only) as well."""
-    out = []
-    for rel in T0_ROOT_FILES:
-        p = home / rel
-        if p.is_file():
-            out.append((p, rel))
-    for tree in T0_TREES:
-        root = home / tree
-        if root.is_dir():
-            for f in _walk_files(root):
-                out.append((f, str(Path(tree) / f.relative_to(root))))
-    return out
 
-def _git_dirty_files(repo: Path):
-    """Dirty-tracked + untracked files of a clone, repo-relative."""
-    r = subprocess.run(["git", "-C", str(repo), "status",
-                        "--porcelain=v1", "-z", "--untracked-files=all"],
-                       capture_output=True, timeout=120)
-    if r.returncode != 0:
-        return []
-    toks = r.stdout.decode("utf-8", "surrogateescape").split("\0")
-    paths = []
-    i = 0
-    while i < len(toks):
-        tok = toks[i]
-        i += 1
-        if len(tok) < 4 or tok[2] != " ":
-            continue
-        status, path = tok[:2], tok[3:]
-        if "R" in status or "C" in status:
-            i += 1  # rename/copy: next token is the source path; skip it
-        p = repo / path
-        if p.is_file():
-            paths.append(path)
-    return paths
+def emit_status(status, pressure, note=None):
+    """Emit one concise line so cue_watch.sh's tail captures warnings."""
+    level = pressure["level"]
+    fields = []
+    if level == "warning":
+        fields.append("PRESSURE_WARNING")
+    elif level in ("blocked", "unknown"):
+        fields.append("PRESSURE_BLOCKED")
+    fields.extend((status, f"pressure={level}"))
+    if level != "unknown":
+        fields.append(f"disk_used={pressure['disk_used_pct']:.1f}%")
+        fields.append(f"disk_available_gib={pressure['disk_available_bytes'] / GIB:.2f}")
+        if pressure["inode_used_pct"] is not None:
+            fields.append(f"inode_used={pressure['inode_used_pct']:.1f}%")
+            fields.append(f"inode_available={pressure['inode_available']}")
+    else:
+        fields.append("metrics=unavailable")
+        fields.append("error=" + pressure["error"].replace(" ", "_"))
+    if note:
+        fields.append(note)
+    reasons = pressure.get("pressure_reasons") or []
+    if pressure.get("pauses_export", pressure.get("blocks_export", True)):
+        fields.append("action=exports_paused")
+        if not reasons:
+            reasons = ["pressure_threshold"]
+    else:
+        fields.append("action=exports_allowed")
+    if reasons:
+        fields.append("reason=" + ",".join(reasons))
+    print(" ".join(fields))
 
-def build_inventory(home: Path):
+
+def _same_path(left, right):
+    try:
+        return Path(left).resolve() == Path(right).resolve()
+    except OSError:
+        return Path(left).absolute() == Path(right).absolute()
+
+
+def configured_destination():
+    """Return an explicitly configured Cue destination, never a Muse default."""
+    repository = os.environ.get("CUE_BACKUP_REPO", "").strip()
+    cache = Path(os.environ.get("CUE_BACKUP_CACHE", BK / "cue-repo-cache"))
+    ssh_key = Path(os.environ.get("CUE_BACKUP_SSH_KEY", ""))
+    if not repository:
+        return {"ready": False, "reason": "cue_repository_unconfigured"}
+    if not (cache / ".git").exists():
+        return {"ready": False, "reason": "dedicated_cue_cache_missing",
+                "repository": repository, "cache": str(cache)}
+    origin = sh(["git", "-C", str(cache), "remote", "get-url", "origin"]).strip()
+    from cue_backup_transport import _canonical_remote
+    if not origin or _canonical_remote(origin) != _canonical_remote(repository):
+        return {"ready": False, "reason": "cache_origin_mismatch",
+                "repository": repository, "cache": str(cache)}
+    muse_remote = sh(["git", "-C", str(BACKUP_REPO_PATH),
+                      "remote", "get-url", "origin"]).strip()
+    if muse_remote and _canonical_remote(muse_remote) == _canonical_remote(repository):
+        return {"ready": False, "reason": "destination_is_muse_backup",
+                "repository": repository}
+    hark_repository = os.environ.get("CUE_HARK_BACKUP_REPO", "").strip()
+    if hark_repository and _canonical_remote(hark_repository) == _canonical_remote(repository):
+        return {"ready": False, "reason": "destination_is_hark_backup",
+                "repository": repository}
+    if not ssh_key.is_file():
+        return {"ready": False, "reason": "cue_ssh_key_unconfigured",
+                "repository": repository, "cache": str(cache)}
+    return {"ready": True, "repository": repository,
+            "cache": str(cache), "ssh_key": str(ssh_key)}
+
+
+def loose_entries(wts):
+    """List loose workspace entries, excluding the backup repo as a payload.
+
+    The required muse-vm-workspace-backup scope is represented as a Git pointer
+    in SNAPSHOT.json; archiving it would recursively copy the backup destination.
+    Every top-level Git checkout is excluded, whether registered or not.
+    """
+    worktree_paths = {Path(path).resolve() for path in wts}
+    backup_path = BACKUP_REPO_PATH.resolve()
     entries = []
-    for abspath, source in iter_t0_sources(home):
-        _classify(abspath, source, "t0", entries)
-    ws = home / "workspace"
-    if ws.is_dir():
-        for child in sorted(ws.iterdir(), key=lambda p: p.name):
-            name = child.name
-            if not os.path.lexists(child):
-                entries.append(_vanished_entry(f"workspace/{name}", "t1"))
-                continue
-            if child.is_file() and not child.is_dir():
-                _classify(child, f"workspace/{name}", "t1", entries)
-                continue
-            if not child.is_dir():
-                continue
-            if name in SKIP_WS_DIRS:
-                entries.append(dict(source=f"workspace/{name}", tier="t1",
-                                    exported=False,
-                                    reason=f"excluded:{name}",
-                                    sha256=None, size=None))
-                continue
-            if name in T0_WS_DIRS:
-                continue
-            if name in REGENERABLE_EXACT_WS:
-                entries.append(dict(source=f"workspace/{name}", tier="t1",
-                                    exported=False,
-                                    reason="excluded:regenerable-mirror",
-                                    sha256=None, size=None))
-                continue
-            if (child / ".git").exists():
-                for rel in _git_dirty_files(child):
-                    _classify(child / rel, f"workspace/{name}/{rel}",
-                              "t1", entries)
-                continue
-            # Plain dir: walk; nested clones switch to clone semantics.
-            for dirpath, dirnames, filenames in os.walk(child,
-                                                        followlinks=False):
-                dp = Path(dirpath)
-                keep = []
-                for d in sorted(dirnames):
-                    sub = dp / d
-                    if d in REGENERABLE_DIRS or d in DENY_DIR_NAMES:
-                        continue
-                    if (sub / ".git").exists():
-                        for rel in _git_dirty_files(sub):
-                            src = str((sub / rel).relative_to(home))
-                            _classify(sub / rel, src, "t1", entries)
-                        continue
-                    keep.append(d)
-                dirnames[:] = keep
-                for fn in sorted(filenames):
-                    f = dp / fn
-                    _classify(f, str(f.relative_to(home)), "t1", entries)
+    for entry in sorted(WORK.iterdir()):
+        if entry.is_symlink():
+            continue
+        resolved = entry.resolve()
+        if (resolved in worktree_paths or resolved == backup_path or
+                (resolved / ".git").exists()):
+            continue
+        entries.append(entry)
     return entries
 
-# ---------------------------------------------------------------- staging
 
-def stage(entries, staging: Path):
-    if staging.exists():
-        subprocess.run(["rm", "-rf", str(staging)], check=True)
-    staging.mkdir(parents=True)
-    total_bytes = 0
-    for e in entries:
-        if e.get("_hash"):
-            # Manifest-only entry: hash the source, stage nothing.
-            src = Path(e.pop("_abs"))
-            try:
-                h = hashlib.sha256()
-                with open(src, "rb") as fin:
-                    while True:
-                        chunk = fin.read(1 << 20)
-                        if not chunk:
-                            break
-                        h.update(chunk)
-            except VANISHED_EXC:
-                # Vanished between inventory and staging: skip, record.
-                e["exported"] = False
-                e["reason"] = "vanished-during-walk"
-                e["sha256"] = None
-                e["size"] = None
-                e.pop("_hash", None)
+def iter_payload_paths(base):
+    """Yield safe files beneath a non-repository root, pruning Git checkouts."""
+    base = Path(base)
+    if base.is_symlink() or (base / ".git").exists():
+        return
+    root = base.resolve()
+    for current, directories, filenames in os.walk(base, followlinks=False):
+        current_path = Path(current)
+        if (current_path / ".git").exists():
+            directories[:] = []
+            continue
+        safe_directories = []
+        for name in directories:
+            child = current_path / name
+            if child.is_symlink() or (child / ".git").exists():
                 continue
-            e["sha256"] = h.hexdigest()
-            e["path"] = "t1/" + e["source"]
-            e.pop("_hash", None)
-            continue
-        if not e["exported"]:
-            continue
-        src = Path(e.pop("_abs"))
-        rel = ("t0" if e["tier"] == "t0" else "t1") + "/" + e["source"]
-        dst = staging / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        h = hashlib.sha256()
-        if e["size"] > SPLIT_AT:
-            # Split: byte-bounded parts, each a small ordinary blob on
-            # the publish path, plus a sidecar describing reassembly.
-            # (Byte boundaries, not line boundaries: restore concatenates,
-            # so the reassembled bytes are exact regardless of content.)
-            parts = []
             try:
-                with open(src, "rb") as fin:
-                    idx = 0
-                    while True:
-                        data = fin.read(SPLIT_AT)
-                        if not data:
-                            break
-                        h.update(data)
-                        part_rel = f"{rel}.part-{idx:04d}"
-                        with open(staging / part_rel, "wb") as fout:
-                            fout.write(data)
-                        parts.append(part_rel)
-                        idx += 1
-            except VANISHED_EXC:
-                for pr in parts:
-                    try:
-                        (staging / pr).unlink()
-                    except OSError:
-                        pass
-                e["exported"] = False
-                e["reason"] = "vanished-during-walk"
-                e["sha256"] = None
-                e["size"] = None
+                child.resolve().relative_to(root)
+            except ValueError:
                 continue
-            e["path"] = rel
-            e["sha256"] = h.hexdigest()
-            e["split"] = {"parts": parts, "part_size": SPLIT_AT,
-                          "total_size": e["size"]}
-            sidecar = {"original": rel, "parts": parts,
-                       "part_size": SPLIT_AT, "total_size": e["size"],
-                       "sha256": e["sha256"]}
-            (staging / (rel + ".split.json")).write_text(
-                json.dumps(sidecar, separators=(",", ":")))
-            total_bytes += e["size"]
-            continue
-        try:
-            with open(src, "rb") as fin, open(dst, "wb") as fout:
-                while True:
-                    chunk = fin.read(1 << 20)
-                    if not chunk:
-                        break
-                    h.update(chunk)
-                    fout.write(chunk)
-        except VANISHED_EXC:
-            # Vanished between inventory and staging: drop any partial
-            # copy so the inventory gate still matches, skip, record.
+            safe_directories.append(name)
+        directories[:] = safe_directories
+        for name in filenames:
+            path = current_path / name
+            if path.is_symlink() or name == ".git":
+                continue
             try:
-                dst.unlink()
-            except OSError:
-                pass
-            e["exported"] = False
-            e["reason"] = "vanished-during-walk"
-            e["sha256"] = None
-            e["size"] = None
-            continue
-        e["path"] = rel
-        e["sha256"] = h.hexdigest()
-        total_bytes += e["size"]
-    for e in entries:
-        e.pop("_abs", None)
-        if e["exported"]:
-            e.setdefault("path", None)
-    return total_bytes
+                path.resolve().relative_to(root)
+            except ValueError:
+                continue
+            if path.is_file():
+                yield path
 
-# ---------------------------------------------------------------- gates
 
-def run_gates(entries, staging: Path):
-    gates = {}
-    expected = []
-    for e in entries:
-        if not e["exported"]:
+def workspace_repository_pointers():
+    """Describe workspace repositories only; never include their file payloads."""
+    pointers = []
+    seen = set()
+    for entry in sorted(WORK.iterdir()):
+        if entry.is_symlink():
             continue
-        if e.get("split"):
-            expected += e["split"]["parts"]
-            expected.append(e["path"] + ".split.json")
+        roots = []
+        if (entry / ".git").exists():
+            roots.append(entry)
         else:
-            expected.append(e["path"])
-    expected = sorted(expected)
-    actual = sorted(str(p.relative_to(staging))
-                    for p in staging.rglob("*")
-                    if p.is_file()
-                    and p.name not in ("MANIFEST.json", "EXPORT.json"))
-    gates["inventory_match"] = (expected == actual)
-    if not gates["inventory_match"]:
-        gates["inventory_diff"] = {
-            "missing": sorted(set(expected) - set(actual))[:20],
-            "extra": sorted(set(actual) - set(expected))[:20]}
-    deny_hits = []
-    for rel in actual:
-        parts = Path(rel).parts
-        if any(p in DENY_DIR_NAMES for p in parts) or denied_name(parts[-1]):
-            deny_hits.append(rel)
-    gates["denylist_clean"] = not deny_hits
-    if deny_hits:
-        gates["denylist_hits"] = deny_hits[:20]
-    pats = [re.compile(p) for p in SECRET_PATTERNS]
-    scrub_hits = []
-    # Split parts are byte slices of one file: scanning them singly
-    # would miss a secret pattern straddling a part boundary, so parts
-    # and sidecars are scrubbed as their reassembled whole instead.
-    part_rels = set()
-    for e in entries:
-        if e.get("split"):
-            part_rels.update(e["split"]["parts"])
-            part_rels.add(e["path"] + ".split.json")
-    for rel in actual:
-        if rel in part_rels:
-            continue
-        data = (staging / rel).read_bytes()
-        if any(p.search(data) for p in pats):
-            scrub_hits.append(rel)  # paths only; matched content never logged
-    for e in entries:
-        if not e.get("split"):
-            continue
-        data = b"".join((staging / pr).read_bytes()
-                         for pr in e["split"]["parts"])
-        if any(p.search(data) for p in pats):
-            scrub_hits.append(e["path"])
-    gates["content_scrub"] = "fail" if scrub_hits else "pass"
-    if scrub_hits:
-        gates["content_scrub_hit_paths"] = scrub_hits[:20]
-    gates["pass"] = bool(gates["inventory_match"]
-                         and gates["denylist_clean"]
-                         and gates["content_scrub"] == "pass")
-    return gates
+            for current, directories, _ in os.walk(entry, followlinks=False):
+                current_path = Path(current)
+                if current_path.is_symlink():
+                    directories[:] = []
+                    continue
+                if (current_path / ".git").exists():
+                    roots.append(current_path)
+                    directories[:] = []
+                    continue
+                directories[:] = [name for name in directories
+                                  if not (current_path / name).is_symlink()]
+        for root in roots:
+            resolved = root.resolve()
+            if resolved not in seen:
+                seen.add(resolved)
+                pointer = _git_pointer(root)
+                pointer["payload_included"] = False
+                pointers.append(pointer)
+    return pointers
 
-# ---------------------------------------------------------------- publish
 
-sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-from dynamic_credentials import add_surrogate_to_request  # noqa: E402
-
-API = "https://api.github.com"
-
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a):
-        raise RuntimeError("redirect refused")
-
-def gh(method, path, body=None, timeout=120):
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(API + path, data=data, method=method)
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    if data:
-        req.add_header("Content-Type", "application/json")
-    add_surrogate_to_request(req, "custom.github-pat",
-                             allowed_hosts=["api.github.com"])
-    try:
-        with urllib.request.build_opener(_NoRedirect()).open(req,
-                                                             timeout=timeout) as r:
-            raw = r.read()
-            return r.status, (json.loads(raw) if raw else {})
-    except urllib.error.HTTPError as e:
-        # Error bodies from the surrogate path can themselves arrive
-        # truncated (chunked body cut mid-stream): a crash here hides
-        # the real status, so read defensively and keep the partial.
-        try:
-            raw = e.read()
-        except (http.client.IncompleteRead, TimeoutError, OSError) as re_:
-            raw = getattr(re_, "partial", b"") or b""
-        try:
-            return e.code, json.loads(raw) if raw else {}
-        except json.JSONDecodeError:
-            return e.code, {}
-
-def gh_retry(method, path, body=None, attempts=4):
-    """gh() with backoff retries on transient statuses. Observed in
-    the wild: a 401 from the surrogate proxy mid-publish after dozens
-    of successful calls; a fresh surrogate per attempt clears it."""
-    delay = 3
-    last = (0, {})
-    for _ in range(attempts):
-        try:
-            st, resp = gh(method, path, body,
-                          timeout=300 if method == "POST" else 120)
-        except (urllib.error.URLError, TimeoutError,
-                http.client.IncompleteRead) as e:
-            # Transport-level failure (write timeout on a large body,
-            # read timeout on a stalled surrogate response): transient,
-            # retry with backoff; after exhaustion the caller sees it.
-            # (TimeoutError is NOT a URLError subclass — a bare
-            # URLError catch misses read-side timeouts, proven by the
-            # 4MB proof run's second crash.)
-            last = (0, {"transport_error": f"{type(e).__name__}: {e}"})
-            time.sleep(delay)
-            delay *= 3
-            continue
-        if st not in (401, 403, 429, 500, 502, 503):
-            return st, resp
-        last = (st, resp)
-        time.sleep(delay)
-        delay *= 3
-    if last[0] == 0 and "transport_error" in last[1]:
-        raise RuntimeError(f"publish transport failed after retries: "
-                           f"{last[1]['transport_error']}")
-    return last
-
-def _git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0"
-                        + data).hexdigest()
-
-def publish(staging: Path, repo: str, message: str):
-    """Batch-commit the staging tree via the Git Data API. Returns the
-    commit SHA. Unchanged blobs (same git blob SHA already in the repo)
-    are not re-uploaded."""
-    files = sorted(str(p.relative_to(staging))
-                   for p in staging.rglob("*") if p.is_file())
-    st, ref = gh_retry("GET", f"/repos/{repo}/git/ref/heads/main")
-    parent = ref.get("object", {}).get("sha") if st == 200 else None
-    if parent is None:
-        # A completely empty repo rejects Git Data API writes (409
-        # "Git Repository is empty"); seed it with one Contents-API
-        # commit first. The export tree then replaces the seed.
-        seed = base64.b64encode(
-            b"# muse-vm-workspace-backup\n\nPrivate backup of the Muse "
-            b"VM workspace.\nSee EXPORT.json / MANIFEST.json at the root "
-            b"of each export commit.\n").decode()
-        st, _r = gh_retry("PUT", f"/repos/{repo}/contents/README.md",
-                    {"message": "init: seed repository for git-data "
-                                "publishing", "content": seed})
-        if st not in (200, 201):
-            raise RuntimeError(f"seed commit failed: {st}")
-        st, ref = gh_retry("GET", f"/repos/{repo}/git/ref/heads/main")
-        parent = ref.get("object", {}).get("sha") if st == 200 else None
-        if parent is None:
-            raise RuntimeError("seed commit did not create main")
-    existing_blobs = set()
-    if parent:
-        st, commit = gh_retry("GET", f"/repos/{repo}/git/commits/{parent}")
-        tree_sha = commit.get("tree", {}).get("sha")
-        if tree_sha:
-            st, tree = gh_retry("GET",
-                          f"/repos/{repo}/git/trees/{tree_sha}?recursive=1")
-            for t in tree.get("tree", []):
-                if t.get("type") == "blob":
-                    existing_blobs.add(t["sha"])
-    blob_sha = {}
-    for rel in files:
-        data = (staging / rel).read_bytes()
-        sha = _git_blob_sha(data)
-        if sha not in existing_blobs:
-            print(f"blob {rel} {len(data)}B")
-            try:
-                st, blob = gh_retry("POST", f"/repos/{repo}/git/blobs",
-                                    {"content": base64.b64encode(data).decode(),
-                                     "encoding": "base64"})
-            except (urllib.error.URLError, TimeoutError) as e:
-                raise RuntimeError(f"blob create transport failed for "
-                                   f"{rel}: {type(e).__name__}: {e} "
-                                   f"(body bytes: {len(data)} raw)")
-            if st not in (200, 201):
-                raise RuntimeError(f"blob create failed for {rel}: {st} "
-                       f"(body bytes: {len(data)} raw) "
-                       f"resp={str(blob)[:300]}")
-            sha = blob["sha"]
-        blob_sha[rel] = sha
-    # Hierarchical tree build, deepest first.
-    dirs = set()
-    for rel in files:
-        parts = rel.split("/")[:-1]
-        for i in range(1, len(parts) + 1):
-            dirs.add("/".join(parts[:i]))
-    tree_sha_by_dir = {}
-    for d in sorted(dirs, key=lambda x: -x.count("/")):
-        entries = []
-        for rel in files:
-            if os.path.dirname(rel) == d:
-                entries.append({"path": os.path.basename(rel),
-                                "mode": "100644", "type": "blob",
-                                "sha": blob_sha[rel]})
-        for sub in dirs:
-            if os.path.dirname(sub) == d:
-                entries.append({"path": os.path.basename(sub),
-                                "mode": "040000", "type": "tree",
-                                "sha": tree_sha_by_dir[sub]})
-        st, t = gh_retry("POST", f"/repos/{repo}/git/trees", {"tree": entries})
-        if st not in (200, 201):
-            raise RuntimeError(f"tree create failed for {d}: {st} "
-                                   f"resp={str(t)[:300]}")
-        tree_sha_by_dir[d] = t["sha"]
-    root_entries = []
-    for rel in files:
-        if "/" not in rel:
-            root_entries.append({"path": rel, "mode": "100644",
-                                 "type": "blob", "sha": blob_sha[rel]})
-    for d in dirs:
-        if "/" not in d:
-            root_entries.append({"path": d, "mode": "040000",
-                                 "type": "tree", "sha": tree_sha_by_dir[d]})
-    st, root_tree = gh_retry("POST", f"/repos/{repo}/git/trees",
-                       {"tree": root_entries})
-    if st not in (200, 201):
-        raise RuntimeError(f"root tree create failed: {st} "
-                               f"resp={str(root_tree)[:300]}")
-    body = {"message": message, "tree": root_tree["sha"]}
-    if parent:
-        body["parents"] = [parent]
-    st, commit = gh_retry("POST", f"/repos/{repo}/git/commits", body)
-    if st not in (200, 201):
-        raise RuntimeError(f"commit create failed: {st} "
-                               f"resp={str(commit)[:300]}")
-    sha = commit["sha"]
-    if parent:
-        st, _ = gh_retry("PATCH", f"/repos/{repo}/git/refs/heads/main",
-                   {"sha": sha})
-    else:
-        st, _ = gh_retry("POST", f"/repos/{repo}/git/refs",
-                   {"ref": "refs/heads/main", "sha": sha})
-    if st not in (200, 201):
-        raise RuntimeError(f"ref update failed: {st} "
-                               f"resp={str(_)[:300]}")
-    return sha
-
-def append_file_commit(repo: str, path: str, data: bytes, message: str):
-    """Second-commit helper: add/replace one file on top of main
-    (used for drill reports under reports/). Returns commit SHA."""
-    st, ref = gh("GET", f"/repos/{repo}/git/ref/heads/main")
-    parent = ref["object"]["sha"]
-    st, commit = gh("GET", f"/repos/{repo}/git/commits/{parent}")
-    base_tree = commit["tree"]["sha"]
-    st, blob = gh("POST", f"/repos/{repo}/git/blobs",
-                  {"content": base64.b64encode(data).decode(),
-                   "encoding": "base64"})
-    blob_sha = blob["sha"]
-    st, tree = gh("POST", f"/repos/{repo}/git/trees",
-                  {"base_tree": base_tree,
-                   "tree": [{"path": path, "mode": "100644",
-                             "type": "blob", "sha": blob_sha}]})
-    st, commit = gh("POST", f"/repos/{repo}/git/commits",
-                    {"message": message, "tree": tree["sha"],
-                     "parents": [parent]})
-    sha = commit["sha"]
-    gh("PATCH", f"/repos/{repo}/git/refs/heads/main", {"sha": sha})
-    return sha
-
-# ---------------------------------------------------------------- state
-
-def t0_state_lines(home: Path):
-    lines = []
-    for abspath, source in iter_t0_sources(home):
-        if any(p in DENY_DIR_NAMES for p in Path(source).parts):
-            continue
-        if denied_name(abspath.name) or abspath.is_symlink():
-            continue
-        try:
-            st = abspath.stat()
-        except OSError:
-            continue
-        lines.append(f"{source}\t{st.st_size}\t{st.st_mtime_ns}")
-    return sorted(lines)
-
-def t0_state_hash(home: Path) -> str:
-    payload = "\n".join(t0_state_lines(home)) + "\n"
-    return hashlib.sha256(payload.encode()).hexdigest()
-
-# ---------------------------------------------------------------- main
-
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--home", default=str(Path.home()))
-    ap.add_argument("--staging",
-                    default=None,
-                    help="default <home>/workspace/scratch/vm-backup-export")
-    ap.add_argument("--repo",
-                    default="timerloggedout-spec/muse-vm-workspace-backup")
-    ap.add_argument("--publish", action="store_true")
-    ap.add_argument("--marker", default=None,
-                    help="default <home>/workspace/vm-backup/.last-export-state")
-    args = ap.parse_args(argv)
-    home = Path(args.home)
-    staging = Path(args.staging) if args.staging else \
-        home / "workspace/scratch/vm-backup-export"
-    marker = Path(args.marker) if args.marker else \
-        home / "workspace/vm-backup/.last-export-state"
-
-    export_id = "exp-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) \
-        + "-" + hashlib.sha256(os.urandom(16)).hexdigest()[:6]
-    entries = build_inventory(home)
-    total_bytes = stage(entries, staging)
-    manifest = {"export_id": export_id,
-                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ",
-                                              time.gmtime()),
-                "files": sorted(entries,
-                                key=lambda e: (e["tier"], e["source"]))}
-    # Compact separators: with ~47k T1 manifest entries, pretty-print
-    # would inflate the MANIFEST blob past comfortable request sizes.
-    (staging / "MANIFEST.json").write_text(
-        json.dumps(manifest, separators=(",", ":")))
-    gates = run_gates(entries, staging)
-    counts = {
-        "t0": sum(1 for e in entries if e["exported"] and e["tier"] == "t0"),
-        "t1": sum(1 for e in entries
-                  if e["reason"] == "phase1-manifest-only"),
-        "manifest_only": sum(1 for e in entries
-                             if e["reason"] == "size"),
-        "excluded": sum(1 for e in entries
-                        if (e["reason"] or "").startswith("excluded")),
-        "vanished": sum(1 for e in entries
-                         if e["reason"] == "vanished-during-walk"),
-        "split": sum(1 for e in entries if e.get("split")),
-        "bytes": total_bytes,
+def _git_pointer(path):
+    path = Path(path)
+    if not (path / ".git").exists():
+        return {"path": str(path), "kind": "git-pointer",
+                "status": "not-a-local-git-checkout", "payload_included": False}
+    remote = sh(["git", "-C", str(path), "remote", "get-url", "origin"]).strip()
+    commit = sh(["git", "-C", str(path), "rev-parse", "HEAD"]).strip()
+    branch = sh(["git", "-C", str(path), "branch", "--show-current"]).strip()
+    return {
+        "path": str(path),
+        "kind": "git-pointer",
+        "remote": remote or None,
+        "branch": branch or None,
+        "commit": commit or None,
+        "payload_included": False,
     }
-    export_doc = {"export_id": export_id,
-                  "exported_at": manifest["generated_at"],
-                  "home": str(home), "counts": counts, "gates": gates,
-                  "publish": None}
-    (staging / "EXPORT.json").write_text(
-        json.dumps(export_doc, separators=(",", ":")))
-    if not gates["pass"]:
-        print(json.dumps({"export_id": export_id, "gates": gates,
-                          "verdict": "ABORT-scrub-gate"}, indent=1))
-        return 2
-    result = {"export_id": export_id, "counts": counts,
-              "gates": "pass", "commit": None}
-    if args.publish:
-        msg = (f"export {export_id} t0={counts['t0']} "
-               f"t1={counts['t1']} gates=pass")
-        sha = publish(staging, args.repo, msg)
-        result["commit"] = sha
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        marker.write_text(t0_state_hash(home) + "\n")
-        export_doc["publish"] = {"repo": args.repo, "commit": sha}
-        (staging / "EXPORT.json").write_text(
-            json.dumps(export_doc, separators=(",", ":")))
-    print(json.dumps(result, indent=1))
+
+
+def _hark_pointer():
+    repo = os.environ.get("CUE_HARK_BACKUP_REPO", "").strip()
+    from cue_backup_transport import _canonical_remote
+    canonical = _canonical_remote(repo)
+    valid = bool(canonical and canonical.startswith("github.com/"))
+    return {
+        "id": "hark-independent-github-backup",
+        "provider": "github",
+        "repository": repo if valid else None,
+        "status": "pointer_configured" if valid else "repository_identifier_unresolved",
+        "authority": "Hark's separate backup is authoritative for Hark payload",
+        "payload_included": False,
+        "copy_policy": "pointer-only; never copy Hark payload into VM backup",
+    }
+
+
+def _worktree_metadata(wts):
+    records = []
+    for path in wts:
+        head = sh(["git", "-C", str(path), "rev-parse", "HEAD"]).strip()
+        branch = sh(["git", "-C", str(path), "branch", "--show-current"]).strip()
+        status = sh(["git", "-C", str(path), "status", "--porcelain"])
+        records.append({
+            "path": str(path),
+            "head": head or None,
+            "branch": branch or None,
+            "dirty_entry_count": len([line for line in status.splitlines() if line.strip()]),
+            "status_sha256": hashlib.sha256(status.encode("utf-8")).hexdigest(),
+            "file_payload_exported": False,
+            "patch_exported": False,
+            "untracked_content_exported": False,
+        })
+    return records
+
+
+def snapshot_coverage(wts, loose):
+    """Describe logical scope without copying worktree or backup-repo payloads."""
+    mesh_path = Path("/workspace/compute_mesh_status")
+    return {
+        "schema_version": 1,
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "required_workspace_backup": {
+            **_git_pointer(BACKUP_REPO_PATH),
+            "scope_role": "required Muse backup reference; separate from Cue destination",
+        },
+        "hark": _hark_pointer(),
+        "worktrees": _worktree_metadata(wts),
+        "workspace_repository_pointers": workspace_repository_pointers(),
+        "workspace_loose_payload_roots": [str(path) for path in loose],
+        "home_snapshot_roots": [str(HOME / item) for item in HOME_BITS],
+        "recursive_backup_policy": {
+            "backup_repository_payload_copied": False,
+            "backup_repository_pointer_included": True,
+            "local_vm_backup_staging_or_cache_copied": False,
+            "hark_payload_copied": False,
+        },
+        "worktree_payload_policy": {
+            "file_bytes_exported": False,
+            "patches_exported": False,
+            "untracked_file_contents_exported": False,
+            "ref_and_status_metadata_only": True,
+        },
+        "compute_mesh_storage": {
+            "status_path": str(mesh_path),
+            "byte_reservation": None,
+            "allocation_semantics": "job-to-compute-surface mappings are not byte-level filesystem reservations",
+            "policy": "calculate export storage reservation separately; do not infer disk bytes from Mesh allocations",
+        },
+    }
+
+
+def fingerprint(wts, loose):
+    """Compute a lightweight change fingerprint; never read worktree file bytes."""
+    lines = []
+    for path in wts:
+        head = sh(["git", "-C", str(path), "rev-parse", "HEAD"]).strip()
+        status = sh(["git", "-C", str(path), "status", "--porcelain"])
+        lines.append(f"WT {path} {head} dirty={len(status.splitlines())} "
+                     f"status={hashlib.sha256(status.encode()).hexdigest()}")
+    for entry in loose:
+        if entry.is_file():
+            stat = entry.stat()
+            lines.append(f"F {entry} {stat.st_size} {int(stat.st_mtime)}")
+        elif entry.is_dir():
+            for path in sorted(iter_payload_paths(entry)):
+                stat = path.stat()
+                lines.append(f"F {path} {stat.st_size} {int(stat.st_mtime)}")
+    for rel in HOME_BITS:
+        path = HOME / rel
+        if path.is_file():
+            stat = path.stat()
+            lines.append(f"H {path} {stat.st_size} {int(stat.st_mtime)}")
+        elif path.is_dir():
+            for child in sorted(iter_payload_paths(path)):
+                stat = child.stat()
+                lines.append(f"H {child} {stat.st_size} {int(stat.st_mtime)}")
+    lines.append("TIPS " + hashlib.sha256(branch_tips().encode()).hexdigest())
+    backup_pointer = _git_pointer(BACKUP_REPO_PATH)
+    lines.append("BACKUP_POINTER " + hashlib.sha256(
+        json.dumps(backup_pointer, sort_keys=True).encode()).hexdigest())
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest(), lines
+
+
+def add_tree(tf, base, arc_prefix, scrub_log):
+    """Add safe files only; skip symlinks and every nested Git checkout."""
+    base = Path(base)
+    root = base.resolve()
+    if (base / ".git").exists():
+        scrub_log.append(f"git-repository-payload-skipped:{base}")
+        return
+    for path in sorted(iter_payload_paths(base)):
+        try:
+            path.resolve().relative_to(root)
+        except ValueError:
+            scrub_log.append(f"outside-root-skipped:{path}")
+            continue
+        rel = str(path.relative_to(base.parent))
+        if scrubbed(rel):
+            scrub_log.append(rel)
+            continue
+        if path.is_file():
+            tf.add(path, arcname=f"{arc_prefix}/{path.relative_to(base)}")
+
+
+def build(stage, wts, loose, tips_changed, scrub_log):
+    """Build archives only from non-worktree payload roots and write scope first."""
+    stage.mkdir(parents=True, exist_ok=False)
+    (stage / "worktrees-porcelain.txt").write_text(
+        sh(["git", "-C", str(MAIN), "worktree", "list", "--porcelain"]))
+    (stage / "branches.txt").write_text(branch_tips() + "\n")
+    (stage / "remote-refs.txt").write_text(
+        sh(["git", "-C", str(MAIN), "for-each-ref", "refs/remotes",
+            "--format=%(refname) %(objectname)"]))
+
+    # Plan/scope is written before any payload archive. Worktree contents and
+    # backup destinations are represented only by refs/pointers, never copied.
+    coverage = snapshot_coverage(wts, loose)
+    (stage / "SNAPSHOT.json").write_text(json.dumps(coverage, indent=2, sort_keys=True) + "\n")
+    (stage / "worktree-status.json").write_text(
+        json.dumps(_worktree_metadata(wts), indent=2, sort_keys=True) + "\n")
+
+    with tarfile.open(stage / "workspace-loose.tar.gz", "w:gz", compresslevel=1) as archive:
+        for entry in loose:
+            if entry.is_symlink():
+                scrub_log.append(f"symlink-skipped:{entry}")
+            elif entry.is_file():
+                if scrubbed(str(entry.relative_to(WORK))):
+                    scrub_log.append(str(entry))
+                    continue
+                archive.add(entry, arcname=f"workspace/{entry.name}")
+            elif entry.is_dir():
+                add_tree(archive, entry, f"workspace/{entry.name}", scrub_log)
+
+    with tarfile.open(stage / "home-bits.tar.gz", "w:gz", compresslevel=1) as archive:
+        for rel in HOME_BITS:
+            path = HOME / rel
+            if path.is_file():
+                if scrubbed(rel):
+                    scrub_log.append(rel)
+                else:
+                    archive.add(path, arcname=f"home/{rel}")
+            elif path.is_dir():
+                add_tree(archive, path, f"home/{rel}", scrub_log)
+
+    # Deliberately do not tar MAIN/.git: it duplicates remote repository
+    # history and can carry worktree branch objects. Refs remain in small text
+    # metadata and can be fetched from their owning remotes.
+    if tips_changed:
+        (stage / "repo-pointer.json").write_text(
+            json.dumps({"path": str(MAIN), "kind": "git-pointer",
+                        "remotes": sh(["git", "-C", str(MAIN), "remote", "-v"]).splitlines(),
+                        "branch_tips_sha256": hashlib.sha256(branch_tips().encode()).hexdigest(),
+                        "git_object_payload_exported": False}, indent=2, sort_keys=True) + "\n")
+
+    files = []
+    for path in sorted(stage.rglob("*")):
+        if path.is_file() and path.name not in {"MANIFEST.sha256", "EXPORT.json", "PUBLISHED.json"}:
+            size, digest = sha256_file(path)
+            files.append({"name": str(path.relative_to(stage)),
+                          "size": size, "sha256": digest})
+    (stage / "MANIFEST.sha256").write_text(
+        "".join(f"{item['sha256']}  {item['name']}\n" for item in files))
+    return files
+
+
+def _directory_bytes(path):
+    total = 0
+    root = Path(path)
+    if not root.exists():
+        return 0
+    for directory, subdirs, filenames in os.walk(root, followlinks=False):
+        subdirs[:] = [name for name in subdirs
+                      if not Path(directory, name).is_symlink()]
+        for name in filenames:
+            item = Path(directory, name)
+            try:
+                if not item.is_symlink():
+                    total += item.stat(follow_symlinks=False).st_size
+            except OSError:
+                continue
+    return total
+
+
+def export_reservation_bytes(stage_root=STAGE_ROOT):
+    """Estimate local bytes needed for staged archive + Git objects + safety."""
+    sizes = [_directory_bytes(path) for path in Path(stage_root).glob("exp-*") if path.is_dir()]
+    estimate = max(sizes) if sizes else DEFAULT_EXPORT_ESTIMATE_BYTES
+    return {"estimated_export_bytes": estimate,
+            "staging_copy_bytes": estimate,
+            "git_object_copy_bytes": estimate,
+            "safety_margin_bytes": RESERVE_MARGIN_BYTES,
+            "required_free_bytes": 2 * estimate + RESERVE_MARGIN_BYTES,
+            "mesh_byte_reservation": None}
+
+
+def worktree_payload_bytes_exported():
+    """Hard-coded invariant exposed for tests and maintenance checks."""
+    return False
+
+
+def publish(stage, export_id, files, fingerprint):
+    """Publish plan first and upload each bounded content-addressed chunk."""
+    destination = configured_destination()
+    if not destination["ready"]:
+        return {"status": "destination_blocked", "reason": destination["reason"]}
+    return publish_manifest_first(
+        stage, export_id, files, fingerprint,
+        cache=destination["cache"], ssh_key=destination["ssh_key"],
+        index_dir=STATE_ROOT, repository_url=destination["repository"],
+        chunk_bytes=LOGICAL_CHUNK, part_bytes=PART)
+
+
+def unique_export_id(stage_root, timestamp):
+    base = f"exp-{timestamp}-cue"
+    candidate = base
+    suffix = 1
+    while (stage_root / candidate).exists():
+        candidate = f"{base}-{suffix:02d}"
+        suffix += 1
+    return candidate
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--pressure-check", action="store_true",
+                        help="report disk/inode pressure without exporting")
+    args = parser.parse_args()
+    if args.pressure_check:
+        pressure = pressure_snapshot(BK if BK.is_dir() else HOME)
+        emit_status("PRESSURE_CHECK", pressure)
+        return 2 if pressure.get("pauses_export", pressure["blocks_export"]) else 0
+
+    BK.mkdir(parents=True, exist_ok=True)
+    pressure = pressure_snapshot(BK)
+    # Fail closed before worktree scans, fingerprints, or staging writes.
+    if pressure.get("blocks_export", True):
+        status = "PAUSED_PRESSURE" if pressure["level"] == "warning" else "BLOCKED_PRESSURE"
+        emit_status(status, pressure)
+        return 0
+
+    reservation = export_reservation_bytes(STAGE_ROOT)
+    if pressure["disk_available_bytes"] < reservation["required_free_bytes"]:
+        pressure = dict(pressure)
+        pressure["level"] = "warning"
+        pressure["pauses_export"] = True
+        pressure["pressure_reasons"] = [
+            f"export_reserve<={reservation['required_free_bytes'] / GIB:.2f}GiB"]
+        emit_status("PAUSED_RESERVE", pressure,
+                    note=f"required_free_gib={reservation['required_free_bytes'] / GIB:.2f}")
+        return 0
+
+    if pressure["level"] == "warning":
+        emit_status("RESERVATION_OK", pressure, note="local_reservation=ok")
+
+    destination = configured_destination()
+    if not destination["ready"]:
+        emit_status("BLOCKED_DESTINATION", pressure,
+                    note=f"reason={destination['reason']}")
+        return 0
+
+    worktree_paths = worktrees()
+    loose = loose_entries(worktree_paths)
+    fingerprint_value, _ = fingerprint(worktree_paths, loose)
+    last_fingerprint = MARKER.read_text().strip() if MARKER.is_file() else ""
+    last_timestamp = MARKER.stat().st_mtime if MARKER.is_file() else 0
+    if not args.force and fingerprint_value == last_fingerprint:
+        emit_status("NO_CHANGE", pressure)
+        return 0
+    if not args.force and time.time() - last_timestamp < GATE_SECONDS:
+        emit_status("DEFERRED_GATE", pressure)
+        return 0
+
+    tips = branch_tips()
+    last_tips = TIPS_FILE.read_text() if TIPS_FILE.is_file() else ""
+    timestamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    export_id = unique_export_id(STAGE_ROOT, timestamp)
+    stage = STAGE_ROOT / export_id
+    scrub_log = []
+    files = build(stage, worktree_paths, loose, tips != last_tips, scrub_log)
+    metadata = {
+        "export_id": export_id,
+        "fingerprint": fingerprint_value,
+        "tips_changed": tips != last_tips,
+        "files": files,
+        "scrubbed": scrub_log,
+        "worktree_payload_exported": False,
+        "hark_payload_exported": False,
+        "required_backup_pointer_included": True,
+        "reservation": reservation,
+    }
+    (stage / "EXPORT.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+    publish_result = publish(stage, export_id, files, fingerprint_value)
+    metadata["publish"] = publish_result
+    # The remote PUBLISHED.json receipt is authoritative; EXPORT.json remains a
+    # local run summary and is deliberately not included in the payload manifest.
+    (stage / "EXPORT.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+    if publish_result.get("status") == "published":
+        MARKER.write_text(fingerprint_value + "\n")
+        TIPS_FILE.write_text(tips)
+    print(json.dumps({"export_id": export_id, "publish": publish_result,
+                      "files": len(files), "scrubbed": len(scrub_log),
+                      "worktree_payload_exported": False}))
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

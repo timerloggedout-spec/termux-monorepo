@@ -129,3 +129,20 @@ This lane records concepts, audience/register-specific labels, evidence sources,
 - Research source ledger: [`nomenclature-matrix/RESEARCH-SOURCES.md`](./nomenclature-matrix/RESEARCH-SOURCES.md).
 - Candidate seed expanded with lexical-label, controlled-vocabulary, colloquial-to-formal mapping, and near-synonymy concepts; sources include W3C SKOS, Wolfram, DARIAH-Campus, Getty, Europe PMC/BioHackrXiv, and scholarly mapping research.
 - Label and mapping semantics remain separate. Wikipedia is orientation-only; no source-discovery result independently promotes a candidate mapping.
+
+
+## ASD-STE100 controlled-language vocabulary
+
+- Ingestion contract: [ASD-STE100 → Linguist Notation Matrice](./ASD-STE100-INGESTION.md)
+- Siglary governance: [SIGLARY-STANDARD.md](./SIGLARY-STANDARD.md)
+- Official source: ASD-STE100 Issue 9 (January 2025)
+- Matrix registration: `nomenclature-matrix/seed.json`
+- Relational lexical layer: `nomenclature-matrix/schema.sql`
+- Importer: `../../../../scripts/linguist/import_asd_ste100.py`
+- SQLite Matrice builder: `../../../../scripts/linguist/build_asd_ste100_matrix.py`
+- Feed family: `asd-ste100-vocabulary`
+
+The repository stores source metadata and ingestion machinery. Authorized
+dictionary exports and generated lexical rows remain local-only under the
+Issue 9 reproduction notice. The importer preserves approved/unapproved
+status, part of speech, alternatives, examples, and source locators.

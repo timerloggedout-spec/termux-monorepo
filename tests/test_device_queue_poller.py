@@ -79,18 +79,38 @@ def sandbox(tmp_path, free_mb, with_queue_env=True):
     (repo / "scripts/termux/run-deepagent-task.sh").write_text(
         "#!/bin/sh\necho '{\"schema_version\":1,\"completion_status\":\"completed\",\"exit_code\":0}'\n")
     (home / ".config/tmx-device/identity.env").write_text(
-        f"TERMUX_DEVICE_ID=tmx-node-test1\nTERMUX_MONOREPO_ROOT={repo}\n")
+        f"TERMUX_DEVICE_ID=tmx-node-test1\\nTERMUX_MONOREPO_ROOT={repo}\\n")
+    subprocess.run(["git", "init", "-b", "master", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "config", "user.name", "Device Queue Test"], check=True)
+    subprocess.run(["git", "-C", str(repo), "config", "user.email", "device-queue@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-m", "test fixture"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "remote", "add", "origin",
+                    "https://github.com/timerloggedout-spec/termux-monorepo.git"], check=True)
     if with_queue_env:
-        (home / ".config/tmx-device/queue.env").write_text("PLACEHOLDER\n")
+        (home / ".config/tmx-device/queue.env").write_text("PLACEHOLDER\\n")
     return home, repo
 
 
-def run_poller(home, url=None):
+def run_poller(home, url=None, extra_env=None):
     if url:
         (home / ".config/tmx-device/queue.env").write_text(
-            f"DEVICE_QUEUE_URL={url}\nDEVICE_QUEUE_DEVICE_TOKEN=test-device-token\n"
-            "DEVICE_QUEUE_ROLE=engineer\nTMX_POLL_RETRY_DELAY=0\n")
-    env = {**os.environ, "HOME": str(home)}
+            f"DEVICE_QUEUE_URL={url}\\nDEVICE_QUEUE_DEVICE_TOKEN=test-device-token\\n"
+            "DEVICE_QUEUE_ROLE=engineer\\nTMX_POLL_RETRY_DELAY=0\\n")
+    prefix = home.parent / "prefix"
+    (prefix / "bin").mkdir(parents=True, exist_ok=True)
+    wake_lock = prefix / "bin" / "termux-wake-lock"
+    wake_lock.write_text("#!/bin/sh\\nexit 0\\n")
+    wake_lock.chmod(0o755)
+    env = {
+        **os.environ,
+        "HOME": str(home),
+        "PREFIX": str(prefix),
+        "TMX_SYNC_ROOT": str(prefix / "var/lib/tmx-device-sync"),
+        "TMX_WORK_ROOT": str(prefix / "var/lib/tmx-device-sync/tmp"),
+        "PATH": str(prefix / "bin") + os.pathsep + os.environ.get("PATH", ""),
+    }
+    env.update(extra_env or {})
     return subprocess.run(["bash", str(POLLER)], capture_output=True, text=True, env=env, timeout=60)
 
 
@@ -100,8 +120,8 @@ def serve(stub):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
-def queued_task(tid="dq-test-1"):
-    return {"id": tid, "kind": "heartbeat-only", "role": "engineer", "payload": "{}",
+def queued_task(tid="dq-test-1", kind="heartbeat-only"):
+    return {"id": tid, "kind": kind, "role": "engineer", "payload": "{}",
             "state": "queued", "expires_at": future_iso()}
 
 
@@ -142,3 +162,65 @@ def test_missing_queue_env_exits_zero_silently(tmp_path):
     r = run_poller(home)
     assert r.returncode == 0
     assert r.stdout == "" and r.stderr == ""
+
+def test_git_sync_updates_sidecar_mirror_without_touching_checkout(tmp_path):
+    stub = Stub()
+    stub.tasks["dq-sync-1"] = queued_task("dq-sync-1", kind="git-sync")
+    srv, url = serve(stub)
+    try:
+        home, repo = sandbox(tmp_path, free_mb=5000)
+        remote = tmp_path / "remote.git"
+        subprocess.run(["git", "init", "--bare", "--initial-branch=master", str(remote)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(repo), "remote", "set-url", "origin", str(remote)], check=True)
+        subprocess.run(["git", "-C", str(repo), "push", "-u", "origin", "master"], check=True, capture_output=True)
+        checkout_head = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+
+        second = tmp_path / "second"
+        subprocess.run(["git", "clone", str(remote), str(second)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(second), "config", "user.name", "Device Queue Test"], check=True)
+        subprocess.run(["git", "-C", str(second), "config", "user.email", "device-queue@example.invalid"], check=True)
+        (second / "remote-update.txt").write_text("remote update\n")
+        subprocess.run(["git", "-C", str(second), "add", "remote-update.txt"], check=True)
+        subprocess.run(["git", "-C", str(second), "commit", "-m", "remote update"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(second), "push"], check=True, capture_output=True)
+        remote_head = subprocess.check_output(["git", "--git-dir", str(remote), "rev-parse", "refs/heads/master"], text=True).strip()
+
+        r = run_poller(home, url, {"TMX_SYNC_REMOTE": str(remote)})
+        assert r.returncode == 0, r.stderr
+        assert stub.tasks["dq-sync-1"]["state"] == "done"
+        mirror = home.parent / "prefix/var/lib/tmx-device-sync/termux-monorepo.git"
+        mirror_head = subprocess.check_output(["git", "--git-dir", str(mirror), "rev-parse", "refs/heads/master"], text=True).strip()
+        checkout_after = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+        assert mirror_head == remote_head
+        assert checkout_after == checkout_head
+        assert repo not in mirror.parents
+        assert list((home.parent / "prefix/var/lib/tmx-device-sync/tmp").iterdir()) == []
+    finally:
+        srv.shutdown()
+
+
+def test_sync_root_inside_checkout_defers_claim(tmp_path):
+    stub = Stub()
+    stub.tasks["dq-sync-1"] = queued_task("dq-sync-1", kind="git-sync")
+    srv, url = serve(stub)
+    try:
+        home, repo = sandbox(tmp_path, free_mb=5000)
+        r = run_poller(home, url, {"TMX_SYNC_ROOT": str(repo / ".sync")})
+        assert r.returncode == 0
+        assert stub.claims == 0
+        assert "sync root overlaps tracked checkout" in r.stderr
+    finally:
+        srv.shutdown()
+
+def test_work_root_must_remain_under_sync_root(tmp_path):
+    stub = Stub()
+    stub.tasks["dq-sync-1"] = queued_task("dq-sync-1", kind="git-sync")
+    srv, url = serve(stub)
+    try:
+        home, _ = sandbox(tmp_path, free_mb=5000)
+        r = run_poller(home, url, {"TMX_WORK_ROOT": str(tmp_path / "unrelated-work")})
+        assert r.returncode == 0
+        assert stub.claims == 0
+        assert "work root must remain under sync root" in r.stderr
+    finally:
+        srv.shutdown()

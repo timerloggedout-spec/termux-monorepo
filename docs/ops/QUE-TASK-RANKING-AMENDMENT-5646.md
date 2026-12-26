@@ -105,7 +105,7 @@ Leg 4), is:
 3. **Escalated band.**
 4. **DoE v1 binding score order** (with §1 terms as they bind).
 
-## 4. Lease-release cycling escalates — the cycle stops at three
+## 4. Lease-release cycling escalates — the cycle stops at two
 
 `QUE-AUTO-CLAIM.md` §6 releases a claim with zero execution state
 change back to the pool for re-claim, with repetition unbounded.
@@ -116,17 +116,22 @@ effective in the watchdog run (#5646 acceptance instances #3 and
 cycles ran). This amendment makes the bound explicit and small:
 
 - The watchdog carries a **per-issue consecutive-release
-  counter**: lease releases with zero execution state change since
-  the claim, counted consecutively (any execution state change
-  resets it).
-- **Every** zero-execution release is a dispatch defect event,
-  stamped on #5646 in the pass it occurs (§5) — a silent re-queue
-  in zero passes.
-- **At 3 consecutive releases, the machinery escalates once on
-  the item** — a stamped escalation naming the cycle count. Three
-  is the bound because 3 is where a seat caught #5614 by hand
-  (instance #4); the machinery must catch it there first, with
-  seats out of the detection path.
+  counter**: lease releases with zero successful conversion evidence
+  since the claim, counted consecutively. Successful conversion or a
+  stamped HOLD-cause resets it; owner commentary and failed builder
+  attempts leave it intact. A live `build-dispatch-receipt:v1` with
+  run id, arm, start time and an unexpired heartbeat deadline proves
+  provider start; `build-dispatch-converted:v1` proves verified output.
+- **Every** zero-conversion release is a dispatch defect event,
+  stamped on the item in the pass it occurs (§5). Each transition
+  receives one release stamp; an unchanged watchdog pass emits zero
+  duplicate stamps.
+- **At 2 consecutive releases, the machinery escalates once on
+  the item** — a stamped escalation naming the cycle count. The
+  2026-12-01 owner optimization directive (#5646 c.7318850663)
+  supersedes the earlier three-cycle bound: cycle two emits the
+  `dispatch-escalated` label + claim-order demotion + DoE-visible
+  defect event.
 - After that escalation the item is **claim-ineligible for silent
   auto re-claim** until a named claimant claims it or a stamped
   HOLD-cause (arm + pre-flight state, per #5646's conversion

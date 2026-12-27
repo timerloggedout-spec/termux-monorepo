@@ -270,8 +270,8 @@ def file_items(gh: GH, groups: list[dict], dry: bool, cap: int) -> list[str]:
     existing = open_items(gh) if not dry else {}
     log = []
     for g in groups:
-        if g["room"]:
-            log.append(f"skip {g['key']} owned_by={g['room']}")
+        if g.get("room"):
+            log.append(f"skip {g['key']} owned_by={g.get('room')}")
             continue
         if g["key"] in existing:
             it = existing[g["key"]]

@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-27T09:41:50Z",
+ "generated_at": "2026-12-27T09:59:57Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -12,10 +12,11 @@
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-27T09:40:34Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-27T09:56:16Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -28,19 +29,24 @@
   },
   "4": {
    "tier": 4,
-   "queued": 4,
-   "in_progress": 11,
-   "oldest_queued_at": "2026-12-27T09:41:17Z",
+   "queued": 21,
+   "in_progress": 13,
+   "oldest_queued_at": "2026-12-27T09:54:47Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "graph-matrix-probe": 1,
-    "telemetry-ingest": 1
+    "lane events recorder": 7,
+    "Agent Throughput Evidence": 5,
+    "n8n SHE bridge": 3,
+    "hark enqueue on failure": 1,
+    "Quota Dispatch Tree": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "Sweep Accountability": 1,
+    "Workflow Surface Policy": 1
    }
   }
  },
  "totals": {
-  "queued": 5,
-  "in_progress": 14
+  "queued": 23,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -180,7 +186,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 15,
+  "default_t4": 34,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

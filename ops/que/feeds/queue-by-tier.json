@@ -1,24 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-27T20:27:52Z",
+ "generated_at": "2026-12-27T20:42:12Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-27T20:27:42Z",
-   "by_workflow_queued": {
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-27T20:27:42Z",
+   "oldest_queued_at": "2026-12-27T20:39:04Z",
    "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
+    "tribute-dashboard-deploy": 1,
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -30,25 +29,30 @@
   },
   "4": {
    "tier": 4,
-   "queued": 10,
-   "in_progress": 13,
-   "oldest_queued_at": "2026-12-27T20:27:42Z",
+   "queued": 29,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-27T20:38:21Z",
    "by_workflow_queued": {
-    "Sweep Accountability": 1,
-    "DO Statement Style": 2,
-    "lane events recorder": 1,
+    "Agent Throughput Evidence": 4,
+    "Quota Dispatch Tree": 1,
+    "n8n SHE bridge": 3,
+    "lane events recorder": 5,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "que-cadence-kick": 1,
+    "Foresight Evidence Spine": 4,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
+    "Agent Readability Source Contract": 3,
+    "quota-served-probe": 1,
+    "hitl-control-plane-verify": 1,
     "quota-usage-series-refresh": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "Foresight Evidence Spine": 1,
-    "telemetry-ingest": 1,
-    "Quota Dispatch Tree": 1
+    "Workflow Surface Policy": 1,
+    "PR evidence evaluation": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 15
+  "queued": 31,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -183,12 +187,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 2,
-   "2": 2,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 23,
+  "explicit_total": 5,
+  "default_t4": 43,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

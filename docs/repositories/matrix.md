@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-26T11:01:30.044744Z`
+Observed: `2026-12-27T11:12:16.076899Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-26T11:01:30.044744Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `denji/awesome-perf-testing`
-- **Removed (2):** `denji/awesome-http-benchmark`, `m8dhouse/gemini-gem-manager`
+- **Added (0):** —
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1477,11 +1477,11 @@ Observed: `2026-12-26T11:01:30.044744Z`
 | [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) | starred | agent, ai, developer-tools, security, kubernetes | high | — |
 | [VibePod/vibepod-cli](https://github.com/VibePod/vibepod-cli) | starred | agent, ai, developer-tools, security, kubernetes | high | — |
 | [BleakNarratives/crown-jules](https://github.com/BleakNarratives/crown-jules) | starred | agent, ai, developer-tools, security, termux | medium | — |
-| [morluto/rea](https://github.com/morluto/rea) | starred | agent, ai, developer-tools, security, termux | medium | — |
 | [26zl/cybersec-toolkit](https://github.com/26zl/cybersec-toolkit) | starred | agent, ai, developer-tools, security, termux, kubernetes | high | — |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | starred | agent, ai, developer-tools, termux | medium | — |
 | [DioNanos/codex-termux](https://github.com/DioNanos/codex-termux) | starred | agent, ai, developer-tools, termux | medium | upstream-comparison |
 | [harish-garg/Android-Use-Agent-AI-Code-CLI-Edition](https://github.com/harish-garg/Android-Use-Agent-AI-Code-CLI-Edition) | starred | agent, ai, developer-tools, termux | medium | — |
+| [morluto/rea](https://github.com/morluto/rea) | starred | agent, ai, developer-tools, termux | medium | — |
 | [newo-ether/Agora](https://github.com/newo-ether/Agora) | starred | agent, ai, developer-tools, termux | medium | workflow-candidate |
 | [nimbalyst/nimbalyst](https://github.com/nimbalyst/nimbalyst) | starred | agent, ai, developer-tools, termux | medium | — |
 | [timerloggedout-spec/Agora_fork](https://github.com/timerloggedout-spec/Agora_fork) | owned, starred | agent, ai, developer-tools, termux | medium | upstream-comparison, workflow-candidate |
@@ -2245,7 +2245,6 @@ Observed: `2026-12-26T11:01:30.044744Z`
 | [gitpod-io/gitpod](https://github.com/gitpod-io/gitpod) | starred | ai, developer-tools, platform | high | — |
 | [google-github-actions/run-gemini-cli](https://github.com/google-github-actions/run-gemini-cli) | starred | ai, developer-tools, platform | high | workflow-candidate |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | starred | ai, developer-tools, platform | high | dependency-candidate, workflow-candidate |
-| [verseles/codewalk](https://github.com/verseles/codewalk) | starred | ai, developer-tools, platform | high | — |
 | [wavetermdev/waveterm](https://github.com/wavetermdev/waveterm) | starred | ai, developer-tools, platform | high | workflow-candidate |
 | [genular/pandora](https://github.com/genular/pandora) | starred | ai, developer-tools, research | high | — |
 | [kjhall01/xcast](https://github.com/kjhall01/xcast) | starred | ai, developer-tools, research | high | — |
@@ -2257,6 +2256,7 @@ Observed: `2026-12-26T11:01:30.044744Z`
 | [LFDT-web3j/web3j](https://github.com/LFDT-web3j/web3j) | starred | ai, developer-tools, termux | medium | dependency-candidate |
 | [Nu11Object/open-router-android-client](https://github.com/Nu11Object/open-router-android-client) | starred | ai, developer-tools, termux | medium | — |
 | [Sultan4484/-HTML-to-APK-Studio-Pro-](https://github.com/Sultan4484/-HTML-to-APK-Studio-Pro-) | starred | ai, developer-tools, termux | medium | dependency-candidate |
+| [verseles/codewalk](https://github.com/verseles/codewalk) | starred | ai, developer-tools, termux, platform | high | — |
 | [benhutchins/docker-taiga](https://github.com/benhutchins/docker-taiga) | starred | ai, kubernetes | high | — |
 | [Cyscarface/Money-map-](https://github.com/Cyscarface/Money-map-) | starred | ai, kubernetes | high | — |
 | [Dicklesworthstone/automated_flywheel_setup_checker](https://github.com/Dicklesworthstone/automated_flywheel_setup_checker) | starred | ai, kubernetes | high | — |
@@ -5659,13 +5659,13 @@ Observed: `2026-12-26T11:01:30.044744Z`
 | [google-github-actions/run-gemini-cli](https://github.com/google-github-actions/run-gemini-cli) | starred | ai, developer-tools, platform | high | workflow-candidate |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | starred | ai, developer-tools, platform | high | dependency-candidate, workflow-candidate |
 | [timerloggedout-spec/OBLIQ-Website](https://github.com/timerloggedout-spec/OBLIQ-Website) | owned | ai, developer-tools, platform | high | upstream-comparison, workflow-candidate |
-| [verseles/codewalk](https://github.com/verseles/codewalk) | starred | ai, developer-tools, platform | high | — |
 | [wavetermdev/waveterm](https://github.com/wavetermdev/waveterm) | starred | ai, developer-tools, platform | high | workflow-candidate |
 | [genular/pandora](https://github.com/genular/pandora) | starred | ai, developer-tools, research | high | — |
 | [kjhall01/xcast](https://github.com/kjhall01/xcast) | starred | ai, developer-tools, research | high | — |
 | [LING71671/Open-ClaudeCode](https://github.com/LING71671/Open-ClaudeCode) | starred | ai, developer-tools, research | high | — |
 | [treeverse/dvc](https://github.com/treeverse/dvc) | starred | ai, developer-tools, research | high | — |
 | [wink-wink-wink555/ai-github-assistant](https://github.com/wink-wink-wink555/ai-github-assistant) | starred | ai, developer-tools, research | high | — |
+| [verseles/codewalk](https://github.com/verseles/codewalk) | starred | ai, developer-tools, termux, platform | high | — |
 | [benhutchins/docker-taiga](https://github.com/benhutchins/docker-taiga) | starred | ai, kubernetes | high | — |
 | [Cyscarface/Money-map-](https://github.com/Cyscarface/Money-map-) | starred | ai, kubernetes | high | — |
 | [Dicklesworthstone/automated_flywheel_setup_checker](https://github.com/Dicklesworthstone/automated_flywheel_setup_checker) | starred | ai, kubernetes | high | — |

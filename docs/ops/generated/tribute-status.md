@@ -1,6 +1,6 @@
 # Help-Wanted Living Status · with Tribute
 
-_Generated 2026-12-27T12:10:16Z UTC · receipts=3962 · foreign_open=6 · tributes=130_
+_Generated 2026-12-27T16:20:10Z UTC · receipts=3962 · foreign_open=6 · tributes=130_
 
 ## Tributes (contributor ledger)
 
@@ -60,7 +60,7 @@ See docs/ops/TRIBUTE-TRIBUTE.md
 
 ## Tribute outcome SLO: **OK** (30d window)
 
-real merges **1** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **1.0** · open now **6** · days since real merge **2.8**
+real merges **1** · stake-only merges **0** (weight 0) · closed-unmerged **0** · real merge rate **1.0** · open now **6** · days since real merge **3.0**
 
 
 System 1 threads 208: yielded 62 · retired 61 · dropped 3 · placeholder merges 0

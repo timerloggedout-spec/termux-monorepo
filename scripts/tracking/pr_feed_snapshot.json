@@ -1,8 +1,34 @@
 {
  "schema": "tracking-pr-feed-snapshot/v1",
- "read_at": "2026-12-27T22:47:05Z",
+ "read_at": "2026-12-27T23:09:01Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "merged": [
+  {
+   "number": 6144,
+   "title": "Fix self_repair branch-inventory KeyError on room",
+   "merged_at": "2026-12-27T22:53:00Z",
+   "updated_at": "2026-12-27T23:00:27Z",
+   "created_at": "2026-12-27T10:54:00Z",
+   "merge_commit_sha": "df5ff2d965a4bfc8dd358144932eae7d970475ae",
+   "head_ref": "hark/qdesk-fix-room-keyerror-20261227",
+   "author": "timerloggedout-spec",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6144",
+   "merged": true
+  },
+  {
+   "number": 6146,
+   "title": "chore(ops): regenerate operator matrix",
+   "merged_at": "2026-12-27T22:56:12Z",
+   "updated_at": "2026-12-27T22:56:45Z",
+   "created_at": "2026-12-27T22:56:07Z",
+   "merge_commit_sha": "dc34065861e540c201b1816c36193c379d32a5fa",
+   "head_ref": "operator-matrix/auto",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6146",
+   "merged": true
+  },
   {
    "number": 6145,
    "title": "chore(ops): regenerate operator matrix",
@@ -1926,68 +1952,16 @@
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5462",
    "merged": true
-  },
-  {
-   "number": 5461,
-   "title": "chore(ops): regenerate operator matrix",
-   "merged_at": "2026-11-15T13:47:34Z",
-   "updated_at": "2026-11-15T13:48:14Z",
-   "created_at": "2026-11-15T13:47:29Z",
-   "merge_commit_sha": "e4f9dc07efcb1c8e8e7f844c0a43ce12ad646a05",
-   "head_ref": "operator-matrix/auto",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5461",
-   "merged": true
-  },
-  {
-   "number": 5456,
-   "title": "feat(tribute): add public publishing and promotion surfaces",
-   "merged_at": "2026-11-15T13:42:20Z",
-   "updated_at": "2026-11-15T13:42:21Z",
-   "created_at": "2026-11-15T12:59:31Z",
-   "merge_commit_sha": "dacd20c4c57c1e06c292de46674ec56e89498497",
-   "head_ref": "feat/public-surface-publishing-2026-11-15",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5456",
-   "merged": true
   }
  ],
  "open": [
   {
-   "number": 3890,
-   "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-   "merged_at": null,
-   "updated_at": "2026-12-27T22:44:22Z",
-   "created_at": "2026-11-02T13:39:06Z",
-   "merge_commit_sha": "4e390338c696631d3adc3aaedd1cdc0a33f45e6c",
-   "head_ref": "telemetry-ingest/refresh",
-   "author": "github-actions[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
-   "merged": false
-  },
-  {
-   "number": 3916,
-   "title": "chore(reviewer-metrics): regenerate provider x context map",
-   "merged_at": null,
-   "updated_at": "2026-12-27T22:43:35Z",
-   "created_at": "2026-11-02T13:54:36Z",
-   "merge_commit_sha": "ff23ddfed534731ea0a347d32dbe0c7fee988723",
-   "head_ref": "reviewer-metrics/refresh",
-   "author": "termux-fleet-swarm[bot]",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3916",
-   "merged": false
-  },
-  {
    "number": 2310,
    "title": "chore(delphi): refresh delphi-rfp-feed.json",
    "merged_at": null,
-   "updated_at": "2026-12-27T22:30:21Z",
+   "updated_at": "2026-12-27T23:08:23Z",
    "created_at": "2026-10-29T05:02:25Z",
-   "merge_commit_sha": "abf2bffc8b80bde2ffde69df0e759a5eefea5957",
+   "merge_commit_sha": "4a497d77f95754224807c63412f28341a1849c04",
    "head_ref": "delphi-rfp-feed/refresh",
    "author": "github-actions[bot]",
    "labels": [],
@@ -1995,16 +1969,42 @@
    "merged": false
   },
   {
+   "number": 3916,
+   "title": "chore(reviewer-metrics): regenerate provider x context map",
+   "merged_at": null,
+   "updated_at": "2026-12-27T23:06:13Z",
+   "created_at": "2026-11-02T13:54:36Z",
+   "merge_commit_sha": "1bfcc3e03762f7dcc1cc3f10a2a03c5039d79d24",
+   "head_ref": "reviewer-metrics/refresh",
+   "author": "termux-fleet-swarm[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3916",
+   "merged": false
+  },
+  {
    "number": 2263,
    "title": "chore(delphi): refresh delphi-ledger-feed.json",
    "merged_at": null,
-   "updated_at": "2026-12-27T22:22:05Z",
+   "updated_at": "2026-12-27T23:05:19Z",
    "created_at": "2026-10-28T22:37:18Z",
-   "merge_commit_sha": "1bc716a66bf47fb333b1456f6fdf2db66c00419c",
+   "merge_commit_sha": "953207222994bd5335e2ee5243f1bc605f0a9a8a",
    "head_ref": "delphi-ledger-feed/refresh",
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/2263",
+   "merged": false
+  },
+  {
+   "number": 3890,
+   "title": "chore(telemetry): refresh HindSight+Provenance ingest",
+   "merged_at": null,
+   "updated_at": "2026-12-27T22:58:57Z",
+   "created_at": "2026-11-02T13:39:06Z",
+   "merge_commit_sha": "e095da38f7646fb9bcfb1c7adb20ac4f5c762edf",
+   "head_ref": "telemetry-ingest/refresh",
+   "author": "github-actions[bot]",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/3890",
    "merged": false
   },
   {
@@ -2031,19 +2031,6 @@
    "author": "github-actions[bot]",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5034",
-   "merged": false
-  },
-  {
-   "number": 6144,
-   "title": "Fix self_repair branch-inventory KeyError on room",
-   "merged_at": null,
-   "updated_at": "2026-12-27T11:03:45Z",
-   "created_at": "2026-12-27T10:54:00Z",
-   "merge_commit_sha": "5da38bc8570ca101a537f30c5de37fdc282c4c1a",
-   "head_ref": "hark/qdesk-fix-room-keyerror-20261227",
-   "author": "timerloggedout-spec",
-   "labels": [],
-   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/6144",
    "merged": false
   },
   {
@@ -2546,7 +2533,7 @@
    "merged_at": null,
    "updated_at": "2026-12-05T20:38:37Z",
    "created_at": "2026-12-05T20:37:52Z",
-   "merge_commit_sha": "12e6fb625223df49768464b9d921ff35242d7a0e",
+   "merge_commit_sha": "78950403f26cc9dc6ad0add530bccb379126a1ce",
    "head_ref": "q/provider-recon-9fa7ccceb3bc9d848487",
    "author": "github-actions[bot]",
    "labels": [],
@@ -4553,6 +4540,19 @@
    "author": "timerloggedout-spec",
    "labels": [],
    "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5725",
+   "merged": false
+  },
+  {
+   "number": 5724,
+   "title": "fix(jules): replace hosted PR handoff with receipts",
+   "merged_at": null,
+   "updated_at": "2026-11-20T17:31:49Z",
+   "created_at": "2026-11-20T17:13:32Z",
+   "merge_commit_sha": null,
+   "head_ref": "fix/jules-pr-handoff-retirement-clean-20261120",
+   "author": "timerloggedout-spec",
+   "labels": [],
+   "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/pull/5724",
    "merged": false
   }
  ],

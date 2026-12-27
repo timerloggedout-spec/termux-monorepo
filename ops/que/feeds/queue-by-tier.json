@@ -1,21 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-27T04:49:53Z",
+ "generated_at": "2026-12-27T05:06:24Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 2,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-27T05:06:15Z",
+   "by_workflow_queued": {
+    "dispatch-watchdog": 1,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-27T04:46:23Z",
+   "queued": 2,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-27T05:05:43Z",
    "by_workflow_queued": {
+    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -28,19 +32,24 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-27T04:48:24Z",
+   "queued": 8,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-27T05:06:15Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
-    "lane events recorder": 9,
-    "n8n SHE bridge": 1
+    "quota-allocation-planner": 1,
+    "termux smoke": 1,
+    "Foresight Evidence Spine": 1,
+    "que-cadence-kick": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 1,
+    "DO Statement Style": 1,
+    "graph-matrix-probe": 1
    }
   }
  },
  "totals": {
   "queued": 12,
-  "in_progress": 17
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -174,13 +183,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 4,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 25,
+  "explicit_total": 7,
+  "default_t4": 24,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -1,27 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T17:13:10Z",
+ "generated_at": "2026-12-28T17:24:40Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-28T17:09:26Z",
+   "queued": 1,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-28T17:24:34Z",
    "by_workflow_queued": {
-    "PR scope guard": 2,
-    "repo gate": 1
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-28T17:09:27Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -32,44 +28,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 45,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-28T17:08:37Z",
+   "queued": 12,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-28T17:23:59Z",
    "by_workflow_queued": {
-    "PR Change Effectiveness Ledger": 1,
-    "PR production ledger": 1,
-    "Peer review orchestrator": 1,
-    "Action Effectiveness Ledger": 2,
-    "PR evidence evaluation": 3,
-    "Foresight Evidence Spine": 2,
-    "termux smoke": 2,
-    "graph-matrix-probe": 1,
-    "Agent Readability Source Contract": 2,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-allocation-planner": 1,
-    "hitl-control-plane-verify": 1,
     "que-cadence-kick": 1,
-    "quota-served-probe": 1,
-    "DO Statement Style": 2,
+    "hitl-control-plane-verify": 1,
+    "Foresight Evidence Spine": 1,
     "quota-analysis": 1,
-    "Sweep Accountability": 2,
-    "doe-bf1-compare": 1,
-    "lane events recorder": 4,
-    "Agent Throughput Evidence": 6,
-    "Gemini review after peers": 2,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Repository development evaluation": 1,
-    "Agent PR Jules Handoff": 1,
-    "archwiz dangle check": 1,
-    "Lane matrix event-driven inventory": 1,
-    "telemetry-ingest": 1,
-    "RECON INTEL discovery": 1
+    "quota-allocation-planner": 1,
+    "termux smoke": 1,
+    "Agent Readability Source Contract": 2,
+    "quota-served-probe": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
+    "n8n SHE bridge": 1
    }
   }
  },
  "totals": {
-  "queued": 50,
-  "in_progress": 18
+  "queued": 13,
+  "in_progress": 13
  },
  "wedged_ancient": [
   {
@@ -203,13 +182,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 60,
+  "explicit_total": 3,
+  "default_t4": 23,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

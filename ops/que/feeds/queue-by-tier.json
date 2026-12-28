@@ -1,21 +1,26 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T22:46:05Z",
+ "generated_at": "2026-12-28T23:00:23Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 4,
    "in_progress": 1,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-28T22:55:12Z",
+   "by_workflow_queued": {
+    "Orchestration Regression Guard": 1,
+    "PR scope guard": 3
+   }
   },
   "2": {
    "tier": 2,
-   "queued": 0,
-   "in_progress": 3,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 1,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-28T22:57:20Z",
+   "by_workflow_queued": {
+    "pages build and deployment": 1
+   }
   },
   "3": {
    "tier": 3,
@@ -26,18 +31,44 @@
   },
   "4": {
    "tier": 4,
-   "queued": 2,
-   "in_progress": 12,
-   "oldest_queued_at": "2026-12-28T22:45:25Z",
+   "queued": 71,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-28T22:54:55Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
-    "Context Relationship + Lead/Lag Audit": 1
+    "Agent Throughput Evidence": 31,
+    "Gemini review after peers": 1,
+    "lane events recorder": 3,
+    "n8n SHE bridge": 2,
+    "repo-tracking-collect": 1,
+    "telemetry-ingest": 1,
+    "Foresight Evidence Spine": 2,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 4,
+    "hitl-control-plane-verify": 3,
+    "DO Statement Style": 3,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "termux smoke": 2,
+    "Agent Readability Source Contract": 1,
+    "archwiz dangle check": 1,
+    "RECON INTEL discovery": 1,
+    "Repository development evaluation": 1,
+    "PR evidence evaluation": 1,
+    "Action Effectiveness Ledger": 1,
+    "Sweep Accountability": 2,
+    "qdesk self-repair": 1,
+    "Peer review orchestrator": 1,
+    "PR production ledger": 1,
+    "delphi-rfp-feed-collect": 1,
+    "Agent review \u2192 auto Jules": 1,
+    "integration mesh poll": 1,
+    "Advisory GitHub Actions lint": 1,
+    "Workflow Surface Evidence": 1
    }
   }
  },
  "totals": {
-  "queued": 2,
-  "in_progress": 16
+  "queued": 76,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -171,13 +202,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 5,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 14,
+  "explicit_total": 8,
+  "default_t4": 87,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

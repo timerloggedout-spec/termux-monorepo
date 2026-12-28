@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T07:06:38Z",
+ "generated_at": "2026-12-28T07:19:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-28T07:05:51Z",
-   "by_workflow_queued": {
-    "dispatch-watchdog": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-28T07:02:24Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-28T07:19:12Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -30,23 +28,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 7,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-28T07:05:33Z",
+   "queued": 2,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-28T07:19:20Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "Quota Dispatch Tree": 1,
     "n8n SHE bridge": 1,
-    "lane events recorder": 1,
-    "Agent Throughput Evidence": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 9,
-  "in_progress": 18
+  "queued": 3,
+  "in_progress": 13
  },
  "wedged_ancient": [
   {
@@ -180,13 +173,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 22,
+  "explicit_total": 3,
+  "default_t4": 13,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

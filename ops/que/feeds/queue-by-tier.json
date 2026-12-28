@@ -1,15 +1,15 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T00:31:26Z",
+ "generated_at": "2026-12-28T00:45:21Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-28T00:31:13Z",
+   "queued": 2,
+   "in_progress": 0,
+   "oldest_queued_at": "2026-12-28T00:44:56Z",
    "by_workflow_queued": {
-    "PR scope guard": 2,
+    "Orchestration Regression Guard": 1,
     "repo gate": 1
    }
   },
@@ -29,31 +29,24 @@
   },
   "4": {
    "tier": 4,
-   "queued": 18,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-28T00:31:13Z",
+   "queued": 9,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-28T00:44:56Z",
    "by_workflow_queued": {
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "DO Statement Style": 1,
-    "Action Effectiveness Ledger": 2,
+    "repo-tracking-collect": 1,
+    "Quota Dispatch Tree": 1,
+    "lane events recorder": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-served-probe": 1,
     "termux smoke": 1,
-    "PR production ledger": 2,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
-    "Repository development evaluation": 1,
-    "Agent PR Jules Handoff": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Lane matrix event-driven inventory": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "Peer review orchestrator": 1,
-    "PR evidence evaluation": 1,
-    "Quota Dispatch Tree": 1
+    "quota-allocation-planner": 1,
+    "Foresight Evidence Spine": 1,
+    "DO Statement Style": 1
    }
   }
  },
  "totals": {
-  "queued": 21,
+  "queued": 11,
   "in_progress": 18
  },
  "wedged_ancient": [
@@ -188,13 +181,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 2,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 6,
-  "default_t4": 33,
+  "explicit_total": 4,
+  "default_t4": 25,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-27T11:12:16.076899Z`
+Observed: `2026-12-28T13:10:45.747316Z`
 
 ## Navigation
 
@@ -1006,7 +1006,6 @@ Observed: `2026-12-27T11:12:16.076899Z`
 | [zskbot/agentskills](https://github.com/zskbot/agentskills) | starred | agent | medium | upstream-comparison |
 | [0xshubhs/SWARM](https://github.com/0xshubhs/SWARM) | starred | agent, ai | medium | — |
 | [11cafe/jaaz](https://github.com/11cafe/jaaz) | starred | agent, ai | medium | — |
-| [1SHAMAY1/CORTEX](https://github.com/1SHAMAY1/CORTEX) | starred | agent, ai | medium | — |
 | [aaronmeis/learn-SkillOpt](https://github.com/aaronmeis/learn-SkillOpt) | starred | agent, ai | medium | — |
 | [aattaran/deepclaude](https://github.com/aattaran/deepclaude) | starred | agent, ai | medium | — |
 | [abcnuts/manus-skills](https://github.com/abcnuts/manus-skills) | starred | agent, ai | medium | dependency-candidate |
@@ -1490,6 +1489,7 @@ Observed: `2026-12-27T11:12:16.076899Z`
 | [timerloggedout-spec/dockashell_fork](https://github.com/timerloggedout-spec/dockashell_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
 | [timerloggedout-spec/lobehub_fork](https://github.com/timerloggedout-spec/lobehub_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
 | [AIPexStudio/AIPex](https://github.com/AIPexStudio/AIPex) | starred | agent, ai, kubernetes, browser | high | — |
+| [1SHAMAY1/CORTEX](https://github.com/1SHAMAY1/CORTEX) | starred | agent, ai, platform | high | — |
 | [EcosystemNetwork/SwarmTrade](https://github.com/EcosystemNetwork/SwarmTrade) | starred | agent, ai, platform | high | — |
 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | starred | agent, ai, platform | high | — |
 | [OrionStarAI/EasyCode](https://github.com/OrionStarAI/EasyCode) | starred | agent, ai, platform | high | — |
@@ -5478,6 +5478,7 @@ Observed: `2026-12-27T11:12:16.076899Z`
 | [timerloggedout-spec/dockashell_fork](https://github.com/timerloggedout-spec/dockashell_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
 | [timerloggedout-spec/lobehub_fork](https://github.com/timerloggedout-spec/lobehub_fork) | owned, starred | agent, ai, kubernetes | high | upstream-comparison |
 | [AIPexStudio/AIPex](https://github.com/AIPexStudio/AIPex) | starred | agent, ai, kubernetes, browser | high | — |
+| [1SHAMAY1/CORTEX](https://github.com/1SHAMAY1/CORTEX) | starred | agent, ai, platform | high | — |
 | [EcosystemNetwork/SwarmTrade](https://github.com/EcosystemNetwork/SwarmTrade) | starred | agent, ai, platform | high | — |
 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | starred | agent, ai, platform | high | — |
 | [OrionStarAI/EasyCode](https://github.com/OrionStarAI/EasyCode) | starred | agent, ai, platform | high | — |

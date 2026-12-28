@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T06:00:09Z",
+ "generated_at": "2026-12-28T06:12:35Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -13,7 +13,7 @@
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 3,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -26,18 +26,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 2,
-   "in_progress": 13,
-   "oldest_queued_at": "2026-12-28T05:59:17Z",
+   "queued": 1,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-28T06:12:33Z",
    "by_workflow_queued": {
-    "lane events recorder": 1,
-    "telemetry-ingest": 1
+    "PR evidence evaluation": 1
    }
   }
  },
  "totals": {
-  "queued": 2,
-  "in_progress": 15
+  "queued": 1,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -172,12 +171,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 1,
-   "2": 1,
+   "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 2,
-  "default_t4": 15,
+  "explicit_total": 4,
+  "default_t4": 17,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

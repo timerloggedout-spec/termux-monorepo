@@ -1,0 +1,49 @@
+{
+  "collected_at": "2026-12-28T11:19:07.751218+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 52283855001,
+    "endpoint": ".../runs/52283855001/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 161690387529,
+        "run_id": 52283855001,
+        "workflow_name": "repo-tracking-collect",
+        "head_branch": "master",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/52283855001",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAlpX-ESQ",
+        "head_sha": "7eeefbe381ecba02a1215dd754638fb66dca57cf",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/161690387529",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/52283855001/job/161690387529",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-28T11:18:15Z",
+        "started_at": "2026-12-28T11:18:20Z",
+        "completed_at": "2026-12-28T11:18:23Z",
+        "name": "collect",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "number": 1,
+            "started_at": "2026-12-28T11:18:21Z",
+            "completed_at": "2026-12-28T11:18:21Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/161690387529",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003775157,
+        "runner_name": "GitHub Actions 1003775157",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

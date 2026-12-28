@@ -1,0 +1,65 @@
+{
+  "collected_at": "2026-12-28T11:19:06.926057+00:00",
+  "collector_version": "0.1.0",
+  "meta": {
+    "run_id": 52283871942,
+    "endpoint": ".../runs/52283871942/jobs"
+  },
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 161690439235,
+        "run_id": 52283871942,
+        "workflow_name": "PR scope guard",
+        "head_branch": "reviewer-metrics/refresh",
+        "run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/runs/52283871942",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTnjXOs8AAAAlpYBOQw",
+        "head_sha": "b8afbb42144f9d81cc57827f15831bae88586a1c",
+        "url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/actions/jobs/161690439235",
+        "html_url": "https://github.com/timerloggedout-spec/termux-monorepo/actions/runs/52283871942/job/161690439235",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-28T11:18:20Z",
+        "started_at": "2026-12-28T11:18:28Z",
+        "completed_at": "2026-12-28T11:18:33Z",
+        "name": "guard",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-28T11:18:29Z",
+            "completed_at": "2026-12-28T11:18:30Z"
+          },
+          {
+            "name": "Enforce evaluation/PR boundary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-28T11:18:30Z",
+            "completed_at": "2026-12-28T11:18:31Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-28T11:18:31Z",
+            "completed_at": "2026-12-28T11:18:31Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/timerloggedout-spec/termux-monorepo/check-runs/161690439235",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1003775162,
+        "runner_name": "GitHub Actions 1003775162",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

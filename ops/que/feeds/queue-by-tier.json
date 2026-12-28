@@ -1,20 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-28T04:55:47Z",
+ "generated_at": "2026-12-28T05:09:22Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 3,
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-28T05:08:58Z",
+   "by_workflow_queued": {
+    "PR scope guard": 2,
+    "repo gate": 1
+   }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-28T04:52:33Z",
+   "oldest_queued_at": "2026-12-28T05:08:16Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,21 +31,33 @@
   },
   "4": {
    "tier": 4,
-   "queued": 6,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-28T04:53:07Z",
+   "queued": 30,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-28T05:05:17Z",
    "by_workflow_queued": {
-    "lane events recorder": 2,
-    "Agent Throughput Evidence": 1,
-    "repo-tracking-collect": 1,
+    "Quota Dispatch Tree": 1,
+    "Peer review orchestrator": 2,
+    "RECON INTEL discovery": 2,
+    "DO Statement Style": 2,
+    "Sweep Accountability": 3,
+    "n8n SHE bridge": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "termux smoke": 1,
+    "archwiz dangle check": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 2,
+    "Action Effectiveness Ledger": 3,
     "Context Relationship + Lead/Lag Audit": 1,
-    "RECON INTEL discovery": 1
+    "Agent PR Jules Handoff": 1,
+    "Lane matrix event-driven inventory": 1,
+    "PR production ledger": 2,
+    "Agent Throughput Evidence": 5,
+    "lane events recorder": 1
    }
   }
  },
  "totals": {
-  "queued": 7,
-  "in_progress": 15
+  "queued": 34,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -176,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
+   "1": 5,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 2,
-  "default_t4": 20,
+  "explicit_total": 7,
+  "default_t4": 45,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

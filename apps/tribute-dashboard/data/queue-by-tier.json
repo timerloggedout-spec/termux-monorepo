@@ -1,24 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T18:48:07Z",
+ "generated_at": "2026-12-29T19:00:13Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T18:47:38Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
-   }
+   "queued": 0,
+   "in_progress": 0,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T18:45:35Z",
+   "oldest_queued_at": "2026-12-29T18:54:17Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,26 +28,26 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 13,
-   "oldest_queued_at": "2026-12-29T18:47:36Z",
+   "queued": 24,
+   "in_progress": 20,
+   "oldest_queued_at": "2026-12-29T18:56:37Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 1,
-    "repo-tracking-collect": 1,
+    "lane events recorder": 7,
+    "Agent Throughput Evidence": 9,
     "Quota Dispatch Tree": 1,
-    "lane events recorder": 2,
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
-    "que-cadence-kick": 1,
-    "quota-allocation-planner": 1,
-    "Context Relationship + Lead/Lag Audit": 1
+    "repo-tracking-collect": 1,
+    "n8n SHE bridge": 1,
+    "hark enqueue on failure": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Workflow Surface Policy": 1,
+    "Peer review orchestrator": 1
    }
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 15
+  "queued": 25,
+  "in_progress": 21
  },
  "wedged_ancient": [
   {
@@ -184,13 +181,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 0,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 24,
+  "explicit_total": 2,
+  "default_t4": 44,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -63,6 +63,8 @@ def main():
                 continue
             if not pr.get("merged"):
                 continue
+            if ts(pr["merged_at"]) < ts(i["created_at"]):
+                continue  # merged before the issue was filed: a reference, not the fix
             fixed += 1
             hours.append((ts(pr["merged_at"]) - ts(i["created_at"])).total_seconds() / 3600)
             if is_bot_merge(pr):

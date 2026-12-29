@@ -1,22 +1,20 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T17:40:50Z",
+ "generated_at": "2026-12-29T17:56:07Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T17:40:31Z",
-   "by_workflow_queued": {
-    "swarm-admission": 3
-   }
+   "queued": 0,
+   "in_progress": 0,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T17:37:15Z",
+   "oldest_queued_at": "2026-12-29T17:41:01Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -31,33 +29,24 @@
   },
   "4": {
    "tier": 4,
-   "queued": 22,
-   "in_progress": 24,
-   "oldest_queued_at": "2026-12-29T17:40:29Z",
+   "queued": 33,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-29T17:40:49Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 1,
-    "Jules on Issues (label / @jules)": 2,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "n8n SHE bridge": 1,
-    "delphi-ledger-feed-collect": 1,
-    "delphi-rfp-feed-collect": 1,
-    "DO Statement Style": 4,
-    "Issue Comment Router \u2014 modular fan-out reduction": 1,
-    "lane events recorder": 1,
-    "Team MVT \u2014 simultaneous provider lanes": 1,
-    "Issue Lifecycle Triage (deterministic label pass)": 1,
-    "quota-served-probe": 1,
-    "quota-analysis": 1,
-    "quota-allocation-planner": 1,
+    "lane events recorder": 11,
+    "Agent Throughput Evidence": 15,
+    "repo-tracking-collect": 1,
+    "que-cadence-kick": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "hitl-control-plane-verify": 1,
-    "termux smoke": 1
+    "Gemini review after peers": 2,
+    "quota-usage-series-refresh": 1,
+    "Context Relationship + Lead/Lag Audit": 1
    }
   }
  },
  "totals": {
-  "queued": 27,
-  "in_progress": 26
+  "queued": 35,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -191,13 +180,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
+   "1": 0,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 46,
+  "explicit_total": 3,
+  "default_t4": 49,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

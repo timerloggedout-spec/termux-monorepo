@@ -1,25 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T02:04:58Z",
+ "generated_at": "2026-12-29T02:17:30Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T01:51:03Z",
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-29T02:17:11Z",
    "by_workflow_queued": {
-    "dispatch-watchdog": 1
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T01:58:25Z",
+   "oldest_queued_at": "2026-12-29T02:16:38Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
+    "tribute-dashboard-deploy": 1,
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -31,25 +31,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 16,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-29T01:59:08Z",
+   "queued": 4,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-29T02:17:11Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 1,
-    "Agent Throughput Evidence": 5,
-    "Gemini review after peers": 2,
-    "n8n SHE bridge": 3,
-    "DO Statement Style": 1,
-    "Repository development evaluation": 1,
-    "RECON INTEL discovery": 1,
-    "Workflow Surface Policy": 1
+    "quota-allocation-planner": 1,
+    "que-cadence-kick": 1,
+    "hitl-control-plane-verify": 1,
+    "DO Statement Style": 1
    }
   }
  },
  "totals": {
-  "queued": 19,
-  "in_progress": 19
+  "queued": 7,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -183,13 +178,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 3,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 33,
+  "explicit_total": 6,
+  "default_t4": 19,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

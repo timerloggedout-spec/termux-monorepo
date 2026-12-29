@@ -23,7 +23,7 @@ jobs:
   loop:
     if: vars.QDESK_LOOP_ENABLED != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Mint Swarm App token (falls back to GITHUB_TOKEN)
         id: app

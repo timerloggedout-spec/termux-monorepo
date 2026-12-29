@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-28T13:10:45.747316Z`
+Observed: `2026-12-29T12:36:26.813243Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-28T13:10:45.747316Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (0):** —
+- **Added (1):** `titon/moon`
+- **Removed (1):** `moonrepo/moon`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -3650,7 +3650,6 @@ Observed: `2026-12-28T13:10:45.747316Z`
 | [moonbit-community/tonyfettes-ds4](https://github.com/moonbit-community/tonyfettes-ds4) | starred, watching | unclassified | medium | — |
 | [moonbitlang/awesome-moonbit](https://github.com/moonbitlang/awesome-moonbit) | starred, watching | unclassified | medium | dependency-candidate |
 | [moonbitlang/moonbit-docs](https://github.com/moonbitlang/moonbit-docs) | starred, watching | unclassified | medium | — |
-| [moonrepo/moon](https://github.com/moonrepo/moon) | starred | unclassified | medium | — |
 | [MoonsatProtocol/Polymarket-Weather-Bot](https://github.com/MoonsatProtocol/Polymarket-Weather-Bot) | starred | unclassified | medium | — |
 | [moridinamael/headtohead](https://github.com/moridinamael/headtohead) | starred | unclassified | medium | — |
 | [mozilla/rhino](https://github.com/mozilla/rhino) | starred | unclassified | medium | — |
@@ -4158,6 +4157,7 @@ Observed: `2026-12-28T13:10:45.747316Z`
 | [timerloggedout-spec/workflows_fork](https://github.com/timerloggedout-spec/workflows_fork) | owned, starred | unclassified | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/xterm.js_fork](https://github.com/timerloggedout-spec/xterm.js_fork) | owned, starred | unclassified | medium | upstream-comparison |
 | [timsim00/fullstack-microservices](https://github.com/timsim00/fullstack-microservices) | starred | unclassified | medium | — |
+| [titon/moon](https://github.com/titon/moon) | starred | unclassified | medium | — |
 | [tiy-gvl-python-2015-09/moneyball](https://github.com/tiy-gvl-python-2015-09/moneyball) | starred | unclassified | medium | — |
 | [tk103331/webwrapper](https://github.com/tk103331/webwrapper) | starred | unclassified | medium | — |
 | [tkhr0/ganttchart](https://github.com/tkhr0/ganttchart) | starred | unclassified | medium | — |

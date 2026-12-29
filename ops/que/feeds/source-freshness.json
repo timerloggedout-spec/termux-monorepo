@@ -1,6 +1,6 @@
 {
  "schema": "que.source-freshness/v1",
- "generated_at": "2026-12-29T06:16:44Z",
+ "generated_at": "2026-12-29T06:30:36Z",
  "rule": "FRESH iff age \u2264 cadence + tolerance; freshness(x) \u00acinferred from freshness(y)",
  "counts": {
   "FRESH": 2,
@@ -10,57 +10,57 @@
  "sources": {
   "que-feed-collect": {
    "source_ref": "ops/que/feeds/que-queue-feed.json",
-   "generated_at": "2026-12-29T06:16:44Z",
-   "observed_at": "2026-12-29T06:16:44Z",
+   "generated_at": "2026-12-29T06:30:36Z",
+   "observed_at": "2026-12-29T06:30:36Z",
    "expected_cadence_min": 10,
    "tolerance_min": 5,
-   "previous_cycle_at": "2026-12-29T06:04:22Z",
-   "cycle_gap_min": 12.4,
+   "previous_cycle_at": "2026-12-29T06:16:44Z",
+   "cycle_gap_min": 13.9,
    "health": "FRESH",
    "health_basis": "gap since previous cycle watermark",
-   "sha": "a1552739c415c21c2070b8d3707f210721d37dd0",
-   "run_id": "52462900644"
+   "sha": "5c710f6b7716104dab35280ae232778609ab9910",
+   "run_id": "52464651268"
   },
   "dispatch-state-feed": {
    "source_ref": "ops/challenge/dispatch-state-feed.json",
-   "observed_at": "2026-12-29T06:16:44Z",
+   "observed_at": "2026-12-29T06:30:36Z",
    "expected_cadence_min": 15,
    "tolerance_min": 15,
-   "sha": "a1552739c415c21c2070b8d3707f210721d37dd0",
+   "sha": "5c710f6b7716104dab35280ae232778609ab9910",
    "generated_at": "2026-12-29T05:37:29Z",
-   "age_min": 39.3,
+   "age_min": 53.1,
    "health": "STALE"
   },
   "stall-gap-feed": {
    "source_ref": "ops/que/feeds/stall-gap-feed.json",
-   "observed_at": "2026-12-29T06:16:44Z",
+   "observed_at": "2026-12-29T06:30:36Z",
    "expected_cadence_min": 15,
    "tolerance_min": 15,
-   "sha": "a1552739c415c21c2070b8d3707f210721d37dd0",
+   "sha": "5c710f6b7716104dab35280ae232778609ab9910",
    "generated_at": "2026-12-29T05:37:29Z",
-   "age_min": 39.3,
+   "age_min": 53.1,
    "health": "STALE"
   },
   "opportunity-priority": {
    "source_ref": "ops/que/feeds/opportunity-priority.json",
-   "observed_at": "2026-12-29T06:16:44Z",
+   "observed_at": "2026-12-29T06:30:36Z",
    "expected_cadence_min": 720,
    "tolerance_min": 0,
-   "sha": "a1552739c415c21c2070b8d3707f210721d37dd0",
+   "sha": "5c710f6b7716104dab35280ae232778609ab9910",
    "generated_at": "2026-12-28T23:27:35Z",
-   "age_min": 409.2,
+   "age_min": 423.0,
    "health": "FRESH"
   },
   "governor-events": {
    "source_ref": "ops/que/events/governor-events-*.jsonl",
-   "observed_at": "2026-12-29T06:16:44Z",
+   "observed_at": "2026-12-29T06:30:36Z",
    "generated_at": "2026-12-11T03:56:22Z",
-   "age_min": 26060.4,
+   "age_min": 26074.2,
    "expected_cadence_min": null,
    "tolerance_min": null,
    "health": "UNVERIFIABLE",
    "health_basis": "emitter cadence \u00acdeclared (source-specific)",
-   "sha": "a1552739c415c21c2070b8d3707f210721d37dd0"
+   "sha": "5c710f6b7716104dab35280ae232778609ab9910"
   }
  }
 }

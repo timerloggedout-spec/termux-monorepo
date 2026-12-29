@@ -1,6 +1,6 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T22:03:31Z",
+ "generated_at": "2026-12-29T22:15:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T22:00:11Z",
+   "oldest_queued_at": "2026-12-29T22:14:56Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -29,27 +29,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 13,
-   "in_progress": 16,
-   "oldest_queued_at": "2026-12-29T22:00:17Z",
+   "queued": 4,
+   "in_progress": 17,
+   "oldest_queued_at": "2026-12-29T22:15:25Z",
    "by_workflow_queued": {
+    "repo-tracking-collect": 1,
+    "Quota Dispatch Tree": 1,
     "n8n SHE bridge": 1,
-    "DO Statement Style": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
-    "Foresight Evidence Spine": 1,
-    "quota-allocation-planner": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-analysis": 1,
-    "quota-served-probe": 1,
-    "hitl-control-plane-verify": 1,
-    "lane events recorder": 2,
-    "Workflow Surface Policy": 1
+    "quota-analysis": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 18
+  "queued": 6,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -189,7 +182,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 29,
+  "default_t4": 21,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

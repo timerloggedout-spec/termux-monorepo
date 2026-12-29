@@ -1,22 +1,19 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T12:05:38Z",
+ "generated_at": "2026-12-29T12:18:25Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T12:05:19Z",
-   "by_workflow_queued": {
-    "PR scope guard": 2,
-    "repo gate": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -29,30 +26,18 @@
   },
   "4": {
    "tier": 4,
-   "queued": 16,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-29T12:05:06Z",
+   "queued": 2,
+   "in_progress": 12,
+   "oldest_queued_at": "2026-12-29T12:18:19Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 1,
-    "PR production ledger": 2,
-    "Workflow Surface Policy": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "termux smoke": 1,
-    "Agent PR Jules Handoff": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Lane matrix event-driven inventory": 1,
-    "Repository development evaluation": 1,
-    "DO Statement Style": 2,
-    "RECON INTEL discovery": 1,
-    "Action Effectiveness Ledger": 1,
-    "PR evidence evaluation": 1,
-    "Peer review orchestrator": 1
+    "DO Statement Style": 1,
+    "lane events recorder": 1
    }
   }
  },
  "totals": {
-  "queued": 19,
-  "in_progress": 19
+  "queued": 2,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -186,13 +171,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 1,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 33,
+  "explicit_total": 3,
+  "default_t4": 14,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -1,11 +1,11 @@
 {
   "counts": {
-    "open_issues": 841,
-    "open_prs": 653,
+    "open_issues": 856,
+    "open_prs": 654,
     "pr_classes": {
       "CANDIDATE": 303,
       "EXTRACT": 15,
-      "NEED_EVIDENCE": 335,
+      "NEED_EVIDENCE": 336,
       "SUPERSEDE": 0
     }
   },
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 553,
+      "issues": 568,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -54,7 +54,7 @@
     },
     "unlabelled": {
       "issues": 90,
-      "prs": 647,
+      "prs": 648,
       "unlabelled_numbers": [
         308,
         388,
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-27T22:56:03Z",
+  "generated_at": "2026-12-29T10:59:23Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "queued",
+      "hygiene": "not_reported",
       "smoke": "not_reported"
     },
-    "sha": "5dc8b4c0b6"
+    "sha": "3c94bcf9ae"
   },
   "prs": [
     {
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "854fb01409",
+      "head_sha": "c6205aa4c9",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-27T14:54:44Z"
+      "updated_at": "2026-12-28T18:08:43Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5238,29 +5238,29 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "queued"
       },
-      "head_sha": "1e4b5ddf6f",
+      "head_sha": "2ceaa536c8",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-27T22:22:05Z"
+      "updated_at": "2026-12-29T10:55:21Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "queued",
+        "smoke": "queued"
       },
-      "head_sha": "8a12b40806",
+      "head_sha": "ba024dd8bf",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-27T22:30:21Z"
+      "updated_at": "2026-12-29T10:56:02Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,26 +5913,26 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "67b552e374",
+      "head_sha": "10cf1f7e29",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-27T22:51:33Z"
+      "updated_at": "2026-12-29T10:56:24Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "failure",
-        "smoke": "success"
+        "hygiene": "in_progress",
+        "smoke": "queued"
       },
-      "head_sha": "f9b1fb47ae",
+      "head_sha": "da2f8f9aad",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-27T22:52:07Z"
+      "updated_at": "2026-12-29T10:56:51Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6011,12 +6011,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "e999923f0f",
+      "head_sha": "30ffa15c7f",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-23T14:35:04Z"
+      "updated_at": "2026-12-28T11:31:08Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "68e05ec8eb",
+      "head_sha": "7a08ef55a3",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-27T14:34:22Z"
+      "updated_at": "2026-12-28T17:48:32Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -9233,7 +9233,7 @@
       },
       "head_sha": "0fd3d04bd5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6076,
       "title": "docs: publish adaptive dynamic awareness and CTF learnings",
       "updated_at": "2026-12-16T12:22:16Z"
@@ -9387,7 +9387,7 @@
       },
       "head_sha": "ab3c860d25",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6125,
       "title": "docs: realign collaborator instructions with current execution plane",
       "updated_at": "2026-12-16T12:11:00Z"
@@ -9401,10 +9401,24 @@
       },
       "head_sha": "a109452356",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6136,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-21T22:56:58Z"
+    },
+    {
+      "class": "NEED_EVIDENCE",
+      "family": "unlabelled",
+      "gates": {
+        "hygiene": "not_reported",
+        "smoke": "not_reported"
+      },
+      "head_sha": "b789195644",
+      "labels": [],
+      "mergeable_state": "unstable",
+      "number": 6158,
+      "title": "chore(ops): refresh computed countdown lines",
+      "updated_at": "2026-12-29T00:35:10Z"
     }
   ],
   "schema": "operator-matrix/v1",

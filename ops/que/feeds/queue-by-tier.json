@@ -1,27 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-29T03:29:07Z",
+ "generated_at": "2026-12-29T03:41:11Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-29T03:28:59Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
-   }
+   "queued": 0,
+   "in_progress": 3,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-29T03:26:25Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -34,22 +28,22 @@
    "tier": 4,
    "queued": 8,
    "in_progress": 13,
-   "oldest_queued_at": "2026-12-29T03:05:07Z",
+   "oldest_queued_at": "2026-12-29T03:40:58Z",
    "by_workflow_queued": {
+    "n8n SHE bridge": 1,
     "quota-allocation-planner": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "graph-matrix-probe": 1,
     "quota-analysis": 1,
     "Foresight Evidence Spine": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "quota-served-probe": 1,
-    "DO Statement Style": 1,
-    "Quota Dispatch Tree": 1,
-    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1
+    "termux smoke": 1,
+    "Sweep Accountability": 1
    }
   }
  },
  "totals": {
-  "queued": 12,
-  "in_progress": 14
+  "queued": 8,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -183,8 +177,8 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },

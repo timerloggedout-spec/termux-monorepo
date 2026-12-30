@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T00:12:02Z",
+ "generated_at": "2026-12-30T00:22:44Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 3,
-   "oldest_queued_at": "2026-12-30T00:05:38Z",
-   "by_workflow_queued": {
-    "PR scope guard": 3
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 2,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T00:04:45Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1,
-    "pages build and deployment": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,35 +26,27 @@
   },
   "4": {
    "tier": 4,
-   "queued": 55,
+   "queued": 38,
    "in_progress": 15,
-   "oldest_queued_at": "2026-12-30T00:04:31Z",
+   "oldest_queued_at": "2026-12-30T00:16:45Z",
    "by_workflow_queued": {
-    "Gemini review after peers": 1,
-    "Agent Throughput Evidence": 10,
-    "lane events recorder": 7,
-    "Quota Dispatch Tree": 1,
-    "repo-tracking-collect": 1,
-    "Context Relationship + Lead/Lag Audit": 2,
-    "game-development-dispatch": 3,
-    "n8n SHE bridge": 6,
-    "hark enqueue on failure": 1,
-    "archwiz dangle check": 1,
-    "PR production ledger": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "DO Statement Style": 7,
-    "Sweep Accountability": 2,
-    "PR evidence evaluation": 2,
-    "Peer review orchestrator": 2,
-    "Action Effectiveness Ledger": 2,
-    "RECON INTEL discovery": 1,
-    "termux smoke": 1,
-    "Jules on Issues (label / @jules)": 3
+    "lane events recorder": 20,
+    "n8n SHE bridge": 1,
+    "Agent Throughput Evidence": 8,
+    "hitl-control-plane-verify": 1,
+    "Agent Readability Source Contract": 1,
+    "quota-allocation-planner": 1,
+    "Foresight Evidence Spine": 1,
+    "graph-matrix-probe": 1,
+    "DO Statement Style": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "quota-served-probe": 1,
+    "termux smoke": 1
    }
   }
  },
  "totals": {
-  "queued": 60,
+  "queued": 38,
   "in_progress": 19
  },
  "wedged_ancient": [
@@ -194,13 +181,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 9,
-  "default_t4": 70,
+  "explicit_total": 4,
+  "default_t4": 53,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

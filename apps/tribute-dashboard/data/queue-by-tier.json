@@ -1,24 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T07:42:34Z",
+ "generated_at": "2026-12-30T07:54:57Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 6,
-   "in_progress": 0,
-   "oldest_queued_at": "2026-12-30T07:40:26Z",
+   "queued": 2,
+   "in_progress": 3,
+   "oldest_queued_at": "2026-12-30T07:54:32Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 3,
-    "repo gate": 2,
-    "PR scope guard": 1
+    "Orchestration Regression Guard": 1,
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T07:40:26Z",
+   "oldest_queued_at": "2026-12-30T07:53:47Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -32,42 +31,28 @@
   },
   "4": {
    "tier": 4,
-   "queued": 85,
-   "in_progress": 20,
-   "oldest_queued_at": "2026-12-30T07:30:53Z",
+   "queued": 14,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-30T07:54:19Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 2,
-    "hitl-control-plane-verify": 3,
-    "quota-usage-series-refresh": 1,
-    "Foresight Evidence Spine": 3,
-    "que-cadence-kick": 1,
-    "quota-served-probe": 1,
-    "graph-matrix-probe": 1,
-    "Agent Readability Source Contract": 2,
-    "DO Statement Style": 2,
-    "lane events recorder": 19,
     "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "quota-analysis": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Readability Source Contract": 1,
+    "hitl-control-plane-verify": 1,
     "quota-allocation-planner": 1,
-    "termux smoke": 3,
-    "Agent Throughput Evidence": 33,
-    "graph-matrix-census": 1,
-    "Sweep Accountability": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "Lane matrix event-driven inventory": 1,
-    "RECON INTEL discovery": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "PR evidence evaluation": 1,
-    "Workflow Surface Policy": 1,
-    "PR production ledger": 1,
-    "telemetry-ingest": 1
+    "quota-analysis": 1,
+    "Foresight Evidence Spine": 1,
+    "graph-matrix-probe": 1,
+    "quota-served-probe": 1,
+    "DO Statement Style": 1,
+    "que-cadence-kick": 1,
+    "Agent Throughput Evidence": 3
    }
   }
  },
  "totals": {
-  "queued": 92,
-  "in_progress": 21
+  "queued": 17,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -201,13 +186,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
+   "1": 5,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 8,
-  "default_t4": 105,
+  "explicit_total": 7,
+  "default_t4": 29,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

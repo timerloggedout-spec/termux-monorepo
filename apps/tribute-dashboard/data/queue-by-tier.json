@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T14:17:40Z",
+ "generated_at": "2026-12-30T14:30:04Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 1,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T14:15:29Z",
+   "oldest_queued_at": "2026-12-30T14:29:06Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,27 +28,22 @@
   },
   "4": {
    "tier": 4,
-   "queued": 13,
-   "in_progress": 18,
-   "oldest_queued_at": "2026-12-30T14:15:29Z",
+   "queued": 6,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-30T14:29:45Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 2,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "quota-allocation-planner": 1,
-    "que-cadence-kick": 1,
-    "quota-analysis": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "quota-served-probe": 1,
     "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 2,
-    "hark enqueue on failure": 1
+    "DO Statement Style": 1,
+    "hitl-control-plane-verify": 1,
+    "Foresight Evidence Spine": 1,
+    "graph-matrix-probe": 1,
+    "quota-analysis": 1
    }
   }
  },
  "totals": {
-  "queued": 14,
-  "in_progress": 21
+  "queued": 7,
+  "in_progress": 13
  },
  "wedged_ancient": [
   {
@@ -182,13 +177,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 31,
+  "explicit_total": 3,
+  "default_t4": 17,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -1,33 +1,40 @@
 {
- "watermark": "2026-12-30T00:39:43Z",
+ "watermark": "2026-12-30T00:52:11Z",
  "active": {
-  "52647679149": {
+  "52649542060": {
+   "status": "queued",
+   "workflow": "repo-tracking-collect",
+   "tier": 4,
+   "created_at": "2026-12-30T00:52:07Z",
+   "run_started_at": "2026-12-30T00:52:07Z"
+  },
+  "52649542029": {
+   "status": "queued",
+   "workflow": "Quota Dispatch Tree",
+   "tier": 4,
+   "created_at": "2026-12-30T00:52:07Z",
+   "run_started_at": "2026-12-30T00:52:07Z"
+  },
+  "52649498857": {
    "status": "queued",
    "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2026-12-30T00:39:38Z",
-   "run_started_at": "2026-12-30T00:39:38Z"
+   "created_at": "2026-12-30T00:51:50Z",
+   "run_started_at": "2026-12-30T00:51:50Z"
   },
-  "52647664040": {
+  "52649375137": {
    "status": "queued",
-   "workflow": "lane events recorder",
+   "workflow": "Context Relationship + Lead/Lag Audit",
    "tier": 4,
-   "created_at": "2026-12-30T00:39:32Z",
-   "run_started_at": "2026-12-30T00:39:32Z"
+   "created_at": "2026-12-30T00:51:00Z",
+   "run_started_at": "2026-12-30T00:51:00Z"
   },
-  "52647653379": {
+  "52649365008": {
    "status": "queued",
-   "workflow": "n8n SHE bridge",
+   "workflow": "termux smoke",
    "tier": 4,
-   "created_at": "2026-12-30T00:39:28Z",
-   "run_started_at": "2026-12-30T00:39:28Z"
-  },
-  "52647202110": {
-   "status": "queued",
-   "workflow": "RECON INTEL discovery",
-   "tier": 4,
-   "created_at": "2026-12-30T00:36:17Z",
-   "run_started_at": "2026-12-30T00:36:17Z"
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
   },
   "50159767686": {
    "status": "queued",
@@ -176,89 +183,96 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "52647581339": {
+  "52649429085": {
    "status": "in_progress",
    "workflow": "que-feed-collect",
    "tier": 4,
-   "created_at": "2026-12-30T00:38:57Z",
-   "run_started_at": "2026-12-30T00:38:57Z"
+   "created_at": "2026-12-30T00:51:22Z",
+   "run_started_at": "2026-12-30T00:51:22Z"
   },
-  "52647559033": {
-   "status": "in_progress",
-   "workflow": "hark enqueue on failure",
-   "tier": 4,
-   "created_at": "2026-12-30T00:38:48Z",
-   "run_started_at": "2026-12-30T00:38:48Z"
-  },
-  "52647298717": {
-   "status": "in_progress",
-   "workflow": "Context Relationship + Lead/Lag Audit",
-   "tier": 4,
-   "created_at": "2026-12-30T00:36:58Z",
-   "run_started_at": "2026-12-30T00:36:58Z"
-  },
-  "52647275120": {
-   "status": "in_progress",
-   "workflow": "Sweep Accountability",
-   "tier": 4,
-   "created_at": "2026-12-30T00:36:48Z",
-   "run_started_at": "2026-12-30T00:36:48Z"
-  },
-  "52647275095": {
-   "status": "in_progress",
-   "workflow": "DO Statement Style",
-   "tier": 4,
-   "created_at": "2026-12-30T00:36:48Z",
-   "run_started_at": "2026-12-30T00:36:48Z"
-  },
-  "52647275130": {
+  "52649364966": {
    "status": "in_progress",
    "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
    "tier": 4,
-   "created_at": "2026-12-30T00:36:48Z",
-   "run_started_at": "2026-12-30T00:36:48Z"
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
   },
-  "52647275045": {
+  "52649364968": {
    "status": "in_progress",
-   "workflow": "tribute-dashboard-deploy",
-   "tier": 2,
-   "created_at": "2026-12-30T00:36:48Z",
-   "run_started_at": "2026-12-30T00:36:48Z"
-  },
-  "52647202182": {
-   "status": "in_progress",
-   "workflow": "PR Change Effectiveness Ledger",
+   "workflow": "Sweep Accountability",
    "tier": 4,
-   "created_at": "2026-12-30T00:36:17Z",
-   "run_started_at": "2026-12-30T00:36:17Z"
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
   },
-  "52647202180": {
+  "52649365130": {
+   "status": "in_progress",
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
+  },
+  "52649364965": {
    "status": "in_progress",
    "workflow": "DO Statement Style",
    "tier": 4,
-   "created_at": "2026-12-30T00:36:17Z",
-   "run_started_at": "2026-12-30T00:36:17Z"
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
   },
-  "52647199004": {
-   "status": "in_progress",
-   "workflow": "Action Effectiveness Ledger",
-   "tier": 4,
-   "created_at": "2026-12-30T00:36:16Z",
-   "run_started_at": "2026-12-30T00:36:16Z"
-  },
-  "52647198815": {
+  "52649365010": {
    "status": "in_progress",
    "workflow": "telemetry-ingest",
    "tier": 4,
-   "created_at": "2026-12-30T00:36:16Z",
-   "run_started_at": "2026-12-30T00:36:16Z"
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
   },
-  "52646643978": {
+  "52649364975": {
+   "status": "in_progress",
+   "workflow": "quota-analysis",
+   "tier": 4,
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
+  },
+  "52649364996": {
+   "status": "in_progress",
+   "workflow": "quota-served-probe",
+   "tier": 4,
+   "created_at": "2026-12-30T00:50:56Z",
+   "run_started_at": "2026-12-30T00:50:56Z"
+  },
+  "52649326375": {
+   "status": "in_progress",
+   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
+   "tier": 4,
+   "created_at": "2026-12-30T00:50:41Z",
+   "run_started_at": "2026-12-30T00:50:41Z"
+  },
+  "52649307357": {
+   "status": "in_progress",
+   "workflow": "dispatch-watchdog",
+   "tier": 1,
+   "created_at": "2026-12-30T00:50:34Z",
+   "run_started_at": "2026-12-30T00:50:34Z"
+  },
+  "52649199152": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2026-12-30T00:49:53Z",
+   "run_started_at": "2026-12-30T00:49:53Z"
+  },
+  "52648912175": {
+   "status": "in_progress",
+   "workflow": "RECON INTEL discovery",
+   "tier": 4,
+   "created_at": "2026-12-30T00:47:52Z",
+   "run_started_at": "2026-12-30T00:47:52Z"
+  },
+  "52648301646": {
    "status": "in_progress",
    "workflow": "Reviewer metrics collect",
    "tier": 4,
-   "created_at": "2026-12-30T00:32:31Z",
-   "run_started_at": "2026-12-30T00:32:31Z"
+   "created_at": "2026-12-30T00:43:47Z",
+   "run_started_at": "2026-12-30T00:43:47Z"
   },
   "52633429787": {
    "status": "in_progress",

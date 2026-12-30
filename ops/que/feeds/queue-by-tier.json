@@ -1,25 +1,27 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T21:13:51Z",
+ "generated_at": "2026-12-30T21:35:57Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
+   "queued": 5,
    "in_progress": 0,
-   "oldest_queued_at": "2026-12-30T21:11:42Z",
+   "oldest_queued_at": "2026-12-30T21:35:25Z",
    "by_workflow_queued": {
-    "repo gate": 2
+    "repo gate": 2,
+    "PR scope guard": 2,
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T21:05:55Z",
+   "oldest_queued_at": "2026-12-30T21:34:15Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
-    "tribute-dashboard-deploy": 1
+    "tribute-dashboard-deploy": 1,
+    "pages build and deployment": 1
    }
   },
   "3": {
@@ -31,34 +33,42 @@
   },
   "4": {
    "tier": 4,
-   "queued": 31,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-30T21:07:16Z",
+   "queued": 39,
+   "in_progress": 11,
+   "oldest_queued_at": "2026-12-30T21:34:08Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 1,
-    "Agent Throughput Evidence": 6,
-    "lane events recorder": 4,
-    "que-cadence-kick": 1,
-    "hitl-control-plane-verify": 1,
-    "Sweep Accountability": 3,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "DO Statement Style": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "termux smoke": 1,
+    "DO Statement Style": 3,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Workflow Surface Policy": 1,
     "Lane matrix event-driven inventory": 1,
     "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Action Effectiveness Ledger": 1,
+    "termux smoke": 1,
+    "PR production ledger": 2,
+    "Sweep Accountability": 2,
     "Repository development evaluation": 1,
-    "PR evidence evaluation": 3,
-    "PR production ledger": 1,
-    "Peer review orchestrator": 2,
-    "Action Effectiveness Ledger": 1
+    "PR Change Effectiveness Ledger": 1,
+    "lane events recorder": 4,
+    "Agent Throughput Evidence": 5,
+    "Peer review orchestrator": 1,
+    "PR evidence evaluation": 1,
+    "Quota Dispatch Tree": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Foresight Evidence Spine": 1,
+    "hitl-control-plane-verify": 1,
+    "quota-analysis": 1,
+    "Agent Readability Source Contract": 2,
+    "quota-allocation-planner": 1,
+    "quota-served-probe": 1,
+    "n8n SHE bridge": 2
    }
   }
  },
  "totals": {
-  "queued": 35,
-  "in_progress": 15
+  "queued": 46,
+  "in_progress": 12
  },
  "wedged_ancient": [
   {
@@ -192,13 +202,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 5,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 45,
+  "explicit_total": 8,
+  "default_t4": 50,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

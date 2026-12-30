@@ -1,23 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T20:57:08Z",
+ "generated_at": "2026-12-30T21:13:51Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 2,
    "in_progress": 0,
-   "oldest_queued_at": "2026-12-30T20:56:52Z",
+   "oldest_queued_at": "2026-12-30T21:11:42Z",
    "by_workflow_queued": {
-    "repo gate": 1,
-    "Orchestration Regression Guard": 1
+    "repo gate": 2
    }
   },
   "2": {
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T20:55:11Z",
+   "oldest_queued_at": "2026-12-30T21:05:55Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -32,26 +31,34 @@
   },
   "4": {
    "tier": 4,
-   "queued": 11,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-30T20:56:15Z",
+   "queued": 31,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-30T21:07:16Z",
    "by_workflow_queued": {
-    "que-cadence-kick": 1,
-    "graph-matrix-probe": 1,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "hitl-control-plane-verify": 1,
-    "quota-analysis": 1,
-    "termux smoke": 1,
+    "Quota Dispatch Tree": 1,
     "n8n SHE bridge": 1,
-    "lane events recorder": 2
+    "Agent Throughput Evidence": 6,
+    "lane events recorder": 4,
+    "que-cadence-kick": 1,
+    "hitl-control-plane-verify": 1,
+    "Sweep Accountability": 3,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "DO Statement Style": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "termux smoke": 1,
+    "Lane matrix event-driven inventory": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Repository development evaluation": 1,
+    "PR evidence evaluation": 3,
+    "PR production ledger": 1,
+    "Peer review orchestrator": 2,
+    "Action Effectiveness Ledger": 1
    }
   }
  },
  "totals": {
-  "queued": 15,
-  "in_progress": 18
+  "queued": 35,
+  "in_progress": 15
  },
  "wedged_ancient": [
   {
@@ -191,7 +198,7 @@
    "4": 0
   },
   "explicit_total": 5,
-  "default_t4": 28,
+  "default_t4": 45,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

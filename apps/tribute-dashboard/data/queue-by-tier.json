@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T08:19:08Z",
+ "generated_at": "2026-12-30T08:32:00Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 0,
-   "in_progress": 1,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 2,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T08:15:34Z",
+   "oldest_queued_at": "2026-12-30T08:30:11Z",
    "by_workflow_queued": {
     "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
@@ -29,22 +29,31 @@
   },
   "4": {
    "tier": 4,
-   "queued": 8,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-30T08:18:01Z",
+   "queued": 15,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-30T08:31:36Z",
    "by_workflow_queued": {
-    "repo-tracking-collect": 1,
-    "Quota Dispatch Tree": 1,
-    "Agent Throughput Evidence": 2,
+    "lane events recorder": 1,
+    "RECON INTEL discovery": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "PR production ledger": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "lane events recorder": 2,
-    "Sweep Accountability": 1
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Action Effectiveness Ledger": 1,
+    "Sweep Accountability": 1,
+    "Repository development evaluation": 1,
+    "Agent PR Jules Handoff": 1,
+    "DO Statement Style": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Workflow Surface Policy": 1,
+    "Quota Dispatch Tree": 1
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 19
+  "queued": 17,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -178,13 +187,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 1,
+   "1": 2,
    "2": 3,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 25,
+  "explicit_total": 5,
+  "default_t4": 29,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

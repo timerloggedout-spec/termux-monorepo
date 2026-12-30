@@ -1,12 +1,12 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-30T19:47:27Z",
+ "generated_at": "2026-12-30T19:59:35Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 0,
-   "in_progress": 2,
+   "in_progress": 1,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -14,7 +14,7 @@
    "tier": 2,
    "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-30T19:45:40Z",
+   "oldest_queued_at": "2026-12-30T19:56:39Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -28,24 +28,29 @@
   },
   "4": {
    "tier": 4,
-   "queued": 9,
-   "in_progress": 17,
-   "oldest_queued_at": "2026-12-30T19:45:40Z",
+   "queued": 19,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-30T19:56:54Z",
    "by_workflow_queued": {
-    "n8n SHE bridge": 2,
-    "DO Statement Style": 1,
-    "Workflow Surface Policy": 1,
-    "Repository development evaluation": 1,
-    "Lane matrix event-driven inventory": 1,
-    "RECON INTEL discovery": 1,
     "Quota Dispatch Tree": 1,
-    "Context Relationship + Lead/Lag Audit": 1
+    "Agent Throughput Evidence": 6,
+    "n8n SHE bridge": 2,
+    "Gemini review after peers": 1,
+    "delphi-ledger-feed-collect": 1,
+    "delphi-rfp-feed-collect": 1,
+    "DO Statement Style": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "quota-analysis": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Workflow Surface Policy": 1
    }
   }
  },
  "totals": {
-  "queued": 10,
-  "in_progress": 20
+  "queued": 20,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -179,13 +184,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 1,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 26,
+  "explicit_total": 3,
+  "default_t4": 34,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

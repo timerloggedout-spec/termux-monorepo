@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-29T12:36:26.813243Z`
+Observed: `2026-12-30T11:56:29.562660Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-29T12:36:26.813243Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `titon/moon`
-- **Removed (1):** `moonrepo/moon`
+- **Added (0):** —
+- **Removed (3):** `KeshavCracks/VibeTrading`, `Parithosh-Varma/puter-pool`, `anzax/dockashell`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1317,7 +1317,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [OthmaneBlial/term_mcp_deepseek](https://github.com/OthmaneBlial/term_mcp_deepseek) | starred | agent, ai, context, developer-tools, security | high | workflow-candidate |
 | [samvallad33/vestige](https://github.com/samvallad33/vestige) | starred | agent, ai, context, developer-tools, security | high | — |
 | [metorial/metorial](https://github.com/metorial/metorial) | starred | agent, ai, context, developer-tools, security, kubernetes | high | workflow-candidate |
-| [anzax/dockashell](https://github.com/anzax/dockashell) | starred | agent, ai, context, kubernetes | high | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | starred | agent, ai, context, platform | high | dependency-candidate |
 | [thom899g/curiosity--project-chimera--forge-a-revenue-limb.](https://github.com/thom899g/curiosity--project-chimera--forge-a-revenue-limb.) | starred | agent, ai, context, platform | high | — |
 | [vanillaflava/llm-wiki-skills](https://github.com/vanillaflava/llm-wiki-skills) | starred | agent, ai, context, platform | high | — |
@@ -1509,7 +1508,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [Dicklesworthstone/brenner_bot](https://github.com/Dicklesworthstone/brenner_bot) | starred | agent, ai, research | high | — |
 | [jaychempan/Agent-Leaderboard](https://github.com/jaychempan/Agent-Leaderboard) | starred | agent, ai, research | high | dependency-candidate |
 | [jayclim/InvestBot](https://github.com/jayclim/InvestBot) | starred | agent, ai, research | high | — |
-| [KeshavCracks/VibeTrading](https://github.com/KeshavCracks/VibeTrading) | starred | agent, ai, research | high | — |
 | [llmsresearch/paperbanana](https://github.com/llmsresearch/paperbanana) | starred | agent, ai, research | high | — |
 | [microsoft/RD-Agent](https://github.com/microsoft/RD-Agent) | starred | agent, ai, research | high | — |
 | [mixelpixx/Nimrod](https://github.com/mixelpixx/Nimrod) | starred | agent, ai, research | high | — |
@@ -1898,7 +1896,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [PaperMC/Waterfall](https://github.com/PaperMC/Waterfall) | starred | ai | medium | — |
 | [paperswithcode/ai-deadlines](https://github.com/paperswithcode/ai-deadlines) | starred | ai | medium | — |
 | [paperswithcode/galai](https://github.com/paperswithcode/galai) | starred | ai | medium | — |
-| [Parithosh-Varma/puter-pool](https://github.com/Parithosh-Varma/puter-pool) | starred | ai | medium | — |
 | [PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) | starred | ai | medium | — |
 | [pcx-wave/vibe-skill](https://github.com/pcx-wave/vibe-skill) | starred | ai | medium | — |
 | [peter-c9/MTX-Rainbow-Chart](https://github.com/peter-c9/MTX-Rainbow-Chart) | starred | ai | medium | — |
@@ -2193,6 +2190,7 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [open-compass/opencompass](https://github.com/open-compass/opencompass) | starred | ai, context, research, platform | high | — |
 | [trendmicro/vision-one-mcp-server](https://github.com/trendmicro/vision-one-mcp-server) | starred | ai, context, security | high | — |
 | [Wbaker7702/unstoppable-wallet-android](https://github.com/Wbaker7702/unstoppable-wallet-android) | starred | ai, context, termux | high | upstream-comparison |
+| [ArtisanXL/jules-sdk](https://github.com/ArtisanXL/jules-sdk) | starred | ai, developer-tools | medium | dependency-candidate |
 | [AsyncFuncAI/deepwiki-open](https://github.com/AsyncFuncAI/deepwiki-open) | starred | ai, developer-tools | medium | — |
 | [BeehiveInnovations/pal-mcp-server](https://github.com/BeehiveInnovations/pal-mcp-server) | starred, watching | ai, developer-tools | medium | — |
 | [benkaiser/joey-mcp-client](https://github.com/benkaiser/joey-mcp-client) | starred | ai, developer-tools | medium | — |
@@ -2475,7 +2473,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [acheong08/ChatGPT](https://github.com/acheong08/ChatGPT) | starred | developer-tools | medium | dependency-candidate |
 | [ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide) | starred | developer-tools | medium | — |
 | [alebcay/awesome-shell](https://github.com/alebcay/awesome-shell) | starred | developer-tools | medium | dependency-candidate |
-| [ArtisanXL/jules-sdk](https://github.com/ArtisanXL/jules-sdk) | starred | developer-tools | medium | dependency-candidate |
 | [arun-skg/jules-cline](https://github.com/arun-skg/jules-cline) | starred | developer-tools | medium | — |
 | [asssaf/datasf-query](https://github.com/asssaf/datasf-query) | starred | developer-tools | medium | — |
 | [atoscanoricardo/client_jules](https://github.com/atoscanoricardo/client_jules) | starred | developer-tools | medium | — |
@@ -5446,7 +5443,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [OthmaneBlial/term_mcp_deepseek](https://github.com/OthmaneBlial/term_mcp_deepseek) | starred | agent, ai, context, developer-tools, security | high | workflow-candidate |
 | [samvallad33/vestige](https://github.com/samvallad33/vestige) | starred | agent, ai, context, developer-tools, security | high | — |
 | [metorial/metorial](https://github.com/metorial/metorial) | starred | agent, ai, context, developer-tools, security, kubernetes | high | workflow-candidate |
-| [anzax/dockashell](https://github.com/anzax/dockashell) | starred | agent, ai, context, kubernetes | high | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | starred | agent, ai, context, platform | high | dependency-candidate |
 | [thom899g/curiosity--project-chimera--forge-a-revenue-limb.](https://github.com/thom899g/curiosity--project-chimera--forge-a-revenue-limb.) | starred | agent, ai, context, platform | high | — |
 | [vanillaflava/llm-wiki-skills](https://github.com/vanillaflava/llm-wiki-skills) | starred | agent, ai, context, platform | high | — |
@@ -5500,7 +5496,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [Dicklesworthstone/brenner_bot](https://github.com/Dicklesworthstone/brenner_bot) | starred | agent, ai, research | high | — |
 | [jaychempan/Agent-Leaderboard](https://github.com/jaychempan/Agent-Leaderboard) | starred | agent, ai, research | high | dependency-candidate |
 | [jayclim/InvestBot](https://github.com/jayclim/InvestBot) | starred | agent, ai, research | high | — |
-| [KeshavCracks/VibeTrading](https://github.com/KeshavCracks/VibeTrading) | starred | agent, ai, research | high | — |
 | [llmsresearch/paperbanana](https://github.com/llmsresearch/paperbanana) | starred | agent, ai, research | high | — |
 | [microsoft/RD-Agent](https://github.com/microsoft/RD-Agent) | starred | agent, ai, research | high | — |
 | [mixelpixx/Nimrod](https://github.com/mixelpixx/Nimrod) | starred | agent, ai, research | high | — |
@@ -6620,6 +6615,7 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [timerloggedout-spec/Chat2API](https://github.com/timerloggedout-spec/Chat2API) | owned | ai, context, developer-tools | high | upstream-comparison |
 | [TwgInternational/International-Logistics](https://github.com/TwgInternational/International-Logistics) | starred | ai, context, kubernetes | high | dependency-candidate |
 | [Wbaker7702/unstoppable-wallet-android](https://github.com/Wbaker7702/unstoppable-wallet-android) | starred | ai, context, termux | high | upstream-comparison |
+| [ArtisanXL/jules-sdk](https://github.com/ArtisanXL/jules-sdk) | starred | ai, developer-tools | medium | dependency-candidate |
 | [dongri/openai-api-rs](https://github.com/dongri/openai-api-rs) | starred | ai, developer-tools | medium | dependency-candidate |
 | [lucasholder/fair](https://github.com/lucasholder/fair) | starred | ai, developer-tools | medium | dependency-candidate |
 | [microsoft/BotFramework-WebChat](https://github.com/microsoft/BotFramework-WebChat) | starred | ai, developer-tools | medium | dependency-candidate |
@@ -6744,7 +6740,6 @@ Observed: `2026-12-29T12:36:26.813243Z`
 | [timerloggedout-spec/MOBIUS-Searcher](https://github.com/timerloggedout-spec/MOBIUS-Searcher) | owned | context, research | high | upstream-comparison |
 | [acheong08/ChatGPT](https://github.com/acheong08/ChatGPT) | starred | developer-tools | medium | dependency-candidate |
 | [alebcay/awesome-shell](https://github.com/alebcay/awesome-shell) | starred | developer-tools | medium | dependency-candidate |
-| [ArtisanXL/jules-sdk](https://github.com/ArtisanXL/jules-sdk) | starred | developer-tools | medium | dependency-candidate |
 | [bladexp210/maker-framework-extension](https://github.com/bladexp210/maker-framework-extension) | starred | developer-tools | medium | dependency-candidate |
 | [charmbracelet/bubbletea](https://github.com/charmbracelet/bubbletea) | starred | developer-tools | medium | dependency-candidate |
 | [coderabbitai/paperclips-v2](https://github.com/coderabbitai/paperclips-v2) | starred | developer-tools | medium | upstream-comparison |

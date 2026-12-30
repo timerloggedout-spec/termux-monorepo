@@ -1,6 +1,6 @@
-# Lane matrix status (2026-12-30T14:36:00Z)
+# Lane matrix status (2026-12-30T14:37:05Z)
 
-- Master: `f2bf13ac2d1093fa32c3a8265f297f2dab7b6fea`
+- Master: `f0799bbccbc04782a4c7b51652d8ae434c828760`
 - Open PRs: **654**
 - Oldest: #47 (146.95d) — feat(refTemplates): restore metadata-only skeleton (Option B recovery)
 
@@ -27,7 +27,7 @@
 | #4069 | 57.43 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh surface feeds |
 | #4621 | 56.74 | EXTRACT | state:unknown, minesweeper-title | feat(dashboards): queue-state board — live Actions |
 | #4898 | 56.08 | EXTRACT | state:unknown, minesweeper-title | feat(dashboard): surfaces-map serve step — canon 3 |
-| #5034 | 53.98 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
+| #5034 | 53.99 | EXTRACT | bot-no-auto-promote, minesweeper-title | chore(dashboards): refresh dispatch-tree feed |
 | #5722 | 39.89 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted routes and bind local Do |
 | #5723 | 39.89 | EXTRACT | state:unknown, minesweeper-title | fix(jules): remove hosted review relay and record  |
 | #5724 | 39.89 | EXTRACT | state:unknown, minesweeper-title | fix(jules): replace hosted PR handoff with receipt |
@@ -60,7 +60,7 @@
 | #1650 | 66.52 | CANDIDATE | state:unknown | phantom-secrets-audit: comment-wake trigger + #184 |
 | #1694 | 64.55 | CANDIDATE | state:unknown | fix(help-wanted): preserve historical audit covera |
 | #1734 | 64.14 | CANDIDATE | state:unknown | feat(notation): add claim-level evidence provenanc |
-| #1735 | 64.13 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
+| #1735 | 64.14 | CANDIDATE | state:unknown | docs(ops): refresh maintenance status and evidence |
 | #1966 | 63.4 | CANDIDATE | state:unknown | ops(matrix): delphi 403 resilience + live Actions  |
 
 Writer only: does not merge. Dual-gate remains promote authority. HOLD/WAIT/OBSERVE are invalid parking. Age alone ≠ promote.

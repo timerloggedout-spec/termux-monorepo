@@ -1,14 +1,16 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-31T21:18:59Z",
+ "generated_at": "2026-12-31T21:32:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
+   "queued": 1,
    "in_progress": 2,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "oldest_queued_at": "2026-12-31T21:31:29Z",
+   "by_workflow_queued": {
+    "dispatch-watchdog": 1
+   }
   },
   "2": {
    "tier": 2,
@@ -26,17 +28,30 @@
   },
   "4": {
    "tier": 4,
-   "queued": 1,
-   "in_progress": 11,
-   "oldest_queued_at": "2026-12-31T21:17:52Z",
+   "queued": 14,
+   "in_progress": 16,
+   "oldest_queued_at": "2026-12-31T21:31:27Z",
    "by_workflow_queued": {
-    "Quota Dispatch Tree": 1
+    "n8n SHE bridge": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Quota Dispatch Tree": 1,
+    "\u2699\ufe0f Dispatch Executor (admitted -> claim + fire)": 1,
+    "Foresight Evidence Spine": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "RECON INTEL discovery": 1,
+    "Workflow Surface Policy": 1,
+    "Agent PR Jules Handoff": 1,
+    "Sweep Accountability": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "Repository development evaluation": 1,
+    "PR evidence evaluation": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1
    }
   }
  },
  "totals": {
-  "queued": 1,
-  "in_progress": 15
+  "queued": 15,
+  "in_progress": 20
  },
  "wedged_ancient": [
   {
@@ -170,13 +185,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
+   "1": 3,
    "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 4,
-  "default_t4": 12,
+  "explicit_total": 5,
+  "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

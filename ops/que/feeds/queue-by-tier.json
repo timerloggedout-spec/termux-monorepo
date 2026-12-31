@@ -1,19 +1,22 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-31T03:50:01Z",
+ "generated_at": "2026-12-31T04:03:17Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 0,
-   "in_progress": 0,
-   "oldest_queued_at": null,
-   "by_workflow_queued": {}
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-31T04:03:09Z",
+   "by_workflow_queued": {
+    "repo gate": 1,
+    "PR scope guard": 2
+   }
   },
   "2": {
    "tier": 2,
    "queued": 0,
-   "in_progress": 3,
+   "in_progress": 2,
    "oldest_queued_at": null,
    "by_workflow_queued": {}
   },
@@ -26,17 +29,33 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 9,
-   "oldest_queued_at": "2026-12-31T03:49:52Z",
+   "queued": 17,
+   "in_progress": 13,
+   "oldest_queued_at": "2026-12-31T04:03:09Z",
    "by_workflow_queued": {
-    "lane events recorder": 3
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Repository development evaluation": 1,
+    "PR production ledger": 1,
+    "DO Statement Style": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "Workflow Surface Policy": 1,
+    "Agent PR Jules Handoff": 1,
+    "Action Effectiveness Ledger": 1,
+    "termux smoke": 1,
+    "Sweep Accountability": 1,
+    "PR Change Effectiveness Ledger": 1,
+    "RECON INTEL discovery": 1,
+    "repo-tracking-collect": 1,
+    "Quota Dispatch Tree": 1,
+    "PR evidence evaluation": 1,
+    "Peer review orchestrator": 1
    }
   }
  },
  "totals": {
-  "queued": 3,
-  "in_progress": 12
+  "queued": 20,
+  "in_progress": 16
  },
  "wedged_ancient": [
   {
@@ -170,13 +189,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 0,
-   "2": 3,
+   "1": 4,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 3,
-  "default_t4": 12,
+  "explicit_total": 6,
+  "default_t4": 30,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

@@ -1,24 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-31T00:56:01Z",
+ "generated_at": "2026-12-31T01:08:33Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
    "queued": 3,
-   "in_progress": 1,
-   "oldest_queued_at": "2026-12-31T00:55:45Z",
+   "in_progress": 2,
+   "oldest_queued_at": "2026-12-31T01:07:37Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1,
-    "PR scope guard": 1
+    "repo gate": 2,
+    "Orchestration Regression Guard": 1
    }
   },
   "2": {
    "tier": 2,
    "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-31T00:55:48Z",
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-31T01:07:20Z",
    "by_workflow_queued": {
     "tribute-dashboard-deploy": 1
    }
@@ -32,36 +31,39 @@
   },
   "4": {
    "tier": 4,
-   "queued": 22,
-   "in_progress": 15,
-   "oldest_queued_at": "2026-12-31T00:55:42Z",
+   "queued": 26,
+   "in_progress": 14,
+   "oldest_queued_at": "2026-12-31T01:07:20Z",
    "by_workflow_queued": {
+    "lane events recorder": 2,
+    "hitl-control-plane-verify": 1,
+    "termux smoke": 1,
+    "graph-matrix-probe": 1,
     "quota-allocation-planner": 1,
-    "que-cadence-kick": 1,
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
     "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
     "quota-served-probe": 1,
+    "Foresight Evidence Spine": 2,
+    "que-cadence-kick": 1,
+    "quota-analysis": 1,
     "Agent Readability Source Contract": 1,
-    "graph-matrix-probe": 1,
-    "termux smoke": 2,
-    "Repository development evaluation": 1,
-    "Action Effectiveness Ledger": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Agent PR Jules Handoff": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
+    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
+    "Agent Throughput Evidence": 1,
     "DO Statement Style": 1,
-    "Workflow Surface Policy": 1,
-    "Sweep Accountability": 1,
-    "Lane matrix event-driven inventory": 1,
+    "Repository development evaluation": 1,
+    "Agent PR Jules Handoff": 1,
+    "Action Effectiveness Ledger": 1,
+    "PR Change Effectiveness Ledger": 1,
     "RECON INTEL discovery": 1,
-    "PR production ledger": 1
+    "Context Relationship + Lead/Lag Audit": 2,
+    "PR evidence evaluation": 1,
+    "Quota Dispatch Tree": 1,
+    "Sweep Accountability": 1
    }
   }
  },
  "totals": {
-  "queued": 26,
-  "in_progress": 18
+  "queued": 30,
+  "in_progress": 17
  },
  "wedged_ancient": [
   {
@@ -195,13 +197,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 4,
-   "2": 3,
+   "1": 5,
+   "2": 2,
    "3": 0,
    "4": 0
   },
   "explicit_total": 7,
-  "default_t4": 37,
+  "default_t4": 40,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

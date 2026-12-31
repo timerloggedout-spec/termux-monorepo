@@ -1,6 +1,6 @@
 {
   "counts": {
-    "open_issues": 871,
+    "open_issues": 886,
     "open_prs": 654,
     "pr_classes": {
       "CANDIDATE": 303,
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 583,
+      "issues": 598,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-30T10:58:20Z",
+  "generated_at": "2026-12-31T14:56:56Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "not_reported",
-      "smoke": "not_reported"
+      "hygiene": "queued",
+      "smoke": "queued"
     },
-    "sha": "bc7a8e9911"
+    "sha": "37e5b081ca"
   },
   "prs": [
     {
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "99885efbd3",
+      "head_sha": "1715306bdc",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-29T16:04:54Z"
+      "updated_at": "2026-12-30T15:34:58Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5213,12 +5213,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "b722c4368f",
+      "head_sha": "5f0899393b",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 2235,
       "title": "chore(osint): refresh coverage + page snapshots",
-      "updated_at": "2026-12-23T16:02:24Z"
+      "updated_at": "2026-12-30T16:23:57Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5238,29 +5238,29 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "queued",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "4975cf05ea",
+      "head_sha": "8afbf85206",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-30T10:55:18Z"
+      "updated_at": "2026-12-31T14:22:47Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "in_progress",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "a4da3262a7",
+      "head_sha": "a408b51e74",
       "labels": [],
       "mergeable_state": "unstable",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-30T10:55:21Z"
+      "updated_at": "2026-12-31T14:28:16Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5843,12 +5843,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "6b74603306",
+      "head_sha": "a5b709461c",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3209,
       "title": "chore(cadence): auto-register providers from surface drift",
-      "updated_at": "2026-12-23T14:07:36Z"
+      "updated_at": "2026-12-30T14:38:17Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,12 +5913,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "82ca85d15a",
+      "head_sha": "a09734a466",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-30T10:56:04Z"
+      "updated_at": "2026-12-31T14:54:12Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "in_progress",
         "smoke": "queued"
       },
-      "head_sha": "86eb443a4c",
+      "head_sha": "59032987dd",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-30T10:55:40Z"
+      "updated_at": "2026-12-31T14:54:02Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6011,12 +6011,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "30ffa15c7f",
+      "head_sha": "6579a0aa28",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
-      "updated_at": "2026-12-28T11:31:08Z"
+      "updated_at": "2026-12-30T14:54:14Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6461,7 +6461,7 @@
       },
       "head_sha": "8687fa08e9",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4646,
       "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
       "updated_at": "2026-12-29T15:58:22Z"
@@ -6669,12 +6669,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "572ed6425d",
+      "head_sha": "d07721e85c",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4930,
       "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
-      "updated_at": "2026-12-23T14:11:23Z"
+      "updated_at": "2026-12-30T14:53:01Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6741,7 +6741,7 @@
       },
       "head_sha": "75035b46b5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 4990,
       "title": "chore(linguist): refresh linguist-panel-feed.json",
       "updated_at": "2026-12-29T15:38:03Z"
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "9c345e2268",
+      "head_sha": "e06e8965b6",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-29T15:53:11Z"
+      "updated_at": "2026-12-30T15:09:16Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7170,15 +7170,15 @@
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "cancelled",
+        "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "fdbff6ffae",
+      "head_sha": "88ce766197",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5171,
       "title": "fix(secrets): phantom-secret remediation (dead-branch)",
-      "updated_at": "2026-12-23T14:20:42Z"
+      "updated_at": "2026-12-30T14:49:49Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7231,7 +7231,7 @@
       },
       "head_sha": "c8be0f6a21",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5274,
       "title": "chore(delphi): refresh oracle-panel-feed.json",
       "updated_at": "2026-12-29T15:21:06Z"
@@ -7441,7 +7441,7 @@
       },
       "head_sha": "a70ecfe8c6",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 5486,
       "title": "chore(proposals): refresh proposals-feed.json",
       "updated_at": "2026-12-26T11:05:06Z"
@@ -8449,7 +8449,7 @@
       },
       "head_sha": "e49d0d441d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 5919,
       "title": "fix(mvt): add admission validation and performance index",
       "updated_at": "2026-12-10T11:19:16Z"
@@ -9107,7 +9107,7 @@
       },
       "head_sha": "4973c4a8a5",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "dirty",
       "number": 6047,
       "title": "feat(temporal): bridge provider observations to execution evidence",
       "updated_at": "2026-12-05T09:04:05Z"

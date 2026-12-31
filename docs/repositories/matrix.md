@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-30T11:56:29.562660Z`
+Observed: `2026-12-31T12:22:25.926544Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-30T11:56:29.562660Z`
 
 ## Changes since previous snapshot
 
-- **Added (0):** —
-- **Removed (3):** `KeshavCracks/VibeTrading`, `Parithosh-Varma/puter-pool`, `anzax/dockashell`
+- **Added (1):** `hinvuq/evrp-python`
+- **Removed (24):** `NeiH4207/evrp-python`, `zskbot/.auren`, `zskbot/.github.io-kio.ai`, `zskbot/AuRen`, `zskbot/Auren.ai`, `zskbot/Azure-Spring-Apps`, `zskbot/actions-workflow-samples`, `zskbot/add-to-project`, `zskbot/agent-browser`, `zskbot/agent-skills`, `zskbot/agent-zero`, `zskbot/agent-zskbot`, `zskbot/agentskills`, `zskbot/alertmanager`, `zskbot/altcha`, `zskbot/altcha-lib-cpp`, `zskbot/andronix-docs-next`, `zskbot/apps-android-wikipedia`, `zskbot/artsy.github.io`, `zskbot/attest-build-provenance`, `zskbot/auren-os`, `zskbot/autoship-velclaw`, `zskbot/awesome-claude-skills`, `zskbot/bbit`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1002,8 +1002,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [wordstodata/words-to-data](https://github.com/wordstodata/words-to-data) | starred | agent | medium | — |
 | [XandlerQ/Aviary](https://github.com/XandlerQ/Aviary) | starred | agent | medium | — |
 | [zijunwa/swarm-control](https://github.com/zijunwa/swarm-control) | starred | agent | medium | — |
-| [zskbot/agent-skills](https://github.com/zskbot/agent-skills) | starred | agent | medium | upstream-comparison |
-| [zskbot/agentskills](https://github.com/zskbot/agentskills) | starred | agent | medium | upstream-comparison |
 | [0xshubhs/SWARM](https://github.com/0xshubhs/SWARM) | starred | agent, ai | medium | — |
 | [11cafe/jaaz](https://github.com/11cafe/jaaz) | starred | agent, ai | medium | — |
 | [aaronmeis/learn-SkillOpt](https://github.com/aaronmeis/learn-SkillOpt) | starred | agent, ai | medium | — |
@@ -1231,7 +1229,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [zerx-lab/zap-warp](https://github.com/zerx-lab/zap-warp) | starred | agent, ai | medium | upstream-comparison |
 | [ZhangHanDong/mempal](https://github.com/ZhangHanDong/mempal) | starred | agent, ai | medium | — |
 | [zhound420/swarm-trader](https://github.com/zhound420/swarm-trader) | starred | agent, ai | medium | — |
-| [zskbot/agent-zero](https://github.com/zskbot/agent-zero) | starred | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [abhi1693/openclaw-mission-control](https://github.com/abhi1693/openclaw-mission-control) | starred | agent, ai, api-management | high | — |
 | [timerloggedout-spec/LibreChat_fork](https://github.com/timerloggedout-spec/LibreChat_fork) | owned, starred | agent, ai, api-management | high | upstream-comparison |
 | [Wbaker7702/agentgateway](https://github.com/Wbaker7702/agentgateway) | starred | agent, ai, api-management | high | upstream-comparison |
@@ -1439,7 +1436,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [wshobson/agents](https://github.com/wshobson/agents) | starred | agent, ai, developer-tools | medium | — |
 | [xhluca/session-migrate](https://github.com/xhluca/session-migrate) | starred | agent, ai, developer-tools | medium | — |
 | [zhu1090093659/spec_driven_develop](https://github.com/zhu1090093659/spec_driven_develop) | starred | agent, ai, developer-tools | medium | workflow-candidate |
-| [zskbot/agent-zskbot](https://github.com/zskbot/agent-zskbot) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | starred | agent, ai, developer-tools, api-management | high | — |
 | [LiteLLM-Labs/litellm-agent-control-plane](https://github.com/LiteLLM-Labs/litellm-agent-control-plane) | starred | agent, ai, developer-tools, api-management, platform | high | — |
 | [BrokkAi/mjolnir](https://github.com/BrokkAi/mjolnir) | starred | agent, ai, developer-tools, browser | medium | — |
@@ -1454,7 +1450,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | starred | agent, ai, developer-tools, browser | medium | — |
 | [wanikua/become-ceo](https://github.com/wanikua/become-ceo) | starred | agent, ai, developer-tools, browser | medium | workflow-candidate |
 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | starred | agent, ai, developer-tools, browser | medium | — |
-| [zskbot/agent-browser](https://github.com/zskbot/agent-browser) | starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [kubewall/kubewall](https://github.com/kubewall/kubewall) | starred | agent, ai, developer-tools, kubernetes | high | — |
 | [Manitchahar/gemini-claw](https://github.com/Manitchahar/gemini-claw) | starred | agent, ai, developer-tools, kubernetes | high | — |
 | [bradAGI/awesome-cli-coding-agents](https://github.com/bradAGI/awesome-cli-coding-agents) | starred | agent, ai, developer-tools, platform | high | — |
@@ -1545,6 +1540,7 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [timerloggedout-spec/kai9000-orchestrator_fork](https://github.com/timerloggedout-spec/kai9000-orchestrator_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/mobile-agent-testers_fork](https://github.com/timerloggedout-spec/mobile-agent-testers_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
 | [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
+| [travnie/aistee](https://github.com/travnie/aistee) | starred | agent, ai, termux, platform | high | — |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
 | [timerloggedout-spec/gh-aw-mcpg_fork](https://github.com/timerloggedout-spec/gh-aw-mcpg_fork) | owned, starred | agent, api-management | high | upstream-comparison, workflow-candidate |
 | [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | starred | agent, context | high | — |
@@ -2098,10 +2094,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [yukrain/deepseek-engineer-nodejs](https://github.com/yukrain/deepseek-engineer-nodejs) | starred | ai | medium | — |
 | [zakirullin/gpt-go](https://github.com/zakirullin/gpt-go) | starred | ai | medium | — |
 | [zeriontech/defi-sdk](https://github.com/zeriontech/defi-sdk) | starred | ai | medium | dependency-candidate |
-| [zskbot/.github.io-kio.ai](https://github.com/zskbot/.github.io-kio.ai) | starred | ai | medium | upstream-comparison |
-| [zskbot/andronix-docs-next](https://github.com/zskbot/andronix-docs-next) | starred | ai | medium | dependency-candidate, upstream-comparison |
-| [zskbot/Auren.ai](https://github.com/zskbot/Auren.ai) | starred | ai | medium | — |
-| [zskbot/awesome-claude-skills](https://github.com/zskbot/awesome-claude-skills) | starred | ai | medium | upstream-comparison, workflow-candidate |
 | [glama-ai/lightport](https://github.com/glama-ai/lightport) | starred | ai, api-management | high | — |
 | [maximhq/bifrost-benchmarking](https://github.com/maximhq/bifrost-benchmarking) | starred | ai, api-management | high | — |
 | [OWASP/Nest](https://github.com/OWASP/Nest) | starred | ai, api-management | high | — |
@@ -2380,7 +2372,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [vicdevman/artemis](https://github.com/vicdevman/artemis) | starred | ai, termux | medium | upstream-comparison, workflow-candidate |
 | [Wbaker7702/llama.cpp](https://github.com/Wbaker7702/llama.cpp) | starred | ai, termux | medium | upstream-comparison |
 | [SimonSchubert/Kai](https://github.com/SimonSchubert/Kai) | starred | ai, termux, platform | high | — |
-| [travnie/aistee](https://github.com/travnie/aistee) | starred | ai, termux, platform | high | — |
 | [alufers/mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | starred | api-management | high | — |
 | [Dicklesworthstone/fastapi_rust](https://github.com/Dicklesworthstone/fastapi_rust) | starred | api-management | high | dependency-candidate |
 | [gravitee-io/gravitee-management-rest-api](https://github.com/gravitee-io/gravitee-management-rest-api) | starred | api-management | high | — |
@@ -2602,8 +2593,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [zakirullin/pipedrive](https://github.com/zakirullin/pipedrive) | starred | developer-tools | medium | — |
 | [zaphoyd/websocketpp](https://github.com/zaphoyd/websocketpp) | starred | developer-tools | medium | dependency-candidate |
 | [zhangjinshui-nerveee/gantt-cli](https://github.com/zhangjinshui-nerveee/gantt-cli) | starred, watching | developer-tools | medium | — |
-| [zskbot/altcha-lib-cpp](https://github.com/zskbot/altcha-lib-cpp) | starred | developer-tools | medium | dependency-candidate, upstream-comparison |
-| [zskbot/autoship-velclaw](https://github.com/zskbot/autoship-velclaw) | starred | developer-tools | medium | upstream-comparison |
 | [schemathesis/schemathesis](https://github.com/schemathesis/schemathesis) | starred | developer-tools, api-management | high | — |
 | [chromedp/chromedp](https://github.com/chromedp/chromedp) | starred | developer-tools, browser | medium | — |
 | [php-webdriver/php-webdriver](https://github.com/php-webdriver/php-webdriver) | starred | developer-tools, browser | medium | — |
@@ -2891,7 +2880,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [yairm210/Unciv](https://github.com/yairm210/Unciv) | starred | termux | medium | — |
 | [yuxinjiang218-creator/termux-mcp](https://github.com/yuxinjiang218-creator/termux-mcp) | starred | termux | medium | — |
 | [zen-studi/ZEN-MASTER](https://github.com/zen-studi/ZEN-MASTER) | starred, watching | termux | medium | — |
-| [zskbot/apps-android-wikipedia](https://github.com/zskbot/apps-android-wikipedia) | starred | termux | medium | upstream-comparison |
 | [itsbalamurali/gpui-mobile](https://github.com/itsbalamurali/gpui-mobile) | starred | termux, platform | high | — |
 | [xiaoshihou514/jiyi](https://github.com/xiaoshihou514/jiyi) | starred | termux, platform | high | — |
 | [zakirullin/android-rssreader](https://github.com/zakirullin/android-rssreader) | starred | termux, platform | high | — |
@@ -3377,6 +3365,7 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [hesamsheikh/awesome-openclaw-usecases](https://github.com/hesamsheikh/awesome-openclaw-usecases) | starred | unclassified | medium | — |
 | [hiddendevj/Crawler_Illegal_Cases_In_China](https://github.com/hiddendevj/Crawler_Illegal_Cases_In_China) | starred | unclassified | medium | — |
 | [HikariObfuscator/Core](https://github.com/HikariObfuscator/Core) | starred | unclassified | medium | — |
+| [hinvuq/evrp-python](https://github.com/hinvuq/evrp-python) | starred | unclassified | medium | — |
 | [hjertis/rust-gantt-app](https://github.com/hjertis/rust-gantt-app) | starred | unclassified | medium | — |
 | [hmyit/VMPROTECT](https://github.com/hmyit/VMPROTECT) | starred | unclassified | medium | — |
 | [home-assistant/core](https://github.com/home-assistant/core) | starred | unclassified | medium | — |
@@ -3673,7 +3662,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [navikt/github-app-token-generator](https://github.com/navikt/github-app-token-generator) | starred | unclassified | medium | — |
 | [naxlang/nax](https://github.com/naxlang/nax) | starred | unclassified | medium | — |
 | [NebulaSS13/Nebula](https://github.com/NebulaSS13/Nebula) | starred | unclassified | medium | — |
-| [NeiH4207/evrp-python](https://github.com/NeiH4207/evrp-python) | starred | unclassified | medium | — |
 | [nestjs/nest](https://github.com/nestjs/nest) | starred | unclassified | medium | dependency-candidate |
 | [neurobionics/onshape-robotics-toolkit](https://github.com/neurobionics/onshape-robotics-toolkit) | starred | unclassified | medium | dependency-candidate |
 | [neuronetio/gantt-elastic](https://github.com/neuronetio/gantt-elastic) | starred | unclassified | medium | — |
@@ -4420,17 +4408,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [zladovan/monorepo](https://github.com/zladovan/monorepo) | starred | unclassified | medium | workflow-candidate |
 | [zmb3/spotify](https://github.com/zmb3/spotify) | starred | unclassified | medium | — |
 | [zodman/django-frappe-gantt](https://github.com/zodman/django-frappe-gantt) | starred | unclassified | medium | — |
-| [zskbot/.auren](https://github.com/zskbot/.auren) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/actions-workflow-samples](https://github.com/zskbot/actions-workflow-samples) | starred | unclassified | medium | upstream-comparison, workflow-candidate |
-| [zskbot/add-to-project](https://github.com/zskbot/add-to-project) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/alertmanager](https://github.com/zskbot/alertmanager) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/altcha](https://github.com/zskbot/altcha) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/artsy.github.io](https://github.com/zskbot/artsy.github.io) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/attest-build-provenance](https://github.com/zskbot/attest-build-provenance) | starred | unclassified | medium | upstream-comparison, workflow-candidate |
-| [zskbot/AuRen](https://github.com/zskbot/AuRen) | starred | unclassified | medium | — |
-| [zskbot/auren-os](https://github.com/zskbot/auren-os) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/Azure-Spring-Apps](https://github.com/zskbot/Azure-Spring-Apps) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/bbit](https://github.com/zskbot/bbit) | starred | unclassified | medium | upstream-comparison |
 | [ztizzlegaming/CSGOWinBig](https://github.com/ztizzlegaming/CSGOWinBig) | starred | unclassified | medium | — |
 | [zx0828/big_model_radar](https://github.com/zx0828/big_model_radar) | starred | unclassified | medium | upstream-comparison |
 
@@ -5520,6 +5497,7 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [JasonSteving99/nanoclaw](https://github.com/JasonSteving99/nanoclaw) | starred | agent, ai, security, kubernetes | high | dependency-candidate, upstream-comparison |
 | [Dicklesworthstone/flywheel_connectors](https://github.com/Dicklesworthstone/flywheel_connectors) | starred | agent, ai, security, platform | high | — |
 | [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
+| [travnie/aistee](https://github.com/travnie/aistee) | starred | agent, ai, termux, platform | high | — |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
 | [timerloggedout-spec/gh-aw-mcpg_fork](https://github.com/timerloggedout-spec/gh-aw-mcpg_fork) | owned, starred | agent, api-management | high | upstream-comparison, workflow-candidate |
 | [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | starred | agent, context | high | — |
@@ -5765,7 +5743,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [HotCakeX/Privacy-Anonymity-Compartmentalization](https://github.com/HotCakeX/Privacy-Anonymity-Compartmentalization) | starred | ai, security, kubernetes | high | — |
 | [jesusjosezapata99-jpg/Cendaro](https://github.com/jesusjosezapata99-jpg/Cendaro) | starred | ai, security, platform | high | — |
 | [SimonSchubert/Kai](https://github.com/SimonSchubert/Kai) | starred | ai, termux, platform | high | — |
-| [travnie/aistee](https://github.com/travnie/aistee) | starred | ai, termux, platform | high | — |
 | [alufers/mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | starred | api-management | high | — |
 | [Dicklesworthstone/fastapi_rust](https://github.com/Dicklesworthstone/fastapi_rust) | starred | api-management | high | dependency-candidate |
 | [gravitee-io/gravitee-management-rest-api](https://github.com/gravitee-io/gravitee-management-rest-api) | starred | api-management | high | — |
@@ -6124,8 +6101,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Wbaker7702/agents.md](https://github.com/Wbaker7702/agents.md) | starred | agent | medium | upstream-comparison |
 | [Wbaker7702/CopilotKit](https://github.com/Wbaker7702/CopilotKit) | starred | agent | medium | dependency-candidate, upstream-comparison, workflow-candidate |
 | [Wbaker7702/vox](https://github.com/Wbaker7702/vox) | starred | agent | medium | upstream-comparison |
-| [zskbot/agent-skills](https://github.com/zskbot/agent-skills) | starred | agent | medium | upstream-comparison |
-| [zskbot/agentskills](https://github.com/zskbot/agentskills) | starred | agent | medium | upstream-comparison |
 | [abcnuts/manus-skills](https://github.com/abcnuts/manus-skills) | starred | agent, ai | medium | dependency-candidate |
 | [AboveColin/orca](https://github.com/AboveColin/orca) | starred | agent, ai | medium | upstream-comparison |
 | [AFK-surf/open-agent](https://github.com/AFK-surf/open-agent) | starred | agent, ai | medium | dependency-candidate |
@@ -6229,7 +6204,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Wbaker7702/openai-realtime-agents](https://github.com/Wbaker7702/openai-realtime-agents) | starred | agent, ai | medium | upstream-comparison |
 | [XiaoConstantine/dspy-go](https://github.com/XiaoConstantine/dspy-go) | starred | agent, ai | medium | dependency-candidate, workflow-candidate |
 | [zerx-lab/zap-warp](https://github.com/zerx-lab/zap-warp) | starred | agent, ai | medium | upstream-comparison |
-| [zskbot/agent-zero](https://github.com/zskbot/agent-zero) | starred | agent, ai | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/LibreChat_fork](https://github.com/timerloggedout-spec/LibreChat_fork) | owned, starred | agent, ai, api-management | high | upstream-comparison |
 | [Wbaker7702/agentgateway](https://github.com/Wbaker7702/agentgateway) | starred | agent, ai, api-management | high | upstream-comparison |
 | [shiwenwen/hope-agent](https://github.com/shiwenwen/hope-agent) | starred | agent, ai, browser | medium | workflow-candidate |
@@ -6296,13 +6270,11 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Wbaker7702/cli](https://github.com/Wbaker7702/cli) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [withoneai/cli](https://github.com/withoneai/cli) | starred | agent, ai, developer-tools | medium | workflow-candidate |
 | [zhu1090093659/spec_driven_develop](https://github.com/zhu1090093659/spec_driven_develop) | starred | agent, ai, developer-tools | medium | workflow-candidate |
-| [zskbot/agent-zskbot](https://github.com/zskbot/agent-zskbot) | starred | agent, ai, developer-tools | medium | upstream-comparison |
 | [nshkrdotcom/antigravity_cli_sdk](https://github.com/nshkrdotcom/antigravity_cli_sdk) | starred | agent, ai, developer-tools, browser | medium | dependency-candidate |
 | [timerloggedout-spec/agent-browser_fork](https://github.com/timerloggedout-spec/agent-browser_fork) | owned, starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [timerloggedout-spec/antigravity_cli_sdk_fork](https://github.com/timerloggedout-spec/antigravity_cli_sdk_fork) | owned, starred | agent, ai, developer-tools, browser | medium | dependency-candidate, upstream-comparison |
 | [timerloggedout-spec/sculta_fork](https://github.com/timerloggedout-spec/sculta_fork) | owned | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [wanikua/become-ceo](https://github.com/wanikua/become-ceo) | starred | agent, ai, developer-tools, browser | medium | workflow-candidate |
-| [zskbot/agent-browser](https://github.com/zskbot/agent-browser) | starred | agent, ai, developer-tools, browser | medium | upstream-comparison |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | starred | agent, ai, developer-tools, research | high | dependency-candidate |
 | [gy15901580825/Argus](https://github.com/gy15901580825/Argus) | starred | agent, ai, developer-tools, security | medium | workflow-candidate |
 | [DioNanos/codex-termux](https://github.com/DioNanos/codex-termux) | starred | agent, ai, developer-tools, termux | medium | upstream-comparison |
@@ -6581,10 +6553,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Wbaker7702/xrpl-py](https://github.com/Wbaker7702/xrpl-py) | starred | ai | medium | dependency-candidate, upstream-comparison |
 | [X-LANCE/SLAM-LLM](https://github.com/X-LANCE/SLAM-LLM) | starred | ai | medium | dependency-candidate |
 | [zeriontech/defi-sdk](https://github.com/zeriontech/defi-sdk) | starred | ai | medium | dependency-candidate |
-| [zskbot/.github.io-kio.ai](https://github.com/zskbot/.github.io-kio.ai) | starred | ai | medium | upstream-comparison |
-| [zskbot/andronix-docs-next](https://github.com/zskbot/andronix-docs-next) | starred | ai | medium | dependency-candidate, upstream-comparison |
-| [zskbot/Auren.ai](https://github.com/zskbot/Auren.ai) | starred | ai | medium | — |
-| [zskbot/awesome-claude-skills](https://github.com/zskbot/awesome-claude-skills) | starred | ai | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/bifrost_fork](https://github.com/timerloggedout-spec/bifrost_fork) | owned | ai, api-management | high | upstream-comparison |
 | [timerloggedout-spec/lightport_fork](https://github.com/timerloggedout-spec/lightport_fork) | owned | ai, api-management | high | upstream-comparison |
 | [cypress-io/cypress](https://github.com/cypress-io/cypress) | starred | ai, browser | medium | dependency-candidate |
@@ -6793,8 +6761,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [woofleek-svg/gh-jules-workflow-development](https://github.com/woofleek-svg/gh-jules-workflow-development) | starred | developer-tools | medium | workflow-candidate |
 | [wwebjs/whatsapp-web.js](https://github.com/wwebjs/whatsapp-web.js) | starred | developer-tools | medium | dependency-candidate |
 | [zaphoyd/websocketpp](https://github.com/zaphoyd/websocketpp) | starred | developer-tools | medium | dependency-candidate |
-| [zskbot/altcha-lib-cpp](https://github.com/zskbot/altcha-lib-cpp) | starred | developer-tools | medium | dependency-candidate, upstream-comparison |
-| [zskbot/autoship-velclaw](https://github.com/zskbot/autoship-velclaw) | starred | developer-tools | medium | upstream-comparison |
 | [Wbaker7702/nethermind](https://github.com/Wbaker7702/nethermind) | starred | developer-tools, kubernetes | high | upstream-comparison |
 | [google-github-actions/setup-gcloud](https://github.com/google-github-actions/setup-gcloud) | starred | developer-tools, platform | high | dependency-candidate, workflow-candidate |
 | [Slackadays/Clipboard](https://github.com/Slackadays/Clipboard) | starred | developer-tools, platform | high | dependency-candidate |
@@ -6905,7 +6871,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Wbaker7702/bitcoin-wallet](https://github.com/Wbaker7702/bitcoin-wallet) | starred | termux | medium | upstream-comparison |
 | [Wbaker7702/OverMobile](https://github.com/Wbaker7702/OverMobile) | starred | termux | medium | upstream-comparison |
 | [Wbaker7702/termux-app](https://github.com/Wbaker7702/termux-app) | starred | termux | medium | upstream-comparison |
-| [zskbot/apps-android-wikipedia](https://github.com/zskbot/apps-android-wikipedia) | starred | termux | medium | upstream-comparison |
 | [173249672/feishu-agy-sdk-bridge](https://github.com/173249672/feishu-agy-sdk-bridge) | starred | unclassified | medium | dependency-candidate |
 | [AboveColin/itvb23ows-starter-code](https://github.com/AboveColin/itvb23ows-starter-code) | starred | unclassified | medium | upstream-comparison |
 | [AboveColin/stremio-ha](https://github.com/AboveColin/stremio-ha) | starred | unclassified | medium | dependency-candidate |
@@ -7508,16 +7473,6 @@ Observed: `2026-12-30T11:56:29.562660Z`
 | [Zie619/n8n-workflows](https://github.com/Zie619/n8n-workflows) | starred | unclassified | medium | workflow-candidate |
 | [Ziems/arbor](https://github.com/Ziems/arbor) | starred | unclassified | medium | dependency-candidate |
 | [zladovan/monorepo](https://github.com/zladovan/monorepo) | starred | unclassified | medium | workflow-candidate |
-| [zskbot/.auren](https://github.com/zskbot/.auren) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/actions-workflow-samples](https://github.com/zskbot/actions-workflow-samples) | starred | unclassified | medium | upstream-comparison, workflow-candidate |
-| [zskbot/add-to-project](https://github.com/zskbot/add-to-project) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/alertmanager](https://github.com/zskbot/alertmanager) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/altcha](https://github.com/zskbot/altcha) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/artsy.github.io](https://github.com/zskbot/artsy.github.io) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/attest-build-provenance](https://github.com/zskbot/attest-build-provenance) | starred | unclassified | medium | upstream-comparison, workflow-candidate |
-| [zskbot/auren-os](https://github.com/zskbot/auren-os) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/Azure-Spring-Apps](https://github.com/zskbot/Azure-Spring-Apps) | starred | unclassified | medium | upstream-comparison |
-| [zskbot/bbit](https://github.com/zskbot/bbit) | starred | unclassified | medium | upstream-comparison |
 | [zx0828/big_model_radar](https://github.com/zx0828/big_model_radar) | starred | unclassified | medium | upstream-comparison |
 
 ## Issue intake

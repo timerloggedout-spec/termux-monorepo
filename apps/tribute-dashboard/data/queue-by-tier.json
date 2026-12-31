@@ -1,25 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-31T01:46:24Z",
+ "generated_at": "2026-12-31T02:01:18Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-31T01:46:22Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 2,
-   "oldest_queued_at": "2026-12-31T01:45:53Z",
-   "by_workflow_queued": {
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -30,19 +26,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 3,
-   "in_progress": 9,
-   "oldest_queued_at": "2026-12-31T01:45:15Z",
+   "queued": 7,
+   "in_progress": 15,
+   "oldest_queued_at": "2026-12-31T02:00:18Z",
    "by_workflow_queued": {
-    "Foresight Evidence Spine": 1,
-    "quota-analysis": 1,
-    "Quota Dispatch Tree": 1
+    "lane events recorder": 4,
+    "Quota Dispatch Tree": 1,
+    "graph-matrix-probe": 1,
+    "Sweep Accountability": 1
    }
   }
  },
  "totals": {
-  "queued": 5,
-  "in_progress": 12
+  "queued": 7,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -176,13 +173,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 2,
-   "2": 3,
+   "1": 1,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 5,
-  "default_t4": 12,
+  "explicit_total": 3,
+  "default_t4": 22,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

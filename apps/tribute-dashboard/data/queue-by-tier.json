@@ -1,26 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2026-12-31T22:48:12Z",
+ "generated_at": "2026-12-31T23:01:01Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 1,
-   "in_progress": 2,
-   "oldest_queued_at": "2026-12-31T22:46:36Z",
+   "queued": 4,
+   "in_progress": 1,
+   "oldest_queued_at": "2026-12-31T23:00:30Z",
    "by_workflow_queued": {
-    "Orchestration Regression Guard": 1
+    "Orchestration Regression Guard": 1,
+    "PR scope guard": 2,
+    "repo gate": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2026-12-31T22:46:30Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1,
-    "pages build and deployment": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,18 +30,34 @@
   },
   "4": {
    "tier": 4,
-   "queued": 5,
-   "in_progress": 14,
-   "oldest_queued_at": "2026-12-31T22:47:32Z",
+   "queued": 20,
+   "in_progress": 17,
+   "oldest_queued_at": "2026-12-31T22:56:25Z",
    "by_workflow_queued": {
-    "Agent Throughput Evidence": 3,
-    "n8n SHE bridge": 2
+    "termux smoke": 1,
+    "quota-served-probe": 1,
+    "hitl-control-plane-verify": 1,
+    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
+    "que-cadence-kick": 1,
+    "Agent Readability Source Contract": 1,
+    "Foresight Evidence Spine": 1,
+    "quota-analysis": 1,
+    "DO Statement Style": 2,
+    "Repository development evaluation": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Lane matrix event-driven inventory": 1,
+    "Agent PR Jules Handoff": 1,
+    "Sweep Accountability": 1,
+    "Action Effectiveness Ledger": 2,
+    "RECON INTEL discovery": 1,
+    "Peer review orchestrator": 1,
+    "Reviewer metrics collect": 1
    }
   }
  },
  "totals": {
-  "queued": 8,
-  "in_progress": 17
+  "queued": 24,
+  "in_progress": 19
  },
  "wedged_ancient": [
   {
@@ -176,13 +191,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 3,
-   "2": 3,
+   "1": 5,
+   "2": 1,
    "3": 0,
    "4": 0
   },
   "explicit_total": 6,
-  "default_t4": 19,
+  "default_t4": 37,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

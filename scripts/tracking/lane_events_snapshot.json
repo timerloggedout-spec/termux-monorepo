@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2027-01-01T16:18:31Z",
+ "read_at": "2027-01-01T16:19:35Z",
  "status": "ok",
- "count": 175677,
+ "count": 175678,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "e989d7acc27c1807e48479c3f12645358174c34b",
+   "occurred_at": "2027-01-01 16:18:27+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -226,6 +235,15 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
+   "head_sha": "dc975f703742c72b744dd36ad1163ce00fcb76e5",
+   "occurred_at": "2027-01-01 16:07:17+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
    "head_sha": "14ade137416d4638508e4651f916df30c8197e22",
    "occurred_at": "2027-01-01 16:07:17+00"
   },
@@ -244,15 +262,6 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "dc975f703742c72b744dd36ad1163ce00fcb76e5",
-   "occurred_at": "2027-01-01 16:07:17+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
    "head_sha": "fb0ed7accead8da6362673f3c7dc64d145e1df65",
    "occurred_at": "2027-01-01 16:07:13+00"
   },
@@ -262,7 +271,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "fb0ed7accead8da6362673f3c7dc64d145e1df65",
+   "head_sha": "dc975f703742c72b744dd36ad1163ce00fcb76e5",
    "occurred_at": "2027-01-01 16:07:12+00"
   },
   {
@@ -271,7 +280,7 @@
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
-   "head_sha": "dc975f703742c72b744dd36ad1163ce00fcb76e5",
+   "head_sha": "fb0ed7accead8da6362673f3c7dc64d145e1df65",
    "occurred_at": "2027-01-01 16:07:12+00"
   },
   {
@@ -771,20 +780,20 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "351a82940391429f14a1e62e8b11bfd8aed52de2",
-   "occurred_at": "2027-01-01 15:51:36+00"
-  },
-  {
-   "lane": "she",
    "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "51d80e8e4317b86c7753620a5d05a67b114d0e64",
+   "occurred_at": "2027-01-01 15:51:36+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "Agent Throughput Evidence",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "351a82940391429f14a1e62e8b11bfd8aed52de2",
    "occurred_at": "2027-01-01 15:51:36+00"
   },
   {
@@ -1392,7 +1401,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1401,7 +1410,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1770,7 +1779,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1779,7 +1788,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "6c28198a76ca535d86feac267364b06a785dadef",
    "occurred_at": "2027-01-01 14:50:41+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "6c28198a76ca535d86feac267364b06a785dadef",
-   "occurred_at": "2027-01-01 14:50:01+00"
   }
  ]
 }

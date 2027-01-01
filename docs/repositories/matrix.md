@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2026-12-31T12:22:25.926544Z`
+Observed: `2027-01-01T12:54:26.305878Z`
 
 ## Navigation
 
@@ -16,8 +16,8 @@ Observed: `2026-12-31T12:22:25.926544Z`
 
 ## Changes since previous snapshot
 
-- **Added (1):** `hinvuq/evrp-python`
-- **Removed (24):** `NeiH4207/evrp-python`, `zskbot/.auren`, `zskbot/.github.io-kio.ai`, `zskbot/AuRen`, `zskbot/Auren.ai`, `zskbot/Azure-Spring-Apps`, `zskbot/actions-workflow-samples`, `zskbot/add-to-project`, `zskbot/agent-browser`, `zskbot/agent-skills`, `zskbot/agent-zero`, `zskbot/agent-zskbot`, `zskbot/agentskills`, `zskbot/alertmanager`, `zskbot/altcha`, `zskbot/altcha-lib-cpp`, `zskbot/andronix-docs-next`, `zskbot/apps-android-wikipedia`, `zskbot/artsy.github.io`, `zskbot/attest-build-provenance`, `zskbot/auren-os`, `zskbot/autoship-velclaw`, `zskbot/awesome-claude-skills`, `zskbot/bbit`
+- **Added (0):** —
+- **Removed (0):** —
 - **Provenance changed (0):** —
 
 ## Owned
@@ -1532,13 +1532,13 @@ Observed: `2026-12-31T12:22:25.926544Z`
 | [amirghm/hermes-agent-mobile](https://github.com/amirghm/hermes-agent-mobile) | starred | agent, ai, termux | medium | — |
 | [DevCoreXOfficial/core-termux](https://github.com/DevCoreXOfficial/core-termux) | starred | agent, ai, termux | medium | — |
 | [google/artemis](https://github.com/google/artemis) | starred | agent, ai, termux | medium | workflow-candidate |
-| [niki914/zafiro](https://github.com/niki914/zafiro) | starred | agent, ai, termux | medium | — |
 | [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) | starred | agent, ai, termux | medium | workflow-candidate |
 | [romanyukzhenya82-sketch/kai9000-orchestrator](https://github.com/romanyukzhenya82-sketch/kai9000-orchestrator) | starred | agent, ai, termux | medium | workflow-candidate |
 | [termuxgpt/termux-mcp](https://github.com/termuxgpt/termux-mcp) | starred | agent, ai, termux | medium | — |
 | [timerloggedout-spec/core-termux_fork](https://github.com/timerloggedout-spec/core-termux_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
 | [timerloggedout-spec/kai9000-orchestrator_fork](https://github.com/timerloggedout-spec/kai9000-orchestrator_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison, workflow-candidate |
 | [timerloggedout-spec/mobile-agent-testers_fork](https://github.com/timerloggedout-spec/mobile-agent-testers_fork) | owned, starred | agent, ai, termux | medium | upstream-comparison |
+| [niki914/zafiro](https://github.com/niki914/zafiro) | starred | agent, ai, termux, platform | high | — |
 | [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
 | [travnie/aistee](https://github.com/travnie/aistee) | starred | agent, ai, termux, platform | high | — |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |
@@ -5496,6 +5496,7 @@ Observed: `2026-12-31T12:22:25.926544Z`
 | [AbuZar-Ansarii/PocketStrike-AI](https://github.com/AbuZar-Ansarii/PocketStrike-AI) | starred | agent, ai, research, security, termux | high | dependency-candidate |
 | [JasonSteving99/nanoclaw](https://github.com/JasonSteving99/nanoclaw) | starred | agent, ai, security, kubernetes | high | dependency-candidate, upstream-comparison |
 | [Dicklesworthstone/flywheel_connectors](https://github.com/Dicklesworthstone/flywheel_connectors) | starred | agent, ai, security, platform | high | — |
+| [niki914/zafiro](https://github.com/niki914/zafiro) | starred | agent, ai, termux, platform | high | — |
 | [Paphus/BotLibre](https://github.com/Paphus/BotLibre) | starred | agent, ai, termux, platform | high | dependency-candidate |
 | [travnie/aistee](https://github.com/travnie/aistee) | starred | agent, ai, termux, platform | high | — |
 | [github/gh-aw-mcpg](https://github.com/github/gh-aw-mcpg) | starred | agent, api-management | high | workflow-candidate |

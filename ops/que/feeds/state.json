@@ -1,12 +1,551 @@
 {
- "watermark": "2027-01-01T15:45:22Z",
+ "watermark": "2027-01-01T15:59:03Z",
  "active": {
-  "53160789450": {
+  "53162342863": {
+   "status": "queued",
+   "workflow": "Quota Dispatch Tree",
+   "tier": 4,
+   "created_at": "2027-01-01T15:58:20Z",
+   "run_started_at": "2027-01-01T15:58:20Z"
+  },
+  "53162342776": {
+   "status": "queued",
+   "workflow": "repo-tracking-collect",
+   "tier": 4,
+   "created_at": "2027-01-01T15:58:19Z",
+   "run_started_at": "2027-01-01T15:58:19Z"
+  },
+  "53162337529": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:58:17Z",
+   "run_started_at": "2027-01-01T15:58:17Z"
+  },
+  "53162315168": {
+   "status": "queued",
+   "workflow": "n8n SHE bridge",
+   "tier": 4,
+   "created_at": "2027-01-01T15:58:05Z",
+   "run_started_at": "2027-01-01T15:58:05Z"
+  },
+  "53162282637": {
+   "status": "queued",
+   "workflow": "termux smoke",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:47Z",
+   "run_started_at": "2027-01-01T15:57:47Z"
+  },
+  "53162282499": {
+   "status": "queued",
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282593": {
+   "status": "queued",
+   "workflow": "Orchestration Regression Guard",
+   "tier": 1,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282473": {
+   "status": "queued",
+   "workflow": "hitl-control-plane-verify",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282541": {
+   "status": "queued",
+   "workflow": "graph-matrix-probe",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282635": {
+   "status": "queued",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282612": {
+   "status": "queued",
+   "workflow": "quota-usage-series-refresh",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162282445": {
+   "status": "queued",
+   "workflow": "Foresight Evidence Spine",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
+  },
+  "53162238626": {
+   "status": "queued",
+   "workflow": "dispatch-watchdog",
+   "tier": 1,
+   "created_at": "2027-01-01T15:57:23Z",
+   "run_started_at": "2027-01-01T15:57:23Z"
+  },
+  "53162233296": {
+   "status": "queued",
+   "workflow": "n8n SHE bridge",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:20Z",
+   "run_started_at": "2027-01-01T15:57:20Z"
+  },
+  "53162195148": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:57:00Z",
+   "run_started_at": "2027-01-01T15:57:00Z"
+  },
+  "53162189700": {
    "status": "queued",
    "workflow": "lane events recorder",
    "tier": 4,
-   "created_at": "2027-01-01T15:45:07Z",
-   "run_started_at": "2027-01-01T15:45:07Z"
+   "created_at": "2027-01-01T15:56:57Z",
+   "run_started_at": "2027-01-01T15:56:57Z"
+  },
+  "53162177302": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:50Z",
+   "run_started_at": "2027-01-01T15:56:50Z"
+  },
+  "53162156410": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:39Z",
+   "run_started_at": "2027-01-01T15:56:39Z"
+  },
+  "53162155994": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:38Z",
+   "run_started_at": "2027-01-01T15:56:38Z"
+  },
+  "53162146635": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:33Z",
+   "run_started_at": "2027-01-01T15:56:33Z"
+  },
+  "53162134984": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:27Z",
+   "run_started_at": "2027-01-01T15:56:27Z"
+  },
+  "53162085276": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:56:01Z",
+   "run_started_at": "2027-01-01T15:56:01Z"
+  },
+  "53162033130": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:33Z",
+   "run_started_at": "2027-01-01T15:55:33Z"
+  },
+  "53161995713": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:15Z",
+   "run_started_at": "2027-01-01T15:55:15Z"
+  },
+  "53161971081": {
+   "status": "queued",
+   "workflow": "PR Change Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971085": {
+   "status": "queued",
+   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971101": {
+   "status": "queued",
+   "workflow": "Agent Readability Source Contract",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971193": {
+   "status": "queued",
+   "workflow": "archwiz dangle check",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971170": {
+   "status": "queued",
+   "workflow": "Action Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971113": {
+   "status": "queued",
+   "workflow": "DeepSeek CI \u2013 Agentic Automation",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971261": {
+   "status": "queued",
+   "workflow": "Context Relationship + Lead/Lag Audit",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161971208": {
+   "status": "queued",
+   "workflow": "RECON INTEL discovery",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
+  },
+  "53161967948": {
+   "status": "queued",
+   "workflow": "Peer review orchestrator",
+   "tier": 4,
+   "created_at": "2027-01-01T15:55:02Z",
+   "run_started_at": "2027-01-01T15:55:02Z"
+  },
+  "53161926309": {
+   "status": "queued",
+   "workflow": "tribute-participation",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:41Z",
+   "run_started_at": "2027-01-01T15:54:41Z"
+  },
+  "53161908471": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:31Z",
+   "run_started_at": "2027-01-01T15:54:31Z"
+  },
+  "53161901432": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:27Z",
+   "run_started_at": "2027-01-01T15:54:27Z"
+  },
+  "53161889965": {
+   "status": "queued",
+   "workflow": "RECON INTEL discovery",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:21Z",
+   "run_started_at": "2027-01-01T15:54:21Z"
+  },
+  "53161878831": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:15Z",
+   "run_started_at": "2027-01-01T15:54:15Z"
+  },
+  "53161871493": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:12Z",
+   "run_started_at": "2027-01-01T15:54:12Z"
+  },
+  "53161865524": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:09Z",
+   "run_started_at": "2027-01-01T15:54:09Z"
+  },
+  "53161866869": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:09Z",
+   "run_started_at": "2027-01-01T15:54:09Z"
+  },
+  "53161864248": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:08Z",
+   "run_started_at": "2027-01-01T15:54:08Z"
+  },
+  "53161814185": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:43Z",
+   "run_started_at": "2027-01-01T15:53:43Z"
+  },
+  "53161786953": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:28Z",
+   "run_started_at": "2027-01-01T15:53:28Z"
+  },
+  "53161773468": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:22Z",
+   "run_started_at": "2027-01-01T15:53:22Z"
+  },
+  "53161769418": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:20Z",
+   "run_started_at": "2027-01-01T15:53:20Z"
+  },
+  "53161766573": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:18Z",
+   "run_started_at": "2027-01-01T15:53:18Z"
+  },
+  "53161745878": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:08Z",
+   "run_started_at": "2027-01-01T15:53:08Z"
+  },
+  "53161653830": {
+   "status": "queued",
+   "workflow": "tribute-dashboard-deploy",
+   "tier": 2,
+   "created_at": "2027-01-01T15:52:21Z",
+   "run_started_at": "2027-01-01T15:52:21Z"
+  },
+  "53161628575": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:52:08Z",
+   "run_started_at": "2027-01-01T15:52:08Z"
+  },
+  "53161613859": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:52:01Z",
+   "run_started_at": "2027-01-01T15:52:01Z"
+  },
+  "53161593575": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:50Z",
+   "run_started_at": "2027-01-01T15:51:50Z"
+  },
+  "53161569670": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:38Z",
+   "run_started_at": "2027-01-01T15:51:38Z"
+  },
+  "53161558593": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:32Z",
+   "run_started_at": "2027-01-01T15:51:32Z"
+  },
+  "53161545639": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:26Z",
+   "run_started_at": "2027-01-01T15:51:26Z"
+  },
+  "53161521202": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:14Z",
+   "run_started_at": "2027-01-01T15:51:14Z"
+  },
+  "53161519804": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:51:13Z",
+   "run_started_at": "2027-01-01T15:51:13Z"
+  },
+  "53161482344": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:50:54Z",
+   "run_started_at": "2027-01-01T15:50:54Z"
+  },
+  "53161460112": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:50:42Z",
+   "run_started_at": "2027-01-01T15:50:42Z"
+  },
+  "53161434302": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:50:29Z",
+   "run_started_at": "2027-01-01T15:50:29Z"
+  },
+  "53161354777": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:52Z",
+   "run_started_at": "2027-01-01T15:49:52Z"
+  },
+  "53161335813": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:42Z",
+   "run_started_at": "2027-01-01T15:49:42Z"
+  },
+  "53161297307": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:21Z",
+   "run_started_at": "2027-01-01T15:49:21Z"
+  },
+  "53161290367": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:18Z",
+   "run_started_at": "2027-01-01T15:49:18Z"
+  },
+  "53161290394": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:18Z",
+   "run_started_at": "2027-01-01T15:49:18Z"
+  },
+  "53161289013": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:17Z",
+   "run_started_at": "2027-01-01T15:49:17Z"
+  },
+  "53161270222": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:07Z",
+   "run_started_at": "2027-01-01T15:49:07Z"
+  },
+  "53161242125": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:52Z",
+   "run_started_at": "2027-01-01T15:48:52Z"
+  },
+  "53161233301": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:47Z",
+   "run_started_at": "2027-01-01T15:48:47Z"
+  },
+  "53161206667": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:34Z",
+   "run_started_at": "2027-01-01T15:48:34Z"
+  },
+  "53161205428": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:33Z",
+   "run_started_at": "2027-01-01T15:48:33Z"
+  },
+  "53161199838": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:30Z",
+   "run_started_at": "2027-01-01T15:48:30Z"
+  },
+  "53161188056": {
+   "status": "queued",
+   "workflow": "lane events recorder",
+   "tier": 4,
+   "created_at": "2027-01-01T15:48:24Z",
+   "run_started_at": "2027-01-01T15:48:24Z"
+  },
+  "53161067676": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:47:22Z",
+   "run_started_at": "2027-01-01T15:47:22Z"
+  },
+  "53160965515": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:46:31Z",
+   "run_started_at": "2027-01-01T15:46:31Z"
+  },
+  "53160964282": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:46:30Z",
+   "run_started_at": "2027-01-01T15:46:30Z"
+  },
+  "53160947503": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:46:22Z",
+   "run_started_at": "2027-01-01T15:46:22Z"
+  },
+  "53160861156": {
+   "status": "queued",
+   "workflow": "Agent Throughput Evidence",
+   "tier": 4,
+   "created_at": "2027-01-01T15:45:40Z",
+   "run_started_at": "2027-01-01T15:45:40Z"
   },
   "53160766205": {
    "status": "queued",
@@ -15,61 +554,12 @@
    "created_at": "2027-01-01T15:44:56Z",
    "run_started_at": "2027-01-01T15:44:56Z"
   },
-  "53160763393": {
-   "status": "queued",
-   "workflow": "Quota Dispatch Tree",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:55Z",
-   "run_started_at": "2027-01-01T15:44:55Z"
-  },
-  "53160758934": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:53Z",
-   "run_started_at": "2027-01-01T15:44:53Z"
-  },
   "53160751803": {
    "status": "queued",
    "workflow": "Agent Throughput Evidence",
    "tier": 4,
    "created_at": "2027-01-01T15:44:49Z",
    "run_started_at": "2027-01-01T15:44:49Z"
-  },
-  "53160750827": {
-   "status": "queued",
-   "workflow": "n8n SHE bridge",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:48Z",
-   "run_started_at": "2027-01-01T15:44:48Z"
-  },
-  "53160750802": {
-   "status": "queued",
-   "workflow": "hark enqueue on failure",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:48Z",
-   "run_started_at": "2027-01-01T15:44:48Z"
-  },
-  "53160700347": {
-   "status": "queued",
-   "workflow": "n8n SHE bridge",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:22Z",
-   "run_started_at": "2027-01-01T15:44:22Z"
-  },
-  "53160696356": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:19Z",
-   "run_started_at": "2027-01-01T15:44:19Z"
-  },
-  "53160693627": {
-   "status": "queued",
-   "workflow": "dispatch-tree-feed-collect",
-   "tier": 4,
-   "created_at": "2027-01-01T15:44:18Z",
-   "run_started_at": "2027-01-01T15:44:18Z"
   },
   "53160679684": {
    "status": "queued",
@@ -78,47 +568,12 @@
    "created_at": "2027-01-01T15:44:11Z",
    "run_started_at": "2027-01-01T15:44:11Z"
   },
-  "53160619432": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:43:40Z",
-   "run_started_at": "2027-01-01T15:43:40Z"
-  },
-  "53160605513": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:43:33Z",
-   "run_started_at": "2027-01-01T15:43:33Z"
-  },
-  "53160601829": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:43:31Z",
-   "run_started_at": "2027-01-01T15:43:31Z"
-  },
   "53160591011": {
    "status": "queued",
    "workflow": "Agent Throughput Evidence",
    "tier": 4,
    "created_at": "2027-01-01T15:43:26Z",
    "run_started_at": "2027-01-01T15:43:26Z"
-  },
-  "53160525493": {
-   "status": "queued",
-   "workflow": "Context Relationship + Lead/Lag Audit",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:52Z",
-   "run_started_at": "2027-01-01T15:42:52Z"
-  },
-  "53160522283": {
-   "status": "queued",
-   "workflow": "n8n SHE bridge",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:51Z",
-   "run_started_at": "2027-01-01T15:42:51Z"
   },
   "53160466390": {
    "status": "queued",
@@ -133,307 +588,6 @@
    "tier": 4,
    "created_at": "2027-01-01T15:42:21Z",
    "run_started_at": "2027-01-01T15:42:21Z"
-  },
-  "53160453087": {
-   "status": "queued",
-   "workflow": "Context Relationship + Lead/Lag Audit",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160453038": {
-   "status": "queued",
-   "workflow": "PR production ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160452993": {
-   "status": "queued",
-   "workflow": "archwiz dangle check",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160450932": {
-   "status": "queued",
-   "workflow": "Peer review orchestrator",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:14Z",
-   "run_started_at": "2027-01-01T15:42:14Z"
-  },
-  "53160450716": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:14Z",
-   "run_started_at": "2027-01-01T15:42:14Z"
-  },
-  "53160451008": {
-   "status": "queued",
-   "workflow": "PR scope guard",
-   "tier": 1,
-   "created_at": "2027-01-01T15:42:14Z",
-   "run_started_at": "2027-01-01T15:42:14Z"
-  },
-  "53160451114": {
-   "status": "queued",
-   "workflow": "PR production ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:14Z",
-   "run_started_at": "2027-01-01T15:42:14Z"
-  },
-  "53160448371": {
-   "status": "queued",
-   "workflow": "DO Statement Style",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:12Z",
-   "run_started_at": "2027-01-01T15:42:12Z"
-  },
-  "53160402148": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:41:48Z",
-   "run_started_at": "2027-01-01T15:41:48Z"
-  },
-  "53160288730": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:40:50Z",
-   "run_started_at": "2027-01-01T15:40:50Z"
-  },
-  "53160236692": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:40:24Z",
-   "run_started_at": "2027-01-01T15:40:24Z"
-  },
-  "53160228835": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:40:20Z",
-   "run_started_at": "2027-01-01T15:40:20Z"
-  },
-  "53160207236": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:40:10Z",
-   "run_started_at": "2027-01-01T15:40:10Z"
-  },
-  "53160203781": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:40:09Z",
-   "run_started_at": "2027-01-01T15:40:09Z"
-  },
-  "53160166909": {
-   "status": "queued",
-   "workflow": "lane events recorder",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:50Z",
-   "run_started_at": "2027-01-01T15:39:50Z"
-  },
-  "53160134869": {
-   "status": "queued",
-   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:33Z",
-   "run_started_at": "2027-01-01T15:39:33Z"
-  },
-  "53160134830": {
-   "status": "queued",
-   "workflow": "Context Relationship + Lead/Lag Audit",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:33Z",
-   "run_started_at": "2027-01-01T15:39:33Z"
-  },
-  "53160132550": {
-   "status": "queued",
-   "workflow": "Peer review orchestrator",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:32Z",
-   "run_started_at": "2027-01-01T15:39:32Z"
-  },
-  "53160132485": {
-   "status": "queued",
-   "workflow": "PR scope guard",
-   "tier": 1,
-   "created_at": "2027-01-01T15:39:32Z",
-   "run_started_at": "2027-01-01T15:39:32Z"
-  },
-  "53160132564": {
-   "status": "queued",
-   "workflow": "PR production ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:32Z",
-   "run_started_at": "2027-01-01T15:39:32Z"
-  },
-  "53160017916": {
-   "status": "queued",
-   "workflow": "pages build and deployment",
-   "tier": 2,
-   "created_at": "2027-01-01T15:38:29Z",
-   "run_started_at": "2027-01-01T15:38:29Z"
-  },
-  "53159944331": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:37:50Z",
-   "run_started_at": "2027-01-01T15:37:50Z"
-  },
-  "53159943654": {
-   "status": "queued",
-   "workflow": "tribute-dashboard-deploy",
-   "tier": 2,
-   "created_at": "2027-01-01T15:37:50Z",
-   "run_started_at": "2027-01-01T15:37:50Z"
-  },
-  "53159932224": {
-   "status": "queued",
-   "workflow": "RECON INTEL discovery",
-   "tier": 4,
-   "created_at": "2027-01-01T15:37:44Z",
-   "run_started_at": "2027-01-01T15:37:44Z"
-  },
-  "53159929672": {
-   "status": "queued",
-   "workflow": "PR production ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:37:42Z",
-   "run_started_at": "2027-01-01T15:37:42Z"
-  },
-  "53159774565": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:25Z",
-   "run_started_at": "2027-01-01T15:36:25Z"
-  },
-  "53159775353": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:25Z",
-   "run_started_at": "2027-01-01T15:36:25Z"
-  },
-  "53159758385": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:17Z",
-   "run_started_at": "2027-01-01T15:36:17Z"
-  },
-  "53159733251": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:05Z",
-   "run_started_at": "2027-01-01T15:36:05Z"
-  },
-  "53159726382": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:02Z",
-   "run_started_at": "2027-01-01T15:36:02Z"
-  },
-  "53159510634": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:34:16Z",
-   "run_started_at": "2027-01-01T15:34:16Z"
-  },
-  "53159506124": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:34:14Z",
-   "run_started_at": "2027-01-01T15:34:14Z"
-  },
-  "53159498398": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:34:10Z",
-   "run_started_at": "2027-01-01T15:34:10Z"
-  },
-  "53159438110": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:33:38Z",
-   "run_started_at": "2027-01-01T15:33:38Z"
-  },
-  "53159430762": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:33:34Z",
-   "run_started_at": "2027-01-01T15:33:34Z"
-  },
-  "53159161033": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:31:15Z",
-   "run_started_at": "2027-01-01T15:31:15Z"
-  },
-  "53159133261": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:31:01Z",
-   "run_started_at": "2027-01-01T15:31:01Z"
-  },
-  "53159132450": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:31:00Z",
-   "run_started_at": "2027-01-01T15:31:00Z"
-  },
-  "53158963521": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:29:40Z",
-   "run_started_at": "2027-01-01T15:29:40Z"
-  },
-  "53158928365": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:29:21Z",
-   "run_started_at": "2027-01-01T15:29:21Z"
-  },
-  "53158915980": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:29:14Z",
-   "run_started_at": "2027-01-01T15:29:14Z"
-  },
-  "53158900522": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:29:05Z",
-   "run_started_at": "2027-01-01T15:29:05Z"
-  },
-  "53158897557": {
-   "status": "queued",
-   "workflow": "Agent Throughput Evidence",
-   "tier": 4,
-   "created_at": "2027-01-01T15:29:04Z",
-   "run_started_at": "2027-01-01T15:29:04Z"
   },
   "50159767686": {
    "status": "queued",
@@ -582,124 +736,131 @@
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
   },
-  "53160453031": {
+  "53162282398": {
    "status": "in_progress",
-   "workflow": "Action Effectiveness Ledger",
+   "workflow": "telemetry-ingest",
    "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
   },
-  "53160452822": {
+  "53162282409": {
    "status": "in_progress",
-   "workflow": "Sweep Accountability",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
    "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
+   "created_at": "2027-01-01T15:57:46Z",
+   "run_started_at": "2027-01-01T15:57:46Z"
   },
-  "53160452875": {
+  "53162244961": {
    "status": "in_progress",
-   "workflow": "repo gate",
-   "tier": 1,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160452830": {
-   "status": "in_progress",
-   "workflow": "DO Statement Style",
+   "workflow": "bucket-headroom-watch",
    "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
+   "created_at": "2027-01-01T15:57:26Z",
+   "run_started_at": "2027-01-01T15:57:26Z"
   },
-  "53160452932": {
-   "status": "in_progress",
-   "workflow": "PR Change Effectiveness Ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160452810": {
-   "status": "in_progress",
-   "workflow": "RECON INTEL discovery",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:15Z",
-   "run_started_at": "2027-01-01T15:42:15Z"
-  },
-  "53160450930": {
-   "status": "in_progress",
-   "workflow": "Action Effectiveness Ledger",
-   "tier": 4,
-   "created_at": "2027-01-01T15:42:14Z",
-   "run_started_at": "2027-01-01T15:42:14Z"
-  },
-  "53160249287": {
+  "53162235789": {
    "status": "in_progress",
    "workflow": "que-feed-collect",
    "tier": 4,
-   "created_at": "2027-01-01T15:40:30Z",
-   "run_started_at": "2027-01-01T15:40:30Z"
+   "created_at": "2027-01-01T15:57:21Z",
+   "run_started_at": "2027-01-01T15:57:21Z"
   },
-  "53160231012": {
+  "53162129488": {
    "status": "in_progress",
    "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
    "tier": 4,
-   "created_at": "2027-01-01T15:40:21Z",
-   "run_started_at": "2027-01-01T15:40:21Z"
+   "created_at": "2027-01-01T15:56:24Z",
+   "run_started_at": "2027-01-01T15:56:24Z"
   },
-  "53160134811": {
+  "53161971105": {
    "status": "in_progress",
-   "workflow": "Action Effectiveness Ledger",
+   "workflow": "DO Statement Style",
    "tier": 4,
-   "created_at": "2027-01-01T15:39:33Z",
-   "run_started_at": "2027-01-01T15:39:33Z"
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
   },
-  "53160134835": {
-   "status": "in_progress",
-   "workflow": "RECON INTEL discovery",
-   "tier": 4,
-   "created_at": "2027-01-01T15:39:33Z",
-   "run_started_at": "2027-01-01T15:39:33Z"
-  },
-  "53160134952": {
+  "53161971157": {
    "status": "in_progress",
    "workflow": "repo gate",
    "tier": 1,
-   "created_at": "2027-01-01T15:39:33Z",
-   "run_started_at": "2027-01-01T15:39:33Z"
+   "created_at": "2027-01-01T15:55:04Z",
+   "run_started_at": "2027-01-01T15:55:04Z"
   },
-  "53159929834": {
-   "status": "in_progress",
-   "workflow": "Peer review orchestrator",
-   "tier": 4,
-   "created_at": "2027-01-01T15:37:43Z",
-   "run_started_at": "2027-01-01T15:37:43Z"
-  },
-  "53159775243": {
-   "status": "in_progress",
-   "workflow": "Reviewer metrics collect",
-   "tier": 4,
-   "created_at": "2027-01-01T15:36:25Z",
-   "run_started_at": "2027-01-01T15:36:25Z"
-  },
-  "53159435435": {
-   "status": "in_progress",
-   "workflow": "Workflow Surface Policy",
-   "tier": 4,
-   "created_at": "2027-01-01T15:33:36Z",
-   "run_started_at": "2027-01-01T15:33:36Z"
-  },
-  "53159430634": {
+  "53161968097": {
    "status": "in_progress",
    "workflow": "Action Effectiveness Ledger",
    "tier": 4,
-   "created_at": "2027-01-01T15:33:34Z",
-   "run_started_at": "2027-01-01T15:33:34Z"
+   "created_at": "2027-01-01T15:55:02Z",
+   "run_started_at": "2027-01-01T15:55:02Z"
   },
-  "53158897402": {
+  "53161889896": {
    "status": "in_progress",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "Action Effectiveness Ledger",
    "tier": 4,
-   "created_at": "2027-01-01T15:29:04Z",
-   "run_started_at": "2027-01-01T15:29:04Z"
+   "created_at": "2027-01-01T15:54:21Z",
+   "run_started_at": "2027-01-01T15:54:21Z"
+  },
+  "53161889839": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:21Z",
+   "run_started_at": "2027-01-01T15:54:21Z"
+  },
+  "53161889827": {
+   "status": "in_progress",
+   "workflow": "PR Change Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:21Z",
+   "run_started_at": "2027-01-01T15:54:21Z"
+  },
+  "53161889825": {
+   "status": "in_progress",
+   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:21Z",
+   "run_started_at": "2027-01-01T15:54:21Z"
+  },
+  "53161887257": {
+   "status": "in_progress",
+   "workflow": "Action Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2027-01-01T15:54:20Z",
+   "run_started_at": "2027-01-01T15:54:20Z"
+  },
+  "53161780530": {
+   "status": "in_progress",
+   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:25Z",
+   "run_started_at": "2027-01-01T15:53:25Z"
+  },
+  "53161732824": {
+   "status": "in_progress",
+   "workflow": "Action Effectiveness Ledger",
+   "tier": 4,
+   "created_at": "2027-01-01T15:53:01Z",
+   "run_started_at": "2027-01-01T15:53:01Z"
+  },
+  "53161653815": {
+   "status": "in_progress",
+   "workflow": "Sweep Accountability",
+   "tier": 4,
+   "created_at": "2027-01-01T15:52:21Z",
+   "run_started_at": "2027-01-01T15:52:21Z"
+  },
+  "53161628561": {
+   "status": "in_progress",
+   "workflow": "Reviewer metrics collect",
+   "tier": 4,
+   "created_at": "2027-01-01T15:52:08Z",
+   "run_started_at": "2027-01-01T15:52:08Z"
+  },
+  "53161281794": {
+   "status": "in_progress",
+   "workflow": "Gemini review after peers",
+   "tier": 4,
+   "created_at": "2027-01-01T15:49:13Z",
+   "run_started_at": "2027-01-01T15:49:13Z"
   },
   "53152814640": {
    "status": "in_progress",

@@ -1,24 +1,25 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2027-01-01T15:45:22Z",
+ "generated_at": "2027-01-01T15:59:03Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 2,
-   "oldest_queued_at": "2027-01-01T15:39:32Z",
+   "queued": 3,
+   "in_progress": 1,
+   "oldest_queued_at": "2027-01-01T15:57:23Z",
    "by_workflow_queued": {
-    "PR scope guard": 2
+    "repo gate": 1,
+    "Orchestration Regression Guard": 1,
+    "dispatch-watchdog": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2027-01-01T15:37:50Z",
+   "oldest_queued_at": "2027-01-01T15:52:21Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -31,29 +32,37 @@
   },
   "4": {
    "tier": 4,
-   "queued": 58,
-   "in_progress": 17,
-   "oldest_queued_at": "2027-01-01T15:29:04Z",
+   "queued": 80,
+   "in_progress": 19,
+   "oldest_queued_at": "2027-01-01T15:42:21Z",
    "by_workflow_queued": {
-    "lane events recorder": 9,
-    "Agent Throughput Evidence": 30,
     "Quota Dispatch Tree": 1,
-    "n8n SHE bridge": 3,
-    "hark enqueue on failure": 1,
-    "dispatch-tree-feed-collect": 1,
-    "Context Relationship + Lead/Lag Audit": 3,
-    "PR production ledger": 4,
-    "archwiz dangle check": 1,
-    "Peer review orchestrator": 2,
+    "repo-tracking-collect": 1,
+    "Agent Throughput Evidence": 32,
+    "n8n SHE bridge": 2,
+    "termux smoke": 1,
+    "hitl-control-plane-verify": 1,
+    "graph-matrix-probe": 1,
     "DO Statement Style": 1,
+    "quota-usage-series-refresh": 1,
+    "Foresight Evidence Spine": 1,
+    "lane events recorder": 27,
+    "PR Change Effectiveness Ledger": 1,
     "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "RECON INTEL discovery": 1
+    "Agent Readability Source Contract": 1,
+    "archwiz dangle check": 1,
+    "Action Effectiveness Ledger": 1,
+    "DeepSeek CI \u2013 Agentic Automation": 1,
+    "Context Relationship + Lead/Lag Audit": 1,
+    "RECON INTEL discovery": 2,
+    "Peer review orchestrator": 1,
+    "tribute-participation": 1
    }
   }
  },
  "totals": {
-  "queued": 62,
-  "in_progress": 20
+  "queued": 84,
+  "in_progress": 21
  },
  "wedged_ancient": [
   {
@@ -188,12 +197,12 @@
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
    "1": 4,
-   "2": 3,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 75,
+  "explicit_total": 6,
+  "default_t4": 99,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

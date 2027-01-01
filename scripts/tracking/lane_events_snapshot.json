@@ -1,9 +1,18 @@
 {
  "schema": "tracking-lane-events-snapshot/v1",
- "read_at": "2027-01-01T05:49:58Z",
+ "read_at": "2027-01-01T05:51:26Z",
  "status": "ok",
- "count": 174472,
+ "count": 174473,
  "events": [
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "3c91b0319d84e4d4f498fd221f3c1d0cbaa01c7b",
+   "occurred_at": "2027-01-01 05:50:00+00"
+  },
   {
    "lane": "she",
    "workflow": "n8n SHE bridge",
@@ -132,7 +141,7 @@
   },
   {
    "lane": "she",
-   "workflow": "Agent Throughput Evidence",
+   "workflow": "n8n SHE bridge",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -141,7 +150,7 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
+   "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
@@ -1401,20 +1410,20 @@
   },
   {
    "lane": "she",
-   "workflow": "n8n SHE bridge",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "efe95cd8d327cd9e6662e2c8b00f2dc9337c366d",
-   "occurred_at": "2027-01-01 04:29:26+00"
-  },
-  {
-   "lane": "she",
    "workflow": "Agent Throughput Evidence",
    "event_type": "run_completed",
    "conclusion": "success",
    "subject_url": null,
    "head_sha": "52ecb963eda8e83ea5c05467b7f4eafb9b12c97a",
+   "occurred_at": "2027-01-01 04:29:26+00"
+  },
+  {
+   "lane": "she",
+   "workflow": "n8n SHE bridge",
+   "event_type": "run_completed",
+   "conclusion": "success",
+   "subject_url": null,
+   "head_sha": "efe95cd8d327cd9e6662e2c8b00f2dc9337c366d",
    "occurred_at": "2027-01-01 04:29:26+00"
   },
   {
@@ -1794,15 +1803,6 @@
    "subject_url": null,
    "head_sha": "f7b54c3aaa291f609f0fb0ae74f140c1b3d60ea6",
    "occurred_at": "2027-01-01 04:04:37+00"
-  },
-  {
-   "lane": "she",
-   "workflow": "Agent Throughput Evidence",
-   "event_type": "run_completed",
-   "conclusion": "success",
-   "subject_url": null,
-   "head_sha": "8503cc57ddca38ede0a13c5ccbcbada06708483a",
-   "occurred_at": "2027-01-01 04:03:19+00"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
   "counts": {
-    "open_issues": 886,
+    "open_issues": 901,
     "open_prs": 654,
     "pr_classes": {
       "CANDIDATE": 303,
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 598,
+      "issues": 613,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-31T14:56:56Z",
+  "generated_at": "2027-01-01T15:28:42Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "queued",
-      "smoke": "queued"
+      "hygiene": "not_reported",
+      "smoke": "not_reported"
     },
-    "sha": "37e5b081ca"
+    "sha": "8baa2e2207"
   },
   "prs": [
     {
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "1715306bdc",
+      "head_sha": "995e12bbba",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-30T15:34:58Z"
+      "updated_at": "2026-12-31T15:43:23Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5215,7 +5215,7 @@
       },
       "head_sha": "5f0899393b",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 2235,
       "title": "chore(osint): refresh coverage + page snapshots",
       "updated_at": "2026-12-30T16:23:57Z"
@@ -5241,12 +5241,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "8afbf85206",
+      "head_sha": "788ea328c5",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2026-12-31T14:22:47Z"
+      "updated_at": "2027-01-01T13:06:55Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "a408b51e74",
+      "head_sha": "901830b367",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2026-12-31T14:28:16Z"
+      "updated_at": "2027-01-01T13:12:18Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5845,7 +5845,7 @@
       },
       "head_sha": "a5b709461c",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 3209,
       "title": "chore(cadence): auto-register providers from surface drift",
       "updated_at": "2026-12-30T14:38:17Z"
@@ -5913,26 +5913,26 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "a09734a466",
+      "head_sha": "1952b48229",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2026-12-31T14:54:12Z"
+      "updated_at": "2027-01-01T15:25:50Z"
     },
     {
       "class": "NEED_EVIDENCE",
       "family": "unlabelled",
       "gates": {
-        "hygiene": "in_progress",
-        "smoke": "queued"
+        "hygiene": "failure",
+        "smoke": "success"
       },
-      "head_sha": "59032987dd",
+      "head_sha": "837ef9d6d5",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2026-12-31T14:54:02Z"
+      "updated_at": "2027-01-01T15:24:24Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6013,7 +6013,7 @@
       },
       "head_sha": "6579a0aa28",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 4069,
       "title": "chore(dashboards): refresh surface feeds",
       "updated_at": "2026-12-30T14:54:14Z"
@@ -6461,7 +6461,7 @@
       },
       "head_sha": "8687fa08e9",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 4646,
       "title": "chore(countdowns): refresh challenge-countdowns-feed.json",
       "updated_at": "2026-12-29T15:58:22Z"
@@ -6671,7 +6671,7 @@
       },
       "head_sha": "d07721e85c",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 4930,
       "title": "docs(secrets): phantom-secret remediation map + provisioning checklist",
       "updated_at": "2026-12-30T14:53:01Z"
@@ -6741,7 +6741,7 @@
       },
       "head_sha": "75035b46b5",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 4990,
       "title": "chore(linguist): refresh linguist-panel-feed.json",
       "updated_at": "2026-12-29T15:38:03Z"
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "e06e8965b6",
+      "head_sha": "1731d17bad",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-30T15:09:16Z"
+      "updated_at": "2026-12-31T15:21:52Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -7175,7 +7175,7 @@
       },
       "head_sha": "88ce766197",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5171,
       "title": "fix(secrets): phantom-secret remediation (dead-branch)",
       "updated_at": "2026-12-30T14:49:49Z"
@@ -7231,7 +7231,7 @@
       },
       "head_sha": "c8be0f6a21",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5274,
       "title": "chore(delphi): refresh oracle-panel-feed.json",
       "updated_at": "2026-12-29T15:21:06Z"
@@ -7441,7 +7441,7 @@
       },
       "head_sha": "a70ecfe8c6",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 5486,
       "title": "chore(proposals): refresh proposals-feed.json",
       "updated_at": "2026-12-26T11:05:06Z"
@@ -8449,7 +8449,7 @@
       },
       "head_sha": "e49d0d441d",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 5919,
       "title": "fix(mvt): add admission validation and performance index",
       "updated_at": "2026-12-10T11:19:16Z"
@@ -9107,7 +9107,7 @@
       },
       "head_sha": "4973c4a8a5",
       "labels": [],
-      "mergeable_state": "dirty",
+      "mergeable_state": "unknown",
       "number": 6047,
       "title": "feat(temporal): bridge provider observations to execution evidence",
       "updated_at": "2026-12-05T09:04:05Z"
@@ -9415,7 +9415,7 @@
       },
       "head_sha": "b789195644",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 6158,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-29T00:35:10Z"

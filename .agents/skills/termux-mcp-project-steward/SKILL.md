@@ -1,48 +1,95 @@
 ---
 name: termux-mcp-project-steward
-description: Operate a constrained Android Termux agentic hub alongside GitHub repository projects for health checks, PR/issue stewardship, lean worktrees, device resource triage, tunnel-aware MCP operations, and safe project reporting.
+description: Operate a constrained Android Termux agentic hub alongside GitHub repository projects for health checks, PR/issue stewardship, lean worktrees, device resource triage, tunnel-aware MCP operations, and safe project status reporting.
 ---
 
 # Termux MCP Project Steward
 
-Use this skill for repository stewardship through a connected Android/Termux MCP.
+Use this skill to steward a GitHub project through a connected Android Termux MCP while preserving device capacity and repository integrity.
 
 ## Operating modes
 
-- read-only unless an action is explicitly requested;
-- apply only for an explicit repository/device mutation request;
-- never automatically merge, close, delete, force-push, rotate/revoke credentials, create swap, or clear data.
+- **Read-only default:** inspect device health, tunnel availability, Git state, branches, GitHub PRs/issues/checks, and project metadata.
+- **Apply mode:** require an explicit request for each repository or device mutation; state intended writes before execution.
+- **Human approval:** route merges, closures, deletions, force-pushes, credential rotation/revocation, swap changes, cache clearing, service restarts, and scheduled jobs through the applicable owner approval.
+- **Report artifacts:** write a report only when the user requests the report.
 
 ## Preflight
 
-1. Confirm the Termux MCP is the Android device, not a sandbox.
-2. Inspect resource pressure before expensive work.
-3. Keep MCP checkouts, caches, sessions, tunnels, and generated logs outside tracked worktrees.
-4. For edits, use a clean isolated worktree from the requested remote base.
-5. Before commit, run `git diff --check`, the smallest relevant test, and `git status --short`.
+1. Confirm the Termux MCP connection and call `get_device_info`.
+2. Verify that the returned device identity describes Android Termux.
+3. Inspect the MCP tunnel/SSH route when the task requires it. Treat reverse-tunnel endpoints as temporary operational state.
+4. Locate the target repository root and run the tracked resource snapshot:
 
-## WAIT + loop
-
-```text
-OBSERVE → CHOOSE → ACT → VERIFY → RECORD → WAIT / STEER → REPEAT
+```sh
+./scripts/termux-resource-snapshot.sh
 ```
 
-WAIT means re-reading authoritative state after asynchronous work. Stop on `success`, `clean no-op`, `blocked`, `approval-required`, `exhausted`, or `stagnated`.
+5. Record the pressure level and relevant figures: available memory, free swap, storage use, and top-process summary.
+6. At storage use of 95% or higher, hold nonessential cloning, package installation, cache creation, and artifact generation; prepare a concise report and request remediation approval.
 
-## Repository discipline
+Keep endpoint addresses, ports, host keys, private keys, and tokens in approved local/secret storage. Record secret names and provenance only.
 
-Use a submodule only for a reviewed external source dependency that the repository actually needs to pin and build. Do not use submodules as configuration documentation.
+## Lean repository discipline
 
-For GitHub stewardship, preserve SHA/run/job/artifact provenance and distinguish committed, executed, validated, and promoted states.
+- Treat the main Termux home checkout as potentially dirty.
+- Create a separate Git worktree outside the home checkout for edits.
+- Keep MCP source checkouts, virtual environments, caches, models, exported sessions, local tunnel state, and generated logs outside tracked worktrees.
+- Add source, concise documentation, and small deterministic scripts to Git.
+- Use a submodule only when the repository must pin and build a reviewed external source dependency.
+- Before committing, run `git diff --check`, the smallest relevant test, and `git status --short` in the isolated worktree.
+
+## Daily stewardship workflow
+
+In read-only mode, collect evidence in this order:
+
+1. **Device health:** run the resource snapshot and classify `OK`, `PRESSURE`, or a critical blocker.
+2. **Repository state:** identify the target base branch, active worktrees, tracked changes, and oversized/untracked artifacts.
+3. **GitHub project state:** review open PRs, requested reviews, failed checks, relevant issues, and stale branches/worktrees.
+4. **Prioritization:** propose at most five actions, ordered by risk and unblock value.
+5. **Output:** use [the daily stewardship report template](templates/daily-stewardship-report.md).
+
+Keep reporting scoped to the target repository. Summarize unrelated personal files only when directly relevant to the requested task.
+
+## Local resource sentinel
+
+Use [the local resource sentinel template](templates/local-resource-sentinel.sh) as an on-device scheduled payload. It invokes the tracked snapshot and sends a Termux notification only when the result is `PRESSURE`.
+
+Invoke the template with `sh <template-path>` or set its executable permission when installing a direct job payload. Choose a conservative six-hour cadence when scheduling is explicitly requested and battery conditions permit. Inspect pending jobs before replacing one. Use the Android job scheduler for deterministic resource checks; keep AI recurring tasks for repository/project stewardship.
+
+## Daily AI stewardship schedule
+
+Create one daily recurring task only when the user requests scheduling. Choose the time with the user. Keep the schedule self-contained, read-only, and explicit about the evidence sources and report destination. Require a fresh explicit instruction for external writes.
+
+## Apply workflow
+
+When the user requests a repository change:
+
+1. Create a clean worktree from the requested remote base branch.
+2. Make the smallest bounded change.
+3. Run relevant validation and inspect the diff.
+4. Commit with the repository identity already configured on the device.
+5. Push the feature branch.
+6. Create a GitHub PR when requested.
+7. Report the branch, commit, PR URL, changed files, validation, and remaining device pressure.
+
+## WAIT and evidence
+
+Use the repository's adaptive-wait cycle:
+
+```text
+OBSERVE → CHOOSE → ACT → VERIFY → RECORD → WAIT / WATCH → RE-FETCH → REPEAT
+```
+
+Bind every conclusion to the current branch and immutable SHA. Distinguish committed, executed, validated, and promoted states. Treat queued/in-progress work as pending evidence. Preserve failures as observations and retry only when an input, environment, or hypothesis changes.
 
 ## References
 
-- `CLAUDE.md`
-- `SKILLS.md`
-- `docs/ops/SKILLS-INVENTORY.md`
-- `.agents/skills/adaptive-wait/SKILL.md`
-- `.agents/skills/adaptive-feedback-cycle/SKILL.md`
-
+- [Root collaborator guidance](../../../CLAUDE.md)
+- [Skills inventory](../../../docs/ops/SKILLS-INVENTORY.md)
+- [Adaptive wait](../adaptive-wait/SKILL.md)
+- [Adaptive feedback cycle](../adaptive-feedback-cycle/SKILL.md)
+- [Remote Termux MCP template](../../../docs/ops/TERMUX_MCP_REMOTE_TEMPLATE.md)
 
 ## Repo-wide Linguist / Siglary mandate
 

@@ -69,3 +69,22 @@ statements need `Matrix`).
 Lean owns the math (inner product, `1`, `GL`, proof-gated `≅`); stores own
 the systems (upsert, ANN, persistence). Neither side's terms substitute
 for the other's.
+
+
+## Machine ingestion (Linguist)
+
+This graded crosswalk is an authoritative input to the nomenclature Matrice and
+Linguist Panel feed. Reconcile it together with the LEAN/Batteries shorthand
+tables using:
+
+```bash
+python3 scripts/linguist/matrice_search.py \
+  --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json \
+  sync-lean --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md
+```
+
+The importer preserves the source grade and named kernel loss per row. Exact,
+approximate, and ungraded rows remain candidate records until Linguist review;
+a missing notation remains a recorded gap. The feed exposes the crosswalk as
+`lean-notation-mapping` with source-line provenance and round-trip status
+`null`.

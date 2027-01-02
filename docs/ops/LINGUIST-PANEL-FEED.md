@@ -42,6 +42,8 @@ structured record wins over a proposal document.
 | `nomenclature-concepts` | concept-registry | `docs/proposals/active/notation-sets/nomenclature-matrix/seed.json` | definitional |
 | `nomenclature-labels` | label-registry | same | definitional |
 | `nomenclature-mappings` | concept-map | same | definitional |
+| `shorthand-lean-dictionary` | dictionary-crosswalk | `CAVEMAN-MICRO-DENSE-V2.md` + pinned Batteries fork revision | definitional (candidate) |
+| `lean-notation-mapping` | dictionary-crosswalk | `LEAN-NOTATION-MAPPING.md` + pinned Mathlib/Batteries revisions | definitional (graded candidate) |
 | `routing-notation` | vocabulary | `docs/schemas/routing-notation.yaml` | definitional |
 | `archwiz-pointer-index` | hash-pointer | `archwiz/pointer_index.json` | decode-only, **count-only** |
 
@@ -49,6 +51,18 @@ Real names found in-repo (the literal `CompressionMapping` occurs
 nowhere): `SYMBOL_MAP`, `MAPPINGS`, `STOPWORDS`, `LEET_MAP`,
 `CANONICAL_TOKENS`, `VARIANT_INDEX`, `CedarIndex`, plus the markdown
 tables and the nomenclature `seed.json`/`schema.sql` vocabularies.
+
+
+## LEAN and Lean Batteries dictionary ingestion
+
+The LEAN formal-domain and Lean Batteries compression-device dictionaries are maintained in the LEAN Batteries section of `docs/proposals/active/notation-sets/CAVEMAN-MICRO-DENSE-V2.md`. The separate fleet-to-Lean/Mathlib matrices and vector-store crosswalk is maintained in `docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md`. The Matrice seed is reconciled programmatically with:
+
+```bash
+python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md
+python3 scripts/linguist/matrice_search.py --seed docs/proposals/active/notation-sets/nomenclature-matrix/seed.json sync-lean --notation-mapping docs/proposals/active/notation-sets/LEAN-NOTATION-MAPPING.md --check
+```
+
+The importer preserves existing concept definitions and lifecycle states, adds missing concepts/labels as `candidate`, records source file + line, and pins Batteries-derived rows to `36cc05ca2d0e469bfbeea9437f460e19238e885e`. It rejects duplicate chords, duplicate concept keys, unknown chord registrations, and source-registry conflicts. The generated `shorthand-lean-dictionary` family exposes the 12 LEAN vocabulary rows and 6 Batteries compression-device rows. The `lean-notation-mapping` family exposes all 22 matrix/vector-store crosswalk rows while retaining exact/approximate/ungraded grades and named kernel losses. These remain definitional candidates; codec execution and unrecorded mathematical equivalence remain unverified.
 
 ## Feed schema
 
@@ -60,9 +74,9 @@ tables and the nomenclature `seed.json`/`schema.sql` vocabularies.
   "contract": "docs/ops/LINGUIST-PANEL-FEED.md",
   "sources": { "<key>": "<repo path>", "...": "..." },
   "counts": {
-    "families": 15,
-    "entries_total": 7575,        // includes count-only families
-    "entries_included": 288,      // entries actually enumerated
+    "families": 17,
+    "entries_total": 7850,        // includes count-only families
+    "entries_included": 563,      // entries actually enumerated
     "per_family": { "<family id>": 0 }
   },
   "families": [{

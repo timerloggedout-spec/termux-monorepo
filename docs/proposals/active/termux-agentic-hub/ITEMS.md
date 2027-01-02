@@ -19,3 +19,14 @@
 | THUB-015 | P1 | done | Carry the tested pinned `swarms-rs` → hub path into an optional thin CLI adapter, keeping remote inference and Android deployment separate. | Explicit execution/model selection; bounded agents/passes; tools and MCP stay disabled; conversation-shaped results and stdout diagnostics handled; metadata isolated and cleaned; reproducible Rust pin/lock; actual local hub HTTP tests with stub inference cover handoff, auth failure, and cleanup; focused tests and both local gates run. |
 | THUB-016 | P1 | executing | Publish the Swarms extract on current master, retain Kye Python parity authority, register pinned AdvancedResearch/wallet research against existing MSM-005, and add remote offline validation. | Keep the existing market ledger; run deterministic offline research planning and CI; live settlement, provider calls, deployment, and merge remain OUT OF SCOPE; provide a pushed review PR and attributable tests. |
 | THUB-017 | P1 | executing | Continue Kye Gomez Research/framework integration and quota/3L0 wiring; keep paper/CSV wallets inside MSM-005 and outside any chain adapter. | Record actual adapter/hub/ingestion boundaries; paper CSV serves as a projection only; require end-to-end evidence for Research runtime, shared quota admission, and correlated telemetry before claiming completion or deployment. |
+
+## THUB-017 implementation details and validation boundary
+
+| Native issue | Candidate implementation | Validation boundary |
+|---|---|---|
+| #1522 / THUB-017.A | Hash-verified genuine pinned AdvancedResearch orchestration, dependency facades, explicit model and opt-in, bounded killable worker | Deterministic fake search/inference, not full Swarms SDK parity |
+| #1523 / THUB-017.B | Shared canonical-observation publication, account/provider/scope quota windows, atomic durable reserve/send/reconcile and cooldown | Unknown/stale/unverified quotas deny; no live provider or paid fallback |
+| #1524 / THUB-017.C | Python/Rust child lineage through actual hub, sanitized existing logger and existing 3L0 ledger ingestion | Null task dimensions, zero task confidence, no routing-weight changes |
+| #1525 / THUB-017.D | Genuine pinned source through real hub admission with deterministic fakes; replay/concurrency/reset/cooldown/cancel tests and exact-SHA Actions receipts | Linux only; native Android and deployment are not claimed |
+
+The offline planner remains a planner. This implementation builds on the #1470 foundation, merged to master as `c93413f40213f40ad84f74fb8ce788d90854c935`. The implementation notes describe candidate code and fixture-based validation; they do not claim live-provider execution, native Android validation, or production deployment. #1531 records proposals only; native issue status and execution authorization remain independently governed by their own evidence.

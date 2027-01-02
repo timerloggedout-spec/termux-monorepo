@@ -103,3 +103,24 @@ def test_deploy_workflow_refreshes_feed_on_source_changes_and_before_publication
     assert workflow.count("python3 scripts/moneyball/wagering_book_feed.py") == 2
     assert workflow.count("python3 scripts/moneyball/validate_wagering_book_feed.py") == 2
     assert workflow.count("--fixture tests/fixtures/wagering-book.fixture.json") == 2
+
+
+
+def test_source_book_publication_feed_has_generated_at():
+    source = ROOT / "ops/agentic-gambling/book/book-feed.json"
+    feed = json.loads(source.read_text(encoding="utf-8"))
+    stamp = feed.get("generated_at")
+    assert isinstance(stamp, str) and stamp
+    parsed = __import__("datetime").datetime.fromisoformat(
+        stamp.replace("Z", "+00:00"))
+    assert parsed.tzinfo is not None
+
+
+def test_dashboard_pools_feed_has_generation_provenance():
+    path = ROOT / "apps/tribute-dashboard/data/pools-feed.json"
+    feed = json.loads(path.read_text(encoding="utf-8"))
+    assert feed.get("schema") == "moneyball-pools-feed/v1"
+    assert feed.get("generated_at")
+    assert feed.get("generated_from", {}).get("ledger_blob")
+    assert feed.get("generated_from", {}).get("head_seq") == feed.get("generated_from", {}).get("ledger_events")
+    assert feed.get("census", {}).get("feed_pools") == len(feed.get("pools", []))

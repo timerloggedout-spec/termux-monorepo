@@ -1,25 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2027-01-02T07:47:12Z",
+ "generated_at": "2027-01-02T08:00:50Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 2,
-   "in_progress": 0,
-   "oldest_queued_at": "2027-01-02T07:46:31Z",
-   "by_workflow_queued": {
-    "Orchestration Regression Guard": 2
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
-   "in_progress": 1,
-   "oldest_queued_at": "2027-01-02T07:44:53Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "queued": 0,
+   "in_progress": 2,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -30,27 +26,20 @@
   },
   "4": {
    "tier": 4,
-   "queued": 14,
-   "in_progress": 13,
-   "oldest_queued_at": "2027-01-02T07:46:31Z",
+   "queued": 8,
+   "in_progress": 14,
+   "oldest_queued_at": "2027-01-02T07:59:12Z",
    "by_workflow_queued": {
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "Foresight Evidence Spine": 1,
-    "hitl-control-plane-verify": 2,
-    "n8n SHE bridge": 2,
     "Agent Throughput Evidence": 2,
-    "lane events recorder": 1,
+    "lane events recorder": 4,
     "Quota Dispatch Tree": 1,
-    "Agent Readability Source Contract": 1,
-    "quota-served-probe": 1,
-    "Sweep Accountability": 1
+    "quota-served-probe": 1
    }
   }
  },
  "totals": {
-  "queued": 17,
-  "in_progress": 14
+  "queued": 8,
+  "in_progress": 18
  },
  "wedged_ancient": [
   {
@@ -190,7 +179,7 @@
    "4": 0
   },
   "explicit_total": 4,
-  "default_t4": 27,
+  "default_t4": 22,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

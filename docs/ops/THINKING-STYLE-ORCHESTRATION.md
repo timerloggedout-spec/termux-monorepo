@@ -264,11 +264,16 @@ Reusable Loopy prompt:
 - Approve any Brain Strategy adapter contract before runtime implementation.
 - Confirm the FLY-021 work item remains within its DoE collaboration scope.
 
+## Independent execution gates
+
+Use [TSO Execution Gates](TSO-EXECUTION-GATES.md) to keep Brain contract checks, repository CI, B160V availability, experiment admission, and promotion authority independent. The operator reports intermittent connectivity for the local BLU View 5 B160V device(s). Repository rendezvous data is stale and no current device-originated heartbeat was available during this pass; record the device gate as degraded by operator observation pending a fresh probe. Pure Brain adapter tests remain device-independent.
+
 ## Current implementation state
 
-- Report and companion schema: committed on the feature branch; awaiting exact-head CI/review.
-- Proposal: registered as an itemized workstream.
-- Flywheel: FLY-021 design-proposal event appended; channel remains under its existing proposed/established lifecycle state.
-- Runtime adapter: deferred to a separately reviewed item; runtime routing behavior retains its current state.
-- Tournament execution: designed; dispatch awaits owner approval and preregistered evidence.
-- Promotion: pending owner decision and scored evidence.
+- TSO-001 report and companion schema: merged to `master` through PR #6033; closeout receipt recorded through PR #6037.
+- Proposal: registered as an itemized workstream; TSO-001 complete.
+- Flywheel: FLY-021 records TSO-001 merge and TSO-002 draft adapter PR; owner review remains pending.
+- TSO-002: pure profile resolver and focused tests prepared in draft PR #6039; exact-head Rust and repository checks pending; Brain/QUE and DoE/Routing/Linguist review required.
+- TSO-003: tournament assignment, receipt, blind-ballot tooling, and independent gate receipts remain proposed.
+- TSO-004: shadow cohort, uncertainty-aware analysis, and explicit promotion recommendation remain proposed.
+- Runtime profile selection, provider routing, and live tournament dispatch retain their current behavior.

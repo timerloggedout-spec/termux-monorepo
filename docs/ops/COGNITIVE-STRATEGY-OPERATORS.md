@@ -38,12 +38,17 @@ Select profiles using task uncertainty, impact, novelty, reversibility, evidence
 
 - Brain owns reasoning stages and typed strategy-stage decisions.
 - SIE and CEEL retain their separately documented CNS ownership and interfaces.
+- The requested `S.I.E. → CEEL → CNS → brain.*` sequence defines an integration hierarchy; [adaptive validated-coverage design](ADAPTIVE-VALIDATED-COVERAGE-DESIGN.md) tracks end-to-end runtime-route evidence.
 - QUE/QDesk retains admission and lifecycle.
 - DoE owns experimental design and analysis.
 - MVT owns treatment assignment and canonical EXPERIMENT records.
 - ATES remains the execution harness.
 - Existing manager, routing, quota, dispatch, memory, and promotion authorities remain unchanged.
 - Adaptive wait/loopy controls bounded wait/recheck cadence; reasoning profiles and admission/priority authorities remain separate.
+
+## Evaluation boundary
+
+Adaptive coverage can prioritize unresolved cases during exploration. A fixed full-cohort regression audit and the existing DoE/MVT/ATES and owner gates remain mandatory before a consequential integration or promotion.
 
 ## Evaluation
 

@@ -1,0 +1,42 @@
+flowchart LR
+  subgraph TARGET["Requested hierarchy — design / contract path"]
+    direction LR
+    SIE["S.I.E. / QUE lifecycle<br/>objective and candidate-cycle owner"]
+    CEEL["CEEL<br/>capability discovery and comparative evidence<br/>DoE-family member"]
+    CNS["CNS<br/>separately owned composition/interfaces<br/>wiring state remains proposed"]
+    BRAIN["brain.*<br/>typed reasoning kernel<br/>production specialist-host route unverified"]
+    SIE -. "bounded research / evolution request" .-> CEEL
+    CEEL -. "verified findings and evidence references" .-> CNS
+    CNS -. "typed strategy / specialist contract" .-> BRAIN
+  end
+
+  subgraph EVAL["Adaptive exploration — data-only scorer"]
+    direction LR
+    DOE["Existing DoE / MVT design"]
+    ATES["Existing ATES execution lane"]
+    VALIDATOR["Fixed, versioned external validator"]
+    FRONTIER["adaptive_frontier.py<br/>frontier + cumulative coverage"]
+    LEDGER["Existing experiment / evidence owners"]
+    AUDIT["Static full-cohort audit<br/>same cohort and validator"]
+    DOE --> ATES --> VALIDATOR
+    VALIDATOR -->|one classified result + evidence ref per frontier case| FRONTIER
+    FRONTIER -->|metrics + receipt references| LEDGER
+    VALIDATOR -->|re-run every original case| AUDIT
+    AUDIT -->|coverage + regression report| LEDGER
+    LEDGER -. "candidate evidence, not approval" .-> CEEL
+    LEDGER -. "candidate evidence, not approval" .-> SIE
+  end
+
+  GATES["Existing CI / review / owner gates"]
+  LEDGER -. "complete evidence only" .-> GATES
+  GATES -->|existing decision authority| PROMOTE["Hold / accept / promote"]
+
+  PAPER["Paper-reported chemistry results<br/>strict endpoint validation ≠ Hessian-only localization"]
+  PAPER -. "method source; metrics are not local results" .-> FRONTIER
+
+  classDef design fill:#f3f4f6,stroke:#64748b,color:#0f172a,stroke-dasharray:5 5;
+  classDef implemented fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e;
+  classDef authority fill:#dcfce7,stroke:#16a34a,color:#14532d;
+  class SIE,CEEL,CNS,BRAIN,PAPER design;
+  class FRONTIER implemented;
+  class DOE,ATES,VALIDATOR,LEDGER,AUDIT,GATES,PROMOTE authority;

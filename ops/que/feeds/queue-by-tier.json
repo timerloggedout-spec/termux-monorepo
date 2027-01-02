@@ -1,26 +1,21 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2027-01-02T06:40:21Z",
+ "generated_at": "2027-01-02T06:47:46Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 2,
-   "oldest_queued_at": "2027-01-02T06:37:29Z",
-   "by_workflow_queued": {
-    "PR scope guard": 2,
-    "Orchestration Regression Guard": 1
-   }
+   "queued": 0,
+   "in_progress": 0,
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "2": {
    "tier": 2,
-   "queued": 1,
+   "queued": 0,
    "in_progress": 1,
-   "oldest_queued_at": "2027-01-02T06:37:29Z",
-   "by_workflow_queued": {
-    "tribute-dashboard-deploy": 1
-   }
+   "oldest_queued_at": null,
+   "by_workflow_queued": {}
   },
   "3": {
    "tier": 3,
@@ -31,38 +26,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 27,
-   "in_progress": 18,
-   "oldest_queued_at": "2027-01-02T06:37:04Z",
+   "queued": 1,
+   "in_progress": 12,
+   "oldest_queued_at": "2027-01-02T06:47:35Z",
    "by_workflow_queued": {
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "n8n SHE bridge": 2,
-    "repo-tracking-collect": 1,
-    "Agent Throughput Evidence": 1,
-    "hark enqueue on failure": 1,
-    "archwiz dangle check": 1,
-    "Agent Readability Source Contract": 1,
-    "Sweep Accountability": 2,
-    "Action Effectiveness Ledger": 2,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Lane matrix event-driven inventory": 2,
-    "Agent PR Jules Handoff": 1,
-    "RECON INTEL discovery": 1,
-    "PR evidence evaluation": 2,
-    "PR production ledger": 1,
-    "lane events recorder": 1,
-    "graph-matrix-probe": 1,
-    "quota-allocation-planner": 1,
-    "hitl-control-plane-verify": 1,
-    "delphi-signal-bridge": 1,
-    "Workflow Surface Policy": 1
+    "Agent Throughput Evidence": 1
    }
   }
  },
  "totals": {
-  "queued": 31,
-  "in_progress": 21
+  "queued": 1,
+  "in_progress": 13
  },
  "wedged_ancient": [
   {
@@ -196,13 +170,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 5,
-   "2": 2,
+   "1": 0,
+   "2": 1,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 7,
-  "default_t4": 45,
+  "explicit_total": 1,
+  "default_t4": 13,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1

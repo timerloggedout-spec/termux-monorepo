@@ -1,0 +1,14 @@
+{
+  "schema": "que5587.synthetic-stress-plan-spec/v1",
+  "synthetic": true,
+  "test_only": true,
+  "target_issue": 5587,
+  "expected_arms": 89,
+  "arm_id_pattern": "fixture-arm-{index:03d}",
+  "target_id_pattern": "fixture-target-{index:03d}",
+  "arm_fields": ["arm_id", "target_id"],
+  "expected_receipts_per_arm": 1,
+  "is_provider_roster": false,
+  "is_live_run": false,
+  "provider_calls_performed": false
+}

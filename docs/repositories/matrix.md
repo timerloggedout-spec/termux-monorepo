@@ -2,7 +2,7 @@
 
 > Generated from GitHub repository and starring metadata. JSON is canonical; this file is a navigation projection.
 
-Observed: `2027-01-01T12:54:26.305878Z`
+Observed: `2027-01-02T11:31:58.011066Z`
 
 ## Navigation
 
@@ -17,7 +17,7 @@ Observed: `2027-01-01T12:54:26.305878Z`
 ## Changes since previous snapshot
 
 - **Added (0):** —
-- **Removed (0):** —
+- **Removed (1):** `samihalawa/google-jules-mcp`
 - **Provenance changed (0):** —
 
 ## Owned
@@ -3896,7 +3896,6 @@ Observed: `2027-01-01T12:54:26.305878Z`
 | [Sakyapanchen/TournamentBracket](https://github.com/Sakyapanchen/TournamentBracket) | starred | unclassified | medium | — |
 | [saltbot-org/saltbot](https://github.com/saltbot-org/saltbot) | starred | unclassified | medium | — |
 | [sam09/zipf](https://github.com/sam09/zipf) | starred | unclassified | medium | — |
-| [samihalawa/google-jules-mcp](https://github.com/samihalawa/google-jules-mcp) | starred | unclassified | medium | — |
 | [samrg97/Genevo](https://github.com/samrg97/Genevo) | starred | unclassified | medium | — |
 | [SARRAF-5757/OMP-Wizard](https://github.com/SARRAF-5757/OMP-Wizard) | starred | unclassified | medium | — |
 | [SaulDoesCode/rilti.js](https://github.com/SaulDoesCode/rilti.js) | starred | unclassified | medium | dependency-candidate |

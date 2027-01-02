@@ -317,6 +317,12 @@ def _request(method: str, url: str, token: str, payload=None):
             )
             time.sleep(delay)
         except urllib.error.HTTPError as exc:
+            # GitHub returns 404 when a label is already absent. Treat
+            # that DELETE as success so partial-write recovery stays
+            # idempotent; preserve errors for every other API operation.
+            if (method.upper() == "DELETE" and exc.code == 404
+                    and "/labels/" in url):
+                return {}
             body = exc.read().decode(errors="replace")[:400]
             raise RuntimeError(
                 f"GitHub API {method} {url} -> {exc.code}: {body}"
@@ -388,6 +394,28 @@ def sweep(repo: str, token: str, now: datetime, flag_min: int,
     return results
 
 
+def _cleanup_stale_claim_label(repo: str, token: str,
+                                issue_number: int) -> str:
+    """Refresh issue state before deleting a label from a released lease."""
+    base = f"{API}/repos/{repo}/issues/{issue_number}"
+    fresh_issue = _request("GET", base, token)
+    fresh_comments = _get_all(f"{base}/comments", token)
+    # GitHub label DELETE is unconditional; this fresh read narrows the race
+    # and preserves every active claim visible at observation time.
+    if claim_of(fresh_comments) is not None:
+        labels = {label.get("name") for label in fresh_issue.get("labels") or []
+                  if isinstance(label, dict)}
+        if "dispatch-claimed" not in labels:
+            _request("POST", f"{base}/labels", token,
+                     {"labels": ["dispatch-claimed"]})
+        return "claim-preserved"
+    labels = {label.get("name") for label in fresh_issue.get("labels") or []
+              if isinstance(label, dict)}
+    if "dispatch-claimed" in labels:
+        _request("DELETE", f"{base}/labels/dispatch-claimed", token)
+    return "cleaned"
+
+
 def _run_auto_claim(repo: str, token: str, now: datetime,
                     contexts: list, timeboxes: dict | None,
                     gap_sink: list | None) -> None:
@@ -431,15 +459,21 @@ def _run_auto_claim(repo: str, token: str, now: datetime,
         ctx = ctx_by_issue[rel["issue"]]
         base = f"{API}/repos/{repo}/issues/{rel['issue']}"
         try:
+            if rel.get("cleanup_only"):
+                cleanup = _cleanup_stale_claim_label(
+                    repo, token, rel["issue"])
+                if cleanup == "claim-preserved":
+                    ctx["verdict"]["action"] = "claim-preserved"
+                    ctx["verdict"]["state"] = "claimed"
+                else:
+                    ctx["verdict"]["action"] = "lease-cleaned"
+                continue
             _request("POST", f"{base}/comments", token,
                      {"body": auto_claim.lease_release_comment(
                          claim_class=rel["claim_class"],
-                         claimant=rel["claimant"], now=now)})
-            try:
-                _request("DELETE", f"{base}/labels/dispatch-claimed",
-                         token)
-            except Exception:
-                pass  # label may not be present; the release stands
+                         claimant=rel["claimant"], now=now,
+                         cycle=rel.get("cycle"))})
+            _request("DELETE", f"{base}/labels/dispatch-claimed", token)
             ctx["verdict"]["action"] = "lease-released"
         except Exception as exc:
             ctx["verdict"]["action"] = f"ERROR: {exc}"
@@ -507,10 +541,36 @@ def _run_auto_claim(repo: str, token: str, now: datetime,
 
     for exc in plan_result["exceptions"]:
         ctx = ctx_by_issue.get(exc["issue"])
-        if ctx is None or ctx["verdict"].get("action") != "escalate":
-            continue  # already-escalated exceptions never re-fire
+        if ctx is None:
+            continue
         verdict = ctx["verdict"]
         base = f"{API}/repos/{repo}/issues/{exc['issue']}"
+        if exc.get("kind") in (
+                "lease-cycle-limit", "lease-cycle-label-repair"):
+            if (verdict.get("action") not in (
+                    "lease-released", "lease-cleaned", "escalate")
+                    and verdict.get("state") != "escalated"):
+                continue
+            if auto_claim.has_cycle_escalation_label(ctx["issue"]):
+                continue
+            try:
+                if not auto_claim.has_cycle_escalation_marker(ctx["comments"]):
+                    body = auto_claim.lease_cycle_escalation_comment(
+                        issue=exc["issue"],
+                        cycle=exc.get("cycle", auto_claim.LEASE_CYCLE_LIMIT),
+                        now=now)
+                    _request("POST", f"{base}/comments", token,
+                             {"body": body})
+                _request("POST", f"{base}/labels", token,
+                         {"labels": ["dispatch-escalated"]})
+                verdict["action"] = "exception-escalated"
+                verdict["state"] = "escalated"
+            except Exception as exc2:
+                verdict["action"] = f"ERROR: {exc2}"
+                verdict["state"] = "error"
+            continue
+        if verdict.get("action") != "escalate":
+            continue  # already-escalated exceptions never re-fire
         try:
             body = escalation_comment(ctx["issue"],
                                       verdict["age_min"], verdict)

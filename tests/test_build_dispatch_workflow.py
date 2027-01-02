@@ -108,6 +108,9 @@ def test_receipt_step_precedes_builder_and_carries_heartbeat():
     assert "heartbeat_deadline" in text
     assert "fired_by" in text
     assert "run_id" in text
+    assert "build-dispatch-converted:v1" in text
+    assert "completion_evidence" in text
+    assert "steps.verify.outputs.evidence" in text
     receipt = text.index("heartbeat_deadline")
     builder = text.index("uses: google-github-actions/run-gemini-cli")
     assert receipt < builder, "the D-h receipt must be posted before the builder runs"

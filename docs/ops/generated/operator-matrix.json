@@ -1,6 +1,6 @@
 {
   "counts": {
-    "open_issues": 901,
+    "open_issues": 916,
     "open_prs": 654,
     "pr_classes": {
       "CANDIDATE": 303,
@@ -23,7 +23,7 @@
       "unlabelled_numbers": []
     },
     "other": {
-      "issues": 613,
+      "issues": 628,
       "prs": 5,
       "unlabelled_numbers": []
     },
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "generated_at": "2027-01-01T15:28:42Z",
+  "generated_at": "2027-01-02T14:08:24Z",
   "issues_unlabelled": [
     308,
     388,
@@ -245,10 +245,10 @@
   "master": {
     "functional_gate": "NOT ESTABLISHED",
     "gates": {
-      "hygiene": "not_reported",
-      "smoke": "not_reported"
+      "hygiene": "in_progress",
+      "smoke": "success"
     },
-    "sha": "8baa2e2207"
+    "sha": "d08bcbb938"
   },
   "prs": [
     {
@@ -5087,12 +5087,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "995e12bbba",
+      "head_sha": "00e80a704b",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 1760,
       "title": "ops(tribute): participation refresh",
-      "updated_at": "2026-12-31T15:43:23Z"
+      "updated_at": "2027-01-01T16:13:58Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5241,12 +5241,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "788ea328c5",
+      "head_sha": "b660281c73",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2263,
       "title": "chore(delphi): refresh delphi-ledger-feed.json",
-      "updated_at": "2027-01-01T13:06:55Z"
+      "updated_at": "2027-01-02T12:07:21Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5255,12 +5255,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "901830b367",
+      "head_sha": "e866e43618",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 2310,
       "title": "chore(delphi): refresh delphi-rfp-feed.json",
-      "updated_at": "2027-01-01T13:12:18Z"
+      "updated_at": "2027-01-02T12:12:45Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5913,12 +5913,12 @@
         "hygiene": "not_reported",
         "smoke": "not_reported"
       },
-      "head_sha": "1952b48229",
+      "head_sha": "4108973cdb",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3890,
       "title": "chore(telemetry): refresh HindSight+Provenance ingest",
-      "updated_at": "2027-01-01T15:25:50Z"
+      "updated_at": "2027-01-02T14:06:43Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -5927,12 +5927,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "837ef9d6d5",
+      "head_sha": "8d3560ee8d",
       "labels": [],
-      "mergeable_state": "unknown",
+      "mergeable_state": "unstable",
       "number": 3916,
       "title": "chore(reviewer-metrics): regenerate provider x context map",
-      "updated_at": "2027-01-01T15:24:24Z"
+      "updated_at": "2027-01-02T14:06:27Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -6851,12 +6851,12 @@
         "hygiene": "failure",
         "smoke": "success"
       },
-      "head_sha": "1731d17bad",
+      "head_sha": "4f4c5131a8",
       "labels": [],
       "mergeable_state": "unknown",
       "number": 5034,
       "title": "chore(dashboards): refresh dispatch-tree feed",
-      "updated_at": "2026-12-31T15:21:52Z"
+      "updated_at": "2027-01-01T15:53:23Z"
     },
     {
       "class": "NEED_EVIDENCE",
@@ -9415,7 +9415,7 @@
       },
       "head_sha": "b789195644",
       "labels": [],
-      "mergeable_state": "unstable",
+      "mergeable_state": "unknown",
       "number": 6158,
       "title": "chore(ops): refresh computed countdown lines",
       "updated_at": "2026-12-29T00:35:10Z"

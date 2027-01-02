@@ -1,48 +1,6 @@
 {
- "watermark": "2027-01-02T08:36:50Z",
+ "watermark": "2027-01-02T08:49:32Z",
  "active": {
-  "53273160272": {
-   "status": "queued",
-   "workflow": "n8n SHE bridge",
-   "tier": 4,
-   "created_at": "2027-01-02T08:36:42Z",
-   "run_started_at": "2027-01-02T08:36:42Z"
-  },
-  "53273145224": {
-   "status": "queued",
-   "workflow": "quota-analysis",
-   "tier": 4,
-   "created_at": "2027-01-02T08:36:33Z",
-   "run_started_at": "2027-01-02T08:36:33Z"
-  },
-  "53273145158": {
-   "status": "queued",
-   "workflow": "Orchestration Regression Guard",
-   "tier": 1,
-   "created_at": "2027-01-02T08:36:33Z",
-   "run_started_at": "2027-01-02T08:36:33Z"
-  },
-  "53273145172": {
-   "status": "queued",
-   "workflow": "repo gate",
-   "tier": 1,
-   "created_at": "2027-01-02T08:36:33Z",
-   "run_started_at": "2027-01-02T08:36:33Z"
-  },
-  "53273145154": {
-   "status": "queued",
-   "workflow": "quota-allocation-planner",
-   "tier": 4,
-   "created_at": "2027-01-02T08:36:33Z",
-   "run_started_at": "2027-01-02T08:36:33Z"
-  },
-  "53273145275": {
-   "status": "queued",
-   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
-   "tier": 4,
-   "created_at": "2027-01-02T08:36:33Z",
-   "run_started_at": "2027-01-02T08:36:33Z"
-  },
   "50159767686": {
    "status": "queued",
    "workflow": "hark enqueue on failure",
@@ -189,6 +147,97 @@
    "tier": 4,
    "created_at": "2026-10-01T02:01:19Z",
    "run_started_at": "2026-10-01T02:01:19Z"
+  },
+  "53274385572": {
+   "status": "in_progress",
+   "workflow": "repo-tracking-collect",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:59Z",
+   "run_started_at": "2027-01-02T08:48:59Z"
+  },
+  "53274373226": {
+   "status": "in_progress",
+   "workflow": "que-feed-collect",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:52Z",
+   "run_started_at": "2027-01-02T08:48:52Z"
+  },
+  "53274370426": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:50Z",
+   "run_started_at": "2027-01-02T08:48:50Z"
+  },
+  "53274370422": {
+   "status": "in_progress",
+   "workflow": "repo gate",
+   "tier": 1,
+   "created_at": "2027-01-02T08:48:50Z",
+   "run_started_at": "2027-01-02T08:48:50Z"
+  },
+  "53274370922": {
+   "status": "in_progress",
+   "workflow": "DO Statement Style",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:50Z",
+   "run_started_at": "2027-01-02T08:48:50Z"
+  },
+  "53274370372": {
+   "status": "in_progress",
+   "workflow": "Context Relationship + Lead/Lag Audit",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:50Z",
+   "run_started_at": "2027-01-02T08:48:50Z"
+  },
+  "53274370420": {
+   "status": "in_progress",
+   "workflow": "tribute-dashboard-deploy",
+   "tier": 2,
+   "created_at": "2027-01-02T08:48:50Z",
+   "run_started_at": "2027-01-02T08:48:50Z"
+  },
+  "53274328394": {
+   "status": "in_progress",
+   "workflow": "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:24Z",
+   "run_started_at": "2027-01-02T08:48:24Z"
+  },
+  "53274328390": {
+   "status": "in_progress",
+   "workflow": "Sweep Accountability",
+   "tier": 4,
+   "created_at": "2027-01-02T08:48:24Z",
+   "run_started_at": "2027-01-02T08:48:24Z"
+  },
+  "53274164145": {
+   "status": "in_progress",
+   "workflow": "telemetry-ingest",
+   "tier": 4,
+   "created_at": "2027-01-02T08:46:45Z",
+   "run_started_at": "2027-01-02T08:46:45Z"
+  },
+  "53274084198": {
+   "status": "in_progress",
+   "workflow": "Audit Cycle \u2014 Single PR Feed-Forward",
+   "tier": 4,
+   "created_at": "2027-01-02T08:45:56Z",
+   "run_started_at": "2027-01-02T08:45:56Z"
+  },
+  "53273475369": {
+   "status": "in_progress",
+   "workflow": "Reviewer metrics collect",
+   "tier": 4,
+   "created_at": "2027-01-02T08:39:57Z",
+   "run_started_at": "2027-01-02T08:39:57Z"
+  },
+  "53268923741": {
+   "status": "in_progress",
+   "workflow": "fly-hark-runner",
+   "tier": 4,
+   "created_at": "2027-01-02T07:55:18Z",
+   "run_started_at": "2027-01-02T07:55:18Z"
   },
   "39698523858": {
    "status": "in_progress",

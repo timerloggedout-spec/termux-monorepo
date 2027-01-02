@@ -228,6 +228,16 @@
       "live_account_state": "unknown"
     },
     {
+      "provider_family": "pokee",
+      "mapping_id": "adapter:pokee",
+      "evidence": [
+        "scripts/provider_model_catalog.py:ENDPOINTS",
+        "ops/quota/registry.json:pokee.api_credits"
+      ],
+      "status": "static_roster_link_only",
+      "live_account_state": "unknown"
+    },
+    {
       "provider_family": "requesty",
       "mapping_id": "adapter:requesty",
       "evidence": [

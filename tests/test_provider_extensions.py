@@ -144,7 +144,7 @@ def test_malformed_upstream_response_fails_closed_for_every_extension(monkeypatc
 ])
 def test_new_provider_is_listed_and_called_through_actual_hub(monkeypatch, tmp_path, provider, model):
     import importlib
-    from fastapi.testclient import TestClient
+    from hub_quota_fixture import SeededQuotaClient
     hub = importlib.import_module("llm_api_hub.server.app")
     policy = tmp_path / "policy.json"
     _admission(policy, provider, model)
@@ -155,11 +155,15 @@ def test_new_provider_is_listed_and_called_through_actual_hub(monkeypatch, tmp_p
         called.append((url, payload, kwargs))
         return _ok_body(model)
     monkeypatch.setattr(providers, "post_json", post)
-    with TestClient(hub.app) as client:
-        assert provider + "/" + model in [row["id"] for row in client.get("/v1/models").json()["data"]]
-        result = client.post("/v1/chat/completions", json={"model": provider + "/" + model, "messages": [{"role": "user", "content": "Reply with exactly: OK"}]})
-        assert result.status_code == 200
-        assert result.json()["choices"][0]["message"]["content"] == "ok"
+    previous = hub.admission
+    try:
+        with SeededQuotaClient(hub, tmp_path) as client:
+            assert provider + "/" + model in [row["id"] for row in client.get("/v1/models").json()["data"]]
+            result = client.post("/v1/chat/completions", json={"model": provider + "/" + model, "messages": [{"role": "user", "content": "Reply with exactly: OK"}]})
+            assert result.status_code == 200
+            assert result.json()["choices"][0]["message"]["content"] == "ok"
+    finally:
+        hub.admission = previous
     assert called[0][0] == extensions.ENDPOINTS[provider][0]
     assert called[0][1]["model"] == model
     assert called[0][2]["response_provider"] == provider

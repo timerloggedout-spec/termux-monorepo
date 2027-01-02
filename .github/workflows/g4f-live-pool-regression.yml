@@ -1,0 +1,36 @@
+name: G4F live pool regression
+
+on:
+  pull_request:
+    paths:
+      - "scripts/ops/g4f_live_pool.py"
+      - "scripts/ops/g4f_free_smoke.py"
+      - "scripts/ops/g4f_live_pool_refresh.sh"
+      - "tests/test_g4f_live_pool.py"
+      - ".github/workflows/g4f-live-pool-regression.yml"
+  push:
+    branches: [master]
+    paths:
+      - "scripts/ops/g4f_live_pool.py"
+      - "scripts/ops/g4f_free_smoke.py"
+      - "tests/test_g4f_live_pool.py"
+      - ".github/workflows/g4f-live-pool-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Validate keepalive wrapper syntax
+        run: bash -n scripts/ops/g4f_live_pool_refresh.sh
+      - name: Run live-pool regression tests
+        run: python -m pytest -q tests/test_g4f_live_pool.py

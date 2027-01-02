@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/timerloggedout-spec/termux-monorepo/docs/proposals/active/notation-sets/nomenclature-matrix/asd-ste100-record.schema.json",
+  "title": "Linguist ASD-STE100 normalized vocabulary",
+  "type": "object",
+  "required": ["schema", "source", "counts", "entries"],
+  "properties": {
+    "schema": {"const": "linguist-asd-ste100/v1"},
+    "source": {
+      "type": "object",
+      "required": ["title", "url", "authority", "source_issue", "distribution"],
+      "properties": {
+        "title": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "authority": {"type": "string"},
+        "source_issue": {"const": 9},
+        "source_date": {"type": "string"},
+        "input_name": {"type": "string"},
+        "input_format": {"enum": ["csv", "tsv", "json", "jsonl"]},
+        "distribution": {"const": "local-only"},
+        "copyright_notice": {"type": "string"}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["entries", "approved", "unapproved"],
+      "properties": {
+        "entries": {"type": "integer", "minimum": 0},
+        "approved": {"type": "integer", "minimum": 0},
+        "unapproved": {"type": "integer", "minimum": 0}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entry_id", "term", "status", "part_of_speech", "approved_alternatives"],
+        "properties": {
+          "entry_id": {"type": "string"},
+          "term": {"type": "string"},
+          "status": {"enum": ["approved", "unapproved"]},
+          "part_of_speech": {"type": "string"},
+          "approved_meaning": {"type": ["string", "null"]},
+          "approved_alternatives": {"type": "array", "items": {"type": "string"}},
+          "example_ste": {"type": ["string", "null"]},
+          "example_non_ste": {"type": ["string", "null"]},
+          "page": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

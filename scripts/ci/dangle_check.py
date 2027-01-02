@@ -21,7 +21,9 @@ not a full YAML parser.
 
 Modes:
   census (default)  all reference checks; findings compared against an
-                    optional --baseline file (ratchet: gate on NEW only).
+                    optional --baseline file (ratchet: gate on NEW only);
+                    --changed-paths-json limits PR gating to changed sources
+                    and changed targets.
   rename            --old-ids FILE.json [{old, new?, kind?}, ...]: report
                     every residual reference to each old identifier across
                     workflow surfaces + scripts/docs/apps pointers.
@@ -29,6 +31,7 @@ Modes:
 Exit codes: 0 = no (new) findings, 1 = (new) findings, 2 = usage/io error.
 """
 import argparse
+import fnmatch
 import json
 import os
 import re
@@ -349,6 +352,49 @@ def key(f):
     return (f["kind"], f["path"], f["ref"], f["surface"])
 
 
+def repo_path(value):
+    """Normalize a repo-relative path; return None for paths outside the tree."""
+    value = value.replace("\\", "/")
+    if value.startswith("/"):
+        return None
+    normalized = os.path.normpath(value).replace(os.sep, "/")
+    if normalized in ("", ".", "..") or normalized.startswith("../"):
+        return None
+    return normalized
+
+
+def finding_touches_changed_path(f, changed_paths):
+    """Keep findings in changed sources or whose missing target changed."""
+    source = repo_path(f["path"])
+    if source in changed_paths:
+        return True
+
+    kind, ref = f["kind"], f["ref"]
+    target = None
+    if kind in ("dangling-link", "dangling-anchor"):
+        target = ref.partition("#")[0].split("?")[0]
+        target = (os.path.join(os.path.dirname(f["path"]), target)
+                  if target else f["path"])
+    elif kind == "dangling-feed-ref":
+        target = ref.split("#")[0].split("?")[0]
+    elif kind == "dangling-local-uses":
+        target = ref.split("@")[0].removeprefix("./")
+    elif kind == "dangling-symlink":
+        target = os.path.join(os.path.dirname(f["path"]), ref)
+    elif kind in ("dangling-run-script", "dangling-path-filter"):
+        target = ref.strip().strip("'\"")
+        if kind == "dangling-path-filter":
+            target = target.lstrip("!")
+
+    normalized_target = repo_path(target) if target is not None else None
+    if normalized_target in changed_paths:
+        return True
+    if kind == "dangling-path-filter" and normalized_target:
+        return any(fnmatch.fnmatchcase(path, normalized_target)
+                   for path in changed_paths)
+    return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=".", help="tree root (default: cwd)")
@@ -357,6 +403,9 @@ def main(argv=None):
     ap.add_argument("--baseline", help="JSON report whose findings are known")
     ap.add_argument("--scope", action="append", default=[],
                     help="restrict findings to this path prefix (repeatable)")
+    ap.add_argument("--changed-paths-json",
+                    help=("JSON array of changed repo paths; retain findings "
+                          "in changed sources or targets"))
     ap.add_argument("--write-baseline", help="write findings as baseline JSON")
     ap.add_argument("--out", help="write JSON report here")
     ap.add_argument("--report-only", action="store_true",
@@ -367,6 +416,31 @@ def main(argv=None):
     if not root.is_dir():
         print(f"error: root not a directory: {root}", file=sys.stderr)
         return 2
+
+    changed_paths = None
+    if args.changed_paths_json is not None:
+        try:
+            raw_paths = json.loads(args.changed_paths_json)
+        except ValueError as e:
+            print(f"error: invalid changed-paths JSON: {e}", file=sys.stderr)
+            return 2
+        if (not isinstance(raw_paths, list)
+                or not all(isinstance(p, str) for p in raw_paths)):
+            print("error: changed-paths JSON must be an array of strings",
+                  file=sys.stderr)
+            return 2
+        changed_paths = set()
+        for path in raw_paths:
+            normalized = repo_path(path)
+            if normalized is None:
+                print(f"error: changed path must be repo-relative: {path!r}",
+                      file=sys.stderr)
+                return 2
+            changed_paths.add(normalized)
+        if not changed_paths:
+            print("error: changed-paths JSON must contain at least one path",
+                  file=sys.stderr)
+            return 2
 
     old_ids = None
     self_exclude = set()
@@ -394,6 +468,9 @@ def main(argv=None):
     if args.scope:
         findings = [f for f in findings
                     if any(f["path"].startswith(s) for s in args.scope)]
+    if changed_paths is not None:
+        findings = [f for f in findings
+                    if finding_touches_changed_path(f, changed_paths)]
     findings.sort(key=lambda f: (f["kind"], f["path"], f["line"], f["ref"]))
 
     known = set()
@@ -411,6 +488,9 @@ def main(argv=None):
         "tool": "dangle_check",
         "mode": args.mode,
         "root": str(root),
+        "scope": args.scope,
+        "changed_paths": (sorted(changed_paths)
+                          if changed_paths is not None else None),
         "findings": findings,
         "counts": {
             "total": len(findings),

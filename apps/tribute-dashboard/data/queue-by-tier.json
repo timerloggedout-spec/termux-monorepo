@@ -1,26 +1,23 @@
 {
  "schema": "que.queue-by-tier/v1",
- "generated_at": "2027-01-02T06:12:45Z",
+ "generated_at": "2027-01-02T06:26:08Z",
  "repo": "timerloggedout-spec/termux-monorepo",
  "tiers": {
   "1": {
    "tier": 1,
-   "queued": 3,
-   "in_progress": 3,
-   "oldest_queued_at": "2027-01-02T06:12:33Z",
+   "queued": 1,
+   "in_progress": 1,
+   "oldest_queued_at": "2027-01-02T06:25:36Z",
    "by_workflow_queued": {
-    "PR scope guard": 1,
-    "Orchestration Regression Guard": 1,
-    "repo gate": 1
+    "dispatch-watchdog": 1
    }
   },
   "2": {
    "tier": 2,
-   "queued": 2,
+   "queued": 1,
    "in_progress": 1,
-   "oldest_queued_at": "2027-01-02T06:12:04Z",
+   "oldest_queued_at": "2027-01-02T06:24:01Z",
    "by_workflow_queued": {
-    "pages build and deployment": 1,
     "tribute-dashboard-deploy": 1
    }
   },
@@ -33,37 +30,17 @@
   },
   "4": {
    "tier": 4,
-   "queued": 23,
-   "in_progress": 16,
-   "oldest_queued_at": "2027-01-02T06:12:31Z",
+   "queued": 2,
+   "in_progress": 18,
+   "oldest_queued_at": "2027-01-02T06:24:01Z",
    "by_workflow_queued": {
-    "Workflow Surface Policy": 1,
-    "Repository development evaluation": 1,
-    "Audit Cycle \u2014 Single PR Feed-Forward": 1,
-    "Context Relationship + Lead/Lag Audit": 1,
-    "Sweep Accountability": 1,
-    "PR production ledger": 2,
-    "quota-allocation-planner": 1,
-    "quota-served-probe": 1,
-    "hitl-control-plane-verify": 1,
-    "que-cadence-kick": 1,
-    "DeepSeek CI \u2013 Agentic Automation": 1,
-    "quota-analysis": 1,
-    "Agent PR Jules Handoff": 1,
-    "Lane matrix event-driven inventory": 1,
-    "\ud83d\udee1\ufe0f Direct Master Empty-Commit Watcher": 1,
-    "termux smoke": 1,
-    "Agent Readability Source Contract": 1,
-    "Foresight Evidence Spine": 1,
-    "RECON INTEL discovery": 1,
-    "PR Change Effectiveness Ledger": 1,
-    "DO Statement Style": 1,
-    "Peer review orchestrator": 1
+    "lane events recorder": 1,
+    "Sweep Accountability": 1
    }
   }
  },
  "totals": {
-  "queued": 28,
+  "queued": 4,
   "in_progress": 20
  },
  "wedged_ancient": [
@@ -198,13 +175,13 @@
  "tier_basis": {
   "population": "actions-runs (queued \u2227 in_progress)",
   "explicit": {
-   "1": 6,
-   "2": 3,
+   "1": 2,
+   "2": 2,
    "3": 0,
    "4": 0
   },
-  "explicit_total": 9,
-  "default_t4": 39,
+  "explicit_total": 4,
+  "default_t4": 20,
   "unmatched": 0,
   "ancient_excluded": 21,
   "operator_excluded": 1
